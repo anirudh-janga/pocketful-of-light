@@ -1,16 +1,16 @@
 import { TILE, W, T, KINDS, BUILT, isWater } from '../world/world.js';
 import { hash2 } from '../core/rng.js';
 import { C } from '../art/palette.js';
+import { PLATFORM_CAP } from '../rail/trains.js';
 
-// Living stations. Every train that calls makes a station a little busier:
+// Visitors. A good photograph brings people to the station nearest the scene:
 // halts become stations and stations grand terminals (with scaffolding and
 // a headline), a district of houses, shops and stalls grows around it, a
 // road is laid from the station into town, and busy platforms gain a water
-// tower, luggage carts and lamps. Signals go up wherever lines meet.
+// tower, luggage carts and lamps.
 
 const TIERS = ['halt', 'station', 'grand'];
-const UP_AT = [0, 10, 36]; // calls to reach each tier
-const BUILDING = new Set([...BUILT]);
+const UP_AT = [0, 8, 24]; // visits to reach each tier
 
 export class Growth {
   constructor(game) {
@@ -19,31 +19,41 @@ export class Growth {
     this.calls = new Map(o.calls || []);
     this.built = o.built || [];
     this.roads = new Set(o.roads || []);
-    this.signals = new Set();
     this.works = []; // scaffolding in progress: { id, t0 }
     for (const [i, k, v] of this.built) {
       if (!game.world.objKind[i] && !game.track.has(i) && !game.stations.at[i]) game.world.place(k, i % W, (i / W) | 0, v);
     }
-    this.t = 3;
+    for (const i of this.roads) game.world.tiles[i] = T.DIRT;
+    for (const s of game.stations.list) {
+      const n = this.calls.get(s.id) || 0;
+      if (s.industry) continue;
+      const tier = Math.max(TIERS.indexOf(s.style), n >= UP_AT[2] ? 2 : n >= UP_AT[1] ? 1 : 0);
+      s.style = TIERS[tier];
+    }
   }
 
   free(i) {
     const g = this.game, w = g.world, t = w.tiles[i];
-    if (w.objKind[i] || g.track.has(i) || g.stations.at[i] || g.stations.onRails(i) || g.cargo.at[i]) return false;
+    if (w.objKind[i] || g.track.has(i) || g.stations.at[i] || g.cargo.at[i]) return false;
     return !(isWater(t) || t === T.STONE || t === T.DEEP);
   }
 
-  // A train called at station s.
-  onCall(s) {
+  // `stars` more people have heard of station s.
+  visit(s, stars) {
+    for (let k = 0; k < stars; k++) this.call(s);
+    s.waiting = PLATFORM_CAP[s.style];
+  }
+
+  call(s) {
     const n = (this.calls.get(s.id) || 0) + 1;
     this.calls.set(s.id, n);
     // upgrade the building when it's busy enough
     const tier = TIERS.indexOf(s.style);
-    if (tier >= 0 && tier < 2 && n >= UP_AT[tier + 1]) this.upgrade(s, TIERS[tier + 1]);
-    // the district grows every few calls
-    if (n >= 3 && n % 3 === 0) this.district(s, n);
-    if (n === 6) this.road(s);
-    if (n === 14 || n === 24 || n === 40) this.furnish(s, n);
+    if (tier < 2 && n >= UP_AT[tier + 1] && !this.works.some((q) => q.id === s.id)) this.upgrade(s, TIERS[tier + 1]);
+    // the district grows every couple of visits
+    if (n % 2 === 0) this.district(s, n);
+    if (n === 4) this.road(s);
+    if (n === 6 || n === 12 || n === 20) this.furnish(s, n);
   }
 
   upgrade(s, style) {
@@ -74,7 +84,7 @@ export class Growth {
       let nearRail = false;
       for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (g.track.has(i + dy * W + dx)) nearRail = true;
       if (nearRail) continue;
-      const kind = kinds[(n / 3 + k) % kinds.length | 0];
+      const kind = kinds[(n / 2 + k) % kinds.length | 0];
       const v = Math.floor(hash2(x, y, 9) * 255);
       if (!w.place(kind, x, y, v)) continue;
       this.built.push([i, kind, v]);
@@ -99,7 +109,7 @@ export class Growth {
           const j = i + d;
           if (prev.has(j)) continue;
           const t = w.tiles[j], k = KINDS[w.objKind[j]];
-          if (isWater(t) || t === T.STONE || g.stations.at[j] || g.stations.onRails(j) || g.cargo.at[j] || (k && BUILDING.has(k))) continue;
+          if (isWater(t) || t === T.STONE || g.stations.at[j] || g.track.has(j) || g.cargo.at[j] || (k && BUILT.has(k))) continue;
           prev.set(j, i);
           if (t === T.DIRT && step > 1) { goal = j; break; }
           nq.push(j);
@@ -117,43 +127,20 @@ export class Growth {
     const g = this.game, w = g.world;
     if (g.track.has(i) || w.tiles[i] === T.DIRT || g.stations.at[i]) return;
     const k = KINDS[w.objKind[i]];
-    if (k && !BUILDING.has(k)) w.removeAt(i % W, (i / W) | 0);
-    g.decorate.paint.set(i, [T.DIRT, w.tiles[i], w.depth[i]]);
+    if (k && !BUILT.has(k)) w.removeAt(i % W, (i / W) | 0);
     w.setTile(i % W, (i / W) | 0, T.DIRT);
     this.roads.add(i);
   }
 
   // A busy platform gains railway furniture.
   furnish(s, n) {
-    const g = this.game, kind = n === 14 ? 'lamp' : n === 24 ? 'lugcart' : 'watertower';
+    const g = this.game, kind = n === 6 ? 'lamp' : n === 12 ? 'lugcart' : 'watertower';
     const ends = s.vertical ? [[s.x - s.side, s.y - 2], [s.x - s.side, s.y + 2], [s.x + s.side * 2, s.y + 2]] : [[s.x - 2, s.y - s.side], [s.x + 2, s.y - s.side], [s.x + 2, s.y + s.side * 2]];
     for (const [x, y] of ends) {
       const i = y * W + x;
       if (!this.free(i)) continue;
       const v = Math.floor(hash2(x, y, 3) * 255);
       if (g.world.place(kind, x, y, v)) { this.built.push([i, kind, v]); return; }
-    }
-  }
-
-  // Signals beside every junction (worked out every few seconds; not saved).
-  update(dt) {
-    if ((this.t -= dt) > 0) return;
-    this.t = 4;
-    const g = this.game, tr = g.track, w = g.world;
-    for (const i of tr.tiles) {
-      if (this.signals.has(i)) continue;
-      const e = tr.edges(i);
-      const n = (e & 1) + ((e >> 1) & 1) + ((e >> 2) & 1) + ((e >> 3) & 1);
-      if (n < 3 || tr.isBridge(i) || tr.isTunnel(i)) continue;
-      this.signals.add(i);
-      const diag = [W + 1, -W - 1, W - 1, -W + 1];
-      if (diag.some((d) => KINDS[w.objKind[i + d]] === 'signal')) continue; // one already stands here
-      for (const d of diag) {
-        const j = i + d;
-        if (!this.free(j)) continue;
-        const v = Math.floor(hash2(j, 1, 7) * 255);
-        if (w.place('signal', j % W, (j / W) | 0, v)) { this.built.push([j, 'signal', v]); break; }
-      }
     }
   }
 

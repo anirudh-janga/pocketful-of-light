@@ -88,3 +88,13 @@ does into something the world grows by itself.
 | 13 | Relax mode | A film-camera button hands the camera over: it drifts between trains (preferring bridges, tunnels and stations), eases the zoom, hides the toolbar; a tap gives control back |
 | 14 | Busy industries | Served industries pile up stock you can see (log piles, coal heaps, sacks, crates, churns) and puff smoke; unserved ones stand idle. Towns that receive raw materials found a Works that makes goods, a new cargo other towns ask for |
 | 15 | Works trains & landmarks | New lines are laid in front of your eyes by a little works train with survey pegs ahead of it; long bridges become named viaducts and long tunnels named tunnels, labelled on the map with a Gazette headline |
+
+## Part four: the railway photographer
+
+The player no longer lays track. The railway is ready made and always busy, and
+the game is to photograph it. This replaces the building tools, town requests,
+coins and years of the earlier parts.
+
+| # | Story | Contents |
+|---|-------|----------|
+| 16 | Railway photographer | A scenic network surveyed offline (closed double-track circuits, so trains never meet head on), about 250 passenger, mail and freight trains, viewfinder, star ratings with reasons and a tip, album, field guide, assignments, films and rare trains, visitors who make towns grow |

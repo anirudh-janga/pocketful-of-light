@@ -6,7 +6,7 @@ export class Input {
   constructor(el, view, h) {
     this.el = el;
     this.view = view;
-    this.h = h; // { wantsDrag(), onTap(wx, wy), onDragStart/Move/End(wx, wy), onHover(wx, wy) }
+    this.h = h; // { wantsDrag(), onTap(wx, wy), onPan(), onDragStart/Move/End(wx, wy), onHover(wx, wy) }
     this.ptrs = new Map();
     this.mode = 'idle';
     el.addEventListener('pointerdown', (e) => this.down(e));
@@ -56,7 +56,7 @@ export class Input {
     p.x = e.clientX; p.y = e.clientY;
     const moved = Math.hypot(p.x - p.sx, p.y - p.sy);
     const v = this.view;
-    if (this.mode === 'maybePan' && moved > 6) this.mode = 'pan';
+    if (this.mode === 'maybePan' && moved > 6) { this.mode = 'pan'; this.h.onPan?.(); }
     if (this.mode === 'maybeDrag' && moved > 6) {
       this.mode = 'drag';
       const a = v.toWorld(p.sx, p.sy);
@@ -125,6 +125,7 @@ export class Input {
     // trackpad two-finger scroll pans; a mouse wheel notch steps the zoom
     const trackpad = e.deltaMode === 0 && (e.deltaX !== 0 || Math.abs(e.deltaY) < 40);
     if (trackpad) {
+      this.h.onPan?.();
       v.vel = null;
       v.cx += (e.deltaX * v.dpr) / v.scale;
       v.cy += (e.deltaY * v.dpr) / v.scale;

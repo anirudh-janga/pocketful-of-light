@@ -13,30 +13,31 @@ export const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', 
 
 const SEASON_ICON = { spring: '🌸', summer: '☀️', autumn: '🍁', winter: '❄️' };
 
-// The on-screen frame: title, date & coins, toolbar, toasts and a side panel.
+// The on-screen frame: title, date & renown, toolbar, toasts and a side panel.
 export class UI {
   constructor(root, game) {
     this.root = root;
     this.game = game;
     this.slots = {};
 
-    this.title = el('div', 'title frame', `Inkwell Railways<small>a pixel valley</small>`);
+    this.title = el('div', 'title frame', `Inkwell Railways<small>a photographer’s valley</small>`);
     root.append(this.title);
 
     const hud = el('div', 'hud');
     this.clock = el('div', 'clock frame');
-    this.coins = el('div', 'coins frame', `${icon('coin', 2)}<span>0</span>`);
-    hud.append(this.clock, this.coins);
+    this.renown = el('div', 'coins frame', `${icon('star', 2)}<span>0</span>`);
+    this.renown.title = 'Renown';
+    hud.append(this.clock, this.renown);
     root.append(hud);
 
     const tb = el('div', 'top-buttons');
     this.board = el('button', 'pbtn gear-btn', icon('scroll', 3) + '<span class="badge"></span>');
-    this.board.title = 'Town requests';
+    this.board.title = 'Assignments';
     this.board.onclick = () => game.openBoard();
     this.gear = el('button', 'pbtn gear-btn', icon('gear', 3));
     this.gear.title = 'Settings';
     this.gear.onclick = () => game.openSettings();
-    this.film = el('button', 'pbtn gear-btn', icon('camera', 3));
+    this.film = el('button', 'pbtn gear-btn', icon('film', 3));
     this.film.title = 'Relax: let the camera wander';
     this.film.onclick = (e) => { e.stopPropagation(); game.relax.toggle(true); };
     tb.append(this.film, this.board, this.gear);
@@ -63,21 +64,21 @@ export class UI {
     }
   }
 
-  setActive(id) {
-    for (const [k, b] of Object.entries(this.slots)) b.classList.toggle('active', k === id);
-  }
-
-  setClock(season, day, hh, mm, year) {
+  setClock(season, day, hh, mm) {
     const name = season[0].toUpperCase() + season.slice(1);
     const pm = hh >= 12;
     const h12 = ((hh + 11) % 12) + 1;
-    const txt = `<div class="day">${name} ${day} <span class="season-icon">${SEASON_ICON[season]}</span></div><div>${h12}:${String(mm).padStart(2, '0')} ${pm ? 'pm' : 'am'}${year ? ` · ${year}` : ''}</div>`;
+    const txt = `<div class="day">${name} ${day} <span class="season-icon">${SEASON_ICON[season]}</span></div><div>${h12}:${String(mm).padStart(2, '0')} ${pm ? 'pm' : 'am'}</div>`;
     if (txt !== this._clock) { this._clock = txt; this.clock.innerHTML = txt; }
   }
 
-  setCoins(n) {
-    const s = String(n);
-    if (s !== this._coins) { this._coins = s; this.coins.querySelector('span').textContent = s; }
+  setRenown(n) { this.renown.querySelector('span').textContent = n; }
+
+  // How many assignments are waiting.
+  setJobs(n) {
+    const b = this.board.querySelector('.badge');
+    b.textContent = n;
+    b.classList.toggle('on', n > 0);
   }
 
   toast(text, ms = 2200) {
@@ -89,7 +90,6 @@ export class UI {
 
   // A newspaper headline that unfolds at the top of the screen.
   headline(title, text, ms = 5200) {
-    this.onHeadline?.(title, text);
     if (!this.paper) {
       this.paper = el('div', 'gazette frame');
       this.root.append(this.paper);
@@ -103,8 +103,10 @@ export class UI {
     this._p = setTimeout(() => this.paper.classList.remove('show'), ms);
   }
 
-  showPanel(node) {
+  showPanel(node, wide = false) {
     this.panel.innerHTML = '';
+    if (node) this.paper?.classList.remove('show');
+    this.panel.classList.toggle('wide', wide);
     if (node) { this.panel.append(node); this.panel.classList.remove('hidden'); }
     else this.panel.classList.add('hidden');
   }

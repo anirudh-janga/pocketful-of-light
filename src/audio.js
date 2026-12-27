@@ -184,7 +184,7 @@ export class Audio {
     if (!g.trains || !g.view || g.view.scale < 1) return;
     const v = g.view, a = v.toWorld(0, 0), b = v.toWorld(innerWidth, innerHeight);
     const cx = (a.x + b.x) / 2, cy = (a.y + b.y) / 2, r = Math.max(b.x - a.x, b.y - a.y) / 2;
-    for (const t of g.trains.list) {
+    for (const t of g.trains.within(cx - r * 1.3, cy - r * 1.3, cx + r * 1.3, cy + r * 1.3)) {
       const e = t.cars.find((c) => carDef(c.type).kind === 'engine');
       if (!e) continue;
       const P = g.trains.along(t, 10, {});
@@ -222,11 +222,12 @@ export class Audio {
     }
   }
 
-  // A bright little arpeggio when coins come in.
-  coins(train) {
-    if (!this.ctx || !this.near(train)) return;
-    const t = this.ctx.currentTime + 0.02;
-    [76, 79, 84].forEach((m, k) => this.note(hz(m), t + k * 0.07, 0.25, 0.08, 'pulse', this.sfx));
+  // The camera's shutter: two quick clicks and the film winding on.
+  shutter() {
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    for (const d of [0, 0.07]) this.note(d ? 900 : 1500, t + d, 0.03, 0.09, 'square', this.sfx);
+    for (let k = 0; k < 6; k++) this.note(420 + k * 30, t + 0.2 + k * 0.035, 0.02, 0.03, 'square', this.sfx);
   }
 
   fanfare() {
