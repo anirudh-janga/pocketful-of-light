@@ -3,16 +3,17 @@ import { buildVehicle } from './vehicles.js';
 import { CARS as EXPRESS } from './trains/express.js';
 import { CARS as LOCAL } from './trains/local.js';
 import { CARS as GOODS } from './trains/goods.js';
+import { CARS as RAILCAR } from './trains/railcar.js';
 import { railAt, inTunnel, LOOP } from './track.js';
 import { STATION } from './village.js';
 import { Cards } from './cards.js';
 import { dice, clamp } from './util.js';
-const { rnd, rr } = dice(17), CARS = { ...EXPRESS, ...LOCAL, ...GOODS };
+const { rnd, rr } = dice(17), CARS = { ...EXPRESS, ...LOCAL, ...GOODS, ...RAILCAR };
 export const TRAINS = [
   { id: 'express', name: 'Lakeside Express', kind: 'passenger', livery: 'crimson', cars: ['express', 'expressTender', 'expressCoach', 'expressCoach', 'expressDining', 'expressCoach', 'expressTail'], speed: 3.7 },
   { id: 'local', name: 'Meadow Local', kind: 'passenger', livery: 'brunswick', cars: ['local', 'localLuggage', 'localCarriage', 'localMilk'], speed: 3.3, stops: true },
   { id: 'goods', name: 'Mountain Goods', kind: 'goods', livery: 'black', cars: ['goods', 'goodsTender', 'goodsLogs', 'goodsBarrels', 'goodsBoat', 'goodsHay', 'goodsStone', 'goodsVan'], speed: 3.1 },
-  { id: 'railcar', name: 'Tea Garden Railcar', kind: 'passenger', livery: 'teal', cars: ['railcar', 'railcarTrailer'], speed: 3.5 },
+  { id: 'railcar', name: 'Tea Garden Railcar', kind: 'passenger', livery: 'teal', cars: ['arrow', 'arrowTrailer'], speed: 3.5 },
 ];
 const GAP = 0.2, SAFE = 16;
 export function buildTrains(scene) {
