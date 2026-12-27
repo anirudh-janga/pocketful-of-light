@@ -1,5 +1,7 @@
 # The five trains
 
+*Finished. All plans: [README.md](README.md). You can also get down from them and climb aboard.*
+
 Five trains, each one you can recognise from far away and enjoy from close by.
 They replace the twenty in the first island plan: as places open, these same
 five travel to them.

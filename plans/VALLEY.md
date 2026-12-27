@@ -1,6 +1,10 @@
 # The Valley
 
-*The wider island is planned in [ISLAND.md](ISLAND.md).*
+*Finished, and kept as a record. All plans: [README.md](README.md).*
+
+*This is how the game began: you followed a train and could not walk. That changed
+with [PHOTOGRAPHER.md](PHOTOGRAPHER.md). The look and the promises about people,
+timers and money still hold everywhere.*
 
 A cozy game about riding through an alpine valley with a camera. You follow a
 train as it circles a lake, past tea gardens, hillside homes and snowy
