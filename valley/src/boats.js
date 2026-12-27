@@ -8,7 +8,7 @@ import { dice, hash, mix } from './util.js';
 // The little fleet. Every boat keeps to its own loop, well clear of the shore
 // and of the others. The water shader reads uBoats to draw their ripples.
 const [MX, MZ] = isle.boats?.mid || [0, 0];
-export const MID = { x: MX, z: MZ }, uBoats = { value: Array.from({ length: 4 }, () => new THREE.Vector4(9e3, 9e3, 1, 0)) };
+export const MID = { x: MX, z: MZ }, uBoats = { value: Array.from({ length: 5 }, () => new THREE.Vector4(9e3, 9e3, 1, 0)) };
 const shore = (a, e) => { let lo = 3, hi = 80; for (let k = 0; k < 26; k++) { const m = (lo + hi) / 2; lakeEdge(MID.x + Math.cos(a) * m, MID.z + Math.sin(a) * m) < e ? (lo = m) : (hi = m); } return lo; };
 const ring = () => { const n = 72, r = Array.from({ length: n }, (_, k) => shore((k / n) * Math.PI * 2, -8)), s = r.map((_, k) => { let m = 1e9; for (let q = -5; q <= 5; q++) m = Math.min(m, r[(k + q + n) % n]); return m; }), t = s.map((_, k) => { let m = 0; for (let q = -5; q <= 5; q++) m += s[(k + q + n) % n]; return m / 11; }); return new THREE.CatmullRomCurve3(t.map((q, k) => new THREE.Vector3(MID.x + Math.cos((k / n) * 6.2832) * q, 0, MID.z + Math.sin((k / n) * 6.2832) * q)), true); };
 const oval = (x, z, a, b, dir = 1) => new THREE.CatmullRomCurve3(Array.from({ length: 16 }, (_, k) => new THREE.Vector3(x + Math.cos((k / 16) * 6.2832 * dir) * a, 0, z + Math.sin((k / 16) * 6.2832 * dir) * b)), true);
@@ -20,6 +20,7 @@ function hull(S, L, W, H, color, inner, trim, at = M(0, 0, 0)) {
   { const a = P(0, -1, 0), b = P(0, 1, 0), c = P(0, 1, 1), d = P(0, -1, 1); [a, b, c, a, c, d].forEach((q) => v.push(...q)); [d, c, a, c, b, a].forEach((q) => w.push(q[0] + 0.02, q[1], q[2])); }
   const G = (q) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(q, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array((q.length / 3) * 2), 2)); g.computeVertexNormals(); return g; }; S.put(G(v), color, at); S.put(G(w), inner, at);
   for (let i = 0; i < N; i++) for (const s of [-1, 1]) { const a = P(i / N, s, 1), b = P((i + 1) / N, s, 1), dx = b[0] - a[0], dz = b[2] - a[2]; S.put(BOX, trim, at.clone().multiply(M((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2, -Math.atan2(dz, dx), Math.hypot(dx, dz) + 0.03, 0.045, 0.06, 0, Math.atan2(b[1] - a[1], Math.hypot(dx, dz))))); }
+  { const top = P(1, 0, 1)[1], low = -H * 0.35; S.put(BOX, trim, at.clone().multiply(M(L * 0.492, (top + low) / 2 + 0.02, 0, 0, 0.09, top - low + 0.08, W * 0.17 + 0.03, 0, -0.04))); } // the stem, where the two sides meet
   const deck = []; for (let i = 0; i < N; i++) { const y = -H * 0.05, a = side(i / N) * 0.8, b = side((i + 1) / N) * 0.8, x0 = (i / N - 0.5) * L * 0.95, x1 = ((i + 1) / N - 0.5) * L * 0.95; deck.push(x0, y, -a, x0, y, a, x1, y, b, x0, y, -a, x1, y, b, x1, y, -b); } S.put(G(deck), '#b98d5e', at);
 }
 function sail(points, color, belly) { // a curved triangle or square of cloth
@@ -33,7 +34,8 @@ function steamer() { const g = new THREE.Group(), S = new Solid(1e6); hull(S, 7.
   // a string of flags from bow to stern
   const P = ['#d8452f', '#f4c430', '#4f7391', '#fbf5e8', '#4f7d52']; for (let k = 0; k < 22; k++) { const t = k / 21, x = mix(3.4, -3.4, t), y = t < 0.1 ? mix(0.9, 2.55, t / 0.1) : 2.55 + (t < 0.4 ? mix(0, 0.55, (t - 0.1) / 0.3) : mix(0.55, -0.7, (t - 0.4) / 0.6)); S.put(CONE, P[k % 5], M(x, y - 0.08, 0, 0, 0.07, 0.16, 0.012, 0, Math.PI)); }
   g.add(S.mesh()); const flag = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.4, 6, 1), new THREE.MeshLambertMaterial({ color: '#d8452f', side: THREE.DoubleSide })); flag.position.set(-3.75, 1.75, 0); g.add(flag); g.userData.funnel = new THREE.Vector3(0.62, 3.1, 0); return g; }
-function rowboat(col) { const g = new THREE.Group(), S = new Solid(1e6); hull(S, 1.9, 0.38, 0.26, col, '#d9b483', '#8a5832'); for (const x of [-0.45, 0.1, 0.55]) S.put(BOX, '#a9713f', M(x, 0.12, 0, 0, 0.17, 0.04, 0.64)); for (const s of [-1, 1]) { S.put(CYL, '#c99a62', M(0, 0.27, s * 0.17, s * 0.09, 0.018, 1.7, 0.018, 0, Math.PI / 2)); S.put(BOX, '#d8a870', M(-0.86, 0.27, s * 0.23, s * 0.09, 0.34, 0.02, 0.11)); } g.add(S.mesh()); return g; }
+export function rowboat(col, bare) { // bare: without its oars, for boats that have moving ones
+  const g = new THREE.Group(), S = new Solid(1e6); hull(S, 1.9, 0.38, 0.26, col, '#d9b483', '#8a5832'); for (const x of [-0.45, 0.1, 0.55]) S.put(BOX, '#a9713f', M(x, 0.12, 0, 0, 0.17, 0.04, 0.64)); for (const s of [-1, 1]) if (bare) S.put(CYL, '#4a4440', M(-0.05, 0.3, s * 0.35, 0, 0.022, 0.09, 0.022)); else { S.put(CYL, '#c99a62', M(0, 0.27, s * 0.17, s * 0.09, 0.018, 1.7, 0.018, 0, Math.PI / 2)); S.put(BOX, '#d8a870', M(-0.86, 0.27, s * 0.23, s * 0.09, 0.34, 0.02, 0.11)); } g.add(S.mesh()); return g; }
 
 export const FLEET = isle.boats ? isle.boats.fleet({ ring, oval }) : []; // way, speed in steps a second, radius of the hull
 for (const f of FLEET) f.len = f.way.getLength();

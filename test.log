@@ -1,0 +1,14 @@
+
+> inkwell-railways@0.1.0 test
+> node valley/test/run.mjs
+
+
+
+marigold: 228 buildings, 2156 trees, 69 haunts, 1235 m of line
+edelbrook: 46 buildings, 3697 trees, 96 haunts, 1253 m of line
+snowbell: 55 buildings, 3069 trees, 39 haunts, 1229 m of line
+windmere: 72 buildings, 1091 trees, 82 haunts, 1227 m of line
+lavender: 51 buildings, 1528 trees, 70 haunts, 1230 m of line
+saltwhistle: 64 buildings, 661 trees, 58 haunts, 1201 m of line
+coppermill: 62 buildings, 3187 trees, 63 haunts, 1216 m of line
+all passed

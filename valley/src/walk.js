@@ -1,4 +1,4 @@
-import { hAt, footing, field, dRail, RAILS, X0, Z0, W, D } from './land.js';
+import { hAt, quietAt, footing, field, dRail, RAILS, X0, Z0, W, D } from './land.js';
 import { railAt } from './track.js';
 import { HOMES, STATION } from './village.js';
 import './gangway.js';
@@ -21,7 +21,7 @@ function onJetty(x, z) { if (!JETTY) return null; const dx = x - JETTY.x, dz = z
 function onSleepers(x, z, g) { if (field(dRail, x, z) > 0.9) return g; let m = 9, y = g; for (let i = 0; i < RAILS.length; i += 2) { const d = Math.hypot(RAILS[i].x - x, RAILS[i].z - z); if (d < m) { m = d; y = RAILS[i].y - 0.05; } } return y > g && y - g < 0.6 ? y : g; }
 
 // what is under your feet: its height, and whether somebody built it. null is deep water
-export function ground(x, z) { const p = onPlatform(x, z) ?? onJetty(x, z); if (p !== null) return { y: p, made: true }; const g = footing(x, z); if (g === null) return null; const h = hAt(x, z); return g > h + 0.02 ? { y: g, made: true } : { y: onSleepers(x, z, g), made: false }; }
+export function ground(x, z) { const p = onPlatform(x, z) ?? onJetty(x, z); if (p !== null) return { y: p, made: true }; { const q = quietAt(x, z); if (q.lake?.ice && q.e < 0.4) return { y: q.y + 0.01, made: true }; } const g = footing(x, z); if (g === null) return null; const h = hAt(x, z); return g > h + 0.02 ? { y: g, made: true } : { y: onSleepers(x, z, g), made: false }; }
 
 // ---- walls and tree trunks
 const CELL = 4, grid = new Map(), key = (i, j) => i * 9973 + j;

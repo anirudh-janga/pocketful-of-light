@@ -16,6 +16,12 @@ export const WAYS = [
   { id: 'walk', name: 'On foot', fov: 58 },
   { id: 'sky', name: 'From above', yaw: 2.5, pitch: 0.52, dist: 34, near: 10, far: 85, lead: 0.5 },
 ];
+// the same choice from a boat
+export const BOATWAYS = [
+  { id: 'boat', name: 'On board', fov: 58 },
+  { id: 'boatside', name: 'Alongside', yaw: 0.95, pitch: 0.16, dist: 7, near: 3, far: 32 },
+  { id: 'boatsky', name: 'From above', yaw: 2.5, pitch: 0.5, dist: 26, near: 9, far: 75 },
+];
 const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), eye = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
 const floor = (x, z) => Math.max(hAt(x, z), field(dWater, x, z) < 0.3 ? waterAt(x, z) : -9);
 // While a train is under the hill you sit inside it.
@@ -24,7 +30,7 @@ export const under = (s) => { const q = ((s % LOOP) + LOOP) % LOOP; return q > I
 const dim = (s) => { const q = ((s % LOOP) + LOOP) % LOOP; return ss(IN - 3, IN + 2, q) * ss(OUT + 3, OUT - 2, q); };
 export class Rider {
   constructor(cam) { this.cam = cam; this.fov = 46; this.lift = 0; this.spot = null; this.heading = null; this.turnX = this.turnY = 0; this.tilt = 0; this.block = this.leafy = () => 0; this.room = new Inside(); this.walker = new Walker(); this.push = [0, 0]; this.go('side'); }
-  go(id) { if (id !== 'walk') this.leave?.(); const w = (this.way = WAYS.find((q) => q.id === id)); this.yaw = w.yaw || 0; this.pitch = w.pitch || 0; this.dist = w.dist || 0; this.fov = w.fov || 46; this.turnX = this.turnY = 0; this.spot = null; this.heading = null; this.lift = 0; this.fresh = true; this.rise = 0; this.lean = 0; this.lens = 1; this.peep = 60; }
+  go(id) { if (id !== 'walk') this.leave?.(); const w = (this.way = WAYS.find((q) => q.id === id) || BOATWAYS.find((q) => q.id === id)); this.yaw = w.yaw || 0; this.pitch = w.pitch || 0; this.dist = w.dist || 0; this.fov = w.fov || 46; this.turnX = this.turnY = 0; this.spot = null; this.heading = null; this.lift = 0; this.fresh = true; this.rise = 0; this.lean = 0; this.lens = 1; this.peep = 60; }
   drag(dx, dy) { const w = this.way; if (w.dist && !this.indoors) { this.yaw -= dx * 0.005; this.pitch = clamp(this.pitch + dy * 0.004, -0.12, 1.25); } else if (w.id === 'walk') { const k = this.fov * 0.00006; this.walker.turn(dx * k, dy * k); } else { const k = (this.indoors ? 60 : this.fov) * 0.00012 * 0.35; this.turnX += dx * k * 1.2; this.turnY = clamp(this.turnY + dy * k, -0.8, 0.9); if (w.id === 'window') this.turnX = clamp(this.turnX, -1.15, 1.15); } }
   zoom(k) { const w = this.way; if (this.indoors) { this.peep = clamp(this.peep * k, 16, 74); return; } if (w.dist) { const d = clamp(this.dist * k, w.near, w.far); if (d === this.dist) this.fov = clamp(this.fov * k, 14, 60); else this.dist = d; if (this.fov < 46 && k > 1) this.fov = Math.min(46, this.fov * k); } else this.fov = clamp(this.fov * k, 12, 64); }
   // a good place to wait: near the line, a little to one side, with a clear view
@@ -32,11 +38,18 @@ export class Rider {
     if (best) this.spot = best; else if (!this.spot) { railAt(t.s + 20, a); this.spot = { x: a.x + 3, y: Math.max(a.y + 1, hAt(a.x + 3, a.z) + 1), z: a.z, s: t.s + 20 }; } this.turnX = this.turnY = 0; }
   // your own two feet: the world from eye height
   stroll(dt, scene) { const k = this.walker, cam = this.cam; if (this.away) this.away = false; this.indoors = false; this.room.enter(null, scene); cam.near = 0.05; k.update(dt, ...this.push, this.cars || []); k.feet(light.uFeet.value); eye.set(k.x, k.y + EYE + k.bob() + this.rise * 0.12, k.z); cam.position.copy(eye); const p = clamp(k.pitch + this.lean, -1.4, 1.4), q = Math.cos(p); cam.lookAt(eye.x + Math.sin(k.yaw) * q, eye.y + Math.sin(p), eye.z + Math.cos(k.yaw) * q); this.lensOn(this.fov); }
+  // from a boat: your seat in it, or a view of it from outside
+  sail(dt, scene) {
+    const { model, seat, own } = this.vessel, w = this.way, cam = this.cam; this.indoors = this.away = false; this.room.enter(null, scene); model.updateMatrixWorld(); const h = model.rotation.y + Math.PI / 2;
+    if (!w.dist) { cam.near = 0.05; eye.set(...seat).applyMatrix4(model.matrixWorld); eye.y += this.rise * 0.1; const y = (own ? 0 : h) + this.turnX, p = clamp(this.turnY + this.lean - 0.05, -1.4, 1.4), q = Math.cos(p); cam.position.copy(eye); cam.lookAt(eye.x + Math.sin(y) * q, eye.y + Math.sin(p), eye.z + Math.cos(y) * q); if (!this.lean) cam.rotateZ(model.rotation.x * 0.35); this.lensOn(this.fov); return; }
+    cam.near = 0.12; if (this.heading === null) this.heading = h; this.heading += Math.atan2(Math.sin(h - this.heading), Math.cos(h - this.heading)) * (1 - Math.exp(-dt)); a.copy(model.position); a.y += (this.vessel.big ? 1.5 : 0.6) + this.tilt; const Y = this.heading + this.yaw;
+    for (let p = Math.max(0.03, this.pitch); p < 1.4; p += 0.06) { const q = Math.cos(p); eye.set(a.x + Math.sin(Y) * q * this.dist, a.y + Math.sin(p) * this.dist, a.z + Math.cos(Y) * q * this.dist); let clear = eye.y > floor(eye.x, eye.z) + 0.6 && !this.block(eye.x, eye.z, eye.y); for (let k = 0.25; clear && k < 1; k += 0.15) { const x = mix(a.x, eye.x, k), z = mix(a.z, eye.z, k); clear = mix(a.y, eye.y, k) > hAt(x, z) + 0.45; } if (clear) break; } eye.y += this.rise; cam.position.copy(eye); cam.lookAt(a); if (this.lean) cam.rotateX(this.lean); this.lensOn(this.fov);
+  }
   // looking somewhere else: the grass forgets you were there
   leave() { for (const f of light.uFeet.value) f.z = 0; this.push = [0, 0]; }
   update(t, dt, scene, time = 0) {
     const w = this.way, cam = this.cam; let fov = this.fov;
-    if (w.id === 'walk') return this.stroll(dt, scene);
+    if (w.id === 'walk') return this.stroll(dt, scene); if (this.vessel) return this.sail(dt, scene);
     const lead = w.dist ? Math.min(t.length * w.lead, w.id === 'side' ? 3.2 : 99) : 0, away = w.id !== 'line' && under(t.s - (w.id === 'window' ? t.length * 0.5 : lead)); if (away !== !!this.away) { this.away = away; this.fresh = true; this.heading = null; this.turnX = this.turnY = 0; this.cut?.(); }
     const indoors = (this.indoors = away || w.id === 'inside'); this.room.enter(indoors ? t : null, scene); cam.near = indoors ? 0.02 : 0.12;
     if (indoors) {

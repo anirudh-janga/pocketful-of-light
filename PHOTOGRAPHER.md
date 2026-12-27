@@ -36,9 +36,10 @@ One story is one pull request, merged when `npm test`, `npm run build` and
 - [x] **2. Walk about inside every train.** *I want to look closely at the rooms.*
   - Walk up and down each of the five rooms, round the tables and seats, and lean in to small things.
   - Go to any window and look out, with the country passing by.
-- [ ] **3. Take a boat.** *I want to see the island from the water.*
-  - Climb into any boat with a jetty or a quay, ride along and look round, and get out again on dry land.
-  - Every place with water has a boat you can ride, and the third-person views work for boats too.
+- [x] **3. Take a boat.** *I want to see the island from the water.*
+  - A rowing boat waits on every stretch of open water. Row it anywhere with the thumb stick and step ashore wherever there is dry ground.
+  - Steamers, sailing boats and fishing boats take you along on their rounds and bring you back.
+  - The views from outside work for boats too. In Snowbell the lake is frozen, so you walk on it.
 - [ ] **4. Wildlife, close up.** *I want to photograph animals well.*
   - Each animal is checked against photographs and gets the details that make it itself: markings, ears, whiskers, feathers, feet.
   - Animals notice you. Move slowly and they stay; hurry and they hop, fly or trot away, then come back.
