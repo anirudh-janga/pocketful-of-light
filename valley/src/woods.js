@@ -6,7 +6,7 @@ import { BUSHES, inTea } from './tea.js';
 import { dice, noise, ss, clamp } from './util.js';
 // Where every tree stands. Only numbers here; trees.js draws them.
 export const KINDS = ['spruce', 'larch', 'pine', 'birch', 'oak', 'beech', 'willow', 'poplar', 'maple', 'rowan', 'cherry', 'apple', 'hazel', 'tea', 'cypress', 'palm', 'bamboo'];
-const SIZE = { spruce: [3.4, 6.4], larch: [3.6, 6], pine: [3.6, 5.6], birch: [3, 4.8], oak: [3.6, 5.4], beech: [3.6, 5.6], willow: [3, 4.4], poplar: [4.6, 6.8], maple: [3, 4.6], rowan: [2.2, 3.2], cherry: [2.2, 3.4], apple: [1.8, 2.5], hazel: [0.7, 1.4], tea: [0.5, 0.6], cypress: [3.6, 5.6], palm: [3, 4.4], bamboo: [3, 4.6] };
+export const SIZE = { spruce: [3.4, 6.4], larch: [3.6, 6], pine: [3.6, 5.6], birch: [3, 4.8], oak: [3.6, 5.4], beech: [3.6, 5.6], willow: [3, 4.4], poplar: [4.6, 6.8], maple: [3, 4.6], rowan: [2.2, 3.2], cherry: [2.2, 3.4], apple: [1.8, 2.5], hazel: [0.7, 1.4], tea: [0.5, 0.6], cypress: [3.6, 5.6], palm: [3, 4.4], bamboo: [3, 4.6] };
 const WIDTH = { spruce: 0.25, larch: 0.24, pine: 0.28, birch: 0.24, oak: 0.44, beech: 0.36, willow: 0.44, poplar: 0.11, maple: 0.36, rowan: 0.33, cherry: 0.44, apple: 0.46, hazel: 0.6, tea: 0.75, cypress: 0.1, palm: 0.34, bamboo: 0.17 };
 export const TREES = KINDS.map(() => []), all = [];
 const { rnd, rr, pick } = dice(97), CELL = 5, near = new Map();

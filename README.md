@@ -37,6 +37,12 @@ fields). **Lanternfall** and **Highcrown** are still to come.
 Next: trains that travel from town to town on routes of their own, animals with finer detail that notice you as you walk, a simple
 point-and-shoot camera, and homes worth a close look. See [the plans](plans/README.md).
 
+## The catalogue
+
+[Look at everything in the game, one thing at a time](https://anirudh-janga.github.io/train-game/catalogue.html): every train
+and carriage, home, boat, animal, tree and flower. Turn it, come closer, change the time of day, and press a
+button to see each thing it can do.
+
 ## Development
 ```
 npm install

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Painter } from './paint.js';
+import { Painter, develop } from './paint.js';
 import { buildWorld } from './world.js';
 import * as land from './land.js';
 import * as blooms from './flowers.js';
@@ -48,7 +48,7 @@ const ride = () => world.trains.list[st.train];
 function look(p, q) { cam.position.copy(p); cam.lookAt(q); cam.fov = rider.fov; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); }
 function aim(dt = 0) { if (st.intro) return drift(); rider.update(ride(), dt, world.scene, world.t); painter.small = rider.indoors; }
 function paint() { world.view(cam); const { width: w, height: h } = renderer.domElement; painter.plain = st.top < 1050; painter.render(world.scene, cam, 'film', { w, h, ...finish() }); }
-const finish = () => ({ exposure: 0.92 - 0.15 * Math.max(0, 1 - DAYLIGHT.lamp / 0.6), day: Math.max(0, 1 - DAYLIGHT.lamp / 0.9), dark: Math.min(1, DAYLIGHT.lamp / 2.2), soft: st.soft * 0.02, focus: st.soft ? subject() : 10, focusAt: at });
+const finish = () => ({ ...develop(DAYLIGHT.lamp), soft: st.soft * 0.02, focus: st.soft ? subject() : 10, focusAt: at });
 // focus on whatever matters most near the middle of the frame
 const pt = new THREE.Vector3(); function subject() { let best = 0, d = 30; const look = (p, up, w) => { pt.copy(p); pt.y += up; const D = pt.distanceTo(cam.position); pt.project(cam); if (pt.z > 1 || Math.abs(pt.x) > 0.8 || Math.abs(pt.y) > 0.8) return; const s = (w / (2 + D)) * (1.1 - Math.hypot(pt.x, pt.y)); if (s > best) { best = s; d = D; } }; for (const t of world.trains.list) for (const c of t.cars) if (c.group.visible) look(c.group.position, 0.7, 1.6); for (const a of world.fauna.list) if (a.o.visible && a.kind !== 'firefly' && a.kind !== 'butterfly') look(a.o.position, 0.2, 0.9); return d; }
 let busy = false; async function snap() {

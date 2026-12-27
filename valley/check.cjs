@@ -161,6 +161,7 @@ const CHECKS = [
       say(!r.lost.length, `${id}: its sights and animals can all be photographed from the train`, r.lost.join(', ')); say(r.out[0][0] > 250 && r.out[1][0] > 40 && r.out[1][0] < r.out[0][0], `${id}: day is bright and night can be seen`, JSON.stringify(r.out)); say(!errors.length, `${id}: no errors`, errors.slice(0, 2).join(' | ').slice(0, 700)); await p.context().browser().close(); } };
     await Promise.all([0, 1].map(visit)); };
   // the parts share nothing, so they run together; name one to run it alone
-  const PARTS = { stories, front, places }; await Promise.all(Object.keys(PARTS).filter((k) => !only || k === only).map((k) => PARTS[k]()));
+  const catalogue = () => require('./check-catalogue.cjs')(b.newPage, `http://localhost:${srv.address().port}`, say);
+  const PARTS = { stories, front, places, catalogue }; await Promise.all(Object.keys(PARTS).filter((k) => !only || k === only).map((k) => PARTS[k]()));
   await Promise.all(open.map((w) => w.close())); srv.close(); console.log(bad ? `${bad} failed` : 'all passed'); process.exit(bad ? 1 : 0);
 })();
