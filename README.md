@@ -15,6 +15,7 @@ On iPad, *Share → Add to Home Screen* runs it full-screen.
 - **Ride:** pick a train and how to see it: alongside, ahead, from the window, inside, by the line or from above.
 - **Get down:** trains wait at the station. Press **Get down**, or choose **On foot** to be let off at the next stop.
 - **Walk:** use the thumb stick, or the arrow keys (hold Shift to hurry). Grass and flowers lean out of your way. Go anywhere dry.
+- **Move about on board:** choose **Inside** and walk up and down the room, sit by a window, or lean in to look at the tables.
 - **Climb aboard:** stand beside a waiting train and press the button. On the platform it tells you which train is next.
 - **Look:** drag to look around, pinch to come closer.
 - **Explore:** open the **Map** to go to another town or village.

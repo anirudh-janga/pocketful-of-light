@@ -70,7 +70,7 @@ function camera(on) { document.body.classList.toggle('shooting', on); $('tools')
 function follow(i) { feet.forget(); if (feet.walking) rider.go('side'); st.train = (i + world.trains.list.length) % world.trains.list.length; rider.go(rider.way.id); dials(); bar(); blink(); }
 function choose(id) { if (id === 'walk') { if (!feet.walking) feet.ask(); return; } feet.forget(); rider.go(id); dials(); bar(); blink(); }
 const blink = () => { const c = renderer.domElement; c.classList.remove('cut'); void c.offsetWidth; c.classList.add('cut'); };
-function bar() { document.body.classList.toggle('walking', feet.walking); $('name').textContent = ride().name; $('ways').innerHTML = WAYS.map((w) => `<button data-way="${w.id}" aria-pressed="${w === rider.way}">${w.name}</button>`).join(''); }
+function bar() { document.body.classList.toggle('walking', feet.walking); document.body.classList.toggle('moving', feet.moving); $('name').textContent = ride().name; $('ways').innerHTML = WAYS.map((w) => `<button data-way="${w.id}" aria-pressed="${w === rider.way}">${w.name}</button>`).join(''); }
 const clock = (h) => `${Math.floor(h)}:${String(Math.floor((h % 1) * 6) * 10).padStart(2, '0')}`;
 function hourTo(h) { world.hour = h; sun(true); }
 let shown = ''; function sun(force) { const t = clock(world.hour); if (t === shown && !force) return; shown = t; $('hour').textContent = t; $('sun').value = world.hour; $('hold').textContent = world.passing ? 'Hold this light' : 'Let time pass'; $('hold').setAttribute('aria-pressed', !world.passing); }

@@ -38,9 +38,9 @@ export class Rider {
     const w = this.way, cam = this.cam; let fov = this.fov;
     if (w.id === 'walk') return this.stroll(dt, scene);
     const lead = w.dist ? Math.min(t.length * w.lead, w.id === 'side' ? 3.2 : 99) : 0, away = w.id !== 'line' && under(t.s - (w.id === 'window' ? t.length * 0.5 : lead)); if (away !== !!this.away) { this.away = away; this.fresh = true; this.heading = null; this.turnX = this.turnY = 0; this.cut?.(); }
-    const indoors = (this.indoors = away || w.id === 'inside'); this.room.enter(indoors ? t : null, scene); cam.near = indoors ? 0.03 : 0.12;
+    const indoors = (this.indoors = away || w.id === 'inside'); this.room.enter(indoors ? t : null, scene); cam.near = indoors ? 0.02 : 0.12;
     if (indoors) {
-      const r = this.room, v = r.car(t), o = r.now.o, i = t.cars.indexOf(v), s = t.s - t.cars.slice(0, i).reduce((l, c) => l + c.spec.length + 0.2, 0) - v.spec.length / 2; r.update(time, dt, dim(s), tunnelLamp(s) + 3); r.seat(eye); eye.y += Math.min(this.rise * 0.05, 0.3) + Math.sin(time * 5.1) * 0.0012 * Math.min(1, t.v / 3);
+      const r = this.room, v = r.car(t), o = r.now.o, i = t.cars.indexOf(v), s = t.s - t.cars.slice(0, i).reduce((l, c) => l + c.spec.length + 0.2, 0) - v.spec.length / 2; r.update(time, dt, dim(s), tunnelLamp(s) + 3); r.walk(dt, ...this.push, o.yaw + this.turnX); r.seat(eye); eye.y += Math.min(this.rise * 0.05, 0.3) + Math.sin(time * 5.1) * 0.0012 * Math.min(1, t.v / 3);
       const y = v.group.rotation.y + Math.PI / 2 + o.yaw + this.turnX, p = clamp(o.pitch + this.turnY, -1.3, 1.3); fov = this.peep; cam.position.copy(eye); cam.lookAt(eye.x + Math.sin(y) * Math.cos(p), eye.y + Math.sin(p), eye.z + Math.cos(y) * Math.cos(p));
     } else if (w.dist) {
       const s = t.s - lead; railAt(s, a); railAt(s - 3, b); railAt(s + 3, c); const h = Math.atan2(c.x - b.x, c.z - b.z); if (this.heading === null) this.heading = h; const d = Math.atan2(Math.sin(h - this.heading), Math.cos(h - this.heading)); this.heading += d * (1 - Math.exp(-dt * 1.2)); a.y += 0.85 + this.tilt;
