@@ -6,6 +6,8 @@ import * as blooms from './flowers.js';
 import * as village from './village.js';
 import * as tea from './tea.js';
 import * as boats from './boats.js';
+import * as haunts from './haunts.js';
+import { KIND } from './fauna.js';
 import * as woods from './woods.js';
 import * as track from './track.js';
 import { DAYLIGHT } from './sky.js';
@@ -46,4 +48,4 @@ function frame(now) {
   slow = real > 0.045 ? slow + 1 : Math.max(0, slow - 0.5); if (slow > 25 && (world.meadow.density > 0.4 || st.h > 760)) { if (st.h <= 1100 && world.meadow.density > 0.4) { world.meadow.thin(world.meadow.density * 0.7); world.lazy = 2; world.mirror.H = 384; } else st.h = Math.round(st.h * 0.85); slow = 0; size(); }
   world.update(dt); sun(); aim(dt); paint();
 }
-setTimeout(() => { try { boot(); if (!still) requestAnimationFrame(frame); globalThis.lab = { light, land, boats, tea, village, blooms, woods, track, st, world, rider, follow, choose, paint, aim, look, cam, renderer, painter, WAYS }; } catch (e) { console.error(e); ($('wait') || document.body).textContent = 'This device could not open the valley: ' + e.message; } }, 30);
+setTimeout(() => { try { boot(); if (!still) requestAnimationFrame(frame); globalThis.lab = { haunts, KIND, light, land, boats, tea, village, blooms, woods, track, st, world, rider, follow, choose, paint, aim, look, cam, renderer, painter, WAYS }; } catch (e) { console.error(e); ($('wait') || document.body).textContent = 'This device could not open the valley: ' + e.message; } }, 30);

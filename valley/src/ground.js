@@ -3,6 +3,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { C, clamp, ss, mix, noise, fbm } from './util.js';
 import { X0, Z0, W, D, NX, NZ, DX, DZ, H, FAR, dRail, dPath, dHome, dWater, base, RAILS } from './land.js';
 import { cover } from './woods.js';
+import { grazed } from './haunts.js';
 import { light } from './light.js';
 import { GUST } from './wind.js';
 import { LAND_GLSL } from './grass.js';
@@ -23,7 +24,7 @@ export function buildGround() {
     const k = j * (NX + 1) + i, x = X0 + i * DX, z = Z0 + j * DZ, y = H[k], gx = (H[k + (i < NX ? 1 : 0)] - H[k - (i ? 1 : 0)]) / (2 * DX), gz = (H[k + (j < NZ ? NX + 1 : 0)] - H[k - (j ? NX + 1 : 0)]) / (2 * DZ), l = 1 / Math.hypot(gx, 1, gz);
     pos.set([x, y, z], k * 3); nor.set([-gx * l, l, -gz * l], k * 3); landCol(x, y, z, l, c, dWater[k]); c.multiplyScalar(1 - cover[k] * 0.3); col.set([c.r, c.g, c.b], k * 3);
     meadowCol(x, z, s); s.lerp(WOOD, ss(14, 34, y) * 0.45); s.multiplyScalar(1 - cover[k] * 0.3); s.convertLinearToSRGB(); tc.set([s.r * 255, s.g * 255, s.b * 255, 255], k * 4);
-    const len = ss(0.4, 0.5, l) * ss(0.25, 0.9, dWater[k]) * ss(44, 32, y + noise(x / 6, z / 6) * 8) * (1 - snowAt(x, y, z, l)); tm.set([dPath[k] / FAR * 255, dRail[k] / FAR * 255, dHome[k] / FAR * 255, len * 255], k * 4);
+    const len = grazed(x, z) * ss(0.4, 0.5, l) * ss(0.25, 0.9, dWater[k]) * ss(44, 32, y + noise(x / 6, z / 6) * 8) * (1 - snowAt(x, y, z, l)); tm.set([dPath[k] / FAR * 255, dRail[k] / FAR * 255, dHome[k] / FAR * 255, len * 255], k * 4);
   }
   const T = (d, f = THREE.RGBAFormat, ty = THREE.UnsignedByteType, fl = THREE.LinearFilter) => { const t = new THREE.DataTexture(d, NX + 1, NZ + 1, f, ty); t.minFilter = t.magFilter = fl; t.needsUpdate = true; return t; };
   const tex = { tH: { value: T(H, THREE.RedFormat, THREE.FloatType, THREE.NearestFilter) }, tCol: { value: T(tc) }, tMap: { value: T(tm) } }; tex.tCol.value.colorSpace = THREE.SRGBColorSpace;
