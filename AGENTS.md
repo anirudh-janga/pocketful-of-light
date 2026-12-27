@@ -51,7 +51,6 @@ valley/test/                      checks that need no browser
 valley/check.cjs                  checks in a real browser
 plans/                            every plan, its stories, and what is ticked
 references/                       photographs of real things to draw from, with licences
-plans/drafts/                     untested beginnings. Nothing in the game uses them
 ```
 
 Dependencies point one way: **lib → places → layout → drawing → world → main**.
@@ -121,7 +120,7 @@ the owner to another site.
 ## Pull requests
 
 - One story, one pull request, from a branch. The story and its acceptance criteria are in `plans/`. In the same pull request, tick it there, update the table in `plans/README.md`, and change `README.md` if the player can do something new.
-- A new idea starts as a story in a plan, with criteria that can be checked, before any code.
+- A new idea starts as a story in a plan, with criteria that can be checked, before any code. Plans are words only; no code is kept in `plans/`.
 - Everything ends up on `main`, the default branch. Leave nothing finished sitting on another branch.
 - Merge only when `npm test`, `npm run build` and `npm run check` all pass. Merging to `main` publishes the site.
 - Write for a reader who is not a programmer: short, plain, what changed for the player first.

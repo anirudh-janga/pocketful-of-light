@@ -89,7 +89,7 @@ trains pass them inside a long tunnel.
 
 ## What this changes in the other plans
 
-- It comes **before** Lanternfall and Highcrown, so that their lines are laid the new way the first time. The Lanternfall draft has a ring and needs a new line.
+- It comes **before** Lanternfall and Highcrown, so that their lines are laid the new way the first time.
 - **Round the island** (Island 12) becomes a ride on the Moonlight Sleeper.
 - Some journal moments need a certain train in a certain place, such as the Mountain Goods beside Edelbrook's lake or the railcar at the tea gardens. Either the routes allow them or the moments move. The existing check that every moment can happen must still pass.
 - `ISLAND.md` says a place needs a tunnel and its own ring. That holds until story 2 is merged.

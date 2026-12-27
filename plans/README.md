@@ -9,11 +9,11 @@ Start here, then open the plan you need.
 | [RAILWAY.md](RAILWAY.md) | One network: trains that travel between towns instead of circling in each | Planned, not started |
 | [TRACK.md](TRACK.md) | Rails, sleepers and stones, worth looking at from close by | Planned, not started |
 | [ISLAND.md](ISLAND.md) | The nine places, the map, the journeys between them | 9 of 13 stories built; 7 of 9 places open |
+| [LANTERNFALL.md](LANTERNFALL.md) | The gorge town of lanterns, still to be built | Planned, not started |
 | [TRAINS.md](TRAINS.md) | The five trains, outside | Finished |
 | [INTERIORS.md](INTERIORS.md) | The five trains, inside | Finished |
 | [VALLEY.md](VALLEY.md) | The first valley, and the look of everything | Finished |
 | [references/](../references/README.md) | Photographs of real things to draw from, with their licences | Track, wildlife, interiors, trains |
-| [drafts/](drafts/) | Untested beginnings, kept so they are not lost | Lanternfall |
 
 "Built" means coded, checked and ticked in its plan. It reaches players when its
 pull request is merged to `main`.
@@ -25,7 +25,7 @@ pull request is merged to `main`.
 3. **Wildlife, close up** (Photographer 4)
 4. **The camera** (Photographer 5)
 5. **Homes and lanes, close up** (Photographer 6)
-6. **Lanternfall** (Island 7)
+6. **Lanternfall** (Lanternfall 1 to 4)
 7. **Highcrown** (Island 9)
 8. **Round the island** (Island 12)
 9. **Opening day** (Island 13), which also finishes Photographer 7
