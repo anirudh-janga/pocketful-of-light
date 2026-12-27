@@ -6,7 +6,7 @@ export function edge(x, z) {
   const north = z + 37 + (noise(x / 17 + 4, 2) - 0.5) * 13 - 10 * ss(48, 86, x) , west = x + 50 + 46 * ss(20, 66, z) + (noise(3, z / 15 + 8) - 0.5) * 8, lagoon = (Math.hypot((x + 10) / 27, (z + 2) / 15) - 1) * 15, gut = Math.max(Math.abs(x + 28 + z * 0.1) - 5, z + 6);
   return Math.min(north, west, lagoon, gut) + (fbm(x / 7 + 9, z / 7) - 0.47) * 3.4;
 }
-export const lakes = [[30, -29, 2.6, 1.7], [37, -24, 1.9, 1.5], [22, -25, 1.8, 1.3], [44, -31, 2.2, 1.5], [6, -27, 2, 1.4]].map(([x, z, rx, rz]) => ({ x, z, rx, rz, y: 0.75, lively: true, calm: 0.05 }));
+export const lakes = [[30, -29, 2.6, 1.7], [37, -24, 1.9, 1.5], [22, -25, 1.8, 1.3], [44, -31, 2.2, 1.5]].map(([x, z, rx, rz]) => ({ x, z, rx, rz, y: 0.75, lively: true, calm: 0.05 }));
 const pools = stillWaters(lakes);
 export const rail = [[-60, 3.6, -2], [-61, 3.7, 18], [-55, 4.2, 40], [-36, 5, 53], [-10, 5.6, 57], [18, 5.8, 56], [44, 5.6, 51], [65, 5.2, 36], [74, 4.9, 14], [74, 4.5, -8], [65, 4.1, -28], [46, 3.7, -42], [20, 3.5, -49], [-10, 3.5, -50], [-38, 3.5, -43], [-55, 3.5, -24]];
 export function base(x, z) {

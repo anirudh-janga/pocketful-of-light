@@ -22,6 +22,16 @@ export const quietAt = stillWaters(QUIET), quietEdge = (x, z) => quietAt(x, z).e
 const dark = stillWaters(QUIET.filter((q) => !q.lively));
 export const darkEdge = (x, z) => dark(x, z).e;
 
+// standing water nearest to a spot: how far inside it (below 0 is inside), and its level
+export const standing = (x, z) => { let e = lakeEdge(x, z), y = 0; const t = tarnEdge(x, z), q = quietAt(x, z); if (TARN && t < e) { e = t; y = TARN.y; } if (QUIET.length && q.e < e) { e = q.e; y = q.y; } return { e, y }; };
+export const SHORE = 0.8; // a lake's sheet of water ends this far past its edge, out of sight under the bank
+export { tarnEdge };
+// a stream that stops at the shore is led on into the lake, so no bar of land is left across its mouth
+for (const r of RUNS) for (const end of [true, false]) {
+  const P = r.path, last = end ? P[P.length - 1] : P[0]; let { x, z } = last, s = standing(x, z); if (s.e > 5 || s.e < -2 || Math.abs(s.y - last.y) > 0.8) continue;
+  for (let k = 0; k < 30 && s.e > -2; k++) { const gx = standing(x + 0.4, z).e - standing(x - 0.4, z).e, gz = standing(x, z + 0.4).e - standing(x, z - 0.4).e, l = Math.hypot(gx, gz) || 1; x -= (gx / l) * 0.35; z -= (gz / l) * 0.35; s = standing(x, z); P[end ? 'push' : 'unshift']({ x, z, y: last.y }); }
+}
+
 // ---- the railway: a ring round the place
 export const rail = new THREE.CatmullRomCurve3(isle.rail.map((p) => new THREE.Vector3(...p)), true, 'centripetal'); rail.arcLengthDivisions = 1200;
 export const RAIL_LENGTH = rail.getLength(), RAILS = rail.getSpacedPoints(1600); RAILS.pop();
@@ -42,7 +52,7 @@ for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++) { const x = X0 + i *
 // level ground for anything built: x, z, radius, height (or the ground's own)
 export const pads = [];
 export function pad(x, z, R, y = hAt(x, z), soft = 4) { pads.push([x, z, R, y]); stamp(x, z, R + soft, (k, d) => { H[k] = mix(H[k], y, (1 - ss(R, R + soft, d)) * ss(0.4, 1.3, dWater[k])); }); return y; }
-for (const r of RUNS) { const best = new Map(), w = r.w; for (const p of r.path) stamp(p.x, p.z, w + 6, (k, d) => { const b = best.get(k); if (!b || d < b[0]) best.set(k, [d, p.y]); }); for (const [k, [d, y]] of best) { H[k] = d < w + 0.4 ? mix(y - 0.75, y + 0.22, ss(w * 0.55, w + 0.4, d)) : mix(y + 0.22, H[k], ss(w + 0.4, w + 6, d)); dWater[k] = Math.min(dWater[k], Math.max(0, d - w)); } }
+for (const r of RUNS) { const best = new Map(), w = r.w; for (const p of r.path) stamp(p.x, p.z, w + 6, (k, d) => { const b = best.get(k); if (!b || d < b[0]) best.set(k, [d, p.y]); }); for (const [k, [d, y]] of best) { const bed = H[k], s = standing(X0 + (k % (NX + 1)) * DX, Z0 + Math.floor(k / (NX + 1)) * DZ); H[k] = d < w + 0.4 ? mix(y - 0.75, y + 0.22, ss(w * 0.55, w + 0.4, d)) : mix(y + 0.22, H[k], ss(w + 0.4, w + 6, d)); if (s.e < 1) H[k] = mix(H[k], Math.min(H[k], bed), ss(1, -0.4, s.e)); dWater[k] = Math.min(dWater[k], Math.max(0, d - w)); } }
 // the bed of the railway: cuttings and banks, but bridges over anything deep
 export const TUNNEL = [];
 { const best = new Map(); RAILS.forEach((p, i) => { p.deep = hAt(p.x, p.z) - p.y; p.i = i; }); let a = -1, b = -1; RAILS.forEach((p, i) => { if (p.deep > 3.6 && isle.under(p)) { if (a < 0) a = i; b = i; } }); TUNNEL.push(a, b);
