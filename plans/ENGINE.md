@@ -160,4 +160,5 @@ Stories 1 to 3 are the engine. Nothing else moves over until the farmhouse is ri
 
 - **The modelled fox** (story 5 in [CODE.md](CODE.md)). That trial was for a model made by hand in a 3D tool. This direction makes shapes from rules, so the
   trial is on hold, and story 4 here takes its place unless the owner says otherwise.
-- **State apart from behaviour**, as pure functions, for how things act. Talked about and recommended, not yet agreed.
+
+How the engine fits with the map, the state and behaviour is in [ARCHITECTURE.md](../ARCHITECTURE.md).

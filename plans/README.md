@@ -31,16 +31,17 @@ pull request is merged to `main`.
 3. **Small things, worth a close look** (Details 1 to 7), made as recipes. The rest of Engine 5 to 7 goes along with whatever is being drawn
 4. **Mouse and keyboard** (Desktop 1)
 5. **The track, close up** (Track 1 to 3)
-6. **One railway across the island** (Railway 1 to 6)
-7. **A room in every carriage** (Carriages 1 to 7)
-8. **A large screen, and quality for strong computers** (Desktop 2 and 3, Engine 8)
-9. **Wildlife, close up** (Photographer 4)
-10. **The camera** (Photographer 5)
-11. **Homes and lanes, close up** (Photographer 6)
-12. **Lanternfall** (Lanternfall 1 to 4)
-13. **Highcrown** (Island 9)
-14. **Round the island** (Island 12)
-15. **Every main browser** (Desktop 4) and **Opening day** (Island 13), which also finishes Photographer 7
+6. **One map for the whole island** (steps 3 to 5 in [ARCHITECTURE.md](../ARCHITECTURE.md)). Needs a plan of its own first
+7. **One railway across the island** (Railway 1 to 6)
+8. **A room in every carriage** (Carriages 1 to 7)
+9. **A large screen, and quality for strong computers** (Desktop 2 and 3, Engine 8)
+10. **Wildlife, close up** (Photographer 4)
+11. **The camera** (Photographer 5)
+12. **Homes and lanes, close up** (Photographer 6)
+13. **Lanternfall** (Lanternfall 1 to 4)
+14. **Highcrown** (Island 9)
+15. **Round the island** (Island 12)
+16. **Every main browser** (Desktop 4) and **Opening day** (Island 13), which also finishes Photographer 7
 
 The rest of the move to TypeScript, and splitting large files (Code 3 and 4), happens
 along the way: a file is moved or split just before it gets real work.
@@ -58,6 +59,8 @@ These come from the owner's own words. Do not undo one without asking.
 | It is an open world: a photographer explores the island and takes pictures from all kinds of places | The heart of the game |
 | The island and its towns are fictional, but based in reality | Everything in it is inspired by real things |
 | It is a work in progress and says so at the top of the README | It will go on being improved |
+| One island you can walk right across. The map is a description, the state is what is happening now, and the two are kept apart | An open world. See [ARCHITECTURE.md](../ARCHITECTURE.md) |
+| Behaviour is pure functions with the state kept separately, not subclasses | Easy to test, replay and show in the catalogue |
 | Details come from procedural generation. Rough far away, finer as the frame gets closer, blended so the player never notices | Real detail at arm's length, without a stutter |
 | You are a photographer in first person. Get down at any station, ride any train or boat, walk anywhere on the island | The point of the game is to enjoy the ride and take pictures |
 | Trains travel between towns on different routes, and you take a particular train to reach a town | Today every place has the same loop, with all five trains on it |
