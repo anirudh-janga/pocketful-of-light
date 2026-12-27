@@ -5,6 +5,7 @@ import * as land from './land.js';
 import * as blooms from './flowers.js';
 import * as village from './village.js';
 import * as tea from './tea.js';
+import * as boats from './boats.js';
 import * as woods from './woods.js';
 import * as track from './track.js';
 import { Rider, WAYS } from './camera.js';
@@ -14,7 +15,7 @@ let world, painter, renderer, cam, rider;
 const at = new THREE.Vector3(), way = new THREE.Vector3();
 function boot() {
   renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' }); renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.setPixelRatio(1); document.body.prepend(renderer.domElement);
-  cam = new THREE.PerspectiveCamera(46, 1.5, 0.12, 1600); world = buildWorld(); rider = new Rider(cam); rider.block = (x, z, y = 0) => village.HOMES.some((h) => Math.hypot(h.x - x, h.z - z) < h.r + 0.8 && y < h.y + 3.6); rider.cut = () => blink(); world.trains.skip(9); painter = new Painter(renderer); addEventListener('resize', size); size(); controls(); bar(); $('wait').remove(); document.body.classList.add('ready');
+  cam = new THREE.PerspectiveCamera(46, 1.5, 0.12, 1600); world = buildWorld(renderer); rider = new Rider(cam); rider.block = (x, z, y = 0) => village.HOMES.some((h) => Math.hypot(h.x - x, h.z - z) < h.r + 0.8 && y < h.y + 3.6); rider.cut = () => blink(); world.trains.skip(9); painter = new Painter(renderer); addEventListener('resize', size); size(); controls(); bar(); $('wait').remove(); document.body.classList.add('ready');
 }
 function size() { const a = innerWidth / innerHeight, h = Math.round(Math.min(st.h, innerHeight * devicePixelRatio)); renderer.setSize(Math.round(h * a), h, false); cam.aspect = a; }
 const ride = () => world.trains.list[st.train];
@@ -36,7 +37,7 @@ let last = performance.now(), slow = 0;
 function frame(now) {
   requestAnimationFrame(frame); const real = (now - last) / 1000, dt = Math.min(0.05, real); last = now; if (document.hidden) return;
   // keep it smooth: a slightly smaller canvas, then less grass, if the device falls behind
-  slow = real > 0.045 ? slow + 1 : Math.max(0, slow - 0.5); if (slow > 25 && (world.meadow.density > 0.4 || st.h > 760)) { if (st.h <= 1100 && world.meadow.density > 0.4) world.meadow.thin(world.meadow.density * 0.7); else st.h = Math.round(st.h * 0.85); slow = 0; size(); }
+  slow = real > 0.045 ? slow + 1 : Math.max(0, slow - 0.5); if (slow > 25 && (world.meadow.density > 0.4 || st.h > 760)) { if (st.h <= 1100 && world.meadow.density > 0.4) { world.meadow.thin(world.meadow.density * 0.7); world.lazy = 2; world.mirror.H = 384; } else st.h = Math.round(st.h * 0.85); slow = 0; size(); }
   world.update(dt); aim(dt); paint();
 }
-setTimeout(() => { try { boot(); if (!still) requestAnimationFrame(frame); globalThis.lab = { land, tea, village, blooms, woods, track, st, world, rider, follow, choose, paint, aim, look, cam, renderer, painter, WAYS }; } catch (e) { console.error(e); ($('wait') || document.body).textContent = 'This device could not open the valley: ' + e.message; } }, 30);
+setTimeout(() => { try { boot(); if (!still) requestAnimationFrame(frame); globalThis.lab = { land, boats, tea, village, blooms, woods, track, st, world, rider, follow, choose, paint, aim, look, cam, renderer, painter, WAYS }; } catch (e) { console.error(e); ($('wait') || document.body).textContent = 'This device could not open the valley: ' + e.message; } }, 30);

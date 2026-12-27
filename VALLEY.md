@@ -100,10 +100,10 @@ unlike anywhere else in the valley.*
 *As a player, I want boats on living water, so that the lake is worth sitting
 beside.*
 
-- [ ] Sailing boats and a small steamer cross the lake without touching land.
-- [ ] Rowing boats rock at a wooden jetty.
-- [ ] The lake reflects the mountains and the colours of the sky.
-- [ ] Foam at the waterfall, ripples at the shore, movement in the streams.
+- [x] Sailing boats and a small steamer cross the lake without touching land.
+- [x] Rowing boats rock at a wooden jetty.
+- [x] The lake reflects the mountains and the colours of the sky.
+- [x] Foam at the waterfall, ripples at the shore, movement in the streams.
 
 ## 9. Sunrise to starlight
 *As a player, I want real sunrises and sunsets, so that waiting for the light
