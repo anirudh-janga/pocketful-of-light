@@ -82,11 +82,11 @@ as lovely as wide ones.*
 *As a player, I want beautiful cozy homes on the hillside, so that the valley
 feels lived in and warm.*
 
-- [ ] At least six designs, among them a flower-balcony chalet, a thatched
+- [x] At least six designs, among them a flower-balcony chalet, a thatched
       cottage, a timbered house, a water mill, a farm with a barn and a chapel.
-- [ ] At least 25 buildings, most of them on the slopes, joined by paths.
-- [ ] Every home stands level on the ground, with no floating corners.
-- [ ] Gardens, fences, smoke from chimneys, and windows that glow after dark.
+- [x] At least 25 buildings, most of them on the slopes, joined by paths.
+- [x] Every home stands level on the ground, with no floating corners.
+- [x] Gardens, fences, smoke from chimneys, and windows that glow after dark.
 
 ## 7. Tea gardens
 *As a player, I want terraced tea gardens, so that there is a calm green place

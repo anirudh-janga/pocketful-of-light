@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { buildVehicle } from './vehicles.js';
 import { railAt, inTunnel, LOOP } from './track.js';
+import { STATION } from './village.js';
 import { Cards } from './cards.js';
 import { dice, clamp } from './util.js';
 const { rnd, rr } = dice(17);
@@ -11,7 +12,6 @@ export const TRAINS = [
   { id: 'railcar', name: 'Tea Garden Railcar', kind: 'passenger', livery: 'teal', cars: ['railcar', 'railcarTrailer'], speed: 3.5 },
 ];
 const GAP = 0.2, SAFE = 16;
-export const STATION = 32; // how far round the line the village station is
 export function buildTrains(scene) {
   const smoke = new Cards(2, true, 420); scene.add(smoke.build()); const puffs = [], a = new THREE.Vector3(), b = new THREE.Vector3();
   const list = TRAINS.map((T, k) => { const cars = T.cars.map((id) => { const v = buildVehicle(id, T.livery); scene.add(v.group); return v; }), length = cars.reduce((l, v) => l + v.spec.length + GAP, 0); return { ...T, cars, length, s: 60 + (k * LOOP) / TRAINS.length, v: T.speed, wait: 0, due: 0, run: 0, head: new THREE.Vector3(), mid: new THREE.Vector3() }; });

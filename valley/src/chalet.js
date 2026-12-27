@@ -47,7 +47,7 @@ export function chalet(S, base, { w = 2.6, d = 3, h1 = 0.95, h2 = 0.85, hero = f
   if (hero) { // firewood, a bench, and a climbing rose
     for (let r = 0; r < 4; r++) for (let k = 0; k < 11 - r; k++) put(CYL, k % 3 ? '#c99a62' : '#b98650', T(w / 2 + 0.2, 0.07 + r * 0.115, (k - 5 + r / 2) * 0.12 - d * 0.02, 0, 0, Math.PI / 2, 0.06, 0.34, 0.06));
     box('#a9713f', -w * 0.3, 0.2, f + 0.3, 0.72, 0.05, 0.24); box('#a9713f', -w * 0.3, 0.38, f + 0.2, 0.72, 0.14, 0.04); for (const x of [-0.28, 0.28]) box(beam, -w * 0.3 + x, 0.08, f + 0.3, 0.06, 0.24, 0.2);
-    for (let k = 0; k < 90; k++) { const y = Math.pow(rnd(), 0.8) * (H * 0.95), sp = 0.1 + y * 0.16; ivy.push([V(w / 2 - 0.16 - Math.abs(rr(-sp, sp)), y, f + 0.09).applyMatrix4(base), V(0, 0.3, 1).transformDirection(base), rnd() < 0.22]); }
+    for (let k = 0; k < 90; k++) { const y = Math.pow(rnd(), 0.8) * (H * 0.95), sp = 0.1 + y * 0.16; ivy.push([V(w / 2 - 0.16 - Math.abs(rr(-sp, sp)), y, f + 0.09).applyMatrix4(base), V(0, 0.3, 1).transformDirection(base), rnd() < 0.22, '#e4506a']); }
   }
 }
 export function pickets(S, pts, hAt, gap) {

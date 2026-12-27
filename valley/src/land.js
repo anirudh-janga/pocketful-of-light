@@ -44,7 +44,7 @@ export function base(x, z) {
 // ---- baked grids: height, and how far each spot is from water, path, rail and buildings
 export const H = new Float32Array(N), FAR = 8, dRail = new Float32Array(N).fill(FAR), dPath = new Float32Array(N).fill(FAR), dHome = new Float32Array(N).fill(FAR), dWater = new Float32Array(N).fill(FAR);
 const at = (i, j) => j * (NX + 1) + i;
-function stamp(x, z, R, f) { const i0 = Math.max(0, Math.ceil((x - R - X0) / DX)), i1 = Math.min(NX, Math.floor((x + R - X0) / DX)), j0 = Math.max(0, Math.ceil((z - R - Z0) / DZ)), j1 = Math.min(NZ, Math.floor((z + R - Z0) / DZ)); for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const d = Math.hypot(X0 + i * DX - x, Z0 + j * DZ - z); if (d <= R) f(at(i, j), d); } }
+export function stamp(x, z, R, f) { const i0 = Math.max(0, Math.ceil((x - R - X0) / DX)), i1 = Math.min(NX, Math.floor((x + R - X0) / DX)), j0 = Math.max(0, Math.ceil((z - R - Z0) / DZ)), j1 = Math.min(NZ, Math.floor((z + R - Z0) / DZ)); for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const d = Math.hypot(X0 + i * DX - x, Z0 + j * DZ - z); if (d <= R) f(at(i, j), d); } }
 export const field = (A, x, z) => { const u = clamp((x - X0) / DX, 0, NX - 0.001), v = clamp((z - Z0) / DZ, 0, NZ - 0.001), i = u | 0, j = v | 0, a = u - i, b = v - j; return mix(mix(A[at(i, j)], A[at(i + 1, j)], a), mix(A[at(i, j + 1)], A[at(i + 1, j + 1)], a), b); };
 // exactly the height of the drawn triangles
 export const hAt = (x, z) => { const u = clamp((x - X0) / DX, 0, NX - 0.001), v = clamp((z - Z0) / DZ, 0, NZ - 0.001), i = u | 0, j = v | 0, a = u - i, b = v - j, p = H[at(i, j)], q = H[at(i + 1, j)], r = H[at(i, j + 1)], s = H[at(i + 1, j + 1)]; return a + b < 1 ? p + (q - p) * a + (r - p) * b : s + (r - s) * (1 - a) + (q - s) * (1 - b); };
@@ -53,7 +53,7 @@ export const slope = (x, z, d = 0.6) => Math.hypot(hAt(x + d, z) - hAt(x - d, z)
 for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++) { const x = X0 + i * DX, z = Z0 + j * DZ, k = at(i, j); H[k] = base(x, z); const e = tarnEdge(x, z); if (e < 6) H[k] = e < 0 ? TARN.y - 0.3 - 2.2 * ss(0, -7, e) : mix(TARN.y + 0.18, H[k], ss(0, 6, e)); dWater[k] = Math.min(FAR, Math.max(0, Math.min(lakeEdge(x, z), e))); }
 // level ground for anything built: x, z, radius, height (or the ground's own)
 export const pads = [];
-export function pad(x, z, R, y = hAt(x, z), soft = 4) { pads.push([x, z, R, y]); stamp(x, z, R + soft, (k, d) => { H[k] = mix(y, H[k], ss(R, R + soft, d)); }); return y; }
+export function pad(x, z, R, y = hAt(x, z), soft = 4) { pads.push([x, z, R, y]); stamp(x, z, R + soft, (k, d) => { H[k] = mix(H[k], y, (1 - ss(R, R + soft, d)) * ss(0.4, 1.3, dWater[k])); }); return y; }
 for (const r of RUNS) { const best = new Map(), w = r.w; for (const p of r.path) stamp(p.x, p.z, w + 6, (k, d) => { const b = best.get(k); if (!b || d < b[0]) best.set(k, [d, p.y]); }); for (const [k, [d, y]] of best) { H[k] = d < w + 0.4 ? mix(y - 0.75, y + 0.22, ss(w * 0.55, w + 0.4, d)) : mix(y + 0.22, H[k], ss(w + 0.4, w + 6, d)); dWater[k] = Math.min(dWater[k], Math.max(0, d - w)); } }
 // the bed of the railway: cuttings and banks, but bridges over anything deep
 export const TUNNEL = [];
@@ -91,6 +91,9 @@ export function footing(x, z) { if (x < X0 + 6 || x > X0 + W - 6 || z < Z0 + 6 |
 // free ground for planting and building
 export const open = (x, z, r = 0) => field(dWater, x, z) > 0.5 + r && field(dPath, x, z) > 0.55 + r && field(dRail, x, z) > 1.5 + r && field(dHome, x, z) > 0.2 + r && !solids.some(([a, b, q]) => Math.hypot(a - x, b - z) < q + r);
 export const home = (x, z, R) => stamp(x, z, R + 7.9, (k, d) => { dHome[k] = Math.min(dHome[k], Math.max(0, d - R)); });
+
+// a trodden way from somewhere to somewhere
+export const trail = (ax, az, bx, bz) => { const n = Math.ceil(Math.hypot(bx - ax, bz - az) / 0.35); for (let k = 0; k <= n; k++) stamp(mix(ax, bx, k / n), mix(az, bz, k / n), 7.9, (q, d) => { dPath[q] = Math.min(dPath[q], d + 0.12); }); };
 
 // ---- where to go
 export const PLACES = [
