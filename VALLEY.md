@@ -109,11 +109,11 @@ beside.*
 *As a player, I want real sunrises and sunsets, so that waiting for the light
 becomes part of the game.*
 
-- [ ] The day moves smoothly through dawn, sunrise, day, sunset, dusk and night,
+- [x] The day moves smoothly through dawn, sunrise, day, sunset, dusk and night,
       with no jumps in light or colour.
-- [ ] Sunrise and sunset look different from each other, and light the snow.
-- [ ] Mist lies in the valley at dawn. Stars and a moon come out at night.
-- [ ] I can let time pass, hold it still, or go straight to a moment.
+- [x] Sunrise and sunset look different from each other, and light the snow.
+- [x] Mist lies in the valley at dawn. Stars and a moon come out at night.
+- [x] I can let time pass, hold it still, or go straight to a moment.
 
 ## 10. An ecosystem of animals
 *As a player, I want small animals living all over the valley, so that I spot
