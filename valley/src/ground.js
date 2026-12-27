@@ -20,7 +20,7 @@ export function landCol(x, y, z, ny, c, water = FAR) {
   const high = ss(30, 46, y + noise(x / 6, z / 6) * 12), steep = Math.max(ss(0.5, 0.38, ny), high * 0.9), s = noise(x / 5, y * 1.4 + fbm(x / 6, z / 6, 3) * 3);
   t1.copy(ROCK[0]).multiplyScalar(0.76 + s * 0.38).lerp(ROCK[1], ss(0.4, 0.6, noise(x / 2, y * 1.2)) * 0.8).lerp(SLATE[s > 0.5 ? 1 : 0], high * 0.7); c.lerp(t1, steep);
   if (water < 1.4) c.lerp(SAND, ss(1.1, 0.1, water + (noise(x * 1.3, z * 1.3) - 0.5) * 0.7));
-  surface(x, z, y, c); return c.lerp(SNOW, snowAt(x, y, z, ny));
+  surface(x, z, y, c); return c.lerp(SNOW, snowAt(x, y, z, ny) * (isle.thaw ? 1 - isle.thaw(x, z) : 1));
 }
 export function buildGround() {
   const n = (NX + 1) * (NZ + 1), pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), col = new Float32Array(n * 3), tc = new Uint8Array(n * 4), tm = new Uint8Array(n * 4), c = new THREE.Color(), s = new THREE.Color();
