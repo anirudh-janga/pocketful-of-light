@@ -19,6 +19,12 @@ for (const r of RUNS) {
 export const lakeEdge = (x, z) => (Math.hypot((x - 5) / 50, (z - 22) / 28) - 1 + (fbm(x / 25 + 4, z / 25 + 1) - 0.47) * 0.95) * 34; // below 0 is lake
 const tarnEdge = (x, z) => (Math.hypot((x - TARN.x) / TARN.rx, (z - TARN.z) / TARN.rz) - 1 + (fbm(x / 6, z / 6) - 0.47) * 0.3) * 10;
 
+// two quiet lakes beside the line: no boats, no homes, no lamps. At night only the moon finds them
+export const QUIET = [{ x: 22, z: -55, rx: 15, rz: 9.5, y: 8.1 }, { x: -76, z: -25, rx: 10.5, rz: 11.5, y: 7.1 }];
+const qEdge = (q, x, z) => (Math.hypot((x - q.x) / q.rx, (z - q.z) / q.rz) - 1 + (fbm(x / 9 + 31, z / 9) - 0.47) * 0.45) * 10;
+export const quietAt = (x, z) => { let e = 1e9, l = QUIET[0]; for (const q of QUIET) { const d = Math.abs(x - q.x) > 60 || Math.abs(z - q.z) > 60 ? 99 : qEdge(q, x, z); if (d < e) { e = d; l = q; } } return { e, y: l.y }; };
+export const quietEdge = (x, z) => quietAt(x, z).e;
+
 // ---- the railway: a ring round the valley
 const RP = [[-64, 7.4, 8], [-62, 6.8, 30], [-52, 5.6, 52], [-20, 4.7, 66], [20, 4.7, 69], [56, 5.3, 62], [76, 6.1, 44], [82, 7, 18], [72, 8, -10], [46, 8.9, -30], [14, 9.3, -40], [-18, 9.3, -42], [-46, 8.7, -32], [-60, 7.9, -12]];
 export const rail = new THREE.CatmullRomCurve3(RP.map((p) => new THREE.Vector3(...p)), true, 'centripetal'); rail.arcLengthDivisions = 1200;
@@ -36,6 +42,8 @@ export function base(x, z) {
   { const b = Math.hypot((x - 100) / 38, (z - 19 + (x - 90) * 0.15) / (17 + noise(x / 8, z / 8) * 4)); h += 19 * ss(1, 0.35, b); } // the hill the tunnel goes through
   { const u = (x - 78) * 0.6 + (z + 70) * -0.8, v = Math.abs((x - 78) * 0.8 + (z + 70) * 0.6), k = ss(46, 24, Math.hypot(u, v)); h = mix(h, 11 + u * 0.16 + (fbm(x / 9, z / 9) - 0.47) * 3 + 12.5 * ss(-0.9, 0.9, u + (noise(x / 3, z / 3) - 0.5) * 1.6), k); } // the cliff
   { const k = ss(26, 12, tarnEdge(x, z) + 2); h = mix(h, TARN.y + 0.9 + ss(2, 20, tarnEdge(x, z)) * 4, k * 0.95); }
+  { const q = QUIET[0], e = Math.hypot((x - q.x) / q.rx, (z - q.z) / q.rz) * 10 - 10, w = ss(95, 55, e) * ss(q.z + 6, q.z - 8, z) * ss(52, 36, x); if (w > 0) h = mix(h, Math.min(h, q.y + 1.6 + Math.max(0, e) * 0.13 + (fbm(x / 11, z / 11) - 0.45) * 2.4), w); } // open sky to the north, for the moon
+  { const q = quietAt(x, z); if (q.e < 17) h = mix(h, q.y + 0.7 + ss(1.5, 16, q.e) * 3.4, ss(17, 7, q.e) * 0.96); }
   // the great ring of mountains, a little lower where the sun rises and sets
   const r = Math.hypot(x / 150, z / 125), m = ss(0.86, 2.5, r), gap = 1 - 0.42 * Math.exp(-((z + 10) ** 2) / 5200) * ss(120, 200, Math.abs(x));
   return m > 0 ? h * (1 - m * 0.5) + m * gap * (42 + 122 * ridge(x, z)) : h;
@@ -50,7 +58,7 @@ export const field = (A, x, z) => { const u = clamp((x - X0) / DX, 0, NX - 0.001
 export const hAt = (x, z) => { const u = clamp((x - X0) / DX, 0, NX - 0.001), v = clamp((z - Z0) / DZ, 0, NZ - 0.001), i = u | 0, j = v | 0, a = u - i, b = v - j, p = H[at(i, j)], q = H[at(i + 1, j)], r = H[at(i, j + 1)], s = H[at(i + 1, j + 1)]; return a + b < 1 ? p + (q - p) * a + (r - p) * b : s + (r - s) * (1 - a) + (q - s) * (1 - b); };
 export const slope = (x, z, d = 0.6) => Math.hypot(hAt(x + d, z) - hAt(x - d, z), hAt(x, z + d) - hAt(x, z - d)) / (2 * d);
 
-for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++) { const x = X0 + i * DX, z = Z0 + j * DZ, k = at(i, j); H[k] = base(x, z); const e = tarnEdge(x, z); if (e < 6) H[k] = e < 0 ? TARN.y - 0.3 - 2.2 * ss(0, -7, e) : mix(TARN.y + 0.18, H[k], ss(0, 6, e)); dWater[k] = Math.min(FAR, Math.max(0, Math.min(lakeEdge(x, z), e))); }
+for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++) { const x = X0 + i * DX, z = Z0 + j * DZ, k = at(i, j); H[k] = base(x, z); const e = tarnEdge(x, z); if (e < 6) H[k] = e < 0 ? TARN.y - 0.3 - 2.2 * ss(0, -7, e) : mix(TARN.y + 0.18, H[k], ss(0, 6, e)); const q = quietAt(x, z); if (q.e < 5) H[k] = q.e < 0 ? q.y - 0.01 - 0.3 * ss(0, -1.2, q.e) - 2 * ss(-0.5, -5, q.e) : mix(q.y - 0.04, H[k], ss(-0.6, 4.4, q.e)); dWater[k] = Math.min(FAR, Math.max(0, Math.min(lakeEdge(x, z), e, q.e))); }
 // level ground for anything built: x, z, radius, height (or the ground's own)
 export const pads = [];
 export function pad(x, z, R, y = hAt(x, z), soft = 4) { pads.push([x, z, R, y]); stamp(x, z, R + soft, (k, d) => { H[k] = mix(H[k], y, (1 - ss(R, R + soft, d)) * ss(0.4, 1.3, dWater[k])); }); return y; }
@@ -85,7 +93,7 @@ for (const p of PATHS) {
 export const solids = [], decks = [];
 for (const b of bridges) decks.push({ ...b, w: 0.62 });
 export function deckAt(x, z) { let y = -99; for (const d of decks) { const ax = d.b[0] - d.a[0], az = d.b[2] - d.a[2], L2 = ax * ax + az * az, t = ((x - d.a[0]) * ax + (z - d.a[2]) * az) / L2; if (t < -0.02 || t > 1.02) continue; if (Math.abs((x - d.a[0]) * az - (z - d.a[2]) * ax) / Math.sqrt(L2) > d.w) continue; y = Math.max(y, mix(d.a[1], d.b[1], t) + Math.sin(clamp(t) * Math.PI) * d.rise + 0.12); } return y; }
-export const waterAt = (x, z) => { if (lakeEdge(x, z) < 1) return 0; if (tarnEdge(x, z) < 0.5) return TARN.y; let d = 1.5, y = -99; for (const r of RUNS) for (let i = 0; i < r.path.length; i += 2) { const p = r.path[i], q = Math.hypot(p.x - x, p.z - z) - r.w; if (q < d) { d = q; y = p.y; } } return y; };
+export const waterAt = (x, z) => { if (lakeEdge(x, z) < 1) return 0; if (tarnEdge(x, z) < 0.5) return TARN.y; { const q = quietAt(x, z); if (q.e < 0.5) return q.y; } let d = 1.5, y = -99; for (const r of RUNS) for (let i = 0; i < r.path.length; i += 2) { const p = r.path[i], q = Math.hypot(p.x - x, p.z - z) - r.w; if (q < d) { d = q; y = p.y; } } return y; };
 // can you stand here? (shallows are fine)
 export function footing(x, z) { if (x < X0 + 6 || x > X0 + W - 6 || z < Z0 + 6 || z > Z0 + D - 6) return null; const g = hAt(x, z), k = deckAt(x, z); if (k > g - 0.3) return k; if (field(dWater, x, z) < 0.6) { const w = waterAt(x, z); if (g < w - 0.28) return null; } return g; }
 // free ground for planting and building
@@ -103,6 +111,8 @@ export const PLACES = [
   { id: 'river', name: 'River meadows', at: [-22, -74], look: [-46, -112], pitch: 0.06 },
   { id: 'village', name: 'Hillside village', at: [-49, 41], look: [-86, 34], pitch: 0.17 },
   { id: 'tarn', name: 'The high tarn', at: [-97, 13.5], look: [-130, 0], pitch: 0.1 },
+  { id: 'moonwater', name: 'Moonwater', at: [22, -44], look: [22, -62], pitch: 0.05 },
+  { id: 'stillmere', name: 'Stillmere', at: [-63, -23], look: [-84, -26], pitch: 0.05 },
   { id: 'tea', name: 'Tea gardens', at: [58, 47], look: [73, 74], pitch: 0.14 },
   { id: 'south', name: 'South shore', at: [17, 55], look: [-4, -40], pitch: 0.05 },
 ];

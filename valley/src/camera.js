@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { hAt, field, dWater, lakeEdge, RAILS } from './land.js';
+import { hAt, field, dWater, waterAt, RAILS } from './land.js';
 import { railAt, inTunnel, gapAt, MOUTHS, LOOP } from './track.js';
 import { clamp, ss, mix, hash } from './util.js';
 // The camera looks after itself. You choose how to follow; dragging turns it
@@ -12,7 +12,7 @@ export const WAYS = [
   { id: 'sky', name: 'From above', yaw: 2.5, pitch: 0.52, dist: 34, near: 10, far: 85, lead: 0.5 },
 ];
 const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), eye = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
-const floor = (x, z) => Math.max(hAt(x, z), field(dWater, x, z) < 0.3 ? (lakeEdge(x, z) < 1 ? 0 : -9) : -9);
+const floor = (x, z) => Math.max(hAt(x, z), field(dWater, x, z) < 0.3 ? waterAt(x, z) : -9);
 // While a train is under the hill the camera goes on ahead and waits outside.
 const IN = (MOUTHS[0] / RAILS.length) * LOOP, OUT = (MOUTHS[1] / RAILS.length) * LOOP;
 export const under = (s) => { const q = ((s % LOOP) + LOOP) % LOOP; return q > IN - 5 && q < OUT + 6; };

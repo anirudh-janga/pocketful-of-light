@@ -1,4 +1,4 @@
-import { hAt, slope, field, trail, pad, home, dWater, dRail, dPath, dHome, PATHS, RUNS, lakeEdge, solids } from './land.js';
+import { hAt, slope, field, trail, pad, home, dWater, dRail, dPath, dHome, PATHS, RUNS, lakeEdge, quietEdge, solids } from './land.js';
 import { railAt, gapAt } from './track.js';
 import { dice, hash } from './util.js';
 // Where every building stands. The ground is levelled for each one before
@@ -6,7 +6,7 @@ import { dice, hash } from './util.js';
 export const HOMES = [], { rnd, pick, rr } = dice(53);
 const R = { chalet: 2.0, cottage: 1.9, timber: 1.9, mill: 1.9, farm: 2.4, barn: 2.6, chapel: 2.3, hut: 1.4, station: 1.9, teahouse: 2.5 };
 export const NAMES = { chalet: 'Flower-balcony chalet', cottage: 'Thatched cottage', timber: 'Timbered house', mill: 'Water mill', farm: 'Stone farmhouse', barn: 'Hay barn', chapel: 'Chapel', hut: 'Shepherd hut', station: 'Village station', teahouse: 'Tea house' };
-const fits = (x, z, r, steep = 0.62) => field(dRail, x, z) > Math.min(7.8, r + 4.6) && field(dWater, x, z) > r + 2.4 && field(dHome, x, z) > r + 2.9 && slope(x, z, 1.6) < steep && hAt(x, z) > 1;
+const fits = (x, z, r, steep = 0.62) => field(dRail, x, z) > Math.min(7.8, r + 4.6) && field(dWater, x, z) > r + 2.4 && field(dHome, x, z) > r + 2.9 && slope(x, z, 1.6) < steep && quietEdge(x, z) > 16 && hAt(x, z) > 1;
 export function build(type, x, z, ry, o = {}) { const r = R[type], y = o.flat === false ? hAt(x, z) : pad(x, z, r + 0.5, o.y ?? hAt(x, z), 3); home(x, z, r * 0.86); solids.push([x, z, r + 0.3]); const h = { type, x, z, y, ry, r, ...o }; HOMES.push(h); return h; }
 const nearest = (x, z) => { let b = null; for (const p of PATHS) for (const q of p.line) { const d = Math.hypot(q.x - x, q.z - z); if (!b || d < b.d) b = { d, x: q.x, z: q.z }; } return b; };
 export const front = (h, d = 0, s = 0) => [h.x + Math.sin(h.ry) * d + Math.cos(h.ry) * s, h.z + Math.cos(h.ry) * d - Math.sin(h.ry) * s];
