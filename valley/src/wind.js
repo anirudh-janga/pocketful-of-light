@@ -12,5 +12,5 @@ export function windy(mat, uniforms, attrs, main, frag, gustLine) {
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nvarying vec4 vG; varying vec3 vTint; uniform float uWide; ${GUST} ${PARTED} ${attrs}`).replace('#include <beginnormal_vertex>', `${gustLine} vec3 objectNormal; ${main}`).replace('#include <begin_vertex>', 'vec3 transformed=P;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vG; varying vec3 vTint;').replace('#include <color_fragment>', frag).replace('#include <opaque_fragment>', '#include <opaque_fragment>\n gl_FragColor.a=0.;'); // alpha 0: no pencil line here
   };
-  mat.customProgramCacheKey = () => attrs + main; return mat;
+  mat.customProgramCacheKey = () => attrs + main + gustLine + frag; return mat;
 }

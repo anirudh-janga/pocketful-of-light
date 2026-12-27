@@ -109,6 +109,8 @@ second and must keep working. See [plans/DESKTOP.md](plans/DESKTOP.md).
 - One place is drawn at a time, in a frame that is thrown away on leaving, so its memory comes back.
 - Merge small shapes (`Solid`), use instances for grass, flowers and trees, and split by tiles so what is out of view costs nothing.
 - `main.js` lowers quality step by step if frames are slow. Pictures always get full quality.
+- Detail may depend on how far away a thing is, never on which way you look or how the ground is divided up. When a thing is drawn more simply far off, it must keep its place, shape and colour, and change a little at a time.
+- No random grain fixed to the screen, and no pattern finer than a dot of it: both crawl as you move. In ground colours, fade fine marks with `fine()`.
 - Buttons are at least 44 px for touch, and stay clear of rounded corners.
 
 ## Code style
