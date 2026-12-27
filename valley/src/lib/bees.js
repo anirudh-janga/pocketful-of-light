@@ -1,0 +1,9 @@
+import * as THREE from 'three';
+import { light } from '../light.js';
+import { hash } from '../util.js';
+// Small bees that wander over the flowers by day and go home at night.
+export function bees(scene, spots, each = 3) {
+  const body = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 7, 5), new THREE.MeshLambertMaterial(), spots.length * each * 2), wing = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 6, 3), new THREE.MeshBasicMaterial({ color: '#f4f6ff', transparent: true, opacity: 0.55, depthWrite: false }), spots.length * each), m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), s = new THREE.Vector3(), o = new THREE.Vector3();
+  const A = new THREE.Color('#f2b832'), B = new THREE.Color('#4a3426'); for (let i = 0; i < spots.length * each; i++) { body.setColorAt(i * 2, A); body.setColorAt(i * 2 + 1, B); } for (const g of [body, wing]) { g.frustumCulled = false; scene.add(g); }
+  return (t) => { const on = light.uStar.value < 0.05; body.visible = wing.visible = on; if (!on) return; spots.forEach((c, i) => { for (let k = 0; k < each; k++) { const n = i * each + k, a = t * (0.5 + hash(n, 1) * 0.5) + n * 2.4, r = 0.5 + hash(n, 2) * 1.1; p.set(c.x + Math.cos(a) * r + Math.sin(t * 2.1 + n) * 0.12, c.y + 0.5 + Math.sin(t * 1.7 + n * 1.3) * 0.12, c.z + Math.sin(a * 1.3) * r); e.set(0, -a + 1.57, 0); q.setFromEuler(e); body.setMatrixAt(n * 2, m.compose(p, q, s.set(0.02, 0.02, 0.028))); o.set(0, 0, -0.022).applyQuaternion(q).add(p); body.setMatrixAt(n * 2 + 1, m.compose(o, q, s.set(0.019, 0.019, 0.02))); o.set(0, 0.024, 0).add(p); wing.setMatrixAt(n, m.compose(o, q, s.set(0.045, 0.004 + Math.abs(Math.sin(t * 40 + n)) * 0.012, 0.018))); } }); body.instanceMatrix.needsUpdate = wing.instanceMatrix.needsUpdate = true; };
+}

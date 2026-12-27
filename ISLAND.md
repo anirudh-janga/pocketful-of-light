@@ -56,7 +56,7 @@ passes, and day and night pictures of it have been looked at.
 - [ ] **7. Lanternfall.** The gorge, the bridge station, hundreds of paper lanterns.
 - [ ] **8. Saltwhistle.** Waves on the sand, sea stacks, the pier.
 - [ ] **9. Highcrown.** The castle rock, city walls, lit windows by the hundred.
-- [ ] **10. Lavender End.** Fields in rows, bees, the cypress avenue.
+- [x] **10. Lavender End.** Fields in rows, bees, the cypress avenue.
 - [ ] **11. Coppermill.** Autumn woods, rapids, the great wheel.
   - *Stories 4 to 11 are each done when:* the train passes the landmark, station and homes on every lap; nothing floats, sinks or overlaps the line; the place has five building designs and one animal found nowhere else; it has its own journal page and two special moments.
 - [ ] **12. Round the island.** *I want one long journey.*
