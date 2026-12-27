@@ -67,6 +67,7 @@ every part of Edelbrook. Compare before and after; it should only change on purp
 
 - Test against the **real world**, not only against the code: gradients, curves, heights and widths come from cited sources. One unit is about 3 metres. Record a source beside any figure you add.
 - A bug gets a check that fails first, then the fix.
+- `valley/test/shores.mjs` looks for water in the wrong place: land in a lake, streams shut off or buried, lakes that spill, boats over land. If somebody spots another oddity, teach it there.
 - Never weaken or skip a check to get it to pass.
 - **Look at pictures.** Checks do not see ugliness. Judge by day and by night, at iPad and phone size.
 - Say plainly what was not checked. Sound by ear and speed on a real iPad cannot be checked here.

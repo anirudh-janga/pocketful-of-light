@@ -5,7 +5,7 @@ import { ridge, mound, stillWaters } from '../../lib/landforms.js';
 export const edge = () => 99; // no sea up here
 export const lakes = [{ x: -2, z: 12, rx: 33, rz: 21, y: 1.6, ice: 1, calm: 0.05, lively: true }];
 const wet = stillWaters(lakes);
-export const runs = [{ name: 'melt', w: 1.0, pts: [[92, -112, 22], [84, -92, 17], [66, -76, 13.4], [50, -62, 11.2], [40, -46, 9], [36, -30, 6], [32, -14, 3.6], [27, 0, 1.7], [22, 5, 1.6]] }];
+export const runs = [{ name: 'melt', w: 1.0, pts: [[92, -112, 22], [84, -92, 17], [66, -76, 12], [50, -62, 8.7], [40, -46, 7.2], [36, -30, 5.2], [32, -14, 3.4], [27, 0, 1.7], [22, 5, 1.6]] }];
 export const rail = [[-58, 6.6, 2], [-62, 5.8, 24], [-53, 5.2, 46], [-28, 4.8, 58], [6, 4.8, 61], [36, 5.2, 58], [59, 6.2, 45], [71, 7.4, 24], [70, 8.6, 0], [72, 9.8, -22], [58, 10.7, -42], [32, 11, -52], [6, 10.8, -46], [-20, 10.1, -44], [-43, 9, -36], [-55, 7.6, -18]];
 // the glacier: 1 in the middle of the ice
 export const glacier = (x, z) => ss(26, 6, Math.abs(x - 14 - (z + 80) * 0.2)) * ss(-58, -70, z);

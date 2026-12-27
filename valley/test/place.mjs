@@ -4,6 +4,7 @@ process.env.AT = process.argv[2] || 'edelbrook';
 await import('./browserless.mjs');
 const { isle, HERE } = await import('../src/isles/here.js');
 const L = await import('../src/land.js'), K = await import('../src/track.js'), V = await import('../src/village.js'), W = await import('../src/woods.js'), H = await import('../src/haunts.js'), B = await import('../src/boats.js');
+const { shores } = await import('./shores.mjs');
 const { Solid } = await import('../src/solid.js'), { REAL, METRES } = await import('./standards.mjs'), { Box3 } = await import('three');
 let bad = 0; const check = (name, why) => { if (why) bad++; console.log(why ? 'FAIL' : 'pass', `${HERE}: ${name}`, why ? `(${why})` : ''); };
 const S = Array.from({ length: Math.floor(K.LOOP) }, (_, s) => ({ s, ...K.railAt(s, {}) })), at = (s) => S[(s + S.length) % S.length], f1 = (n) => n.toFixed(1);
@@ -24,5 +25,6 @@ check('the place it says it is', HERE !== process.env.AT && `opened ${HERE}`);
 { const off = W.all.filter((t) => H.railGap(t.x, t.z) < 2 && L.field(L.dRail, t.x, t.z) < 2.2); check('no tree stands on the line', off.length && `${off.length}`); check('there are trees', W.all.length < 40 && `${W.all.length}`); }
 { const kinds = Object.keys(isle.animals || {}), missing = kinds.filter((k) => !isle.animals[k].placed && !H.HAUNTS.some((h) => h.kind === k)); check('its own animals found somewhere to live', missing.length && missing.join(', ')); const wet = H.HAUNTS.filter((h) => !['swan', 'duck'].includes(h.kind) && !isle.animals?.[h.kind]?.wet && L.field(L.dWater, h.x, h.z) < 0.3); check('no land animal stands in water', wet.length && wet.map((h) => h.kind).join()); }
 { let least = 99, name; for (const f of B.FLEET) for (let k = 0; k < 200; k++) { const p = f.way.getPointAt(k / 200), e = Math.min(L.lakeEdge(p.x, p.z), L.quietEdge(p.x, p.z)); if (-e - f.r < least) { least = -e - f.r; name = f.name; } } check('boats keep off the shore', B.FLEET.length && least < 0 && `${name} ${f1(least)}`); let near = 99; for (const f of B.FLEET) for (let k = 0; k < 200; k++) { const p = f.way.getPointAt(k / 200); near = Math.min(near, ...S.map((q) => Math.hypot(q.x - p.x, q.z - p.z) - f.r - (q.y > 7 ? 9 : 0))); } check('boats keep clear of the line', B.FLEET.length && near < 0.8 && f1(near)); }
+for (const [name, why] of shores(L, B.FLEET, f1)) check(name, why);
 console.log(`${HERE}: ${V.HOMES.length} buildings, ${W.all.length} trees, ${H.HAUNTS.length} haunts, ${Math.round(K.LOOP * METRES)} m of line`);
 process.exit(bad ? 1 : 0);
