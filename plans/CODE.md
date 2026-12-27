@@ -44,7 +44,7 @@ below. The player should notice nothing, except that later stories come out bett
 
 Stories 1 and 2 come before any other work, because the track and railway will
 change a lot of code. Story 3 goes along with everything after that. Story 5 comes
-just before the wildlife.
+next, before the small things in [DETAILS.md](DETAILS.md), because it decides how animals are made.
 
 ## Not planned
 

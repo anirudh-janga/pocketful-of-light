@@ -67,7 +67,7 @@ island they stand on, and only make sense in place. The planned furniture of eac
 
 ## Next
 
-- [ ] The owner looks through it and says what to improve. Each remark becomes a story in the plan it belongs to.
+- [ ] The owner looks through it and says what to improve. What we found ourselves, and each remark, is in [DETAILS.md](DETAILS.md).
 
 ## Everything in it
 

@@ -16,6 +16,7 @@ Start here, then open the plan you need.
 | [INTERIORS.md](INTERIORS.md) | The five trains, inside | Finished |
 | [CARRIAGES.md](CARRIAGES.md) | A room in every carriage, and walking through the train | Planned, not started |
 | [CATALOGUE.md](CATALOGUE.md) | Everything we draw, listed, and the page that shows each thing alone | Built. Waiting for the owner's remarks |
+| [DETAILS.md](DETAILS.md) | What the first look through the catalogue found, from gliding animals to a plain seashell | Planned, not started |
 | [VALLEY.md](VALLEY.md) | The first valley, and the look of everything | Finished |
 | [references/](../references/README.md) | Photographs of real things to draw from, with their licences | Track, wildlife, interiors, trains |
 
@@ -25,18 +26,19 @@ pull request is merged to `main`.
 ## What comes next, in order
 
 1. **Readable lines, then TypeScript set up** (Code 1 and 2)
-2. **Mouse and keyboard** (Desktop 1)
-3. **The track, close up** (Track 1 to 3)
-4. **One railway across the island** (Railway 1 to 6)
-5. **A room in every carriage** (Carriages 1 to 7)
-6. **A large screen, and quality for strong computers** (Desktop 2 and 3)
-7. **One animal, modelled** (Code 5), then **Wildlife, close up** (Photographer 4)
-8. **The camera** (Photographer 5)
-9. **Homes and lanes, close up** (Photographer 6)
-10. **Lanternfall** (Lanternfall 1 to 4)
-11. **Highcrown** (Island 9)
-12. **Round the island** (Island 12)
-13. **Every main browser** (Desktop 4) and **Opening day** (Island 13), which also finishes Photographer 7
+2. **One animal, modelled** (Code 5), then **small things, worth a close look** (Details 1 to 7)
+3. **Mouse and keyboard** (Desktop 1)
+4. **The track, close up** (Track 1 to 3)
+5. **One railway across the island** (Railway 1 to 6)
+6. **A room in every carriage** (Carriages 1 to 7)
+7. **A large screen, and quality for strong computers** (Desktop 2 and 3)
+8. **Wildlife, close up** (Photographer 4)
+9. **The camera** (Photographer 5)
+10. **Homes and lanes, close up** (Photographer 6)
+11. **Lanternfall** (Lanternfall 1 to 4)
+12. **Highcrown** (Island 9)
+13. **Round the island** (Island 12)
+14. **Every main browser** (Desktop 4) and **Opening day** (Island 13), which also finishes Photographer 7
 
 The rest of the move to TypeScript, and splitting large files (Code 3 and 4), happens
 along the way: a file is moved or split just before it gets real work.
