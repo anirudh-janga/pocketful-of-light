@@ -1,10 +1,15 @@
 # Inkwell Railways
 
-A cozy, hand-drawn game about a photographer on a railway island. Ride any of
-five trains, get down at the station, walk through the meadows and lanes to
-anybody's door, row out on the water, and take pictures of what you find: mountains and lakes,
-harbours, tulip fields, snowbound cabins, wild flowers and animals, from sunrise
-to starlight. There are no people, no money, no timers and no way to fail.
+> [!IMPORTANT]
+> **🚧 A work in progress.** The island is still being built and drawn, and keeps getting better.
+> Expect unfinished places, rough edges and things that change from one visit to the next.
+
+**An open world game about a photographer exploring an island.** Wander wherever
+you like, ride the trains, row out on the water, and take pictures of what you find: mountains
+and lakes, harbours, tulip fields, snowbound cabins, wild flowers and animals, from sunrise
+to starlight.
+
+It is hand-drawn and cozy. There are no people, no money, no timers and no way to fail.
 It runs in a web browser, with nothing to install. Desktop comes first; it also
 works on tablets and phones by touch.
 
@@ -26,6 +31,12 @@ On an iPad, *Share → Add to Home Screen* runs it full-screen.
 - **Album:** pictures stay on your device. Save, share or delete each one.
 - **Journal:** fills in as you photograph things, with special moments to find and letters from the animals.
 
+## A made-up island, drawn from the real world
+The island, its cities, towns and villages are fictional. You will not find them on a
+map. But they are based in reality: trains, homes, boats, animals, trees and flowers are
+drawn with real ones as inspiration, from photographs and real sizes. The
+[photographs we keep](references/README.md) are credited there.
+
 ## The island
 Seven places are open, each with its own homes, station, landmark and animals:
 **Edelbrook** (lakes and tea gardens), **Port Marigold** (a harbour city),
@@ -33,6 +44,9 @@ Seven places are open, each with its own homes, station, landmark and animals:
 forest), **Snowbell** (cabins under the northern lights), **Saltwhistle**
 (painted huts by the sea) and **Lavender End** (honey stone farms in purple
 fields). **Lanternfall** and **Highcrown** are still to come.
+
+Today you explore one place at a time and travel between them by train or by the map.
+We are working towards one island, joined up by its railway.
 
 Next: trains that travel from town to town on routes of their own, animals with finer detail that notice you as you walk, a simple
 point-and-shoot camera, and homes worth a close look. See [the plans](plans/README.md).

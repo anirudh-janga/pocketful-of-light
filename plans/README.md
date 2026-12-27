@@ -53,6 +53,9 @@ These come from the owner's own words. Do not undo one without asking.
 
 | Decision | Why |
 |---|---|
+| It is an open world: a photographer explores the island and takes pictures from all kinds of places | The heart of the game |
+| The island and its towns are fictional, but based in reality | Everything in it is inspired by real things |
+| It is a work in progress and says so at the top of the README | It will go on being improved |
 | You are a photographer in first person. Get down at any station, ride any train or boat, walk anywhere on the island | The point of the game is to enjoy the ride and take pictures |
 | Trains travel between towns on different routes, and you take a particular train to reach a town | Today every place has the same loop, with all five trains on it |
 | The track needs depth, drawn from pictures of real track | You stand beside it now |

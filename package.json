@@ -1,7 +1,7 @@
 {
   "name": "inkwell-railways",
   "version": "0.1.0",
-  "description": "A cozy game about following trains round a hand-drawn island and taking pictures",
+  "description": "An open world game about a photographer exploring a hand-drawn island",
   "scripts": {
     "dev": "vite valley",
     "build": "vite build valley",
