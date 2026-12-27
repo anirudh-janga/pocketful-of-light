@@ -7,6 +7,8 @@ Start here, then open the plan you need.
 |---|---|---|
 | [PHOTOGRAPHER.md](PHOTOGRAPHER.md) | **The current direction.** You, on foot, with a camera | 3 of 7 stories built |
 | [RAILWAY.md](RAILWAY.md) | One network: trains that travel between towns instead of circling in each | Planned, not started |
+| [DESKTOP.md](DESKTOP.md) | Desktop first: mouse and keys, large screens, quality | Planned, not started |
+| [CODE.md](CODE.md) | Readable code, TypeScript, smaller files, a trial of modelled animals | Planned, not started |
 | [TRACK.md](TRACK.md) | Rails, sleepers and stones, worth looking at from close by | Planned, not started |
 | [ISLAND.md](ISLAND.md) | The nine places, the map, the journeys between them | 9 of 13 stories built; 7 of 9 places open |
 | [LANTERNFALL.md](LANTERNFALL.md) | The gorge town of lanterns, still to be built | Planned, not started |
@@ -20,19 +22,25 @@ pull request is merged to `main`.
 
 ## What comes next, in order
 
-1. **The track, close up** (Track 1 to 3)
-2. **One railway across the island** (Railway 1 to 6)
-3. **Wildlife, close up** (Photographer 4)
-4. **The camera** (Photographer 5)
-5. **Homes and lanes, close up** (Photographer 6)
-6. **Lanternfall** (Lanternfall 1 to 4)
-7. **Highcrown** (Island 9)
-8. **Round the island** (Island 12)
-9. **Opening day** (Island 13), which also finishes Photographer 7
+1. **Readable lines, then TypeScript set up** (Code 1 and 2)
+2. **Mouse and keyboard** (Desktop 1)
+3. **The track, close up** (Track 1 to 3)
+4. **One railway across the island** (Railway 1 to 6)
+5. **A large screen, and quality for strong computers** (Desktop 2 and 3)
+6. **One animal, modelled** (Code 5), then **Wildlife, close up** (Photographer 4)
+7. **The camera** (Photographer 5)
+8. **Homes and lanes, close up** (Photographer 6)
+9. **Lanternfall** (Lanternfall 1 to 4)
+10. **Highcrown** (Island 9)
+11. **Round the island** (Island 12)
+12. **Every main browser** (Desktop 4) and **Opening day** (Island 13), which also finishes Photographer 7
 
-The railway comes before new places because everything built on a ring of track would have to
-be laid again. Wildlife, the camera and homes do not depend on it. Anything built after a story follows its rules: a place opened after
-story 6 needs yards and signposts too.
+The rest of the move to TypeScript, and splitting large files (Code 3 and 4), happens
+along the way: a file is moved or split just before it gets real work.
+
+The railway comes before new places, because everything built on a ring of track
+would have to be laid again. A place opened after Photographer 6 needs yards and
+signposts too.
 
 ## What the owner has decided
 
@@ -45,6 +53,8 @@ These come from the owner's own words. Do not undo one without asking.
 | The track needs depth, drawn from pictures of real track | You stand beside it now |
 | Reference pictures are kept in the repository | So the next person can look at the same things |
 | Everything goes on `main`, which is the default branch | One place to look, and what is there is what is published |
+| It is a web game, and desktop comes first. Tablets and phones still work, second | Changed from iPad first |
+| TypeScript, moved to step by step | Catches mistakes early as the game grows |
 | All the views from outside stay, for trains and for boats | The owner likes them |
 | No feet or hands are drawn. Grass and flowers move as you pass instead | It should feel natural, not simulated |
 | Point and shoot, for now | Simple first; lenses and settings may come later |
@@ -66,7 +76,7 @@ A story is one pull request. It is done when:
 
 1. every criterion under it is true, and each one that can be measured has a check;
 2. `npm test`, `npm run build` and `npm run check` all pass;
-3. pictures of it have been looked at, by day and by night, at iPad and phone size;
+3. pictures of it have been looked at, by day and by night, at desktop size first, then tablet and phone;
 4. it is ticked in its plan in the same pull request, and the table above is updated;
 5. `README.md` says so if the player can do something new, and `AGENTS.md` if the project works differently.
 
@@ -76,7 +86,8 @@ The working rules for code, tests and sources are in [AGENTS.md](../AGENTS.md).
 
 - Up close, the sleepers float above flat gravel. See [TRACK.md](TRACK.md).
 - Every place has a closed ring of track, all much the same shape, and all five trains run in each. See [RAILWAY.md](RAILWAY.md).
-- Nothing has been tried on a real iPad: speed, the feel of the thumb stick, and Safari itself.
+- The checks run without a graphics chip, so real speed is unknown on any computer or tablet. The feel of the mouse and thumb stick, and Safari itself, are untried too.
+- The thumb stick is shown on desktops as well. See [DESKTOP.md](DESKTOP.md).
 - Nobody has listened to the sound mix. Loudness and balance were measured only.
 - In a narrow canal the view alongside a rowing boat has to look down steeply.
 - No photograph of the inside of a real *Red Arrow* was found, so that room follows other railcars of its day.

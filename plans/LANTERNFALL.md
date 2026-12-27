@@ -80,5 +80,5 @@ One story is one pull request.
 
 - Do the [railway](RAILWAY.md) stories 1 and 2 first, so the line is laid the right way once.
 - Gather photographs of mountain tea houses, pagodas, gorge towns, lanterns and pandas into [references](../references/README.md). None have been gathered yet.
-- Likely trouble: the way off the bridge on foot, streams where they go over the edge, and the cost of hundreds of lanterns on an iPad.
+- Likely trouble: the way off the bridge on foot, streams where they go over the edge, and the cost of hundreds of lanterns on an ordinary laptop or a tablet.
 - An early sketch of the code, never run, is in the git history at commit `2b91911`, under `plans/drafts/lanternfall`. It may save some time, but this plan is what counts.

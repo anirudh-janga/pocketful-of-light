@@ -10,7 +10,7 @@ can ride, walk or row through every place, and take pictures.
 
 **How the island is made.** Every place is its own hand-built landscape, about
 as large as the valley, with its own ring of track. Long tunnels join the
-places. (The rings will become one network: see [RAILWAY.md](RAILWAY.md).) Only one place is drawn in 3D at a time, so an iPad can keep up; the
+places. (The rings will become one network: see [RAILWAY.md](RAILWAY.md).) Only one place is drawn in 3D at a time, so any computer or tablet can keep up; the
 trains everywhere else keep running on the map. Going to another place shows
 the inside of a tunnel for a moment while it loads.
 
@@ -99,7 +99,7 @@ passes, and day and night pictures of it have been looked at.
   - You can get down at any stop, wander off, and carry on with the next train. Nothing is lost by dawdling.
   - Each stop is stamped in the journal once it has been visited, with your favourite picture of it.
   - It can be left and picked up again another day.
-- [ ] **13. Island opening day.** A full play-through at iPad and phone size, every place visited, and pictures from each.
+- [ ] **13. Island opening day.** A full play-through at desktop, tablet and phone size, every place visited, and pictures from each.
   - In each place: arrive by tunnel, get down, reach the landmark, row if there is water, photograph its animal, and climb aboard again. No errors.
   - Memory comes back after every journey, going round all nine places twice.
   - The map has no place still marked as not built.
