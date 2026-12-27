@@ -7,9 +7,11 @@ import { Meadow } from './grass.js';
 import { buildTrees } from './trees.js';
 import { Flowers } from './flowers.js';
 import { buildHomes } from './homes.js';
+import { buildBoats } from './boats.js';
+import { Mirror, reflects } from './mirror.js';
 import { buildTrack } from './track.js';
 import { buildTrains } from './trains.js';
-export function buildWorld() {
-  const scene = new THREE.Scene(), ground = buildGround(), sky = buildSky(scene), water = buildWater(ground.tex), meadow = new Meadow(scene, ground.tex), track = buildTrack(), trains = buildTrains(scene), trees = buildTrees(scene), flowers = new Flowers(scene), homes = buildHomes(scene); scene.add(ground.group, buildMountains(), water.group, track); sky.set(TIMES.Day);
-  return { scene, homes, trees, flowers, sky, water, meadow, track, trains, t: 0, update(dt) { this.t += dt; light.uTime.value = this.t; trains.update(dt); homes.update(this.t); }, view(cam, focus) { sky.follow(focus); meadow.update(cam); trees.update(cam); flowers.density = meadow.density; flowers.update(cam); } };
+export function buildWorld(renderer) {
+  const scene = new THREE.Scene(), ground = buildGround(), sky = buildSky(scene), water = buildWater(ground.tex), meadow = new Meadow(scene, ground.tex), track = buildTrack(), trains = buildTrains(scene), trees = buildTrees(scene), flowers = new Flowers(scene), homes = buildHomes(scene), boats = buildBoats(scene); const hills = buildMountains(); scene.add(ground.group, hills, water.group, track); reflects(ground.group, hills, track, homes.mesh, ...boats.models, ...boats.rows, ...trees.meshes, ...trains.list.flatMap((t) => t.cars.map((v) => v.group))); const mirror = new Mirror(renderer, scene, water.lake); sky.set(TIMES.Day);
+  return { scene, boats, mirror, homes, trees, flowers, sky, water, meadow, track, trains, t: 0, update(dt) { this.t += dt; light.uTime.value = this.t; trains.update(dt); homes.update(this.t); boats.update(this.t); }, view(cam, focus) { sky.follow(focus); meadow.update(cam); trees.update(cam); flowers.density = meadow.density; flowers.update(cam); mirror.update(cam, this.lazy || 1); } };
 }
