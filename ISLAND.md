@@ -54,7 +54,7 @@ passes, and day and night pictures of it have been looked at.
 - [x] **5. Snowbell.** Snow on everything, a frozen lake, northern lights, snow falling.
 - [x] **6. Windmere.** Canals, turning windmills, tulip stripes, the drawbridge.
 - [ ] **7. Lanternfall.** The gorge, the bridge station, hundreds of paper lanterns.
-- [ ] **8. Saltwhistle.** Waves on the sand, sea stacks, the pier.
+- [x] **8. Saltwhistle.** Waves on the sand, sea stacks, the pier.
 - [ ] **9. Highcrown.** The castle rock, city walls, lit windows by the hundred.
 - [x] **10. Lavender End.** Fields in rows, bees, the cypress avenue.
 - [ ] **11. Coppermill.** Autumn woods, rapids, the great wheel.
