@@ -1,5 +1,7 @@
 # The Valley
 
+*The wider island is planned in [ISLAND.md](ISLAND.md).*
+
 A cozy game about riding through an alpine valley with a camera. You follow a
 train as it circles a lake, past tea gardens, hillside homes and snowy
 mountains. There is nothing to steer and nowhere to walk: you look around,
