@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { Painter } from './paint.js';
 import { buildWorld } from './world.js';
 import * as land from './land.js';
+import * as blooms from './flowers.js';
 import * as woods from './woods.js';
 import * as track from './track.js';
 import { Rider, WAYS } from './camera.js';
@@ -36,4 +37,4 @@ function frame(now) {
   slow = real > 0.045 ? slow + 1 : Math.max(0, slow - 0.5); if (slow > 25 && (world.meadow.density > 0.4 || st.h > 760)) { if (st.h <= 1100 && world.meadow.density > 0.4) world.meadow.thin(world.meadow.density * 0.7); else st.h = Math.round(st.h * 0.85); slow = 0; size(); }
   world.update(dt); aim(dt); paint();
 }
-setTimeout(() => { try { boot(); if (!still) requestAnimationFrame(frame); globalThis.lab = { land, woods, track, st, world, rider, follow, choose, paint, aim, look, cam, renderer, painter, WAYS }; } catch (e) { console.error(e); ($('wait') || document.body).textContent = 'This device could not open the valley: ' + e.message; } }, 30);
+setTimeout(() => { try { boot(); if (!still) requestAnimationFrame(frame); globalThis.lab = { land, blooms, woods, track, st, world, rider, follow, choose, paint, aim, look, cam, renderer, painter, WAYS }; } catch (e) { console.error(e); ($('wait') || document.body).textContent = 'This device could not open the valley: ' + e.message; } }, 30);

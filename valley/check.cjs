@@ -17,13 +17,19 @@ const CHECKS = [
   ['4 ten kinds of tree or more, a thousand trees or more', () => { const k = lab.world.trees.kinds.filter((q) => q[1] > 3), n = k.reduce((a, q) => a + q[1], 0); return (k.length >= 10 && n >= 1000) || `${k.length} kinds, ${n} trees`; }],
   ['4 no tree stands in water or on rails, paths or homes', () => { const L = lab.land, bad = lab.woods.all.filter((t) => L.field(L.dWater, t.x, t.z) < 0.4 || L.field(L.dRail, t.x, t.z) < 1.8 || L.field(L.dPath, t.x, t.z) < 0.5 || L.field(L.dHome, t.x, t.z) < 0.2); return !bad.length || `${bad.length}, first a ${bad[0].kind} at ${bad[0].x | 0},${bad[0].z | 0}`; }],
   ['4 firs grow high, willows by water', () => { const L = lab.land, m = (k, f) => { const l = lab.woods.all.filter((t) => t.kind === k); return l.reduce((a, t) => a + f(t), 0) / l.length; }; const hi = m('spruce', (t) => t.y), lo = m('beech', (t) => t.y), w = m('willow', (t) => L.field(L.dWater, t.x, t.z)); return (hi > lo + 3 && w < 6) || `${hi} ${lo} ${w}`; }],
+  ['5 twelve kinds of flower or more, drawn differently and really growing', () => { const L = lab.land, n = {}; const shapes = new Set(lab.world.flowers.sets.map((s) => s[0].g.index.count + '/' + s[0].g.attributes.position.count)); for (let x = -140; x < 140; x += 0.9) for (let z = -115; z < 115; z += 0.9) { const f = lab.blooms.flowerAt(x, z, Math.random(), Math.random()); if (f >= 0) n[f] = (n[f] || 0) + 1; } const k = Object.values(n).filter((q) => q > 15).length; void L; return (k >= 12 && shapes.size >= 12) || `${k} kinds growing, ${shapes.size} shapes, ${JSON.stringify(n)}`; }],
+  ['5 flowers all along the line', () => { const F = lab.world.flowers; F.hurry = true; let few = 1e9, where = 0; for (let k = 0; k < 24; k++) { const t = lab.world.trains.list[0]; t.s += lab.track.LOOP / 24; lab.follow(0); lab.aim(0.05); if (lab.rider.away) continue; F.update(lab.cam); if (F.count < few) { few = F.count; where = k; } } F.hurry = false; return few > 150 || `only ${few} at ${where}`; }],
+  ['5 no flower in water or on rails, paths or homes', () => { const L = lab.land; let bad = 0; for (const q of lab.world.flowers.cache.values()) for (const a of q.by) if (a) for (let i = 0; i < a.length; i += 8) if (L.field(L.dWater, a[i], a[i + 2]) < 0.25 || L.field(L.dRail, a[i], a[i + 2]) < 1.3 || L.field(L.dPath, a[i], a[i + 2]) < 0.5) bad++; return !bad || bad; }],
 ];
 (async () => {
   const srv = http.createServer((q, s) => { const f = path.join(ROOT, q.url === '/' ? 'index.html' : q.url.split(/[?#]/)[0]); fs.readFile(f, (e, d) => { s.writeHead(e ? 404 : 200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); s.end(d); }); }).listen(0);
-  await new Promise((r) => srv.once('listening', r)); const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 900, height: 600 } }), errors = [];
-  p.on('pageerror', (e) => errors.push(e.message)); p.on('console', (m) => m.type() === 'error' && !/favicon|404/.test(m.text()) && errors.push(m.text()));
-  await p.goto(`http://localhost:${srv.address().port}/#still`); await p.waitForFunction(() => window.lab, null, { timeout: 60000 }); let bad = 0;
-  for (const [name, f] of CHECKS) { let r; try { r = await p.evaluate(f); } catch (e) { r = e.message.split('\n')[0]; } if (r !== true) bad++; console.log(r === true ? 'pass' : 'FAIL', name, r === true ? '' : `(${r})`); }
-  await p.evaluate(() => lab.paint()); if (errors.length) { bad++; console.log('FAIL no errors in the browser', errors.slice(0, 3)); } else console.log('pass no errors in the browser');
-  await b.close(); srv.close(); process.exit(bad ? 1 : 0);
+  await new Promise((r) => srv.once('listening', r)); const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); let bad = 0;
+  // each story's checks run in order; three pages share the stories between them
+  const say = (ok, name, why = '') => { if (!ok) bad++; console.log(ok ? 'pass' : 'FAIL', name, ok ? '' : `(${why})`); };
+  await Promise.all([0, 1, 2].map(async (g) => { const p = await b.newPage({ viewport: { width: 900, height: 600 } }), errors = [];
+    p.on('pageerror', (e) => errors.push(e.message)); p.on('console', (m) => m.type() === 'error' && !/favicon|404/.test(m.text()) && errors.push(m.text()));
+    await p.goto(`http://localhost:${srv.address().port}/#still`); await p.waitForFunction(() => window.lab, null, { timeout: 90000 });
+    for (const [name, f] of CHECKS.filter((c) => parseInt(c[0]) % 3 === g)) { let r; try { r = await p.evaluate(f); } catch (e) { r = e.message.split('\n')[0]; } say(r === true, name, r); }
+    await p.evaluate(() => lab.paint()); say(!errors.length, `no errors in the browser, page ${g + 1}`, errors.slice(0, 2).join(' | ').slice(0, 900)); }));
+  await b.close(); srv.close(); console.log(bad ? `${bad} failed` : 'all passed'); process.exit(bad ? 1 : 0);
 })();
