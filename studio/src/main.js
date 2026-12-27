@@ -39,8 +39,8 @@ const zoom = (k) => { st.fov = Math.max(12, Math.min(65, st.fov * k)); };
 let last = performance.now(), slow = 0, T = 0;
 function frame(now) {
   requestAnimationFrame(frame); const dt = (now - last) / 1000; last = now; if (st.frozen || document.hidden) return;
-  // keep it smooth: paint on a smaller canvas if the device falls behind
-  slow = dt > 0.045 ? slow + 1 : Math.max(0, slow - 0.5); if (slow > 25 && st.h > 760) { st.h = Math.round(st.h * 0.85); slow = 0; size(); }
+  // keep it smooth: a slightly smaller canvas, then less grass, if the device falls behind
+  slow = dt > 0.045 ? slow + 1 : Math.max(0, slow - 0.5); if (slow > 25 && (world.density > 0.5 || st.h > 760)) { if (st.h <= 1100 && world.density > 0.5) world.thin(world.density * 0.7); else st.h = Math.round(st.h * 0.85); slow = 0; size(); }
   T += Math.min(dt, 0.05); world.update(Math.min(dt, 0.05), T); aim(); paint();
 }
 setTimeout(() => { try { boot(); if (!location.hash.includes('still')) requestAnimationFrame(frame); globalThis.lab = { st, set, world, paint, aim, cam, painter, renderer, size, resize }; } catch (e) { console.error(e); ($('wait') || document.body).textContent = 'This device could not start the 3D painter: ' + e.message; } }, 30);

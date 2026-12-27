@@ -10,27 +10,28 @@ const bend = `vec2 bd=dir*lean+WIND*(G*.62+.1+sin(uTime*2.3+ph+aP.x*.6)*.07*(.5+
 
 function windy(mat, attrs, main, frag) {
   mat.onBeforeCompile = (s) => {
-    s.uniforms.uTime = light.uTime;
-    s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n${attrs} varying vec4 vG; varying vec3 vTint; ${GUST}`).replace('#include <beginnormal_vertex>', `float G=gust(aP.xz); vec3 P; vec3 objectNormal; ${main}`).replace('#include <begin_vertex>', 'vec3 transformed=P;');
+    s.uniforms.uTime = light.uTime; s.uniforms.uWide = light.uWide;
+    s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n${attrs} varying vec4 vG; varying vec3 vTint; uniform float uWide; ${GUST}`).replace('#include <beginnormal_vertex>', `float G=gust(aP.xz); vec3 P; vec3 objectNormal; ${main}`).replace('#include <begin_vertex>', 'vec3 transformed=P;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec4 vG; varying vec3 vTint;').replace('#include <color_fragment>', frag).replace('#include <opaque_fragment>', '#include <opaque_fragment>\n gl_FragColor.a=0.;'); // alpha 0: no pencil line here
   };
   mat.customProgramCacheKey = () => main; // grass and flowers are different shaders
   return mat;
 }
 
-export function grass(blades) {
-  const g = new THREE.InstancedBufferGeometry(), v = [], ix = [], N = 5;
+// N: how many pieces make up a blade's curve. Far blades need fewer.
+export function grass(blades, N) {
+  const g = new THREE.InstancedBufferGeometry(), v = [], ix = [];
   for (let k = 0; k < N; k++) v.push(-1, k / N, 0, 1, k / N, 0); v.push(0, 1, 0);
   for (let k = 0; k < N - 1; k++) { const a = k * 2; ix.push(a, a + 1, a + 3, a, a + 3, a + 2); } ix.push(N * 2 - 2, N * 2 - 1, N * 2);
   g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(new Float32Array(v.length), 3)); g.setIndex(ix);
-  const n = blades.length / 11, buf = new THREE.InstancedInterleavedBuffer(new Float32Array(blades), 11); g.instanceCount = n;
+  const n = blades.length / 11, buf = new THREE.InstancedInterleavedBuffer(new Float32Array(blades), 11); g.instanceCount = n; g.userData.all = n;
   g.setAttribute('aP', new THREE.InterleavedBufferAttribute(buf, 4, 0)); g.setAttribute('aQ', new THREE.InterleavedBufferAttribute(buf, 4, 4)); g.setAttribute('aC', new THREE.InterleavedBufferAttribute(buf, 3, 8));
   const m = windy(new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }), 'attribute vec4 aP,aQ; attribute vec3 aC;', `
     float t=position.y,h=aP.w,lean=aQ.z,ph=aQ.w; vec2 dir=vec2(cos(aQ.x),sin(aQ.x)); ${bend}
     vec3 rt=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]); vec3 sd=normalize(rt+vec3(-dir.y,0.,dir.x)*.45);
-    float w=aQ.y*(1.-pow(t,2.2))*(.72+.5*t); P=aP.xyz+vec3(bd.x,0.,bd.y)*h*t*t+vec3(0.,h*t*(1.-.26*bb*t),0.)+sd*position.x*w;
+    float w=aQ.y*uWide*(1.-pow(t,2.2))*(.72+.5*t); P=aP.xyz+vec3(bd.x,0.,bd.y)*h*t*t+vec3(0.,h*t*(1.-.26*bb*t),0.)+sd*position.x*w;
     objectNormal=vec3(0.,1.,0.); vG=vec4(position.x,t,G,ph); vTint=aC;`,
-  `float t=vG.y; vec3 c=vTint*mix(.58,1.1,smoothstep(0.,.75,t)); c=mix(c,c*vec3(1.16,1.12,.92)+vec3(.02,.025,0.),smoothstep(.55,1.,t)*.8); c*=mix(.93,1.04,smoothstep(-.12,.12,vG.x)); c+=vec3(.12,.13,.05)*vG.z*smoothstep(.25,1.,t); diffuseColor.rgb=c;`);
+  `float t=vG.y; vec3 c=vTint*mix(.42,1.12,smoothstep(0.,.85,t)); c=mix(c,c*vec3(1.16,1.12,.92)+vec3(.02,.025,0.),smoothstep(.55,1.,t)*.8); c*=mix(.93,1.04,smoothstep(-.12,.12,vG.x)); c+=vec3(.12,.13,.05)*vG.z*smoothstep(.25,1.,t); diffuseColor.rgb=c;`);
   const o = new THREE.Mesh(g, m); o.frustumCulled = false; o.receiveShadow = true; return o;
 }
 

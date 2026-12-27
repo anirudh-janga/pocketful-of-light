@@ -137,7 +137,7 @@ const homes = [];
 function home(S, x, z, ry, o = {}) { const w = o.w || 2.3, d = o.d || 2.6, y = Math.min(...[[0, 0], [1, 1], [-1, 1], [1, -1], [-1, -1]].map(([a, b]) => hAt(x + a * w / 2, z + b * d / 2))) + 0.05; homes.push([x, z, Math.cos(ry), Math.sin(ry), w / 2, d / 2]); chalet(S, M(x, y, z, ry), { w, d, rnd, shutter: pick(['#4f7d52', '#b5483c', '#4f7391']), ...o }); }
 const inHome = (x, z, m) => homes.some(([a, b, c, q, w, d]) => { const u = (x - a) * c - (z - b) * q, v = (x - a) * q + (z - b) * c; return Math.abs(u) < w + m && v > -d - m && v < d + m + 0.35; });
 const LANE = [[38.2, 27.4], [40.6, 23.4], [43.4, 20.2], [45.75, 17.55]];
-const onLane = (x, z) => LANE.some(([a, b], k) => { if (!k) return false; const [c, d] = LANE[k - 1], t = clamp(((x - c) * (a - c) + (z - d) * (b - d)) / ((a - c) ** 2 + (b - d) ** 2)); return Math.hypot(c + (a - c) * t - x, d + (b - d) * t - z) < 0.3; });
+const onLane = (x, z, w = 0.17) => LANE.some(([a, b], k) => { if (!k) return false; const [c, d] = LANE[k - 1], t = clamp(((x - c) * (a - c) + (z - d) * (b - d)) / ((a - c) ** 2 + (b - d) ** 2)); return Math.hypot(c + (a - c) * t - x, d + (b - d) * t - z) < w; });
 
 const taken = [];
 const free = (x, z, r) => taken.every(([a, b, q]) => Math.hypot(a - x, b - z) > q + r);
@@ -232,7 +232,7 @@ if (kind === 5) { firs.push([M(x, y - 0.1, z, rnd() * 6, h * 1.45, h * rr(1.5, 1
     tree(x, z, rr(2.6, 4.6), rnd() < 0.72 ? 5 : rnd() < 0.08 ? 3 : pick([0, 0, 1, 2])); taken.push([x, z, 0.6]); n++;
   }
   // bushes
-  for (let k = 0; k < 420; k++) { const x = rr(-62, 62), z = rr(-45, 52), y = land(x, z); if (inHome(x, z, 0.5) || onLane(x, z) || YARDS.some((q) => Math.hypot(x - q[0], z - q[1]) < 6) || y < 1.6 || Math.abs(z - railZ(x)) < 1.9 || !free(x, z, 0.3) || VIEWS.some((v) => Math.hypot(v.at[0] - x, v.at[2] - z) < 2.5) || (x > 30 && x < 43 && z > -12 && z < 14)) continue; const r = rr(0.25, 0.6); puff(x, y + r * 0.5, z, r, 14, G[pick([0, 1, 2, 1, 4])], r * 0.6); }
+  for (let k = 0; k < 420; k++) { const x = rr(-62, 62), z = rr(-45, 52), y = land(x, z); if (inHome(x, z, 0.5) || onLane(x, z, 0.4) || YARDS.some((q) => Math.hypot(x - q[0], z - q[1]) < 6) || y < 1.6 || Math.abs(z - railZ(x)) < 1.9 || !free(x, z, 0.3) || VIEWS.some((v) => Math.hypot(v.at[0] - x, v.at[2] - z) < 2.5) || (x > 30 && x < 43 && z > -12 && z < 14)) continue; const r = rr(0.25, 0.6); puff(x, y + r * 0.5, z, r, 14, G[pick([0, 1, 2, 1, 4])], r * 0.6); }
   for (const [p, n, f] of ivy) leaves.add(p.x, p.y, p.z, f ? 0.05 : rr(0.09, 0.15), [n.x, n.y, n.z], f ? C(pick(['#f3a9b6', '#fbe3e0'])) : pick(G[pick([0, 1])]));
   scene.add(leaves.build(), S.mesh());
   const F = new THREE.InstancedMesh(FIR, new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), firs.length); firs.forEach(([m, c], i) => { F.setMatrixAt(i, m); F.setColorAt(i, c); }); F.castShadow = F.receiveShadow = true; F.frustumCulled = false; scene.add(F);
@@ -241,21 +241,27 @@ if (kind === 5) { firs.push([M(x, y - 0.1, z, rnd() * 6, h * 1.45, h * rr(1.5, 1
 
 // the meadow round one viewpoint, thick by your feet and thinning away
 function meadow(v) {
-  const g = new THREE.Group(), B = [], F = [[], [], []], c = new THREE.Color(), face = Math.atan2(v.look[2] - v.at[2], v.look[0] - v.at[0]), eye = v.at;
+  const g = new THREE.Group(), B = [[], [], []], F = [[], [], []], c = new THREE.Color(), face = Math.atan2(v.look[2] - v.at[2], v.look[0] - v.at[0]), eye = v.at;
   const bare = (x, z, y) => y < 2 || Math.abs(z - railZ(x)) < 0.86 || inHome(x, z, 0.03) || onLane(x, z) || (Math.abs(x + 34) < 7.5 && z - railZ(x) > 0 && z - railZ(x) < 1.8) || taken.some(([a, b, q]) => q < 0.7 && Math.hypot(a - x, b - z) < Math.min(q, 0.14));
-  for (let k = 0; k < 120000; k++) {
-    const R = 0.45 + 52 * Math.pow(rnd(), 1.75), a = face + (rnd() < 0.72 ? rr(-0.95, 0.95) : rr(-3.14, 3.14)), x = eye[0] + Math.cos(a) * R, z = eye[2] + Math.sin(a) * R; if (Math.abs(x) > 118 || z < -88 || z > 78) continue;
-    const y = hAt(x, z), sl = Math.abs(hAt(x + 0.5, z) - hAt(x - 0.5, z)) + Math.abs(hAt(x, z + 0.5) - hAt(x, z - 0.5)); if (sl > 1.25 || bare(x, z, y)) continue;
+  // what the ground is like changes slowly, so work it out once per small patch
+  const patches = new Map(), patch = (x, z, q) => {
+    const i = Math.round(x / q), j = Math.round(z / q), key = ((i + 2048) * 4096 + j + 2048) * 2 + (q > 0.3 ? 1 : 0); let p = patches.get(key); if (p) return p;
+    const X = i * q, Z = j * q, m = q * 0.75; meadowCol(X, Z, c); patches.set(key, p = { h: 0.19 + 0.17 * fbm(X / 3, Z / 3), g: grazed(X, Z), r: c.r, gr: c.g, b: c.b, yard: inHome(X, Z, 0.5), steep: Math.abs(hAt(X + 0.5, Z) - hAt(X - 0.5, Z)) + Math.abs(hAt(X, Z + 0.5) - hAt(X, Z - 0.5)) > 1.25,
+      check: inHome(X, Z, 0.4 + m) || Math.abs(Z - railZ(X)) < 1.1 + m || Math.abs(X + 34) < 8.5 || LANE.some((_, k) => k && Math.hypot((LANE[k][0] + LANE[k - 1][0]) / 2 - X, (LANE[k][1] + LANE[k - 1][1]) / 2 - Z) < 3.5) || taken.some(([a, b, t]) => t < 0.7 && Math.hypot(a - X, b - Z) < 0.2 + m) }); return p;
+  };
+  for (let k = 0; k < 420000; k++) {
+    const R = 0.45 + 52 * Math.pow(rnd(), 1.75), a = face + (rnd() < 0.8 ? rr(-0.95, 0.95) : rr(-3.14, 3.14)), x = eye[0] + Math.cos(a) * R, z = eye[2] + Math.sin(a) * R; if (Math.abs(x) > 118 || z < -88 || z > 78) continue;
+    const p = patch(x, z, R < 14 ? 0.25 : 0.6); if (p.steep) continue; const y = hAt(x, z); if (y < 2 || (p.check && bare(x, z, y))) continue;
     // blades in a clump lean the same way, like strokes of one hand
-    const cs = 0.55, i = Math.floor(x / cs + hash(Math.floor(z / cs), 3) * 0.8), j = Math.floor(z / cs), cl = hash(i, j), c2 = hash(i + 40, j - 9), far = ss(4, 34, R), near = ss(0.4, 2.4, R), yard = inHome(x, z, 0.5) ? 0.5 : 1;
-    const h = (0.17 + 0.17 * fbm(x / 3, z / 3) + 0.1 * c2) * rr(0.72, 1.2) * mix(0.5, 1, near) * yard * grazed(x, z) * mix(1, 0.85, far); meadowCol(x, z, c).multiplyScalar(rr(0.94, 1.07) * mix(0.94, 1.07, cl));
-    B.push(x, y - 0.02, z, h, cl * 6.3 + rr(-0.6, 0.6), mix(0.0125, 0.075, far) * rr(0.8, 1.25), rr(0.15, 0.5) + c2 * 0.25, rnd() * 6.3, c.r, c.g, c.b);
+    const cs = 0.4, i = Math.floor(x / cs + hash(Math.floor(z / cs), 3) * 0.8), j = Math.floor(z / cs), cl = hash(i, j), c2 = hash(i + 40, j - 9), far = ss(4, 34, R), near = ss(0.4, 2.4, R);
+    const v = rnd(), lit = mix(0.72, 1.2, v) * mix(0.88, 1.08, cl), warm = 1 + (v - 0.5) * 0.12, h = (p.h + 0.1 * c2) * mix(0.62, 1.25, rnd() * 0.6 + v * 0.4) * mix(0.5, 1, near) * (p.yard ? 0.5 : 1) * p.g * mix(1, 0.85, far); // short blades sit in shade, tall ones catch the sun
+    B[R < 5 ? 0 : R < 14 ? 1 : 2].push(x, y - 0.02, z, h, cl * 6.3 + rr(-0.75, 0.75), mix(0.0056, 0.034, far) * rr(0.75, 1.25), rr(0.15, 0.5) + c2 * 0.25, rnd() * 6.3, p.r * lit * warm, p.gr * lit, p.b * lit);
   }
   const COL = [['#fffaf0', '#fffaf0', '#fdf1c9'], ['#f6cf45', '#f3c13a', '#e8604f', '#f2a7b7'], ['#6f86d0', '#8b78c6', '#5f74c4']].map((a) => a.map(C));
   for (let k = 0; k < 15000; k++) { const R = 0.9 + 30 * Math.pow(rnd(), 1.35), a = face + rr(-1.4, 1.4), x = eye[0] + Math.cos(a) * R, z = eye[2] + Math.sin(a) * R, y = hAt(x, z); if (bare(x, z, y) || Math.abs(hAt(x + 0.5, z) - hAt(x - 0.5, z)) > 0.8) continue;
     const q = fbm(x / 3.2 + 9, z / 3.2), kind = Math.floor(clamp(noise(x / 4, z / 4 + 40) * 3.6 - 0.3, 0, 2.99)); if (rnd() > ss(0.42, 0.6, q) * 0.75 + 0.05) continue; const m = pick(COL[kind]);
     F[kind].push(x, y, z, (0.26 + 0.2 * fbm(x / 3, z / 3)) * rr(0.85, 1.3), rnd() * 6.3, rr(0.036, 0.056) * mix(1, 1.5, ss(6, 24, R)), rr(0.05, 0.3), rnd() * 6.3, m.r, m.g, m.b); }
-  g.add(grass(B)); F.forEach((l, k) => l.length && g.add(flowers(k, l))); return g;
+  g.userData.grass = B.map((b, k) => grass(b, [5, 3, 2][k])); g.add(...g.userData.grass); F.forEach((l, k) => l.length && g.add(flowers(k, l))); return g;
 }
 
 function clouds(scene) {
@@ -322,7 +328,9 @@ export function buildScene() {
   const smoke = new Cards(2, true, 90); scene.add(smoke.build()); const puffs = []; let due = 0;
   const herd = animals(scene, hAt);
   const world = { scene, s: 0, speed: 2.6,
-    stand(v) { if (field) field.visible = false; if (!fields.has(v)) { fields.set(v, meadow(v)); scene.add(fields.get(v)); } field = fields.get(v); field.visible = true; },
+    // fewer, wider blades for a device that cannot keep up
+    thin(k) { light.uWide.value = 1 / Math.sqrt(k); this.density = k; for (const f of fields.values()) for (const m of f.userData.grass) m.geometry.instanceCount = Math.round(m.geometry.userData.all * k); },
+    stand(v) { if (field) field.visible = false; if (!fields.has(v)) { fields.set(v, meadow(v)); scene.add(fields.get(v)); } field = fields.get(v); field.visible = true; this.thin(this.density || 1); },
     place(x) { this.s = sAt(x); puffs.length = 0; for (let k = 0; k < 220; k++) { this.s -= this.speed / 30; } for (let k = 0; k < 220; k++) this.update(1 / 30, 0); },
     engine: new THREE.Vector3(), tail: new THREE.Vector3(),
     update(dt, t) {
