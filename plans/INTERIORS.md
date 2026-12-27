@@ -30,5 +30,5 @@ moves across the room as the train turns. In a tunnel, wall lamps sweep past.
   - You can photograph inside; each room is a page in the journal.
 - [x] **3. Soft light.** Seats and corners can be made out at any hour, and no more than 3 in 100 dots of a room at night are burnt out to white.
 
-Looked at for reference: Science Museum Group (dining car No. 76, sleeping car No. 3792),
+Pictures: [references](../references/README.md#interiors). Looked at for reference: Science Museum Group (dining car No. 76, sleeping car No. 3792),
 Library of Congress (Santa Fe caboose, Clovis, 1943) and the Bluebell Railway (carriage No. 7598).

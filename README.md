@@ -46,6 +46,7 @@ npm run check      # after a build: plays the game in a real browser and tests i
 ```
 The game lives in `valley/`. Start with [AGENTS.md](AGENTS.md), which explains how
 it is put together, and [plans/](plans/README.md), which says what is finished and
-what comes next.
+what comes next. [references/](references/README.md) holds the photographs we draw
+from, each with its own licence and credit.
 
 Pushes to `main` deploy to GitHub Pages through `.github/workflows/deploy.yml`.

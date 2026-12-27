@@ -7,10 +7,12 @@ Start here, then open the plan you need.
 |---|---|---|
 | [PHOTOGRAPHER.md](PHOTOGRAPHER.md) | **The current direction.** You, on foot, with a camera | 3 of 7 stories built |
 | [RAILWAY.md](RAILWAY.md) | One network: trains that travel between towns instead of circling in each | Planned, not started |
+| [TRACK.md](TRACK.md) | Rails, sleepers and stones, worth looking at from close by | Planned, not started |
 | [ISLAND.md](ISLAND.md) | The nine places, the map, the journeys between them | 9 of 13 stories built; 7 of 9 places open |
 | [TRAINS.md](TRAINS.md) | The five trains, outside | Finished |
 | [INTERIORS.md](INTERIORS.md) | The five trains, inside | Finished |
 | [VALLEY.md](VALLEY.md) | The first valley, and the look of everything | Finished |
+| [references/](../references/README.md) | Photographs of real things to draw from, with their licences | Track, wildlife, interiors, trains |
 | [drafts/](drafts/) | Untested beginnings, kept so they are not lost | Lanternfall |
 
 "Built" means coded, checked and ticked in its plan. It reaches players when its
@@ -18,16 +20,17 @@ pull request is merged to `main`.
 
 ## What comes next, in order
 
-1. **One railway across the island** (Railway 1 to 6)
-2. **Wildlife, close up** (Photographer 4)
-3. **The camera** (Photographer 5)
-4. **Homes and lanes, close up** (Photographer 6)
-5. **Lanternfall** (Island 7)
-6. **Highcrown** (Island 9)
-7. **Round the island** (Island 12)
-8. **Opening day** (Island 13), which also finishes Photographer 7
+1. **The track, close up** (Track 1 to 3)
+2. **One railway across the island** (Railway 1 to 6)
+3. **Wildlife, close up** (Photographer 4)
+4. **The camera** (Photographer 5)
+5. **Homes and lanes, close up** (Photographer 6)
+6. **Lanternfall** (Island 7)
+7. **Highcrown** (Island 9)
+8. **Round the island** (Island 12)
+9. **Opening day** (Island 13), which also finishes Photographer 7
 
-The railway comes first because everything built on a ring of track would have to
+The railway comes before new places because everything built on a ring of track would have to
 be laid again. Wildlife, the camera and homes do not depend on it. Anything built after a story follows its rules: a place opened after
 story 6 needs yards and signposts too.
 
@@ -39,6 +42,9 @@ These come from the owner's own words. Do not undo one without asking.
 |---|---|
 | You are a photographer in first person. Get down at any station, ride any train or boat, walk anywhere on the island | The point of the game is to enjoy the ride and take pictures |
 | Trains travel between towns on different routes, and you take a particular train to reach a town | Today every place has the same loop, with all five trains on it |
+| The track needs depth, drawn from pictures of real track | You stand beside it now |
+| Reference pictures are kept in the repository | So the next person can look at the same things |
+| Everything goes on `main`, which is the default branch | One place to look, and what is there is what is published |
 | All the views from outside stay, for trains and for boats | The owner likes them |
 | No feet or hands are drawn. Grass and flowers move as you pass instead | It should feel natural, not simulated |
 | Point and shoot, for now | Simple first; lenses and settings may come later |
@@ -68,6 +74,7 @@ The working rules for code, tests and sources are in [AGENTS.md](../AGENTS.md).
 
 ## Known gaps
 
+- Up close, the sleepers float above flat gravel. See [TRACK.md](TRACK.md).
 - Every place has a closed ring of track, all much the same shape, and all five trains run in each. See [RAILWAY.md](RAILWAY.md).
 - Nothing has been tried on a real iPad: speed, the feel of the thumb stick, and Safari itself.
 - Nobody has listened to the sound mix. Loudness and balance were measured only.
