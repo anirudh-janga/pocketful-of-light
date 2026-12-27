@@ -34,7 +34,7 @@ below. The player should notice nothing, except that later stories come out bett
   - `track.js` becomes numbers, bed, rails and bridges (with [TRACK.md](TRACK.md)).
   - `main.js` hands out input, quality and buttons to files of their own (with [DESKTOP.md](DESKTOP.md)). `camera.js` gives each way of looking its own file.
   - `fingerprint.mjs` matches before and after each split.
-- [ ] **5. One animal, modelled.** *I want a fox that holds up when it fills the picture.*
+- [ ] **5. One animal, modelled.** *On hold: details now come from procedural generation, see [ENGINE.md](ENGINE.md).* *I want a fox that holds up when it fills the picture.*
   - A trial: the fox, made in Blender or a tool like it, and loaded as a small file. Set beside the one made in code, and beside [photographs](../references/README.md#wildlife).
   - It must take our pencil outlines and light, move smoothly, stay small and cute, and be under about 200 KB.
   - Made by us or under a licence that allows it, and never copied from a film or another game.
@@ -43,8 +43,8 @@ below. The player should notice nothing, except that later stories come out bett
 ## Order
 
 Stories 1 and 2 come before any other work, because the track and railway will
-change a lot of code. Story 3 goes along with everything after that. Story 5 comes
-next, before the small things in [DETAILS.md](DETAILS.md), because it decides how animals are made.
+change a lot of code. Story 3 goes along with everything after that. Story 5 is
+on hold.
 
 ## Not planned
 
