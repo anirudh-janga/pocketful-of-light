@@ -250,6 +250,7 @@ function logWagon() {
   buffers(k, L / 2, 1, '#2f2e33');
   buffers(k, -L / 2, -1, '#2f2e33');
   const grp = k.build();
+  grp.add(ck.build());
   const bg = new Kit();
   bogie(bg, wheels, -1.1);
   bogie(bg, wheels, 1.1);
@@ -534,7 +535,7 @@ function hopper() {
   buffers(k, -L / 2, -1, '#2f2e33');
   const grp = k.build();
   const cargoMesh = ck.build();
-  cargoMesh.visible = false;
+  cargoMesh.visible = true;
   grp.add(cargoMesh);
   const bg = new Kit();
   bogie(bg, wheels, -1.0);
