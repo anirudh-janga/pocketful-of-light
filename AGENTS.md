@@ -1,11 +1,12 @@
 # Working on Inkwell Railways
 
-A cozy game: follow a train round a hand-drawn island and take pictures. It is
+A cozy game: you are a photographer on a hand-drawn island. Ride the trains,
+get down, walk about, and take pictures. It is
 played mostly on an iPad, in Safari. This file is for whoever works on it next.
 
 ## The game, in rules that do not change
 
-- You follow a train and take pictures. No steering, walking, timers, scores or failing.
+- First person, with a camera: ride any train, get down, walk anywhere dry, take pictures (PHOTOGRAPHER.md). The views that follow a train from outside stay too. No timers, scores or failing. You never see your own body.
 - **Never any people**, not even far away. Life is shown by animals, washing, smoke and lit windows.
 - The look is a hand-drawn 1970s Alpine animation: clear colour, fine pencil outlines, detail you can lean in to. Not brush strokes, not photographs. The island map is the one thing drawn in 8-bit style. Never name or copy a studio, film or character.
 - Grass and cozy homes matter most.
@@ -25,6 +26,7 @@ valley/src/isles/here.js          which place this page shows
 valley/src/land.js, track.js, village.js, woods.js, haunts.js   turn a place into numbers
 valley/src/ground.js, water.js, trees.js, homes.js, fauna.js…   draw those numbers
 valley/src/trains/, rooms/        the five trains and their interiors
+valley/src/walk.js, gangway.js     where you can walk, as numbers; feet.js is getting on and off
 valley/src/world.js               puts it together; camera.js, photo.js, journal.js, map.js are the player's side
 valley/test/                      checks that need no browser
 valley/check.cjs                  checks in a real browser
@@ -67,6 +69,7 @@ every part of Edelbrook. Compare before and after; it should only change on purp
 
 - Test against the **real world**, not only against the code: gradients, curves, heights and widths come from cited sources. One unit is about 3 metres. Record a source beside any figure you add.
 - A bug gets a check that fails first, then the fix.
+- `valley/test/reach.mjs` walks out from every station by the same rules as the player. Every door and viewpoint must be reachable.
 - `valley/test/shores.mjs` looks for water in the wrong place: land in a lake, streams shut off or buried, lakes that spill, boats over land. If somebody spots another oddity, teach it there.
 - Never weaken or skip a check to get it to pass.
 - **Look at pictures.** Checks do not see ugliness. Judge by day and by night, at iPad and phone size.
@@ -88,7 +91,7 @@ the owner to another site.
 
 ## Pull requests
 
-- One story, one pull request, from a branch. The story and its acceptance criteria are in `VALLEY.md`, `TRAINS.md` or `ISLAND.md`; tick it in the same pull request.
+- One story, one pull request, from a branch. The story and its acceptance criteria are in `PHOTOGRAPHER.md`, `VALLEY.md`, `TRAINS.md` or `ISLAND.md`; tick it in the same pull request.
 - Merge only when `npm test`, `npm run build` and `npm run check` all pass. Merging to `main` publishes the site.
 - Write for a reader who is not a programmer: short, plain, what changed for the player first.
 

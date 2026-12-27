@@ -27,6 +27,6 @@ export const paths = [
   { pts: [[46, 4], [58, 0], [66, -8]] },
 ];
 export const spots = [
-  { id: 'quay', name: 'The quay', at: [6, -13], look: [4, 40], pitch: 0.05 }, { id: 'mole', name: 'The breakwater', at: [58, 62], look: [18, 82], pitch: 0.06 },
+  { id: 'quay', name: 'The quay', at: [6, -13], look: [4, 40], pitch: 0.05 }, { id: 'mole', name: 'The breakwater', at: [63, 63.5], look: [18, 82], pitch: 0.06 },
   { id: 'stairs', name: 'The city steps', at: [-70, 4], look: [-100, 6], pitch: 0.24 }, { id: 'cape', name: 'The cape', at: [66, 54], look: [0, 20], pitch: 0 },
 ];

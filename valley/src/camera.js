@@ -1,7 +1,9 @@
 import * as THREE from 'three';
 import { hAt, field, dWater, waterAt, RAILS } from './land.js';
 import { Inside } from './inside.js';
+import { light } from './light.js';
 import { railAt, inTunnel, gapAt, MOUTHS, LOOP, tunnelLamp } from './track.js';
+import { Walker, EYE } from './walk.js';
 import { clamp, ss, mix, hash } from './util.js';
 // The camera looks after itself. You choose how to follow; dragging turns it
 // and pinching brings it closer.
@@ -11,6 +13,7 @@ export const WAYS = [
   { id: 'window', name: 'Window', fov: 58 },
   { id: 'inside', name: 'Inside', fov: 60 },
   { id: 'line', name: 'By the line', fov: 40 },
+  { id: 'walk', name: 'On foot', fov: 58 },
   { id: 'sky', name: 'From above', yaw: 2.5, pitch: 0.52, dist: 34, near: 10, far: 85, lead: 0.5 },
 ];
 const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), eye = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
@@ -20,15 +23,20 @@ const IN = (MOUTHS[0] / RAILS.length) * LOOP, OUT = (MOUTHS[1] / RAILS.length) *
 export const under = (s) => { const q = ((s % LOOP) + LOOP) % LOOP; return q > IN - 5 && q < OUT + 6; };
 const dim = (s) => { const q = ((s % LOOP) + LOOP) % LOOP; return ss(IN - 3, IN + 2, q) * ss(OUT + 3, OUT - 2, q); };
 export class Rider {
-  constructor(cam) { this.cam = cam; this.fov = 46; this.lift = 0; this.spot = null; this.heading = null; this.turnX = this.turnY = 0; this.tilt = 0; this.block = this.leafy = () => 0; this.room = new Inside(); this.go('side'); }
-  go(id) { const w = (this.way = WAYS.find((q) => q.id === id)); this.yaw = w.yaw || 0; this.pitch = w.pitch || 0; this.dist = w.dist || 0; this.fov = w.fov || 46; this.turnX = this.turnY = 0; this.spot = null; this.heading = null; this.lift = 0; this.fresh = true; this.rise = 0; this.lean = 0; this.lens = 1; this.peep = 60; }
-  drag(dx, dy) { const w = this.way; if (w.dist && !this.indoors) { this.yaw -= dx * 0.005; this.pitch = clamp(this.pitch + dy * 0.004, -0.12, 1.25); } else { const k = (this.indoors ? 60 : this.fov) * 0.00012 * 0.35; this.turnX += dx * k * 1.2; this.turnY = clamp(this.turnY + dy * k, -0.8, 0.9); if (w.id === 'window') this.turnX = clamp(this.turnX, -1.15, 1.15); } }
+  constructor(cam) { this.cam = cam; this.fov = 46; this.lift = 0; this.spot = null; this.heading = null; this.turnX = this.turnY = 0; this.tilt = 0; this.block = this.leafy = () => 0; this.room = new Inside(); this.walker = new Walker(); this.push = [0, 0]; this.go('side'); }
+  go(id) { if (id !== 'walk') this.leave?.(); const w = (this.way = WAYS.find((q) => q.id === id)); this.yaw = w.yaw || 0; this.pitch = w.pitch || 0; this.dist = w.dist || 0; this.fov = w.fov || 46; this.turnX = this.turnY = 0; this.spot = null; this.heading = null; this.lift = 0; this.fresh = true; this.rise = 0; this.lean = 0; this.lens = 1; this.peep = 60; }
+  drag(dx, dy) { const w = this.way; if (w.dist && !this.indoors) { this.yaw -= dx * 0.005; this.pitch = clamp(this.pitch + dy * 0.004, -0.12, 1.25); } else if (w.id === 'walk') { const k = this.fov * 0.00006; this.walker.turn(dx * k, dy * k); } else { const k = (this.indoors ? 60 : this.fov) * 0.00012 * 0.35; this.turnX += dx * k * 1.2; this.turnY = clamp(this.turnY + dy * k, -0.8, 0.9); if (w.id === 'window') this.turnX = clamp(this.turnX, -1.15, 1.15); } }
   zoom(k) { const w = this.way; if (this.indoors) { this.peep = clamp(this.peep * k, 16, 74); return; } if (w.dist) { const d = clamp(this.dist * k, w.near, w.far); if (d === this.dist) this.fov = clamp(this.fov * k, 14, 60); else this.dist = d; if (this.fov < 46 && k > 1) this.fov = Math.min(46, this.fov * k); } else this.fov = clamp(this.fov * k, 12, 64); }
   // a good place to wait: near the line, a little to one side, with a clear view
   wait(t) { let best = null; for (let k = 0; k < 26; k++) { const s = t.s + 15 + hash(k, Math.round(t.s)) * 14; if (inTunnel(s) || inTunnel(s - 9)) continue; railAt(s, a); railAt(s + 0.5, b); c.subVectors(b, a).normalize(); const side = k % 2 ? 1 : -1, off = 2.7 + hash(k, 5) * 4.5, x = a.x - c.z * off * side, z = a.z + c.x * off * side, g = hAt(x, z); if (field(dWater, x, z) < 0.6) continue; if (this.block(x, z) || this.leafy(x, z)) continue; let shut = 0; for (const back of [0, 6, 12]) { railAt(s - back, b); for (let q = 0.12; q < 0.9; q += 0.13) if (this.block(x + (b.x - x) * q, z + (b.z - z) * q) || this.leafy(x + (b.x - x) * q, z + (b.z - z) * q)) { shut++; break; } } const y = Math.max(g + 0.75, a.y + 0.45), score = -Math.abs(g + 0.8 - a.y) * 0.9 - (g > a.y + 1.6 ? 9 : 0) + ss(2, 6, gapAt(s - 6)) * 0.8 + hash(k, 9) * 0.9 - shut * 3; if (!best || score > best.score) best = { x, y, z, s, score }; }
     if (best) this.spot = best; else if (!this.spot) { railAt(t.s + 20, a); this.spot = { x: a.x + 3, y: Math.max(a.y + 1, hAt(a.x + 3, a.z) + 1), z: a.z, s: t.s + 20 }; } this.turnX = this.turnY = 0; }
+  // your own two feet: the world from eye height
+  stroll(dt, scene) { const k = this.walker, cam = this.cam; if (this.away) this.away = false; this.indoors = false; this.room.enter(null, scene); cam.near = 0.05; k.update(dt, ...this.push, this.cars || []); k.feet(light.uFeet.value); eye.set(k.x, k.y + EYE + k.bob() + this.rise * 0.12, k.z); cam.position.copy(eye); const p = clamp(k.pitch + this.lean, -1.4, 1.4), q = Math.cos(p); cam.lookAt(eye.x + Math.sin(k.yaw) * q, eye.y + Math.sin(p), eye.z + Math.cos(k.yaw) * q); this.lensOn(this.fov); }
+  // looking somewhere else: the grass forgets you were there
+  leave() { for (const f of light.uFeet.value) f.z = 0; this.push = [0, 0]; }
   update(t, dt, scene, time = 0) {
     const w = this.way, cam = this.cam; let fov = this.fov;
+    if (w.id === 'walk') return this.stroll(dt, scene);
     const lead = w.dist ? Math.min(t.length * w.lead, w.id === 'side' ? 3.2 : 99) : 0, away = w.id !== 'line' && under(t.s - (w.id === 'window' ? t.length * 0.5 : lead)); if (away !== !!this.away) { this.away = away; this.fresh = true; this.heading = null; this.turnX = this.turnY = 0; this.cut?.(); }
     const indoors = (this.indoors = away || w.id === 'inside'); this.room.enter(indoors ? t : null, scene); cam.near = indoors ? 0.03 : 0.12;
     if (indoors) {
@@ -45,6 +53,7 @@ export class Rider {
     } else {
       const to = this.spot ? t.s - this.spot.s : 99; if (!this.spot || to > t.length + 7 || to < -40) this.wait(t); const q = this.spot; eye.set(q.x, q.y + this.rise, q.z); a.copy(t.head); a.y += 0.75; if (t.s > q.s) a.lerp(t.mid, ss(0, t.length, t.s - q.s)); a.sub(eye); const y = Math.atan2(a.x, a.z) + this.turnX, p = clamp(Math.asin(a.y / a.length()) + 0.05 + this.turnY, -1.2, 1.2); cam.position.copy(eye); cam.lookAt(eye.x + Math.sin(y) * Math.cos(p), eye.y + Math.sin(p), eye.z + Math.cos(y) * Math.cos(p));
     }
-    fov *= cam.aspect < 1 ? 1.22 : 1; cam.fov = (Math.atan(Math.tan((fov * Math.PI) / 360) / this.lens) * 360) / Math.PI; if (this.lean) cam.rotateX(this.lean); cam.up.copy(UP); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    if (this.lean) cam.rotateX(this.lean); this.lensOn(fov);
   }
+  lensOn(fov) { const cam = this.cam; fov *= cam.aspect < 1 ? 1.22 : 1; cam.fov = (Math.atan(Math.tan((fov * Math.PI) / 360) / this.lens) * 360) / Math.PI; cam.up.copy(UP); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); }
 }
