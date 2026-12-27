@@ -40,9 +40,11 @@ One unit is about 3 metres.
 
 ## Controls
 
-| Doing | Touch | Keyboard |
+As they are now. What they will become is in [DESKTOP.md](DESKTOP.md).
+
+| Doing | Touch | Mouse and keyboard |
 |---|---|---|
-| Walk, row, move about indoors | Thumb stick, bottom left | Arrow keys; Shift hurries on foot |
+| Walk, row, move about indoors | Thumb stick, bottom left | Arrow keys or WASD; Shift hurries on foot |
 | Look round | Drag | Drag with the mouse |
 | Come closer | Pinch | Wheel |
 | Get down, climb aboard, take a boat, step ashore | The red buttons, which appear when you can | The same buttons |

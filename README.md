@@ -5,20 +5,21 @@ five trains, get down at the station, walk through the meadows and lanes to
 anybody's door, row out on the water, and take pictures of what you find: mountains and lakes,
 harbours, tulip fields, snowbound cabins, wild flowers and animals, from sunrise
 to starlight. There are no people, no money, no timers and no way to fail.
-Built for iPad in Safari; it also works on a phone or with a mouse and keyboard.
+It runs in a web browser, with nothing to install. Desktop comes first; it also
+works on tablets and phones by touch.
 
 ### ▶ [Play Inkwell Railways](https://anirudh-janga.github.io/train-game/)
 
-On iPad, *Share → Add to Home Screen* runs it full-screen.
+On an iPad, *Share → Add to Home Screen* runs it full-screen.
 
 ## How to play
 - **Ride:** pick a train, on the map or from the bar, and how to see it: alongside, ahead, from the window, inside, by the line or from above.
 - **Get down:** trains wait at the station. Press **Get down**, or choose **On foot** to be let off at the next stop.
-- **Walk:** use the thumb stick, or the arrow keys (hold Shift to hurry). Grass and flowers lean out of your way. Go anywhere dry.
+- **Walk:** use the arrow keys or WASD (hold Shift to hurry), or the thumb stick. Grass and flowers lean out of your way. Go anywhere dry.
 - **Move about on board:** choose **Inside** and walk up and down the room, sit by a window, or lean in to look at the tables.
 - **Climb aboard:** stand beside a waiting train and press the button. On the platform it tells you which train is next.
 - **Take a boat:** stand beside a rowing boat and row it with the thumb stick, or take a trip on a steamer, sailing boat or fishing boat. Step ashore wherever it is dry.
-- **Look:** drag to look around, pinch to come closer.
+- **Look:** drag to look around. Scroll or pinch to come closer.
 - **Explore:** open the **Map** to go to another town or village.
 - **Take a picture:** press the red button, or Space. **Camera** has zoom, height, tilt, a soft background, frame shapes and *Hold the moment*.
 - **Light:** tap the clock to choose an hour, hold the light or let time pass. A day takes twelve minutes.

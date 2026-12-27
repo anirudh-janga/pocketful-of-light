@@ -55,7 +55,7 @@ trains pass them inside a long tunnel.
 
 ## How it can be built
 
-- **Still one place drawn at a time.** An iPad cannot hold the whole island. The journey between two places happens inside the train, in a tunnel, while the next one loads, as it does now.
+- **Still one place drawn at a time.** The whole island at once is too much for most computers, and far too much for a tablet. The journey between two places happens inside the train, in a tunnel, while the next one loads, as it does now.
 - **A timetable in numbers.** One file says where every train is for any moment: in which place and how far along, or between which two. It uses no drawing and runs in Node. The map, the stations and the 3D view all ask it, so they cannot disagree.
 - **The clock belongs to the page that stays** (`shell.js`), so trains elsewhere keep moving while you change places.
 - **A place describes a line with two ends,** or more where routes meet, instead of a ring. `track.js`, `trains.js`, `camera.js`, `map.js` and several checks assume a ring today (`LOOP`), and this is the biggest part of the work.

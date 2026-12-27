@@ -2,7 +2,7 @@
 
 A cozy game: you are a photographer on a hand-drawn island. Ride the trains,
 get down, walk about, row out on the water, and take pictures. It is
-played mostly on an iPad, in Safari. This file is for whoever works on it next.
+a web game for desktop browsers first, and it works on tablets and phones too. This file is for whoever works on it next.
 
 **Read first:** [plans/README.md](plans/README.md) says what is finished, what
 comes next and what the owner has decided. The direction now is
@@ -96,15 +96,30 @@ every part of Edelbrook. Compare before and after; it should only change on purp
 - `valley/test/place.mjs` also walks to every rowing boat and rows it about for minutes, which must never touch land.
 - `valley/test/shores.mjs` looks for water in the wrong place: land in a lake, streams shut off or buried, lakes that spill, boats over land. If somebody spots another oddity, teach it there.
 - Never weaken or skip a check to get it to pass.
-- **Look at pictures.** Checks do not see ugliness. Judge by day and by night, at iPad and phone size, from the train and from close by on foot.
-- Say plainly what was not checked. Sound by ear and speed on a real iPad cannot be checked here.
+- **Look at pictures.** Checks do not see ugliness. Judge by day and by night, at desktop size first, then tablet and phone, from the train and from close by on foot.
+- Say plainly what was not checked. Sound by ear, real speed and the feel of the controls cannot be checked here: the browser used has no graphics chip.
 
-## iPad
+## Screens, input and speed
 
+Desktop browsers come first, with a mouse and keyboard. Tablets and phones come
+second and must keep working. See [plans/DESKTOP.md](plans/DESKTOP.md).
+
+- Design at 1440 x 900 and 1920 x 1080, then see that it still works at tablet and phone size.
+- Every action has a key and a button. Never depend on hovering, or on a touch gesture, alone.
 - One place is drawn at a time, in a frame that is thrown away on leaving, so its memory comes back.
 - Merge small shapes (`Solid`), use instances for grass, flowers and trees, and split by tiles so what is out of view costs nothing.
 - `main.js` lowers quality step by step if frames are slow. Pictures always get full quality.
-- Buttons are at least 44 px, and stay clear of the rounded corners.
+- Buttons are at least 44 px for touch, and stay clear of rounded corners.
+
+## Code style
+
+The code is moving to readable lines and TypeScript, step by step. See
+[plans/CODE.md](plans/CODE.md). Until each step is done:
+
+- One statement to a line, and lines under about 110 characters, in everything new. Much of the older code packs several functions into one line. Do not copy that.
+- Use words for names, except for x, y, z and simple loop counters.
+- Do not reformat a file in the same pull request as a change to what it does.
+- Once TypeScript is set up (Code 2), write new files in it, and move a file before giving it real work.
 
 ## Pictures and sounds from outside
 
