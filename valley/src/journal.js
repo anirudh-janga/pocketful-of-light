@@ -14,6 +14,7 @@ export const PAGES = [
 export const ask = (p) => { const s = p.seen, one = (t, id) => s.find((e) => (e.type === t || (t === 'sight' && e.type === 'boat')) && (!id || e.id === id)); return { has: (t, id) => !!one(t, id), n: (t, id) => one(t, id)?.n || 0, size: (t, id) => one(t, id)?.size || 0, kinds: (t) => s.filter((e) => e.type === t && (t !== 'flower' || e.size > 0.024)).length, sum: (t) => s.filter((e) => e.type === t).reduce((q, e) => q + e.n, 0), air: s.some((e) => e.air), light: lightAt(p.hour)[2] }; };
 const dark = (q) => q.light === 'night' || q.light === 'dusk', warm = (q) => q.light === 'sunset' || q.light === 'golden';
 export const MOMENTS = [
+  { id: 'terrier', name: 'The littlest engine', hint: 'The Meadow Local among three kinds of flower', ok: (q) => q.has('train', 'local') && q.kinds('flower') > 2 },
   { id: 'crimson', name: 'Crimson and gold', hint: 'The Lakeside Express in golden evening light', ok: (q) => q.has('train', 'express') && warm(q) },
   { id: 'arches', name: 'Sunset on the viaduct', hint: 'A train on the viaduct as the sun goes down', ok: (q) => q.has('train') && q.has('sight', 'viaduct') && warm(q) },
   { id: 'mist', name: 'Mist on the water', hint: 'The lake at dawn', ok: (q) => q.has('sight', 'lake') && (q.light === 'dawn' || q.light === 'sunrise') },
