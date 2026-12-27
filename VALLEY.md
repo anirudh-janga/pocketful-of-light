@@ -129,12 +129,12 @@ them by surprise.*
 *As a player, I want to take breathtaking pictures and keep them, so that I can
 come back to them.*
 
-- [ ] Zoom, height, tilt, soft background focus, and a choice of frame shapes.
-- [ ] Pictures are drawn sharper than the screen, at least 2400 pixels on the
+- [x] Zoom, height, tilt, soft background focus, and a choice of frame shapes.
+- [x] Pictures are drawn sharper than the screen, at least 2400 pixels on the
       long side.
-- [ ] They are kept in an album on the device and are still there after closing
+- [x] They are kept in an album on the device and are still there after closing
       the page. I can save, share or delete each one.
-- [ ] Each picture remembers its place, its time of day and what was in it.
+- [x] Each picture remembers its place, its time of day and what was in it.
 
 ## 12. The valley journal
 *As a player, I want gentle ideas for what to look for, so that I always have a
