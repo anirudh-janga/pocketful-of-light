@@ -4,10 +4,11 @@
   "description": "A cozy pixel-art railway game: ride scenic trains and photograph them",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && vite build valley",
     "preview": "vite preview",
     "survey": "node scripts/survey.js",
-    "studio": "vite build studio"
+    "valley": "vite build valley",
+    "check": "node valley/check.cjs"
   },
   "repository": {
     "type": "git",
