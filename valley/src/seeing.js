@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { hAt, PLACES } from './land.js';
+import { hAt, PLACES, QUIET } from './land.js';
 import { all as TREES } from './woods.js';
 import { HOMES, NAMES } from './village.js';
 import { FLOWERS } from './flowers.js';
@@ -22,6 +22,7 @@ export const SIGHTS = [
   { id: 'lake', name: 'The lake', far: 90, pts: [[0, 0], [-14, -4], [12, 4], [0, 12], [0, -12], [24, -2], [-24, -4]].map(([a, b]) => new THREE.Vector3(MID.x + a, 0.05, MID.z + b)), need: 1 },
   { id: 'tea', name: 'The tea gardens', far: 60, pts: BUSHES.filter((_, k) => k % 90 === 0).map((b) => P(b.x ?? b[0], b.z ?? b[1], 0.4)), need: 2 },
   { id: 'tunnel', name: 'The tunnel', far: 45, pts: MOUTHS.map((k) => new THREE.Vector3(RAILS[k].x, RAILS[k].y + 1, RAILS[k].z)), need: 1 },
+  { id: 'quiet', name: 'The quiet lakes', far: 60, pts: QUIET.flatMap((l) => [[0, 0], [0.4, 0], [-0.4, 0], [0, 0.4], [0, -0.4]].map(([a, b]) => new THREE.Vector3(l.x + a * l.rx, l.y + 0.05, l.z + b * l.rz))), need: 2 },
   { id: 'strings', name: 'String lights', far: 32, pts: STRINGS, need: 2, lit: true },
 ];
 const v = new THREE.Vector3(), ray = new THREE.Vector3(), q = new THREE.Vector3();

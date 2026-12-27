@@ -31,6 +31,7 @@ export const MOMENTS = [
   { id: 'tea', name: 'Tea for the railcar', hint: 'Any train beside the tea gardens', ok: (q) => q.has('train') && q.has('sight', 'tea') },
   { id: 'windows', name: 'Windows aglow', hint: 'Three homes after dark', ok: (q) => q.sum('home') > 2 && dark(q) },
   { id: 'fireflies', name: 'Fireflies', hint: 'Little lights in the meadow at night', ok: (q) => q.has('animal', 'firefly') },
+  { id: 'moonlit', name: 'Only the moon', hint: 'One of the quiet lakes at night', ok: (q) => q.has('sight', 'quiet') && dark(q) },
   { id: 'strings', name: 'Under the string lights', hint: 'A train and a string of lights after dark', ok: (q) => q.has('train') && q.has('sight', 'strings') && dark(q) },
   { id: 'swarm', name: 'A meadow full of stars', hint: 'Four clouds of fireflies in one picture', ok: (q) => q.n('animal', 'firefly') > 3 },
   { id: 'tunnel', name: 'Out of the hill', hint: 'A train at the tunnel', ok: (q) => q.has('train') && q.has('sight', 'tunnel') },
