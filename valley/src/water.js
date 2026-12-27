@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { C, ss } from './util.js';
+import { isle } from './isles/here.js';
 import { light } from './light.js';
-import { X0, Z0, W, D, RUNS, TARN, QUIET, lakeEdge } from './land.js';
+import { RUNS, QUIET, lakeEdge } from './land.js';
 import { LAND_GLSL } from './grass.js';
 import { GUST } from './wind.js';
 import { uMirror } from './mirror.js';
@@ -9,16 +10,21 @@ import { uBoats } from './boats.js';
 const HEAD = `${GUST} uniform vec3 uSun,uSunC,uSky,uFog,uDeep,uShal,uZen,uHor; uniform float uFogD; varying vec3 vP; varying vec4 vF;`;
 const FINISH = `c=mix(uFog,c,exp(-pow(D*uFogD,2.))); gl_FragColor=vec4(c,1.);`;
 export function buildWater(tex) {
-  const grp = new THREE.Group(), uni = { ...light, ...tex, uDeep: { value: C('#2f7f9e') }, uShal: { value: C('#6cc3bd') }, uY: { value: 0 } }, VS = 'attribute vec4 flow; attribute float fade; varying float vE; varying vec3 vP; varying vec4 vF; void main(){ vP=(modelMatrix*vec4(position,1.)).xyz; vF=flow; vE=fade; gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.); }';
-  const still = (y, calm = 1) => new THREE.ShaderMaterial({ uniforms: { ...uni, ...uMirror, uBoats, uY: { value: y }, uCalm: { value: calm } }, vertexShader: VS, fragmentShader: `${HEAD} ${LAND_GLSL} uniform float uY,uMir,uMirY,uCalm,uMoon; uniform vec3 uMoonP; uniform sampler2D tMirror; uniform mat4 uMirM; uniform vec4 uBoats[4];
+  const grp = new THREE.Group(), uni = { ...light, ...tex, uDeep: { value: C(isle.sea?.deep || '#2f7f9e') }, uShal: { value: C(isle.sea?.shoal || '#6cc3bd') }, uY: { value: 0 } }, VS = 'attribute vec4 flow; attribute float fade; varying float vE; varying vec3 vP; varying vec4 vF; void main(){ vP=(modelMatrix*vec4(position,1.)).xyz; vF=flow; vE=fade; gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.); }';
+  const still = (y, calm = 1, ice = 0) => new THREE.ShaderMaterial({ uniforms: { ...uni, ...uMirror, uBoats, uY: { value: y }, uCalm: { value: calm }, uIce: { value: ice }, uSurf: { value: isle.sea?.surf || 0 } }, vertexShader: VS, fragmentShader: `${HEAD} ${LAND_GLSL} uniform float uY,uMir,uMirY,uCalm,uMoon,uIce,uSurf; uniform vec3 uMoonP; uniform sampler2D tMirror; uniform mat4 uMirM; uniform vec4 uBoats[4];
     void main(){ float dep=uY-ground(vP.xz); float w=gn(vP.xz*vec2(.35,1.1)+uTime*.25*uCalm)*.6+gn(vP.xz*vec2(.9,2.6)-uTime*.3*uCalm)*.4; w=mix(.5,w,uCalm); vec3 V=cameraPosition-vP; float D=length(V); V/=D;
       vec3 c=mix(uShal,uDeep,smoothstep(.0,2.4,dep+(w-.5)*.5))*(uSunC*.2+uSky*.62); vec3 n=normalize(vec3((w-.5)*.22,1.,(gn(vP.xz*.8+9.)-.5)*.3*uCalm)); vec3 r=reflect(-V,n); float fr=pow(1.-max(V.y,0.),3.); float wake=0.; if(uY<1.) for(int i=0;i<4;i++){ vec4 b=uBoats[i]; vec2 q=vP.xz-b.xy; float big=i==0?1.:.42, al=-dot(q,b.zw)/big, ac=abs(dot(q,vec2(-b.w,b.z)))/big; float arm=smoothstep(.5,.05,abs(ac-(.75+al*.24))-.02*al)*smoothstep(-3.6,-1.5,al)*smoothstep(17.,3.,al); float trail=smoothstep(.85,.2,ac)*smoothstep(1.8,3.8,al)*smoothstep(14.,4.,al); float br=gn(vP.xz*3.2+uTime*.4); wake=max(wake,max(arm*smoothstep(.3,.62,br+arm*.18),trail*smoothstep(.42,.66,br))); n.xz+=vec2(sin(al*2.6-uTime*2.))*.05*arm; }
       if(uMir>.5&&abs(uY-uMirY)<.1){ vec4 m=uMirM*vec4(vP.x,uY,vP.z,1.); vec2 uv=m.xy/m.w+vec2((gn(vP.xz*vec2(.7,3.)+uTime*.3)-.5)*.02,(gn(vP.xz*vec2(.5,3.6)-uTime*.45)-.5)*.075+(w-.5)*.03)*uCalm*min(1.,6./D+.15)+n.xz*.05*min(1.,8./D); vec3 rf=texture2D(tMirror,clamp(uv,vec2(.002),vec2(.998))).rgb; c=mix(c,rf*vec3(.9,.97,1.),clamp(mix(.5,.2,uCalm)+fr*.95,0.,.92)*smoothstep(mix(-.05,.02,uCalm),mix(.1,.5,uCalm),dep)); fr=0.; } c=mix(c,mix(uHor,uZen,pow(clamp(r.y,0.,1.),.55)),fr*.72); c*=.9+.2*w;
       c+=uSunC*pow(max(dot(r,uSun),0.),90.)*.8*step(.45,w); // the path the moon lays on the water, broken by the ripples
       { vec2 mp=normalize(uMoonP.xz), to=vP.xz-cameraPosition.xz; float al=dot(to,mp), ac=abs(dot(to,vec2(-mp.y,mp.x))), wd=.5+al*.055, br=gn(vec2(dot(vP.xz,vec2(-mp.y,mp.x))*.9,dot(vP.xz,mp)*4.2)-uTime*vec2(.05,.3))*.65+gn(vP.xz*vec2(2.1,5.)+uTime*.2)*.35; float path=smoothstep(wd*1.9,0.,ac+(br-.5)*wd*1.2)*step(0.,al)*smoothstep(.46,.6,br)*uMoon*smoothstep(.0,.25,dep); c+=vec3(.62,.72,.95)*path*mix(1.5,.8,uCalm); c+=vec3(.05,.075,.15)*uMoon*(1.-uCalm)*(.6+.4*smoothstep(wd*7.,0.,ac)); }
-      float sh=smoothstep(.16,.04,dep+sin(uTime*.7+vP.x*.6)*.03)*step(.38,gn(vP.xz*2.4+uTime*.2))*mix(.25,1.,uCalm); float s2=smoothstep(.035,0.,abs(dep-.42-.07*sin(uTime*.5+vP.x*.2)))*step(.55,gn(vP.xz*1.3))*step(.9,uCalm); c=mix(c,(uSunC*.36+uSky*.6)*1.02,max(max(sh,s2*.6),wake*.95)*.85); ${FINISH} }` });
-  const flat = (x, z, w, d, y, calm) => { const g = new THREE.PlaneGeometry(w, d); g.rotateX(-Math.PI / 2); g.setAttribute('flow', new THREE.BufferAttribute(new Float32Array(16), 4)); const m = new THREE.Mesh(g, still(y, calm)); m.position.set(x, y, z); grp.add(m); return m; };
-  const lake = flat(5, 22, 134, 84, 0); flat(TARN.x, TARN.z, 34, 28, TARN.y); for (const q of QUIET) flat(q.x, q.z, q.rx * 2 + 14, q.rz * 2 + 14, q.y, 0.12);
+      float sh=smoothstep(.16,.04,dep+sin(uTime*.7+vP.x*.6)*.03)*step(.38,gn(vP.xz*2.4+uTime*.2))*mix(.25,1.,uCalm); float s2=smoothstep(.035,0.,abs(dep-.42-.07*sin(uTime*.5+vP.x*.2)))*step(.55,gn(vP.xz*1.3))*step(.9,uCalm); if(uSurf>0.){ // waves that run up the beach, break and draw back
+        float fr2=gn(vP.xz*.16)*3.+gn(vP.xz*.7)*.7, ph=dep*2.7+uTime*.75+fr2, cr=pow(.5+.5*sin(ph),7.)*smoothstep(3.2,.5,dep), lace=smoothstep(.35,.62,gn(vP.xz*2.6+uTime*.2)*.6+cr*.55); sh=max(sh,cr*lace*uSurf*(uY<1.?1.:0.)); c+=vec3(.05,.12,.1)*smoothstep(.35,.9,sin(ph+.7))*smoothstep(4.,.8,dep)*uSky; }
+      c=mix(c,(uSunC*.36+uSky*.6)*1.02,max(max(sh,s2*.6),wake*.95)*.85*(1.-uIce));
+      if(uIce>0.){ // a frozen lake: clear blue ice, white cracks, and snow blown across it
+        vec2 q=vP.xz; float cr=min(abs(gn(q*.5+gn(q*.9)*1.4)-.5),abs(gn(q*1.3+9.)-.5)*1.6), sn=smoothstep(.5,.72,gn(q*.22+3.)*.65+gn(q*1.1)*.35+smoothstep(.5,.0,dep)*.4); vec3 ic=mix(vec3(.38,.62,.74),vec3(.62,.82,.88),gn(q*.35))*(uSunC*.22+uSky*.62); ic=mix(ic,c,.42); ic=mix(ic,vec3(.93,.97,1.)*(uSunC*.27+uSky*.62),smoothstep(.022,.0,cr)*.6*smoothstep(60.,12.,D)); c=mix(ic,vec3(.95,.97,1.)*(uSunC*.3+uSky*.62),sn); }
+      ${FINISH} }` });
+  const flat = (x, z, w, d, y, calm, ice) => { const g = new THREE.PlaneGeometry(w, d); g.rotateX(-Math.PI / 2); g.setAttribute('flow', new THREE.BufferAttribute(new Float32Array(16), 4)); const m = new THREE.Mesh(g, still(y, calm, ice)); m.position.set(x, y, z); grp.add(m); return m; };
+  const lake = isle.waters.map((q) => flat(...q.at, ...q.size, q.y))[0]; for (const q of QUIET) flat(q.x, q.z, q.rx * 2 + 14, q.rz * 2 + 14, q.y, q.calm ?? 0.12, q.ice);
   // running water: a ribbon laid along each course, x across, y distance, z steepness
   const mat = new THREE.ShaderMaterial({ uniforms: uni, side: THREE.DoubleSide, transparent: true, vertexShader: VS, fragmentShader: `${HEAD} varying float vE;
     void main(){ float st=clamp(vF.z,0.,1.),sp=1.1+st*2.6; vec2 u=vec2(vF.x*vF.w,vF.y); float a=gn(vec2(u.x*2.2,u.y*mix(.8,.35,st)-uTime*sp)),b=gn(vec2(u.x*5.,u.y*mix(1.9,.7,st)-uTime*sp*1.5)),w=a*.6+b*.4; vec3 V=cameraPosition-vP; float D=length(V); V/=D; vec3 up=normalize(vec3((w-.5)*.4,1.,(b-.5)*.4));

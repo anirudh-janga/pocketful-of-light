@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Works, wheel, motion, piece, plate, bogie, finish, arc, round, BRASS, COPPER, STEEL, IRON, CREAM } from './works.js';
+import { Works, wheel, motion, piece, plate, bogie, finish, arc, round, BRASS, STEEL, IRON } from './works.js';
 // The Mountain Goods: black, brass and timber, after the "Inyo" of 1875.
 const MAROON = '#7d3226', DEEP = '#572019', INK = '#2c323e', RED = '#d63a2a', GOLD = '#f0c65a', WHITE = '#efe9da', WOOD = '#a06a3c', ROPE = '#d9c08a', P = Math.PI, V = (x, y, z) => new THREE.Vector3(x, y, z);
 const dice = (q) => () => ((q = (q * 16807) % 2147483647) / 2147483647), ICO = new THREE.IcosahedronGeometry(1, 0);

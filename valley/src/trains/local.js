@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Works, wheel, motion, piece, plate, finish, arc, round, BRASS, COPPER, STEEL, IRON, BLACK, CREAM } from './works.js';
+import { Works, wheel, motion, piece, plate, finish, arc, round, BRASS, COPPER, STEEL, IRON, BLACK } from './works.js';
 // The Meadow Local: tiny, golden and cheerful, after the Brighton "Terriers".
 const OCHRE = '#d1902f', GREEN = '#2f5a3c', LINE = '#f4ead0', FRAME = '#a5352c', TEAK = '#9a5b30', DARK = '#6d3d20', P = Math.PI, V = (x, y, z) => new THREE.Vector3(x, y, z);
 // an ochre panel with a green edge and a thin white line, as on the real one

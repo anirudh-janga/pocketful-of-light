@@ -1,10 +1,11 @@
 import * as THREE from 'three';
+import { isle } from './isles/here.js';
 import { QUIET } from './land.js';
 // A second, smaller view of the valley from under the water: what the lake
 // reflects. Grass and flowers are left out, and it rests when no lake is in sight.
 export const uMirror = { tMirror: { value: null }, uMirM: { value: new THREE.Matrix4() }, uMir: { value: 0 }, uMirY: { value: 0 } };
 export class Mirror {
-  constructor(renderer, scene, lake) { this.r = renderer; this.scene = scene; this.lake = lake; this.cam = new THREE.PerspectiveCamera(); this.cam.layers.set(1); this.cam.matrixAutoUpdate = true; this.H = 640; this.skip = 0; this.f = new THREE.Frustum(); this.m = new THREE.Matrix4(); this.boxes = [[2, 26, 52, 34, 0], ...QUIET.map((q) => [q.x, q.z, q.rx + 3, q.rz + 3, q.y])].map(([x, z, a, b, y]) => ({ y, box: new THREE.Box3(new THREE.Vector3(x - a, y - 0.1, z - b), new THREE.Vector3(x + a, y + 0.1, z + b)) })); this.v = new THREE.Vector3(); this.p = new THREE.Plane(); this.q = new THREE.Vector4(); this.c = new THREE.Vector4(); }
+  constructor(renderer, scene, lake) { this.r = renderer; this.scene = scene; this.lake = lake; this.cam = new THREE.PerspectiveCamera(); this.cam.layers.set(1); this.cam.matrixAutoUpdate = true; this.H = 640; this.skip = 0; this.f = new THREE.Frustum(); this.m = new THREE.Matrix4(); this.boxes = [...isle.mirror, ...QUIET.map((q) => [q.x, q.z, q.rx + 3, q.rz + 3, q.y])].map(([x, z, a, b, y]) => ({ y, box: new THREE.Box3(new THREE.Vector3(x - a, y - 0.1, z - b), new THREE.Vector3(x + a, y + 0.1, z + b)) })); this.v = new THREE.Vector3(); this.p = new THREE.Plane(); this.q = new THREE.Vector4(); this.c = new THREE.Vector4(); }
   update(cam, every = 1) {
     this.f.setFromProjectionMatrix(this.m.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); const at = this.boxes.filter((b) => cam.position.y > b.y + 0.05 && this.f.intersectsBox(b.box)).sort((a, b) => a.box.distanceToPoint(cam.position) - b.box.distanceToPoint(cam.position))[0]; if (!at || this.H < 1) { uMirror.uMir.value = 0; return; } if (this.skip++ % every && this.t && uMirror.uMirY.value === at.y) { uMirror.uMir.value = 1; return; } const Y = uMirror.uMirY.value = at.y;
     const w = Math.round(this.H * cam.aspect); if (!this.t || this.t.width !== w || this.t.height !== this.H) { this.t?.dispose(); this.t = new THREE.WebGLRenderTarget(w, this.H, { type: THREE.HalfFloatType }); uMirror.tMirror.value = this.t.texture; }

@@ -15,7 +15,8 @@ function fleece(c, x, y, z, a, b, d, curls = 46, deep = 0.13) {
 const eyes = (x, y, z, r) => [-1, 1].flatMap((s) => [ball('#2b2019', s * x, y, z, r * 0.8, r, r * 0.7), ball('#ffffff', s * x * 1.02, y + r * 0.4, z + r * 0.55, r * 0.3)]);
 const cheeks = (x, y, z, r, c = '#f2a497') => [-1, 1].map((s) => ball(c, s * x, y, z, r, r * 0.65, r * 0.4));
 
-const MAKE = {
+// shapes that a place's own animals are made from (isle.animals)
+export const MAKE = {
   sheep(wool = '#fffaf0', skin = '#5b463c') {
     const L = [-1, 1].flatMap((s) => [leg(skin, s * 0.16, 0.2, 0.3, 0.052), leg(skin, s * 0.16, -0.2, 0.3, 0.052)]);
     return { body: [...L, fleece(wool, 0, 0.52, 0, 0.39, 0.35, 0.47), fleece(wool, 0, 0.6, -0.46, 0.1, 0.1, 0.1, 14)], pivot: [0, 0.66, 0.36], head: [ball(skin, 0, 0, 0.13, 0.145, 0.165, 0.185, 0.35), fleece(wool, 0, 0.13, 0.05, 0.17, 0.12, 0.15, 20), ...[-1, 1].map((s) => ball(skin, s * 0.2, 0.03, 0.05, 0.1, 0.045, 0.06, 0, 0, s * -0.35)), ...eyes(0.085, 0.035, 0.272, 0.03), ball('#e9b3a4', 0, -0.065, 0.31, 0.035, 0.024, 0.02)] };
@@ -81,6 +82,7 @@ Object.assign(MAKE, {
   },
   eagle(brown = '#6a4a30', pale = '#f4e6c8') { return { body: [ball(brown, 0, 0, 0, 0.13, 0.12, 0.36), ball(brown, 0, 0, -0.42, 0.14, 0.02, 0.18)], pivot: [0, 0.03, 0.34], head: [ball(pale, 0, 0, 0.03, 0.09, 0.085, 0.12), cone('#e8a33a', 0, -0.01, 0.18, 0.035, 0.1, Math.PI / 2 + 0.3), ...eyes(0.065, 0.025, 0.09, 0.016)] }; },
 });
+export const shapes = { ball, leg, cone, fleece, eyes, cheeks, tube, tint };
 export const mat = new THREE.MeshLambertMaterial({ vertexColors: true }); const cache = new Map();
 export function animal(kind, size, ...colours) {
   const key = kind + colours; if (!cache.has(key)) { const m = MAKE[kind](...colours); cache.set(key, { body: mergeGeometries(m.body), head: mergeGeometries(m.head), pivot: m.pivot }); }

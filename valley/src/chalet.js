@@ -3,7 +3,7 @@ import * as THREE from 'three';
 // a flower balcony, and a broad shingle roof held down with stones.
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const T = (x, y, z, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) => new THREE.Matrix4().compose(V(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), V(sx, sy, sz));
-const BOX = new THREE.BoxGeometry(1, 1, 1), CYL = new THREE.CylinderGeometry(1, 1, 1, 14), BALL = new THREE.IcosahedronGeometry(1, 1), STONE = new THREE.DodecahedronGeometry(1, 0), HALF = new THREE.CylinderGeometry(1, 1, 1, 20, 1, false, 0, Math.PI);
+const BOX = new THREE.BoxGeometry(1, 1, 1), CYL = new THREE.CylinderGeometry(1, 1, 1, 14), BALL = new THREE.IcosahedronGeometry(1, 1), STONE = new THREE.DodecahedronGeometry(1, 0);
 export const smokes = [], ivy = [];
 
 export function chalet(S, base, { w = 2.6, d = 3, h1 = 0.95, h2 = 0.85, hero = false, rnd, wood = ['#a9713f', '#9c6638', '#b57c48'], shutter = '#4f7d52', plaster = '#f6ecd8', bloom = ['#d9402f', '#e4573f', '#f0b9c0'] }) {

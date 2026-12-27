@@ -46,9 +46,10 @@ passes, and day and night pictures of it have been looked at.
   - Every open place's trains move on the map, and match where they are in 3D.
   - Tap a train, on the map or in a list beside it, to follow it. The map opens with one button and closes the same way.
   - Places not built yet are marked, and say so when tapped.
-- [ ] **3. Many places, one railway.** *I want to go anywhere on the island.*
+- [x] **3. Many places, one railway.** *I want to go anywhere on the island.*
   - The game can load any place by name; Edelbrook looks and measures the same as before.
-  - Choosing a train elsewhere passes through a tunnel and arrives alongside it. Album, journal, hour and settings come along.
+  - Choosing a place on the map takes your train through a tunnel, and you come out of it there. Album, journal, hour and settings come along.
+  - `npm test` measures every place in seconds without a browser, against real-world figures (`valley/test/standards.mjs`).
 - [ ] **4. Port Marigold.** Sea to the horizon, harbour boats, the hall, the lighthouse sweeping at night.
 - [ ] **5. Snowbell.** Snow on everything, a frozen lake, northern lights, snow falling.
 - [ ] **6. Windmere.** Canals, turning windmills, tulip stripes, the drawbridge.
@@ -59,5 +60,5 @@ passes, and day and night pictures of it have been looked at.
 - [ ] **11. Coppermill.** Autumn woods, rapids, the great wheel.
   - *Stories 4 to 11 are each done when:* the train passes the landmark, station and homes on every lap; nothing floats, sinks or overlaps the line; the place has five building designs and one animal found nowhere else; it has its own journal page and two special moments.
 - [ ] **12. Round the island.** *I want one long journey.*
-  - The Island Grand Tour, a train of its own, visits every place in turn, and the map shows how far it has come.
+  - The Grand Tour, on any of the five trains, visits every place in turn, one lap at each, and the map shows how far you have come.
 - [ ] **13. Island opening day.** A full play-through at iPad and phone size, every place visited, and pictures from each.

@@ -3,6 +3,7 @@ import { RAILS, RAIL_LENGTH, TUNNEL, hAt } from './land.js';
 import { Solid, M, BOX } from './solid.js';
 import { dice, mix } from './util.js';
 import { light } from './light.js';
+import { isle } from './isles/here.js';
 const STEP = RAIL_LENGTH / RAILS.length, N = RAILS.length;
 export const LOOP = RAIL_LENGTH;
 // where the rail is, s steps along the line
@@ -18,7 +19,7 @@ export function buildTrack() {
   const n = Math.round(LOOP / 0.44);
   for (let k = 0; k < n; k++) { const s = (k / n) * LOOP, f = frame(s), l = LOOP / n + 0.02; if (inTunnel(s)) continue; if (gapAt(s) > 0.55) { if (spans(Math.round(s / P) * P)) S.put(BOX, '#b9aa95', f.clone().multiply(M(0, -0.2, 0, 0, l, 0.2, 1.5))); else for (const [w, y] of [[1.1, 0.12], [1.5, 0.34], [1.9, 0.56]]) { const g = gapAt(s) + 0.3 - y; if (g > 0) S.put(BOX, pick(['#a39b93', '#aaa29a', '#9c958e']), f.clone().multiply(M(0, -y - g / 2, 0, 0, l, g, w))); } } S.put(BOX, pick(['#6d4a35', '#7b563c', '#5f4231']), f.clone().multiply(M(0, -0.08, rr(-0.02, 0.02), 0, 0.17, 0.1, 0.86))); for (const o of [-0.18, 0.18]) S.put(BOX, '#a7a29c', f.clone().multiply(M(0, -0.02, o, 0, l, 0.06, 0.05))); }
   // stone arches wherever the ground falls away
-  const stone = ['#c9b79c', '#c5b297', '#ccba9f', '#c7b499'], r = pitch / 2 - 0.42, shape = new THREE.Shape(); shape.moveTo(-pitch / 2, 0); shape.lineTo(pitch / 2, 0); shape.lineTo(pitch / 2, -2.1); shape.lineTo(r, -2.1); shape.absarc(0, -2.1, r, 0, Math.PI, false); shape.lineTo(-pitch / 2, -2.1); shape.closePath(); const arch = new THREE.ExtrudeGeometry(shape, { depth: 1.7, bevelEnabled: false, curveSegments: 14 }); arch.translate(0, 0, -0.85);
+  const stone = isle.stone || ['#c9b79c', '#c5b297', '#ccba9f', '#c7b499'], r = pitch / 2 - 0.42, shape = new THREE.Shape(); shape.moveTo(-pitch / 2, 0); shape.lineTo(pitch / 2, 0); shape.lineTo(pitch / 2, -2.1); shape.lineTo(r, -2.1); shape.absarc(0, -2.1, r, 0, Math.PI, false); shape.lineTo(-pitch / 2, -2.1); shape.closePath(); const arch = new THREE.ExtrudeGeometry(shape, { depth: 1.7, bevelEnabled: false, curveSegments: 14 }); arch.translate(0, 0, -0.85);
   let arches = 0;
   for (let k = 0; k < bays; k++) { const s = k * P; if (!spans(s)) continue; arches++; const f = frame(s), c = stone[k % 4]; laid(arch, c, f.clone().multiply(M(0, -0.3, 0, 0, P / pitch * 1.004, 1, 1)));
     for (const o of [-0.86, 0.86]) for (let j = 0; j < 13; j++) { const a = ((j + 0.5) / 13) * Math.PI, key = j === 6; S.put(BOX, ['#c4b498', '#b5a489', '#bdac91'][(j * 2 + k) % 3], f.clone().multiply(M(Math.cos(a) * (r + 0.15) * P / pitch, -2.4 + Math.sin(a) * (r + 0.15) + (key ? 0.05 : 0), o, 0, key ? 0.46 : 0.33, (Math.PI * (r + 0.29)) / 13, key ? 0.16 : 0.1 + (j % 2) * 0.012, 0, a)), false, false); }

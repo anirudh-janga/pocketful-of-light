@@ -1,0 +1,18 @@
+// Figures from the real world that every place is measured against, with where
+// each came from. In the game one unit is about three metres.
+export const METRES = 3;
+export const REAL = {
+  // Rhaetian Railway, Switzerland: the Bernina line climbs up to 7% with ordinary wheels,
+  // and its spiral viaduct at Brusio curves with a radius of 50 to 70 m.
+  // https://en.wikipedia.org/wiki/Bernina_railway_line  https://en.wikipedia.org/wiki/Brusio_spiral_viaduct
+  steepest: 0.07, tightest: 50,
+  // Harbour lights at Dover: towers of 16 m (Knuckle) and 21 m (West Head).
+  // https://lighthouseaccommodation.co.uk/listings/dover-harbour-lighthouses/  https://heritage.kent.gov.uk/Monument/MKE111955
+  lighthouse: [15, 24],
+  // Windmills: sails about 30 m across at Kinderdijk; the tallest, at Schiedam, is 33.3 m to the cap.
+  // https://www.dutchnews.nl/2018/05/10-things-you-should-know-about-dutch-windmills/
+  windmill: [12, 34], sails: [18, 30],
+  // The Laxey Wheel, Isle of Man, the largest working waterwheel: 22.1 m across.
+  // https://en.wikipedia.org/wiki/Laxey_Wheel
+  waterwheel: [12, 23],
+};
