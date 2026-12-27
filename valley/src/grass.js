@@ -18,7 +18,8 @@ const MOST = 3000, SIZES = [4, 8, 16], BIG = 16, REACH = 62; // blades per squar
 const thick = (R) => Math.min(MOST, 8600 * Math.pow(Math.max(R, 1), -1.43));
 
 export class Meadow {
-  constructor(scene, tex) {
+  constructor(scene, tex, height = hAt) { // tex: the land as pictures; height: how high it is
+    this.height = height;
     this.pool = []; this.scene = scene; this.density = this.goal = 1; this.split = 0.9; const { rnd } = dice(11);
     const full = MOST * CELL * CELL, all = new Float32Array(full * 8);
     for (let i = 0; i < full; i++) all.set([rnd(), rnd(), (i + rnd()) / full, rnd(), rnd(), rnd(), rnd(), rnd() * 6.3], i * 8);
@@ -43,7 +44,7 @@ export class Meadow {
   update(cam) {
     if (this.goal < this.density) this.thin(Math.max(this.goal, this.density - 0.002), this.goal);
     for (const m of this.pool) m.visible = false; const P = cam.position, F = (this.f ||= new THREE.Frustum()).setFromProjectionMatrix((this.m ||= new THREE.Matrix4()).multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)), box = (this.b ||= new THREE.Box3()); let blades = 0;
-    const put = (x, z, S, k) => { const d = Math.hypot(Math.max(x - P.x, 0, P.x - x - S), Math.max(z - P.z, 0, P.z - z - S)); if (d > REACH) return; const hs = [hAt(x, z), hAt(x + S, z), hAt(x, z + S), hAt(x + S, z + S), hAt(x + S / 2, z + S / 2)]; box.min.set(x, Math.min(...hs) - S * 0.15, z); box.max.set(x + S, Math.max(...hs) + 0.6 + S * 0.15, z + S); if (!F.intersectsBox(box)) return;
+    const put = (x, z, S, k) => { const d = Math.hypot(Math.max(x - P.x, 0, P.x - x - S), Math.max(z - P.z, 0, P.z - z - S)); if (d > REACH) return; const hs = [this.height(x, z), this.height(x + S, z), this.height(x, z + S), this.height(x + S, z + S), this.height(x + S / 2, z + S / 2)]; box.min.set(x, Math.min(...hs) - S * 0.15, z); box.max.set(x + S, Math.max(...hs) + 0.6 + S * 0.15, z + S); if (!F.intersectsBox(box)) return;
       if (k && d < S * this.split) { const h = S / 2; put(x, z, h, k - 1); put(x + h, z, h, k - 1); put(x, z + h, h, k - 1); put(x + h, z + h, h, k - 1); return; }
       const set = this.sets[k], n = Math.min(set.n, Math.ceil(thick(d) * CELL * CELL * this.density)) * set.cells; if (n < 4) return; const m = this.square(k, d < 6 ? 0 : d < 20 ? 1 : 2); m.position.set(x, 0, z); m.updateMatrixWorld(); m.geometry.instanceCount = n; blades += n; };
     const c = Math.ceil(REACH / BIG), i0 = Math.floor(P.x / BIG), j0 = Math.floor(P.z / BIG); for (let j = -c; j <= c; j++) for (let i = -c; i <= c; i++) { const x = (i0 + i) * BIG, z = (j0 + j) * BIG; if (x < X0 || z < Z0 - 12 || x > -X0 || z > -Z0) continue; put(x, z, BIG, 2); }

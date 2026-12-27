@@ -21,8 +21,8 @@ class Shape {
   constructor(seed) { Object.assign(this, dice(seed)); this.solid = []; this.p = []; this.n = []; this.c = []; this.u = []; this.k = []; this.r = []; this.at = 0; }
   add(g, color, sway = 0) { g = g.index ? g.toNonIndexed() : g; const q = g.attributes.position.count, c = C(color); for (let i = 0; i < q; i++) { this.p.push(g.attributes.position.getX(i), g.attributes.position.getY(i), g.attributes.position.getZ(i)); this.n.push(g.attributes.normal.getX(i), g.attributes.normal.getY(i), g.attributes.normal.getZ(i)); this.c.push(c.r, c.g, c.b); this.u.push(0.5, 0.08); this.k.push(0, 0, sway); this.r.push(2); } }
   limb(a, b, r0, r1, color, sides = 6) { const A = new THREE.Vector3(...a), d = new THREE.Vector3(...b).sub(A), g = new THREE.CylinderGeometry(r1, r0, d.length(), sides, 1, true); g.translate(0, d.length() / 2, 0); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())); g.translate(...a); this.add(g, color); }
-  heart(x, y, z, rx, ry, color, rz = rx) { const g = new THREE.IcosahedronGeometry(1, 1); g.scale(rx, ry, rz); g.computeVertexNormals(); g.translate(x, y, z); if (isle.leaf) { color = C(color); isle.leaf(this.kind, color, 0.3, y); } this.add(g, color, 0.5); }
-  card(x, y, z, s, n, tile, col, rot, tall = 1, sway = 1) { const kept = this.at++ % 4 === 1 ? 1 : 0; if (this.far && !kept) return; if (isle.leaf) isle.leaf(this.kind, col, n[1], y); const cs = Math.cos(rot), sn = Math.sin(rot), Q = [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]; for (const [a, b] of Q) { this.p.push(x, y, z); this.n.push(...n); this.c.push(col.r, col.g, col.b); this.u.push((tile + 0.5 + a * 0.485) / 4, (64 + T * (0.5 + b * 0.485)) / (T + 64)); this.k.push((a * cs - b * sn * tall) * s, (a * sn + b * cs * tall) * s, sway); this.r.push(kept); } }
+  heart(x, y, z, rx, ry, color, rz = rx) { const g = new THREE.IcosahedronGeometry(1, 1); g.scale(rx, ry, rz); g.computeVertexNormals(); g.translate(x, y, z); if (this.leaf) { color = C(color); this.leaf(this.kind, color, 0.3, y); } this.add(g, color, 0.5); }
+  card(x, y, z, s, n, tile, col, rot, tall = 1, sway = 1) { const kept = this.at++ % 4 === 1 ? 1 : 0; if (this.far && !kept) return; if (this.leaf) this.leaf(this.kind, col, n[1], y); const cs = Math.cos(rot), sn = Math.sin(rot), Q = [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]]; for (const [a, b] of Q) { this.p.push(x, y, z); this.n.push(...n); this.c.push(col.r, col.g, col.b); this.u.push((tile + 0.5 + a * 0.485) / 4, (64 + T * (0.5 + b * 0.485)) / (T + 64)); this.k.push((a * cs - b * sn * tall) * s, (a * sn + b * cs * tall) * s, sway); this.r.push(kept); } }
   // leaves over the surface of a ball
   crown(x, y, z, rx, ry, n, s, tile, cols, { low = -0.7, dark = 0.68 } = {}) { const { rnd, rr, pick } = this; for (let k = 0; k < n; k++) { const u = mix(low, 1, (k + rnd()) / n), a = k * 2.4 + rnd() * 0.8, q = Math.sqrt(1 - u * u), N = [q * Math.cos(a), u, q * Math.sin(a)], f = rr(0.82, 1.06); this.card(x + N[0] * rx * f, y + u * ry * f, z + N[2] * rx * f, s * rr(0.75, 1.2), N, TILE[tile], C(pick(cols)).multiplyScalar(rr(0.9, 1.08) * mix(dark, 1.06, u * 0.5 + 0.5)), rnd() * 6.3); } }
   build() { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(this.u, 2)); g.setAttribute('aK', new THREE.Float32BufferAttribute(this.k, 3)); g.setAttribute('aR', new THREE.Float32BufferAttribute(this.r, 1)); return g; }
@@ -52,7 +52,24 @@ const DRAW = {
   // a grove of bamboo canes
   bamboo(S, n, v) { const cols = ['#9cba57', '#b0cb68', '#88a84a']; for (let c = 0; c < 9; c++) { const a = c * 2.4 + v, r = 0.035 + 0.05 * Math.sqrt(c), x = Math.cos(a) * r, z = Math.sin(a) * r, h = S.rr(0.72, 1), lean = S.rr(0.03, 0.1); let q = [x, 0, z]; for (let k = 1; k <= 8; k++) { const t = k / 8, p = [x + Math.cos(a) * lean * t * t, h * t, z + Math.sin(a) * lean * t * t]; S.limb(q, p, 0.0085, 0.0085 - t * 0.002, k % 2 ? '#8fae4c' : '#a5bf5c', 5); q = p; } for (let k = 0; k < Math.round(13 * n); k++) { const t = S.rr(0.4, 1), b = S.rnd() * 6.3, s = S.rr(0.02, 0.09); S.card(x + Math.cos(a) * lean * t * t + Math.cos(b) * s, h * t, z + Math.sin(a) * lean * t * t + Math.sin(b) * s, 0.056 / Math.pow(n, 0.4), [Math.cos(b) * 0.6, 0.6, Math.sin(b) * 0.6], TILE.strand, C(S.pick(cols)).multiplyScalar(S.rr(0.86, 1.1)), S.rr(-1, 1), 0.9); } } },
 };
-export function buildTrees(scene) {
+// one kind of tree, one of its two shapes, near (0) or far (1). `leaf` recolours it for a season
+export function grow(kind, shape, far, leaf) {
+  const S = new Shape(100 + KINDS.indexOf(kind) * 10 + shape);
+  Object.assign(S, { far, kind, leaf });
+  DRAW[kind](S, 1, shape);
+  return S.build();
+}
+// room for a number of trees of one shape
+export function stand(geometry, { mat, dep }, count, far = 0) {
+  const m = new THREE.InstancedMesh(geometry, mat, count);
+  geometry.setAttribute('aF', new THREE.InstancedBufferAttribute(new Float32Array(count).fill(far), 1));
+  m.setColorAt(0, C('#fff'));
+  m.customDepthMaterial = dep;
+  m.castShadow = m.receiveShadow = true;
+  m.frustumCulled = false;
+  return m;
+}
+export function treeMats() {
   const map = leaves(), sway = `attribute vec3 aK; attribute float aR,aF; uniform float uTime; varying float vLeaf; varying float vBright; ${GUST.replace('uniform float uTime;', '')}`;
   // a card turns towards whoever looks at it: you, or the sun when it draws shadows.
   // It faces where you stand, not where you look, so turning your head changes nothing
@@ -63,8 +80,11 @@ export function buildTrees(scene) {
   const mat = patch(new THREE.MeshLambertMaterial({ map, vertexColors: true, side: THREE.DoubleSide }), true), dep = patch(new THREE.MeshDepthMaterial({ map, depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide }), false);
   // leaves must be lit by the side they face, not by which way their card happens to turn
   const inner = mat.onBeforeCompile; mat.onBeforeCompile = (s) => { inner(s); s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', 'float faceDirection=1.; vec3 normal=normalize(vNormal); vec3 nonPerturbedNormal=normal;'); };
-  const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), V = new THREE.Vector3(), Sc = new THREE.Vector3(), sets = [], tally = { near: 0, far: 0 };
-  KINDS.forEach((k, i) => [0, 1].forEach((v) => { const list = TREES[i].filter((t) => t.v === v); if (!list.length) return; const lods = [0, 1].map((l) => { const S = new Shape(100 + i * 10 + v); S.far = l; S.kind = k; DRAW[k](S, 1, v); const m = new THREE.InstancedMesh(S.build(), mat, list.length); m.geometry.setAttribute('aF', new THREE.InstancedBufferAttribute(new Float32Array(list.length).fill(l), 1)); m.setColorAt(0, C('#fff')); m.customDepthMaterial = dep; m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; m.count = 0; scene.add(m); return m; }); for (const t of list) { M4.compose(V.set(t.x, t.y - t.h * 0.02, t.z), Q.setFromAxisAngle(UP, t.ry), Sc.setScalar(t.h)); t.m = Float32Array.from(M4.elements); } sets.push({ list, lods, reach: k === 'tea' ? 0.62 : 1 }); }));
+  return { mat, dep };
+}
+export function buildTrees(scene) {
+  const mats = treeMats(), M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), V = new THREE.Vector3(), Sc = new THREE.Vector3(), sets = [], tally = { near: 0, far: 0 };
+  KINDS.forEach((k, i) => [0, 1].forEach((v) => { const list = TREES[i].filter((t) => t.v === v); if (!list.length) return; const lods = [0, 1].map((l) => { const m = stand(grow(k, v, l, isle.leaf), mats, list.length, l); m.count = 0; scene.add(m); return m; }); for (const t of list) { M4.compose(V.set(t.x, t.y - t.h * 0.02, t.z), Q.setFromAxisAngle(UP, t.ry), Sc.setScalar(t.h)); t.m = Float32Array.from(M4.elements); } sets.push({ list, lods, reach: k === 'tea' ? 0.62 : 1 }); }));
   const F = new THREE.Frustum(), PM = new THREE.Matrix4(), ball = new THREE.Sphere(), near = { value: 46 };
   return { near, tally, meshes: sets.flatMap((s) => s.lods), kinds: KINDS.map((k, i) => [k, TREES[i].length]),
     update(cam) { F.setFromProjectionMatrix(PM.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)); tally.near = tally.far = 0; const p = cam.position; for (const { list, reach, lods: [A, B] } of sets) { let a = 0, b = 0; const F0 = A.geometry.attributes.aF; for (const t of list) { const d = Math.hypot(t.x - p.x, t.z - p.z); ball.center.set(t.x, t.y + t.h / 2, t.z); ball.radius = t.h * 0.62; if (d > 52 && !F.intersectsSphere(ball)) continue; const e = near.value * reach + t.h, f = Math.min(1, Math.max(0, (d - e * 0.4) / (e * 0.6))), close = f < 1, m = close ? A : B, i = close ? a++ : b++; if (close) F0.array[i] = f * f * (3 - 2 * f); m.instanceMatrix.array.set(t.m, i * 16); m.instanceColor.array.fill(t.shade, i * 3, i * 3 + 3); } for (const [m, n] of [[A, a], [B, b]]) { m.count = n; m.visible = n > 0; if (n) { m.instanceMatrix.clearUpdateRanges(); m.instanceMatrix.addUpdateRange(0, n * 16); m.instanceMatrix.needsUpdate = true; m.instanceColor.clearUpdateRanges(); m.instanceColor.addUpdateRange(0, n * 3); m.instanceColor.needsUpdate = true; } } if (a) { F0.clearUpdateRanges(); F0.addUpdateRange(0, a); F0.needsUpdate = true; } tally.near += a; tally.far += b; } } };

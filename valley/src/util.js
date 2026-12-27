@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 // Small helpers. The random numbers always come out the same, so the valley
 // is the same valley every time you visit.
-export function dice(seed) { const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; return { rnd, rr: (a, b) => a + rnd() * (b - a), pick: (a) => a[Math.floor(rnd() * a.length)] }; }
+export function dice(seed) { const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; return { rnd, rr: (a, b) => a + rnd() * (b - a), pick: (a) => a[Math.floor(rnd() * a.length)], again: (from) => { seed = from; } }; }
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const ss = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 export const mix = (a, b, t) => a + (b - a) * t;

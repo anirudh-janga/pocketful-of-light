@@ -15,6 +15,7 @@ Start here, then open the plan you need.
 | [TRAINS.md](TRAINS.md) | The five trains, outside | Finished |
 | [INTERIORS.md](INTERIORS.md) | The five trains, inside | Finished |
 | [CARRIAGES.md](CARRIAGES.md) | A room in every carriage, and walking through the train | Planned, not started |
+| [CATALOGUE.md](CATALOGUE.md) | Everything we draw, listed, and the page that shows each thing alone | Built. Waiting for the owner's remarks |
 | [VALLEY.md](VALLEY.md) | The first valley, and the look of everything | Finished |
 | [references/](../references/README.md) | Photographs of real things to draw from, with their licences | Track, wildlife, interiors, trains |
 
@@ -53,6 +54,7 @@ These come from the owner's own words. Do not undo one without asking.
 | You are a photographer in first person. Get down at any station, ride any train or boat, walk anywhere on the island | The point of the game is to enjoy the ride and take pictures |
 | Trains travel between towns on different routes, and you take a particular train to reach a town | Today every place has the same loop, with all five trains on it |
 | The track needs depth, drawn from pictures of real track | You stand beside it now |
+| Every object is drawn on its own and shown in a catalogue, with everything it can do | The owner looks closely at each one there and says what to improve |
 | Reference pictures are kept in the repository | So the next person can look at the same things |
 | Everything goes on `main`, which is the default branch | One place to look, and what is there is what is published |
 | It is a web game, and desktop comes first. Tablets and phones still work, second | Changed from iPad first |

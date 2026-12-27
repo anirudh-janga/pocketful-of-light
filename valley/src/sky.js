@@ -47,6 +47,7 @@ export function buildSky(scene) {
   const sun = new THREE.DirectionalLight(), hemi = new THREE.HemisphereLight(); sun.castShadow = true; sun.shadow.mapSize.set(DOTS, DOTS); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.06; scene.add(sun, sun.target, hemi); for (const o of [dome, cm, sun, hemi]) o.layers.enable(1); scene.fog = new THREE.FogExp2('#fff', 0.004);
   Object.assign(sun.shadow.camera, { left: -R, right: R, top: R, bottom: -R, near: 1, far: 300 }); sun.shadow.camera.updateProjectionMatrix(); const side = new THREE.Vector3(), up = new THREE.Vector3(), f = new THREE.Vector3();
   return {
+    clouds: cm,
     // sets everything to one hour of the day, 0 to 24
     set(hour) {
       hour = ((hour % 24) + 24) % 24; let k = 0; while (HOURS[k + 1][0] <= hour && k < HOURS.length - 2) k++; const [h0, A] = HOURS[k], [h1, B] = HOURS[k + 1], f = (hour - h0) / (h1 - h0), T = now; for (const q in A) if (A[q].isColor) T[q].copy(A[q]).lerp(B[q], f); else T[q] = mix(A[q], B[q], f);

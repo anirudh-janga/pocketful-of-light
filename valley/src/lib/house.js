@@ -3,7 +3,7 @@ import { smokes, ivy } from '../chalet.js';
 import { M, BOX, CYL, BALL, STONE } from '../solid.js';
 import { dice, mix } from '../util.js';
 // The carpenter's tools: everything a building in any place is put together from.
-export const { rnd, rr, pick } = dice(29), T = (x, y, z, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) => M(x, y, z, ry, sx, sy, sz, rx, rz), PI = Math.PI;
+export const { rnd, rr, pick, again } = dice(29), T = (x, y, z, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) => M(x, y, z, ry, sx, sy, sz, rx, rz), PI = Math.PI;
 export const PLASTER = ['#f7efdc', '#f3e6cf', '#efe3d2', '#f6e3cf'], SHUT = ['#4f7d52', '#b5483c', '#4f7391', '#c98a35', '#7a5b8c'], PETAL = ['#d9402f', '#e4573f', '#f0b9c0', '#f4d35e', '#ffffff', '#c86aa8'], BEAM = '#6d4630', TRIM = '#fbf5e8';
 // a builder with its own front door at +z
 export class House {

@@ -36,7 +36,8 @@ two ways to do one, prefer the one that gives a better picture.
 ```
 valley/index.html, src/shell.js   the page that stays: sound, journeys between places
 valley/ride.html,  src/main.js    the game, showing one place (?at=<id>)
-valley/src/lib/                   libraries: landforms, house, weather. No knowledge of any place
+valley/catalogue.html, src/catalogue/  everything the game draws, one thing at a time
+valley/src/lib/                   libraries: landforms, house, weather, and the pieces of railway, yard and shore. No knowledge of any place
 valley/src/isles/<id>/            one place: land.js, layout.js, homes.js, index.js. Data and drawings only
 valley/src/isles/here.js          which place this page shows
 valley/src/land.js, track.js, village.js, woods.js, haunts.js   turn a place into numbers
@@ -49,6 +50,8 @@ valley/src/hull.js                the space each carriage takes up, so the camer
 valley/src/moorings.js, voyage.js where you can row, and time on the water (rowing.js draws the boats)
 valley/src/world.js               puts it together; camera.js, photo.js, journal.js, map.js are the player's side
 valley/test/                      checks that need no browser
+valley/src/roster.js, lives.js    the trains and their carriages; what each animal can do
+valley/src/craft.js, blooms.js, bulbs.js  boats, flowers and strings of lights, one at a time
 valley/check.cjs                  checks in a real browser
 plans/                            every plan, its stories, and what is ticked
 references/                       photographs of real things to draw from, with licences
@@ -57,6 +60,13 @@ references/                       photographs of real things to draw from, with 
 Dependencies point one way: **lib → places → layout → drawing → world → main**.
 `npm test` fails if a library or a place imports the engine. A place that needs
 something from the engine is handed it as an argument.
+
+### Every object stands alone
+
+- Each thing has a drawing function of its own that is told where to stand. The game and the [catalogue](plans/CATALOGUE.md) both call it. Never draw something new inside a larger loop where it cannot be taken out.
+- What an animal can do has a name in `lives.js`, so the catalogue can show each behaviour by itself.
+- A place names its `landmarks`, and puts what only it has in `pieces`.
+- Judge new or changed things in the catalogue first, then in the game. After adding one, run `node valley/test/catalogue.mjs --write`.
 
 ### One job each
 
@@ -88,7 +98,7 @@ every part of Edelbrook. Compare before and after; it should only change on purp
 |---|---|---|
 | `npm test` | Lint, island rules, every place measured | seconds |
 | `npm run build` | Builds the site into `dist/` | seconds |
-| `npm run check` | Plays the built game in a browser, about 60 checks. Add `-- stories`, `-- front` or `-- places` for one part, and `TO=<id>` for one place | 1 to 2 minutes |
+| `npm run check` | Plays the built game in a browser, about 60 checks. Add `-- stories`, `-- front`, `-- places` or `-- catalogue` for one part, and `TO=<id>` for one place | 1 to 2 minutes |
 | `npm run dev` | Serves the game while you work | |
 
 - Test against the **real world**, not only against the code: gradients, curves, heights and widths come from cited sources. One unit is about 3 metres. Record a source beside any figure you add.

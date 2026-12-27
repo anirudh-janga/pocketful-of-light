@@ -11,9 +11,12 @@ import { MOUTHS } from './track.js';
 
 // A place's own colours (isle.palette) replace any of these. `surface` lets it
 // paint fields, beaches and squares, and says how much grass is left there.
-const HUES = { grass: ['#7ca548', '#8fb356', '#6a9847', '#a6bd66'], rock: ['#b7a48f', '#958a83', '#cabda6'], sand: '#e4d3a6', hay: '#c9bd62', wood: '#54814c', snow: '#fdfbf6', slate: ['#7f879c', '#9d9ca6'], path: 'vec3(.6,.46,.29)', far: ['vec3(.21,.38,.12)', 'vec3(.33,.47,.16)', 'vec3(.07,.2,.1)'], ...isle.palette };
+const GREEN = ['#7ca548', '#8fb356', '#6a9847', '#a6bd66'], STRAW = '#c9bd62';
+const HUES = { grass: GREEN, rock: ['#b7a48f', '#958a83', '#cabda6'], sand: '#e4d3a6', hay: STRAW, wood: '#54814c', snow: '#fdfbf6', slate: ['#7f879c', '#9d9ca6'], path: 'vec3(.6,.46,.29)', far: ['vec3(.21,.38,.12)', 'vec3(.33,.47,.16)', 'vec3(.07,.2,.1)'], ...isle.palette };
 const GRASS = HUES.grass.map(C), ROCK = HUES.rock.map(C), SAND = C(HUES.sand), HAY = C(HUES.hay), WOOD = C(HUES.wood), SNOW = C(HUES.snow), SLATE = HUES.slate.map(C), DROP = isle.snowline || 0, surface = isle.surface || (() => 1), t1 = new THREE.Color();
-export const meadowCol = (x, z, c) => c.copy(GRASS[0]).lerp(GRASS[1], ss(0.35, 0.6, fbm(x / 8, z / 8, 3))).lerp(GRASS[2], ss(0.5, 0.8, fbm(x / 4 + 50, z / 4, 3)) * 0.8).lerp(GRASS[3], noise(x * 0.6, z * 0.6) * 0.35).lerp(HAY, ss(0.52, 0.62, fbm(x / 13 + 80, z / 13, 3)) * 0.35);
+// the colours of any place's meadows: its own, or the ones most places share
+export const greens = (place) => ({ grass: (place.palette?.grass || GREEN).map(C), hay: C(place.palette?.hay || STRAW) });
+export const meadowCol = (x, z, c, { grass: G, hay } = { grass: GRASS, hay: HAY }) => c.copy(G[0]).lerp(G[1], ss(0.35, 0.6, fbm(x / 8, z / 8, 3))).lerp(G[2], ss(0.5, 0.8, fbm(x / 4 + 50, z / 4, 3)) * 0.8).lerp(G[3], noise(x * 0.6, z * 0.6) * 0.35).lerp(hay, ss(0.52, 0.62, fbm(x / 13 + 80, z / 13, 3)) * 0.35);
 export const snowAt = (x, y, z, ny) => ss(44, 60, y + DROP + noise(x / 7, z / 7 + y / 9) * 17 - 6) * ss(0.34, 0.56, ny + (noise(x / 3, z / 3) - 0.5) * 0.24 + ss(75, 120, y) * 0.16);
 export function landCol(x, y, z, ny, c, water = FAR) {
   meadowCol(x, z, c); c.lerp(WOOD, ss(14, 34, y) * 0.75 * ss(0.3, 0.6, noise(x / 11, z / 11) + 0.15));

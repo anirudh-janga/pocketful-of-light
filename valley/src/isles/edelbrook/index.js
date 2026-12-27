@@ -1,6 +1,8 @@
 import { land } from './land.js';
 import { settle } from './layout.js';
-import { designs, buildWheel } from './homes.js';
+import { designs, buildWheel, millWheel } from './homes.js';
+import { viaduct, STONE } from '../../lib/railway.js';
+import { dice } from '../../util.js';
 // Edelbrook, the first place on the island: lakes, tea gardens and chalets.
 const size = {chalet: 2, cottage: 1.9, timber: 1.9, mill: 1.9, farm: 2.4, barn: 2.6, chapel: 2.3, hut: 1.4, station: 1.9, teahouse: 2.5}, names = { chalet: 'Flower-balcony chalet', cottage: 'Thatched cottage', timber: 'Timbered house', mill: 'Water mill', farm: 'Stone farmhouse', barn: 'Hay barn', chapel: 'Chapel', hut: 'Shepherd hut', station: 'Village station', teahouse: 'Tea house' };
 export const edelbrook = {
@@ -39,5 +41,16 @@ export const edelbrook = {
     tea: { far: 60, need: 2, pts: BUSHES.filter((_, k) => k % 90 === 0).map((b) => P(b[0], b[1], 0.4)) },
     quiet: { far: 60, need: 2, pts: QUIET.flatMap((l) => [[0, 0], [0.4, 0], [-0.4, 0], [0, 0.4], [0, -0.4]].map(([a, b]) => V(l.x + a * l.rx, l.y + 0.05, l.z + b * l.rz))) },
   }),
+  landmarks: ['teahouse', 'chapel'],
+  pieces: {
+    viaduct: { name: 'Viaduct', landmark: true, draw: (S) => viaduct(S, 6, 9, STONE, dice(5)) },
+    watermill: { name: 'Water mill with its wheel turning', landmark: true, draw: designs.mill, moving(g) {
+      const wheel = millWheel();
+      wheel.position.set(1.62, 0.46, 0); // as it stands on the stream
+      wheel.rotation.set(0, Math.PI / 2, 0, 'YXZ');
+      g.add(wheel);
+      return (t) => { wheel.rotation.z = -t * 0.55; };
+    } },
+  },
   extras: (scene, api) => ({ update: buildWheel(scene, api) }),
 };
