@@ -46,6 +46,42 @@ const CHECKS = [
   ['13 the valley sounds are real recordings, all of them load, and night differs from day', async () => { const s = lab.sound, w = lab.world; s.start(); await s.load(); const lost = [...Object.keys(lab.BEDS), ...Object.keys(lab.CALLS)].filter((n) => !s.buf[n] || !(s.buf[n].duration > 12)); if (lost.length) return `missing ${lost}`; const at = (h) => { w.hour = h; w.update(0.01); return s.balance(w, lab.cam.position); }, d = at(12), n = at(23), m = at(6.5); return (d.day > 0.6 && !(d.night > 0.05) && n.night > 0.1 && !(n.day > 0.05) && m.dawn > 0.5) || JSON.stringify([d, n, m]); }],
   ['13 every sound is a recording of nature, and nothing is made by the game', async () => { const s = lab.sound, c = s.c; await s.load(); let made = 0; for (const f of ['createOscillator', 'createBuffer']) { const real = c[f]; c[f] = function (...a) { made++; return real.apply(this, a); }; } for (let k = 0; k < 200; k++) { lab.world.trains.skip(1); s.update(lab.world, lab.cam, 0.5); } return !made || `${made} made sounds`; }],
   ['19 trees change shape with distance a little at a time, and never swap', () => { const M = lab.world.trees.meshes, bad = []; for (let i = 0; i < M.length; i += 2) { const a = M[i].geometry.attributes, b = M[i + 1].geometry.attributes, keep = []; for (let v = 0; v < a.aR.count; v++) if (a.aR.array[v] > 0.5) keep.push(v); if (keep.length !== b.aR.count || keep.some((v, q) => Math.abs(a.position.getX(v) - b.position.getX(q)) + Math.abs(a.position.getY(v) - b.position.getY(q)) + Math.abs(a.position.getZ(v) - b.position.getZ(q)) > 1e-5)) bad.push(i); } return !bad.length || `kinds ${bad} are drawn differently far away`; }],
+  ['19 every blade of grass stays put when squares of meadow are split or joined', () => {
+    const w = lab.world, L = lab.land, V = lab.cam.position.constructor, passing = w.passing, split = w.meadow.split;
+    const canvas = document.createElement('canvas');
+    canvas.width = 90;
+    canvas.height = 60;
+    const pen = canvas.getContext('2d', { willReadFrequently: true });
+    const picture = (howFar) => {
+      w.meadow.split = howFar;
+      const from = new V(-25, L.hAt(-25, -5) + 0.55, -5);
+      lab.look(from, from.clone().add(new V(0, -0.16, -1)));
+      lab.paint();
+      pen.drawImage(lab.renderer.domElement, 0, 0, 90, 60);
+      return { dots: pen.getImageData(0, 0, 90, 60).data, squares: w.meadow.pool.filter((m) => m.visible).length };
+    };
+    w.passing = false;
+    const few = picture(0.9), many = picture(1.8);
+    w.meadow.split = split;
+    w.passing = passing;
+    lab.aim(0);
+    let most = 0;
+    for (let i = 0; i < few.dots.length; i++) most = Math.max(most, Math.abs(few.dots[i] - many.dots[i]));
+    if (many.squares <= few.squares) return `nothing was split: ${few.squares} and ${many.squares}`;
+    return most <= 3 || `the picture changed by ${most}`;
+  }],
+  ['19 shadows depend on where you stand, not on where you look', () => {
+    const w = lab.world, V = lab.cam.position.constructor, from = new V(-25, 8, -5), seen = [];
+    let sun;
+    w.scene.traverse((o) => { if (o.isDirectionalLight && o.castShadow) sun = o; });
+    for (const way of [[0, -1], [1, 0], [0, 1]]) {
+      lab.look(from, from.clone().add(new V(way[0], -0.1, way[1])));
+      lab.paint();
+      seen.push(sun.target.position.toArray().map((v) => v.toFixed(3)).join());
+    }
+    lab.aim(0);
+    return new Set(seen).size === 1 || `they moved: ${seen.join(' / ')}`;
+  }],
   ['19 the bridge is laid stone, with contact shadows drawn', () => { const m = []; lab.world.scene.traverse((o) => o.geometry?.attributes.aE && m.push(o)); let stone = 0; for (const o of m) { const a = o.geometry.attributes.aE.array; for (let i = 1; i < a.length; i += 2) if (a[i] === 2) stone++; } return (stone > 5000 && lab.painter.m.ao && !lab.painter.plain) || `${stone} stone points`; }],
   ['20 every train goes indoors in the tunnel and comes out as it was', () => { const T = lab.world.trains, L = lab.track.LOOP, S = L / 1600, [a, b] = lab.track.MOUTHS, home = T.list.map((q) => q.s); const back = (r) => { T.list.forEach((q, k) => { q.s = home[k]; }); T.update(0.001); lab.choose('side'); return r; }; for (let i = 0; i < T.list.length; i++) for (const w of ['side', 'front', 'window', 'sky']) { lab.follow(i); lab.choose(w); const t = T.list[i]; let was = false, n = 0; for (t.s = a * S - 12; t.s < b * S + 45; t.s += 0.4) { T.update(0.0001); lab.aim(0.05); const k = lab.rider.indoors; if (k !== was) { n++; was = k; } const c = lab.inside.now; if (k && (!c || c.id !== t.id || c.v.group.visible)) return back(`${t.name} is not inside its own room`); if (!k && c) return back('still indoors'); if (lab.track.inTunnel(t.s) && !k && w === 'front') return back(`${t.name} outside in the dark`); } if (n !== 2 || lab.rider.way.id !== w) return back(`${t.name}, ${w}: ${n} changes`); T.list[i].s = home[i]; } return back(true); }],
   ['20 five rooms, each with its own wood, cloth, light and furniture, and something that moves', () => { const at = [], bad = []; for (let i = 0; i < 5; i++) { lab.follow(i); lab.choose('inside'); lab.aim(0.05); const r = lab.inside.now, m = r.grp.children[0].children[0], c = m.geometry.attributes.color.array, k = m.geometry.attributes.kind.array, tones = new Set(); for (let v = 0; v < k.length; v += 3) if (k[v] === 1 || k[v] === 4 || k[v] === 7 || k[v] === 3) tones.add(k[v] + ':' + [0, 1, 2].map((q) => c[v * 3 + q].toFixed(3))); at.push(tones); if (!r.swing.length) bad.push(`${r.name}: nothing moves`); if (k.length < 9000) bad.push(`${r.name}: bare`); } for (let i = 0; i < 5; i++) for (let j = 0; j < i; j++) { const same = [...at[i]].filter((q) => at[j].has(q)).length; if (same > at[i].size * 0.34) bad.push(`rooms ${j} and ${i} share ${same} of ${at[i].size}`); } lab.choose('side'); return !bad.length || bad.join('; '); }],

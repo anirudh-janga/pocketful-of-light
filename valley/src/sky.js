@@ -28,6 +28,8 @@ export const DAYLIGHT = now;
 // where the sun is, going over by the south; the moon rises as it sets
 export const sunAt = (h, v) => { const a = ((h - 5.7) / 13.4) * Math.PI; return v.set(Math.cos(a), Math.sin(a) * 0.82, 0.16 + 0.62 * Math.max(0, Math.sin(a))).normalize(); };
 const moonAt = (h, v) => { const a = ((((h - 19) % 24) + 24) % 24) / 11 * Math.PI; return v.set(Math.cos(a) * 0.9, 0.24 + Math.sin(a) * 0.5, -0.62).normalize(); };
+// Shadows reach R from you, and their picture is DOTS across: about 10 cm to a dot
+const R = 50, DOTS = 3072;
 export function buildSky(scene) {
   const dome = new THREE.Mesh(new THREE.SphereGeometry(1000, 40, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: light, vertexShader: 'varying vec3 vP; void main(){ vP=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
     fragmentShader: `uniform vec3 uZen,uHor,uSunP,uMoonP,uSunC,uGlow; uniform float uStar,uMoon,uTime,uAurora; varying vec3 vP; float a1(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); } float an(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(a1(i),a1(i+vec2(1,0)),f.x),mix(a1(i+vec2(0,1)),a1(i+vec2(1,1)),f.x),f.y); } float h3(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
@@ -42,8 +44,8 @@ export function buildSky(scene) {
   for (let b = 0; b < 15; b++) { const an = (b / 15) * 6.283 + rr(-0.15, 0.15), R = rr(430, 560), low = true, w = rr(80, 135), h = low ? rr(52, 96) : rr(16, 24), cx = Math.cos(an) * R, cz = Math.sin(an) * R, cy = low ? rr(105, 150) : rr(230, 290), heaps = 7;
     for (let k = 0; k < heaps; k++) { const t = (k / (heaps - 1)) * 2 - 1, T = h * (1 - t * t * 0.8) * rr(0.65, 1.2), px = cx - Math.sin(an) * t * w * 0.85, pz = cz + Math.cos(an) * t * w * 0.85, col = 1 + Math.round(T / (h * 0.3)); for (let q = 0; q < col; q++) { const r = h * mix(0.42, 0.26, q / col), y = cy + (q / col) * T * 1.15; for (let j = 0; j < 7; j++) { const u = rr(-0.3, 1), a = rnd() * 6.3, e = Math.sqrt(1 - u * u); list.push([px + Math.cos(a) * e * r, Math.max(cy + r * 0.12, y + u * r), pz + Math.sin(a) * e * r, r * rr(0.5, 0.78), [Math.cos(a) * e, u + 0.15, Math.sin(a) * e]]); } } } }
   list.sort((a, b) => Math.hypot(b[0], b[2]) - Math.hypot(a[0], a[2])); for (const l of list) cards.add(l[0], l[1], l[2], l[3] * 1.5, l[4], W, rnd() * 6.3, 1); const cm = cards.build(); cm.renderOrder = 1; scene.add(cm);
-  const sun = new THREE.DirectionalLight(), hemi = new THREE.HemisphereLight(); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.06; scene.add(sun, sun.target, hemi); for (const o of [dome, cm, sun, hemi]) o.layers.enable(1); scene.fog = new THREE.FogExp2('#fff', 0.004);
-  const R = 34; Object.assign(sun.shadow.camera, { left: -R, right: R, top: R, bottom: -R, near: 1, far: 300 }); sun.shadow.camera.updateProjectionMatrix(); const side = new THREE.Vector3(), up = new THREE.Vector3(), f = new THREE.Vector3();
+  const sun = new THREE.DirectionalLight(), hemi = new THREE.HemisphereLight(); sun.castShadow = true; sun.shadow.mapSize.set(DOTS, DOTS); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.06; scene.add(sun, sun.target, hemi); for (const o of [dome, cm, sun, hemi]) o.layers.enable(1); scene.fog = new THREE.FogExp2('#fff', 0.004);
+  Object.assign(sun.shadow.camera, { left: -R, right: R, top: R, bottom: -R, near: 1, far: 300 }); sun.shadow.camera.updateProjectionMatrix(); const side = new THREE.Vector3(), up = new THREE.Vector3(), f = new THREE.Vector3();
   return {
     // sets everything to one hour of the day, 0 to 24
     set(hour) {
@@ -52,7 +54,8 @@ export function buildSky(scene) {
       L.uSunC.value.copy(T.sun).multiplyScalar(T.si); L.uLit.value.copy(T.lit).multiplyScalar(1.12); L.uShade.value.copy(T.shade).multiplyScalar(0.92); L.uSky.value.copy(T.sky).multiplyScalar(T.amb * 1.05); L.uGnd.value.copy(T.gnd).multiplyScalar(T.amb * 0.8); L.uFog.value.copy(T.fog); L.uFogD.value = T.fd; L.uZen.value.copy(T.zen); L.uHor.value.copy(T.hor); L.uStar.value = T.star;
       scene.fog.color.copy(T.fog); scene.fog.density = T.fd; sun.color.copy(T.sun); sun.intensity = T.si; hemi.color.copy(T.sky); hemi.groundColor.copy(T.gnd); hemi.intensity = T.amb * 1.25; windowMat.emissiveIntensity = T.lamp; lampMat.color.set('#efe6c8').lerp(LAMP, Math.min(1, T.lamp)); return T;
     },
-    // shadows stay with the camera, moving in whole steps so their edges hold still
-    follow(p) { const d = light.uSun.value; side.crossVectors(THREE.Object3D.DEFAULT_UP, d).normalize(); up.crossVectors(d, side); const q = (2 * R) / 2048, a = Math.round(p.dot(side) / q) * q, b = Math.round(p.dot(up) / q) * q, c = p.dot(d); f.set(0, 0, 0).addScaledVector(side, a).addScaledVector(up, b).addScaledVector(d, c); sun.target.position.copy(f); sun.position.copy(f).addScaledVector(d, 130); dome.position.set(p.x, 0, p.z); },
+    // shadows stay with the camera, moving in whole steps so their edges hold still.
+    // They depend on where you stand and never on where you look, or turning your head would change them
+    follow(p) { const d = light.uSun.value; side.crossVectors(THREE.Object3D.DEFAULT_UP, d).normalize(); up.crossVectors(d, side); const q = (2 * R) / DOTS, a = Math.round(p.dot(side) / q) * q, b = Math.round(p.dot(up) / q) * q, c = p.dot(d); f.set(0, 0, 0).addScaledVector(side, a).addScaledVector(up, b).addScaledVector(d, c); sun.target.position.copy(f); sun.position.copy(f).addScaledVector(d, 130); dome.position.set(p.x, 0, p.z); },
   };
 }
