@@ -13,7 +13,7 @@ trains everywhere else keep running on the map. Going to another place shows
 the inside of a tunnel for a moment while it loads.
 
 **Uniqueness, measured.** No two places share a building design, station,
-train, livery, colour palette or main landmark. A check compares them.
+colour palette or main landmark. A check compares them.
 
 ## The places
 
@@ -29,7 +29,11 @@ train, livery, colour palette or main landmark. A check compares them.
 | **Saltwhistle** | Village | Beaches, sea stacks, tide pools | Painted huts on stilts | At the end of a wooden pier | Sea arch | Seaside Rambler (open sides), Fish Goods |
 | **Lavender End** | Village | Rolling purple and gold fields | Honey stone farmhouses, blue shutters | Stone halt under wisteria | Hilltop dovecote and cypress avenue | Bumblebee Railbus, Harvest Goods |
 
-Two cities, three towns and four villages, with twenty trains.
+Two cities, three towns and four villages.
+
+**Trains.** Five trains, described in [TRAINS.md](TRAINS.md), serve the whole island
+instead of two for each place. The last column above is kept only as an idea book
+for their liveries and loads.
 
 ## The stories
 
@@ -53,7 +57,7 @@ passes, and day and night pictures of it have been looked at.
 - [ ] **9. Highcrown.** The castle rock, city walls, lit windows by the hundred.
 - [ ] **10. Lavender End.** Fields in rows, bees, the cypress avenue.
 - [ ] **11. Coppermill.** Autumn woods, rapids, the great wheel.
-  - *Stories 4 to 11 are each done when:* the train passes the landmark, station and homes on every lap; nothing floats, sinks or overlaps the line; the place has at least two trains, five building designs and one animal found nowhere else; it has its own journal page and two special moments.
+  - *Stories 4 to 11 are each done when:* the train passes the landmark, station and homes on every lap; nothing floats, sinks or overlaps the line; the place has five building designs and one animal found nowhere else; it has its own journal page and two special moments.
 - [ ] **12. Round the island.** *I want one long journey.*
   - The Island Grand Tour, a train of its own, visits every place in turn, and the map shows how far it has come.
 - [ ] **13. Island opening day.** A full play-through at iPad and phone size, every place visited, and pictures from each.

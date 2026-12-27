@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Kit, wheelsetGeometry } from './kit.js';
-import { toon } from './mats.js';
+import { paintwork as toon } from './mats.js';
 import { lampMat } from './mats.js';
 
 // Liveries a player can pick for a train.
