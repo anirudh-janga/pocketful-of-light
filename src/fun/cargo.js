@@ -1,13 +1,10 @@
-import { TILE, W, H, T, KINDS, BUILT, isWater } from '../world/world.js';
+import { TILE, W, H } from '../world/world.js';
 import { Pix } from '../art/pixel.js';
 import { C } from '../art/palette.js';
-import { hash2 } from '../core/rng.js';
 
-// Industries and cargo, the heart of a railway tycoon. Sawmills, mines,
-// fisheries, dairies and granaries dot the land; towns show what they want in
-// a bubble. A train calling at a station by an industry loads its cargo (you
-// can see it in the wagons) and when it reaches a town that wants it, the
-// delivery pays handsomely and the town grows a new house.
+// Industries beside the line: sawmills, mines, fisheries, dairies, granaries
+// and works. Freight trains load there (you can see the cargo in the wagons)
+// and carry it to the towns.
 
 export const CARGO = {
   timber: { name: 'Timber', vis: 'logs', made: 'Sawmill' },
@@ -17,8 +14,6 @@ export const CARGO = {
   milk: { name: 'Milk', vis: 'milk', made: 'Dairy' },
   goods: { name: 'Goods', vis: 'crates', made: 'Works' },
 };
-const TYPES = Object.keys(CARGO).filter((k) => k !== 'goods');
-const RAW = new Set(['timber', 'coal', 'grain']);
 
 // ---- little pixel icons for each cargo (12 x 12) ----
 const icons = {};
@@ -120,202 +115,26 @@ function industrySprite(type, winter) {
   return bld[key];
 }
 
-const WANT_FOR = { city: 3, town: 2, village: 1, hamlet: 0 };
-
 export class Cargo {
-  constructor(game) {
+  constructor(game, sites) {
     this.game = game;
-    const o = game.save?.cargo || {};
-    this.wants = new Map(o.wants || []);
-    this.grown = o.grown || [];
-    this.done = o.done | 0;
-    this.firsts = new Set(o.firsts || []);
     this.at = new Int16Array(W * H); // industry tiles: index + 1
-    this.list = [];
-    this.raw = new Map(o.raw || []);
-    this.works = o.works || [];
-    this.found();
-    for (const [tid, x, y] of this.works) { const town = game.world.towns[tid]; if (town) this.addIndustry('goods', x, y, town); }
-    for (const [i, k, v] of this.grown) {
-      const x = i % W, y = (i / W) | 0;
-      if (!game.world.objKind[i] && !game.track.has(i)) game.world.place(k, x, y, v);
-    }
-    for (const t of game.world.towns) if (WANT_FOR[t.kind] && !this.wants.has(t.id)) this.wants.set(t.id, this.pickWant(t, 0));
-  }
-
-  // Place industries near towns on the kind of land each needs.
-  found() {
-    const w = this.game.world, tr = this.game.track;
-    const fits = (x, y) => {
-      for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 3; dx++) {
-        const xx = x + dx - 1, yy = y + dy;
-        if (!w.inside(xx, yy)) return false;
-        const i = yy * W + xx, t = w.tiles[i], k = KINDS[w.objKind[i]];
-        if (isWater(t) || t === T.STONE || t === T.DIRT || t === T.DEEP || tr.has(i) || this.at[i] || this.game.stations.at[i] || this.game.stations.onRails(i) || this.game.decorate.decor.has(i) || (k && BUILT.has(k))) return false;
+    this.tick = 0;
+    this.list = sites.map(([type, x, y, town], id) => {
+      for (let dy = 0; dy < 2; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const i = (y + dy) * W + x + dx;
+        this.at[i] = id + 1;
+        game.world.objKind[i] = 0;
       }
-      return true;
-    };
-    const near = (x, y, r, test) => { for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) if (w.inside(x + dx, y + dy) && test(w.tiles[(y + dy) * W + x + dx], (y + dy) * W + x + dx)) return true; return false; };
-    const kindOf = (x, y) => {
-      const i = y * W + x, t = w.tiles[i];
-      if (near(x, y, 3, (q) => q === T.STONE)) return 'coal';
-      if (t === T.SAND || near(x, y, 2, (q, j) => isWater(q) && w.ocean[j])) return 'fish';
-      if (t === T.FOREST || near(x, y, 2, (q) => q === T.FOREST)) return 'timber';
-      if (t === T.FIELD || near(x, y, 2, (q) => q === T.FIELD)) return 'grain';
-      if (t === T.MEADOW || t === T.GRASS) return 'milk';
-      return null;
-    };
-    for (const town of w.towns) {
-      if (town.kind === 'hamlet') continue;
-      const n = town.kind === 'city' ? 2 : 1;
-      let made = 0;
-      for (let k = 0; k < 60 && made < n; k++) {
-        const a = hash2(town.id, k, 401) * Math.PI * 2, r = town.R + 6 + hash2(town.id, k, 402) * 14;
-        const x = Math.round(town.x + Math.cos(a) * r), y = Math.round(town.y + Math.sin(a) * r);
-        if (!fits(x, y)) continue;
-        const type = kindOf(x, y);
-        if (!type || this.list.some((q) => q.type === type && Math.hypot(q.x - x, q.y - y) < 40)) continue;
-        this.addIndustry(type, x, y, town);
-        made++;
-      }
-    }
+      return { id, type, x, y, name: `${game.world.towns[town].name} ${CARGO[type].made}`, stock: 1 + (id % 3) };
+    });
   }
 
-  addIndustry(type, x, y, town) {
-    const w = this.game.world, id = this.list.length;
-    const q = { id, type, x, y, town: town.id, name: `${town.name} ${CARGO[type].made}`, stock: 1 };
-    this.list.push(q);
-    for (let dy = 0; dy < 2; dy++) for (let dx = -1; dx <= 1; dx++) {
-      const i = (y + dy) * W + x + dx;
-      this.at[i] = id + 1;
-      if (w.objKind[i]) w.removeAt(x + dx, y + dy);
-    }
-    return q;
-  }
-
-  // A town fed with raw materials founds a Works that makes goods.
-  foundWorks(town) {
-    if (this.list.some((q) => q.type === 'goods' && q.town === town.id)) return null;
-    const w = this.game.world, tr = this.game.track, g = this.game;
-    for (let k = 0; k < 80; k++) {
-      const a = hash2(town.id, k, 501) * Math.PI * 2, r = town.R + 3 + hash2(town.id, k, 502) * 8;
-      const x = Math.round(town.x + Math.cos(a) * r), y = Math.round(town.y + Math.sin(a) * r);
-      let ok = true;
-      for (let dy = 0; dy < 2 && ok; dy++) for (let dx = -1; dx <= 1 && ok; dx++) {
-        const xx = x + dx, yy = y + dy, i = yy * W + xx, t = w.tiles[i], kk = KINDS[w.objKind[i]];
-        if (!w.inside(xx, yy) || isWater(t) || t === T.STONE || t === T.DIRT || tr.has(i) || this.at[i] || g.stations.at[i] || g.stations.onRails(i) || (kk && BUILT.has(kk))) ok = false;
-      }
-      if (!ok) continue;
-      const q = this.addIndustry('goods', x, y, town);
-      this.works.push([town.id, x, y]);
-      g.ui.headline(`${town.name} opens a Works`, 'Fed by the railway, the new factory turns timber, coal and grain into goods that every town wants. Lay a line to it.');
-      return q;
-    }
-    return null;
-  }
-
-  // What a town would like next: something not made right on its doorstep.
-  pickWant(town, n) {
-    const local = new Set(this.list.filter((q) => Math.hypot(q.x - town.x, q.y - town.y) < town.R + 24).map((q) => q.type));
-    const all = this.list.some((q) => q.type === 'goods') ? [...TYPES, 'goods', 'goods'] : TYPES;
-    const opts = all.filter((t) => !local.has(t));
-    const pool = opts.length ? opts : all;
-    return pool[Math.floor(hash2(town.id, n, 77) * pool.length)];
-  }
-
-  industryFor(st) {
-    let best = null, bd = 9;
-    for (const q of this.list) { const d = Math.hypot(q.x - st.x, q.y + 1 - st.y); if (d < bd) { bd = d; best = q; } }
-    return best;
-  }
-
-  // Served industries (with a station by them) build up stock and smoke.
+  // Stock piles up beside each industry until a train takes it away.
   update(dt) {
-    if ((this.tick = (this.tick || 0) - dt) > 0) return;
+    if ((this.tick -= dt) > 0) return;
     this.tick = 10;
-    const st = this.game.stations.list;
-    for (const q of this.list) {
-      q.live = st.some((s) => Math.hypot(q.x - s.x, q.y + 1 - s.y) < 9);
-      if (q.live) q.stock = Math.min(3, (q.stock || 0) + 1);
-    }
-  }
-
-  // A train has stopped at station st.
-  onArrive(t, st) {
-    const g = this.game, town = g.world.towns[st.townId];
-    // towns take any cargo from elsewhere; what they want pays far more
-    if (t.load && town && st.id !== t.loadFrom) this.deliver(t, st, town, this.wants.get(town.id) === t.load);
-    if (!t.load) {
-      const q = this.industryFor(st);
-      if (q) {
-        q.stock = Math.max(0, (q.stock || 0) - 1);
-        q.served = this.game.time;
-        t.load = q.type;
-        t.loadFrom = st.id;
-        t.cargo = CARGO[q.type].vis;
-        this.pop(t, `${CARGO[q.type].name} loaded`);
-      }
-    }
-  }
-
-  deliver(t, st, town, wanted) {
-    const g = this.game, from = g.stations.list.find((s) => s.id === t.loadFrom);
-    const dist = from ? Math.hypot(from.x - st.x, from.y - st.y) : 20;
-    const type = t.load;
-    const reward = Math.round(wanted ? 40 + dist * 1.5 : 12 + dist * 0.5);
-    g.coins += reward;
-    t.earned += reward;
-    g.ui.setCoins(g.coins);
-    this.pop(t, `${CARGO[type].name} ${wanted ? 'delivered!' : 'sold'} +${reward}`);
-    if (RAW.has(type) && town.kind !== 'hamlet') {
-      const n = (this.raw.get(town.id) || 0) + 1;
-      this.raw.set(town.id, n);
-      if (n >= 3) this.foundWorks(town);
-    }
-    t.load = null;
-    t.cargo = 'empty';
-    this.done++;
-    // a wish granted grows the town at once; everyday trade every few loads
-    const count = (this.trade ||= new Map()).get(town.id) || 0;
-    this.trade.set(town.id, count + 1);
-    const house = wanted || (count + 1) % 4 === 0 ? this.grow(town) : false;
-    if (!wanted) { g.persist(); return; }
-    this.wants.set(town.id, this.pickWant(town, this.done + count + 1));
-    g.audio?.fanfare?.();
-    if (!this.firsts.has(type)) {
-      this.firsts.add(type);
-      g.ui.headline(`First ${CARGO[type].name.toLowerCase()} reaches ${town.name}`, `${t.name} brings ${CARGO[type].name.toLowerCase()} by rail from ${from ? from.name : 'the country'}.${house ? ' The town is growing.' : ''}`);
-    } else g.ui.toast(`${town.name} wanted ${CARGO[type].name.toLowerCase()}: +${reward} coins${house ? ' · a new house goes up' : ''} · now it wants ${CARGO[this.wants.get(town.id)].name.toLowerCase()}`, 3500);
-    g.persist();
-  }
-
-  // A served town grows: a new house on free land at its edge.
-  grow(town) {
-    const w = this.game.world, tr = this.game.track;
-    town.pop += Math.round(town.pop * 0.03) + 25;
-    for (let k = 0; k < 80; k++) {
-      const a = hash2(town.id, this.done * 7 + k, 91) * Math.PI * 2, r = town.R * 0.6 + hash2(town.id, k, 92) * (town.R * 0.7 + 3);
-      const x = Math.round(town.x + Math.cos(a) * r), y = Math.round(town.y + Math.sin(a) * r);
-      if (!w.inside(x, y)) continue;
-      const i = y * W + x, t = w.tiles[i];
-      if (w.objKind[i] || tr.has(i) || this.at[i] || this.game.stations.at[i] || isWater(t) || t === T.STONE || t === T.DIRT) continue;
-      // next to a street, like the town's own houses
-      let street = false;
-      for (const [dx, dy] of [[0, 1], [1, 0], [-1, 0], [0, -1]]) if (w.tiles[(y + dy) * W + x + dx] === T.DIRT) street = true;
-      if (!street && k < 60) continue;
-      const kind = town.kind === 'city' && hash2(x, y, 3) < 0.6 ? 'townhouse' : 'cottage';
-      const v = Math.floor(hash2(x, y, 4) * 255);
-      w.place(kind, x, y, v);
-      this.grown.push([i, kind, v]);
-      this.sparkle = { x: x * TILE + 8, y: y * TILE, t: this.game.time };
-      return true;
-    }
-    return false;
-  }
-
-  pop(t, text) {
-    const tr = this.game.trains, P = tr.carPose(t, 0);
-    tr.pops.push({ x: P.x, y: P.y - 30, text, t: 0 });
+    for (const q of this.list) q.stock = Math.min(3, q.stock + 1);
   }
 
   // ---- drawing ----
@@ -327,9 +146,9 @@ export class Cargo {
       list.push({ y: by, draw: (ctx) => {
         ctx.drawImage(s.canvas, bx - s.ax, by - s.ay);
         // stock piled up beside it, waiting for the train
-        for (let k = 0; k < (q.stock || 0); k++) ctx.drawImage(cargoIcon(q.type), bx + 12 + (k % 2) * 9, by - 12 - Math.floor(k / 2) * 8 - (k % 2) * 3);
-        // working industries smoke and steam; idle ones stand quiet
-        if (q.live) {
+        for (let k = 0; k < q.stock; k++) ctx.drawImage(cargoIcon(q.type), bx + 12 + (k % 2) * 9, by - 12 - Math.floor(k / 2) * 8 - (k % 2) * 3);
+        // smoke and steam
+        {
           ctx.fillStyle = q.type === 'coal' || q.type === 'goods' ? '#8a8794' : '#e8e4ec';
           const cx = bx + (q.type === 'goods' ? 15 : q.type === 'coal' ? 13 : 0), cy = by - (q.type === 'goods' ? 34 : 30);
           for (let k = 0; k < 4; k++) {
@@ -346,13 +165,6 @@ export class Cargo {
         ctx.drawImage(cargoIcon(q.type), bx - 19, by - 10);
       } });
     }
-    // what each town wants, in a bobbing bubble over its middle
-    for (const t of g.world.towns) {
-      const want = this.wants.get(t.id);
-      if (!want || t.x < vis.x0 - 4 || t.x > vis.x1 + 4 || t.y < vis.y0 - 4 || t.y > vis.y1 + 6) continue;
-      const bx = t.x * TILE + 8, by = t.y * TILE - 34 + Math.round(Math.sin(time * 2 + t.id) * 2);
-      list.push({ y: 1e8, draw: (ctx) => this.bubble(ctx, bx, by, want) });
-    }
     if (this.sparkle && time - this.sparkle.t < 2) {
       const sp = this.sparkle, a = time - sp.t;
       list.push({ y: 1e8, draw: (ctx) => {
@@ -364,21 +176,9 @@ export class Cargo {
     }
   }
 
-  bubble(ctx, x, y, type) {
-    ctx.fillStyle = C.ink;
-    ctx.fillRect(x - 10, y - 9, 20, 18); ctx.fillRect(x - 2, y + 9, 4, 3); ctx.fillRect(x - 1, y + 12, 2, 1);
-    ctx.fillStyle = '#ffffff';
-    ctx.fillRect(x - 9, y - 8, 18, 16); ctx.fillRect(x - 1, y + 8, 2, 3);
-    ctx.drawImage(cargoIcon(type), x - 6, y - 6);
-  }
-
   // On the zoomed-out map: industries and wants as icons.
   drawMap(ctx, view) {
     const s = Math.max(1, 1 / view.scale) * 1.6;
     for (const q of this.list) ctx.drawImage(cargoIcon(q.type), q.x * TILE - 6 * s, q.y * TILE - 6 * s, 12 * s, 12 * s);
-  }
-
-  serialize() {
-    return { raw: [...this.raw], works: this.works, wants: [...this.wants], grown: this.grown, done: this.done, firsts: [...this.firsts] };
   }
 }

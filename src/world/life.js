@@ -85,6 +85,7 @@ export class Life {
     const q = new URLSearchParams(location.search).get('hour');
     if (q !== null && !isNaN(+q)) return +q;
     const m = settings.get('time');
+    if (m === 'dawn') return 6;
     if (m === 'day') return 12;
     if (m === 'dusk') return 19;
     if (m === 'night') return 23;
@@ -267,20 +268,14 @@ export class Life {
       if (s.x < vis.x0 - 4 || s.x > vis.x1 + 4 || s.y < vis.y0 - 4 || s.y > vis.y1 + 4) continue;
       ctx.drawImage(this.big, s.x * TILE + 8 - 24, s.y * TILE + 8 - 24);
     }
-    const tr = this.game.trains;
-    for (const t of tr.list) {
+    const tr = this.game.trains, x0 = vis.x0 * TILE - 60, x1 = vis.x1 * TILE + 60, y0 = vis.y0 * TILE - 60, y1 = vis.y1 * TILE + 60;
+    for (const t of tr.within(x0, y0, x1, y1)) {
       for (let c = 0; c < t.cars.length; c++) {
         const P = tr.carPose(t, c);
-        if (!P || P.x < vis.x0 * TILE - 60 || P.x > vis.x1 * TILE + 60 || P.y < vis.y0 * TILE - 60 || P.y > vis.y1 * TILE + 60) continue;
-        if (tr.track.isTunnel(P.tile)) continue;
+        if (P.x < x0 || P.x > x1 || P.y < y0 || P.y > y1 || tr.track.isTunnel(P.tile)) continue;
         const d = carDef(t.cars[c].type);
         if (d.passengers) ctx.drawImage(this.window, P.x - 6, P.y - 10);
-        if (d.kind === 'engine') {
-          // the lamp shines the way the engine faces (it may be pushing)
-          const dir = t.flipped ? -1 : 1;
-          const hx = P.x + Math.cos(P.a) * (d.L / 2 + 10) * dir, hy = P.y + Math.sin(P.a) * (d.L / 2 + 10) * dir;
-          ctx.drawImage(this.head, hx - 18, hy - 18);
-        }
+        if (d.kind === 'engine') ctx.drawImage(this.head, P.x + Math.cos(P.a) * (d.L / 2 + 10) - 18, P.y + Math.sin(P.a) * (d.L / 2 + 10) - 18);
       }
     }
     this.game.festivals?.lights(ctx, view, k, this.glow);

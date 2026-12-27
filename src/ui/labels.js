@@ -4,7 +4,8 @@ import { TILE } from '../world/world.js';
 // ones show depends on zoom: cities from afar, hamlets only up close.
 const MIN = { city: 0, town: 1 / 8, village: 1 / 4, hamlet: 1 / 2 };
 
-function plate(ctx, text, x, y, size, kind) {
+function plate(ctx, name, x, y, size, kind) {
+  const text = name.replace(/f(?=[fil])/g, 'f\u200c'); // keep the font from joining fi and fl
   ctx.font = `${kind === 'city' ? 600 : 400} ${size}px "Pixelify Sans", monospace`;
   const w = Math.ceil(ctx.measureText(text).width) + size;
   const h = Math.round(size * 1.5);

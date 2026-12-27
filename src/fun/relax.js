@@ -1,4 +1,4 @@
-import { TILE, W } from '../world/world.js';
+import { TILE } from '../world/world.js';
 
 // Relax mode: the game takes the camera. It drifts from train to train,
 // lingering where something lovely is happening (a bridge, a tunnel mouth,
@@ -22,7 +22,7 @@ export class Relax {
       this.t = 0;
       g.ui.toast('Relax mode · touch anywhere to take over', 2500);
     } else {
-      g.follow = null;
+      g.ride(null);
     }
   }
 
@@ -30,17 +30,30 @@ export class Relax {
   score(t) {
     const g = this.game, tr = g.track;
     let s = Math.random() * 2;
-    const head = t.trail[t.trail.length - 1].i;
-    for (let k = 0; k < 12; k++) {
-      const P = g.trains.along(t, k * 16, {});
-      const i = Math.floor(P.y / TILE) * W + Math.floor(P.x / TILE);
+    const head = g.trains.along(t, 0, {});
+    for (let d = 0; d < 192; d += 16) {
+      const i = g.trains.along(t, d, {}).tile;
       if (tr.isBridge(i)) s += 0.6;
-      if (tr.isTunnel(i)) s += 0.4;
+      if (tr.isTunnel(i)) s -= 0.4;
     }
-    if (g.stations.list.some((st) => Math.hypot(st.x - (head % W), st.y - ((head / W) | 0)) < 8)) s += 2;
-    if (g.trains.list.some((o) => o !== t && o.trail.some((q) => Math.abs((q.i % W) - (head % W)) + Math.abs(((q.i / W) | 0) - ((head / W) | 0)) < 10))) s += 2.5;
-    if (t === g.follow) s -= 3; // move on to something new
+    if (t.next !== undefined && t.stops.length) {
+      const st = t.stops[t.next].st;
+      if (Math.hypot(st.x - head.x / TILE, st.y - head.y / TILE) < 8) s += 1.5;
+    }
+    if (g.trains.within(head.x - 60, head.y - 60, head.x + 60, head.y + 60).length > 1) s += 2;
+    if (t === g.follow) s -= 5; // move on to something new
     return s;
+  }
+
+  // The best train to look at, or the best near a point on the map.
+  best(near) {
+    let best = null, bs = -Infinity;
+    for (const t of this.game.trains.list) {
+      let q = this.score(t);
+      if (near) { const P = this.game.trains.along(t, 0, {}); q -= Math.hypot(P.x - near.x, P.y - near.y) / (TILE * 12); }
+      if (q > bs) { bs = q; best = t; }
+    }
+    return best;
   }
 
   update(dt) {
@@ -48,20 +61,9 @@ export class Relax {
     const g = this.game, v = g.view;
     if ((this.t -= dt) > 0) return;
     this.t = 11 + Math.random() * 6;
-    const trains = g.trains.list;
     const zooms = [2, 3, 3, 4];
     const s = zooms[this.shot++ % zooms.length];
-    if (trains.length) {
-      let best = trains[0], bs = -1e9;
-      for (const t of trains) { const q = this.score(t); if (q > bs) { bs = q; best = t; } }
-      g.follow = best;
-    } else {
-      // no trains yet: drift between towns
-      g.follow = null;
-      const towns = g.world.towns.filter((t) => t.kind !== 'hamlet');
-      const t = towns[Math.floor(Math.random() * towns.length)];
-      v.glide = { x: t.x * TILE, y: t.y * TILE };
-    }
+    g.ride(this.best());
     v.zoomTo = { s, sx: innerWidth / 2, sy: innerHeight / 2, rate: 0.8 };
   }
 }

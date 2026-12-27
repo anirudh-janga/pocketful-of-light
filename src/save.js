@@ -1,5 +1,6 @@
 // One continent, one save in localStorage.
-const KEY = 'inkwell-pixel-v3'; // v3: towns added to the world
+// Its own key: a valley saved by the old track-laying game is left untouched.
+const KEY = 'inkwell-photo-v1';
 
 export function load() {
   try {

@@ -23,11 +23,11 @@ async function boot() {
 
 // A newer version deployed? Safari can keep the old page for a while (and
 // longer from the Home Screen). Look for one, and when the player is idle
-// (no drag, no panel open) save and move onto it, once per version.
+// (no drag, no panel, camera away) save and move onto it, once per version.
 function idle() {
   const g = window.__game;
   if (!g) return false;
-  return g.input?.mode === 'idle' && !g.builder?.preview && !g.builder?.pending && (!g.ui?.panel || g.ui.panel.classList.contains('hidden'));
+  return g.input?.mode === 'idle' && !g.camera?.on && (!g.ui?.panel || g.ui.panel.classList.contains('hidden'));
 }
 
 async function freshen() {
