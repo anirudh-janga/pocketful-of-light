@@ -33,7 +33,7 @@ One story is one pull request, merged when `npm test`, `npm run build` and
   - You never fall in deep water, walk through a wall or tree, or get hurt by a train.
   - Standing beside a waiting train, one button climbs aboard. On the platform it says which train is next, and can skip the wait.
   - Going to another place on foot sets you down on its platform.
-- [ ] **2. Walk about inside every train.** *I want to look closely at the rooms.*
+- [x] **2. Walk about inside every train.** *I want to look closely at the rooms.*
   - Walk up and down each of the five rooms, round the tables and seats, and lean in to small things.
   - Go to any window and look out, with the country passing by.
 - [ ] **3. Take a boat.** *I want to see the island from the water.*

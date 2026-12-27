@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { Works, arc, round, BRASS, COPPER, STEEL, IRON, plate } from './trains/works.js';
 import { light } from './light.js';
+import { floorplan, shuffle } from './floorplan.js';
 import { C, dice, clamp } from './util.js';
 // The rooms inside the trains. x is forwards, y = 0 is the floor, and the side
 // walls stand at z = -WIDE and +WIDE. A little roomier than the carriage outside.
@@ -179,6 +180,7 @@ const ROOMS = {
 };
 export const ROOM_NAMES = { 'room-express': 'Dining saloon', 'room-local': 'Blue compartment', 'room-goods': "Guard's van", 'room-railcar': 'Front saloon', 'room-sleeper': 'Sleeping compartment' };
 // which carriage of each train the room is in
+const PACE = 0.55; // a real stroll, 1.6 metres a second
 const WHERE = { express: 4, local: 2, goods: 7, railcar: 0, sleeper: 2 };
 
 export class Inside {
@@ -187,7 +189,7 @@ export class Inside {
     if (this.rooms[id]) return this.rooms[id]; const k = new Room(), o = ROOMS[id](k), mat = roomMat({ ...o, windows: o.wins }), grp = new THREE.Group(), inner = new THREE.Group(); inner.position.y = FLOOR; grp.add(inner);
     const mesh = (r) => { const g = r.build().children[0]; g.material = mat; g.castShadow = g.receiveShadow = false; return g; }; inner.add(mesh(k)); const swing = k.moving.map((m) => { const g = mesh(m.r); g.position.set(m.x, m.y, m.z); inner.add(g); return { g, k: m.swing, x: m.x }; });
     const panes = k.panes.map(([w, h, x, y, z, ry]) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glassMat); p.position.set(x, y, z); p.rotation.y = ry; p.renderOrder = 8; return p; }); inner.add(...panes);
-    if (id === 'local') inner.add(plate('SEATS FOR TWO AND A PICNIC', 0.34, 0.028, 0, 1.03, 0, { ink: '#f6e7c4', ground: '#6b3417', edge: '#6b3417' }).translateX(1.75 / 2 - 0.022).rotateY(-P / 2)); return (this.rooms[id] = { id, o, grp, swing, name: o.name });
+    if (id === 'local') inner.add(plate('SEATS FOR TWO AND A PICNIC', 0.34, 0.028, 0, 1.03, 0, { ink: '#f6e7c4', ground: '#6b3417', edge: '#6b3417' }).translateX(1.75 / 2 - 0.022).rotateY(-P / 2)); const plan = floorplan(inner.children[0].geometry, o.L, WIDE); return (this.rooms[id] = { id, o, grp, swing, plan, at: plan.near(o.eye[0], o.eye[2]), low: 0, stride: 0, name: o.name });
   }
   car(t) { return t.cars[WHERE[t.id]]; }
   // step in, or out again with null
@@ -196,6 +198,8 @@ export class Inside {
     const r = this.now; if (!r) return; const g = r.v.group; r.grp.position.copy(g.position); r.grp.rotation.copy(g.rotation); const h = g.rotation.y, turn = this.last === null ? 0 : Math.atan2(Math.sin(h - this.last), Math.cos(h - this.last)) / Math.max(dt, 0.01); this.last = h; this.sway += (clamp(turn * 2.4, -0.5, 0.5) - this.sway) * Math.min(1, dt * 2);
     share.uIn.value = this.dark = tunnel; share.uPass.value = pass; share.uSway.value = this.sway; share.uSunL.value.copy(light.uSun.value).applyQuaternion(this.q.copy(g.quaternion).invert()); const k = Math.min(1, r.t.v / 3); r.swing.forEach((s, i) => { s.g.rotation.set(s.k * (this.sway * 0.4 + Math.sin(time * 2.1 + s.x * 3) * 0.035 * k), 0, s.k * Math.sin(time * 1.7 + i) * 0.03 * k, 'YXZ'); });
   }
+  // walk about: right and forwards, along the way you are looking (0 is towards the engine)
+  walk(dt, right, on, look) { const r = this.now, k = Math.min(1, Math.hypot(right, on)); r.sit = r.plan.sitting(...r.at); r.low += (r.sit * 0.14 - r.low) * Math.min(1, dt * 5); if (k < 0.08) return; const a = look + Math.atan2(-right, on), d = PACE * k * dt; if (shuffle(r.plan, r.at, Math.cos(a) * d, -Math.sin(a) * d)) r.stride += d; }
   // where your eyes are, and which way the seat faces
-  seat(out) { const r = this.now, [x, y, z] = r.o.eye; return out.set(x, y + FLOOR, z).applyEuler(r.grp.rotation).add(r.grp.position); }
+  seat(out) { const r = this.now, y = r.o.eye[1] - r.low + Math.sin(r.stride * 16) * 0.004, [x, z] = r.at; return out.set(x, y + FLOOR, z).applyEuler(r.grp.rotation).add(r.grp.position); }
 }
