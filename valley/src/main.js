@@ -16,7 +16,7 @@ import { FRAMES, framed, expose, toBlob, small } from './photo.js';
 import { sees, describe, where } from './seeing.js';
 import { Journal, MOMENTS, LETTERS, PAGES, ask } from './journal.js';
 import { IslandMap } from './map.js';
-import { Sound } from './sound.js';
+import { Sound, BEDS, CALLS } from './sound.js';
 import { Album, store } from './album.js';
 import { Rider, WAYS } from './camera.js';
 const $ = (id) => document.getElementById(id), still = location.hash.includes('still');
@@ -37,7 +37,7 @@ const QUALITY = 'valley-quality', keep = () => { try { localStorage.setItem(QUAL
 const ride = () => world.trains.list[st.train];
 function look(p, q) { cam.position.copy(p); cam.lookAt(q); cam.fov = rider.fov; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); }
 function aim(dt = 0) { if (st.intro) return drift(); rider.update(ride(), dt); }
-function paint() { const d = rider.way.dist ? Math.min(30, rider.dist) : 12; world.view(cam, at.copy(cam.position).addScaledVector(cam.getWorldDirection(way), Math.max(10, d))); const { width: w, height: h } = renderer.domElement; painter.render(world.scene, cam, 'film', { w, h, ...finish() }); }
+function paint() { const d = rider.way.dist ? Math.min(30, rider.dist) : 12; world.view(cam, at.copy(cam.position).addScaledVector(cam.getWorldDirection(way), Math.max(10, d))); const { width: w, height: h } = renderer.domElement; painter.plain = st.top < 1050; painter.render(world.scene, cam, 'film', { w, h, ...finish() }); }
 const finish = () => ({ exposure: 0.92 - 0.15 * Math.max(0, 1 - DAYLIGHT.lamp / 0.6), day: Math.max(0, 1 - DAYLIGHT.lamp / 0.9), dark: Math.min(1, DAYLIGHT.lamp / 2.2), soft: st.soft * 0.02, focus: st.soft ? subject() : 10, focusAt: at });
 // focus on whatever matters most near the middle of the frame
 const pt = new THREE.Vector3(); function subject() { let best = 0, d = 30; const look = (p, up, w) => { pt.copy(p); pt.y += up; const D = pt.distanceTo(cam.position); pt.project(cam); if (pt.z > 1 || Math.abs(pt.x) > 0.8 || Math.abs(pt.y) > 0.8) return; const s = (w / (2 + D)) * (1.1 - Math.hypot(pt.x, pt.y)); if (s > best) { best = s; d = D; } }; for (const t of world.trains.list) for (const c of t.cars) if (c.group.visible) look(c.group.position, 0.7, 1.6); for (const a of world.fauna.list) if (a.o.visible && a.kind !== 'firefly' && a.kind !== 'butterfly') look(a.o.position, 0.2, 0.9); return d; }
@@ -80,4 +80,4 @@ function frame(now) {
   slow = real > 0.045 ? slow + 1 : Math.max(0, slow - 0.5); if (slow > 25 && (world.meadow.density > 0.4 || st.h > 760)) { if (st.h <= 1100 && world.meadow.density > 0.4) { world.meadow.thin(world.meadow.density * 0.7); world.lazy = 2; world.mirror.H = 384; } else st.h = Math.round(st.h * 0.85); slow = 0; st.top = st.h; st.quick = 0; size(); keep(); } else if (real < 0.0185 && st.h < st.top) { if (++st.quick > 150) { st.h = Math.min(st.top, st.h + 150); st.quick = 0; size(); } } else st.quick = 0;
   if (!st.held) world.update(dt); sun(); aim(st.held ? 0 : dt); sound.update(world, cam, dt, st.held); paint();
 }
-setTimeout(() => { try { boot(); if (!still) requestAnimationFrame(frame); globalThis.lab = { island, sound, begin, journal, MOMENTS, LETTERS, PAGES, ask, snap, album, store, sees, framed, describe, camera, dials, haunts, KIND, light, land, boats, tea, village, blooms, woods, track, st, world, rider, follow, choose, paint, aim, look, cam, renderer, painter, WAYS }; } catch (e) { console.error(e); ($('wait') || document.body).textContent = 'This device could not open the valley: ' + e.message; } }, 30);
+setTimeout(() => { try { boot(); if (!still) requestAnimationFrame(frame); globalThis.lab = { island, sound, BEDS, CALLS, begin, journal, MOMENTS, LETTERS, PAGES, ask, snap, album, store, sees, framed, describe, camera, dials, haunts, KIND, light, land, boats, tea, village, blooms, woods, track, st, world, rider, follow, choose, paint, aim, look, cam, renderer, painter, WAYS }; } catch (e) { console.error(e); ($('wait') || document.body).textContent = 'This device could not open the valley: ' + e.message; } }, 30);
