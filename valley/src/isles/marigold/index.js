@@ -3,7 +3,8 @@ import { ss, noise, C } from '../../util.js';
 import { Solid } from '../../solid.js';
 import { row, arc } from '../../lib/streets.js';
 import { edge, rail, base, paths, spots } from './land.js';
-import { designs, mole, quay } from './homes.js';
+import { designs, mole } from './homes.js';
+import { quay } from '../../lib/quay.js';
 import { beam } from '../../lib/beam.js';
 // Port Marigold: a harbour city in sunny colours, built up its hill from the quay.
 const LIGHT = [17, 82], PAVE = C('#d9c8a6'), DUST = C('#cdb88e'), t = new THREE.Color();

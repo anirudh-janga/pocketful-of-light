@@ -4,7 +4,7 @@ export const PLACES9 = [
   { id: 'marigold', name: 'Port Marigold', kind: 'city', x: 84, y: 186, open: true, about: 'A harbour city in sunny colours' },
   { id: 'highcrown', name: 'Highcrown', kind: 'city', x: 160, y: 204, about: 'A castle city on a great rock' },
   { id: 'lanternfall', name: 'Lanternfall', kind: 'town', x: 298, y: 92, about: 'Tea houses and lanterns above a gorge' },
-  { id: 'windmere', name: 'Windmere', kind: 'town', x: 296, y: 184, about: 'Windmills, canals and tulips' },
+  { id: 'windmere', name: 'Windmere', kind: 'town', x: 296, y: 184, open: true, about: 'Windmills, canals and tulips' },
   { id: 'coppermill', name: 'Coppermill', kind: 'town', x: 106, y: 110, about: 'Copper roofs in an autumn forest' },
   { id: 'snowbell', name: 'Snowbell', kind: 'village', x: 200, y: 46, open: true, about: 'Log cabins under the northern lights' },
   { id: 'saltwhistle', name: 'Saltwhistle', kind: 'village', x: 364, y: 142, about: 'Painted huts beside the sea' },

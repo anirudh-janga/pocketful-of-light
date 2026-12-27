@@ -52,7 +52,7 @@ passes, and day and night pictures of it have been looked at.
   - `npm test` measures every place in seconds without a browser, against real-world figures (`valley/test/standards.mjs`).
 - [x] **4. Port Marigold.** Sea to the horizon, harbour boats, the hall, the lighthouse sweeping at night.
 - [x] **5. Snowbell.** Snow on everything, a frozen lake, northern lights, snow falling.
-- [ ] **6. Windmere.** Canals, turning windmills, tulip stripes, the drawbridge.
+- [x] **6. Windmere.** Canals, turning windmills, tulip stripes, the drawbridge.
 - [ ] **7. Lanternfall.** The gorge, the bridge station, hundreds of paper lanterns.
 - [ ] **8. Saltwhistle.** Waves on the sand, sea stacks, the pier.
 - [ ] **9. Highcrown.** The castle rock, city walls, lit windows by the hundred.
