@@ -73,10 +73,10 @@ its own character.*
 *As a player, I want a rich mix of wild flowers, so that close-up pictures are
 as lovely as wide ones.*
 
-- [ ] At least twelve kinds, each with its own flower shape.
-- [ ] They grow in drifts by habitat: waterside, meadow, woodland, high slopes.
-- [ ] Flowers are found in every open part of the valley, all along the line.
-- [ ] None grow in water or on the railway or paths.
+- [x] At least twelve kinds, each with its own flower shape.
+- [x] They grow in drifts by habitat: waterside, meadow, woodland, high slopes.
+- [x] Flowers are found in every open part of the valley, all along the line.
+- [x] None grow in water or on the railway or paths.
 
 ## 6. Homes on the hillside
 *As a player, I want beautiful cozy homes on the hillside, so that the valley
