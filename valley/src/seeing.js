@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { isle } from './isles/here.js';
+import { isle, homeId } from './isles/here.js';
 import { hAt, PLACES, QUIET } from './land.js';
 import { all as TREES } from './woods.js';
 import { HOMES, NAMES } from './village.js';
@@ -31,7 +31,7 @@ export function sees(cam, world) {
   const out = [], add = (type, id, name, n, size, at, air) => { const o = out.find((e) => e.type === type && e.id === id); if (o) { o.n += n; o.air ||= air; if (size > o.size) { o.size = size; o.at = at; } } else out.push({ type, id, name, n, size, at, air }); };
   for (const t of world.trains.list) { let n = 0, size = 0, at; for (const c of t.cars) { if (!c.group.visible) continue; const ry = c.group.rotation.y, L = c.spec.length * 0.36; if (![0, 1, -1].some((e) => { v.copy(c.group.position); v.x += Math.cos(ry) * L * e; v.z -= Math.sin(ry) * L * e; v.y += 0.7; return inside(v) && clear(v); })) continue; n++; const s = big(v, 1.5); if (s > size) { size = s; at = v.clone(); } } if (n && size > 0.02) add('train', t.id, t.name, n, size, at); }
   for (const a of world.fauna.list) { if (!a.o.visible || (a.wet && a.o.position.y < -0.3 + (a.g.h.y || 0))) continue; v.copy(a.o.position); if (!KIND[a.kind]) continue; const s = { cow: 0.8, deer: 0.8, swan: 0.8, eagle: 2.4, sheep: 0.5, goat: 0.5, fawn: 0.5, firefly: 1.2, butterfly: 0.35, ...SPAN }[a.kind] || 0.36; v.y += s * 0.45; if (big(v, s) < (a.kind === 'eagle' ? 0.02 : 0.028) || !inside(v) || !clear(v)) continue; add('animal', a.kind, KIND[a.kind], 1, big(v, s), v.clone(), a.kind === 'bird' && v.y > hAt(v.x, v.z) + 0.9); }
-  for (const h of HOMES) { v.set(h.x, h.y + 1.2, h.z); if (inside(v) && big(v, 2.6) > 0.075 && clear(v, h)) add('home', h.type, NAMES[h.type], 1, big(v, 2.6), v.clone()); }
+  for (const h of HOMES) { v.set(h.x, h.y + 1.2, h.z); if (inside(v) && big(v, 2.6) > 0.075 && clear(v, h)) add('home', homeId(isle, h.type), NAMES[h.type], 1, big(v, 2.6), v.clone()); }
   for (const t of blockers) { v.set(t.x, t.y + t.h * 0.6, t.z); if (TREE_NAMES[t.kind] && inside(v) && big(v, t.h) > 0.14 && clear(v, t)) add('tree', t.kind, TREE_NAMES[t.kind], 1, big(v, t.h), v.clone()); }
   for (const sq of world.flowers.cache.values()) sq.by.forEach((a, f) => { if (!a || Math.hypot(a[0] - C.x, a[2] - C.z) > 26) return; let n = 0, near = 0; for (let k = 0; k < a.length; k += 8) { v.set(a[k], a[k + 1] + 0.3, a[k + 2]); const s = big(v, 0.13); if (s > 0.017 && inside(v)) { n++; near = Math.max(near, s); } } if (n) add('flower', FLOWERS[f].id, FLOWERS[f].name, n, near); });
   for (let k = out.length - 1; k >= 0; k--) if (out[k].type === 'flower' && out[k].n < 4 && out[k].size < 0.03) out.splice(k, 1);

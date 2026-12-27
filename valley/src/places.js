@@ -1,7 +1,7 @@
 // The nine places on the island. x, y are where they stand on the pixel map.
 export const PLACES9 = [
   { id: 'edelbrook', name: 'Edelbrook', kind: 'village', x: 206, y: 124, open: true, about: 'Lakes, tea gardens and chalets under the snow' },
-  { id: 'marigold', name: 'Port Marigold', kind: 'city', x: 84, y: 186, about: 'A harbour city in sunny colours' },
+  { id: 'marigold', name: 'Port Marigold', kind: 'city', x: 84, y: 186, open: true, about: 'A harbour city in sunny colours' },
   { id: 'highcrown', name: 'Highcrown', kind: 'city', x: 160, y: 204, about: 'A castle city on a great rock' },
   { id: 'lanternfall', name: 'Lanternfall', kind: 'town', x: 298, y: 92, about: 'Tea houses and lanterns above a gorge' },
   { id: 'windmere', name: 'Windmere', kind: 'town', x: 296, y: 184, about: 'Windmills, canals and tulips' },
