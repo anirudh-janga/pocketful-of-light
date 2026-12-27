@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { toon } from './mats.js';
-import { windowMat, lampMat } from './mats.js';
+import { paintwork as toon } from './mats.js';
+import { roomMat, lampMat } from './mats.js';
 
 const m4 = new THREE.Matrix4();
 const q = new THREE.Quaternion();
@@ -25,7 +25,7 @@ export class Kit {
     const col = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) { col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
     g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'color'].includes(k)) g.deleteAttribute(k);
+    for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'color', bucket === 'glass' ? 'uv' : ''].includes(k)) g.deleteAttribute(k);
     this.parts[bucket].push(g);
     return this;
   }
@@ -46,7 +46,7 @@ export class Kit {
   }
 
   glass(w, h, d, x, y, z) {
-    return this.add(BOX, '#ffffff', x, y, z, 0, 0, 0, w, h, d, 'glass');
+    return this.add(BOX, this.seat || '#8c3b34', x, y, z, 0, 0, 0, w, h, d, 'glass');
   }
 
   lamp(r, x, y, z) {
@@ -65,7 +65,7 @@ export class Kit {
       list.forEach((g) => g.dispose());
     };
     mk(this.parts.solid, toon('#ffffff', { vertexColors: true }), true);
-    mk(this.parts.glass, windowMat, false);
+    mk(this.parts.glass, roomMat, false);
     mk(this.parts.lamp, lampMat, false);
     return grp;
   }
