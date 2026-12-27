@@ -45,6 +45,7 @@ valley/src/trains/, rooms/        the five trains and their interiors
 valley/src/walk.js, gangway.js    where you can walk, as numbers (piers.js draws the plank walks)
 valley/src/feet.js                the thumb stick, and the buttons that offer what you can do
 valley/src/floorplan.js, inside.js  walking about in a train's room
+valley/src/hull.js                the space each carriage takes up, so the camera never ends up in an empty one
 valley/src/moorings.js, voyage.js where you can row, and time on the water (rowing.js draws the boats)
 valley/src/world.js               puts it together; camera.js, photo.js, journal.js, map.js are the player's side
 valley/test/                      checks that need no browser
