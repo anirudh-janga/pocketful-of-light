@@ -7,6 +7,8 @@ import { BUSHES } from './tea.js';
 import { railAt, gapAt, MOUTHS, LOOP } from './track.js';
 import { RAILS } from './land.js';
 import { MID } from './boats.js';
+import { STRINGS } from './lights.js';
+import { light } from './light.js';
 import { KIND } from './fauna.js';
 // What is in the picture: everything big enough to make out, inside the frame
 // and not hidden behind a hill, a tree or a house.
@@ -20,6 +22,7 @@ export const SIGHTS = [
   { id: 'lake', name: 'The lake', far: 90, pts: [[0, 0], [-14, -4], [12, 4], [0, 12], [0, -12], [24, -2], [-24, -4]].map(([a, b]) => new THREE.Vector3(MID.x + a, 0.05, MID.z + b)), need: 1 },
   { id: 'tea', name: 'The tea gardens', far: 60, pts: BUSHES.filter((_, k) => k % 90 === 0).map((b) => P(b.x ?? b[0], b.z ?? b[1], 0.4)), need: 2 },
   { id: 'tunnel', name: 'The tunnel', far: 45, pts: MOUTHS.map((k) => new THREE.Vector3(RAILS[k].x, RAILS[k].y + 1, RAILS[k].z)), need: 1 },
+  { id: 'strings', name: 'String lights', far: 32, pts: STRINGS, need: 2, lit: true },
 ];
 const v = new THREE.Vector3(), ray = new THREE.Vector3(), q = new THREE.Vector3();
 export function placeName(cam) { cam.getWorldDirection(v).multiplyScalar(9).add(cam.position); let best = PLACES[0], d = 1e9; for (const p of PLACES) for (const [x, z] of [p.at, p.look.map((c, i) => p.at[i] + (c - p.at[i]) * 0.5)]) { const m = Math.hypot(x - v.x, z - v.z); if (m < d) { d = m; best = p; } } return best; }
@@ -35,11 +38,11 @@ export function sees(cam, world) {
   for (const sq of world.flowers.cache.values()) sq.by.forEach((a, f) => { if (!a || Math.hypot(a[0] - C.x, a[2] - C.z) > 26) return; let n = 0, near = 0; for (let k = 0; k < a.length; k += 8) { v.set(a[k], a[k + 1] + 0.3, a[k + 2]); const s = big(v, 0.13); if (s > 0.017 && inside(v)) { n++; near = Math.max(near, s); } } if (n) add('flower', FLOWERS[f].id, FLOWERS[f].name, n, near); });
   for (let k = out.length - 1; k >= 0; k--) if (out[k].type === 'flower' && out[k].n < 4 && out[k].size < 0.03) out.splice(k, 1);
   world.boats.models.forEach((m, i) => { v.copy(m.position); v.y += 1; if (inside(v) && big(v, i ? 3.4 : 3) > 0.05 && clear(v)) add('boat', i ? 'sail' : 'steamer', i ? 'Sailing boat' : 'Lake steamer', 1, big(v, 3), v.clone()); });
-  for (const s of SIGHTS) { let n = 0, near = 1e9; for (const p of s.pts) if (dist(p) < s.far && inside(p) && clear(p)) { n++; near = Math.min(near, dist(p)); } if (n >= s.need) add('sight', s.id, s.name, 1, 1 / near); }
+  for (const s of SIGHTS) { if (s.lit && light.uLamp.value < 1) continue; let n = 0, near = 1e9; for (const p of s.pts) if (dist(p) < s.far && inside(p) && clear(p)) { n++; near = Math.min(near, dist(p)); } if (n >= s.need) add('sight', s.id, s.name, 1, 1 / near); }
   return out.sort((a, b) => b.size - a.size);
 }
 // a short title in plain words, and the rest as a list
-const low = (s) => (/^(Lakeside|Meadow|Mountain|Tea Garden)/.test(s) ? 'The ' + s : s), SAME = /^(Sheep|Deer|Ducks|Fireflies|Hen and chicks|Cherry blossom|Alpenrose|Edelweiss|Lavender)$/;
+const low = (s) => (/^(Lakeside|Meadow|Mountain|Tea Garden)/.test(s) ? 'The ' + s : s), SAME = /^(Sheep|Deer|Ducks|Fireflies|Hen and chicks|Cherry blossom|Alpenrose|Edelweiss|Lavender|String lights)$/;
 const many = (n) => (SAME.test(n) ? n : /fox$/i.test(n) ? n + 'es' : /[^aeiou]y$/.test(n) ? n.slice(0, -1) + 'ies' : n + 's'), few = (e) => (e.n > 1 && e.type !== 'train' && e.type !== 'sight' ? many(e.name) : e.name);
 export const where = (p) => (p.title === p.place ? p.light : `${p.place}, ${p.light.toLowerCase()}`);
 export function describe(seen, cam, hour) {

@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { animal, flap, thorax } from './animals.js';
 import { HAUNTS } from './haunts.js';
 import { hAt } from './land.js';
+import { SWARMS } from './lights.js';
 import { light } from './light.js';
 import { clamp, dice, hash, ss } from './util.js';
 // Everyone who lives in the valley. They graze, hop, swim and doze, and they
@@ -41,11 +42,10 @@ export function buildFauna(scene, trains) {
   for (const [x, y, z, r] of [[-70, 44, 0, 15], [20, 42, -52, 17], [96, 40, 14, 14]]) { const o = animal('eagle', 2.6), W = [1, -1].map((s) => { const w = flap('#6a4a30', 1.05, 0.42, 0.1); w.scale.x = s; w.position.set(s * 0.08, 0.05, 0.05); o.add(w); return w; }); scene.add(o); const g = { h: { kind: 'eagle', x, z, R: r }, far: 260, k: 0, kids: [{ kind: 'eagle', o, f(t) { const a = t * 0.11 + x; o.position.set(x + Math.cos(a) * r, y + Math.sin(t * 0.2 + x) * 3, z + Math.sin(a) * r); o.rotation.set(0, -a, -0.28, 'YXZ'); const b = Math.max(0, Math.sin(t * 0.5 + x)) ** 3; W.forEach((w, i) => { w.rotation.z = (i ? -1 : 1) * (0.12 + Math.sin(t * 6) * 0.5 * b); }); } }] }; groups.push(g); list.push({ kind: 'eagle', o, g, sky: true }); }
   // butterflies by day, fireflies after dark, in the same meadows
   HAUNTS.filter((h) => ['rabbit', 'sheep', 'bird', 'hedgehog', 'cow', 'hen'].includes(h.kind)).forEach((h, n) => { const kids = [0, 1].map((q) => { const o = new THREE.Group(), k = n * 2 + q, c = ['#f6c945', '#ffffff', '#7fa8e0', '#f08a5a'][k % 4], W = [1, -1].flatMap((s) => [0, 1].map((j) => { const w = flap(c, j ? 0.05 : 0.068, j ? 0.056 : 0.07, j ? -0.3 : 0.4); w.position.z = j ? -0.03 : 0.02; w.userData = s; o.add(w); return w; })); o.add(thorax()); return { kind: 'butterfly', o, f(t) { const day = light.uStar.value < 0.2 && light.uMist.value < 0.9, a = t * 0.35 + k * 2, px = h.x + Math.sin(a) * h.R * 0.8 + Math.sin(a * 2.7) * 0.2, pz = h.z + Math.cos(a * 1.3) * h.R * 0.8; o.visible = day; if (!day) return; o.position.set(px, hAt(px, pz) + 0.5 + Math.sin(t * 1.9 + k) * 0.1 + Math.sin(t * 5 + k) * 0.025, pz); o.rotation.y = a * 1.6; W.forEach((w) => { const s = w.userData, r = Math.sin(t * 15 + k) * 0.65 + 0.45; w.scale.x = s; w.rotation.z = s * r; }); } }; }); const g = herd({ ...h, kind: 'butterfly' }, kids); g.far = 34; });
-  const glow = new THREE.InstancedMesh(new THREE.SphereGeometry(0.022, 6, 5), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.5, 0.5), fog: false }), HAUNTS.length * 9), m4 = new THREE.Matrix4(), q0 = new THREE.Quaternion(), v = new THREE.Vector3(), sc = new THREE.Vector3(); glow.frustumCulled = false; glow.count = 0; scene.add(glow);
-  const flies = HAUNTS.map((h) => ({ kind: 'firefly', o: { position: new THREE.Vector3(h.x, hAt(h.x, h.z) + 0.5, h.z), visible: false }, g: { h } })).filter((f) => !['cat', 'swan', 'marmot'].includes(f.g.h.kind)); list.push(...flies);
+  const flies = SWARMS.map((h) => ({ kind: 'firefly', o: { position: new THREE.Vector3(h.x, hAt(h.x, h.z) + 0.5, h.z), visible: false }, g: { h } })); list.push(...flies); // lights.js draws them
   return { list, groups, HAUNTS,
     update(t, dt, eye) {
       for (const g of groups) { const h = g.h, on = Math.hypot(h.x - eye.x, h.z - eye.z) < (g.far || FAR); if (on !== g.on) { g.on = on; g.kids.forEach((a) => { a.o.visible = on; }); } const [d, at] = near(h.x, h.z); g.k += ((d < NOTICE ? 1 : 0) - g.k) * ease(dt, 3); if (at) g.at = at; if (on) for (const a of g.kids) a.f(t, dt, g); }
-      const dark = light.uStar.value > 0.25; let n = 0; for (const f of flies) { const h = f.g.h, near = dark && Math.hypot(h.x - eye.x, h.z - eye.z) < 60; f.o.visible = near; if (!near) continue; for (let k = 0; k < 9; k++) { const s = h.seed * 50 + k * 4.1, x = h.x + Math.sin(t * 0.3 + s) * (1 + k * 0.22), z = h.z + Math.cos(t * 0.23 + s * 1.7) * (1 + k * 0.22), b = ss(0, 0.8, Math.sin(t * 1.7 + s * 3)); m4.compose(v.set(x, Math.max(0, hAt(x, z)) + 0.35 + Math.sin(t * 0.7 + s) * 0.2 + k * 0.05, z), q0, sc.setScalar(Math.max(0.01, b))); glow.setMatrixAt(n++, m4); } } glow.count = n; glow.visible = n > 0; glow.instanceMatrix.needsUpdate = true;
+      const dark = light.uStar.value > 0.25; for (const f of flies) f.o.visible = dark && Math.hypot(f.g.h.x - eye.x, f.g.h.z - eye.z) < 60;
     } };
 }
