@@ -1,15 +1,19 @@
 import { FLOWERS } from './flowers.js';
-import { KIND } from './fauna.js';
-import { NAMES } from './village.js';
+import { COMMON as ANIMALS } from './fauna.js';
+import { ISLES } from './isles/here.js';
+import { PLACES9 } from './places.js';
 import { TRAINS } from './trains.js';
 import { ROOM_NAMES } from './inside.js';
-import { SIGHTS, TREE_NAMES, LIGHT, lightAt } from './seeing.js';
+import { COMMON as SIGHTS, TREE_NAMES, LIGHT, lightAt } from './seeing.js';
 // The journal fills in by itself as you take pictures. Nothing in it is ever
 // lost, and there is no wrong picture.
 const list = (o) => Object.entries(o).map(([id, name]) => ({ id, name }));
+const named = (o) => Object.entries(o || {}).map(([id, { name }]) => ({ id, name })), of = (type, l) => l.map((i) => ({ type, ...i }));
+// every other place has a page of its own: its sights, its homes and the animals only it has
+const AWAY = PLACES9.filter((p) => p.id !== 'edelbrook' && p.open && ISLES[p.id]).map((p) => { const I = ISLES[p.id]; return { type: p.id, name: p.name, items: [...of('sight', list({ ...I.sights, ...I.craft })), ...of('animal', named(I.animals)), ...of('home', named(I.buildings))] }; });
 export const PAGES = [
-  { type: 'train', name: 'Trains', items: TRAINS.map(({ id, name }) => ({ id, name })) }, { type: 'room', name: 'Inside the trains', items: list(ROOM_NAMES) }, { type: 'animal', name: 'Animals', items: list(KIND) }, { type: 'flower', name: 'Flowers', items: FLOWERS.map(({ id, name }) => ({ id, name })) }, { type: 'tree', name: 'Trees', items: list(TREE_NAMES) },
-  { type: 'home', name: 'Homes', items: list(NAMES) }, { type: 'sight', name: 'Places and boats', items: [...SIGHTS.map(({ id, name }) => ({ id, name })), { id: 'steamer', name: 'Lake steamer' }, { id: 'sail', name: 'Sailing boat' }] }, { type: 'light', name: 'Light', items: LIGHT.slice(1).map(([, name, id]) => ({ id, name })) },
+  { type: 'train', name: 'Trains', items: TRAINS.map(({ id, name }) => ({ id, name })) }, { type: 'room', name: 'Inside the trains', items: list(ROOM_NAMES) }, { type: 'animal', name: 'Animals', items: list(ANIMALS) }, { type: 'flower', name: 'Flowers', items: FLOWERS.map(({ id, name }) => ({ id, name })) }, { type: 'tree', name: 'Trees', items: list(TREE_NAMES) },
+  { type: 'home', name: 'Homes', items: named(ISLES.edelbrook.buildings) }, { type: 'sight', name: 'Places and boats', items: [...list({ ...SIGHTS, ...ISLES.edelbrook.sights }), { id: 'steamer', name: 'Lake steamer' }, { id: 'sail', name: 'Sailing boat' }] }, { type: 'light', name: 'Light', items: LIGHT.slice(1).map(([, name, id]) => ({ id, name })) }, ...AWAY,
 ];
 // a picture, asked in plain words
 export const ask = (p) => { const s = p.seen, one = (t, id) => s.find((e) => (e.type === t || (t === 'sight' && e.type === 'boat')) && (!id || e.id === id)); return { has: (t, id) => !!one(t, id), n: (t, id) => one(t, id)?.n || 0, size: (t, id) => one(t, id)?.size || 0, kinds: (t) => s.filter((e) => e.type === t && (t !== 'flower' || e.size > 0.024)).length, sum: (t) => s.filter((e) => e.type === t).reduce((q, e) => q + e.n, 0), air: s.some((e) => e.air), light: lightAt(p.hour)[2] }; };
@@ -43,6 +47,7 @@ export const MOMENTS = [
   { id: 'strings', name: 'Under the string lights', hint: 'A train and a string of lights after dark', ok: (q) => q.has('train') && q.has('sight', 'strings') && dark(q) },
   { id: 'swarm', name: 'A meadow full of stars', hint: 'Four clouds of fireflies in one picture', ok: (q) => q.n('animal', 'firefly') > 3 },
   { id: 'tunnel', name: 'Out of the hill', hint: 'A train at the tunnel', ok: (q) => q.has('train') && q.has('sight', 'tunnel') },
+  ...PLACES9.filter((p) => p.open && ISLES[p.id]?.moments).flatMap((p) => ISLES[p.id].moments({ dark, warm }).map((m) => ({ ...m, hint: `${p.name}: ${m.hint}` }))),
 ];
 // the post: small requests from the residents
 export const LETTERS = [
@@ -69,7 +74,7 @@ export class Journal {
   get letter() { const n = LETTERS.length; for (let k = 0; k < n; k++) { const i = (this.d.at + k) % n; if (!this.d.letters.includes(i)) return i; } return -1; }
   // looks through a new picture; returns what is new, in words
   add(p, tiny) {
-    const d = this.d, q = ask(p), found = [], moments = []; for (const e of [...p.seen, { type: 'light', id: q.light }]) { const t = e.type === 'boat' ? 'sight' : e.type, item = PAGES.find((g) => g.type === t)?.items.find((i) => i.id === e.id), k = `${t}:${e.id}`; if (item && !d.found[k]) { d.found[k] = p.id; found.push(item.name); } }
+    const d = this.d, q = ask(p), found = [], moments = []; for (const e of [...p.seen, { type: 'light', id: q.light }]) { const t = e.type === 'boat' ? 'sight' : e.type, item = PAGES.flatMap((g) => g.items.filter((i) => (i.type || g.type) === t)).find((i) => i.id === e.id), k = `${t}:${e.id}`; if (item && !d.found[k]) { d.found[k] = p.id; found.push(item.name); } }
     for (const m of MOMENTS) if (!d.moments[m.id] && m.ok(q)) { d.moments[m.id] = p.id; moments.push(m.name); } const i = this.letter; let thanks = null; if (i >= 0 && LETTERS[i].ok(q)) { d.letters.push(i); d.at = (i + 1) % LETTERS.length; d.last = i; thanks = LETTERS[i]; }
     if ((found.length || moments.length) && tiny) d.pics[p.id] = tiny; this.save(); this.fresh ||= !!(found.length || moments.length || thanks); this.badge(); return { found, moments, thanks };
   }
@@ -80,6 +85,6 @@ export class Journal {
     const post = el('div', 'post'); if (d.last !== undefined) { const L = LETTERS[d.last], c = el('div', 'letter thanks'); c.append(el('p', '', L.thanks), el('p', 'from', L.from)); post.append(c); }
     const i = this.letter; if (i >= 0) { const L = LETTERS[i], c = el('div', 'letter'); c.append(el('p', '', L.text), el('p', 'from', L.from)); if (LETTERS.length - d.letters.length > 1) { const b = el('button', 'act', 'Read another letter'); b.onclick = () => { d.at = (i + 1) % LETTERS.length; this.save(); this.show(); }; c.append(b); } post.append(c); } else post.append(el('p', 'done', 'Every letter has been answered. The whole valley says thank you.')); P.append(post);
     const row = (name, items, got, hint) => { const n = items.filter(got).length, s = el('section'), h = el('h2', '', name); h.append(el('span', '', `${n} of ${items.length}`)); const g = el('div', 'cards'); for (const it of items) { const at = got(it), c = el('div', at ? 'card got' : 'card'); if (at) { const im = el('img'); im.alt = ''; if (d.pics[at]) im.src = d.pics[at]; c.append(im); } else c.append(el('div', 'gap')); c.append(el('b', '', it.name)); if (hint) c.append(el('span', '', it.hint)); g.append(c); } s.append(h, g); P.append(s); };
-    row('Moments', MOMENTS, (m) => d.moments[m.id], true); for (const g of PAGES) row(g.name, g.items, (it) => d.found[`${g.type}:${it.id}`]);
+    row('Moments', MOMENTS, (m) => d.moments[m.id], true); for (const g of PAGES) row(g.name, g.items, (it) => d.found[`${it.type || g.type}:${it.id}`]);
   }
 }

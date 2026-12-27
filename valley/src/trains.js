@@ -32,6 +32,8 @@ export function buildTrains(scene) {
       for (const q of puffs) { q.a += dt; q.v[1] *= 1 - dt * 0.8; q.p.x += q.v[0] * dt; q.p.y += q.v[1] * dt; q.p.z += q.v[2] * dt; } while (puffs.length && (puffs[0].a > 9 || puffs.length > 400)) puffs.shift();
       let n = 0; for (const q of puffs) smoke.buf.array.set([q.p.x, q.p.y, q.p.z, 0.28 + q.a * 0.27, ...q.n, q.r + q.a * 0.1, 1, 0.98, 0.96, Math.pow(Math.max(0, 1 - q.a / 9), 1.2) * 0.85], n++ * 12); smoke.mesh.geometry.instanceCount = n; smoke.buf.needsUpdate = true;
     },
+    // bring one train to a spot, with the others spread out behind it
+    arrive(i, s) { list.forEach((t, k) => { t.s = s - (((i - k + list.length) % list.length) * LOOP) / list.length; t.v = t.speed; t.wait = 0; }); puffs.length = 0; this.update(0.001); },
     // jump everything forward together, keeping the steam looking natural
     skip(sec) { for (let k = 0; k < sec * 20; k++) this.update(0.05); } };
   api.update(0.001); return api;

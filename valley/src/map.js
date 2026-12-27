@@ -1,9 +1,9 @@
 import '@fontsource/pixelify-sans/latin-400.css';
 import '@fontsource/pixelify-sans/latin-600.css';
 import * as THREE from 'three';
-import { hAt, field, dWater, X0, Z0, W, D } from './land.js';
+import { tiles, left, top, rails, homes } from './isles/edelbrook/mapped.js';
+import { HERE } from './isles/here.js';
 import { railAt, inTunnel, LOOP } from './track.js';
-import { HOMES } from './village.js';
 import { DAYLIGHT } from './sky.js';
 import { PLACES9, LINE, BRANCHES } from './places.js';
 import { dice, fbm, noise, ss, clamp } from './util.js';
@@ -14,7 +14,9 @@ const P = { deep: '#2b5f9e', sea: '#3f86c4', shoal: '#6fbfd9', foam: '#e9f7f2', 
 const home = PLACES9[0], at = Object.fromEntries(PLACES9.map((p) => [p.id, p])), near = (p, x, y) => Math.hypot(x - p.x, (y - p.y) * 1.25);
 // how far inside the coast: above 0 is land
 const inland = (x, y) => { let d = 1 - Math.hypot((x - 210) / 190, (y - 134) / 116) + (fbm(x / 38 + 3, y / 38 + 8) - 0.47) * 0.5; d -= 0.42 * ss(24, 6, Math.hypot(x - 58, (y - 200) * 1.1)) + 0.2 * ss(26, 8, Math.hypot(x - 384, y - 154)); for (const p of PLACES9) d = Math.max(d, -1 + 1.13 * ss(27, 13, near(p, x + (p.id === 'marigold' ? -8 : p.id === 'saltwhistle' ? 8 : 0), y))); return d; };
-export const toMap = (x, z) => [home.x + x * K, home.y + z * K];
+// where you are now: its trains run on the map just as they do outside
+const here = at[HERE], ZOOM = here === home ? K : 0.15, COACH = 6.09 / ZOOM;
+export const toMap = (x, z) => [here.x + x * ZOOM, here.y + z * ZOOM];
 
 function land(g) {
   const { rnd } = dice(77), px = (x, y, c, w = 1, h = 1) => { g.fillStyle = P[c] || c; g.fillRect(Math.round(x), Math.round(y), w, h); }, dither = (x, y, v) => v + (((x + y) & 1) - 0.5) * 0.05;
@@ -28,7 +30,7 @@ function land(g) {
   // rivers down to the sea
   for (const pts of [[[210, 72], [214, 92], [204, 104]], [[196, 140], [178, 168], [174, 200], [178, 236], [182, 262]], [[298, 62], [302, 92], [312, 124], [324, 160], [330, 200], [338, 240]], [[118, 84], [108, 114], [92, 136], [60, 150], [30, 160]]]) new THREE.CatmullRomCurve3(pts.map(([x, y]) => new THREE.Vector3(x, y, 0))).getSpacedPoints(160).forEach((p, i) => { const x = p.x + Math.sin(i * 0.13) * 2.5; if (inland(x, p.y) > 0) { px(x, p.y, 'sea', 2, 2); if (i % 5 === 0) px(x, p.y, 'foam'); } });
   // Edelbrook is the valley itself, seen from very high up
-  const rx = 128 * K, ry = 108 * K; for (let y = -ry; y <= ry; y++) for (let x = -rx; x <= rx; x++) { if (Math.hypot(x / rx, y / ry) > 0.98 + noise(x / 4, y / 4) * 0.1) continue; const wx = x / K, wz = y / K, h = hAt(wx, wz), s = h - hAt(clamp(wx - 5, X0, X0 + W), clamp(wz - 5, Z0, Z0 + D)); px(home.x + x, home.y + y, field(dWater, wx, wz) < 0.4 ? (h < -1.6 ? 'sea' : 'shoal') : h > 34 ? 'stone' : h > 24 ? 'rock' : s > 1.5 ? 'pale' : s < -1.6 ? 'wood' : h > 13 ? 'lush' : 'grass'); }
+  const TILE = { s: 'sea', o: 'shoal', t: 'stone', r: 'rock', p: 'pale', w: 'wood', l: 'lush', g: 'grass' }; tiles.forEach((row, j) => { for (let i = 0; i < row.length; i++) if (row[i] !== ' ') px(home.x + left + i, home.y + top + j, TILE[row[i]]); });
   const peak = (x, y, s, cap = 'snow') => { for (let j = 0; j < s; j++) for (let i = -j; i <= j; i++) px(x + i, y - s + j, j < s * 0.42 + ((i * 7) % 3) ? (i > j * 0.2 ? 'ice' : cap) : i > 0 ? '#6f6a80' : 'rock'); };
   const tree = (x, y, kind) => { if (kind === 'pine') { px(x, y - 5, 'pine', 1, 2); px(x - 1, y - 3, 'pine', 3, 2); px(x, y - 1, 'brown'); } else { const c = kind === 'fall' ? (rnd() < 0.5 ? 'rust' : 'ember') : 'wood'; px(x - 1, y - 4, c, 3, 3); px(x - 1, y - 4, kind === 'fall' ? 'gold' : 'lush'); px(x, y - 1, 'brown'); } };
   const stand = []; for (let k = 0; k < 1500; k++) stand.push([rnd() * MW, rnd() * MH, rnd()]); stand.sort((a, b) => a[1] - b[1]);
@@ -43,7 +45,7 @@ function land(g) {
 // a small picture for every place; no two alike. L marks a window that is lit at night
 const house = (d, L, x, y, w, h, wall, roof) => { d(x, y - h, wall, w, h); for (let k = 0; k < 3; k++) d(x - 1 + k, y - h - 1 - k, roof, w + 2 - 2 * k, 1); d(x + (w >> 1), y - 2, 'ink', 1, 2); L(x + 1, y - h + 1); };
 const ART = {
-  edelbrook(d, L) { HOMES.forEach((h) => { if (h.type === 'hut') return; const [x, y] = toMap(h.x, h.z), q = [Math.round(x) - home.x, Math.round(y) - home.y]; d(q[0] - 1, q[1] - 1, h.type === 'station' ? 'red' : h.type === 'teahouse' ? 'teal' : 'roof', 3, 1); d(q[0] - 1, q[1], 'wall', 3, 2); L(q[0], q[1]); }); },
+  edelbrook(d, L) { for (const [x, y, t] of rails) d(x, y, t ? 'tie' : 'rail', 1, 1); homes.forEach((q) => { d(q[0] - 1, q[1] - 1, q[2], 3, 1); d(q[0] - 1, q[1], 'wall', 3, 2); L(q[0], q[1]); }); },
   marigold(d, L) { const c = ['gold', '#ef8f5a', '#f2b5a0', 'teal', '#f4e0a0', 'red']; for (let r = 0; r < 3; r++) for (let k = 0; k < 6; k++) house(d, L, -12 + k * 6 + r * 2, -5 + r * 7, 4, 6 - (r & 1), c[(k + r * 2) % 6], (k + r) % 2 ? 'roof' : 'ember'); d(-17, 11, 'brown', 14, 1); d(-19, 2, 'snow', 3, 10); d(-19, 4, 'red', 3, 2); d(-19, 8, 'red', 3, 2); d(-20, 0, 'ink', 5, 1); d(-19, -1, 'gold', 3, 1); L(-18, 0); d(-14, 14, 'snow', 5, 1); d(-12, 10, 'foam', 1, 4); },
   highcrown(d, L) { for (let j = 0; j < 12; j++) d(-13 + (j < 6 ? 6 - j : 0), -4 + j, j % 3 ? 'rock' : 'stone', 26 - 2 * (j < 6 ? 6 - j : 0), 1); d(-6, -12, 'stone', 12, 9); for (const x of [-8, 0, 6]) { d(x, -16, 'wall', 3, 13); for (let k = 0; k < 4; k++) d(x - 1 + (k >> 1), -17 - k, 'blue', 5 - 2 * (k >> 1), 1); d(x + 1, -23, 'gold', 1, 2); L(x + 1, -12); } for (let k = 0; k < 7; k++) house(d, L, -17 + k * 5, 13 - (k % 2) * 2, 3, 4, 'stone', 'blue'); },
   lanternfall(d, L) { for (const [x, y] of [[-15, 4], [8, -3], [9, 9], [-14, 13]]) { d(x, y - 4, 'brown', 7, 4); d(x - 2, y - 5, 'teal', 11, 1); d(x - 1, y - 6, 'teal', 9, 1); d(x + 1, y - 7, 'teal', 5, 1); L(x + 1, y - 3); L(x + 5, y - 3); } for (let k = 0; k < 6; k++) { d(-5 + (k >> 1), 6 - k * 4, 'red', 7 - 2 * (k >> 1), 3); d(-7 + (k >> 1), 5 - k * 4, 'ink', 11 - 2 * (k >> 1), 1); L(-2, 7 - k * 4); } d(-2, -20, 'gold', 1, 3); },
@@ -62,18 +64,19 @@ export class IslandMap {
   constructor(world, o) { this.w = world; this.o = o; this.lit = []; this.t = 0; $('mapBtn').onclick = () => this.show(); $('mapShut').onclick = () => this.hide(); addEventListener('keydown', (e) => e.key === 'Escape' && this.open && this.hide()); }
   paint() { // the land, once
     const c = (this.base = document.createElement('canvas')); c.width = MW; c.height = MH; const g = c.getContext('2d'), { px } = land(g);
-    for (let s = 0; s < LOOP; s += 2) { const p = railAt(s, {}), [x, y] = toMap(p.x, p.z); if (!inTunnel(s)) px(x, y, Math.round(s / 2) % 4 ? 'rail' : 'tie', 1, 1); }
+    if (here !== home) for (let s = 0; s < LOOP; s += 2) { const p = railAt(s, {}), [x, y] = toMap(p.x, p.z); if (!inTunnel(s)) px(x, y, Math.round(s / 2) % 4 ? 'rail' : 'tie', 1, 1); }
     for (const p of [...PLACES9].sort((a, b) => a.y - b.y)) { ART[p.id]((x, y, col, w, h) => px(p.x + x, p.y + y, col, w, h), (x, y) => { px(p.x + x, p.y + y, '#6f8ea8'); this.lit.push([p.x + x, p.y + y]); }); if (!p.open) for (const [x, y] of [[-19, -14], [17, -14]]) { px(p.x + x, p.y + y, 'brown', 1, 5); px(p.x + x - 1, p.y + y, 'gold', 3, 2); px(p.x + x, p.y + y, 'ink'); } }
     const cv = $('island'); cv.width = MW; cv.height = MH; this.g = cv.getContext('2d'); const T = $('tags');
     for (const p of PLACES9) { const b = el('button', p.kind + (p.open ? '' : ' soon')); b.append(el('b', '', p.name), el('span', '', p.open ? p.kind : 'being built')); b.style.left = `${(p.x / MW) * 100}%`; b.style.top = `${((p.y + (p === home ? 33 : 18)) / MH) * 100}%`; b.dataset.place = p.id; b.onclick = () => this.tell(p); T.append(b); }
     cv.onclick = (e) => { const r = cv.getBoundingClientRect(), x = ((e.clientX - r.left) / r.width) * MW, y = ((e.clientY - r.top) / r.height) * MH, reach = Math.max(9, (26 / r.width) * MW), hit = this.w.trains.list.map((t, i) => { const p = this.spot(t, 0); return [Math.hypot(p[0] - x, p[1] - 2 - y), i]; }).sort((a, b) => a[0] - b[0])[0]; if (hit[0] < reach) this.pick(hit[1]); };
     this.list();
   }
-  list() { const L = $('trains'); L.replaceChildren(); this.w.trains.list.forEach((t, i) => { const b = el('button'), c = el('canvas'); c.width = 30; c.height = 11; const g = c.getContext('2d'); sprite((x, y, col, w = 1, h = 1) => { g.fillStyle = P[col] || col; g.fillRect(x, y, w, h); }, t, [[24, 9, 1], [18, 9, 1], [13, 9, 1], [8, 9, 1]], 0); const n = el('span'); n.append(el('b', '', t.name), el('i', '', home.name)); b.append(c, n); b.setAttribute('aria-pressed', i === this.o.now()); b.onclick = () => this.pick(i); L.append(b); }); }
-  tell(p) { $('mapSay').textContent = p.open ? `${p.name}. ${p.about}. Choose one of its trains.` : `${p.name}. ${p.about}. Still being built, so no trains run there yet.`; }
-  spot(t, k) { const p = railAt(t.s - k * 21, {}), q = railAt(t.s - k * 21 + 2, {}); return [...toMap(p.x, p.z), q.x >= p.x ? 1 : -1]; }
+  list() { const L = $('trains'); L.replaceChildren(); this.w.trains.list.forEach((t, i) => { const b = el('button'), c = el('canvas'); c.width = 30; c.height = 11; const g = c.getContext('2d'); sprite((x, y, col, w = 1, h = 1) => { g.fillStyle = P[col] || col; g.fillRect(x, y, w, h); }, t, [[24, 9, 1], [18, 9, 1], [13, 9, 1], [8, 9, 1]], 0); const n = el('span'); n.append(el('b', '', t.name), el('i', '', here.name)); b.append(c, n); b.setAttribute('aria-pressed', i === this.o.now()); b.onclick = () => this.pick(i); L.append(b); }); }
+  // what a place is like, and a way to get there
+  tell(p) { const S = $('mapSay'); S.textContent = p.open ? `${p.name}. ${p.about}.` : `${p.name}. ${p.about}. Still being built.`; const go = $('mapGo'); go.hidden = !p.open || p === here; go.textContent = `Go to ${p.name}`; go.onclick = () => { this.hide(); this.o.travel(p.id); }; if (p === here) S.textContent += ' You are here. Tap a train to follow it.'; document.querySelectorAll('#tags button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.place === p.id)); }
+  spot(t, k) { const p = railAt(t.s - k * COACH, {}), q = railAt(t.s - k * COACH + 2, {}); return [...toMap(p.x, p.z), q.x >= p.x ? 1 : -1]; }
   pick(i) { this.hide(); this.o.follow(i); }
-  show() { if (!this.base) this.paint(); else this.list(); this.open = true; this.o.away(true); $('map').hidden = false; $('mapSay').textContent = 'Tap a train to follow it.'; const [x, y] = this.spot(this.w.trains.list[this.o.now()], 0), s = $('sea'); s.scrollLeft = (x / MW) * $('chart').offsetWidth - s.clientWidth / 2; s.scrollTop = (y / MH) * $('chart').offsetHeight - s.clientHeight / 2; this.last = performance.now(); this.draw(); const run = (now) => { if (!this.open) return; requestAnimationFrame(run); const dt = Math.min(0.1, (now - this.last) / 1000); this.last = now; if (document.hidden) return; this.w.trains.update(dt); if (this.w.passing) this.w.hour = (this.w.hour + (dt * 24) / this.w.DAY) % 24; this.w.sky.set(this.w.hour); this.t += dt; if ((this.beat = (this.beat || 0) + dt) > 0.08) { this.beat = 0; this.draw(); } }; if (!this.o.still) requestAnimationFrame(run); }
+  show() { if (!this.base) this.paint(); else this.list(); this.open = true; this.o.away(true); $('map').hidden = false; $('mapSay').textContent = 'Tap a place to go there, or a train to follow it.'; $('mapGo').hidden = true; document.querySelectorAll('#tags button').forEach((b) => b.setAttribute('aria-pressed', false)); const [x, y] = this.spot(this.w.trains.list[this.o.now()], 0), s = $('sea'); s.scrollLeft = (x / MW) * $('chart').offsetWidth - s.clientWidth / 2; s.scrollTop = (y / MH) * $('chart').offsetHeight - s.clientHeight / 2; this.last = performance.now(); this.draw(); const run = (now) => { if (!this.open) return; requestAnimationFrame(run); const dt = Math.min(0.1, (now - this.last) / 1000); this.last = now; if (document.hidden) return; this.w.trains.update(dt); if (this.w.passing) this.w.hour = (this.w.hour + (dt * 24) / this.w.DAY) % 24; this.w.sky.set(this.w.hour); this.t += dt; if ((this.beat = (this.beat || 0) + dt) > 0.08) { this.beat = 0; this.draw(); } }; if (!this.o.still) requestAnimationFrame(run); }
   hide() { this.open = false; $('map').hidden = true; this.o.away(false); $('mapBtn').focus({ preventScroll: true }); }
   draw() {
     const g = this.g, d = (x, y, c, w = 1, h = 1) => { g.fillStyle = P[c] || c; g.fillRect(Math.round(x), Math.round(y), w, h); }, dark = clamp((DAYLIGHT.lamp - 0.3) / 1.6), now = this.o.now(); g.globalCompositeOperation = 'source-over'; g.drawImage(this.base, 0, 0);

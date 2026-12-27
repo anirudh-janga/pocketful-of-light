@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Works, wheel, motion, piece, plate, bogie, finish, arc, round, BRASS, COPPER, STEEL, IRON, BLACK, CREAM } from './works.js';
+import { Works, wheel, motion, piece, plate, bogie, finish, arc, round, BRASS, COPPER, STEEL, IRON, CREAM } from './works.js';
 import { clamp } from '../util.js';
 // The Moonlight Sleeper: a streamlined blue engine after "Mallard", and night-blue
 // sleeping cars after the Wagons-Lits of 1929.

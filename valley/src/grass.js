@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { light } from './light.js';
-import { GUST, windy } from './wind.js';
+import { windy } from './wind.js';
 import { X0, Z0, NX, NZ, DX, DZ, hAt } from './land.js';
 import { dice } from './util.js';
 // The meadow follows you. The ground is divided into squares; every square in

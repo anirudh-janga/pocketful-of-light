@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { Works, wheel, piece, plate, bogie, finish, arc, round, BRASS, STEEL, IRON, BLACK, CREAM } from './works.js';
+import { Works, wheel, piece, plate, bogie, finish, arc, round, BRASS, STEEL, IRON, BLACK } from './works.js';
 import { clamp, ss, mix } from '../util.js';
 // The Tea Garden Railcar: scarlet and silver, after the Swiss "Red Arrow" of 1935.
-const BODY = '#d02a26', DEEP = '#8f1a1c', SILVER = '#c3c8cd', YELLOW = '#f2c335', DARK = '#33343a', P = Math.PI, V = (x, y, z) => new THREE.Vector3(x, y, z);
+const BODY = '#d02a26', DEEP = '#8f1a1c', SILVER = '#c3c8cd', YELLOW = '#f2c335', DARK = '#33343a', P = Math.PI;
 const pw = (a, n) => Math.sign(a) * Math.abs(a) ** n, H = 3.12, C = 1.88, CR = 0.42;
 // how wide the cabin is at x: straight sides, round ends
 const half = (x) => { const e = Math.abs(x) - C; return e <= 0 ? 0.45 : 0.03 + Math.sqrt(Math.max(0, CR * CR - e * e)); };

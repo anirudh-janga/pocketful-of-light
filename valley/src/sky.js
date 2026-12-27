@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { isle } from './isles/here.js';
 import { light } from './light.js';
 import { windowMat, lampMat } from './mats.js';
 import { Cards } from './cards.js';
@@ -29,10 +30,13 @@ export const sunAt = (h, v) => { const a = ((h - 5.7) / 13.4) * Math.PI; return 
 const moonAt = (h, v) => { const a = ((((h - 19) % 24) + 24) % 24) / 11 * Math.PI; return v.set(Math.cos(a) * 0.9, 0.24 + Math.sin(a) * 0.5, -0.62).normalize(); };
 export function buildSky(scene) {
   const dome = new THREE.Mesh(new THREE.SphereGeometry(1000, 40, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, uniforms: light, vertexShader: 'varying vec3 vP; void main(){ vP=normalize(position); gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-    fragmentShader: `uniform vec3 uZen,uHor,uSunP,uMoonP,uSunC,uGlow; uniform float uStar,uMoon,uTime; varying vec3 vP; float h3(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
+    fragmentShader: `uniform vec3 uZen,uHor,uSunP,uMoonP,uSunC,uGlow; uniform float uStar,uMoon,uTime,uAurora; varying vec3 vP; float a1(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); } float an(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(a1(i),a1(i+vec2(1,0)),f.x),mix(a1(i+vec2(0,1)),a1(i+vec2(1,1)),f.x),f.y); } float h3(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}
     void main(){ vec3 d=normalize(vP); float up=clamp(d.y,0.,1.); vec3 c=mix(uHor,uZen,pow(up,.55)); float s=max(dot(d,uSunP),0.), side=pow(max(dot(normalize(d.xz+1e-4),normalize(uSunP.xz)),0.),2.);
       c=mix(c,uGlow*1.15,clamp(exp(-up*4.2)*side*.85,0.,1.)*clamp(dot(uGlow,vec3(1.)),0.,1.)); c+=uGlow*pow(s,14.)*.7+uSunC*(pow(s,8.)*.07+smoothstep(.9986,.9992,s)*.8)*(1.-uMoon)*smoothstep(-.12,.02,uSunP.y);
       vec3 g=floor(d*110.); float r=h3(g); c+=uStar*step(.9915,r)*smoothstep(.45,.1,length(fract(d*110.)-.5))*(.7+.5*sin(uTime*2.+r*900.))*vec3(1.,.95,.8)*smoothstep(0.,.2,d.y); vec3 g2=floor(d*210.); float r2=h3(g2+3.), band=exp(-pow(dot(d,normalize(vec3(.35,.45,.82)))*3.2,2.)); c+=uStar*(band*.045*vec3(.8,.85,1.)+step(.985-band*.02,r2)*smoothstep(.45,.1,length(fract(d*210.)-.5))*.35);
+      if(uAurora>.01&&d.y>.04){ // northern lights: hanging curtains, green below and rose above
+        vec3 au=vec3(0.); for(int i=0;i<3;i++){ float hh=.55+float(i)*.32; vec2 p=d.xz/(d.y+.12)*hh; float w=(an(p*.55+uTime*.018)-.5)*3.2+(an(p*1.5-uTime*.03)-.5)*.8, x=p.y*.8+w+float(i)*1.7, band=exp(-pow(fract(x*.32)-.5,2.)*90.), ray=.45+.75*an(vec2(p.x*7.+w*3.,uTime*.12+float(i))); au+=mix(vec3(.12,.95,.5),vec3(.62,.3,.85),smoothstep(.12,.75,d.y+(ray-.6)*.25))*band*ray*(1.-float(i)*.22); }
+        c+=au*uAurora*smoothstep(.04,.22,d.y)*smoothstep(1.05,.55,d.y)*.62; }
       float m=dot(d,uMoonP); if(m>.99){ vec3 a=normalize(cross(uMoonP,vec3(0.,1.,0.))),b=cross(a,uMoonP); vec2 q=vec2(dot(d,a),dot(d,b))/.034; float disc=smoothstep(1.,.93,length(q)), cr=smoothstep(.34,.3,length(q-vec2(.3,.25)))+smoothstep(.22,.18,length(q+vec2(.35,.1)))+smoothstep(.16,.12,length(q-vec2(-.1,-.5))); c=mix(c,vec3(1.1,1.06,.92)*(1.-cr*.13),disc*uMoon); } c+=vec3(.5,.55,.75)*pow(max(m,0.),180.)*.3*uMoon; gl_FragColor=vec4(c,1.); }` })); dome.renderOrder = -1; dome.frustumCulled = false; scene.add(dome);
   const { rnd, rr } = dice(31), cards = new Cards(2, true), list = [], W = C('#fffaf2');
   for (let b = 0; b < 15; b++) { const an = (b / 15) * 6.283 + rr(-0.15, 0.15), R = rr(430, 560), low = true, w = rr(80, 135), h = low ? rr(52, 96) : rr(16, 24), cx = Math.cos(an) * R, cz = Math.sin(an) * R, cy = low ? rr(105, 150) : rr(230, 290), heaps = 7;
@@ -44,7 +48,7 @@ export function buildSky(scene) {
     // sets everything to one hour of the day, 0 to 24
     set(hour) {
       hour = ((hour % 24) + 24) % 24; let k = 0; while (HOURS[k + 1][0] <= hour && k < HOURS.length - 2) k++; const [h0, A] = HOURS[k], [h1, B] = HOURS[k + 1], f = (hour - h0) / (h1 - h0), T = now; for (const q in A) if (A[q].isColor) T[q].copy(A[q]).lerp(B[q], f); else T[q] = mix(A[q], B[q], f);
-      const L = light; sunAt(hour, L.uSunP.value); moonAt(hour, L.uMoonP.value); const night = T.moon > 0.5; L.uSun.value.copy(night ? L.uMoonP.value : L.uSunP.value); L.uSun.value.y = Math.max(L.uSun.value.y, 0.2); L.uSun.value.normalize(); L.uMoon.value = T.moon; L.uMist.value = T.mist; L.uGlow.value.copy(T.glow); L.uLamp.value = T.lamp;
+      const L = light; sunAt(hour, L.uSunP.value); moonAt(hour, L.uMoonP.value); const night = T.moon > 0.5; L.uSun.value.copy(night ? L.uMoonP.value : L.uSunP.value); L.uSun.value.y = Math.max(L.uSun.value.y, 0.2); L.uSun.value.normalize(); L.uMoon.value = T.moon; L.uMist.value = T.mist; L.uGlow.value.copy(T.glow); L.uLamp.value = T.lamp; L.uAurora.value = (isle.aurora || 0) * T.star;
       L.uSunC.value.copy(T.sun).multiplyScalar(T.si); L.uLit.value.copy(T.lit).multiplyScalar(1.12); L.uShade.value.copy(T.shade).multiplyScalar(0.92); L.uSky.value.copy(T.sky).multiplyScalar(T.amb * 1.05); L.uGnd.value.copy(T.gnd).multiplyScalar(T.amb * 0.8); L.uFog.value.copy(T.fog); L.uFogD.value = T.fd; L.uZen.value.copy(T.zen); L.uHor.value.copy(T.hor); L.uStar.value = T.star;
       scene.fog.color.copy(T.fog); scene.fog.density = T.fd; sun.color.copy(T.sun); sun.intensity = T.si; hemi.color.copy(T.sky); hemi.groundColor.copy(T.gnd); hemi.intensity = T.amb * 1.25; windowMat.emissiveIntensity = T.lamp; lampMat.color.set('#efe6c8').lerp(LAMP, Math.min(1, T.lamp)); return T;
     },

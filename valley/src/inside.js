@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Works, arc, rect, round, BRASS, COPPER, STEEL, IRON, plate } from './trains/works.js';
+import { Works, arc, round, BRASS, COPPER, STEEL, IRON, plate } from './trains/works.js';
 import { light } from './light.js';
 import { C, dice, clamp } from './util.js';
 // The rooms inside the trains. x is forwards, y = 0 is the floor, and the side

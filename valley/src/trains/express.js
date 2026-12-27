@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { ss } from '../util.js';
-import { Works, wheel, motion, piece, plate, bogie, finish, arc, rect, round, BRASS, COPPER, STEEL, IRON, BLACK, RED, CREAM } from './works.js';
+import { Works, wheel, motion, plate, bogie, finish, arc, round, BRASS, COPPER, STEEL, IRON, BLACK, RED, CREAM } from './works.js';
 // The Lakeside Express: crimson and gold, long and proud.
 const BODY = '#8e2230', DEEP = '#661823', GOLD = '#e3bd55', ROOF = '#d9d3c4', P = Math.PI, V = (x, y, z) => new THREE.Vector3(x, y, z);
 export function engine() {
@@ -58,7 +58,7 @@ export function coach() {
   for (const x of [-1.4, 0, 1.4]) k.turn([[0, 0.05], [0.04, 0.035], [0.05, 0.055], [0.06, 0]], IRON, x, 1.655, 0, 'y', 10); return finish(k, wheels, {}, own);
 }
 export function dining() {
-  const k = new Works(), wheels = [], own = []; const f = body(k, wheels, 2 * half, { seats: '#2f5a4a' }); k.both((s) => { door(k, 1.88, s, 1); for (let i = 0; i < 4; i++) { const x = -0.62 + i * 0.62; k.pane(x, 1.17, 0.5, 0.32, s * 0.458, BRASS, 1); k.box(0.56, 0.02, 0.05, '#6b4428', x, 0.985, s * 0.475); } for (const x of [-1.8, -1.45]) k.pane(x, 1.24, 0.2, 0.16, s * 0.458, BRASS, 4); k.slab(round(-1.62, 0.76, 0.66, 0.24, 0.05), 0.012, GOLD, s * 0.456); k.slab(round(-1.62, 0.76, 0.63, 0.21, 0.04), 0.012, DEEP, s * 0.459); own.push(plate('DINING CAR', 0.56, 0.1, -1.62, 0.76, s * 0.468, { ground: null })); });
+  const k = new Works(), wheels = [], own = []; body(k, wheels, 2 * half, { seats: '#2f5a4a' }); k.both((s) => { door(k, 1.88, s, 1); for (let i = 0; i < 4; i++) { const x = -0.62 + i * 0.62; k.pane(x, 1.17, 0.5, 0.32, s * 0.458, BRASS, 1); k.box(0.56, 0.02, 0.05, '#6b4428', x, 0.985, s * 0.475); } for (const x of [-1.8, -1.45]) k.pane(x, 1.24, 0.2, 0.16, s * 0.458, BRASS, 4); k.slab(round(-1.62, 0.76, 0.66, 0.24, 0.05), 0.012, GOLD, s * 0.456); k.slab(round(-1.62, 0.76, 0.63, 0.21, 0.04), 0.012, DEEP, s * 0.459); own.push(plate('DINING CAR', 0.56, 0.1, -1.62, 0.76, s * 0.468, { ground: null })); });
   for (const x of [-1.75, -1.5]) { k.cyl(0.035, 0.2, IRON, x, 1.62, 0.1, 'y', 10); k.turn([[0, 0.07], [0.05, 0]], IRON, x, 1.73, 0.1, 'y', 10); } return finish(k, wheels, { }, own);
 }
 // the last car: a round glass end, and a brass balcony with a tail sign

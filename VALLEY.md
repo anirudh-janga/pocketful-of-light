@@ -155,7 +155,7 @@ finished game.*
 - [x] An opening view of the valley, then straight into the game.
 - [x] Wind, water, birdsong, crickets and train whistles that follow where I am
       and the hour. Sound can be switched off.
-- [x] The valley is the front page. The pixel game is still reachable.
+- [x] The valley is the front page. (The older pixel game has since been removed.)
 - [x] Quality adapts to the device by itself.
 - [x] A full play-through in a real browser at iPad and phone size, with no
       errors.

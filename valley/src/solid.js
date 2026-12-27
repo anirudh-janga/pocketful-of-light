@@ -3,7 +3,8 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { windowMat } from './mats.js';
 import { C } from './util.js';
 import { light } from './light.js';
-import { hAt } from './land.js';
+// height of the ground, told to us by whoever makes the land
+let hAt = () => 0; export const setGround = (f) => { hAt = f; };
 export const M = (x, y, z, ry = 0, sx = 1, sy = sx, sz = sx, rx = 0, rz = 0) => new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new THREE.Vector3(sx, sy, sz));
 export const BOX = new THREE.BoxGeometry(1, 1, 1), CYL = new THREE.CylinderGeometry(1, 1, 1, 12), CONE = new THREE.ConeGeometry(1, 1, 12), BALL = new THREE.SphereGeometry(1, 14, 10), STONE = new THREE.DodecahedronGeometry(1, 0);
 export const solidMat = new THREE.MeshLambertMaterial({ vertexColors: true });
