@@ -35,5 +35,5 @@ and close portraits by day and by night have been looked at.
 - [x] **3. Meadow Local.** The same care, and nothing shared with the Express but the rails.
 - [x] **4. Mountain Goods.** Six wagons, no two alike.
 - [x] **5. Tea Garden Railcar.** Curved ends, and no part poking through another.
-- [ ] **6. Moonlight Sleeper.** The fifth train joins the line and the map.
+- [x] **6. Moonlight Sleeper.** The fifth train joins the line and the map.
   - *Stories 2 to 6 are each done when:* it has been compared with photographs of the real one, and the train has at least three moving parts besides its wheels, features found on no other train, and a journal moment of its own.
