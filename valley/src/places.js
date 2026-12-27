@@ -6,7 +6,7 @@ export const PLACES9 = [
   { id: 'lanternfall', name: 'Lanternfall', kind: 'town', x: 298, y: 92, about: 'Tea houses and lanterns above a gorge' },
   { id: 'windmere', name: 'Windmere', kind: 'town', x: 296, y: 184, about: 'Windmills, canals and tulips' },
   { id: 'coppermill', name: 'Coppermill', kind: 'town', x: 106, y: 110, about: 'Copper roofs in an autumn forest' },
-  { id: 'snowbell', name: 'Snowbell', kind: 'village', x: 200, y: 46, about: 'Log cabins under the northern lights' },
+  { id: 'snowbell', name: 'Snowbell', kind: 'village', x: 200, y: 46, open: true, about: 'Log cabins under the northern lights' },
   { id: 'saltwhistle', name: 'Saltwhistle', kind: 'village', x: 364, y: 142, about: 'Painted huts beside the sea' },
   { id: 'lavender', name: 'Lavender End', kind: 'village', x: 232, y: 212, about: 'Honey stone farms in purple fields' },
 ];

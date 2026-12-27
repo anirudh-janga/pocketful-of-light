@@ -53,6 +53,7 @@ const PLANTS = isle.flowers || {}, MEADOW = (PLANTS.meadow || ['daisy', 'butterc
 const shadeAt = (x, z) => cover[Math.round((z - Z0) / 0.625) * (NX + 1) + Math.round((x - X0) / 0.625)] || 0;
 // which flower, if any, grows on this spot
 export function flowerAt(x, z, r, r2) {
+  if (isle.flowers === false) return -1;
   const w = field(dWater, x, z); if (w < 0.3 || field(dRail, x, z) < 1.4 || field(dPath, x, z) < 0.62 || field(dHome, x, z) < 0.25) return -1; if (inTea(x, z) || nibbled(x, z)) return -1; if (PLANTS.crop) { const c = PLANTS.crop(x, z, r, r2); if (c !== undefined) return c ? ID[c] : -1; } const y = hAt(x, z); if (y > 41 || slope(x, z) > 1.05) return -1;
   if (w < 2.4 && noise(x / 5 + 7, z / 5) > 0.42) { if (r > 0.42 * ss(2.4, 1, w)) return -1; return lakeEdge(x, z) < 4 || r2 < 0.45 ? (noise(x / 4, z / 4 + 30) > 0.5 ? ID.iris : ID.marigold) : ID.marigold; }
   const sh = shadeAt(x, z); if (sh > 0.12) { const n = noise(x / 7 + 60, z / 7); return n > 0.56 ? (r < 0.62 ? ID.bluebell : -1) : n < 0.36 ? (r < 0.09 ? ID.foxglove : -1) : r < 0.02 ? ID.daisy : -1; }

@@ -36,6 +36,6 @@ for (const [x, z, h] of BUSHES) plant('tea', x, z, h, true);
 isle.plant?.({ plant, rr, rnd, pick, land });
 const STEP = 2.5; for (let j = 0; j * STEP < D; j++) for (let i = 0; i * STEP < W; i++) { const x = X0 + (i + rnd()) * STEP, z = Z0 + (j + rnd()) * STEP; const k = grows(x, z); if (k && (k === 'hazel' || sunny(x, z))) plant(k, x, z); }
 // bushes at the edges of things
-for (let k = 0; k < 900; k++) { const x = rr(X0 + 5, -X0 - 5), z = rr(Z0 + 5, -Z0 - 5); if (hAt(x, z) < 30 && noise(x / 7 + 20, z / 7) > 0.6) plant('hazel', x, z); }
+if (isle.bushes !== false) for (let k = 0; k < 900; k++) { const x = rr(X0 + 5, -X0 - 5), z = rr(Z0 + 5, -Z0 - 5); if (hAt(x, z) < 30 && noise(x / 7 + 20, z / 7) > 0.6) plant('hazel', x, z); }
 // soft shade on the grass beneath them
 export const cover = new Float32Array((NX + 1) * (NZ + 1)); for (const t of all) { const R = t.r * 1.25, i0 = Math.max(0, Math.ceil((t.x - R - X0) / DX)), i1 = Math.min(NX, Math.floor((t.x + R - X0) / DX)), j0 = Math.max(0, Math.ceil((t.z - R - Z0) / DZ)), j1 = Math.min(NZ, Math.floor((t.z + R - Z0) / DZ)); for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const d = Math.hypot(X0 + i * DX - t.x, Z0 + j * DZ - t.z) / R, k = j * (NX + 1) + i; cover[k] = Math.max(cover[k], ss(1, 0.35, d)); } }
