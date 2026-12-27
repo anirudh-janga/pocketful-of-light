@@ -150,10 +150,10 @@ reason to go round once more.*
 *As a player, I want to open the page and be there, so that it feels like a
 finished game.*
 
-- [ ] An opening view of the valley, then straight into the game.
-- [ ] Wind, water, birdsong, crickets and train whistles that follow where I am
+- [x] An opening view of the valley, then straight into the game.
+- [x] Wind, water, birdsong, crickets and train whistles that follow where I am
       and the hour. Sound can be switched off.
-- [ ] The valley is the front page. The pixel game is still reachable.
-- [ ] Quality adapts to the device by itself.
-- [ ] A full play-through in a real browser at iPad and phone size, with no
+- [x] The valley is the front page. The pixel game is still reachable.
+- [x] Quality adapts to the device by itself.
+- [x] A full play-through in a real browser at iPad and phone size, with no
       errors.

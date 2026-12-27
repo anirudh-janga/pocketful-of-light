@@ -15,26 +15,33 @@ import { light } from './light.js';
 import { FRAMES, framed, expose, toBlob, small } from './photo.js';
 import { sees, describe, where } from './seeing.js';
 import { Journal, MOMENTS, LETTERS, PAGES, ask } from './journal.js';
+import { Sound } from './sound.js';
 import { Album, store } from './album.js';
 import { Rider, WAYS } from './camera.js';
 const $ = (id) => document.getElementById(id), still = location.hash.includes('still');
-const st = { h: 1500, train: 0, soft: 0, frame: 'full', held: false, away: false };
-let album, journal, world, painter, renderer, cam, rider;
+const st = { h: 1200, top: 1500, quick: 0, train: 0, soft: 0, frame: 'full', held: false, away: false };
+let sound, album, journal, world, painter, renderer, cam, rider;
 const at = new THREE.Vector3(), way = new THREE.Vector3();
 function boot() {
   renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' }); renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.setPixelRatio(1); document.body.prepend(renderer.domElement);
-  cam = new THREE.PerspectiveCamera(46, 1.5, 0.12, 1600); world = buildWorld(renderer); rider = new Rider(cam); rider.block = (x, z, y = 0) => village.HOMES.some((h) => Math.hypot(h.x - x, h.z - z) < h.r + 0.8 && y < h.y + 3.6); rider.cut = () => blink(); world.trains.skip(9); painter = new Painter(renderer); addEventListener('resize', size); size(); controls(); bar(); world.hour = 7.2; sun(true); album = new Album((o) => { st.away = o; }); album.start(); journal = new Journal((o) => { st.away = o; }); dials(); $('wait').remove(); document.body.classList.add('ready');
+  cam = new THREE.PerspectiveCamera(46, 1.5, 0.12, 1600); world = buildWorld(renderer); rider = new Rider(cam); rider.block = (x, z, y = 0) => village.HOMES.some((h) => Math.hypot(h.x - x, h.z - z) < h.r + 0.8 && y < h.y + 3.6); rider.cut = () => blink(); world.trains.skip(9); painter = new Painter(renderer); addEventListener('resize', size); size(); controls(); bar(); world.hour = 6.5; sun(true); sound = new Sound(); hush(); { let q = null; try { q = JSON.parse(localStorage.getItem(QUALITY)); } catch { /* first visit */ } if (!still && q?.h > 300) { st.h = st.top = q.h; if (q.d < 1) { world.meadow.thin(Math.max(0.35, q.d)); world.lazy = 2; world.mirror.H = 384; } size(); } } renderer.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); say('The valley had to stop for breath. Tap here to open it again.'); clearTimeout(gone); $('shot').onclick = () => location.reload(); }); album = new Album((o) => { st.away = o; }); album.start(); journal = new Journal((o) => { st.away = o; }); dials(); $('wait').remove(); if (still) begin(); else { st.intro = true; world.passing = false; $('title').hidden = false; $('begin').focus({ preventScroll: true }); }
 }
 function size() { const a = innerWidth / innerHeight, h = Math.round(Math.min(st.h, innerHeight * devicePixelRatio)); renderer.setSize(Math.round(h * a), h, false); cam.aspect = a; if (album) mask(); }
+// the opening view drifts over the lake at sunrise until you are ready
+function begin() { st.intro = false; $('title').hidden = true; world.passing = true; world.hour = 7.2; sun(true); document.body.classList.add('ready'); if (!still) { sound.start(); blink(); setTimeout(() => { if (!album.list.length) say('Drag to look around, pinch to come closer, and press the red button to take a picture.'); }, 900); } }
+const hush = () => { $('sound').textContent = sound.on ? 'Sound on' : 'Sound off'; $('sound').setAttribute('aria-pressed', sound.on); };
+const from = new THREE.Vector3(), to = new THREE.Vector3(); function drift() { const a = Math.sin(world.t * 0.045); from.set(-20 + a * 9, 4.2, 52.5); to.set(8 + a * 3, 8.5, -30); rider.fov = 46; look(from, to); cam.fov = cam.aspect < 1 ? 62 : 46; cam.updateProjectionMatrix(); }
+// remembers how much this device can draw, so the next visit starts smooth
+const QUALITY = 'valley-quality', keep = () => { try { localStorage.setItem(QUALITY, JSON.stringify({ h: st.h, d: world.meadow.density })); } catch { /* measured again next time */ } };
 const ride = () => world.trains.list[st.train];
 function look(p, q) { cam.position.copy(p); cam.lookAt(q); cam.fov = rider.fov; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); }
-function aim(dt = 0) { rider.update(ride(), dt); }
+function aim(dt = 0) { if (st.intro) return drift(); rider.update(ride(), dt); }
 function paint() { const d = rider.way.dist ? Math.min(30, rider.dist) : 12; world.view(cam, at.copy(cam.position).addScaledVector(cam.getWorldDirection(way), Math.max(10, d))); const { width: w, height: h } = renderer.domElement; painter.render(world.scene, cam, 'film', { w, h, ...finish() }); }
 const finish = () => ({ exposure: 0.92, dark: Math.min(1, DAYLIGHT.lamp / 2.2), soft: st.soft * 0.02, focus: st.soft ? subject() : 10, focusAt: at });
 // focus on whatever matters most near the middle of the frame
 const pt = new THREE.Vector3(); function subject() { let best = 0, d = 30; const look = (p, up, w) => { pt.copy(p); pt.y += up; const D = pt.distanceTo(cam.position); pt.project(cam); if (pt.z > 1 || Math.abs(pt.x) > 0.8 || Math.abs(pt.y) > 0.8) return; const s = (w / (2 + D)) * (1.1 - Math.hypot(pt.x, pt.y)); if (s > best) { best = s; d = D; } }; for (const t of world.trains.list) for (const c of t.cars) if (c.group.visible) look(c.group.position, 0.7, 1.6); for (const a of world.fauna.list) if (a.o.visible && a.kind !== 'firefly' && a.kind !== 'butterfly') look(a.o.position, 0.2, 0.9); return d; }
 let busy = false; async function snap() {
-  if (busy) return; busy = true; try {
+  if (busy || st.intro) return; busy = true; sound.shutter(); try {
     const frame = FRAMES.find((f) => f.id === st.frame), c = framed(cam, frame.a), seen = sees(c, world), told = describe(seen, c, world.hour); at.copy(cam.position).addScaledVector(cam.getWorldDirection(way), 12);
     const can = expose(c, world, painter, renderer, finish()), thumb = await toBlob(small(can), 0.85), blob = await toBlob(can), p = { id: Date.now(), ...told, hour: world.hour, seen: seen.map(({ type, id, n, size, air }) => ({ type, id, n, size, ...(air && { air }) })), w: can.width, h: can.height, blob, thumb };
     flash(); const kept = await album.add(p); shown2(p, kept, journal.add(p, small(can, 200).toDataURL('image/jpeg', 0.72))); return p;
@@ -57,7 +64,7 @@ const clock = (h) => `${Math.floor(h)}:${String(Math.floor((h % 1) * 6) * 10).pa
 function hourTo(h) { world.hour = h; sun(true); }
 let shown = ''; function sun(force) { const t = clock(world.hour); if (t === shown && !force) return; shown = t; $('hour').textContent = t; $('sun').value = world.hour; $('hold').textContent = world.passing ? 'Hold this light' : 'Let time pass'; $('hold').setAttribute('aria-pressed', !world.passing); }
 function controls() {
-  $('shutter').onclick = snap; $('cameraBtn').onclick = () => camera($('tools').hidden); $('done').onclick = () => camera(false); $('still').onclick = () => { st.held = !st.held; dials(); }; $('frames').onclick = (e) => { const f = e.target.dataset.f; if (f) { st.frame = f; dials(); } }; $('zoom').oninput = (e) => (rider.lens = 2 ** +e.target.value); $('height').oninput = (e) => (rider.rise = +e.target.value); $('tilt').oninput = (e) => (rider.lean = +e.target.value); $('soft').oninput = (e) => (st.soft = +e.target.value); $('level').onclick = () => { rider.lens = 1; rider.rise = rider.lean = st.soft = 0; dials(); }; addEventListener('keydown', (e) => { if (e.key === ' ' && !st.away && !/BUTTON|INPUT|A/.test(e.target.tagName)) { e.preventDefault(); snap(); } });
+  $('begin').onclick = begin; $('sound').onclick = () => { sound.toggle(); hush(); }; document.addEventListener('visibilitychange', () => { if (document.hidden) sound.c?.suspend?.(); else sound.wake(); }); addEventListener('pointerdown', () => sound.c && sound.c.state !== 'running' && !document.hidden && sound.wake()); $('shutter').onclick = snap; $('cameraBtn').onclick = () => camera($('tools').hidden); $('done').onclick = () => camera(false); $('still').onclick = () => { st.held = !st.held; dials(); }; $('frames').onclick = (e) => { const f = e.target.dataset.f; if (f) { st.frame = f; dials(); } }; $('zoom').oninput = (e) => (rider.lens = 2 ** +e.target.value); $('height').oninput = (e) => (rider.rise = +e.target.value); $('tilt').oninput = (e) => (rider.lean = +e.target.value); $('soft').oninput = (e) => (st.soft = +e.target.value); $('level').onclick = () => { rider.lens = 1; rider.rise = rider.lean = st.soft = 0; dials(); }; addEventListener('keydown', (e) => { if (e.key === ' ' && !st.away && !/BUTTON|INPUT|A/.test(e.target.tagName)) { e.preventDefault(); snap(); } });
   $('hour').onclick = () => { const o = $('light').hidden; $('light').hidden = !o; $('hour').setAttribute('aria-expanded', o); }; $('sun').oninput = (e) => hourTo(+e.target.value); $('hold').onclick = () => { world.passing = !world.passing; sun(true); }; $('times').onclick = (e) => { const h = e.target.dataset.h; if (h) { hourTo(+h); blink(); } };
   $('prev').onclick = () => follow(st.train - 1); $('next').onclick = () => follow(st.train + 1); $('ways').onclick = (e) => { const w = e.target.dataset.way; if (w) choose(w); };
   const c = renderer.domElement, P = new Map(); let gap = 0;
@@ -69,7 +76,7 @@ let last = performance.now(), slow = 0;
 function frame(now) {
   requestAnimationFrame(frame); const real = (now - last) / 1000, dt = Math.min(0.05, real); last = now; if (document.hidden || st.away || busy) return;
   // keep it smooth: a slightly smaller canvas, then less grass, if the device falls behind
-  slow = real > 0.045 ? slow + 1 : Math.max(0, slow - 0.5); if (slow > 25 && (world.meadow.density > 0.4 || st.h > 760)) { if (st.h <= 1100 && world.meadow.density > 0.4) { world.meadow.thin(world.meadow.density * 0.7); world.lazy = 2; world.mirror.H = 384; } else st.h = Math.round(st.h * 0.85); slow = 0; size(); }
-  if (!st.held) world.update(dt); sun(); aim(st.held ? 0 : dt); paint();
+  slow = real > 0.045 ? slow + 1 : Math.max(0, slow - 0.5); if (slow > 25 && (world.meadow.density > 0.4 || st.h > 760)) { if (st.h <= 1100 && world.meadow.density > 0.4) { world.meadow.thin(world.meadow.density * 0.7); world.lazy = 2; world.mirror.H = 384; } else st.h = Math.round(st.h * 0.85); slow = 0; st.top = st.h; st.quick = 0; size(); keep(); } else if (real < 0.0185 && st.h < st.top) { if (++st.quick > 150) { st.h = Math.min(st.top, st.h + 150); st.quick = 0; size(); } } else st.quick = 0;
+  if (!st.held) world.update(dt); sun(); aim(st.held ? 0 : dt); sound.update(world, cam, dt, st.held); paint();
 }
-setTimeout(() => { try { boot(); if (!still) requestAnimationFrame(frame); globalThis.lab = { journal, MOMENTS, LETTERS, PAGES, ask, snap, album, store, sees, framed, describe, camera, dials, haunts, KIND, light, land, boats, tea, village, blooms, woods, track, st, world, rider, follow, choose, paint, aim, look, cam, renderer, painter, WAYS }; } catch (e) { console.error(e); ($('wait') || document.body).textContent = 'This device could not open the valley: ' + e.message; } }, 30);
+setTimeout(() => { try { boot(); if (!still) requestAnimationFrame(frame); globalThis.lab = { sound, begin, journal, MOMENTS, LETTERS, PAGES, ask, snap, album, store, sees, framed, describe, camera, dials, haunts, KIND, light, land, boats, tea, village, blooms, woods, track, st, world, rider, follow, choose, paint, aim, look, cam, renderer, painter, WAYS }; } catch (e) { console.error(e); ($('wait') || document.body).textContent = 'This device could not open the valley: ' + e.message; } }, 30);

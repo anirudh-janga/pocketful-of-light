@@ -1,11 +1,12 @@
 {
   "name": "inkwell-railways",
   "version": "0.1.0",
-  "description": "A cozy pixel-art railway game: ride scenic trains and photograph them",
+  "description": "A cozy game about following trains through a hand-drawn mountain valley and taking pictures",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build && vite build valley",
-    "preview": "vite preview",
+    "dev": "vite valley",
+    "dev:pixel": "vite",
+    "build": "vite build valley && vite build",
+    "preview": "vite preview valley",
     "survey": "node scripts/survey.js",
     "valley": "vite build valley",
     "check": "node valley/check.cjs"
