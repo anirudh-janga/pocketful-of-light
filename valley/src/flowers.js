@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { light } from './light.js';
-import { GUST } from './wind.js';
+import { GUST, PARTED } from './wind.js';
 import { isle } from './isles/here.js';
 import { X0, Z0, NX, hAt, slope, field, dWater, dRail, dPath, dHome, lakeEdge } from './land.js';
 import { nibbled } from './haunts.js';
@@ -65,8 +65,8 @@ export class Flowers {
   constructor(scene) {
     this.cache = new Map(); this.density = 1; this.count = 0;
     const mats = [0, 1].map((l) => { const mat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
-    mat.onBeforeCompile = (s) => { s.uniforms.uTime = light.uTime; s.uniforms.uSun = light.uSun; s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute vec2 aF; attribute vec4 iA,iB; varying float vMelt; uniform vec3 uSun; ${GUST}`).replace('#include <color_vertex>', 'vColor.rgb=color.rgb*mix(vec3(1.),iB.rgb,aF.x); vColor.a=1.;').replace('#include <beginnormal_vertex>', 'vec3 objectNormal=normalize(vec3(normal.x*.6,1.,normal.z*.6));')
-      .replace('#include <begin_vertex>', `float ca=cos(iB.w),sa=sin(iB.w); float far=distance(iA.xyz,cameraPosition); vMelt=smoothstep(10.,15.,far); vec3 q=position*iA.w*smoothstep(58.,48.,far); q.xz=mat2(ca,sa,-sa,ca)*q.xz; q.y-=dot(q.xz,normalize(uSun.xz+vec2(.001)))*mix(.35,.75,fract(iB.w*3.7))*smoothstep(.1,.16,position.y); float G=gust(iA.xz),h=max(aF.y,0.)*iA.w; vec2 bd=WIND*(G*.75+.1+sin(uTime*2.6+iA.x*9.+iA.z*5.)*.12*(.4+G)); q.xz+=bd*h*h*1.5; q.y-=dot(bd,bd)*h*h*.7; vec3 transformed=q+iA.xyz;`);
+    mat.onBeforeCompile = (s) => { s.uniforms.uTime = light.uTime; s.uniforms.uSun = light.uSun; s.uniforms.uFeet = light.uFeet; s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\nattribute vec2 aF; attribute vec4 iA,iB; varying float vMelt; uniform vec3 uSun; ${GUST} ${PARTED}`).replace('#include <color_vertex>', 'vColor.rgb=color.rgb*mix(vec3(1.),iB.rgb,aF.x); vColor.a=1.;').replace('#include <beginnormal_vertex>', 'vec3 objectNormal=normalize(vec3(normal.x*.6,1.,normal.z*.6));')
+      .replace('#include <begin_vertex>', `float ca=cos(iB.w),sa=sin(iB.w); float far=distance(iA.xyz,cameraPosition); vMelt=smoothstep(10.,15.,far); vec3 q=position*iA.w*smoothstep(58.,48.,far); q.xz=mat2(ca,sa,-sa,ca)*q.xz; q.y-=dot(q.xz,normalize(uSun.xz+vec2(.001)))*mix(.35,.75,fract(iB.w*3.7))*smoothstep(.1,.16,position.y); float G=gust(iA.xz),h=max(aF.y,0.)*iA.w; vec2 bd=WIND*(G*.75+.1+sin(uTime*2.6+iA.x*9.+iA.z*5.)*.12*(.4+G)); q.xz+=bd*h*h*1.5; q.y-=dot(bd,bd)*h*h*.7; if(far<12.){ vec3 ft=parted(iA.xz); q.xz+=ft.xy*h*.95; q.y-=h*.42*ft.z; } vec3 transformed=q+iA.xyz;`);
       s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vMelt;').replace('#include <map_fragment>', `float ign=fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715)))); if(${l ? 'ign>vMelt' : 'ign<=vMelt'}) discard;`).replace('#include <normal_fragment_begin>', 'float faceDirection=1.; vec3 normal=normalize(vNormal); vec3 nonPerturbedNormal=normal;').replace('#include <opaque_fragment>', '#include <opaque_fragment>\n gl_FragColor.a=0.;'); };
     mat.customProgramCacheKey = () => 'flower' + l; return mat; });
     this.sets = FLOWERS.map((F) => { const b = new Bloom(); F.draw(b); const far = new Bloom(), [h, w, t] = F.far; far.ribbon([[0, 0, 0], [0, h, 0]], 0.007, STEM, 0, 1); const white = C('#fff'); if (t > 0.15) { for (let k = 0; k < 3; k++) far.ball(0, h - t * (0.15 + k * 0.33), 0, w * 1.15 * (0.6 + k * 0.24), white, 1, 1.6); } else { far.petals(5, h, 0, w * 1.2, w * 0.6, t * 0.4, { shade: 0.92, tip: 0.8 }); if (F.id === 'daisy') far.ball(0, h + 0.012, 0, 0.02, GOLD); }
