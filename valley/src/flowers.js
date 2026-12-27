@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { light } from './light.js';
 import { GUST } from './wind.js';
 import { X0, Z0, NX, hAt, slope, field, dWater, dRail, dPath, dHome, lakeEdge } from './land.js';
+import { nibbled } from './haunts.js';
 import { GARDEN } from './village.js';
 import { inTea } from './tea.js';
 import { cover } from './woods.js';
@@ -51,7 +52,7 @@ const MEADOW = ['daisy', 'buttercup', 'poppy', 'cornflower', 'clover', 'cowslip'
 const shadeAt = (x, z) => cover[Math.round((z - Z0) / 0.625) * (NX + 1) + Math.round((x - X0) / 0.625)] || 0;
 // which flower, if any, grows on this spot
 export function flowerAt(x, z, r, r2) {
-  const w = field(dWater, x, z); if (w < 0.3 || field(dRail, x, z) < 1.4 || field(dPath, x, z) < 0.62 || field(dHome, x, z) < 0.25) return -1; if (inTea(x, z)) return -1; const y = hAt(x, z); if (y > 41 || slope(x, z) > 1.05) return -1;
+  const w = field(dWater, x, z); if (w < 0.3 || field(dRail, x, z) < 1.4 || field(dPath, x, z) < 0.62 || field(dHome, x, z) < 0.25) return -1; if (inTea(x, z) || nibbled(x, z)) return -1; const y = hAt(x, z); if (y > 41 || slope(x, z) > 1.05) return -1;
   if (w < 2.4 && noise(x / 5 + 7, z / 5) > 0.42) { if (r > 0.42 * ss(2.4, 1, w)) return -1; return lakeEdge(x, z) < 4 || r2 < 0.45 ? (noise(x / 4, z / 4 + 30) > 0.5 ? ID.iris : ID.marigold) : ID.marigold; }
   const sh = shadeAt(x, z); if (sh > 0.12) { const n = noise(x / 7 + 60, z / 7); return n > 0.56 ? (r < 0.62 ? ID.bluebell : -1) : n < 0.36 ? (r < 0.09 ? ID.foxglove : -1) : r < 0.02 ? ID.daisy : -1; }
   const high = y + noise(x / 8, z / 8) * 9 > 23, list = high ? HIGH : MEADOW; let best = 0, k = 0; for (const f of list) { const n = noise(x / 8.5 + f * 31.7, z / 8.5 - f * 17.3) + (noise(x / 2.6 + f * 9, z / 2.6) - 0.5) * 0.24; if (n > best) { best = n; k = f; } }

@@ -119,11 +119,11 @@ becomes part of the game.*
 *As a player, I want small animals living all over the valley, so that I spot
 them by surprise.*
 
-- [ ] At least twelve kinds, in places that suit them: swans on the lake, deer
+- [x] At least twelve kinds, in places that suit them: swans on the lake, deer
       at the wood's edge, sheep in the meadow.
-- [ ] They react: grazers look up at trains, birds take off, and rabbits
+- [x] They react: grazers look up at trains, birds take off, and rabbits
       hop away.
-- [ ] None walk on water that cannot swim, and none stand inside things.
+- [x] None walk on water that cannot swim, and none stand inside things.
 
 ## 11. Camera and album
 *As a player, I want to take breathtaking pictures and keep them, so that I can
