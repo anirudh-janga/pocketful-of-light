@@ -47,18 +47,8 @@ Two cities, three towns and four villages. Counts are what `npm test` measures t
 
 ### Lanternfall
 
-*A town that hangs its lanterns over a waterfall.*
-
-- **Land.** A river has cut a deep gorge through green hills. The town stands on ledges down both sides, joined by lanes and steps. Two thin waterfalls, the Veil and the Ribbon, drop from the high ground. A pool lies below, and tall green towers of rock stand apart in the mist.
-- **Line.** A ring about 14 to 17 units up, crossing the gorge twice. The station is an open timber hall in the middle of the southern bridge, so getting down needs a way off the bridge at each end.
-- **Buildings.** Ledge tea house with a balcony, noodle shop with cloth over the door, small home with a moon-shaped door, lantern maker's workshop, red gate with stone lanterns, and the pagoda.
-- **Colours.** Dark timber, warm paper windows, slate-blue and grey-green tiles, and red kept for lanterns and the gate.
-- **Night.** This is the place to be after dark: lanterns under every eave, along the bridge and down the paths, reflected in the pool. Soft light, never glare, and enough dark left for them to matter.
-- **Animal.** A panda in the bamboo: eating, rolling over, asleep against a rock.
-- **Viewpoints.** The lantern pool, the upper ledge, under the bridge.
-- **Moments.** The pagoda in golden light; the bridge and a train after dark; the panda at lunch.
-- **Measured.** The pagoda stands between 28 and 46 m (Horyu-ji's, with five floors, is 32.5 m). Streams stay in their banks, and the lake holds water.
-- **Where it stands.** A first draft of the land, the buildings and the curled roofs is in [drafts/lanternfall](drafts/lanternfall/README.md). It has never been run.
+*A town that hangs its lanterns over a waterfall.* It has a plan of its own:
+[LANTERNFALL.md](LANTERNFALL.md).
 
 ### Highcrown
 
@@ -97,7 +87,7 @@ passes, and day and night pictures of it have been looked at.
 - [x] **4. Port Marigold.** Sea to the horizon, harbour boats, the hall, the lighthouse sweeping at night.
 - [x] **5. Snowbell.** Snow on everything, a frozen lake, northern lights, snow falling.
 - [x] **6. Windmere.** Canals, turning windmills, tulip stripes, the drawbridge.
-- [ ] **7. Lanternfall.** The gorge, the bridge station, hundreds of paper lanterns.
+- [ ] **7. Lanternfall.** The gorge, the bridge station, hundreds of paper lanterns. Its four stories are in [LANTERNFALL.md](LANTERNFALL.md).
 - [x] **8. Saltwhistle.** Waves on the sand, sea stacks, the pier.
 - [ ] **9. Highcrown.** The castle rock, city walls, lit windows by the hundred.
 - [x] **10. Lavender End.** Fields in rows, bees, the cypress avenue.
