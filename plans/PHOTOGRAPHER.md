@@ -78,6 +78,7 @@ As they are now. What they will become is in [DESKTOP.md](DESKTOP.md).
 
 - [ ] **4. Wildlife, close up.** *I want to photograph animals well.*
   - **Looks.** Each animal is set beside photographs of the real one and gets the details in the table below. It must hold up when it fills the frame.
+  - **Steps and wings** come first, in [DETAILS.md](DETAILS.md) stories 1 and 2.
   - **Small and cute.** They stay rounded storybook animals. Correct markings, gentle shapes.
   - **They notice you.** Today they only notice trains. Stroll and they look up and stay; hurry and they hop, trot or fly off, then come back when you are still. Farm animals and cats are never frightened, and may come nearer.
   - **They are caught doing things.** Every kind has at least three: grazing, washing, drinking, sleeping, playing, looking straight at you.
