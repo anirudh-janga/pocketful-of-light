@@ -39,7 +39,8 @@ export function sees(cam, world) {
   return out.sort((a, b) => b.size - a.size);
 }
 // a short title in plain words, and the rest as a list
-const low = (s) => (/^(Lakeside|Meadow|Mountain|Tea Garden)/.test(s) ? 'The ' + s : s), few = (e) => (e.n > 1 && !/s$/.test(e.name) && e.type !== 'train' ? e.name.replace(/^Fox$/, 'Foxes').replace(/^(Sheep|Deer)$/, '$1') + (/^(Fox|Sheep|Deer|Hen and chicks|Cherry blossom)$/.test(e.name) ? '' : /[^aeiou]y$/.test(e.name) ? '' : 's') : e.name).replace(/(Butterfl|Apple tree)y?s?$/, (m) => (m[0] === 'B' && e.n > 1 ? 'Butterflies' : m));
+const low = (s) => (/^(Lakeside|Meadow|Mountain|Tea Garden)/.test(s) ? 'The ' + s : s), SAME = /^(Sheep|Deer|Ducks|Fireflies|Hen and chicks|Cherry blossom|Alpenrose|Edelweiss|Lavender)$/;
+const many = (n) => (SAME.test(n) ? n : /fox$/i.test(n) ? n + 'es' : /[^aeiou]y$/.test(n) ? n.slice(0, -1) + 'ies' : n + 's'), few = (e) => (e.n > 1 && e.type !== 'train' && e.type !== 'sight' ? many(e.name) : e.name);
 export const where = (p) => (p.title === p.place ? p.light : `${p.place}, ${p.light.toLowerCase()}`);
 export function describe(seen, cam, hour) {
   const main = [...seen.filter((e) => e.type === 'animal' && e.size > 0.09), ...seen.filter((e) => e.type === 'train'), ...seen.filter((e) => e.type === 'animal'), ...seen.filter((e) => e.type === 'boat'), ...seen.filter((e) => e.type === 'sight'), ...seen.filter((e) => e.type === 'home')][0], place = placeName(cam), light = lightAt(hour)[1];
