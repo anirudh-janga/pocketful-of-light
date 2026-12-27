@@ -92,9 +92,9 @@ feels lived in and warm.*
 *As a player, I want terraced tea gardens, so that there is a calm green place
 unlike anywhere else in the valley.*
 
-- [ ] Curved terraces of clipped tea hedges that follow the hillside.
-- [ ] A tea house with a veranda, lanterns, a table and a steaming teapot.
-- [ ] They can be seen well from the train.
+- [x] Curved terraces of clipped tea hedges that follow the hillside.
+- [x] A tea house with a veranda, lanterns, a table and a steaming teapot.
+- [x] They can be seen well from the train.
 
 ## 8. Boats and water
 *As a player, I want boats on living water, so that the lake is worth sitting
