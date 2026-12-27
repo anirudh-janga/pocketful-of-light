@@ -14,15 +14,16 @@ import { DAYLIGHT } from './sky.js';
 import { light } from './light.js';
 import { FRAMES, framed, expose, toBlob, small } from './photo.js';
 import { sees, describe, where } from './seeing.js';
+import { Journal, MOMENTS, LETTERS, PAGES, ask } from './journal.js';
 import { Album, store } from './album.js';
 import { Rider, WAYS } from './camera.js';
 const $ = (id) => document.getElementById(id), still = location.hash.includes('still');
 const st = { h: 1500, train: 0, soft: 0, frame: 'full', held: false, away: false };
-let album, world, painter, renderer, cam, rider;
+let album, journal, world, painter, renderer, cam, rider;
 const at = new THREE.Vector3(), way = new THREE.Vector3();
 function boot() {
   renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' }); renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.setPixelRatio(1); document.body.prepend(renderer.domElement);
-  cam = new THREE.PerspectiveCamera(46, 1.5, 0.12, 1600); world = buildWorld(renderer); rider = new Rider(cam); rider.block = (x, z, y = 0) => village.HOMES.some((h) => Math.hypot(h.x - x, h.z - z) < h.r + 0.8 && y < h.y + 3.6); rider.cut = () => blink(); world.trains.skip(9); painter = new Painter(renderer); addEventListener('resize', size); size(); controls(); bar(); world.hour = 7.2; sun(true); album = new Album((o) => { st.away = o; }); album.start(); dials(); $('wait').remove(); document.body.classList.add('ready');
+  cam = new THREE.PerspectiveCamera(46, 1.5, 0.12, 1600); world = buildWorld(renderer); rider = new Rider(cam); rider.block = (x, z, y = 0) => village.HOMES.some((h) => Math.hypot(h.x - x, h.z - z) < h.r + 0.8 && y < h.y + 3.6); rider.cut = () => blink(); world.trains.skip(9); painter = new Painter(renderer); addEventListener('resize', size); size(); controls(); bar(); world.hour = 7.2; sun(true); album = new Album((o) => { st.away = o; }); album.start(); journal = new Journal((o) => { st.away = o; }); dials(); $('wait').remove(); document.body.classList.add('ready');
 }
 function size() { const a = innerWidth / innerHeight, h = Math.round(Math.min(st.h, innerHeight * devicePixelRatio)); renderer.setSize(Math.round(h * a), h, false); cam.aspect = a; if (album) mask(); }
 const ride = () => world.trains.list[st.train];
@@ -35,13 +36,14 @@ const pt = new THREE.Vector3(); function subject() { let best = 0, d = 30; const
 let busy = false; async function snap() {
   if (busy) return; busy = true; try {
     const frame = FRAMES.find((f) => f.id === st.frame), c = framed(cam, frame.a), seen = sees(c, world), told = describe(seen, c, world.hour); at.copy(cam.position).addScaledVector(cam.getWorldDirection(way), 12);
-    const can = expose(c, world, painter, renderer, finish()), thumb = await toBlob(small(can), 0.85), blob = await toBlob(can), p = { id: Date.now(), ...told, hour: world.hour, seen: seen.map(({ type, id, n, size }) => ({ type, id, n, size })), w: can.width, h: can.height, blob, thumb };
-    flash(); const kept = await album.add(p); shown2(p, kept); return p;
+    const can = expose(c, world, painter, renderer, finish()), thumb = await toBlob(small(can), 0.85), blob = await toBlob(can), p = { id: Date.now(), ...told, hour: world.hour, seen: seen.map(({ type, id, n, size, air }) => ({ type, id, n, size, ...(air && { air }) })), w: can.width, h: can.height, blob, thumb };
+    flash(); const kept = await album.add(p); shown2(p, kept, journal.add(p, small(can, 200).toDataURL('image/jpeg', 0.72))); return p;
   } catch (e) { console.error(e); say('That picture did not work. Try once more.'); } finally { busy = false; }
 }
 const flash = () => { const f = $('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); };
-let gone = 0; function say(text) { $('shot').hidden = false; $('shotImg').hidden = true; $('shotText').textContent = text; clearTimeout(gone); gone = setTimeout(() => ($('shot').hidden = true), 4200); }
-function shown2(p, kept) { say(kept ? `${p.title}. ${where(p)}.` : 'There was no room to keep this picture. Save it from the album before you leave.'); const i = $('shotImg'); URL.revokeObjectURL(i.src); i.src = URL.createObjectURL(p.thumb); i.hidden = false; $('shot').onclick = () => { $('shot').hidden = true; album.open(p); }; }
+let gone = 0; function say(text) { $('shot').hidden = false; $('shotImg').hidden = true; $('shotText').textContent = text; clearTimeout(gone); gone = setTimeout(() => ($('shot').hidden = true), 3200 + text.length * 45); }
+const names = (l) => (l.length > 3 ? `${l.slice(0, 2).join(', ')} and ${l.length - 2} more` : l.join(', ').replace(/, ([^,]*)$/, ' and $1'));
+function shown2(p, kept, news) { const more = news.thanks ? `${news.thanks.from}: “${news.thanks.thanks}”` : news.moments.length ? `A special moment: ${names(news.moments)}.` : news.found.length ? `New in your journal: ${names(news.found)}.` : ''; say(kept ? `${p.title}. ${where(p)}. ${more}` : 'There was no room to keep this picture. Save it from the album before you leave.'); const i = $('shotImg'); URL.revokeObjectURL(i.src); i.src = URL.createObjectURL(p.thumb); i.hidden = false; $('shot').onclick = () => { $('shot').hidden = true; album.open(p); }; }
 // the lines of the frame, over the view
 function mask() { const f = FRAMES.find((q) => q.id === st.frame), m = $('frame'), A = innerWidth / innerHeight, w = f.a > A ? innerWidth : innerHeight * f.a; m.hidden = !f.a; m.style.width = w + 'px'; m.style.height = (f.a > A ? innerWidth / f.a : innerHeight) + 'px'; }
 const DIALS = { zoom: ['lens', 1], height: ['rise', 0], tilt: ['lean', 0] };
@@ -70,4 +72,4 @@ function frame(now) {
   slow = real > 0.045 ? slow + 1 : Math.max(0, slow - 0.5); if (slow > 25 && (world.meadow.density > 0.4 || st.h > 760)) { if (st.h <= 1100 && world.meadow.density > 0.4) { world.meadow.thin(world.meadow.density * 0.7); world.lazy = 2; world.mirror.H = 384; } else st.h = Math.round(st.h * 0.85); slow = 0; size(); }
   if (!st.held) world.update(dt); sun(); aim(st.held ? 0 : dt); paint();
 }
-setTimeout(() => { try { boot(); if (!still) requestAnimationFrame(frame); globalThis.lab = { snap, album, store, sees, framed, describe, camera, dials, haunts, KIND, light, land, boats, tea, village, blooms, woods, track, st, world, rider, follow, choose, paint, aim, look, cam, renderer, painter, WAYS }; } catch (e) { console.error(e); ($('wait') || document.body).textContent = 'This device could not open the valley: ' + e.message; } }, 30);
+setTimeout(() => { try { boot(); if (!still) requestAnimationFrame(frame); globalThis.lab = { journal, MOMENTS, LETTERS, PAGES, ask, snap, album, store, sees, framed, describe, camera, dials, haunts, KIND, light, land, boats, tea, village, blooms, woods, track, st, world, rider, follow, choose, paint, aim, look, cam, renderer, painter, WAYS }; } catch (e) { console.error(e); ($('wait') || document.body).textContent = 'This device could not open the valley: ' + e.message; } }, 30);

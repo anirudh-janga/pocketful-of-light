@@ -140,11 +140,11 @@ come back to them.*
 *As a player, I want gentle ideas for what to look for, so that I always have a
 reason to go round once more.*
 
-- [ ] A journal that fills in as I photograph flowers, trees, animals, homes,
+- [x] A journal that fills in as I photograph flowers, trees, animals, homes,
       trains and moments of light.
-- [ ] At least twelve special moments, such as a train on the viaduct at sunset.
-- [ ] Small letters ask for a picture, in words, and thank me for it.
-- [ ] Nothing is ever lost or failed.
+- [x] At least twelve special moments, such as a train on the viaduct at sunset.
+- [x] Small letters ask for a picture, in words, and thank me for it.
+- [x] Nothing is ever lost or failed.
 
 ## 13. Opening day
 *As a player, I want to open the page and be there, so that it feels like a

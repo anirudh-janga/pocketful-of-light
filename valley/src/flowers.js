@@ -55,7 +55,7 @@ export function flowerAt(x, z, r, r2) {
   const w = field(dWater, x, z); if (w < 0.3 || field(dRail, x, z) < 1.4 || field(dPath, x, z) < 0.62 || field(dHome, x, z) < 0.25) return -1; if (inTea(x, z) || nibbled(x, z)) return -1; const y = hAt(x, z); if (y > 41 || slope(x, z) > 1.05) return -1;
   if (w < 2.4 && noise(x / 5 + 7, z / 5) > 0.42) { if (r > 0.42 * ss(2.4, 1, w)) return -1; return lakeEdge(x, z) < 4 || r2 < 0.45 ? (noise(x / 4, z / 4 + 30) > 0.5 ? ID.iris : ID.marigold) : ID.marigold; }
   const sh = shadeAt(x, z); if (sh > 0.12) { const n = noise(x / 7 + 60, z / 7); return n > 0.56 ? (r < 0.62 ? ID.bluebell : -1) : n < 0.36 ? (r < 0.09 ? ID.foxglove : -1) : r < 0.02 ? ID.daisy : -1; }
-  const high = y + noise(x / 8, z / 8) * 9 > 23, list = high ? HIGH : MEADOW; let best = 0, k = 0; for (const f of list) { const n = noise(x / 8.5 + f * 31.7, z / 8.5 - f * 17.3) + (noise(x / 2.6 + f * 9, z / 2.6) - 0.5) * 0.24; if (n > best) { best = n; k = f; } }
+  const high = y + noise(x / 8, z / 8) * 9 > 14, list = high ? HIGH : MEADOW; let best = 0, k = 0; for (const f of list) { const n = noise(x / 8.5 + f * 31.7, z / 8.5 - f * 17.3) + (noise(x / 2.6 + f * 9, z / 2.6) - 0.5) * 0.24 + (f === ID.edelweiss ? ss(8, 4, field(dRail, x, z)) * 0.16 : 0); if (n > best) { best = n; k = f; } }
   const line = ss(7.5, 2.5, field(dRail, x, z)) * 0.25, want = (ss(0.6, 0.84, best) * 0.8 + 0.04 + line * ss(0.5, 0.75, best)) * (k === ID.lupin || k === ID.alpenrose ? 0.42 : k === ID.clock ? 0.3 : 1); if (r > want) return -1;
   return r2 < 0.1 ? list[Math.floor(r2 * 10 * list.length)] : k;
 }
