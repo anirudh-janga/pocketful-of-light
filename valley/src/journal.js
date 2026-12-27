@@ -1,6 +1,6 @@
 import { FLOWERS } from './flowers.js';
 import { COMMON as ANIMALS } from './fauna.js';
-import { ISLES } from './isles/here.js';
+import { ISLES, homeId } from './isles/here.js';
 import { PLACES9 } from './places.js';
 import { TRAINS } from './trains.js';
 import { ROOM_NAMES } from './inside.js';
@@ -10,7 +10,7 @@ import { COMMON as SIGHTS, TREE_NAMES, LIGHT, lightAt } from './seeing.js';
 const list = (o) => Object.entries(o).map(([id, name]) => ({ id, name }));
 const named = (o) => Object.entries(o || {}).map(([id, { name }]) => ({ id, name })), of = (type, l) => l.map((i) => ({ type, ...i }));
 // every other place has a page of its own: its sights, its homes and the animals only it has
-const AWAY = PLACES9.filter((p) => p.id !== 'edelbrook' && p.open && ISLES[p.id]).map((p) => { const I = ISLES[p.id]; return { type: p.id, name: p.name, items: [...of('sight', list({ ...I.sights, ...I.craft })), ...of('animal', named(I.animals)), ...of('home', named(I.buildings))] }; });
+const AWAY = PLACES9.filter((p) => p.id !== 'edelbrook' && p.open && ISLES[p.id]).map((p) => { const I = ISLES[p.id]; return { type: p.id, name: p.name, items: [...of('sight', list({ ...I.sights, ...I.craft })), ...of('animal', named(I.animals)), ...of('home', named(I.buildings).map((b) => ({ ...b, id: homeId(I, b.id) })))] }; });
 export const PAGES = [
   { type: 'train', name: 'Trains', items: TRAINS.map(({ id, name }) => ({ id, name })) }, { type: 'room', name: 'Inside the trains', items: list(ROOM_NAMES) }, { type: 'animal', name: 'Animals', items: list(ANIMALS) }, { type: 'flower', name: 'Flowers', items: FLOWERS.map(({ id, name }) => ({ id, name })) }, { type: 'tree', name: 'Trees', items: list(TREE_NAMES) },
   { type: 'home', name: 'Homes', items: named(ISLES.edelbrook.buildings) }, { type: 'sight', name: 'Places and boats', items: [...list({ ...SIGHTS, ...ISLES.edelbrook.sights }), { id: 'steamer', name: 'Lake steamer' }, { id: 'sail', name: 'Sailing boat' }] }, { type: 'light', name: 'Light', items: LIGHT.slice(1).map(([, name, id]) => ({ id, name })) }, ...AWAY,

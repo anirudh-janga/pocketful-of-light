@@ -50,7 +50,7 @@ passes, and day and night pictures of it have been looked at.
   - The game can load any place by name; Edelbrook looks and measures the same as before.
   - Choosing a place on the map takes your train through a tunnel, and you come out of it there. Album, journal, hour and settings come along.
   - `npm test` measures every place in seconds without a browser, against real-world figures (`valley/test/standards.mjs`).
-- [ ] **4. Port Marigold.** Sea to the horizon, harbour boats, the hall, the lighthouse sweeping at night.
+- [x] **4. Port Marigold.** Sea to the horizon, harbour boats, the hall, the lighthouse sweeping at night.
 - [ ] **5. Snowbell.** Snow on everything, a frozen lake, northern lights, snow falling.
 - [ ] **6. Windmere.** Canals, turning windmills, tulip stripes, the drawbridge.
 - [ ] **7. Lanternfall.** The gorge, the bridge station, hundreds of paper lanterns.

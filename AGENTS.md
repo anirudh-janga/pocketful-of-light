@@ -62,7 +62,7 @@ every part of Edelbrook. Compare before and after; it should only change on purp
 |---|---|---|
 | `npm test` | Lint, island rules, every place measured | seconds |
 | `npm run build` | Builds the site into `dist/` | seconds |
-| `npm run check` | Plays the built game in a browser, about 60 checks | 1 to 2 minutes |
+| `npm run check` | Plays the built game in a browser, about 60 checks. Add `-- stories`, `-- front` or `-- places` for one part, and `TO=<id>` for one place | 1 to 2 minutes |
 | `npm run dev` | Serves the game while you work | |
 
 - Test against the **real world**, not only against the code: gradients, curves, heights and widths come from cited sources. One unit is about 3 metres. Record a source beside any figure you add.
