@@ -17,6 +17,7 @@ On iPad, *Share → Add to Home Screen* runs it full-screen.
 - **Walk:** use the thumb stick, or the arrow keys (hold Shift to hurry). Grass and flowers lean out of your way. Go anywhere dry.
 - **Move about on board:** choose **Inside** and walk up and down the room, sit by a window, or lean in to look at the tables.
 - **Climb aboard:** stand beside a waiting train and press the button. On the platform it tells you which train is next.
+- **Take a boat:** stand beside a rowing boat, or on a jetty for a trip on a steamer or a sailing boat.
 - **Look:** drag to look around, pinch to come closer.
 - **Explore:** open the **Map** to go to another town or village.
 - **Take a picture:** press the red button, or Space. **Camera** has zoom, height, tilt, a soft background, frame shapes and *Hold the moment*.

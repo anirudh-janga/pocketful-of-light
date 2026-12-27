@@ -27,6 +27,7 @@ valley/src/land.js, track.js, village.js, woods.js, haunts.js   turn a place int
 valley/src/ground.js, water.js, trees.js, homes.js, fauna.js…   draw those numbers
 valley/src/trains/, rooms/        the five trains and their interiors
 valley/src/walk.js, gangway.js     where you can walk, as numbers; feet.js is getting on and off
+valley/src/moorings.js, voyage.js where you can row, and time on the water
 valley/src/world.js               puts it together; camera.js, photo.js, journal.js, map.js are the player's side
 valley/test/                      checks that need no browser
 valley/check.cjs                  checks in a real browser
