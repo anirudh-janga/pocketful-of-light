@@ -50,6 +50,7 @@ valley/src/world.js               puts it together; camera.js, photo.js, journal
 valley/test/                      checks that need no browser
 valley/check.cjs                  checks in a real browser
 plans/                            every plan, its stories, and what is ticked
+references/                       photographs of real things to draw from, with licences
 plans/drafts/                     untested beginnings. Nothing in the game uses them
 ```
 
@@ -110,7 +111,9 @@ every part of Edelbrook. Compare before and after; it should only change on purp
 
 Use only public domain, CC0 or clearly licensed material, and credit it in
 `valley/public/`. Photographs are for reference: study the shapes, then draw
-them. Respect a site's robots.txt and rate limits; if it refuses, use another
+them. Keep the ones you used in `references/`, by the rules at the top of its
+README: only if the licence allows sharing, otherwise a link. The game never
+imports from there. Respect a site's robots.txt and rate limits; if it refuses, use another
 source rather than a way round. iNaturalist's public API has CC0 photographs of
 animals and plants. Never send anything about
 the owner to another site.
@@ -119,6 +122,7 @@ the owner to another site.
 
 - One story, one pull request, from a branch. The story and its acceptance criteria are in `plans/`. In the same pull request, tick it there, update the table in `plans/README.md`, and change `README.md` if the player can do something new.
 - A new idea starts as a story in a plan, with criteria that can be checked, before any code.
+- Everything ends up on `main`, the default branch. Leave nothing finished sitting on another branch.
 - Merge only when `npm test`, `npm run build` and `npm run check` all pass. Merging to `main` publishes the site.
 - Write for a reader who is not a programmer: short, plain, what changed for the player first.
 

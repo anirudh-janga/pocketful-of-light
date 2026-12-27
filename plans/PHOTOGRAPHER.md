@@ -101,7 +101,7 @@ One unit is about 3 metres.
   | Butterflies | Patterned wings of real kinds, resting on flowers with wings shut |
   | One place only | Dolphin, stork, beaver, donkey, seal, puffin, reindeer and the snow bear with her cubs, to the same standard |
 
-  Reference: iNaturalist's public API gives research-grade photographs marked CC0. Wikimedia Commons asked us to slow down, so go gently and stop when it refuses. Keep the source links in the pull request.
+  Pictures to draw from are in [references](../references/README.md#wildlife) for the fox, deer, rabbit, squirrel, hedgehog, marmot, swan, robin, ibex and eagle. Find the rest the same way. iNaturalist's public API gives research-grade photographs marked CC0. Wikimedia Commons asked us to slow down, so go gently and stop when it refuses. Mind the kind: one swan there is a mute swan, ours, and the others are whoopers with yellow bills.
 - [ ] **5. The camera.** *I want a simple camera of my own.*
   - One button lifts the camera and the edges of its viewfinder come into view. Lower it the same way.
   - It focuses by itself on what is in the middle, with a small frame that settles on it. Tap to choose something else.
