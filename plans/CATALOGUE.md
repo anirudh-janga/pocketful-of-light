@@ -52,8 +52,7 @@ catalogue asks for one at a time. A new behaviour goes there, and its button app
 
 ## Not shown here
 
-The land itself, mountains, lakes, sea, sky, clouds and ploughed fields. They are not things but the
-island they stand on, and only make sense in place. The planned furniture of each carriage is in [CARRIAGES.md](CARRIAGES.md).
+The land itself, mountains, lakes, sea, sky, clouds and ploughed fields. Pieces of land are to come: see "Next". The planned furniture of each carriage is in [CARRIAGES.md](CARRIAGES.md).
 
 ## What is done
 
@@ -68,6 +67,12 @@ island they stand on, and only make sense in place. The planned furniture of eac
 ## Next
 
 - [ ] The owner looks through it and says what to improve. What we found ourselves, and each remark, is in [DETAILS.md](DETAILS.md).
+
+- [ ] **Pieces of land.** *I want to judge the ground as closely as a house.*
+  - A small patch of each, as it is on the island: cliff, rocky slope, snowy peak, valley, meadow, stream and its bank, waterfall, lake shore, beach, path, ploughed field, railway cutting.
+  - **How they join**, two at a time: meadow into forest, rock into snow, grass into sand, lane into yard, bank into water. The joins are where land most often looks false.
+  - Made by the same rules as the map, with a seed that can be changed to see others.
+  - *Checks:* every kind of ground the map can make is here; the same seed gives the same patch.
 
 ## Everything in it
 

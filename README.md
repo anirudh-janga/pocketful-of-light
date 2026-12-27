@@ -46,7 +46,7 @@ forest), **Snowbell** (cabins under the northern lights), **Saltwhistle**
 fields). **Lanternfall** and **Highcrown** are still to come.
 
 Today you explore one place at a time and travel between them by train or by the map.
-We are working towards one island, joined up by its railway.
+We are working towards one island you can walk right across, joined up by its railway.
 
 Next: trains that travel from town to town on routes of their own, animals with finer detail that notice you as you walk, a simple
 point-and-shoot camera, and homes worth a close look. See [the plans](plans/README.md).
@@ -66,7 +66,7 @@ npm run build      # static site in dist/
 npm run check      # after a build: plays the game in a real browser and tests it (needs Playwright)
 ```
 The game lives in `valley/`. Start with [AGENTS.md](AGENTS.md), which explains how
-it is put together, and [plans/](plans/README.md), which says what is finished and
+to work on it, [ARCHITECTURE.md](ARCHITECTURE.md), which explains how it is put together, and [plans/](plans/README.md), which says what is finished and
 what comes next. [references/](references/README.md) holds the photographs we draw
 from, each with its own licence and credit.
 

@@ -6,7 +6,8 @@ cozy, and a work in progress that will go on being improved. It is a web game fo
 
 **Read first:** [plans/README.md](plans/README.md) says what is finished, what
 comes next and what the owner has decided. The direction now is
-[plans/PHOTOGRAPHER.md](plans/PHOTOGRAPHER.md).
+[plans/PHOTOGRAPHER.md](plans/PHOTOGRAPHER.md). [ARCHITECTURE.md](ARCHITECTURE.md) says how the game is
+built, how we want it built, and which design patterns we use. Keep it true: change it in the same pull request as the code.
 
 ## The direction
 
@@ -15,8 +16,8 @@ comes next and what the owner has decided. The direction now is
 3. **Fictional, but based in reality.** The island, its cities, towns and villages are made up. What is in them is inspired by real things: how they are built, how large they are, how they move, where they grow. See "Based in reality" below.
 4. **Never finished.** Prefer making what is there better over adding more. Leave each thing you touch better than you found it, and keep the game playable on `main` at all times.
 
-Today the game shows one place at a time, and you travel between them. The aim is one joined-up
-island ([plans/RAILWAY.md](plans/RAILWAY.md)). Do not add anything that makes that harder.
+Today the game shows one place at a time, and you travel between them. The aim is one island
+you can walk right across ([ARCHITECTURE.md](ARCHITECTURE.md)). Do not add anything that makes that harder.
 
 ## The game, in rules that do not change
 
