@@ -63,11 +63,11 @@ only have to enjoy the ride and take pictures.*
 *As a player, I want many kinds of tree, so that every part of the valley has
 its own character.*
 
-- [ ] At least ten kinds you can tell apart by shape, not only colour.
-- [ ] They grow where they belong: willows by water, firs and larches high up,
+- [x] At least ten kinds you can tell apart by shape, not only colour.
+- [x] They grow where they belong: willows by water, firs and larches high up,
       fruit trees near homes, birches at the wood's edge.
-- [ ] No tree stands in water, on the railway, on a path or inside a home.
-- [ ] Leaves and branches move with the same wind as the grass.
+- [x] No tree stands in water, on the railway, on a path or inside a home.
+- [x] Leaves and branches move with the same wind as the grass.
 
 ## 5. Wild flowers
 *As a player, I want a rich mix of wild flowers, so that close-up pictures are
