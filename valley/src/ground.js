@@ -7,6 +7,7 @@ import { grazed } from './haunts.js';
 import { light } from './light.js';
 import { GUST } from './wind.js';
 import { LAND_GLSL } from './grass.js';
+import { MOUTHS } from './track.js';
 
 const GRASS = ['#7ca548', '#8fb356', '#6a9847', '#a6bd66'].map(C), ROCK = ['#b7a48f', '#958a83', '#cabda6'].map(C), SAND = C('#e4d3a6'), HAY = C('#c9bd62'), WOOD = C('#54814c'), SNOW = C('#fdfbf6'), SLATE = ['#7f879c', '#9d9ca6'].map(C), t1 = new THREE.Color();
 export const meadowCol = (x, z, c) => c.copy(GRASS[0]).lerp(GRASS[1], ss(0.35, 0.6, fbm(x / 8, z / 8, 3))).lerp(GRASS[2], ss(0.5, 0.8, fbm(x / 4 + 50, z / 4, 3)) * 0.8).lerp(GRASS[3], noise(x * 0.6, z * 0.6) * 0.35).lerp(HAY, ss(0.52, 0.62, fbm(x / 13 + 80, z / 13, 3)) * 0.35);
@@ -28,8 +29,11 @@ export function buildGround() {
   }
   const T = (d, f = THREE.RGBAFormat, ty = THREE.UnsignedByteType, fl = THREE.LinearFilter) => { const t = new THREE.DataTexture(d, NX + 1, NZ + 1, f, ty); t.minFilter = t.magFilter = fl; t.needsUpdate = true; return t; };
   const tex = { tH: { value: T(H, THREE.RedFormat, THREE.FloatType, THREE.NearestFilter) }, tCol: { value: T(tc) }, tMap: { value: T(tm) } }; tex.tCol.value.colorSpace = THREE.SRGBColorSpace;
+  // the hillside is opened where the tunnel comes out
+  const bore = MOUTHS.map((i) => { const a = RAILS[i - 1], b = RAILS[i + 1], l = Math.hypot(b.x - a.x, b.z - a.z); return new THREE.Vector4(RAILS[i].x, RAILS[i].z, (b.x - a.x) / l, (b.z - a.z) / l); }), boreY = new THREE.Vector2(...MOUTHS.map((i) => RAILS[i].y));
   const mat = new THREE.MeshLambertMaterial({ vertexColors: true });
-  mat.onBeforeCompile = (q) => { Object.assign(q.uniforms, { uTime: light.uTime, uLamp: light.uLamp }, tex); q.vertexShader = q.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=position;'); q.fragmentShader = q.fragmentShader.replace('#include <common>', `#include <common>\n${GUST}\n${LAND_GLSL}\nvarying vec3 vW; uniform float uLamp;`).replace('#include <color_fragment>', `#include <color_fragment>
+  mat.onBeforeCompile = (q) => { Object.assign(q.uniforms, { uBore: { value: bore }, uBoreY: { value: boreY }, uTime: light.uTime, uLamp: light.uLamp }, tex); q.vertexShader = q.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=position;'); q.fragmentShader = q.fragmentShader.replace('#include <common>', `#include <common>\n${GUST}\n${LAND_GLSL}\nvarying vec3 vW; uniform float uLamp; uniform vec4 uBore[2]; uniform vec2 uBoreY;`).replace('#include <color_fragment>', `#include <color_fragment>
+    for(int i=0;i<2;i++){ vec2 d=vW.xz-uBore[i].xy; if(abs(dot(d,uBore[i].zw))<3.2&&abs(dot(d,vec2(-uBore[i].w,uBore[i].z)))<1.08&&vW.y>(i==0?uBoreY.x:uBoreY.y)-.3&&vW.y<(i==0?uBoreY.x:uBoreY.y)+2.24) discard; }
     vec2 wp=vec2(vW.x+vW.z*.35,vW.y*1.3+vW.z*.8); float pa=smoothstep(.42,.58,gn(wp*.9)+(gn(wp*4.)-.5)*.5),pb=smoothstep(.52,.62,gn(wp*2.3+7.)+(gn(wp*9.)-.5)*.35); diffuseColor.rgb*=mix(.95,1.04,pa)*mix(1.,.95,pb);
     float gr=smoothstep(.0,.06,diffuseColor.g-diffuseColor.r*.98); diffuseColor.rgb+=vec3(.07,.075,.025)*gust(vW.xz)*gr; vec4 map=texture2D(tMap,landUv(vW.xz)); float e=(gn(vW.xz*3.)-.5)*.3;
     diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.6,.46,.29)*mix(.86,1.08,gn(vW.xz*7.)),smoothstep(.52,.36,map.r*8.+e)); diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.5,.45,.38)*mix(.8,1.12,smoothstep(.35,.65,gn(vW.xz*26.))),smoothstep(1.0,.86,map.g*8.+e*.6)); 

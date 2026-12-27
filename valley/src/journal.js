@@ -2,18 +2,21 @@ import { FLOWERS } from './flowers.js';
 import { KIND } from './fauna.js';
 import { NAMES } from './village.js';
 import { TRAINS } from './trains.js';
+import { ROOM_NAMES } from './inside.js';
 import { SIGHTS, TREE_NAMES, LIGHT, lightAt } from './seeing.js';
 // The journal fills in by itself as you take pictures. Nothing in it is ever
 // lost, and there is no wrong picture.
 const list = (o) => Object.entries(o).map(([id, name]) => ({ id, name }));
 export const PAGES = [
-  { type: 'train', name: 'Trains', items: TRAINS.map(({ id, name }) => ({ id, name })) }, { type: 'animal', name: 'Animals', items: list(KIND) }, { type: 'flower', name: 'Flowers', items: FLOWERS.map(({ id, name }) => ({ id, name })) }, { type: 'tree', name: 'Trees', items: list(TREE_NAMES) },
+  { type: 'train', name: 'Trains', items: TRAINS.map(({ id, name }) => ({ id, name })) }, { type: 'room', name: 'Inside the trains', items: list(ROOM_NAMES) }, { type: 'animal', name: 'Animals', items: list(KIND) }, { type: 'flower', name: 'Flowers', items: FLOWERS.map(({ id, name }) => ({ id, name })) }, { type: 'tree', name: 'Trees', items: list(TREE_NAMES) },
   { type: 'home', name: 'Homes', items: list(NAMES) }, { type: 'sight', name: 'Places and boats', items: [...SIGHTS.map(({ id, name }) => ({ id, name })), { id: 'steamer', name: 'Lake steamer' }, { id: 'sail', name: 'Sailing boat' }] }, { type: 'light', name: 'Light', items: LIGHT.slice(1).map(([, name, id]) => ({ id, name })) },
 ];
 // a picture, asked in plain words
 export const ask = (p) => { const s = p.seen, one = (t, id) => s.find((e) => (e.type === t || (t === 'sight' && e.type === 'boat')) && (!id || e.id === id)); return { has: (t, id) => !!one(t, id), n: (t, id) => one(t, id)?.n || 0, size: (t, id) => one(t, id)?.size || 0, kinds: (t) => s.filter((e) => e.type === t && (t !== 'flower' || e.size > 0.024)).length, sum: (t) => s.filter((e) => e.type === t).reduce((q, e) => q + e.n, 0), air: s.some((e) => e.air), light: lightAt(p.hour)[2] }; };
 const dark = (q) => q.light === 'night' || q.light === 'dusk', warm = (q) => q.light === 'sunset' || q.light === 'golden';
 export const MOMENTS = [
+  { id: 'windowseat', name: 'A seat by the lake', hint: 'The lake, from inside a train', ok: (q) => q.has('room') && q.has('sight', 'lake') },
+  { id: 'reading', name: 'Reading light', hint: 'Inside any train after dark', ok: (q) => q.has('room') && dark(q) },
   { id: 'sleeper', name: 'Sweet dreams', hint: 'The Moonlight Sleeper, at night', ok: (q) => q.has('train', 'sleeper') && q.light === 'night' },
   { id: 'arrow', name: 'The scarlet arrow', hint: 'The Tea Garden Railcar right up close', ok: (q) => q.size('train', 'railcar') > 0.36 },
   { id: 'daisy', name: 'Going to the lake', hint: 'The Mountain Goods, with its little boat, beside the water', ok: (q) => q.has('train', 'goods') && q.has('sight', 'lake') },
