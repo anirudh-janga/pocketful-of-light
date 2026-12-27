@@ -33,7 +33,7 @@ export function base(x, z) {
   const t = clamp((-8 - z) / 117), ax = mix(-12, -58, t) + Math.sin(z / 16) * 7, open = z < 4 ? mix(1, ss(9, 46, Math.abs(x - ax)), ss(4, -18, z)) : 1, floor = t * 6.5 * (1 - open);
   let h = 1.5 * ss(0, 8, e) + floor + (0.55 + 0.45 * open) * (fbm(x / 24 + 3, z / 24, 3) - 0.42) * 7.5 * ss(4, 26, e) + open * ss(7, 82, e) * (15 + 16 * fbm(x / 48 + 9, z / 48));
   h = Math.max(h, 0.3 * ss(0, 3, e));
-  { const b = Math.hypot((x - 106) / 40, (z - 19 + (x - 90) * 0.15) / (17 + noise(x / 8, z / 8) * 4)); h += 15 * ss(1, 0.3, b); } // the hill the tunnel goes through
+  { const b = Math.hypot((x - 100) / 38, (z - 19 + (x - 90) * 0.15) / (17 + noise(x / 8, z / 8) * 4)); h += 19 * ss(1, 0.35, b); } // the hill the tunnel goes through
   { const u = (x - 78) * 0.6 + (z + 70) * -0.8, v = Math.abs((x - 78) * 0.8 + (z + 70) * 0.6), k = ss(46, 24, Math.hypot(u, v)); h = mix(h, 11 + u * 0.16 + (fbm(x / 9, z / 9) - 0.47) * 3 + 12.5 * ss(-0.9, 0.9, u + (noise(x / 3, z / 3) - 0.5) * 1.6), k); } // the cliff
   { const k = ss(26, 12, tarnEdge(x, z) + 2); h = mix(h, TARN.y + 0.9 + ss(2, 20, tarnEdge(x, z)) * 4, k * 0.95); }
   // the great ring of mountains, a little lower where the sun rises and sets
@@ -57,9 +57,9 @@ export function pad(x, z, R, y = hAt(x, z), soft = 4) { pads.push([x, z, R, y]);
 for (const r of RUNS) { const best = new Map(), w = r.w; for (const p of r.path) stamp(p.x, p.z, w + 6, (k, d) => { const b = best.get(k); if (!b || d < b[0]) best.set(k, [d, p.y]); }); for (const [k, [d, y]] of best) { H[k] = d < w + 0.4 ? mix(y - 0.75, y + 0.22, ss(w * 0.55, w + 0.4, d)) : mix(y + 0.22, H[k], ss(w + 0.4, w + 6, d)); dWater[k] = Math.min(dWater[k], Math.max(0, d - w)); } }
 // the bed of the railway: cuttings and banks, but bridges over anything deep
 export const TUNNEL = [];
-{ const best = new Map(); RAILS.forEach((p, i) => { p.deep = hAt(p.x, p.z) - p.y; p.i = i; }); let a = -1, b = -1; RAILS.forEach((p, i) => { if (p.deep > 6 && p.x > 70) { if (a < 0) a = i; b = i; } }); TUNNEL.push(a, b);
-  RAILS.forEach((p, i) => { p.tunnel = i > a && i < b; p.gap = p.y - hAt(p.x, p.z); if (!p.tunnel) stamp(p.x, p.z, 8, (k, d) => { const q = best.get(k); if (!q || d < q[0]) best.set(k, [d, p.y]); }); stamp(p.x, p.z, 7.9, (k, d) => { if (!p.tunnel) dRail[k] = Math.min(dRail[k], d); }); });
-  for (const [k, [d, y]] of best) { const t = y - 0.34, fill = H[k] > t ? 1 : ss(2.7, 1.6, t - H[k]); H[k] = mix(H[k], t, fill * (1 - ss(1.5, 7.5, d))); if (y - H[k] > 0.9 && d < 2.4) dRail[k] = Math.max(dRail[k], 2.4); } }
+{ const best = new Map(); RAILS.forEach((p, i) => { p.deep = hAt(p.x, p.z) - p.y; p.i = i; }); let a = -1, b = -1; RAILS.forEach((p, i) => { if (p.deep > 3.6 && p.x > 70) { if (a < 0) a = i; b = i; } }); TUNNEL.push(a, b);
+  RAILS.forEach((p, i) => { p.tunnel = i > a && i < b; p.gap = p.y - hAt(p.x, p.z); stamp(p.x, p.z, 8, (k, d) => { const q = best.get(k); if (!q || d < q[0]) best.set(k, [d, p.y, p.tunnel]); }); stamp(p.x, p.z, 7.9, (k, d) => { if (!p.tunnel) dRail[k] = Math.min(dRail[k], d); }); });
+  for (const [k, [d, y, under]] of best) { if (under) { if (H[k] > y + 0.6) dRail[k] = Math.max(dRail[k], 2.4); continue; } const t = y - 0.34, fill = H[k] > t ? 1 : ss(2.7, 1.6, t - H[k]); H[k] = mix(H[k], t, fill * (1 - ss(1.5, 7.5, d))); if (Math.abs(y - 0.34 - H[k]) > 0.6 && d < 2.4) dRail[k] = Math.max(dRail[k], 2.4); } }
 
 // ---- footpaths
 const ringPath = []; for (let k = 0; k < 90; k++) { const a = (k / 90) * Math.PI * 2; let lo = 10, hi = 90; for (let q = 0; q < 24; q++) { const m = (lo + hi) / 2; lakeEdge(5 + Math.cos(a) * m, 22 + Math.sin(a) * m * 0.72) < 4.2 ? (lo = m) : (hi = m); } ringPath.push([5 + Math.cos(a) * lo, 22 + Math.sin(a) * lo * 0.72]); }

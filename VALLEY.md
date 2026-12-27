@@ -49,15 +49,15 @@ mountains, so that every part of the journey has a view.*
 *As a player, I want the camera to follow a train through the valley, so that I
 only have to enjoy the ride and take pictures.*
 
-- [ ] The line circles the valley: over a viaduct, past the lake and through a
+- [x] The line circles the valley: over a viaduct, past the lake and through a
       tunnel.
-- [ ] The camera follows by itself. I can drag to swing round the train and
+- [x] The camera follows by itself. I can drag to swing round the train and
       pinch to come closer.
-- [ ] At least four ways to follow: alongside, from the front, from above, and
+- [x] At least four ways to follow: alongside, from the front, from above, and
       waiting by the line as the train comes past.
-- [ ] At least three trains: a passenger express, a local, and a goods train
+- [x] At least three trains: a passenger express, a local, and a goods train
       with visible loads. I can hop from one to another.
-- [ ] Trains never overlap, and every wheel stays on the rails.
+- [x] Trains never overlap, and every wheel stays on the rails.
 
 ## 4. Trees
 *As a player, I want many kinds of tree, so that every part of the valley has

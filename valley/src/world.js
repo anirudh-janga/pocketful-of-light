@@ -4,7 +4,9 @@ import { buildGround, buildMountains } from './ground.js';
 import { buildWater } from './water.js';
 import { buildSky, TIMES } from './sky.js';
 import { Meadow } from './grass.js';
+import { buildTrack } from './track.js';
+import { buildTrains } from './trains.js';
 export function buildWorld() {
-  const scene = new THREE.Scene(), ground = buildGround(), sky = buildSky(scene), water = buildWater(ground.tex), meadow = new Meadow(scene, ground.tex); scene.add(ground.group, buildMountains(), water.group); sky.set(TIMES.Day);
-  return { scene, sky, water, meadow, update(dt, t) { light.uTime.value = t; }, view(cam, focus) { sky.follow(focus); meadow.update(cam); } };
+  const scene = new THREE.Scene(), ground = buildGround(), sky = buildSky(scene), water = buildWater(ground.tex), meadow = new Meadow(scene, ground.tex), track = buildTrack(), trains = buildTrains(scene); scene.add(ground.group, buildMountains(), water.group, track); sky.set(TIMES.Day);
+  return { scene, sky, water, meadow, track, trains, t: 0, update(dt) { this.t += dt; light.uTime.value = this.t; trains.update(dt); }, view(cam, focus) { sky.follow(focus); meadow.update(cam); } };
 }
