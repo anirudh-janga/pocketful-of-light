@@ -37,7 +37,7 @@ One story is one pull request. Before it merges the site builds, every check
 passes, and day and night pictures of it have been looked at.
 
 - [x] **1. The plan.** This file.
-- [ ] **2. The island map.** *I want to see the whole island and pick a train.*
+- [x] **2. The island map.** *I want to see the whole island and pick a train.*
   - One 8-bit map of the island: sea, beaches, hills, snow, forest, and all nine places drawn as their own small pictures.
   - Every open place's trains move on the map, and match where they are in 3D.
   - Tap a train, on the map or in a list beside it, to follow it. The map opens with one button and closes the same way.
