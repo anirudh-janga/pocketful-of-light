@@ -12,7 +12,7 @@ export const meadowCol = (x, z, c) => c.copy(GRASS[0]).lerp(GRASS[1], ss(0.35, 0
 export const snowAt = (x, y, z, ny) => ss(44, 60, y + noise(x / 7, z / 7 + y / 9) * 17 - 6) * ss(0.34, 0.56, ny + (noise(x / 3, z / 3) - 0.5) * 0.24 + ss(75, 120, y) * 0.16);
 export function landCol(x, y, z, ny, c, water = FAR) {
   meadowCol(x, z, c); c.lerp(WOOD, ss(14, 34, y) * 0.75 * ss(0.3, 0.6, noise(x / 11, z / 11) + 0.15));
-  const high = ss(30, 46, y + noise(x / 6, z / 6) * 12), steep = Math.max(ss(0.62, 0.5, ny), high * 0.9), s = noise(x / 5, y * 1.4 + fbm(x / 6, z / 6, 3) * 3);
+  const high = ss(30, 46, y + noise(x / 6, z / 6) * 12), steep = Math.max(ss(0.5, 0.38, ny), high * 0.9), s = noise(x / 5, y * 1.4 + fbm(x / 6, z / 6, 3) * 3);
   t1.copy(ROCK[0]).multiplyScalar(0.76 + s * 0.38).lerp(ROCK[1], ss(0.4, 0.6, noise(x / 2, y * 1.2)) * 0.8).lerp(SLATE[s > 0.5 ? 1 : 0], high * 0.7); c.lerp(t1, steep);
   if (water < 1.4) c.lerp(SAND, ss(1.1, 0.1, water + (noise(x * 1.3, z * 1.3) - 0.5) * 0.7));
   return c.lerp(SNOW, snowAt(x, y, z, ny));
@@ -23,7 +23,7 @@ export function buildGround() {
     const k = j * (NX + 1) + i, x = X0 + i * DX, z = Z0 + j * DZ, y = H[k], gx = (H[k + (i < NX ? 1 : 0)] - H[k - (i ? 1 : 0)]) / (2 * DX), gz = (H[k + (j < NZ ? NX + 1 : 0)] - H[k - (j ? NX + 1 : 0)]) / (2 * DZ), l = 1 / Math.hypot(gx, 1, gz);
     pos.set([x, y, z], k * 3); nor.set([-gx * l, l, -gz * l], k * 3); landCol(x, y, z, l, c, dWater[k]); c.multiplyScalar(1 - cover[k] * 0.3); col.set([c.r, c.g, c.b], k * 3);
     meadowCol(x, z, s); s.lerp(WOOD, ss(14, 34, y) * 0.45); s.multiplyScalar(1 - cover[k] * 0.3); s.convertLinearToSRGB(); tc.set([s.r * 255, s.g * 255, s.b * 255, 255], k * 4);
-    const len = ss(0.5, 0.62, l) * ss(0.25, 0.9, dWater[k]) * ss(44, 32, y + noise(x / 6, z / 6) * 8) * (1 - snowAt(x, y, z, l)); tm.set([dPath[k] / FAR * 255, dRail[k] / FAR * 255, dHome[k] / FAR * 255, len * 255], k * 4);
+    const len = ss(0.4, 0.5, l) * ss(0.25, 0.9, dWater[k]) * ss(44, 32, y + noise(x / 6, z / 6) * 8) * (1 - snowAt(x, y, z, l)); tm.set([dPath[k] / FAR * 255, dRail[k] / FAR * 255, dHome[k] / FAR * 255, len * 255], k * 4);
   }
   const T = (d, f = THREE.RGBAFormat, ty = THREE.UnsignedByteType, fl = THREE.LinearFilter) => { const t = new THREE.DataTexture(d, NX + 1, NZ + 1, f, ty); t.minFilter = t.magFilter = fl; t.needsUpdate = true; return t; };
   const tex = { tH: { value: T(H, THREE.RedFormat, THREE.FloatType, THREE.NearestFilter) }, tCol: { value: T(tc) }, tMap: { value: T(tm) } }; tex.tCol.value.colorSpace = THREE.SRGBColorSpace;
