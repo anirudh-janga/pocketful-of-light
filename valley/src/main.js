@@ -42,7 +42,7 @@ const finish = () => ({ exposure: 0.92 - 0.15 * Math.max(0, 1 - DAYLIGHT.lamp / 
 // focus on whatever matters most near the middle of the frame
 const pt = new THREE.Vector3(); function subject() { let best = 0, d = 30; const look = (p, up, w) => { pt.copy(p); pt.y += up; const D = pt.distanceTo(cam.position); pt.project(cam); if (pt.z > 1 || Math.abs(pt.x) > 0.8 || Math.abs(pt.y) > 0.8) return; const s = (w / (2 + D)) * (1.1 - Math.hypot(pt.x, pt.y)); if (s > best) { best = s; d = D; } }; for (const t of world.trains.list) for (const c of t.cars) if (c.group.visible) look(c.group.position, 0.7, 1.6); for (const a of world.fauna.list) if (a.o.visible && a.kind !== 'firefly' && a.kind !== 'butterfly') look(a.o.position, 0.2, 0.9); return d; }
 let busy = false; async function snap() {
-  if (busy || st.intro) return; busy = true; sound.shutter(); try {
+  if (busy || st.intro) return; busy = true; try {
     const frame = FRAMES.find((f) => f.id === st.frame), c = framed(cam, frame.a), seen = sees(c, world), told = describe(seen, c, world.hour); at.copy(cam.position).addScaledVector(cam.getWorldDirection(way), 12);
     const can = expose(c, world, painter, renderer, finish()), thumb = await toBlob(small(can), 0.85), blob = await toBlob(can), p = { id: Date.now(), ...told, hour: world.hour, seen: seen.map(({ type, id, n, size, air }) => ({ type, id, n, size, ...(air && { air }) })), w: can.width, h: can.height, blob, thumb };
     flash(); const kept = await album.add(p); shown2(p, kept, journal.add(p, small(can, 200).toDataURL('image/jpeg', 0.72))); return p;
@@ -78,6 +78,6 @@ function frame(now) {
   requestAnimationFrame(frame); const real = (now - last) / 1000, dt = Math.min(0.05, real); last = now; if (document.hidden || st.away || busy) return;
   // keep it smooth: a slightly smaller canvas, then less grass, if the device falls behind
   slow = real > 0.045 ? slow + 1 : Math.max(0, slow - 0.5); if (slow > 25 && (world.meadow.density > 0.4 || st.h > 760)) { if (st.h <= 1100 && world.meadow.density > 0.4) { world.meadow.thin(world.meadow.density * 0.7); world.lazy = 2; world.mirror.H = 384; } else st.h = Math.round(st.h * 0.85); slow = 0; st.top = st.h; st.quick = 0; size(); keep(); } else if (real < 0.0185 && st.h < st.top) { if (++st.quick > 150) { st.h = Math.min(st.top, st.h + 150); st.quick = 0; size(); } } else st.quick = 0;
-  if (!st.held) world.update(dt); sun(); aim(st.held ? 0 : dt); sound.update(world, cam, dt, st.held); paint();
+  if (!st.held) world.update(dt); sun(); aim(st.held ? 0 : dt); sound.update(world, cam, dt); paint();
 }
 setTimeout(() => { try { boot(); if (!still) requestAnimationFrame(frame); globalThis.lab = { island, sound, BEDS, CALLS, begin, journal, MOMENTS, LETTERS, PAGES, ask, snap, album, store, sees, framed, describe, camera, dials, haunts, KIND, light, land, boats, tea, village, blooms, woods, track, st, world, rider, follow, choose, paint, aim, look, cam, renderer, painter, WAYS }; } catch (e) { console.error(e); ($('wait') || document.body).textContent = 'This device could not open the valley: ' + e.message; } }, 30);
