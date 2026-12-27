@@ -22,10 +22,11 @@ export class Kit {
     g.applyMatrix4(m4);
     const c = new THREE.Color(color);
     const n = g.attributes.position.count;
+    if (bucket === 'glass') g.setAttribute('kind', new THREE.BufferAttribute(new Float32Array(n).fill(this.room || 0), 1));
     const col = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) { col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
     g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'color', bucket === 'glass' ? 'uv' : ''].includes(k)) g.deleteAttribute(k);
+    for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'color', bucket === 'glass' ? 'uv' : '', 'kind'].includes(k)) g.deleteAttribute(k);
     this.parts[bucket].push(g);
     return this;
   }
