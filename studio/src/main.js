@@ -3,7 +3,7 @@ import { buildScene, VIEWS, TIMES, land, RAIL, railZ } from './scene.js';
 import { Painter } from './paint.js';
 
 const $ = (id) => document.getElementById(id);
-const st = { style: 'film', view: 0, time: 'Day', yaw: 0, pitch: 0, fov: 40, h: 800, frozen: false };
+const st = { style: 'film', view: 0, time: 'Day', yaw: 0, pitch: 0, fov: 40, h: 1500, frozen: false };
 let world, painter, renderer, cam;
 
 function boot() {
@@ -14,8 +14,8 @@ function boot() {
   addEventListener('resize', resize); resize(); controls(); set({ view: 0 }); $('wait').remove();
 }
 function set(o) {
-  Object.assign(st, o); if ('view' in o) { const v = VIEWS[st.view]; st.yaw = st.pitch = 0; st.fov = v.fov; world.place(v.train); }
-  world.light(st.time, new THREE.Vector3(VIEWS[st.view].look[0], 5, VIEWS[st.view].look[2] + 6)); $('view').value = st.view; $('time').value = st.time; aim();
+  Object.assign(st, o); if ('view' in o) { const v = VIEWS[st.view]; st.yaw = st.pitch = 0; st.fov = v.fov; world.place(v.train); world.stand(v); }
+  world.light(st.time, new THREE.Vector3().fromArray(VIEWS[st.view].at).lerp(new THREE.Vector3(...VIEWS[st.view].look), 0.6).setY(6)); $('view').value = st.view; $('time').value = st.time; aim();
 }
 function resize() { renderer.setPixelRatio(1); size(); }
 function size() { const a = innerWidth / innerHeight, h = Math.round(Math.min(st.h, innerHeight * devicePixelRatio)); renderer.setSize(Math.round(h * a), h, false); cam.aspect = a; cam.updateProjectionMatrix(); }
@@ -24,9 +24,9 @@ function aim() {
   const v = VIEWS[st.view]; eye.set(v.at[0], Math.max(land(v.at[0], v.at[2]), 0) + v.up, v.at[2]); dir.set(...v.look).sub(eye).normalize(); const yaw = Math.atan2(dir.x, dir.z) + st.yaw, p = Math.max(-1.2, Math.min(1.2, Math.asin(dir.y) + st.pitch));
   cam.position.copy(eye); cam.lookAt(eye.x + Math.sin(yaw) * Math.cos(p), eye.y + Math.sin(p), eye.z + Math.cos(yaw) * Math.cos(p)); cam.fov = st.fov * (cam.aspect < 1 ? 1.25 : 1); cam.updateProjectionMatrix();
 }
-const paint = (o = {}) => { const { width: w, height: h } = renderer.domElement; painter.render(world.scene, cam, st.style, { w, h, dark: st.time === 'Night' ? 1 : 0, exposure: { Day: 0.92, 'Golden hour': 1.05, Night: 1.25 }[st.time], focus: [world.engine, world.tail], ...o }); };
+const paint = (o = {}) => { const { width: w, height: h } = renderer.domElement; painter.render(world.scene, cam, st.style, { w, h, dark: st.time === 'Night' ? 1 : 0, exposure: { Day: 0.92, 'Golden hour': 1.05, Night: 1.25 }[st.time], ...o }); };
 function shoot() {
-  st.frozen = true; const live = st.h, a = innerWidth / innerHeight, h = Math.round(Math.min(1280, 1900 / a)); renderer.setSize(Math.round(h * a), h, false); paint(); const url = renderer.domElement.toDataURL('image/jpeg', 0.93); st.h = live; size(); $('card').querySelector('img').src = url; $('card').querySelector('figcaption').textContent = `${VIEWS[st.view].name}, ${st.time.toLowerCase()}`; $('card').className = 'on';
+  st.frozen = true; const live = st.h, a = innerWidth / innerHeight, h = Math.round(Math.min(1600, 2400 / a)); renderer.setSize(Math.round(h * a), h, false); paint(); const url = renderer.domElement.toDataURL('image/jpeg', 0.93); st.h = live; size(); $('card').querySelector('img').src = url; $('card').querySelector('figcaption').textContent = `${VIEWS[st.view].name}, ${st.time.toLowerCase()}`; $('card').className = 'on';
 }
 function controls() {
   const c = renderer.domElement, P = new Map(); let gap = 0;
@@ -40,7 +40,7 @@ let last = performance.now(), slow = 0, T = 0;
 function frame(now) {
   requestAnimationFrame(frame); const dt = (now - last) / 1000; last = now; if (st.frozen || document.hidden) return;
   // keep it smooth: paint on a smaller canvas if the device falls behind
-  slow = dt > 0.045 ? slow + 1 : Math.max(0, slow - 0.5); if (slow > 25 && st.h > 520) { st.h = Math.round(st.h * 0.85); slow = 0; size(); }
+  slow = dt > 0.045 ? slow + 1 : Math.max(0, slow - 0.5); if (slow > 25 && st.h > 760) { st.h = Math.round(st.h * 0.85); slow = 0; size(); }
   T += Math.min(dt, 0.05); world.update(Math.min(dt, 0.05), T); aim(); paint();
 }
 setTimeout(() => { try { boot(); if (!location.hash.includes('still')) requestAnimationFrame(frame); globalThis.lab = { st, set, world, paint, aim, cam, painter, renderer, size, resize }; } catch (e) { console.error(e); ($('wait') || document.body).textContent = 'This device could not start the 3D painter: ' + e.message; } }, 30);
