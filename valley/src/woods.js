@@ -1,16 +1,17 @@
 import { X0, Z0, W, D, NX, NZ, DX, DZ, hAt, slope, open, field, dWater, dRail, dPath, dHome } from './land.js';
 import { HOMES } from './village.js';
+import { BUSHES, inTea } from './tea.js';
 import { dice, noise, ss, clamp } from './util.js';
 // Where every tree stands. Only numbers here; trees.js draws them.
-export const KINDS = ['spruce', 'larch', 'pine', 'birch', 'oak', 'beech', 'willow', 'poplar', 'maple', 'rowan', 'cherry', 'apple', 'hazel'];
-const SIZE = { spruce: [3.4, 6.4], larch: [3.6, 6], pine: [3.6, 5.6], birch: [3, 4.8], oak: [3.6, 5.4], beech: [3.6, 5.6], willow: [3, 4.4], poplar: [4.6, 6.8], maple: [3, 4.6], rowan: [2.2, 3.2], cherry: [2.2, 3.4], apple: [1.8, 2.5], hazel: [0.7, 1.4] };
-const WIDTH = { spruce: 0.25, larch: 0.24, pine: 0.28, birch: 0.24, oak: 0.44, beech: 0.36, willow: 0.44, poplar: 0.11, maple: 0.36, rowan: 0.33, cherry: 0.44, apple: 0.46, hazel: 0.6 };
+export const KINDS = ['spruce', 'larch', 'pine', 'birch', 'oak', 'beech', 'willow', 'poplar', 'maple', 'rowan', 'cherry', 'apple', 'hazel', 'tea'];
+const SIZE = { spruce: [3.4, 6.4], larch: [3.6, 6], pine: [3.6, 5.6], birch: [3, 4.8], oak: [3.6, 5.4], beech: [3.6, 5.6], willow: [3, 4.4], poplar: [4.6, 6.8], maple: [3, 4.6], rowan: [2.2, 3.2], cherry: [2.2, 3.4], apple: [1.8, 2.5], hazel: [0.7, 1.4], tea: [0.5, 0.6] };
+const WIDTH = { spruce: 0.25, larch: 0.24, pine: 0.28, birch: 0.24, oak: 0.44, beech: 0.36, willow: 0.44, poplar: 0.11, maple: 0.36, rowan: 0.33, cherry: 0.44, apple: 0.46, hazel: 0.6, tea: 0.75 };
 export const TREES = KINDS.map(() => []), all = [];
 const { rnd, rr, pick } = dice(97), CELL = 5, near = new Map();
 export function plant(kind, x, z, h = rr(...SIZE[kind]), force) {
   const r = h * WIDTH[kind], gi = Math.floor(x / CELL), gj = Math.floor(z / CELL);
-  if (!force && (!open(x, z, 0.3) || field(dRail, x, z) < Math.min(7.6, 3.2 + r) || field(dHome, x, z) < r * 0.75 + 0.3 || field(dPath, x, z) < 0.8)) return false;
-  for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) for (const t of near.get((gi + i) * 999 + gj + j) || []) if (Math.hypot(t.x - x, t.z - z) < (t.r + r) * (kind === 'spruce' || kind === 'larch' ? 0.72 : 0.86)) return false;
+  if (!force && (inTea(x, z) || !open(x, z, 0.3) || field(dRail, x, z) < Math.min(7.6, 3.2 + r) || field(dHome, x, z) < r * 0.75 + 0.3 || field(dPath, x, z) < 0.8)) return false;
+  if (!force) for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) for (const t of near.get((gi + i) * 999 + gj + j) || []) if (Math.hypot(t.x - x, t.z - z) < (t.r + r) * (kind === 'spruce' || kind === 'larch' ? 0.72 : 0.86)) return false;
   const t = { kind, x, z, y: hAt(x, z), h, r, ry: rnd() * 6.3, v: rnd() < 0.5 ? 0 : 1, shade: rr(0.88, 1.1) }; TREES[KINDS.indexOf(kind)].push(t); all.push(t); const q = gi * 999 + gj; near.has(q) ? near.get(q).push(t) : near.set(q, [t]); return true;
 }
 // tall trees leave homes in the sun, and never hide the chapel
@@ -27,6 +28,7 @@ function native(x, z) {
   if (want < 0.1) return pick(['oak', 'beech', 'birch', 'rowan', 'maple', 'cherry']);
   return mixw > 0.62 ? pick(['spruce', 'spruce', 'pine', 'larch', 'birch']) : mixw > 0.44 ? pick(['beech', 'beech', 'oak', 'maple', 'birch', 'hazel']) : pick(['birch', 'birch', 'rowan', 'oak', 'beech', 'hazel', 'maple']);
 }
+for (const [x, z, h] of BUSHES) plant('tea', x, z, h, true);
 // orchards and avenues that somebody planted
 export const ORCHARDS = [[-58, 47, 4, 3, 'apple'], [-91, 45, 3, 3, 'cherry'], [48, 52, 3, 3, 'cherry']];
 for (const [x, z, a, b, k] of ORCHARDS) for (let i = 0; i < a; i++) for (let j = 0; j < b; j++) plant(k, x + (i - (a - 1) / 2) * 3.1 + rr(-0.25, 0.25), z + (j - (b - 1) / 2) * 3.1 + rr(-0.25, 0.25));
