@@ -14,6 +14,7 @@ Start here, then open the plan you need.
 | [LANTERNFALL.md](LANTERNFALL.md) | The gorge town of lanterns, still to be built | Planned, not started |
 | [TRAINS.md](TRAINS.md) | The five trains, outside | Finished |
 | [INTERIORS.md](INTERIORS.md) | The five trains, inside | Finished |
+| [CARRIAGES.md](CARRIAGES.md) | A room in every carriage, and walking through the train | Planned, not started |
 | [VALLEY.md](VALLEY.md) | The first valley, and the look of everything | Finished |
 | [references/](../references/README.md) | Photographs of real things to draw from, with their licences | Track, wildlife, interiors, trains |
 
@@ -26,14 +27,15 @@ pull request is merged to `main`.
 2. **Mouse and keyboard** (Desktop 1)
 3. **The track, close up** (Track 1 to 3)
 4. **One railway across the island** (Railway 1 to 6)
-5. **A large screen, and quality for strong computers** (Desktop 2 and 3)
-6. **One animal, modelled** (Code 5), then **Wildlife, close up** (Photographer 4)
-7. **The camera** (Photographer 5)
-8. **Homes and lanes, close up** (Photographer 6)
-9. **Lanternfall** (Lanternfall 1 to 4)
-10. **Highcrown** (Island 9)
-11. **Round the island** (Island 12)
-12. **Every main browser** (Desktop 4) and **Opening day** (Island 13), which also finishes Photographer 7
+5. **A room in every carriage** (Carriages 1 to 7)
+6. **A large screen, and quality for strong computers** (Desktop 2 and 3)
+7. **One animal, modelled** (Code 5), then **Wildlife, close up** (Photographer 4)
+8. **The camera** (Photographer 5)
+9. **Homes and lanes, close up** (Photographer 6)
+10. **Lanternfall** (Lanternfall 1 to 4)
+11. **Highcrown** (Island 9)
+12. **Round the island** (Island 12)
+13. **Every main browser** (Desktop 4) and **Opening day** (Island 13), which also finishes Photographer 7
 
 The rest of the move to TypeScript, and splitting large files (Code 3 and 4), happens
 along the way: a file is moved or split just before it gets real work.
@@ -67,6 +69,7 @@ These come from the owner's own words. Do not undo one without asking.
 | Four or five trains, each unlike the others | Better to improve one than add another |
 | Every city, town, village and station is its own | Nothing reused in new colours |
 | Details come from pictures of real things | Look first, then draw |
+| Every carriage has its own room, not just one on each train | You can turn into any of them, and should find something there |
 | Views go indoors in a tunnel, with soft strip lighting | There is nothing to see outside |
 | The old pixel game is gone | Only in the git history now |
 
