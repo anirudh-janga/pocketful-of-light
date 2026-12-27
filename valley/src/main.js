@@ -12,28 +12,50 @@ import * as woods from './woods.js';
 import * as track from './track.js';
 import { DAYLIGHT } from './sky.js';
 import { light } from './light.js';
+import { FRAMES, framed, expose, toBlob, small } from './photo.js';
+import { sees, describe, where } from './seeing.js';
+import { Album, store } from './album.js';
 import { Rider, WAYS } from './camera.js';
 const $ = (id) => document.getElementById(id), still = location.hash.includes('still');
-const st = { h: 1500, train: 0 };
-let world, painter, renderer, cam, rider;
+const st = { h: 1500, train: 0, soft: 0, frame: 'full', held: false, away: false };
+let album, world, painter, renderer, cam, rider;
 const at = new THREE.Vector3(), way = new THREE.Vector3();
 function boot() {
   renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' }); renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.setPixelRatio(1); document.body.prepend(renderer.domElement);
-  cam = new THREE.PerspectiveCamera(46, 1.5, 0.12, 1600); world = buildWorld(renderer); rider = new Rider(cam); rider.block = (x, z, y = 0) => village.HOMES.some((h) => Math.hypot(h.x - x, h.z - z) < h.r + 0.8 && y < h.y + 3.6); rider.cut = () => blink(); world.trains.skip(9); painter = new Painter(renderer); addEventListener('resize', size); size(); controls(); bar(); world.hour = 7.2; sun(true); $('wait').remove(); document.body.classList.add('ready');
+  cam = new THREE.PerspectiveCamera(46, 1.5, 0.12, 1600); world = buildWorld(renderer); rider = new Rider(cam); rider.block = (x, z, y = 0) => village.HOMES.some((h) => Math.hypot(h.x - x, h.z - z) < h.r + 0.8 && y < h.y + 3.6); rider.cut = () => blink(); world.trains.skip(9); painter = new Painter(renderer); addEventListener('resize', size); size(); controls(); bar(); world.hour = 7.2; sun(true); album = new Album((o) => { st.away = o; }); album.start(); dials(); $('wait').remove(); document.body.classList.add('ready');
 }
-function size() { const a = innerWidth / innerHeight, h = Math.round(Math.min(st.h, innerHeight * devicePixelRatio)); renderer.setSize(Math.round(h * a), h, false); cam.aspect = a; }
+function size() { const a = innerWidth / innerHeight, h = Math.round(Math.min(st.h, innerHeight * devicePixelRatio)); renderer.setSize(Math.round(h * a), h, false); cam.aspect = a; if (album) mask(); }
 const ride = () => world.trains.list[st.train];
 function look(p, q) { cam.position.copy(p); cam.lookAt(q); cam.fov = rider.fov; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); }
 function aim(dt = 0) { rider.update(ride(), dt); }
-function paint() { const d = rider.way.dist ? Math.min(30, rider.dist) : 12; world.view(cam, at.copy(cam.position).addScaledVector(cam.getWorldDirection(way), Math.max(10, d))); const { width: w, height: h } = renderer.domElement; painter.render(world.scene, cam, 'film', { w, h, exposure: 0.92, dark: Math.min(1, DAYLIGHT.lamp / 2.2) }); }
-function follow(i) { st.train = (i + world.trains.list.length) % world.trains.list.length; rider.go(rider.way.id); bar(); blink(); }
-function choose(id) { rider.go(id); bar(); blink(); }
+function paint() { const d = rider.way.dist ? Math.min(30, rider.dist) : 12; world.view(cam, at.copy(cam.position).addScaledVector(cam.getWorldDirection(way), Math.max(10, d))); const { width: w, height: h } = renderer.domElement; painter.render(world.scene, cam, 'film', { w, h, ...finish() }); }
+const finish = () => ({ exposure: 0.92, dark: Math.min(1, DAYLIGHT.lamp / 2.2), soft: st.soft * 0.02, focus: st.soft ? subject() : 10, focusAt: at });
+// focus on whatever matters most near the middle of the frame
+const pt = new THREE.Vector3(); function subject() { let best = 0, d = 30; const look = (p, up, w) => { pt.copy(p); pt.y += up; const D = pt.distanceTo(cam.position); pt.project(cam); if (pt.z > 1 || Math.abs(pt.x) > 0.8 || Math.abs(pt.y) > 0.8) return; const s = (w / (2 + D)) * (1.1 - Math.hypot(pt.x, pt.y)); if (s > best) { best = s; d = D; } }; for (const t of world.trains.list) for (const c of t.cars) if (c.group.visible) look(c.group.position, 0.7, 1.6); for (const a of world.fauna.list) if (a.o.visible && a.kind !== 'firefly' && a.kind !== 'butterfly') look(a.o.position, 0.2, 0.9); return d; }
+let busy = false; async function snap() {
+  if (busy) return; busy = true; try {
+    const frame = FRAMES.find((f) => f.id === st.frame), c = framed(cam, frame.a), seen = sees(c, world), told = describe(seen, c, world.hour); at.copy(cam.position).addScaledVector(cam.getWorldDirection(way), 12);
+    const can = expose(c, world, painter, renderer, finish()), thumb = await toBlob(small(can), 0.85), blob = await toBlob(can), p = { id: Date.now(), ...told, hour: world.hour, seen: seen.map(({ type, id, n, size }) => ({ type, id, n, size })), w: can.width, h: can.height, blob, thumb };
+    flash(); const kept = await album.add(p); shown2(p, kept); return p;
+  } catch (e) { console.error(e); say('That picture did not work. Try once more.'); } finally { busy = false; }
+}
+const flash = () => { const f = $('flash'); f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); };
+let gone = 0; function say(text) { $('shot').hidden = false; $('shotImg').hidden = true; $('shotText').textContent = text; clearTimeout(gone); gone = setTimeout(() => ($('shot').hidden = true), 4200); }
+function shown2(p, kept) { say(kept ? `${p.title}. ${where(p)}.` : 'There was no room to keep this picture. Save it from the album before you leave.'); const i = $('shotImg'); URL.revokeObjectURL(i.src); i.src = URL.createObjectURL(p.thumb); i.hidden = false; $('shot').onclick = () => { $('shot').hidden = true; album.open(p); }; }
+// the lines of the frame, over the view
+function mask() { const f = FRAMES.find((q) => q.id === st.frame), m = $('frame'), A = innerWidth / innerHeight, w = f.a > A ? innerWidth : innerHeight * f.a; m.hidden = !f.a; m.style.width = w + 'px'; m.style.height = (f.a > A ? innerWidth / f.a : innerHeight) + 'px'; }
+const DIALS = { zoom: ['lens', 1], height: ['rise', 0], tilt: ['lean', 0] };
+function dials() { for (const [id, [k]] of Object.entries(DIALS)) $(id).value = k === 'lens' ? Math.log2(rider.lens) : rider[k]; $('soft').value = st.soft; $('still').setAttribute('aria-pressed', st.held); $('still').textContent = st.held ? 'Let it move' : 'Hold the moment'; $('frames').innerHTML = FRAMES.map((f) => `<button data-f="${f.id}" aria-pressed="${f.id === st.frame}">${f.name}</button>`).join(''); mask(); }
+function camera(on) { document.body.classList.toggle('shooting', on); $('tools').hidden = !on; $('cameraBtn').setAttribute('aria-expanded', on); if (!on) st.held = false; dials(); }
+function follow(i) { st.train = (i + world.trains.list.length) % world.trains.list.length; rider.go(rider.way.id); dials(); bar(); blink(); }
+function choose(id) { rider.go(id); dials(); bar(); blink(); }
 const blink = () => { const c = renderer.domElement; c.classList.remove('cut'); void c.offsetWidth; c.classList.add('cut'); };
 function bar() { $('name').textContent = ride().name; $('ways').innerHTML = WAYS.map((w) => `<button data-way="${w.id}" aria-pressed="${w === rider.way}">${w.name}</button>`).join(''); }
 const clock = (h) => `${Math.floor(h)}:${String(Math.floor((h % 1) * 6) * 10).padStart(2, '0')}`;
 function hourTo(h) { world.hour = h; sun(true); }
 let shown = ''; function sun(force) { const t = clock(world.hour); if (t === shown && !force) return; shown = t; $('hour').textContent = t; $('sun').value = world.hour; $('hold').textContent = world.passing ? 'Hold this light' : 'Let time pass'; $('hold').setAttribute('aria-pressed', !world.passing); }
 function controls() {
+  $('shutter').onclick = snap; $('cameraBtn').onclick = () => camera($('tools').hidden); $('done').onclick = () => camera(false); $('still').onclick = () => { st.held = !st.held; dials(); }; $('frames').onclick = (e) => { const f = e.target.dataset.f; if (f) { st.frame = f; dials(); } }; $('zoom').oninput = (e) => (rider.lens = 2 ** +e.target.value); $('height').oninput = (e) => (rider.rise = +e.target.value); $('tilt').oninput = (e) => (rider.lean = +e.target.value); $('soft').oninput = (e) => (st.soft = +e.target.value); $('level').onclick = () => { rider.lens = 1; rider.rise = rider.lean = st.soft = 0; dials(); }; addEventListener('keydown', (e) => { if (e.key === ' ' && !st.away && !/BUTTON|INPUT|A/.test(e.target.tagName)) { e.preventDefault(); snap(); } });
   $('hour').onclick = () => { const o = $('light').hidden; $('light').hidden = !o; $('hour').setAttribute('aria-expanded', o); }; $('sun').oninput = (e) => hourTo(+e.target.value); $('hold').onclick = () => { world.passing = !world.passing; sun(true); }; $('times').onclick = (e) => { const h = e.target.dataset.h; if (h) { hourTo(+h); blink(); } };
   $('prev').onclick = () => follow(st.train - 1); $('next').onclick = () => follow(st.train + 1); $('ways').onclick = (e) => { const w = e.target.dataset.way; if (w) choose(w); };
   const c = renderer.domElement, P = new Map(); let gap = 0;
@@ -43,9 +65,9 @@ function controls() {
 }
 let last = performance.now(), slow = 0;
 function frame(now) {
-  requestAnimationFrame(frame); const real = (now - last) / 1000, dt = Math.min(0.05, real); last = now; if (document.hidden) return;
+  requestAnimationFrame(frame); const real = (now - last) / 1000, dt = Math.min(0.05, real); last = now; if (document.hidden || st.away || busy) return;
   // keep it smooth: a slightly smaller canvas, then less grass, if the device falls behind
   slow = real > 0.045 ? slow + 1 : Math.max(0, slow - 0.5); if (slow > 25 && (world.meadow.density > 0.4 || st.h > 760)) { if (st.h <= 1100 && world.meadow.density > 0.4) { world.meadow.thin(world.meadow.density * 0.7); world.lazy = 2; world.mirror.H = 384; } else st.h = Math.round(st.h * 0.85); slow = 0; size(); }
-  world.update(dt); sun(); aim(dt); paint();
+  if (!st.held) world.update(dt); sun(); aim(st.held ? 0 : dt); paint();
 }
-setTimeout(() => { try { boot(); if (!still) requestAnimationFrame(frame); globalThis.lab = { haunts, KIND, light, land, boats, tea, village, blooms, woods, track, st, world, rider, follow, choose, paint, aim, look, cam, renderer, painter, WAYS }; } catch (e) { console.error(e); ($('wait') || document.body).textContent = 'This device could not open the valley: ' + e.message; } }, 30);
+setTimeout(() => { try { boot(); if (!still) requestAnimationFrame(frame); globalThis.lab = { snap, album, store, sees, framed, describe, camera, dials, haunts, KIND, light, land, boats, tea, village, blooms, woods, track, st, world, rider, follow, choose, paint, aim, look, cam, renderer, painter, WAYS }; } catch (e) { console.error(e); ($('wait') || document.body).textContent = 'This device could not open the valley: ' + e.message; } }, 30);
