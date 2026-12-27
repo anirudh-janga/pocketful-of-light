@@ -1,5 +1,5 @@
 // Rides the finished valley in a real browser and measures the acceptance
-// criteria in VALLEY.md. Run after `npm run build`. Needs Playwright.
+// criteria in the plans folder. Run after `npm run build`. Needs Playwright.
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '../dist'), TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mp3': 'audio/mpeg' };
 const CHECKS = [

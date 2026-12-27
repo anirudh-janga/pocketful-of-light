@@ -1,5 +1,7 @@
 # Inside the trains
 
+*Finished. All plans: [README.md](README.md). Walking about in these rooms is story 2 of [PHOTOGRAPHER.md](PHOTOGRAPHER.md).*
+
 You can sit inside every train. When it runs into a tunnel you are taken
 indoors by yourself, and back out again on the other side.
 

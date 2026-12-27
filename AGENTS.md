@@ -1,12 +1,16 @@
 # Working on Inkwell Railways
 
 A cozy game: you are a photographer on a hand-drawn island. Ride the trains,
-get down, walk about, and take pictures. It is
+get down, walk about, row out on the water, and take pictures. It is
 played mostly on an iPad, in Safari. This file is for whoever works on it next.
+
+**Read first:** [plans/README.md](plans/README.md) says what is finished, what
+comes next and what the owner has decided. The direction now is
+[plans/PHOTOGRAPHER.md](plans/PHOTOGRAPHER.md).
 
 ## The game, in rules that do not change
 
-- First person, with a camera: ride any train, get down, walk anywhere dry, take pictures (PHOTOGRAPHER.md). The views that follow a train from outside stay too. No timers, scores or failing. You never see your own body.
+- First person, with a camera: ride any train or boat, get down at any station, walk anywhere dry, take pictures. The views that follow a train or a boat from outside stay too. No timers, scores or failing. You never see your own body.
 - **Never any people**, not even far away. Life is shown by animals, washing, smoke and lit windows.
 - The look is a hand-drawn 1970s Alpine animation: clear colour, fine pencil outlines, detail you can lean in to. Not brush strokes, not photographs. The island map is the one thing drawn in 8-bit style. Never name or copy a studio, film or character.
 - Grass and cozy homes matter most.
@@ -14,6 +18,18 @@ played mostly on an iPad, in Safari. This file is for whoever works on it next.
 - Every place has its own buildings, station, colours, landmark and animal. Nothing is reused with a new coat of paint.
 - Sound is the world outside: real recordings of water, wind and birds. No horns, tones or generated effects. The train is quieter than the nature round it.
 - Nothing changes suddenly in view: trees, light and places blend.
+
+## What we are building towards
+
+A world that rewards coming close. When choosing between two pieces of work, or
+two ways to do one, prefer the one that gives a better picture.
+
+- **Everything is seen from arm's length.** The player can walk to any wall, tree, boat or animal. There is no back that nobody sees. Look at new things from half a metre as well as from the train.
+- **The world answers gently.** Grass leans, flowers sway, animals look up. Nothing snaps, startles or punishes.
+- **Every place works in all four ways:** ridden, walked, rowed (if it has water) and looked at from outside.
+- **Trains go somewhere.** Each place has a ring of track today. That is to become one network with a route for each train ([plans/RAILWAY.md](plans/RAILWAY.md)). Do not add anything new that depends on the ring.
+- **Offer, do not instruct.** When something can be done, a button appears saying what. No tutorials, markers or lists of chores.
+- **Photographs first, then drawing.** Before making an animal, building, boat or tool, look at pictures of real ones and write down the details that make it itself.
 
 ## Where things are
 
@@ -26,11 +42,15 @@ valley/src/isles/here.js          which place this page shows
 valley/src/land.js, track.js, village.js, woods.js, haunts.js   turn a place into numbers
 valley/src/ground.js, water.js, trees.js, homes.js, fauna.js…   draw those numbers
 valley/src/trains/, rooms/        the five trains and their interiors
-valley/src/walk.js, gangway.js     where you can walk, as numbers; feet.js is getting on and off
-valley/src/moorings.js, voyage.js where you can row, and time on the water
+valley/src/walk.js, gangway.js    where you can walk, as numbers (piers.js draws the plank walks)
+valley/src/feet.js                the thumb stick, and the buttons that offer what you can do
+valley/src/floorplan.js, inside.js  walking about in a train's room
+valley/src/moorings.js, voyage.js where you can row, and time on the water (rowing.js draws the boats)
 valley/src/world.js               puts it together; camera.js, photo.js, journal.js, map.js are the player's side
 valley/test/                      checks that need no browser
 valley/check.cjs                  checks in a real browser
+plans/                            every plan, its stories, and what is ticked
+plans/drafts/                     untested beginnings. Nothing in the game uses them
 ```
 
 Dependencies point one way: **lib → places → layout → drawing → world → main**.
@@ -47,14 +67,16 @@ something from the engine is handed it as an argument.
 
 ## Adding or changing a place
 
-1. Write down in `ISLAND.md` what makes it unlike the others.
+1. Write down in `plans/ISLAND.md` what makes it unlike the others.
 2. Look up the real thing, and note sizes and sources in `valley/test/standards.mjs`.
 3. Make `valley/src/isles/<id>/`, list it in `isles/here.js`, and set `open: true` in `places.js`. Copy the shape of the newest place.
 4. `npm test <id>` until it passes, then look at it: day, sunset and night, from the train and from above.
 
 It must have a tunnel (journeys arrive by it), at least five buildings of its
 own besides the station, a `landmark` seen from the line, an animal, and two
-`moments` for the journal.
+`moments` for the journal. On foot, every door and viewpoint must be reachable
+from the platform; if the station stands over water or air, give it `walks`.
+Rowing boats find their own moorings on any open water.
 
 If you change the engine, `node valley/test/fingerprint.mjs` prints a code for
 every part of Edelbrook. Compare before and after; it should only change on purpose.
@@ -71,9 +93,10 @@ every part of Edelbrook. Compare before and after; it should only change on purp
 - Test against the **real world**, not only against the code: gradients, curves, heights and widths come from cited sources. One unit is about 3 metres. Record a source beside any figure you add.
 - A bug gets a check that fails first, then the fix.
 - `valley/test/reach.mjs` walks out from every station by the same rules as the player. Every door and viewpoint must be reachable.
+- `valley/test/place.mjs` also walks to every rowing boat and rows it about for minutes, which must never touch land.
 - `valley/test/shores.mjs` looks for water in the wrong place: land in a lake, streams shut off or buried, lakes that spill, boats over land. If somebody spots another oddity, teach it there.
 - Never weaken or skip a check to get it to pass.
-- **Look at pictures.** Checks do not see ugliness. Judge by day and by night, at iPad and phone size.
+- **Look at pictures.** Checks do not see ugliness. Judge by day and by night, at iPad and phone size, from the train and from close by on foot.
 - Say plainly what was not checked. Sound by ear and speed on a real iPad cannot be checked here.
 
 ## iPad
@@ -87,12 +110,15 @@ every part of Edelbrook. Compare before and after; it should only change on purp
 
 Use only public domain, CC0 or clearly licensed material, and credit it in
 `valley/public/`. Photographs are for reference: study the shapes, then draw
-them. Respect a site's robots.txt and rate limits. Never send anything about
+them. Respect a site's robots.txt and rate limits; if it refuses, use another
+source rather than a way round. iNaturalist's public API has CC0 photographs of
+animals and plants. Never send anything about
 the owner to another site.
 
 ## Pull requests
 
-- One story, one pull request, from a branch. The story and its acceptance criteria are in `PHOTOGRAPHER.md`, `VALLEY.md`, `TRAINS.md` or `ISLAND.md`; tick it in the same pull request.
+- One story, one pull request, from a branch. The story and its acceptance criteria are in `plans/`. In the same pull request, tick it there, update the table in `plans/README.md`, and change `README.md` if the player can do something new.
+- A new idea starts as a story in a plan, with criteria that can be checked, before any code.
 - Merge only when `npm test`, `npm run build` and `npm run check` all pass. Merging to `main` publishes the site.
 - Write for a reader who is not a programmer: short, plain, what changed for the player first.
 
