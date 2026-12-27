@@ -6,6 +6,7 @@ Start here, then open the plan you need.
 | Plan | What it covers | Where it stands |
 |---|---|---|
 | [PHOTOGRAPHER.md](PHOTOGRAPHER.md) | **The current direction.** You, on foot, with a camera | 3 of 7 stories built |
+| [ENGINE.md](ENGINE.md) | **How details are made.** Procedural generation, finer as you come closer, blended without a jump | Planned, not started |
 | [RAILWAY.md](RAILWAY.md) | One network: trains that travel between towns instead of circling in each | Planned, not started |
 | [DESKTOP.md](DESKTOP.md) | Desktop first: mouse and keys, large screens, quality | Planned, not started |
 | [CODE.md](CODE.md) | Readable code, TypeScript, smaller files, a trial of modelled animals | Planned, not started |
@@ -26,19 +27,20 @@ pull request is merged to `main`.
 ## What comes next, in order
 
 1. **Readable lines, then TypeScript set up** (Code 1 and 2)
-2. **One animal, modelled** (Code 5), then **small things, worth a close look** (Details 1 to 7)
-3. **Mouse and keyboard** (Desktop 1)
-4. **The track, close up** (Track 1 to 3)
-5. **One railway across the island** (Railway 1 to 6)
-6. **A room in every carriage** (Carriages 1 to 7)
-7. **A large screen, and quality for strong computers** (Desktop 2 and 3)
-8. **Wildlife, close up** (Photographer 4)
-9. **The camera** (Photographer 5)
-10. **Homes and lanes, close up** (Photographer 6)
-11. **Lanternfall** (Lanternfall 1 to 4)
-12. **Highcrown** (Island 9)
-13. **Round the island** (Island 12)
-14. **Every main browser** (Desktop 4) and **Opening day** (Island 13), which also finishes Photographer 7
+2. **The detail engine** and one farmhouse (Engine 1 to 3), then the fox (Engine 4)
+3. **Small things, worth a close look** (Details 1 to 7), made as recipes. The rest of Engine 5 to 7 goes along with whatever is being drawn
+4. **Mouse and keyboard** (Desktop 1)
+5. **The track, close up** (Track 1 to 3)
+6. **One railway across the island** (Railway 1 to 6)
+7. **A room in every carriage** (Carriages 1 to 7)
+8. **A large screen, and quality for strong computers** (Desktop 2 and 3, Engine 8)
+9. **Wildlife, close up** (Photographer 4)
+10. **The camera** (Photographer 5)
+11. **Homes and lanes, close up** (Photographer 6)
+12. **Lanternfall** (Lanternfall 1 to 4)
+13. **Highcrown** (Island 9)
+14. **Round the island** (Island 12)
+15. **Every main browser** (Desktop 4) and **Opening day** (Island 13), which also finishes Photographer 7
 
 The rest of the move to TypeScript, and splitting large files (Code 3 and 4), happens
 along the way: a file is moved or split just before it gets real work.
@@ -56,6 +58,7 @@ These come from the owner's own words. Do not undo one without asking.
 | It is an open world: a photographer explores the island and takes pictures from all kinds of places | The heart of the game |
 | The island and its towns are fictional, but based in reality | Everything in it is inspired by real things |
 | It is a work in progress and says so at the top of the README | It will go on being improved |
+| Details come from procedural generation. Rough far away, finer as the frame gets closer, blended so the player never notices | Real detail at arm's length, without a stutter |
 | You are a photographer in first person. Get down at any station, ride any train or boat, walk anywhere on the island | The point of the game is to enjoy the ride and take pictures |
 | Trains travel between towns on different routes, and you take a particular train to reach a town | Today every place has the same loop, with all five trains on it |
 | The track needs depth, drawn from pictures of real track | You stand beside it now |

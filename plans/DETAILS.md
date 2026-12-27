@@ -53,7 +53,7 @@ still. What is missing is the wheel itself, seen turning through an opening.
   - Grazing animals take a few slow steps now and then, and step round when they turn.
   - Standing still is alive too: breathing, an ear or tail flick, weight moved from one leg to another.
   - Starting, stopping and turning are smooth. A quicker animal takes quicker or longer steps.
-  - The way of walking is kept apart from the animal's shape, so that it still works if the modelled fox (Code 5) is chosen.
+  - The way of walking is kept apart from the animal's shape, so that it works at every level of detail.
   - *Checks:* a foot on the ground does not slide more than 2 cm in the size of the world; no foot sinks into a slope or hangs over it; nobody leaves their meadow, or walks into water, a wall or the line. In the catalogue, `Walk` and standing look different for every animal that has both.
 - [ ] **2. Wings.** *I want a butterfly to fill the frame.*
   - Butterflies are drawn after real kinds that live in Alpine meadows, at least four, told apart by shape and markings. Feelers, a furry body, a paler underside to the wings. They settle on a flower and slowly open and close.
@@ -108,7 +108,7 @@ Sizes, wing spans and steps are looked up and recorded in `valley/test/standards
 
 ## Order
 
-1. **The modelled fox** (Code 5), because it decides how all animals are made.
+1. **The detail engine** first ([ENGINE.md](ENGINE.md), stories 1 to 4), because it decides how everything here is made.
 2. **Story 1**, then **2**. Moving animals are what you will photograph most.
 3. **Story 4**, then **5**. Every town has them.
 4. **Story 6**, then **3**.

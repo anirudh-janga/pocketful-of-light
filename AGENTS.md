@@ -49,6 +49,18 @@ two ways to do one, prefer the one that gives a better picture.
 - **Give the real thing's details, in our style.** It is a drawing, not a photograph. Leave out what does not help the picture.
 - **Names are made up** too, and should sound like the place.
 
+## The closer you look, the more there is
+
+Details are made by procedural generation, and grow as the frame gets closer. The whole
+design is in [plans/ENGINE.md](plans/ENGINE.md). It is not built yet; new work should already fit it.
+
+- **A recipe, not a model.** A seed, some choices and a level of detail make the shape. The same three always make the same thing.
+- **Real rules, small real faults.** Bricks, tiles, leaves and fur follow how real ones are laid or grow. Randomness only varies what varies in life.
+- **Finer adds, never replaces.** Place, size and colour stay the same from level to level. Each part has its own dice, so adding one never moves another.
+- **How large it looks on the screen decides**, zoom included. Never the direction you look in.
+- **The engine blends, not the object.** Fade, grow in or slide. Melting is for leaves only. Blends follow movement, not a clock: stand still and nothing changes.
+- **Never a stutter.** Make shapes ahead of time and in small helpings. No object is built in one go while the player waits.
+
 ## Where things are
 
 ```
@@ -138,7 +150,7 @@ second and must keep working. See [plans/DESKTOP.md](plans/DESKTOP.md).
 - One place is drawn at a time, in a frame that is thrown away on leaving, so its memory comes back.
 - Merge small shapes (`Solid`), use instances for grass, flowers and trees, and split by tiles so what is out of view costs nothing.
 - `main.js` lowers quality step by step if frames are slow. Pictures always get full quality.
-- Detail may depend on how far away a thing is, never on which way you look or how the ground is divided up. When a thing is drawn more simply far off, it must keep its place, shape and colour, and change a little at a time.
+- Detail may depend on how large a thing looks on the screen, never on which way you look or how the ground is divided up. When a thing is drawn more simply far off, it must keep its place, shape and colour, and change a little at a time.
 - No random grain fixed to the screen, and no pattern finer than a dot of it: both crawl as you move. In ground colours, fade fine marks with `fine()`.
 - Buttons are at least 44 px for touch, and stay clear of rounded corners.
 
