@@ -1,12 +1,22 @@
 # Working on Inkwell Railways
 
-A cozy game: you are a photographer on a hand-drawn island. Ride the trains,
-get down, walk about, row out on the water, and take pictures. It is
-a web game for desktop browsers first, and it works on tablets and phones too. This file is for whoever works on it next.
+An open world game: you are a photographer exploring a hand-drawn island, taking
+pictures from all kinds of places. Walk, ride the trains, row out on the water, go where you like. It is
+cozy, and a work in progress that will go on being improved. It is a web game for desktop browsers first, and it works on tablets and phones too. This file is for whoever works on it next.
 
 **Read first:** [plans/README.md](plans/README.md) says what is finished, what
 comes next and what the owner has decided. The direction now is
 [plans/PHOTOGRAPHER.md](plans/PHOTOGRAPHER.md).
+
+## The direction
+
+1. **An open world.** The player decides where to go and what to photograph. Trains and boats are ways to get about and things to photograph, not the goal. Never fence off, order or unlock places, unless the ground itself is in the way.
+2. **A photographer.** Everything is there to be looked at and photographed, from any side, at any hour. Judge work by the picture it gives.
+3. **Fictional, but based in reality.** The island, its cities, towns and villages are made up. What is in them is inspired by real things: how they are built, how large they are, how they move, where they grow. See "Based in reality" below.
+4. **Never finished.** Prefer making what is there better over adding more. Leave each thing you touch better than you found it, and keep the game playable on `main` at all times.
+
+Today the game shows one place at a time, and you travel between them. The aim is one joined-up
+island ([plans/RAILWAY.md](plans/RAILWAY.md)). Do not add anything that makes that harder.
 
 ## The game, in rules that do not change
 
@@ -29,7 +39,15 @@ two ways to do one, prefer the one that gives a better picture.
 - **Every place works in all four ways:** ridden, walked, rowed (if it has water) and looked at from outside.
 - **Trains go somewhere.** Each place has a ring of track today. That is to become one network with a route for each train ([plans/RAILWAY.md](plans/RAILWAY.md)). Do not add anything new that depends on the ring.
 - **Offer, do not instruct.** When something can be done, a button appears saying what. No tutorials, markers or lists of chores.
-- **Photographs first, then drawing.** Before making an animal, building, boat or tool, look at pictures of real ones and write down the details that make it itself.
+
+## Based in reality
+
+- **Start from real things.** Before drawing an object, animal, building or place, study photographs of real ones, and write down the details that make it itself.
+- **Use real sizes.** One unit is about 3 metres. Look the figure up, record it with its source in `valley/test/standards.mjs`, and let a test compare ours with it.
+- **Be inspired, do not copy.** Mix what you learn from several real examples into something of our own. No real town, brand, company, person or sign, and no exact copy of a protected design.
+- **Keep it believable.** Things belong together: plants that grow at that height, boats that suit that water, roofs that suit that weather. A place may be odd, as long as it could exist.
+- **Give the real thing's details, in our style.** It is a drawing, not a photograph. Leave out what does not help the picture.
+- **Names are made up** too, and should sound like the place.
 
 ## Where things are
 
@@ -151,6 +169,7 @@ the owner to another site.
 - A new idea starts as a story in a plan, with criteria that can be checked, before any code. Plans are words only; no code is kept in `plans/`.
 - Everything ends up on `main`, the default branch. Leave nothing finished sitting on another branch.
 - Merge only when `npm test`, `npm run build` and `npm run check` all pass. Merging to `main` publishes the site.
+- Keep the "work in progress" banner at the top of `README.md` until the owner says to take it down.
 - Write for a reader who is not a programmer: short, plain, what changed for the player first.
 
 Comments and text in the game follow the same voice: plain words, no jargon, no boasting.

@@ -2,7 +2,7 @@
 
 *The current direction. All plans: [README.md](README.md). Places: [ISLAND.md](ISLAND.md). Trains: [TRAINS.md](TRAINS.md).*
 
-You are a photographer on holiday on the island, seeing it through your own
+This is an open world game. You are a photographer on holiday on the island, seeing it through your own
 eyes. Ride any train, sit in it or walk about in it, get down at any station,
 wander through the meadows and along the lanes to anybody's door, take a boat
 out, and photograph whatever you find. When you have seen enough, wait for the
