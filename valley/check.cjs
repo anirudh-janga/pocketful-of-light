@@ -84,6 +84,45 @@ const CHECKS = [
   }],
   ['19 the bridge is laid stone, with contact shadows drawn', () => { const m = []; lab.world.scene.traverse((o) => o.geometry?.attributes.aE && m.push(o)); let stone = 0; for (const o of m) { const a = o.geometry.attributes.aE.array; for (let i = 1; i < a.length; i += 2) if (a[i] === 2) stone++; } return (stone > 5000 && lab.painter.m.ao && !lab.painter.plain) || `${stone} stone points`; }],
   ['20 every train goes indoors in the tunnel and comes out as it was', () => { const T = lab.world.trains, L = lab.track.LOOP, S = L / 1600, [a, b] = lab.track.MOUTHS, home = T.list.map((q) => q.s); const back = (r) => { T.list.forEach((q, k) => { q.s = home[k]; }); T.update(0.001); lab.choose('side'); return r; }; for (let i = 0; i < T.list.length; i++) for (const w of ['side', 'front', 'window', 'sky']) { lab.follow(i); lab.choose(w); const t = T.list[i]; let was = false, n = 0; for (t.s = a * S - 12; t.s < b * S + 45; t.s += 0.4) { T.update(0.0001); lab.aim(0.05); const k = lab.rider.indoors; if (k !== was) { n++; was = k; } const c = lab.inside.now; if (k && (!c || c.id !== t.id || c.v.group.visible)) return back(`${t.name} is not inside its own room`); if (!k && c) return back('still indoors'); if (lab.track.inTunnel(t.s) && !k && w === 'front') return back(`${t.name} outside in the dark`); } if (n !== 2 || lab.rider.way.id !== w) return back(`${t.name}, ${w}: ${n} changes`); T.list[i].s = home[i]; } return back(true); }],
+  ['20 the view never ends up in an empty carriage: turning it into one takes you to its room', () => {
+    const { rider, world } = lab, trains = world.trains, passing = world.passing, V = lab.cam.position.constructor, bad = [];
+    // measured here from what is drawn, not by the game's own rule
+    const emptyCar = () => trains.list.flatMap((t) => t.cars).find((car) => {
+      if (!car.group.visible || !car.spec.window) return false;
+      const p = car.group.worldToLocal(lab.cam.position.clone());
+      return Math.abs(p.x) < car.spec.length / 2 - 0.1 && Math.abs(p.z) < 0.4 && p.y > 0.3 && p.y < 1.4;
+    });
+    world.passing = false;
+    let stepped = 0;
+    for (let i = 0; i < trains.list.length; i++) for (const way of ['side', 'front']) for (let turn = 0; turn < 24; turn++) for (const low of [-60, 0]) {
+      lab.follow(i);
+      lab.choose(way);
+      trains.arrive(i, 150);
+      rider.dist = 3.4;
+      lab.aim(0.02);
+      // the last bit of the way is dragged by hand
+      rider.yaw += (turn / 24) * 6.283;
+      rider.drag(1, low);
+      const facing = lab.cam.getWorldDirection(new V());
+      lab.aim(0.02);
+      if (rider.way.id === 'inside') {
+        stepped++;
+        if (!lab.inside.now) bad.push(`${way} of train ${i}: no room is shown`);
+        if (lab.cam.getWorldDirection(new V()).setY(0).normalize().dot(facing.setY(0).normalize()) < 0.99) bad.push(`${way} of train ${i}: it faces another way`);
+        for (let k = 0; k < 8 && rider.way.id === 'inside'; k++) rider.zoom(1.2);
+        if (rider.way.id !== way) bad.push(`${way} of train ${i}: no way back out`);
+      } else {
+        const car = emptyCar();
+        if (car) bad.push(`${way} of train ${i} at ${turn}: in an empty ${car.id}`);
+      }
+    }
+    lab.follow(0);
+    lab.choose('side');
+    lab.aim(0);
+    world.passing = passing;
+    if (bad.length) return `${bad.length}: ${bad.slice(0, 4).join('; ')}`;
+    return stepped > 0 || 'never stepped into a train';
+  }],
   ['20 five rooms, each with its own wood, cloth, light and furniture, and something that moves', () => { const at = [], bad = []; for (let i = 0; i < 5; i++) { lab.follow(i); lab.choose('inside'); lab.aim(0.05); const r = lab.inside.now, m = r.grp.children[0].children[0], c = m.geometry.attributes.color.array, k = m.geometry.attributes.kind.array, tones = new Set(); for (let v = 0; v < k.length; v += 3) if (k[v] === 1 || k[v] === 4 || k[v] === 7 || k[v] === 3) tones.add(k[v] + ':' + [0, 1, 2].map((q) => c[v * 3 + q].toFixed(3))); at.push(tones); if (!r.swing.length) bad.push(`${r.name}: nothing moves`); if (k.length < 9000) bad.push(`${r.name}: bare`); } for (let i = 0; i < 5; i++) for (let j = 0; j < i; j++) { const same = [...at[i]].filter((q) => at[j].has(q)).length; if (same > at[i].size * 0.34) bad.push(`rooms ${j} and ${i} share ${same} of ${at[i].size}`); } lab.choose('side'); return !bad.length || bad.join('; '); }],
   ['20 rooms are clear by day, by night and in the tunnel, and never glare', () => { const w = lab.world, keep = w.hour, pass = w.passing, bad = [], c = document.createElement('canvas'); c.width = 90; c.height = 60; const g = c.getContext('2d', { willReadFrequently: true }); w.passing = false; for (const h of [12, 23]) for (let i = 0; i < 5; i++) { w.hour = h; w.update(0.01); lab.follow(i); lab.choose('inside'); lab.aim(0.05); lab.paint(); g.drawImage(lab.renderer.domElement, 0, 0, 90, 60); const d = g.getImageData(0, 0, 90, 60).data; let s = 0, hot = 0; for (let k = 0; k < d.length; k += 4) { s += (d[k] + d[k + 1] + d[k + 2]) / 3; if (Math.min(d[k], d[k + 1], d[k + 2]) > 251) hot++; } s /= 5400; if (s < 55 || s > 205 || hot > 162) bad.push(`${i} at ${h}: light ${s.toFixed(0)}, ${hot} burnt out`); } w.hour = keep; w.passing = pass; lab.choose('side'); return !bad.length || bad.join('; '); }],
   ['13 the game is the front page and can be put on the home screen', async () => { const t = await (await fetch('/index.html')).text(), m = await (await fetch('/manifest.webmanifest')).json(); return (/shell|index-/.test(t) && m.name === 'Inkwell Railways') || 'missing'; }],
