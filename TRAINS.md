@@ -32,7 +32,7 @@ and close portraits by day and by night have been looked at.
   - Seats, curtains, luggage racks and lamps show behind the glass and shift as you pass.
 - [x] **2. Lakeside Express.** Everything in its row above, with rivets, pipes, steps and couplings.
   - Set beside photographs of the real engine, its wheels, chimney, cab and pipes are in the same places.
-- [ ] **3. Meadow Local.** The same care, and nothing shared with the Express but the rails.
+- [x] **3. Meadow Local.** The same care, and nothing shared with the Express but the rails.
 - [ ] **4. Mountain Goods.** Six wagons, no two alike.
 - [ ] **5. Tea Garden Railcar.** Curved ends, and no part poking through another.
 - [ ] **6. Moonlight Sleeper.** The fifth train joins the line and the map.
