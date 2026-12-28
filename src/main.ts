@@ -71,7 +71,7 @@ async function begin(): Promise<void> {
     act: () => you.offer()?.act(), way: () => you.nextWay(),
     hour: () => { state.hour = HOURS.find((h) => h > state.hour + 0.2) ?? HOURS[0]; },
     season: () => { state.season = ((state.season + 1) % 4) as Season; },
-    album: () => void showAlbum(album),
+    album: () => { hands.letGo(); void showAlbum(album); },
     sound: () => { $('sound').textContent = speaker.toggle() ? 'Sound on' : 'Sound off'; },
   };
   const hands = new Hands(canvas, orders);
@@ -132,6 +132,7 @@ async function begin(): Promise<void> {
   tick(performance.now());
   document.body.classList.add('ready');
   canvas.focus();
+  if (matchMedia('(pointer: fine)').matches) say('Click once to look round with the mouse. Esc gives it back.');
 }
 
 export const clock = (hour: number): string => {

@@ -47,11 +47,11 @@ As they are now. What they will become is in [DESKTOP.md](DESKTOP.md).
 | Doing | Touch | Mouse and keyboard |
 |---|---|---|
 | Walk | Hold the lower left of the screen and slide | WASD or up and down arrows; Shift hurries |
-| Look round | Drag | Drag, or the left and right arrows |
+| Look round | Drag | Click once, then move the mouse; Esc lets go. Or drag, or the left and right arrows |
 | Come closer | Pinch | Wheel, or + and - |
 | Get on, get off | The button, which appears when you can | E, or the button |
 | Look from outside | The button, on board | V |
-| Take a picture | The round red button | Space |
+| Take a picture | The round red button | Space, or click while the mouse looks round |
 
 ## The stories
 
