@@ -7,6 +7,7 @@ import { Meadow } from '../draw/grass.ts';
 import { light } from '../draw/light.ts';
 import { Mirror } from '../draw/mirror.ts';
 import { waterOf } from '../draw/water.ts';
+import { trainAt, WAIT } from '../world/timetable.ts';
 import type { Entry, Made } from './entry.ts';
 // Pieces of the land with nothing standing on them, cut from the real map.
 interface Laid { land: Land; group: THREE.Group; meadow: Meadow; box: THREE.Box3; mirror: Mirror | null }
@@ -56,6 +57,22 @@ export function piece(x: number, z: number, wide: number, high: number, walk?: S
       (l.mirror ??= new Mirror(renderer, l.box)).update(scene, cam);
     },
     forget: () => feet.forEach((f) => { f.z = 0; }),
+  };
+}
+
+/** Round the railway at the pace of the train, looking ahead, with only the land in view. */
+export function ride(): Made {
+  const made = piece(-60, 30, 30, 4);
+  const { railway } = lay().land;
+  let act = '';
+  return {
+    ...made, act: (id) => { act = id; },
+    drive: (t) => {
+      if (act !== 'pass') return null;
+      const p = trainAt(railway, WAIT + 20 + t, 0);
+      const y = p.y + 0.9;
+      return { at: [p.x, y, p.z], to: [p.x + Math.sin(p.turn), y + Math.tan(p.climb), p.z + Math.cos(p.turn)] };
+    },
   };
 }
 

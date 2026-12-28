@@ -82,6 +82,13 @@ export const ODDITIES: readonly Oddity[] = [
     cure: 'Lamps are soft, and only a little of their light spreads.', where: ['src/draw/painter.ts', 'src/draw/surfaces.ts'], check: null,
   },
   {
+    id: 'ride', name: 'The train ride jerks', mended: true,
+    seen: 'On a curve the view from the train turns in little jerks, and from outside the camera jumps.',
+    why: 'The line is kept as spots, and the train went straight from one to the next, turning all at once at each.',
+    cure: 'A smooth curve is drawn through the spots, so place, heading and slope all change little by little.',
+    where: ['src/map/railway.ts'], check: 'test/ride.ts',
+  },
+  {
     id: 'water', name: 'Water in the wrong place', mended: true,
     seen: 'Land in the lake, a stream that runs uphill, or a bridge under water.',
     why: 'Land, water and railway were each laid without asking the others.',

@@ -1,7 +1,7 @@
 import type { Registry } from '../core/registry.ts';
 import { showThing, rowOf } from './crowded.ts';
 import type { Act, Entry, Made } from './entry.ts';
-import { piece } from './lands.ts';
+import { piece, ride } from './lands.ts';
 import { ODDITIES } from './oddities.ts';
 import { whites } from './skies.ts';
 // The engine at work: one entry for every oddity we know of, showing the very code that
@@ -55,6 +55,7 @@ export function workings(things: Registry): Entry[] {
     feet: { looks: ['Cow', 'Fox'], from: [1.57, 0.08], make: (k) => walking(shown(k ? 'fox' : 'cow')) },
     flat: { hour: 17.5, from: [0.9, 0.12], make: () => shown('bridge') },
     lamps: { hour: 22, from: [0.5, 0.1], make: () => shown('farmhouse') },
+    ride: { ground: false, sky: true, acts: [['pass', 'Ride round the line'], ['', 'Look round by yourself']], make: ride },
     water: { ground: false, sky: true, from: [0.3, 0.7], make: () => piece(0, 0, 130, 10) },
   };
   return ODDITIES.map((o) => ({
