@@ -4,7 +4,9 @@ import type { Thing } from '../src/core/thing.ts';
 import { sunAt, TILT } from '../src/draw/hours.ts';
 import { firnmere } from '../src/map/firnmere.ts';
 import { Land } from '../src/map/land.ts';
-import { apply } from '../src/lib/matrix.ts';
+import { apply, bent } from '../src/lib/matrix.ts';
+import { along } from '../src/map/railway.ts';
+import { curveOf } from '../src/things/bridges.ts';
 import { firstStep } from '../src/draw/pace.ts';
 import { Paths } from '../src/player/walk.ts';
 import { mixOf } from '../src/sound/mix.ts';
@@ -98,6 +100,21 @@ for (const b of w.beings) {
 }
 must('you cannot walk on the lake', !reached(0, 0, 1));
 must('you can walk to the train', reached(trainAt(land.railway, 0, 8).x, trainAt(land.railway, 0, 8).z, 2.4));
+
+// ---- a bridge follows the line it carries, all the way across
+for (const b of w.beings.filter((q) => q.thing.id === 'bridge')) {
+  let off = 0;
+  const curve = curveOf(b.placement.look);
+  const r = land.railway;
+  for (let z = -6; z <= 6; z += 0.5) {
+    const [x, , y] = apply(b.at, bent([0, 0, z], curve));
+    off = Math.max(off, Math.min(...Array.from({ length: Math.round(r.length * 10) }, (_, k) => {
+      const p = along(r, k / 10);
+      return Math.hypot(p.x - x, p.z - y);
+    })));
+  }
+  between(`the bridge at ${b.at[12].toFixed(0)}, ${b.at[14].toFixed(0)} strays from the line, in units`, off, 0, 0.08);
+}
 
 // ---- the state is kept, and rubbish does no harm
 const box = new Map<string, string>();

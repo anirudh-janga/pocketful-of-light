@@ -74,15 +74,23 @@ function findCrossings(line: readonly Point[], streams: readonly Stream[]): Cros
   return found;
 }
 
-/** A spot on the line, any number of units along, in between the ones we keep. */
+/**
+ * A spot on the line, any number of units along. A smooth curve is drawn through the spots we
+ * keep (a cubic B-spline), so that place, heading and slope all change without a corner. With
+ * straight pieces the train turned in jerks, and the camera with it.
+ */
 export function along(r: Railway, distance: number): { x: number; y: number; z: number; turn: number; climb: number } {
   const n = r.x.length;
   const s = (((distance / r.length) % 1) + 1) % 1 * n;
-  const i = Math.floor(s) % n;
-  const j = (i + 1) % n;
-  const t = s - Math.floor(s);
-  const at = (l: number[]): number => l[i] + (l[j] - l[i]) * t;
-  const [a, b] = [around(i - 1, n), (i + 2) % n];
-  const [dx, dy, dz] = [r.x[b] - r.x[a], r.y[b] - r.y[a], r.z[b] - r.z[a]];
-  return { x: at(r.x), y: at(r.y), z: at(r.z), turn: Math.atan2(dx, dz), climb: Math.atan2(dy, Math.hypot(dx, dz)) };
+  const i = Math.floor(s);
+  const t = s - i;
+  const spots = [around(i - 1, n), around(i, n), around(i + 1, n), around(i + 2, n)];
+  const place = [(1 - t) ** 3 / 6, (3 * t ** 3 - 6 * t ** 2 + 4) / 6, (-3 * t ** 3 + 3 * t ** 2 + 3 * t + 1) / 6, t ** 3 / 6];
+  const way = [-((1 - t) ** 2) / 2, (3 * t ** 2 - 4 * t) / 2, (-3 * t ** 2 + 2 * t + 1) / 2, t ** 2 / 2];
+  const sum = (list: number[], by: number[]): number => spots.reduce((all, spot, k) => all + list[spot] * by[k], 0);
+  const [dx, dy, dz] = [sum(r.x, way), sum(r.y, way), sum(r.z, way)];
+  return {
+    x: sum(r.x, place), y: sum(r.y, place), z: sum(r.z, place),
+    turn: Math.atan2(dx, dz), climb: Math.atan2(dy, Math.hypot(dx, dz)),
+  };
 }
