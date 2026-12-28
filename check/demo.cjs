@@ -70,6 +70,7 @@ play(4311, '?still', READY, async (p, must) => {
   }, pictures));
   await p.keyboard.press('b');
   must('the album gives the mouse back', await locked(false));
+  await p.waitForFunction(() => document.querySelector('#sheet').open); // it opens once its pictures are read
   await see(() => document.querySelector('#sheet').close());
 
   await p.keyboard.down('w');
