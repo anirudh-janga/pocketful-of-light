@@ -88,6 +88,15 @@ export const LANDS: readonly Entry[] = [
   spot('river', 'River out of the lake', 14, 40, 16, 2, 0.3),
   spot('mouth', 'Where a river comes in', -4, -16, 16, 2, 0.5),
   spot('ice', 'Tongue of the glacier', -20, -150, 50, 16, 0.2),
+  spot('frost', 'Lake freezing over', -30, 0, 26, 3, -1.1, {
+    about: 'Ice begins at the shore and grows out over the deep, as far as the days are cold.',
+    acts: [['', 'Freeze and thaw'], ['0', 'Open'], ['0.5', 'Half frozen'], ['1', 'Frozen over']],
+    make: () => {
+      const made = piece(-30, 0, 26, 3);
+      let act = '';
+      return { ...made, act: (id) => { act = id; }, light: (t) => ({ season: 3, ice: act ? Number(act) : 0.5 - 0.5 * Math.cos(t / 3) }) };
+    },
+  }),
   spot('slope', 'Meadow into rock and snow', 110, -110, 70, 30, -0.8),
   spot('peak', 'Peaks', -120, -230, 180, 90, 0.4),
   spot('valley', 'The whole valley', 0, 0, 230, 50, 0.5, { from: [0.3, 0.55] }),

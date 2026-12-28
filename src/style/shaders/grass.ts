@@ -6,8 +6,8 @@ export const BLADE = `
   float path=map.r*8.,rl=map.g*8.,hm=map.b*8.;
   float len=map.a*smoothstep(.2,.75,path+(aP.w-.5)*.35)*step(1.02,rl)*step(.03,hm)*mix(.45,1.,
     smoothstep(0.,1.1,hm));
-  len*=1.-.78*uSnow;
-  float t=position.y;
+  len*=1.-smoothstep(.1,.8,uSnow); // snow buries it, and what is buried does not wave
+  float t=position.y, leaves=0.;
   vec3 P;
   if(rank>want||len<.06){
   P=vec3(0.,-999.,0.);
@@ -37,8 +37,15 @@ export const BLADE = `
     (1.-.26*bb*t),0.)+sd*position.x*w;
   vG=vec4(position.x,t,G,ph);
   float lit=mix(.72,1.2,v)*mix(.88,1.08,cl);
-  vTint=textureLod(tCol,landUv(xz),0.).rgb*lit*vec3(1.+(v-.5)*.12,1.,1.)*mix(vec3(1.),vec3(1.5,1.,.62),
+  vec4 own=textureLod(tCol,landUv(xz),0.);
+  leaves=(1.-own.a)*uAutumn;
+  vTint=own.rgb*lit*vec3(1.+(v-.5)*.12,1.,1.)*mix(vec3(1.),vec3(1.5,1.,.62),
     uAutumn*.8*(.6+.6*v))*(1.+vec3(1.9,1.05,.35)*uLamp*pow(smoothstep(3.4,0.,hm),2.));
+  }
+  if(len>=.06&&leaves>0.){ // fallen leaves, caught in the grass under the trees they came from
+  vec2 lc=floor(xz/.055);
+  float pick=hs(lc+3.);
+  if(hs(lc)<leaves*.5) vTint=mix(vTint,mix(vec3(.72,.4,.07),vec3(.6,.17,.05),step(.6,pick))*(.75+.6*pick),smoothstep(.3,.62,t));
   }
   vTint=mix(vTint,vec3(.9,.92,.95),uSnow*.55);
   objectNormal=vec3(0.,1.,0.);`;

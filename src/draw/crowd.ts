@@ -13,7 +13,9 @@ import { leafMaterial, leafShadow, solidMaterial, solidShadow } from '../style/i
 // up to four groups by how much detail they need just now.
 
 /** One thing to be drawn. The crowd reads `at` and `pose` afresh every frame. */
-export interface Drawn { thing: Thing; look: number; seed: number; at: Mat4; pose: Pose | null }
+export interface Drawn { thing: Thing; look: number; seed: number; at: Mat4; pose: Pose | null
+  /** how much of it there is just now, 0 to 1. Without it, all */
+  about?: number }
 
 const SHADOW = 46; // things this near may throw a shadow into view, wherever you look
 const LEAST = 1.6; // smaller than this many dots, it is not drawn
@@ -209,14 +211,15 @@ export class Crowd {
     const blooms = thing.group === BLOOMS;
     // from further off the ground is painted with flowers; nearer, they rise out of the grass
     const risen = blooms && this.fixed === null ? smooth(RISE[0], RISE[1], dots * this.sharp) : 1;
-    if (risen <= 0) return;
+    const there = risen * (d.about ?? 1); // whatever comes and goes with the year grows and shrinks as it does
+    if (there <= 0) return;
     this.ball.center.set(at[12], at[13] + size * 0.4, at[14]);
     this.ball.radius = size * 0.85;
     const inView = this.view.intersectsSphere(this.ball);
     if ((blooms || gap > SHADOW) && !inView) return;
     if (inView && dots > NOTICED) this.seen.add(thing.id);
     if (thing.room && !this.rooms.has(thing.id)) this.rooms.set(thing.id, solidMaterial(thing.room));
-    if (risen < 1) at = times(at, stand(0, 0, 0, 0, Math.max(0.02, risen)));
+    if (there < 1) at = times(at, stand(0, 0, 0, 0, Math.max(0.02, there)));
     const want = this.fixed ?? detailOf(dots, this.sharp);
     const key = this.store.ask(thing.id, d.look, d.seed, levelFor(want, this.fixed === null ? 0.5 : 0), gap);
     const f = this.family(key);

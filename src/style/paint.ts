@@ -5,17 +5,30 @@ import type { V3 } from '../lib/matrix.ts';
 /** What a surface is made of. The marks on it are drawn by the graphics chip. */
 export const KIND = {
   plain: 0, stone: 1, boards: 2, plaster: 3, shingle: 4, glass: 5, metal: 6, lamp: 7, fur: 8, stem: 9, rock: 10,
+  /** what fills a crown behind its leaves. It goes with them, and shrinks into its middle */
+  leafy: 11,
 } as const;
 export type Kind = keyof typeof KIND;
 export interface Paint { color: string; kind?: Kind }
 
-/** The drawn sheet of leaves: four pictures side by side, each this many dots across, over a white strip. */
-export const LEAF = { round: 0, needle: 1, strand: 2, blossom: 3 } as const;
+/** The drawn sheet of leaves: four pictures side by side, each this many dots across, over a white strip
+ * with one single leaf at its end. */
+export const LEAF = { round: 0, needle: 1, strand: 2, blossom: 3, single: 4 } as const;
 export type Leaf = keyof typeof LEAF;
 export const LEAF_DOTS = 256;
 export const LEAF_STRIP = 64;
-/** evergreen keeps its colour, turning leaves go gold and fall, blossom is for spring */
-export const YEAR = { evergreen: 0, turning: 1, blossom: 2 } as const;
+/** Where a corner of a card finds its picture on the sheet. `a` and `b` are -1 or 1. */
+export function leafUv(tile: number, a: number, b: number): [number, number] {
+  const high = LEAF_DOTS + LEAF_STRIP;
+  if (tile === LEAF.single) {
+    const half = LEAF_STRIP / 2;
+    return [(LEAF_DOTS * 4 - half + a * half * 0.9) / (LEAF_DOTS * 4), (half + b * half * 0.9) / high];
+  }
+  return [(tile + 0.5 + a * 0.485) / 4, (LEAF_STRIP + LEAF_DOTS * (0.5 + b * 0.485)) / high];
+}
+/** evergreen keeps its colour, turning leaves go gold and fall, blossom is for spring; falling ones are
+ * on their way down in autumn; and summer is for what is planted out, and brought in before the snow */
+export const YEAR = { evergreen: 0, turning: 1, blossom: 2, falling: 3, summer: 4 } as const;
 
 const linear = (v: number): number => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
 const known = new Map<string, V3>();

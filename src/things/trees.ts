@@ -2,6 +2,7 @@ import type { Site } from '../world/site.ts';
 import type { Thing } from '../core/thing.ts';
 import { Shaper } from '../core/shape.ts';
 import type { LeafLook, Paint } from '../core/shape.ts';
+import type { Dice } from '../lib/dice.ts';
 import type { V3 } from '../lib/matrix.ts';
 import { TAU, hills, mix, smooth } from '../lib/numbers.ts';
 // Trees. From afar a quarter of the leaves stand in for all of them, each drawn larger. As you
@@ -14,6 +15,55 @@ interface Crown { colors: readonly string[]; year: LeafLook['year']; tile: 'roun
 function foliage(s: Shaper, k: number, at: V3, normal: V3, crown: Crown, size: number, shade: number, color: string, turn: number): void {
   const level = k % 4 === 0 ? 1 : k % 4 === 2 ? 2 : 3;
   s.leaf(at, size, normal, crown.tile, { color, shade, level, far: level === 1 ? FAR : 1.2, year: crown.year }, turn);
+}
+
+/** A few single leaves on their way down. They are only seen in autumn. */
+function falling(s: Shaper, many: number, crown: Crown, spot: (d: Dice) => V3): void {
+  const d = s.dice('falling');
+  for (let k = 0; k < many; k++) {
+    s.leaf(spot(d), d.between(0.045, 0.065), [0, 1, 0], 'single', { color: crown.colors[0], level: 2, year: 'falling' }, d.next() * TAU);
+  }
+}
+
+/** A bough: out from the trunk first, and then up towards the light. */
+function limb(s: Shaper, from: V3, to: V3, thick: number, bark: Paint): void {
+  const PIECES = 4;
+  const spot = (t: number): V3 => {
+    const sag = Math.sin(t * Math.PI) * 0.16 * Math.hypot(to[0] - from[0], to[2] - from[2]);
+    return [mix(from[0], to[0], t), mix(from[1], to[1], t) - sag, mix(from[2], to[2], t)];
+  };
+  for (let k = 0; k < PIECES; k++) {
+    s.tube(spot(k / PIECES), spot((k + 1) / PIECES), mix(thick, 0.015, k / PIECES), mix(thick, 0.015, (k + 1) / PIECES), bark, 5, false);
+  }
+}
+
+/** The twigs that hold a cloud of leaves up. In summer they are hidden; in winter they are the tree. */
+function twigs(s: Shaper, name: string, at: V3, rx: number, ry: number, bark: Paint): void {
+  const d = s.dice(name);
+  const many = 7;
+  for (let k = 0; k < many; k++) {
+    const u = mix(-0.35, 0.98, (k + d.next()) / many);
+    const a = k * 2.39996 + d.next();
+    const q = Math.sqrt(1 - u * u);
+    const tip = (more: number, up: number, by: number): V3 => [at[0] + Math.cos(a + more) * q * rx * by, at[1] + (u + up) * ry * by,
+      at[2] + Math.sin(a + more) * q * rx * by];
+    const [mid, end] = [tip(d.between(-0.25, 0.25), 0.05, 0.5), tip(0, 0.12, d.between(0.85, 1))];
+    s.tube(at, mid, 0.016, 0.011, bark, 3, false);
+    s.tube(mid, end, 0.011, 0.003, bark, 3, false);
+    s.level(2, () => {
+      for (const side of [-1, 1]) {
+        s.tube(mid, tip(side * d.between(0.35, 0.6), d.between(0, 0.3), d.between(0.75, 0.95)), 0.008, 0.002, bark, 3, false);
+      }
+    });
+    s.level(3, () => {
+      for (let j = 0; j < 4; j++) {
+        const t = d.between(0.2, 0.8);
+        const from: V3 = [mix(mid[0], end[0], t), mix(mid[1], end[1], t), mix(mid[2], end[2], t)];
+        const to = tip(d.between(-0.6, 0.6), d.between(-0.05, 0.35), d.between(0.8, 1.02));
+        s.tube(from, [mix(from[0], to[0], 0.6), mix(from[1], to[1], 0.6), mix(from[2], to[2], 0.6)], 0.005, 0.0015, bark, 3, false);
+      }
+    });
+  }
 }
 
 /** Leaves over the outside of a ball, darker underneath. */
@@ -59,7 +109,7 @@ function conifer(kind: 'spruce' | 'larch') {
         const a = (b / boughs) * TAU + j * 0.7 + d.between(-0.2, 0.2);
         const long = r * d.between(0.85, 1.1);
         const droop = larch ? 0.05 : 0.16 * long;
-        s.level(3, () => s.tube([0, y + 0.06, 0], [Math.cos(a) * long * 0.9, y - droop, Math.sin(a) * long * 0.9], 0.018, 0.005, bark, 4, false));
+        s.level(larch ? 1 : 3, () => s.tube([0, y + 0.06, 0], [Math.cos(a) * long * 0.9, y - droop, Math.sin(a) * long * 0.9], 0.018, 0.005, bark, 4, false));
         const cards = Math.max(3, Math.round((larch ? 6 : 5) * (long / widest) + 2));
         for (let k = 0; k < cards; k++) {
           const f = (k + 1) / cards;
@@ -71,6 +121,12 @@ function conifer(kind: 'spruce' | 'larch') {
       }
     }
     s.leaf([0, tall * 0.98, 0], 0.17, [0, 1, 0], 'needle', { color: crown.colors[1], level: 1, year: crown.year }, 0.3);
+    if (larch) {
+      falling(s, 10, crown, (f) => {
+        const [a, up] = [f.next() * TAU, f.next()];
+        return [Math.cos(a) * 0.9 * (1 - up), tall * mix(0.2, 0.8, up), Math.sin(a) * 0.9 * (1 - up)];
+      });
+    }
     return { tree: s.done() };
   };
 }
@@ -96,6 +152,9 @@ function broadleaf(kind: 'birch' | 'maple') {
         }
       });
     }
+    // the trunk goes on up through the crown, thinner and thinner
+    s.tube(lean, [lean[0] * 1.3, fork + tall * 0.2, lean[2] * 1.3], birch ? 0.055 : 0.11, birch ? 0.035 : 0.055, bark, 7, false);
+    s.tube([lean[0] * 1.3, fork + tall * 0.2, lean[2] * 1.3], [lean[0], tall * 0.84, lean[2]], birch ? 0.035 : 0.055, 0.012, bark, 5, false);
     const clouds = birch ? 8 : 9;
     for (let k = 0; k < clouds; k++) {
       const a = k * 2.4 + d.next();
@@ -104,17 +163,22 @@ function broadleaf(kind: 'birch' | 'maple') {
       const y = mix(fork * 1.15, tall * 0.86, t);
       const at: V3 = [lean[0] + Math.cos(a) * out, y, lean[2] + Math.sin(a) * out];
       const r = (birch ? 0.6 : 0.86) * mix(1, 0.75, t) * d.between(0.85, 1.12);
-      s.tube([lean[0], Math.min(fork * 0.95 + t * 0.9, y), lean[2]], at, 0.04, 0.012, bark, 5, false);
-      s.level(1, () => s.ball(at, [r * 0.66, r * 0.55, r * 0.66], { color: birch ? '#7f9f49' : '#4f7a38', kind: 'stem' }, 7, 5));
+      limb(s, [lean[0], Math.min(fork * 0.93 + t * 0.9, y), lean[2]], at, mix(birch ? 0.04 : 0.075, 0.035, t), bark);
+      twigs(s, `twigs${k}`, at, r, r * 0.8, bark);
+      s.level(1, () => s.ball(at, [r * 0.66, r * 0.55, r * 0.66], { color: birch ? '#7f9f49' : '#4f7a38', kind: 'leafy' }, 7, 5));
       cloud(s, `cloud${k}`, at, r, r * 0.8, birch ? 44 : 58, crown);
     }
+    falling(s, 16, crown, (f) => {
+      const [a, out] = [f.next() * TAU, Math.sqrt(f.next()) * (birch ? 0.9 : 1.6)];
+      return [Math.cos(a) * out, tall * f.between(0.45, 0.8), Math.sin(a) * out];
+    });
     return { tree: s.done() };
   };
 }
 
 type Suits = (site: Site, x: number, z: number, y: number, slope: number) => number;
 /** Puts trees where they would grow. `suits` says how likely, 0 to 1. */
-function grove(kind: string, tries: number, room: number, suits: Suits) {
+function grove(kind: string, tries: number, room: number, suits: Suits, sheds = true) {
   return (site: Site): void => {
     const d = site.dice('grove');
     const half = site.land.map.wide / 2 - 5;
@@ -128,6 +192,7 @@ function grove(kind: string, tries: number, room: number, suits: Suits) {
       site.put({ x, z, y: y - 0.05, turn, size, seed: (k % 3) + 1 });
       site.land.near(x, z, room * 1.9 * size, (i, gap) => {
         site.land.shade[i] = Math.max(site.land.shade[i], smooth(room * 1.9 * size, room * 0.7, gap));
+        if (sheds) site.land.litter[i] = Math.max(site.land.litter[i], smooth(room * 1.9 * size, room * 0.9, gap));
       });
     }
     if (!kind) throw new Error('a grove needs a kind');
@@ -140,7 +205,7 @@ export const spruce: Thing = {
   recipe: conifer('spruce'),
   joins: {
     plants: grove('spruce', 15000, 0.75, (_s, x, z, y, slope) =>
-      slope > 0.95 ? 0 : wood(x, z) * 0.5 * smooth(1, 6, y) * smooth(42, 30, y) + smooth(5, 14, y) * smooth(42, 28, y) * 0.42),
+      slope > 0.95 ? 0 : wood(x, z) * 0.5 * smooth(1, 6, y) * smooth(42, 30, y) + smooth(5, 14, y) * smooth(42, 28, y) * 0.42, false),
   },
 };
 export const larch: Thing = {

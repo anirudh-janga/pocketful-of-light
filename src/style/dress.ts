@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { KIND, LEAF, LEAF_DOTS, LEAF_STRIP, YEAR, hue } from './paint.ts';
+import { KIND, LEAF, YEAR, hue, leafUv } from './paint.ts';
 import type { Leaf, Paint } from './paint.ts';
 import { leafMaterial, leafShadow, solidMaterial, solidShadow } from './surfaces.ts';
 // Any shape from Three.js in our style, and leaves to hang on it.
@@ -33,12 +33,10 @@ export function foliage(cards: readonly Card[], color: string, picture: Leaf = '
   const g = new THREE.BufferGeometry();
   const list = (size: number, of: (c: Card, x: number, y: number) => readonly number[]): THREE.BufferAttribute =>
     new THREE.Float32BufferAttribute(cards.flatMap((c) => CORNERS.flatMap(([x, y]) => [...of(c, x, y)])), size);
-  const strip = LEAF_DOTS + LEAF_STRIP;
-  const inset = 0.485;
   g.setAttribute('position', list(3, (c) => c.at));
   g.setAttribute('normal', list(3, (c) => c.faces));
   g.setAttribute('color', list(3, () => hue(color)));
-  g.setAttribute('uv', list(2, (_, x, y) => [(LEAF[picture] + 0.5 + x * inset) / 4, (LEAF_STRIP + LEAF_DOTS * (0.5 + y * inset)) / strip]));
+  g.setAttribute('uv', list(2, (_, x, y) => leafUv(LEAF[picture], x, y)));
   g.setAttribute('card', list(3, (c, x, y) => [x * c.size, y * c.size, 1]));
   g.setAttribute('grow', list(3, () => [1, 1, YEAR[year]]));
   g.setAttribute('aNow', list(2, () => [4, 1]));

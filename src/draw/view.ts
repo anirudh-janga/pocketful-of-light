@@ -3,9 +3,12 @@ import { coverOf } from '../map/colours.ts';
 import type { Store } from '../detail/store.ts';
 import type { World } from '../world/world.ts';
 import { Crowd } from './crowd.ts';
+import type { Drawn } from './crowd.ts';
 import { fieldOf, groundMesh, mountainMesh } from './ground.ts';
 import { Meadow, Mirror, Painter, Sky, fieldPictures, light, plainRenderer, setSeason } from '../style/index.ts';
 import type { FieldPictures } from '../style/index.ts';
+import { iceOn, towards } from '../world/weather.ts';
+import type { Year } from '../core/thing.ts';
 import { waterOf } from './water.ts';
 // Draws the world. It reads the world and never changes it.
 export class View {
@@ -20,13 +23,13 @@ export class View {
   private readonly store: Store;
   private ground: THREE.Group;
   private pictures: FieldPictures;
-  /** which season is on the ground now; it slides towards the one that was asked for */
-  private season: number;
+  /** the season on the ground now, and the ice on the lake; they slide towards what the world says */
+  readonly year: Year;
 
   constructor(canvas: HTMLCanvasElement, world: World, store: Store) {
     this.world = world;
     this.store = store;
-    this.season = world.state.season;
+    this.year = { season: world.state.season, ice: this.cold() };
     this.renderer = plainRenderer(canvas);
     this.sky = new Sky(this.scene);
     this.painter = new Painter(this.renderer);
@@ -54,12 +57,19 @@ export class View {
     this.scene.add(this.ground);
   }
 
+  private cold(): number {
+    const { season, day, hour } = this.world.state;
+    return iceOn(season, day + hour / 24);
+  }
+
   /** Slides the year on by the shorter way round. */
   private turnYear(dt: number): void {
+    const { year } = this;
     const goal = this.world.state.season;
-    const way = ((((goal - this.season) % 4) + 6) % 4) - 2;
-    this.season = (this.season + Math.sign(way) * Math.min(Math.abs(way), dt * 0.6) + 4) % 4;
-    setSeason(this.season);
+    const way = ((((goal - year.season) % 4) + 6) % 4) - 2;
+    year.season = (year.season + Math.sign(way) * Math.min(Math.abs(way), dt * 0.6) + 4) % 4;
+    year.ice = towards(year.ice, this.cold(), dt * 0.6);
+    setSeason(year.season, year.ice);
   }
 
   draw(cam: THREE.PerspectiveCamera, dt: number, size: { w: number; h: number }): void {
@@ -75,22 +85,24 @@ export class View {
 
   /** All that has to be ready before a picture is drawn. */
   prepare(cam: THREE.PerspectiveCamera, dt: number, high: number): void {
-    const { state, beings } = this.world;
+    const { year, world: { state, beings } } = this;
     light.uTime.value = state.time;
     this.turnYear(dt);
-    this.sky.set(state.hour, this.season);
+    this.sky.set(state.hour, year.season);
     this.sky.follow(cam.position);
-    this.crowd.draw(drawn(beings), cam, high, dt);
+    this.crowd.draw(drawn(beings, year), cam, high, dt);
     this.meadow.update(cam);
     this.mirror.update(this.scene, cam);
   }
 }
 
-function* drawn(beings: World['beings']): Generator<{ thing: World['beings'][0]['thing']; look: number; seed: number;
-  at: World['beings'][0]['at']; pose: World['beings'][0]['pose'] }> {
+function* drawn(beings: World['beings'], year: Year): Generator<Drawn> {
   for (const b of beings) {
+    const { look, seed } = b.placement;
+    const about = b.thing.about?.(look, year);
+    if (about === 0) continue;
     if (b.thing.pose && !b.pose) b.pose = restPose(b);
-    yield { thing: b.thing, look: b.placement.look, seed: b.placement.seed, at: b.at, pose: b.pose };
+    yield { thing: b.thing, look, seed, at: b.at, pose: b.pose, about };
   }
 }
 /** How a sleeping animal is held: as it would be on waking. */

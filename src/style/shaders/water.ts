@@ -14,13 +14,15 @@ export const lakeWater = (landGlsl: string): string => `${HEAD} ${landGlsl}
   uniform vec4 uBoats[5];
   void main(){
   float dep=uY-ground(vP.xz);
-  float w=gn(vP.xz*vec2(.35,1.1)+uTime*.25*uCalm)*.6+gn(vP.xz*vec2(.9,2.6)-uTime*.3*uCalm)*.4;
-  w=mix(.5,w,uCalm);
+  // ice begins along the shore, where the water is shallow, and grows out over the deep
+  float frozen=smoothstep(0.,.3,uIce*5.4-.5-dep+(gn(vP.xz*.35)*.7+gn(vP.xz*1.7)*.3-.5)*.9), calm=uCalm*(1.-frozen);
+  float w=gn(vP.xz*vec2(.35,1.1)+uTime*.25*calm)*.6+gn(vP.xz*vec2(.9,2.6)-uTime*.3*calm)*.4;
+  w=mix(.5,w,calm);
   vec3 V=cameraPosition-vP;
   float D=length(V);
   V/=D;
   vec3 c=mix(uShal,uDeep,smoothstep(.0,2.4,dep+(w-.5)*.5))*(uSunC*.2+uSky*.62);
-  vec3 n=normalize(vec3((w-.5)*.22,1.,(gn(vP.xz*.8+9.)-.5)*.3*uCalm));
+  vec3 n=normalize(vec3((w-.5)*.22,1.,(gn(vP.xz*.8+9.)-.5)*.3*calm));
   vec3 r=reflect(-V,n);
   float fr=pow(1.-max(V.y,0.),3.);
   float wake=0.;
@@ -38,10 +40,10 @@ export const lakeWater = (landGlsl: string): string => `${HEAD} ${landGlsl}
   if(uMir>.5&&abs(uY-uMirY)<.1){
   vec4 m=uMirM*vec4(vP.x,uY,vP.z,1.);
   vec2 uv=m.xy/m.w+vec2((gn(vP.xz*vec2(.7,3.)+uTime*.3)-.5)*.02,(gn(vP.xz*vec2(.5,3.6)-uTime*.45)-.5)*
-    .075+(w-.5)*.03)*uCalm*min(1.,6./D+.15)+n.xz*.05*min(1.,8./D);
+    .075+(w-.5)*.03)*calm*min(1.,6./D+.15)+n.xz*.05*min(1.,8./D);
   vec3 rf=texture2D(tMirror,clamp(uv,vec2(.002),vec2(.998))).rgb;
-  c=mix(c,rf*vec3(.9,.97,1.),clamp(mix(.5,.2,uCalm)+fr*.95,0.,.92)*smoothstep(mix(-.05,.02,uCalm),
-    mix(.1,.5,uCalm),dep));
+  c=mix(c,rf*vec3(.9,.97,1.),clamp(mix(.5,.2,calm)+fr*.95,0.,.92)*smoothstep(mix(-.05,.02,calm),
+    mix(.1,.5,calm),dep));
   fr=0.;
   }
   c=mix(c,mix(uHor,uZen,pow(clamp(r.y,0.,1.),.55)),fr*.72);
@@ -54,13 +56,13 @@ export const lakeWater = (landGlsl: string): string => `${HEAD} ${landGlsl}
     mp.x))*.9,dot(vP.xz,mp)*4.2)-uTime*vec2(.05,.3))*.65+gn(vP.xz*vec2(2.1,5.)+uTime*.2)*.35;
   float path=smoothstep(wd*1.9,0.,ac+(br-.5)*wd*1.2)*step(0.,al)*smoothstep(.46,.6,br)*uMoon*
     smoothstep(.0,.25,dep);
-  c+=vec3(.62,.72,.95)*path*mix(1.5,.8,uCalm);
-  c+=vec3(.05,.075,.15)*uMoon*(1.-uCalm)*(.6+.4*smoothstep(wd*7.,0.,ac));
+  c+=vec3(.62,.72,.95)*path*mix(1.5,.8,calm);
+  c+=vec3(.05,.075,.15)*uMoon*(1.-calm)*(.6+.4*smoothstep(wd*7.,0.,ac));
   }
   float sh=smoothstep(.16,.04,dep+sin(uTime*.7+vP.x*.6)*.03)*step(.38,gn(vP.xz*2.4+uTime*.2))*mix(.25,
-    1.,uCalm);
+    1.,calm);
   float s2=smoothstep(.035,0.,abs(dep-.42-.07*sin(uTime*.5+vP.x*.2)))*step(.55,gn(vP.xz*1.3))*step(.9,
-    uCalm);
+    calm);
   if(uSurf>0.){
   // waves that run up the beach, break and draw back
   float fr2=gn(vP.xz*.16)*3.+gn(vP.xz*.7)*.7, ph=dep*2.7+uTime*.75+fr2, cr=pow(.5+.5*sin(ph),7.)*
@@ -68,8 +70,8 @@ export const lakeWater = (landGlsl: string): string => `${HEAD} ${landGlsl}
   sh=max(sh,cr*lace*uSurf*(uY<1.?1.:0.));
   c+=vec3(.05,.12,.1)*smoothstep(.35,.9,sin(ph+.7))*smoothstep(4.,.8,dep)*uSky;
   }
-  c=mix(c,(uSunC*.36+uSky*.6)*1.02,max(max(sh,s2*.6),wake*.95)*.85*(1.-uIce));
-  if(uIce>0.){
+  c=mix(c,(uSunC*.36+uSky*.6)*1.02,max(max(sh,s2*.6),wake*.95)*.85*(1.-frozen));
+  if(frozen>0.){
   // a frozen lake: clear blue ice, white cracks, and snow blown across it
   vec2 q=vP.xz;
   float cr=min(abs(gn(q*.5+gn(q*.9)*1.4)-.5),abs(gn(q*1.3+9.)-.5)*1.6), sn=smoothstep(.5,.72,gn(q*.22+
@@ -77,10 +79,11 @@ export const lakeWater = (landGlsl: string): string => `${HEAD} ${landGlsl}
   vec3 ic=mix(vec3(.38,.62,.74),vec3(.62,.82,.88),gn(q*.35))*(uSunC*.22+uSky*.62);
   ic=mix(ic,c,.42);
   ic=mix(ic,vec3(.93,.97,1.)*(uSunC*.27+uSky*.62),smoothstep(.022,.0,cr)*.6*smoothstep(60.,12.,D));
-  c=mix(ic,vec3(.95,.97,1.)*(uSunC*.3+uSky*.62),sn);
+  ic=mix(ic,vec3(.95,.97,1.)*(uSunC*.3+uSky*.62),max(sn,smoothstep(.45,.6,frozen)*smoothstep(1.,.75,frozen)*.7));
+  c=mix(c,ic,smoothstep(.3,.5,frozen));
   }
   ${FINISH} }`;
-export const RUNNING = `${HEAD} varying float vE;
+export const RUNNING = `${HEAD} varying float vE; uniform float uIce,uSnow;
   void main(){
   float st=clamp(vF.z,0.,1.),sp=1.1+st*2.6;
   vec2 u=vec2(vF.x*vF.w,vF.y);
@@ -97,4 +100,7 @@ export const RUNNING = `${HEAD} varying float vE;
   float edge=smoothstep(.72,.95,abs(vF.x)+(b-.5)*.35), foam=max(edge*.8*step(.4,a),smoothstep(mix(.78,
     .3,st),mix(.84,.42,st),w)*mix(.7,1.,st));
   c=mix(c,(uSunC*.36+uSky*.62)*1.04,foam);
+  // a stream runs on in the cold, between two shelves of snowy ice
+  float bank=abs(vF.x)+(gn(vP.xz*2.2)-.5)*.5, shelf=smoothstep(.0,.06,bank-mix(1.,.5,uIce)+.12*uSnow)*step(.05,uSnow);
+  c=mix(c,mix(vec3(.6,.8,.87),vec3(.95,.97,1.),smoothstep(.04,.2,bank-mix(1.,.5,uIce)+.12*uSnow))*(uSunC*.27+uSky*.62),shelf);
   ${FINISH} gl_FragColor.a=1.-smoothstep(0.,1.,vE+(w-.5)*.5*step(.01,vE)); }`;

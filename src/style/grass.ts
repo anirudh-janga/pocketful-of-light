@@ -94,6 +94,7 @@ export class Meadow {
     }
     for (const m of this.pool) m.visible = false;
     this.blades = 0;
+    if (light.uSnow.value > 0.8) return; // all of it is under the snow
     this.frustum.setFromProjectionMatrix(this.m.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     const around = Math.ceil(REACH / BIG);
     const [i0, j0] = [Math.floor(cam.position.x / BIG), Math.floor(cam.position.z / BIG)];

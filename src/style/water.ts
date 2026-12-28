@@ -16,7 +16,7 @@ export const streamMaterial = (): THREE.ShaderMaterial => new THREE.ShaderMateri
 
 export function lakeMaterial(field: Field, pictures: FieldPictures): THREE.ShaderMaterial {
   const uniforms = {
-    ...light, ...pictures, ...colours, ...reflection, uBoats: nobody, uY: { value: 0 }, uCalm: { value: 1 }, uIce: { value: 0 },
+    ...light, ...pictures, ...colours, ...reflection, uBoats: nobody, uY: { value: 0 }, uCalm: { value: 1 },
     uSurf: { value: 0 },
   };
   return new THREE.ShaderMaterial({ uniforms, vertexShader: WATER_VERTEX, fragmentShader: lakeWater(fieldGlsl(field)) });

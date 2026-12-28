@@ -114,13 +114,13 @@ export function window(s: Shaper, at: V3, wide: number, high: number, look: Wind
 export function flowerBox(s: Shaper, [x, y, z]: V3, wide: number, colors: readonly string[]): void {
   const roll = s.dice(`box${x},${y}`);
   s.level(2, () => s.box([x, y, z], [wide, 0.07, 0.08], { color: '#7a5133', kind: 'boards' }));
-  s.level(2, () => s.box([x, y + 0.055, z], [wide * 0.96, 0.06, 0.09], { color: '#5d8a45' }));
+  s.level(2, () => s.box([x, y + 0.055, z], [wide * 0.96, 0.06, 0.09], { color: '#5d8a45', kind: 'leafy' }));
   const n = Math.round(wide / 0.022);
   for (let k = 0; k < n; k++) {
     const at: V3 = [x + (roll.next() - 0.5) * wide, y + roll.between(-0.01, 0.12), z + roll.between(-0.02, 0.075)];
     const green = k % 3 === 0;
     s.leaf(at, roll.between(0.02, 0.034), [0, 0.6, 0.8], green ? 'round' : 'blossom',
-      { color: green ? '#6b9a4c' : roll.pick(colors), level: k % 4 ? 3 : 2, far: 1.7, sway: 0.3 }, roll.next() * 6);
+      { color: green ? '#6b9a4c' : roll.pick(colors), level: k % 4 ? 3 : 2, far: 1.7, sway: 0.3, year: 'summer' }, roll.next() * 6);
   }
 }
 

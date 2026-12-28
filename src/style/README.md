@@ -22,7 +22,7 @@ const painter = new Painter(renderer); // pencil lines and colour
 
 scene.add(dressed(new THREE.BoxGeometry(1, 1, 1), { color: '#b5aa9a', kind: 'stone' }));
 
-setSeason(1); // 0 spring, 1 summer, 2 autumn, 3 winter
+setSeason(1); // 0 spring, 1 summer, 2 autumn, 3 winter; and, if you like, how much of the water is ice, 0 to 1
 sky.set(17.5, 1); // the hour, and the season
 sky.follow(camera.position);
 painter.render(scene, camera, { w: 1440, h: 900, lamp: sky.now.lamp });

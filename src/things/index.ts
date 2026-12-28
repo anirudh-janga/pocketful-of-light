@@ -4,6 +4,7 @@ import { bridge, footbridge } from './bridges.ts';
 import { chapel } from './chapel.ts';
 import { farmhouse } from './farmhouse.ts';
 import { boulder, flowers } from './ground.ts';
+import { hare } from './hare.ts';
 import { lamp } from './lamp.ts';
 import { platform, station } from './station.ts';
 import { track } from './track.ts';
@@ -15,5 +16,5 @@ export const things = (): Registry => new Registry().add(
   track, bridge, platform, engine, coach,
   station, chapel, footbridge, farmhouse, lamp,
   maple, birch, larch, spruce, boulder, flowers,
-  cow, fox, duck,
+  cow, fox, duck, hare,
 );

@@ -48,6 +48,10 @@ export function workings(things: Registry): Entry[] {
       make: () => driven({ object: whites(), size: [3, 1.4, 3], told: [0, 0, 0] },
         (t) => ({ at: [Math.sin(t * 0.4) * 1.5, 1.6, 2.4], to: [Math.sin(t * 0.4) * 1.5, 0, 0] })),
     },
+    hearts: {
+      looks: ['Mountain maple', 'Birch', 'Larch'], from: [0.6, 0.1],
+      make: (k) => ({ ...shown((['maple', 'birch', 'larch'] as const)[k]), light: (t) => ({ season: 1 + (thereAndBack(t, 18) - 1) * (2 / 3) }) }),
+    },
     sundial: {
       from: [0, 0.9], ground: false,
       make: () => ({ object: whites(), size: [3, 1.4, 3], told: [0, 0, 0], light: (t) => ({ hour: 14 + ((t / 30) % 3) }) }),

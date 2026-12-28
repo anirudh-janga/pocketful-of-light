@@ -5,7 +5,7 @@ import type { Mat4 } from '../lib/matrix.ts';
 import type { Land } from '../map/land.ts';
 import { Site } from './site.ts';
 import { trainAt } from './timetable.ts';
-import { DAY } from './state.ts';
+import { DAY, turnTo } from './state.ts';
 import type { WorldState } from './state.ts';
 // The open world: it tells every admitted thing as the world is built, and then gives a
 // life to whatever is near you. It knows nothing about how anything looks.
@@ -87,7 +87,7 @@ export class World {
     const s = this.state;
     const before = Math.floor(s.hour);
     s.time += dt;
-    if (s.flowing) s.hour = (s.hour + (dt * 24) / DAY) % 24;
+    if (s.flowing) turnTo(s, (s.hour + (dt * 24) / DAY) % 24);
     const senses = this.senses();
     for (const b of this.beings) {
       if (!b.thing.start) continue;

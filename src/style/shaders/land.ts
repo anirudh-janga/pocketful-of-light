@@ -5,7 +5,7 @@ export const NEAR_MARKS = `
     7.)+(gn(wp*9.)-.5)*.35*fine(wp*9.));
   diffuseColor.rgb*=mix(.95,1.04,pa)*mix(1.,.95,pb);
   float gr=smoothstep(.0,.06,diffuseColor.g-diffuseColor.r*.98);
-  diffuseColor.rgb+=vec3(.07,.075,.025)*gust(vW.xz)*gr;
+  diffuseColor.rgb+=vec3(.07,.075,.025)*gust(vW.xz)*gr*(1.-uSnow);
   vec4 map=texture2D(tMap,landUv(vW.xz));
   float e=(gn(vW.xz*3.)-.5)*.3;
   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.6,.46,.29)*mix(.86,1.08,gn(vW.xz*7.)),smoothstep(.52,.36,
@@ -23,7 +23,9 @@ export const NEAR_MARKS = `
   vec2 fc=floor(X*1.9),fp=fract(X*1.9)-.5-(vec2(gh(fc+3.),gh(fc+8.))-.5)*.5;
   float pn=gn(X*.11+20.),kind=floor(gn(X*.07+51.)*5.99);
   vec3 fl=kind<2.?vec3(.95,.93,.86):kind<3.?vec3(.95,.72,.1):kind<4.?vec3(.8,.09,.06):vec3(.16,.26,.8);
-  diffuseColor.rgb=mix(diffuseColor.rgb,fl,gr*pth*smoothstep(.74,.88,abs(normalize(cross(dFdx(vW),
+  // yellow ones from spring on, the others in summer, and none once it is cold
+  float open=clamp(1.-uAutumn-uSnow-uSpring*(kind>1.5&&kind<2.5?0.:1.),0.,1.);
+  diffuseColor.rgb=mix(diffuseColor.rgb,fl,open*gr*pth*smoothstep(.74,.88,abs(normalize(cross(dFdx(vW),
     dFdy(vW))).y))*smoothstep(48.,64.,DD)*smoothstep(190.,110.,DD)*smoothstep(28.,20.,vW.y)*mix(.42*
     smoothstep(.42,.7,pn)*.2,step(1.-.42*smoothstep(.42,.7,pn),gh(fc))*smoothstep(.3,.2,length(fp)),
     fine(X*3.8))*.85);
@@ -40,12 +42,18 @@ export const NEAR_MARKS = `
   diffuseColor.rgb*=1.+vec3(1.9,1.05,.35)*uLamp*pow(smoothstep(3.4,0.,map.b*8.),2.);
   // the year: grass goes gold in autumn, and snow lies on whatever is flat
   diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.42,.98,.66),uAutumn*gr*.75);
+  // and fallen leaves lie under the trees they came from
+  float under=(1.-texture2D(tCol,landUv(vW.xz)).a)*uAutumn*pth;
+  vec2 lc=floor(X*9.);
+  float one=step(gh(lc)+.001,under*.6)*smoothstep(.5,.3,length(fract(X*9.)-.5));
+  diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.72,.4,.07),vec3(.6,.17,.05),step(.6,gh(lc+3.))),mix(under*.3,one,fine(X*9.)));
   float dull=dot(diffuseColor.rgb,vec3(.3,.55,.15));
   diffuseColor.rgb=mix(diffuseColor.rgb,dull*vec3(1.12,.98,.74),uSnow*gr*.85);
   float level=abs(normalize(cross(dFdx(vW),dFdy(vW))).y);
   float lies=uSnow*smoothstep(.5,.68,level+(gn(vW.xz*.9)-.5)*.16)*smoothstep(-.05,.12,vW.y);
   lies*=mix(1.,.45,smoothstep(1.2,.7,map.g*8.));
-  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.93,.95,.99)*(.95+.07*gn(vW.xz*.8)),lies);`;
+  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.93,.95,.99)*(.95+.07*gn(vW.xz*.8))*(1.+(gn(vW.xz*vec2(1.1,3.4)+gn(vW.xz*.5)*2.)-
+    .5)*.075*fine(vW.xz*3.4)*smoothstep(60.,15.,DD)),lies);`;
 /** Far off: pasture, woods, rock, snow and glacier, crisp however far you zoom. */
 export const FAR_MARKS = `
   vec3 no=normalize(vNo);

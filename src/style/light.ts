@@ -13,6 +13,8 @@ export const light = {
   uFeet: u(Array.from({ length: 6 }, () => new THREE.Vector4(0, 0, 0, 1))),
   // the year: each goes from 0 to 1
   uSpring: u(0), uAutumn: u(0), uSnow: u(0),
+  // how many of the leaves have fallen, and how much of still water is frozen
+  uFall: u(0), uIce: u(0),
 };
 export type Light = typeof light;
 

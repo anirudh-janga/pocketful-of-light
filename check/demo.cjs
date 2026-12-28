@@ -172,4 +172,16 @@ play(4311, '?still', READY, async (p, must) => {
       return unlike(a, dots(demo.view.renderer)) > 1;
     }, season));
   }
+  const cold = await see(() => { // it is winter now
+    const { view, world } = demo;
+    const drawn = [...view.crowd.families].filter(([key, f]) => /^(cow|flowers)\|/.test(key)
+      && [...f.parts.values()].flat(2).some((b) => b && b.count));
+    const ice = view.year.ice;
+    world.state.day = 6; // a thaw
+    for (let i = 0; i < 40; i++) demo.view.turnYear(0.1);
+    return { blades: view.meadow.blades, drawn: drawn.map(([key]) => key), ice, thawed: view.year.ice };
+  });
+  must('no grass shows through the snow', cold.blades === 0, `${cold.blades}`);
+  must('no cattle or flowers are out in it', cold.drawn.length === 0, cold.drawn.join());
+  must('the lake freezes when it is cold, and thaws when it is not', cold.ice > 0.9 && cold.thawed < 0.1, JSON.stringify(cold));
 });
