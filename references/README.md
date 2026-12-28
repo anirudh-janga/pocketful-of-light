@@ -9,7 +9,7 @@ folder. Study the shapes and details, then draw your own.
 - This repository is public, so a picture goes in only if its licence lets anybody share it: public domain, CC0, CC BY, CC BY-SA, or CC BY-NC-SA (these are marked, and may not be used for anything sold). If it says "all rights reserved", or says nothing, add a link at the bottom instead.
 - Give what it shows, who made it, the licence and the page it came from.
 - Make it about 1100 pixels on the long side, and leave out the camera data, which can hold a location.
-- Say in the plan which details to take from it.
+- Say in the story which details to take from it.
 
 These pictures were made smaller; nothing else was changed. Licences were read from each source on 27 December 2026.
 
