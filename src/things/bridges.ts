@@ -95,7 +95,8 @@ export const footbridge: Thing = {
           s.level(2, () => s.box([m * 0.42, 0.18, 0], [0.025, 0.035, long], wood));
         }
         s.level(3, () => {
-          for (let j = 0; j < 4; j++) s.box([0, 0.006, long * ((j + 0.5) / 4 - 0.5)], [0.88, 0.02, long / 4 - 0.012], { ...wood, color: tint(wood.color, ((j * 7 + k * 5) % 5) * 0.04 - 0.08) });
+          for (let j = 0; j < 4; j++) s.box([0, 0.006, long * ((j + 0.5) / 4 - 0.5)], [0.88, 0.02, long / 4 - 0.012], { ...wood,
+            color: tint(wood.color, ((j * 7 + k * 5) % 5) * 0.04 - 0.08) });
         });
       });
       s.level(2, () => {

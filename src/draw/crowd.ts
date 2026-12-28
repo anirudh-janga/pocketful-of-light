@@ -6,7 +6,8 @@ import type { Made } from '../detail/maker.ts';
 import type { Store } from '../detail/store.ts';
 import { detailOf, levelFor } from '../detail/sizer.ts';
 import type { Mat4 } from '../lib/matrix.ts';
-import { times } from '../lib/matrix.ts';
+import { smooth } from '../lib/numbers.ts';
+import { stand, times } from '../lib/matrix.ts';
 import { leafMaterial, leafShadow, solidMaterial, solidShadow } from './surfaces.ts';
 // Draws every thing there is, however many. All that share a shape are drawn together, in
 // up to four groups by how much detail they need just now.
@@ -16,6 +17,7 @@ export interface Drawn { thing: Thing; look: number; seed: number; at: Mat4; pos
 
 const SHADOW = 46; // things this near may throw a shadow into view, wherever you look
 const LEAST = 1.6; // smaller than this many dots, it is not drawn
+const RISE = [7, 17] as const; // dots
 const NOTICED = 60; // dots
 const BLOOMS = 'Flowers';
 
@@ -116,10 +118,19 @@ export class Crowd {
   private readonly view = new THREE.Frustum();
   private readonly m = new THREE.Matrix4();
   private readonly arrived: Made[] = [];
+  private readonly hear = (made: Made): void => { this.arrived.push(made); };
 
   constructor(store: Store) {
     this.store = store;
-    store.onMade((made) => this.arrived.push(made));
+    store.onMade(this.hear);
+  }
+
+  /** Lets go of all it holds. */
+  forget(): void {
+    for (const f of this.families.values()) for (const kinds of f.parts.values()) for (const b of kinds.flat()) b?.drop();
+    this.families.clear();
+    this.arrived.length = 0;
+    this.store.hush(this.hear);
   }
 
   private family(key: string): Family {
@@ -176,7 +187,8 @@ export class Crowd {
   }
 
   private one(d: Drawn, eye: THREE.Vector3, lens: number): void {
-    const { at, thing } = d;
+    const { thing } = d;
+    let { at } = d;
     const scale = Math.hypot(at[0], at[1], at[2]);
     const { long = 0, wide = 0, high = 0 } = thing.size;
     const size = (Math.max(long, wide, high) / METRES) * scale;
@@ -184,13 +196,16 @@ export class Crowd {
     const dots = (size * lens) / gap;
     if (dots < LEAST) return;
     const blooms = thing.group === BLOOMS;
-    if (blooms && dots * this.sharp < 26 && this.fixed === null) return; // from here the ground is painted with them
+    // from further off the ground is painted with flowers; nearer, they rise out of the grass
+    const risen = blooms && this.fixed === null ? smooth(RISE[0], RISE[1], dots * this.sharp) : 1;
+    if (risen <= 0) return;
     this.ball.center.set(at[12], at[13] + size * 0.4, at[14]);
     this.ball.radius = size * 0.85;
     const inView = this.view.intersectsSphere(this.ball);
     if ((blooms || gap > SHADOW) && !inView) return;
     if (inView && dots > NOTICED) this.seen.add(thing.id);
     if (thing.room && !this.rooms.has(thing.id)) this.rooms.set(thing.id, solidMaterial(thing.room));
+    if (risen < 1) at = times(at, stand(0, 0, 0, 0, Math.max(0.02, risen)));
     const want = this.fixed ?? detailOf(dots, this.sharp);
     const key = this.store.ask(thing.id, d.look, d.seed, levelFor(want, this.fixed === null ? 0.5 : 0), gap);
     const f = this.family(key);

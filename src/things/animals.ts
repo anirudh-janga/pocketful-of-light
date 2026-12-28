@@ -1,10 +1,10 @@
 import type { Pose, Thing } from '../core/thing.ts';
 import { Shaper } from '../core/shape.ts';
 import type { Level, Paint, Ring, Shape } from '../core/shape.ts';
-import { stand, times } from '../lib/matrix.ts';
+import { apply, stand, times } from '../lib/matrix.ts';
 import type { Mat4 } from '../lib/matrix.ts';
 import { TAU, hills, mix, smooth } from '../lib/numbers.ts';
-import { fourLegs, hinge } from '../abilities/legs.ts';
+import { bend, fourLegs, hinge } from '../abilities/legs.ts';
 import type { Leg } from '../abilities/legs.ts';
 import { onGround, roam, settle } from '../abilities/roam.ts';
 import type { Habits, Roaming } from '../abilities/roam.ts';
@@ -69,7 +69,8 @@ export const cow: Thing<Roaming> = {
       }),
       neck: make(seed, level, (s) => s.skin([ring(-0.05, -0.01, 0.07, 0.105), ring(0.07, 0, 0.065, 0.085), ring(0.18, 0.01, 0.056, 0.066)], fur(c.patch), 12)),
       head: make(seed, level, (s) => {
-        s.skin([ring(-0.05, 0.005, 0.045, 0.05), ring(0, 0.01, 0.063, 0.063), ring(0.07, -0.005, 0.054, 0.052), ring(0.13, -0.02, 0.046, 0.042), ring(0.165, -0.025, 0.03, 0.028)],
+        s.skin([ring(-0.05, 0.005, 0.045, 0.05), ring(0, 0.01, 0.063, 0.063), ring(0.07, -0.005, 0.054, 0.052), ring(0.13, -0.02, 0.046,
+          0.042), ring(0.165, -0.025, 0.03, 0.028)],
           (t) => fur(t > 0.72 ? '#e9cdbd' : c.patch), 12);
         eyes(s, 0.054, 0.024, 0.035, 0.011);
         s.level(2, () => {
@@ -151,9 +152,11 @@ export const fox: Thing<Roaming> = {
           (t, round) => fur(Math.cos(round) < -0.55 || (t > 0.82 && Math.cos(round) < 0.2) ? CREAM : RUST), 14);
         tufts(s, 90, 0.034, 0.112, RUST);
       }),
-      neck: make(seed, level, (s) => s.skin([ring(-0.02, 0, 0.026, 0.032), ring(0.045, 0, 0.021, 0.022)], (_t, round) => fur(Math.cos(round) < -0.2 ? CREAM : RUST), 12)),
+      neck: make(seed, level, (s) => s.skin([ring(-0.02, 0, 0.026, 0.032), ring(0.045, 0, 0.021, 0.022)], (_t,
+        round) => fur(Math.cos(round) < -0.2 ? CREAM : RUST), 12)),
       head: make(seed, level, (s) => {
-        s.skin([ring(-0.026, 0, 0.018, 0.018), ring(-0.004, 0.002, 0.031, 0.026), ring(0.016, 0, 0.026, 0.021), ring(0.032, -0.005, 0.013, 0.012), ring(0.056, -0.008, 0.0075, 0.0075)],
+        s.skin([ring(-0.026, 0, 0.018, 0.018), ring(-0.004, 0.002, 0.031, 0.026), ring(0.016, 0, 0.026, 0.021), ring(0.032, -0.005, 0.013,
+          0.012), ring(0.056, -0.008, 0.0075, 0.0075)],
           (t, round) => fur(Math.cos(round) < -0.1 && t > 0.15 ? CREAM : RUST), 14);
         s.ball([0, -0.005, 0.058], [0.0055, 0.005, 0.005], EYE, 8, 6);
         eyes(s, 0.0195, 0.006, 0.02, 0.0042);
@@ -169,7 +172,8 @@ export const fox: Thing<Roaming> = {
         }
       }),
       tail: make(seed, level, (s) => {
-        s.skin([ring(-0.155, 0, 0.004, 0.004), ring(-0.135, 0, 0.016, 0.016), ring(-0.09, 0, 0.023, 0.023), ring(-0.04, 0, 0.018, 0.018), ring(0, 0, 0.009, 0.009)],
+        s.skin([ring(-0.155, 0, 0.004, 0.004), ring(-0.135, 0, 0.016, 0.016), ring(-0.09, 0, 0.023, 0.023), ring(-0.04, 0, 0.018, 0.018),
+          ring(0, 0, 0.009, 0.009)],
           (t) => fur(t < 0.24 ? CREAM : RUST), 12);
       }),
       upper: make(seed, level, (s) => s.tube([0, 0.014, 0], [0, -0.045, 0], 0.017, 0.0085, fur(RUST), 8)),
@@ -191,8 +195,14 @@ export const fox: Thing<Roaming> = {
     const lower = [...legs.lower];
     // sitting: the front legs stand, the back sinks and the hind legs fold under it
     const tip = sit * 0.62;
-    const drop = sit * 0.048;
+    const drop = sit * 0.028;
     const body = hinge(0, -drop, -sit * 0.012, -tip);
+    for (const k of sit > 0.02 ? [0, 1] : []) { // straight down from the raised shoulder
+      const leg = FOX_LEGS[k];
+      const [x, y, z] = apply(body, [leg.x, leg.hip, leg.z]);
+      const b = bend({ ...leg, x, hip: y, z }, 0, 0);
+      [upper[k], lower[k]] = [b.upper, b.lower];
+    }
     for (const k of [2, 3]) {
       const x = FOX_LEGS[k].x * (1 + sit * 0.35);
       if (sit > 0.02) {
@@ -247,7 +257,8 @@ export const duck: Thing<Floating> = {
     const c = DUCKS[look];
     return {
       body: make(seed, level, (s) => {
-        s.skin([ring(-0.092, 0.036, 0.004, 0.004), ring(-0.07, 0.026, 0.017, 0.013), ring(-0.03, 0.017, 0.032, 0.026), ring(0.015, 0.014, 0.034, 0.03), ring(0.048, 0.016, 0.025, 0.026), ring(0.064, 0.02, 0.01, 0.012)],
+        s.skin([ring(-0.092, 0.036, 0.004, 0.004), ring(-0.07, 0.026, 0.017, 0.013), ring(-0.03, 0.017, 0.032, 0.026), ring(0.015, 0.014,
+          0.034, 0.03), ring(0.048, 0.016, 0.025, 0.026), ring(0.064, 0.02, 0.01, 0.012)],
           (t) => fur(t > 0.7 ? c.breast : t < 0.2 ? '#3a3533' : c.body), 14);
         s.level(2, () => { for (const m of [-1, 1]) s.ball([m * 0.028, 0.027, -0.012], [0.009, 0.015, 0.046], fur(c.wing), 9, 6); });
         s.level(3, () => { for (const m of [-1, 1]) s.box([m * 0.036, 0.026, -0.028], [0.003, 0.007, 0.018], { color: '#4358a8', kind: 'metal' }); });

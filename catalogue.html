@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
 <title>Catalogue · Inkwell Railways</title>
-<meta name="description" content="Everything drawn in Inkwell Railways, one thing at a time.">
+<meta name="description" content="Everything in Inkwell Railways, one thing at a time.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent }
@@ -38,6 +39,9 @@ main { grid-area: main; position: relative; min-width: 0; overflow: hidden }
 #title { position: absolute; top: 14px; left: 14px; padding: 9px 16px 10px; max-width: calc(100% - 28px) }
 h2 { font-size: 20px; line-height: 1.2; margin: 0 }
 #about { margin: 2px 0 0; font-size: 14px; color: #6b5a4a }
+#more { margin: 6px 0 0; font-size: 15px; max-width: 46ch }
+#more:empty { display: none }
+#side a { color: #8c2f2b; display: inline-block; padding: 4px 0 }
 #controls { position: absolute; left: 14px; right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: flex-start; gap: 8px; pointer-events: none }
 .row { display: flex; padding: 4px; pointer-events: auto; max-width: 100%; overflow-x: auto }
 .row button { flex: none }
@@ -63,20 +67,22 @@ h2 { font-size: 20px; line-height: 1.2; margin: 0 }
 <nav id="side" aria-label="Everything in the game">
   <header>
     <h1>Catalogue</h1>
-    <p><span id="total"></span> drawn in Inkwell Railways</p>
+    <p><span id="total"></span>, one at a time.</p>
     <input id="search" type="search" placeholder="Find something" aria-label="Find something" autocomplete="off">
   </header>
   <div id="list"></div>
 </nav>
 <main>
   <canvas id="view" aria-label="Drag to turn it. Hold Shift to move it. Scroll to come closer."></canvas>
-  <div id="title" class="panel" aria-live="polite"><h2 id="name"></h2><p id="about"></p></div>
+  <div id="title" class="panel" aria-live="polite"><h2 id="name"></h2><p id="about"></p><p id="more"></p></div>
   <button id="menu" class="panel" type="button" aria-expanded="false" aria-controls="side">List</button>
   <div id="controls">
     <div id="acts" class="row panel" role="group" aria-label="What it does" title="Key B for the next one"></div>
     <div id="looks" class="row panel" role="group" aria-label="Which one"></div>
     <div class="rows">
       <div id="hours" class="row panel" role="group" aria-label="Time of day"></div>
+      <div id="seasons" class="row panel" role="group" aria-label="Season"></div>
+      <div id="detail" class="row panel" role="group" aria-label="How much detail"></div>
       <div class="row panel">
         <button id="play" type="button" title="Key P">Pause</button>
         <button id="further" type="button" title="Key -" aria-label="Further away">−</button>
@@ -88,6 +94,6 @@ h2 { font-size: 20px; line-height: 1.2; margin: 0 }
     </div>
   </div>
 </main>
-<script type="module" src="/src/catalogue/page.js"></script>
+<script type="module" src="./src/catalogue/page.ts"></script>
 </body>
 </html>

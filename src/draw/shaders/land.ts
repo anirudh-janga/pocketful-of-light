@@ -40,6 +40,8 @@ export const NEAR_MARKS = `
   diffuseColor.rgb*=1.+vec3(1.9,1.05,.35)*uLamp*pow(smoothstep(3.4,0.,map.b*8.),2.);
   // the year: grass goes gold in autumn, and snow lies on whatever is flat
   diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.42,.98,.66),uAutumn*gr*.75);
+  float dull=dot(diffuseColor.rgb,vec3(.3,.55,.15));
+  diffuseColor.rgb=mix(diffuseColor.rgb,dull*vec3(1.12,.98,.74),uSnow*gr*.85);
   float level=abs(normalize(cross(dFdx(vW),dFdy(vW))).y);
   float lies=uSnow*smoothstep(.5,.68,level+(gn(vW.xz*.9)-.5)*.16)*smoothstep(-.05,.12,vW.y);
   lies*=mix(1.,.45,smoothstep(1.2,.7,map.g*8.));

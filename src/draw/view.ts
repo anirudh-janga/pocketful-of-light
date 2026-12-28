@@ -82,7 +82,8 @@ export class View {
   }
 }
 
-function* drawn(beings: World['beings']): Generator<{ thing: World['beings'][0]['thing']; look: number; seed: number; at: World['beings'][0]['at']; pose: World['beings'][0]['pose'] }> {
+function* drawn(beings: World['beings']): Generator<{ thing: World['beings'][0]['thing']; look: number; seed: number;
+  at: World['beings'][0]['at']; pose: World['beings'][0]['pose'] }> {
   for (const b of beings) {
     if (b.thing.pose && !b.pose) b.pose = restPose(b);
     yield { thing: b.thing, look: b.placement.look, seed: b.placement.seed, at: b.at, pose: b.pose };
@@ -91,7 +92,8 @@ function* drawn(beings: World['beings']): Generator<{ thing: World['beings'][0][
 /** How a sleeping animal is held: as it would be on waking. */
 function restPose(b: World['beings'][0]): World['beings'][0]['pose'] {
   const p = b.placement;
-  const senses = { time: 0, hour: 12, visitor: null, act: '', ground: () => 0, dry: () => true, rail: () => ({ x: 0, y: 0, z: 0, turn: 0, climb: 0, gone: 0, speed: 0 }) };
+  const senses = { time: 0, hour: 12, visitor: null, act: '', ground: () => 0, dry: () => true, rail: () => ({ x: 0, y: 0, z: 0, turn: 0,
+    climb: 0, gone: 0, speed: 0 }) };
   return b.thing.pose!(b.thing.start?.(p.seed, p.at, p.index), senses);
 }
 

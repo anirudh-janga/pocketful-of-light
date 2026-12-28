@@ -116,7 +116,7 @@ export const flowers: Thing = {
       const d = site.dice('meadow');
       const { land } = site;
       for (let k = 0; k < 30000; k++) {
-        const [x, z, luck, turn, size] = [d.between(-150, 150), d.between(-150, 150), d.next(), d.next() * TAU, d.between(0.8, 1.25)];
+        const [x, z, luck, turn, size] = [d.between(-150, 150), d.between(-150, 150), d.next(), d.next() * TAU, d.between(1.35, 1.9)];
         const patch = smooth(0.5, 0.66, hills(x / 11 + 20, z / 11, 3));
         if (luck > 0.05 + patch * 0.62) continue;
         const y = land.at(x, z);

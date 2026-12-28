@@ -77,6 +77,8 @@ async function begin(): Promise<void> {
   const hands = new Hands(canvas, orders);
   for (const id of ['hour', 'season', 'sound', 'album', 'act', 'way'] as const) $(id).onclick = orders[id];
   $('shutter').onclick = orders.photo;
+  // for whoever is working on the game: ?gate in the address shows what is let in to the world
+  $('gate').hidden = !asked.has('gate');
   $('gate').onclick = () => showGate(world);
   $('shut').onclick = () => $<HTMLDialogElement>('sheet').close();
   $('sound').textContent = speaker.on ? 'Sound on' : 'Sound off';

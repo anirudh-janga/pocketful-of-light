@@ -104,7 +104,8 @@ export function window(s: Shaper, at: V3, wide: number, high: number, look: Wind
     for (const m of [-1, 1]) {
       const sx = x + m * (wide / 2 + wide * 0.27 + 0.03);
       for (let k = 0; k < 7; k++) s.box([sx, y + high * (k / 7 - 0.43), z + 0.026], [wide * 0.4, 0.012, 0.012], dark);
-      for (const t of [-0.36, 0.36]) s.level(4, () => s.box([x + m * (wide / 2 + 0.035), y + high * t, z + 0.032], [0.05, 0.012, 0.01], { color: '#3a3536', kind: 'metal' }));
+      for (const t of [-0.36, 0.36]) s.level(4, () => s.box([x + m * (wide / 2 + 0.035), y + high * t, z + 0.032], [0.05, 0.012, 0.01],
+        { color: '#3a3536', kind: 'metal' }));
     }
   });
   if (look.flowers) flowerBox(s, [x, y - high / 2 - 0.05, z + 0.09], wide * 1.1, look.flowers);

@@ -3,7 +3,7 @@
 This says how the game is built, how we want it to be built, and the names of the patterns we use.
 What to build, and in which order, is in [plans/](plans/README.md). Rules for working on it are in [AGENTS.md](AGENTS.md).
 
-**Read this first: much of it is the aim, not today.** [Where we are now](#where-we-are-now) says which parts exist.
+**Read this first: some of it is still the aim.** [Where we are now](#where-we-are-now) says which parts exist.
 
 ## The idea in one minute
 
@@ -99,7 +99,41 @@ interface Thing<Look, State, Pose> {
 
 How recipes gain detail, and how that is blended, is in [plans/ENGINE.md](plans/ENGINE.md).
 
-## 4. One frame
+## 4. Building the world: the lifecycle and the gate
+
+The world is built in steps. A thing asks, in `joins`, to be told about the ones it cares for:
+
+```ts
+export const lamp: Thing = {
+  id: 'lamp', name: 'Lane lantern', group: 'Yards and lanes', size: { high: 3.3 },
+  recipe: (look, seed, level) => ({ … }),
+  joins: { town(site) { for (const spot of …) site.put(spot); } },
+};
+```
+
+| When | Moments |
+|---|---|
+| Building, in this order | `terrain`, `water`, `railway`, `town`, `plants`, `animals`, then `ready` |
+| Living in it | `step`, `hour`, `wake` and `sleep` (something came near, or was left behind), `picture` |
+| Changing it while you watch | `admitted`, `removed` |
+
+- **`Site`** is what a thing is given while building. It reads the land, asks whether ground is free, and puts itself down. Each thing has dice of its own there, so letting one in never moves another.
+- **The gate** is the list in `src/world/admitted.ts`. `drawing` means in the catalogue only; `world` means in the open world too. New things start as `drawing`.
+- **The road of every object:** draw it, look at it in the catalogue, pass `npm test` (size, weight, detail that only adds), then change its word to `world`.
+- Sound, the album and the page can listen to the same moments.
+
+## 5. Visual oddities
+
+Things that once looked wrong are written down in code, in `src/catalogue/oddities.ts`: what a player would see, why it happened, what stops it, which files do that, and which check would catch it. Each is a page of its own in the catalogue, running the very code that prevents it, such as a house going from coarse to fine and back.
+
+How detail is blended:
+
+1. A recipe marks each part with the level, 1 to 4, at which it appears, and the spot it grows out of. A finer level is the rougher one with more added at the end.
+2. The sizer turns how many dots tall a thing looks into a detail between 1 and 4. Which way you look never matters.
+3. The store has the finer shape made in the background, a little before it is needed, the nearest first.
+4. The graphics chip slides each new part out of its spot as the detail passes its level. A shape that comes late still grows in gently.
+
+## 6. One frame
 
 1. **Actions.** Mouse, keys and touch become the same few actions, such as `walk`, `climb aboard`, `take picture`.
 2. **State.** Everything near you takes one step.
@@ -178,50 +212,47 @@ The catalogue uses the same steps from 3 on. It has no map: it asks for the fox 
 Only the outside layer may import Three.js. Shapes from recipes are plain lists of numbers, so they can be made in a second thread and tested
 without a browser, and so that a move to something else would touch one layer.
 
-## Folders we are heading for
+## Folders
 
 ```
-src/map/        the layers, the squares and the loader. Numbers only
-src/things/     one file for each object: size, looks, recipe, acts, step, pose
-src/abilities/  walk, swim, graze, float… shared by things
-src/state/      the world now, saving and opening it
-src/detail/     sizer, workshop, store
-src/draw/       the only folder that knows Three.js: blender, grass, water, sky, outlines
-src/player/     actions, camera, album, journal, buttons
+src/lib/        numbers, dice, matrices. Knows nothing of the game
+src/core/       what a shape and a thing are; the lifecycle; the registry and the gate
+src/map/        the plan of the land: terrain, streams, railway, colours. Numbers only
+src/abilities/  roam, legs, float: shared by things
+src/things/     one description for each object: size, looks, recipe, acts, step, pose, joins
+src/world/      the world being built and lived in; the state; the timetable; who is let in
+src/detail/     sizer, store, and the makers that work in the background
+src/draw/       knows Three.js: crowd, ground, grass, water, sky, painter, and how much this machine can draw
+src/player/     hands, walking, camera, pictures, album
 src/sound/      what you hear
-src/catalogue/  every thing, one at a time
+src/page/       the sheets that open over the world
+src/catalogue/  every thing, one at a time, and the oddities
+src/main.ts     puts them together
+legacy/         drawings of the first game, in JavaScript, for the catalogue only
+maps/           the places of the first game, kept as numbers
 ```
 
-Imports go one way: `things` and `abilities` know nothing of the rest; `map`, `state` and `detail` do not know how things are drawn; `draw`, `player` and `sound` sit on top.
+`test/project.ts` holds the list of which folder may use which, and fails if one breaks it.
 
 ## Where we are now
 
 | Part | Today |
 |---|---|
-| Map | Seven places, each described in its own `land.js`, 300 by 250 units. Layers are made in the right order, but for one place at a time |
-| One place at a time | Which place it is, is settled when the page loads, and its homes, trees and heights are shared by every file. This is the largest thing to change |
-| Squares | Grass only |
-| State | The album, the journal and settings are saved. Moving things mostly work from the time, but some keep a state hidden inside the drawing code |
-| Things | Each has a drawing function of its own, in files shared with others like it. Buildings, animals, boats and trains are each made in a different way |
-| Acts | Animals have named acts, in `lives.js`. The catalogue uses them |
-| Detail | Grass, flowers and trees change with distance. All else is one shape |
-| Language | JavaScript |
-
-[AGENTS.md](AGENTS.md) lists the files as they are.
+| Map | One valley, Firnmere, 360 units across. A map is a value handed to whoever needs it, so two can exist at once |
+| Squares | Grass and ground. Things are not loaded square by square yet; the whole valley is built at the start |
+| State | Pure, and saved on your computer with a version number |
+| Things | Nineteen made the new way. The 191 drawings of the first game are looked at in the catalogue, and nothing else may use them |
+| Detail | Four levels, blended, for every new thing |
+| Layers | Mountains, water, railway and lanes are made by the map; homes, plants and animals by things, through the lifecycle |
+| Actions | Walk, look, zoom, ride, take a picture |
 
 ## Getting there
 
-A little at a time, with the game playable on `main` throughout.
-
-1. Readable lines and TypeScript ([Code 1 and 2](plans/CODE.md)).
-2. The `Thing` pattern and the detail engine, on one farmhouse, then the fox ([Engine 1 to 4](plans/ENGINE.md)).
-3. **A place becomes a value that is handed over**, not something every file reaches for. Then two can exist at once.
-4. **One map.** The seven places are set down on it, and the country between them is made.
-5. **Squares** for everything, so you can walk from one town to the next without a break.
-6. The railway across it ([Railway](plans/RAILWAY.md)), which needs the one map first.
-7. Every other thing moves to the pattern when it is next worked on, not before.
-
-Steps 3 to 5 need a plan of their own, with stories and checks, before any code.
+1. ~~TypeScript, the `Thing` pattern, the detail engine, a map that is handed over.~~ Done in [the demo](plans/DEMO.md).
+2. **Objects, one at a time:** drawn again in the catalogue with more detail, then let in.
+3. **Squares** for everything, so that the world can be larger than what is built at the start.
+4. **One map.** The seven kept places are set down on it, and the country between them is made. Needs a plan of its own.
+5. The railway across it ([Railway](plans/RAILWAY.md)).
 
 ## How we know it works
 

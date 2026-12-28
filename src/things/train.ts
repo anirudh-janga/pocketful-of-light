@@ -145,7 +145,8 @@ function cab(s: Shaper, lining: Paint): void {
   s.level(2, () => {
     const roll = s.dice('coal');
     for (let k = 0; k < 40; k++) {
-      s.ball([roll.between(-0.3, 0.3), 0.75 + roll.between(0, 0.03), -1.14 + roll.between(-0.11, 0.11)], [0.035, 0.03, 0.035], { color: '#34343a', kind: 'rock' }, 5, 4, 0.5);
+      s.ball([roll.between(-0.3, 0.3), 0.75 + roll.between(0, 0.03), -1.14 + roll.between(-0.11, 0.11)], [0.035, 0.03, 0.035],
+        { color: '#34343a', kind: 'rock' }, 5, 4, 0.5);
     }
   });
   for (const z of [-0.42, -1.0]) { // the ends have two round windows each

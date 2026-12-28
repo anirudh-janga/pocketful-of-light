@@ -9,7 +9,7 @@ export class Store {
   private busy = 0;
   private readonly makers: Worker[];
   private readonly free: Worker[];
-  private readonly hear: ((made: Made) => void)[] = [];
+  private hear: ((made: Made) => void)[] = [];
 
   constructor() {
     const many = Math.min(3, Math.max(1, (navigator.hardwareConcurrency || 4) - 2));
@@ -36,6 +36,10 @@ export class Store {
   onMade(hear: (made: Made) => void): void {
     this.hear.push(hear);
     for (const { made } of this.kept.values()) if (made) hear(made);
+  }
+
+  hush(hear: (made: Made) => void): void {
+    this.hear = this.hear.filter((h) => h !== hear);
   }
 
   ask(thing: string, look: number, seed: number, level: Level, near = 0): string {

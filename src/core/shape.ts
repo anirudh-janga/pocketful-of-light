@@ -73,6 +73,8 @@ export class Shaper {
   private readonly source: Dice;
   private readonly faces: Face[] = [];
   private readonly cards: Card[] = [];
+  private readonly thrown: Dice[] = [];
+  private readonly turns = { 1: 0, 2: 0, 3: 0, 4: 0 };
   private now: Level = 1;
   private place: Mat4 = STILL;
   private from: V3 | null = null;
@@ -84,16 +86,22 @@ export class Shaper {
 
   /** Dice for one part, by name. */
   dice(part: string): Dice {
-    return this.source.part(part);
+    const d = this.source.part(part);
+    this.thrown.push(d);
+    return d;
   }
 
-  /** Draws only when this much detail is asked for. */
+  /** Draws only when this much detail is asked for. Numbers thrown in here are put back
+   * afterwards, so finer detail can never move anything rougher. */
   level(level: Level, draw: () => void): void {
+    const turn = this.turns[level]++;
     if (level > this.wanted) return;
     const before = this.now;
+    const back = this.thrown.map((d) => d.aside(`level ${level}, ${turn}`));
     this.now = level;
     draw();
     this.now = before;
+    for (const put of back) put();
   }
 
   /** Draws inside a frame of its own: turned, moved or made larger. */

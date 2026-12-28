@@ -1,0 +1,96 @@
+// Things that once looked wrong, or easily could, and what keeps them from doing so.
+// Each one can be watched by itself in the catalogue at `watch`, under the group
+// "Oddities". When you see a new one, write it down here first, then mend it.
+export interface Oddity {
+  id: string;
+  name: string;
+  /** what a player would notice */
+  seen: string;
+  why: string;
+  cure: string;
+  /** the code that does it */
+  where: readonly string[];
+  /** the check that would catch it coming back, or null if only eyes can */
+  check: string | null;
+  mended: boolean;
+}
+
+export const ODDITIES: readonly Oddity[] = [
+  {
+    id: 'swap', name: 'Things change shape as you come near', mended: true,
+    seen: 'A tree or a house turns into another one in front of you.',
+    why: 'A rough shape was taken away and a finer one put in its place.',
+    cure: 'Finer detail grows out of the rough shape and nothing is taken away. How much there is goes only by how large it looks.',
+    where: ['src/core/shape.ts', 'src/draw/surfaces.ts', 'src/draw/crowd.ts', 'src/detail/sizer.ts'], check: 'test/shapes.ts',
+  },
+  {
+    id: 'dice', name: 'Fine detail moves the rough parts', mended: true,
+    seen: 'Boughs or windows jump sideways when finer ones arrive.',
+    why: 'Fine parts took numbers from the same dice as the rough parts, so every later number moved on.',
+    cure: 'Each level of detail throws numbers of its own, and then puts the dice back as they were.', where: ['src/lib/dice.ts',
+      'src/core/shape.ts'], check: 'test/shapes.ts',
+  },
+  {
+    id: 'late', name: 'Detail arrives late, all at once', mended: true,
+    seen: 'You walk up to a plain wall, and its boards appear in one blink.',
+    why: 'The shape was still being made when you got there.',
+    cure: 'Shapes are asked for before they are needed, the nearest first, and grow in from nothing even if they come late.',
+    where: ['src/detail/store.ts', 'src/draw/crowd.ts'], check: null,
+  },
+  {
+    id: 'grass', name: 'Grass shivers as you walk or turn', mended: true,
+    seen: 'Blades jump, thin out or change length when you move.',
+    why: 'Which blades were drawn went by squares of ground, and by which way you looked.',
+    cure: 'Each blade keeps its own spot, and grows in or shrinks away by its own distance from you.',
+    where: ['src/draw/grass.ts', 'src/draw/shaders/grass.ts'], check: 'check/demo.cjs',
+  },
+  {
+    id: 'flowers', name: 'Flowers wink in and out', mended: true,
+    seen: 'Clumps of flowers appear a little way ahead of you.',
+    why: 'They were left out below a certain size.',
+    cure: 'They rise out of the grass as they come near.', where: ['src/draw/crowd.ts'], check: null,
+  },
+  {
+    id: 'shadows', name: 'The edges of shadows crawl', mended: true,
+    seen: 'The edge of a shadow boils as you walk past.',
+    why: 'The picture of the shadows slid along with you, by less than one of its dots.',
+    cure: 'It moves in whole dots, and never goes by which way you look.', where: ['src/draw/sky.ts'], check: 'check/demo.cjs',
+  },
+  {
+    id: 'grain', name: 'Fine marks shimmer far away', mended: true,
+    seen: 'Shingles, boards or gravel sparkle in the distance.',
+    why: 'The pattern is finer than one dot of the screen.',
+    cure: 'Marks fade out before they get that small.', where: ['src/draw/shaders/wind.ts', 'src/draw/surfaces.ts'], check: null,
+  },
+  {
+    id: 'feet', name: 'Animals glide', mended: true,
+    seen: 'Legs move, but the feet slide over the ground.',
+    why: 'Legs were moved by the clock.',
+    cure: 'Legs go by how far the animal has walked, and a foot that is down stays where it is.',
+    where: ['src/abilities/legs.ts', 'src/abilities/roam.ts'], check: 'test/animals.ts',
+  },
+  {
+    id: 'flat', name: 'Light with no shape to it', mended: true,
+    seen: 'A bridge or a wall is one even colour, as if cut from paper.',
+    why: 'The shaded side got as much light as the sunny side.',
+    cure: 'The sky lights the shade from above, and it is darker near the ground.', where: ['src/draw/light.ts', 'src/draw/surfaces.ts'], check: null,
+  },
+  {
+    id: 'lamps', name: 'Lamps glow like blobs', mended: true,
+    seen: 'At night a window is a patch of white, with nothing in it.',
+    why: 'The lamplight was brighter than the picture could hold.',
+    cure: 'Lamps are soft, and only a little of their light spreads.', where: ['src/draw/painter.ts', 'src/draw/surfaces.ts'], check: null,
+  },
+  {
+    id: 'water', name: 'Water in the wrong place', mended: true,
+    seen: 'Land in the lake, a stream that runs uphill, or a bridge under water.',
+    why: 'Land, water and railway were each laid without asking the others.',
+    cure: 'They are laid in one order, each reading the ones before it.', where: ['src/map/land.ts', 'src/map/streams.ts', 'src/map/railway.ts'],
+    check: 'test/map.ts',
+  },
+];
+export const oddity = (id: string): Oddity => {
+  const o = ODDITIES.find((q) => q.id === id);
+  if (!o) throw new Error(`there is no oddity called ${id}`);
+  return o;
+};

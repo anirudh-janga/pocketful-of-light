@@ -8,6 +8,8 @@ export interface Dice {
   chance(p: number): boolean;
   /** Fresh dice for one part. Asking does not use up a number here. */
   part(name: string | number): Dice;
+  /** Throws other numbers until what it gives back is called; then goes on as if nothing had happened. */
+  aside(name: string): () => void;
 }
 
 function stir(seed: number, name: string): number {
@@ -30,6 +32,11 @@ export function dice(seed: number): Dice {
     between: (low, high) => low + next() * (high - low),
     pick: (list) => list[Math.floor(next() * list.length)],
     chance: (p) => next() < p,
+    aside: (name) => {
+      const before = a;
+      a = stir(a, name);
+      return () => { a = before; };
+    },
     part: (name) => dice(stir(seed, String(name))),
   };
 }
