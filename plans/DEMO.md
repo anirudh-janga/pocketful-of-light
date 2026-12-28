@@ -30,6 +30,7 @@ Their old drawings are in the catalogue under "First game", to be drawn again on
 ## What we know is still rough
 
 - The fox sits too stiffly, like a wedge. It stays behind the gate until that is mended.
+- Wild flowers are few and plain. They should fill a meadow, with leaves and heads worth a close look.
 - Close up, needles of the spruce are large, flat stars.
 - The end of the glacier, where the river comes out, is a plain step.
 - Real speed, the sound by ear and the feel of the mouse have not been tried on a real computer.

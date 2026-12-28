@@ -118,7 +118,9 @@ export class Crowd {
   private readonly view = new THREE.Frustum();
   private readonly m = new THREE.Matrix4();
   private readonly arrived: Made[] = [];
-  private readonly hear = (made: Made): void => { this.arrived.push(made); };
+  private readonly hear = (made: Made): void => {
+    if (this.families.has(made.key)) this.arrived.push(made); // not what others asked for
+  };
 
   constructor(store: Store) {
     this.store = store;
@@ -135,7 +137,11 @@ export class Crowd {
 
   private family(key: string): Family {
     let f = this.families.get(key);
-    if (!f) this.families.set(key, (f = new Family()));
+    if (!f) {
+      this.families.set(key, (f = new Family()));
+      const made = this.store.made(key);
+      if (made) this.arrived.push(made);
+    }
     return f;
   }
 

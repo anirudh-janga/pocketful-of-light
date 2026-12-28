@@ -63,7 +63,7 @@ const BLOOMS: readonly Bloom[] = [
 /** One flower on its stem. Petals are set round the heart as real ones are. */
 function bloom(s: Shaper, b: Bloom, at: V3, k: number): void {
   const d = s.dice(`flower${k}`);
-  const tall = b.tall * d.between(0.75, 1.2);
+  const tall = b.tall * d.between(1.15, 1.7); // they have to reach the light over the grass
   const [lean, way] = [d.between(0.02, 0.07), d.next() * TAU];
   const top: V3 = [at[0] + Math.cos(way) * lean, tall, at[2] + Math.sin(way) * lean];
   s.growFrom(at, () => {
@@ -100,7 +100,7 @@ function petal(s: Shaper, b: Bloom, color: string): void {
 }
 
 export const flowers: Thing = {
-  id: 'flowers', name: 'Wild flowers', group: 'Flowers', looks: BLOOMS.map((b) => b.name), variants: 3, size: { high: 0.9 },
+  id: 'flowers', name: 'Wild flowers', group: 'Flowers', looks: BLOOMS.map((b) => b.name), variants: 3, size: { high: 1.1 },
   recipe(look, seed, level) {
     const s = new Shaper(seed, level);
     const d = s.dice('bunch');
@@ -116,7 +116,7 @@ export const flowers: Thing = {
       const d = site.dice('meadow');
       const { land } = site;
       for (let k = 0; k < 30000; k++) {
-        const [x, z, luck, turn, size] = [d.between(-150, 150), d.between(-150, 150), d.next(), d.next() * TAU, d.between(1.35, 1.9)];
+        const [x, z, luck, turn, size] = [d.between(-150, 150), d.between(-150, 150), d.next(), d.next() * TAU, d.between(1.1, 1.4)];
         const patch = smooth(0.5, 0.66, hills(x / 11 + 20, z / 11, 3));
         if (luck > 0.05 + patch * 0.62) continue;
         const y = land.at(x, z);

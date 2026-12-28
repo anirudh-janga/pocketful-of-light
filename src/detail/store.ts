@@ -35,9 +35,12 @@ export class Store {
   /** Tells `hear` whenever a shape is ready. */
   onMade(hear: (made: Made) => void): void {
     this.hear.push(hear);
-    for (const { made } of this.kept.values()) if (made) hear(made);
   }
 
+  /** The finest that has been made so far. */
+  made(key: string): Made | null {
+    return this.kept.get(key)?.made ?? null;
+  }
   hush(hear: (made: Made) => void): void {
     this.hear = this.hear.filter((h) => h !== hear);
   }
