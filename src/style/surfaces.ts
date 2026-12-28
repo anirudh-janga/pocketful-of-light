@@ -53,6 +53,7 @@ const MARKS = `
   else if(${is('stem')}){ base*=.82+.36*smoothstep(0.,.2,q3.y); }
   else if(${is('leafy')}){ base=mix(base*1.18,vec3(.42,.2,.05),uAutumn); }
   float snow=uSnow*vSnowy*smoothstep(.3,.62,Nw.y+(gn(vWorld.xz*2.3)-.5)*.3); if(${is('lamp')}||${is('glass')}) snow=0.;
+  if(all(greaterThan(vLocal,uRoomLow))&&all(lessThan(vLocal,uRoomHigh))) snow=0.; // none falls indoors
   diffuseColor.rgb=mix(base,vec3(.95,.965,1.),snow);`;
 
 const FINISH = `{ vec3 own=diffuseColor.rgb, V=normalize(vViewPosition), Vw=inverseTransformDirection(V,viewMatrix), N2=normalize(vWn);

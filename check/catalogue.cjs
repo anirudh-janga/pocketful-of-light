@@ -1,6 +1,7 @@
 const { play, tools } = require('./browser.cjs');
 // Opens every entry in the catalogue, in turn, and asks each new thing for all it can do.
 // PART=1/2 does half of them, so that two can run side by side.
+// Every check has a port of its own: demo 4311, these 4312 and 4313, style 4314. The last takes no other.
 const [part, parts] = (process.env.PART || '1/1').split('/').map(Number);
 play(4311 + part, 'catalogue.html?still', 'globalThis.catalogue', async (p, must) => {
   await p.evaluate(tools);

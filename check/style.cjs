@@ -15,7 +15,7 @@ const url = (file) => `data:image/png;base64,${fs.readFileSync(file).toString('b
 // The same computer draws the same picture dot for dot; the room left is for other ones.
 const [WHOLE, PART, LINES] = [0.5, 4, 0.04];
 
-play(Number(process.env.PORT ?? 4313), 'style.html?still', 'globalThis.style', async (p, must) => {
+play(Number(process.env.PORT ?? 4314), 'style.html?still', 'globalThis.style', async (p, must) => {
   fs.rmSync(NOW, { recursive: true, force: true });
   const names = await p.evaluate(() => style.names);
   for (const name of names) {

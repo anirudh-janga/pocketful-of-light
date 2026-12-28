@@ -4,7 +4,7 @@ import type { Level, Paint, Ring, Shape } from '../core/shape.ts';
 import { stand, times } from '../lib/matrix.ts';
 import type { V3 } from '../lib/matrix.ts';
 import { TAU, mix, smooth } from '../lib/numbers.ts';
-import { fourLegs, hinge } from '../abilities/legs.ts';
+import { fold, fourLegs, hinge } from '../abilities/legs.ts';
 import type { Leg } from '../abilities/legs.ts';
 import { onGround, roam, settle } from '../abilities/roam.ts';
 import type { Habits, Roaming } from '../abilities/roam.ts';
@@ -66,10 +66,26 @@ function patches(s: Shaper): (at: V3) => number {
   };
 }
 
+/** How a cow holds herself. `low` is how far she has sunk down, with her legs folded under her. */
+export function cowPose(t: number, s: Pick<Roaming, 'gone' | 'going' | 'down' | 'alert'>, low = 0): Pose {
+  const legs = low ? fold(COW_LEGS, low) : fourLegs(COW_LEGS, s.gone, s.going, 0.36, 0.035);
+  const chew = Math.sin(t * 5) * 0.02 * (1 - s.going);
+  const nod = Math.sin((s.gone / 0.36) * TAU * 2) * 0.03 * s.going;
+  const neck = hinge(0, 0.43 - low, 0.34, mix(-0.35, 1.12, s.down) + nod - s.alert * 0.2, Math.sin(t * 0.3) * 0.3 * (1 - s.down) * (1 - s.going));
+  const head = times(neck, hinge(0, 0.02, 0.2, mix(0.5, 0.15, s.down) + chew));
+  return {
+    body: [stand(0, -low, 0)], neck: [neck], head: [head], bell: [times(neck, stand(0, -0.084, 0.104, 0, 1, -mix(-0.35, 1.12, s.down)))], strap: [neck],
+    tail: [hinge(0, 0.47 - low, -0.4, 0.1 - low * 2, 0, Math.sin(t * 1.9) * 0.25 * smooth(0.2, 0.8, Math.sin(t * 0.7)))], ...legs,
+  };
+}
+
+/** Where the herds graze. Each has its barn close by. */
+export const PASTURES = [[-74, 4], [-24, -52], [30, -50], [62, 40], [-12, 62]] as const;
+
 export const cow: Thing<Roaming> = {
   id: 'cow', name: 'Alpine cow', group: 'Animals', looks: COWS.map((c) => c.name), variants: 2, solid: 0.35,
   size: { long: 2.4, high: 1.45 },
-  about: (_look, year) => about(year, 0, 2), // cattle spend the winter in the warm, under the farmhouse roof
+  about: (_look, year) => about(year, 0, 2), // cattle spend the winter in the warm of the barn
   acts: [['', 'A day in the meadow'], ['walk', 'Walk'], ['graze', 'Graze'], ['look', 'Chew and look about'], ['watch', 'Notice you']],
   recipe(look, seed, level) {
     const c = COWS[look];
@@ -160,23 +176,12 @@ export const cow: Thing<Roaming> = {
   start: (seed, at) => settle(seed, at, 'graze'),
   step: (s, senses, dt) => roam(s, COW, senses, dt),
   where: (s, senses) => onGround(s, COW, senses, 0.28),
-  pose(s, senses): Pose {
-    const t = senses.time + s.seed;
-    const legs = fourLegs(COW_LEGS, s.gone, s.going, 0.36, 0.035);
-    const chew = Math.sin(t * 5) * 0.02 * (1 - s.going);
-    const nod = Math.sin((s.gone / 0.36) * TAU * 2) * 0.03 * s.going;
-    const neck = hinge(0, 0.43, 0.34, mix(-0.35, 1.12, s.down) + nod - s.alert * 0.2, Math.sin(t * 0.3) * 0.3 * (1 - s.down) * (1 - s.going));
-    const head = times(neck, hinge(0, 0.02, 0.2, mix(0.5, 0.15, s.down) + chew));
-    return {
-      body: [stand(0, 0, 0)], neck: [neck], head: [head], bell: [times(neck, stand(0, -0.084, 0.104, 0, 1, -mix(-0.35, 1.12, s.down)))], strap: [neck],
-      tail: [hinge(0, 0.47, -0.4, 0.1, 0, Math.sin(t * 1.9) * 0.25 * smooth(0.2, 0.8, Math.sin(t * 0.7)))], ...legs,
-    };
-  },
+  pose: (s, senses) => cowPose(senses.time + s.seed, s),
   joins: {
     animals(site) {
       const d = site.dice('herds');
       const { land } = site;
-      for (const [hx, hz] of [[-74, 4], [-24, -52], [30, -50], [62, 40], [-12, 62]] as const) {
+      for (const [hx, hz] of PASTURES) {
         for (let k = 0, got = 0; k < 60 && got < 4; k++) {
           const [x, z] = [hx + d.between(-9, 9), hz + d.between(-7, 7)];
           if (!site.open(x, z, 1.6) || land.slope(x, z) > 0.35 || !site.free(x, z, 0.8)) continue;
