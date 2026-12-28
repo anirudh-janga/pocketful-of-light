@@ -57,6 +57,14 @@ export const ODDITIES: readonly Oddity[] = [
     cure: 'It moves in whole dots, and never goes by which way you look.', where: ['src/style/sky.ts'], check: 'check/demo.cjs',
   },
   {
+    id: 'sundial', name: 'Shadows stutter as the sun moves', mended: true,
+    seen: 'You stand still, and the edge of a shadow on the grass jumps about instead of gliding.',
+    why: 'The picture of the shadows is made of dots, laid out from the middle of the valley. As the sun moved they turned about that far spot, and '
+      + 'near you they slipped by up to half a dot in every frame.',
+    cure: 'The dots are laid out from a spot close to you, and the sun turns them about that.', where: ['src/style/steady.ts', 'src/style/sky.ts'],
+    check: 'test/style.ts',
+  },
+  {
     id: 'grain', name: 'Fine marks shimmer far away', mended: true,
     seen: 'Shingles, boards or gravel sparkle in the distance.',
     why: 'The pattern is finer than one dot of the screen.',

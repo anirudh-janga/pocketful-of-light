@@ -44,6 +44,7 @@ export function bent([x, y, z]: V3, curve: number): V3 {
   if (Math.abs(curve) < 1e-6) return [x, y, z];
   return [(1 - Math.cos(a)) / curve + x * Math.cos(a), y, Math.sin(a) / curve - x * Math.sin(a)];
 }
+export const dot = (a: V3, b: V3): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 export function unit(a: V3): V3 {
   const l = Math.hypot(...a) || 1;
   return [a[0] / l, a[1] / l, a[2] / l];
