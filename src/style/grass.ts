@@ -165,6 +165,8 @@ function bladeMaterial(size: number, field: Field, pictures: FieldPictures): THR
     ['vertexShader', '#include <begin_vertex>', 'vec3 transformed=P;'],
     ['fragmentShader', '#include <common>', '#include <common>\nvarying vec4 vG; varying vec3 vTint;'],
     ['fragmentShader', '#include <color_fragment>', BLADE_COLOUR],
+    // both faces of a blade are lit from above: turned over, the back of it would be black
+    ['fragmentShader', '#include <normal_fragment_begin>', 'vec3 normal=normalize(vNormal); vec3 nonPerturbedNormal=normal;'],
     ['fragmentShader', '#include <opaque_fragment>', '#include <opaque_fragment>\n gl_FragColor.a=0.;'], // no pencil line on grass
   ]);
 }

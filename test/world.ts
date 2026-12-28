@@ -11,6 +11,7 @@ import { firstStep } from '../src/draw/pace.ts';
 import { Paths } from '../src/player/walk.ts';
 import { mixOf } from '../src/sound/mix.ts';
 import { things } from '../src/things/index.ts';
+import { PASTURES } from '../src/things/cow.ts';
 import { ADMITTED } from '../src/world/admitted.ts';
 import { fresh, restore, save } from '../src/world/state.ts';
 import { roundTrip, standing, trainAt } from '../src/world/timetable.ts';
@@ -98,6 +99,18 @@ for (const b of w.beings) {
   const [x, , z] = apply(b.at, [0, 0, 2.6]);
   must(`you can walk to the house at ${x.toFixed(0)}, ${z.toFixed(0)}`, reached(x, z, 1));
 }
+const barns = w.beings.filter((b) => b.thing.id === 'barn');
+must('every herd has a barn', barns.length === PASTURES.length, `${barns.length}`);
+for (const b of barns) {
+  const [x, , z] = apply(b.at, [0, 0, 2.7]);
+  must(`you can walk to the barn at ${x.toFixed(0)}, ${z.toFixed(0)}, and look in`, reached(x, z, 0.6));
+  must('its herd is not far off', PASTURES.some(([hx, hz]) => Math.hypot(hx - x, hz - z) < 32));
+}
+for (const [season, field, inside] of [[1, 1, 0], [3, 0, 1]] as const) {
+  const [out, home] = ['cow', 'stalled'].map((id) => things().get(id).about?.(0, { season, ice: 0 }));
+  must(`the cattle are in one place in season ${season}`, out === field && home === inside, `${out}, ${home}`);
+}
+must('there is a stall for every cow', w.beings.filter((b) => b.thing.id === 'stalled').length >= w.beings.filter((b) => b.thing.id === 'cow').length);
 must('you cannot walk on the lake', !reached(0, 0, 1));
 must('you can walk to the train', reached(trainAt(land.railway, 0, 8).x, trainAt(land.railway, 0, 8).z, 2.4));
 

@@ -42,6 +42,15 @@ export function fourLegs(legs: readonly Leg[], gone: number, going: number, stri
   return { upper, lower };
 }
 
+/** All four tucked under an animal that has lain down, its hips lower by this much. */
+export function fold(legs: readonly Leg[], low: number) {
+  const [thigh, shin] = [1.35, -1.62];
+  return {
+    upper: legs.map((l) => stand(l.x * 1.15, l.hip - low, l.z - 0.04, 0, 1, -thigh)),
+    lower: legs.map((l) => stand(l.x * 1.15, l.hip - low - Math.cos(thigh) * l.upper, l.z - 0.04 + Math.sin(thigh) * l.upper, 0, 1, -shin)),
+  };
+}
+
 /** Turned about a joint. */
 export const hinge = (x: number, y: number, z: number, pitch: number, turn = 0, roll = 0): Mat4 =>
   stand(x, y, z, turn, 1, pitch, roll);

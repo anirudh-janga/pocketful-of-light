@@ -138,6 +138,12 @@ export const ODDITIES: readonly Oddity[] = [
     cure: 'They are laid in one order, each reading the ones before it.', where: ['src/map/land.ts', 'src/map/streams.ts', 'src/map/railway.ts'],
     check: 'test/map.ts',
   },
+  {
+    id: 'blades', name: 'Black grass at your feet', mended: true,
+    seen: 'Look down, and some of the blades around your feet are black.',
+    why: 'Blades turn to face you, but not those right below you. The backs of those were lit as if they faced into the ground.',
+    cure: 'Both sides of a blade are lit from above.', where: ['src/style/grass.ts'], check: 'check/style.cjs',
+  },
 ];
 export const oddity = (id: string): Oddity => {
   const o = ODDITIES.find((q) => q.id === id);
