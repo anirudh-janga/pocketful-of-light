@@ -3,21 +3,19 @@ import type { Mat4, V3 } from '../lib/matrix.ts';
 import { TAU } from '../lib/numbers.ts';
 import { dice } from '../lib/dice.ts';
 import type { Dice } from '../lib/dice.ts';
+import { KIND, LEAF, LEAF_DOTS, LEAF_STRIP, YEAR, hue } from '../style/paint.ts';
+import type { Leaf, Paint } from '../style/paint.ts';
 // A shape is plain lists of numbers. Recipes make them with a Shaper, which knows
 // nothing of the screen, so a shape can be made and measured without a browser.
 //
 // Every corner carries the LEVEL of detail it belongs to and the spot it GROWS from.
 // Coming closer lets it rise out of that spot, so finer detail is added and never swapped.
 
+export { KIND, hue } from '../style/paint.ts';
+export type { Kind, Leaf, Paint } from '../style/paint.ts';
 export type Level = 1 | 2 | 3 | 4;
 export const LEVELS: readonly Level[] = [1, 2, 3, 4];
 
-/** What a surface is made of. The marks on it are drawn by the graphics chip. */
-export const KIND = {
-  plain: 0, stone: 1, boards: 2, plaster: 3, shingle: 4, glass: 5, metal: 6, lamp: 7, fur: 8, stem: 9, rock: 10,
-} as const;
-export type Kind = keyof typeof KIND;
-export interface Paint { color: string; kind?: Kind }
 
 export interface Solid {
   position: Float32Array;
@@ -43,23 +41,6 @@ export interface Leaves {
 }
 export interface Shape { solid: Solid | null; leaves: Leaves | null }
 
-export const LEAF = { round: 0, needle: 1, strand: 2, blossom: 3 } as const;
-export type Leaf = keyof typeof LEAF;
-/** evergreen keeps its colour, turning leaves go gold and fall, blossom is for spring */
-export const YEAR = { evergreen: 0, turning: 1, blossom: 2 } as const;
-
-const linear = (v: number): number => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
-const known = new Map<string, V3>();
-export function hue(hex: string): V3 {
-  let c = known.get(hex);
-  if (!c) {
-    const n = parseInt(hex.slice(1), 16);
-    if (hex.length !== 7 || Number.isNaN(n)) throw new Error(`not a colour: ${hex}`);
-    c = [linear((n >> 16) / 255), linear(((n >> 8) & 255) / 255), linear((n & 255) / 255)];
-    known.set(hex, c);
-  }
-  return c;
-}
 
 interface Face { level: Level; corners: V3[]; normals: V3[]; color: V3; kind: number; root: V3 }
 interface Card {
@@ -292,7 +273,6 @@ function solidOf(faces: Face[]): Solid {
 }
 
 const CORNERS = [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]] as const;
-const SHEET = 256;
 function leavesOf(cards: Card[]): Leaves {
   const upTo = counts(cards, () => 6);
   const total = upTo[3];
@@ -309,7 +289,7 @@ function leavesOf(cards: Card[]): Leaves {
         l.position.set(q.at, i * 3);
         l.normal.set(q.normal, i * 3);
         l.color.set(q.color, i * 3);
-        l.uv.set([(q.tile + 0.5 + a * 0.485) / 4, (64 + SHEET * (0.5 + b * 0.485)) / (SHEET + 64)], i * 2);
+        l.uv.set([(q.tile + 0.5 + a * 0.485) / 4, (LEAF_STRIP + LEAF_DOTS * (0.5 + b * 0.485)) / (LEAF_DOTS + LEAF_STRIP)], i * 2);
         l.card.set([a * c - b * s, a * s + b * c, q.sway], i * 3);
         l.grow.set([level, q.far, q.year], i * 3);
         i++;

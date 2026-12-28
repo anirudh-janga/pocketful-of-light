@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { clamp } from '../lib/numbers.ts';
 import { apply } from '../lib/matrix.ts';
-import { light } from '../draw/light.ts';
+import { light } from '../style/index.ts';
 import { COACH, ENGINE, SEAT } from '../things/train.ts';
 import { standing } from '../world/timetable.ts';
 import type { World } from '../world/world.ts';

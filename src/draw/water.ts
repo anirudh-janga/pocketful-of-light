@@ -2,29 +2,22 @@ import * as THREE from 'three';
 import type { Land } from '../map/land.ts';
 import type { Stream } from '../map/streams.ts';
 import { clamp, smooth } from '../lib/numbers.ts';
-import { light } from './light.ts';
-import { landGlsl } from './ground.ts';
-import type { LandPictures } from './ground.ts';
-import { reflection } from './mirror.ts';
-import { RUNNING, WATER_VERTEX, lakeWater } from './shaders/water.ts';
+import { lakeMaterial, streamMaterial } from '../style/index.ts';
+import type { FieldPictures } from '../style/index.ts';
+import { fieldOf } from './ground.ts';
 // The lake, cut to its own shore, and a ribbon of running water along every stream.
-const colours = { uDeep: { value: new THREE.Color('#2f7f9e') }, uShal: { value: new THREE.Color('#6cc3bd') } };
-const nobody = { value: Array.from({ length: 5 }, () => new THREE.Vector4(1e4, 1e4, 1, 0)) };
-
 export interface Water { group: THREE.Group; box: THREE.Box3 }
 
-export function waterOf(land: Land, pictures: LandPictures): Water {
+export function waterOf(land: Land, pictures: FieldPictures): Water {
   const group = new THREE.Group();
   const { mesh, box } = lakeSheet(land, pictures);
   group.add(mesh);
-  const material = new THREE.ShaderMaterial({
-    uniforms: { ...light, ...colours }, side: THREE.DoubleSide, transparent: true, vertexShader: WATER_VERTEX, fragmentShader: RUNNING,
-  });
+  const material = streamMaterial();
   for (const s of land.streams) group.add(new THREE.Mesh(ribbon(land, s), material));
   return { group, box };
 }
 
-function lakeSheet(land: Land, pictures: LandPictures): { mesh: THREE.Mesh; box: THREE.Box3 } {
+function lakeSheet(land: Land, pictures: FieldPictures): { mesh: THREE.Mesh; box: THREE.Box3 } {
   const { lake } = land.map;
   const STEP = 0.6;
   const edge = land.map.wide / 2;
@@ -58,11 +51,7 @@ function lakeSheet(land: Land, pictures: LandPictures): { mesh: THREE.Mesh; box:
   g.setAttribute('flow', new THREE.BufferAttribute(new Float32Array((position.length / 3) * 4), 4));
   g.setAttribute('fade', new THREE.BufferAttribute(new Float32Array(position.length / 3), 1));
   g.setIndex(index);
-  const uniforms = {
-    ...light, ...pictures, ...colours, ...reflection, uBoats: nobody, uY: { value: 0 }, uCalm: { value: 1 }, uIce: { value: 0 },
-    uSurf: { value: 0 },
-  };
-  const material = new THREE.ShaderMaterial({ uniforms, vertexShader: WATER_VERTEX, fragmentShader: lakeWater(landGlsl(land)) });
+  const material = lakeMaterial(fieldOf(land), pictures);
   box.max.y = 0;
   return { mesh: new THREE.Mesh(g, material), box };
 }

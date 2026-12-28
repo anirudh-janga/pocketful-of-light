@@ -222,7 +222,8 @@ src/abilities/  roam, legs, float: shared by things
 src/things/     one description for each object: size, looks, recipe, acts, step, pose, joins
 src/world/      the world being built and lived in; the state; the timetable; who is let in
 src/detail/     sizer, store, and the makers that work in the background
-src/draw/       knows Three.js: crowd, ground, grass, water, sky, painter, and how much this machine can draw
+src/style/      the art style by itself: light, sky, pencil, surfaces, grass, water. Needs only Three.js and lib
+src/draw/       draws our world in that style: crowd, land, water, and how much this machine can draw
 src/player/     hands, walking, camera, pictures, album
 src/sound/      what you hear
 src/page/       the sheets that open over the world

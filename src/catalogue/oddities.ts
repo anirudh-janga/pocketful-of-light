@@ -21,7 +21,7 @@ export const ODDITIES: readonly Oddity[] = [
     seen: 'A tree or a house turns into another one in front of you.',
     why: 'A rough shape was taken away and a finer one put in its place.',
     cure: 'Finer detail grows out of the rough shape and nothing is taken away. How much there is goes only by how large it looks.',
-    where: ['src/core/shape.ts', 'src/draw/surfaces.ts', 'src/draw/crowd.ts', 'src/detail/sizer.ts'], check: 'test/shapes.ts',
+    where: ['src/core/shape.ts', 'src/style/surfaces.ts', 'src/draw/crowd.ts', 'src/detail/sizer.ts'], check: 'test/shapes.ts',
   },
   {
     id: 'dice', name: 'Fine detail moves the rough parts', mended: true,
@@ -42,7 +42,7 @@ export const ODDITIES: readonly Oddity[] = [
     seen: 'Blades jump, thin out or change length when you move.',
     why: 'Which blades were drawn went by squares of ground, and by which way you looked.',
     cure: 'Each blade keeps its own spot, and grows in or shrinks away by its own distance from you.',
-    where: ['src/draw/grass.ts', 'src/draw/shaders/grass.ts'], check: 'check/demo.cjs',
+    where: ['src/style/grass.ts', 'src/style/shaders/grass.ts'], check: 'check/demo.cjs',
   },
   {
     id: 'flowers', name: 'Flowers wink in and out', mended: true,
@@ -54,13 +54,13 @@ export const ODDITIES: readonly Oddity[] = [
     id: 'shadows', name: 'The edges of shadows crawl', mended: true,
     seen: 'The edge of a shadow boils as you walk past.',
     why: 'The picture of the shadows slid along with you, by less than one of its dots.',
-    cure: 'It moves in whole dots, and never goes by which way you look.', where: ['src/draw/sky.ts'], check: 'check/demo.cjs',
+    cure: 'It moves in whole dots, and never goes by which way you look.', where: ['src/style/sky.ts'], check: 'check/demo.cjs',
   },
   {
     id: 'grain', name: 'Fine marks shimmer far away', mended: true,
     seen: 'Shingles, boards or gravel sparkle in the distance.',
     why: 'The pattern is finer than one dot of the screen.',
-    cure: 'Marks fade out before they get that small.', where: ['src/draw/shaders/wind.ts', 'src/draw/surfaces.ts'], check: null,
+    cure: 'Marks fade out before they get that small.', where: ['src/style/shaders/wind.ts', 'src/style/surfaces.ts'], check: null,
   },
   {
     id: 'feet', name: 'Animals glide', mended: true,
@@ -73,13 +73,13 @@ export const ODDITIES: readonly Oddity[] = [
     id: 'flat', name: 'Light with no shape to it', mended: true,
     seen: 'A bridge or a wall is one even colour, as if cut from paper.',
     why: 'The shaded side got as much light as the sunny side.',
-    cure: 'The sky lights the shade from above, and it is darker near the ground.', where: ['src/draw/light.ts', 'src/draw/surfaces.ts'], check: null,
+    cure: 'The sky lights the shade from above, and it is darker near the ground.', where: ['src/style/light.ts', 'src/style/surfaces.ts'], check: null,
   },
   {
     id: 'lamps', name: 'Lamps glow like blobs', mended: true,
     seen: 'At night a window is a patch of white, with nothing in it.',
     why: 'The lamplight was brighter than the picture could hold.',
-    cure: 'Lamps are soft, and only a little of their light spreads.', where: ['src/draw/painter.ts', 'src/draw/surfaces.ts'], check: null,
+    cure: 'Lamps are soft, and only a little of their light spreads.', where: ['src/style/painter.ts', 'src/style/surfaces.ts'], check: null,
   },
   {
     id: 'ride', name: 'The train ride jerks', mended: true,

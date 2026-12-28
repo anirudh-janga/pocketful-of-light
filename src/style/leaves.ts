@@ -1,14 +1,15 @@
 import * as THREE from 'three';
 import { dice } from '../lib/dice.ts';
 import { TAU } from '../lib/numbers.ts';
+import { LEAF_DOTS, LEAF_STRIP } from './paint.ts';
 // One drawn sheet: round leaves, needles, hanging strands and blossom, in shades of grey.
-const T = 256;
+const T = LEAF_DOTS;
 let sheet: THREE.Texture | null = null;
 export function leafSheet(): THREE.Texture {
   if (sheet) return sheet;
   const c = document.createElement('canvas');
   c.width = T * 4;
-  c.height = T + 64;
+  c.height = T + LEAF_STRIP;
   const g = c.getContext('2d')!;
   const d = dice(71);
   const grey = (a: number, b: number): string => {

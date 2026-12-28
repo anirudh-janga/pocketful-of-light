@@ -18,7 +18,7 @@ built, how we want it built, and which design patterns we use. Keep it true: cha
 
 The game was written again in TypeScript, and today it is one valley, [the demo](plans/DEMO.md). The aim is one island
 you can walk right across ([ARCHITECTURE.md](ARCHITECTURE.md)). Do not add anything that makes that harder.
-The first game is in the git history at commit `9f0f056`, under `valley/`; older plans name files there.
+The first game is in the git history at commit `9f0f056`, under `valley/`.
 
 ## The game, in rules that do not change
 
@@ -75,6 +75,7 @@ src/core/shape.ts             the tools a recipe draws with
 src/map/firnmere.ts           the plan of the valley
 src/catalogue/oddities.ts     what has looked wrong, why, and what stops it
 test/standards.ts             real sizes, with their sources
+src/style/README.md           the art style, and how to use it elsewhere
 ```
 
 ### Every object stands alone
@@ -89,7 +90,8 @@ test/standards.ts             real sizes, with their sources
 ### One job each
 
 - A file has one reason to change. If you need "and" to say what it does, split it.
-- Only `src/draw/`, `src/catalogue/` and the camera know Three.js. Everything else is numbers and runs in Node.
+- **The art style lives in `src/style/`** and nowhere else. It knows nothing of the game, so that other projects can use it. Its [README](src/style/README.md) says what makes the style, and how it is changed on purpose.
+- Only `src/style/`, `src/draw/`, `src/catalogue/` and the camera know Three.js. Everything else is numbers and runs in Node.
 - Look in `lib/` first. When a second place needs the same thing, move it to `lib/`; do not copy it.
 - Never write `if (id === 'cow')` in the engine. Add a field to `Thing`, with a default that leaves the others alone.
 - `dice(seed)` gives the same numbers every time, in order. One more call moves everything after it, so give each part its own: `s.dice('chimney')`. Inside `s.level(…)` the dice are put back afterwards, so finer detail cannot move anything rougher.
@@ -107,7 +109,7 @@ or tighter than a real one, and every home and view can be reached on foot from 
 |---|---|---|
 | `npm test` | Lint, types, the map, every shape, the world walked on foot, and the rules of the project | half a minute |
 | `npm run build` | Builds the site into `dist/` | seconds |
-| `npm run check` | Plays the built game in a browser and opens the whole catalogue. Add `-- demo` or `-- catalogue` for one part | 2 to 4 minutes |
+| `npm run check` | Plays the built game in a browser, opens the whole catalogue, and compares the art style with its kept pictures. Add `-- demo`, `-- catalogue` or `-- style` for one part | 2 to 4 minutes |
 | `npm run dev` | Serves the game while you work | |
 
 - Test against the **real world**, not only against the code: gradients, curves, heights and widths come from cited sources. One unit is about 3 metres. Record a source beside any figure you add.

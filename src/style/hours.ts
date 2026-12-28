@@ -1,7 +1,7 @@
 import type { V3 } from '../lib/matrix.ts';
 import { unit } from '../lib/matrix.ts';
 import { clamp, mix } from '../lib/numbers.ts';
-import { hue } from '../core/shape.ts';
+import { hue } from './paint.ts';
 // The light at each hour, and where the sun and moon stand. Numbers only.
 
 // lit, shade: clouds. sun, si: colour and strength of sun or moon. sky, gnd, amb: light from

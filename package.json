@@ -7,7 +7,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --experimental-strip-types --no-warnings test/run.ts",
-    "check": "node check/run.cjs"
+    "check": "node check/run.cjs",
+    "style:keep": "vite build && node check/style.cjs --keep"
   },
   "repository": {
     "type": "git",
