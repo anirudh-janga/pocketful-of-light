@@ -8,7 +8,7 @@ import { detailOf, levelFor } from '../detail/sizer.ts';
 import type { Mat4 } from '../lib/matrix.ts';
 import { smooth } from '../lib/numbers.ts';
 import { stand, times } from '../lib/matrix.ts';
-import { leafMaterial, leafShadow, solidMaterial, solidShadow } from './surfaces.ts';
+import { leafMaterial, leafShadow, solidMaterial, solidShadow } from '../style/index.ts';
 // Draws every thing there is, however many. All that share a shape are drawn together, in
 // up to four groups by how much detail they need just now.
 

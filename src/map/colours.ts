@@ -1,14 +1,10 @@
 import { hills, mix, noise, smooth } from '../lib/numbers.ts';
 import type { V3 } from '../lib/matrix.ts';
-import { hue } from '../core/shape.ts';
+import { GRASS, HAY, ICE, ROCK, SAND, SLATE, SNOW, WOOD } from '../style/palette.ts';
 import type { Land } from './land.ts';
 import { CELL } from './land.ts';
 import type { MapPlan } from './types.ts';
 // What colour the land is, and how long the grass grows on it. Numbers only.
-const GRASS = ['#7ca548', '#8fb356', '#6a9847', '#a6bd66'].map(hue);
-const ROCK = ['#b7a48f', '#958a83'].map(hue);
-const SLATE = ['#7f879c', '#9d9ca6'].map(hue);
-const [SAND, HAY, WOOD, SNOW, ICE] = ['#e4d3a6', '#c9bd62', '#54814c', '#fdfbf6', '#c4e2ec'].map(hue);
 
 const blend = (a: V3, b: V3, t: number): V3 => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
 const dim = (a: V3, by: number): V3 => [a[0] * by, a[1] * by, a[2] * by];

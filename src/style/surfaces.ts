@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { KIND } from '../core/shape.ts';
+import { KIND } from './paint.ts';
 import type { V3 } from '../lib/matrix.ts';
 import { adapt, light } from './light.ts';
 import type { Change } from './light.ts';

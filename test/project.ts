@@ -10,11 +10,11 @@ const own = files('src').filter((f) => f.endsWith('.ts'));
 
 /** Each folder, and the ones it may use besides itself. */
 const MAY: Record<string, readonly string[]> = {
-  lib: [], core: ['lib', 'world'], map: ['lib', 'core'], abilities: ['lib', 'core'],
+  lib: [], style: ['lib'], core: ['lib', 'world', 'style'], map: ['lib', 'core', 'style'], abilities: ['lib', 'core'],
   things: ['lib', 'core', 'map', 'abilities', 'world'], world: ['lib', 'core', 'map'],
-  detail: ['lib', 'core', 'things'], draw: ['lib', 'core', 'map', 'detail', 'world'], sound: ['lib'],
-  player: ['lib', 'core', 'map', 'world', 'things', 'draw'], page: ['player', 'world'],
-  catalogue: ['lib', 'core', 'map', 'abilities', 'things', 'world', 'detail', 'draw', 'legacy'],
+  detail: ['lib', 'core', 'things'], draw: ['lib', 'core', 'map', 'detail', 'world', 'style'], sound: ['lib'],
+  player: ['lib', 'core', 'map', 'world', 'things', 'draw', 'style'], page: ['player', 'world'],
+  catalogue: ['lib', 'core', 'map', 'abilities', 'things', 'world', 'detail', 'draw', 'style', 'legacy'],
 };
 const CORE_TYPES_ONLY = /import type .*from '\.\.\/world\//;
 for (const f of own) {
@@ -28,7 +28,7 @@ for (const f of own) {
       must(`${f} may use ${used}`, ok);
     }
   }
-  if (!['draw', 'catalogue', 'player'].includes(folder) && f !== 'src/main.ts') must(`${f} does not need the drawing library`, !/from 'three/.test(text));
+  if (!['draw', 'style', 'catalogue', 'player'].includes(folder) && f !== 'src/main.ts') must(`${f} does not need the drawing library`, !/from 'three/.test(text));
   text.split('\n').forEach((l, k) => must(`${f}:${k + 1} is short enough`, l.length <= 160, `${l.length}`));
 }
 for (const o of ODDITIES) {

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { moonAt, sunAt, TILT } from '../draw/hours.ts';
+import { moonAt, sunAt, TILT } from '../style/hours.ts';
 import { stand } from '../lib/matrix.ts';
 import type { V3 } from '../lib/matrix.ts';
 import { TAU } from '../lib/numbers.ts';

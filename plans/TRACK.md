@@ -54,6 +54,6 @@ with a check that measures ours against them.
 
 **How.** A piece of track is a thing, `src/things/track.ts`, two units long and laid end to end. All pieces share four sets of
 shapes, and only near ones have stones. Ragged edges need the ground and the grass to know about the line, so they are done in
-`src/map/colours.ts` and `src/draw/grass.ts`.
+`src/map/colours.ts` and `src/style/grass.ts`.
 
 **Order.** It does not wait for [RAILWAY.md](RAILWAY.md), as the track is laid along whatever line it is given.

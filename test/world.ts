@@ -1,7 +1,7 @@
 import { BUILDING, Lifecycle } from '../src/core/lifecycle.ts';
 import { Gate, Registry } from '../src/core/registry.ts';
 import type { Thing } from '../src/core/thing.ts';
-import { sunAt, TILT } from '../src/draw/hours.ts';
+import { sunAt, TILT } from '../src/style/hours.ts';
 import { firnmere } from '../src/map/firnmere.ts';
 import { Land } from '../src/map/land.ts';
 import { apply, bent } from '../src/lib/matrix.ts';

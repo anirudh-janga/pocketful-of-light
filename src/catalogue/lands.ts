@@ -2,10 +2,8 @@ import * as THREE from 'three';
 import { coverOf } from '../map/colours.ts';
 import { firnmere } from '../map/firnmere.ts';
 import { Land } from '../map/land.ts';
-import { groundMesh, landPictures, mountainMesh } from '../draw/ground.ts';
-import { Meadow } from '../draw/grass.ts';
-import { light } from '../draw/light.ts';
-import { Mirror } from '../draw/mirror.ts';
+import { fieldOf, groundMesh, mountainMesh } from '../draw/ground.ts';
+import { Meadow, Mirror, fieldPictures, light } from '../style/index.ts';
 import { waterOf } from '../draw/water.ts';
 import { trainAt, WAIT } from '../world/timetable.ts';
 import type { Entry, Made } from './entry.ts';
@@ -17,11 +15,11 @@ function lay(): Laid {
   if (laid) return laid;
   const land = new Land(firnmere);
   const cover = coverOf(land);
-  const pictures = landPictures(land, cover);
+  const pictures = fieldPictures(fieldOf(land), cover);
   const water = waterOf(land, pictures);
   const group = new THREE.Group();
   group.add(groundMesh(land, cover, pictures), mountainMesh(land), water.group);
-  laid = { land, group, meadow: new Meadow(group, land, pictures), box: water.box, mirror: null };
+  laid = { land, group, meadow: new Meadow(group, fieldOf(land), pictures), box: water.box, mirror: null };
   return laid;
 }
 

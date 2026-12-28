@@ -1,10 +1,7 @@
 import * as THREE from 'three';
 import { clamp } from '../lib/numbers.ts';
 import { METRES } from '../core/thing.ts';
-import { light } from '../draw/light.ts';
-import { Painter } from '../draw/painter.ts';
-import { Sky } from '../draw/sky.ts';
-import { plainRenderer, setSeason } from '../draw/view.ts';
+import { Painter, Sky, light, plainRenderer, setSeason } from '../style/index.ts';
 import type { Entry, Made, Numbers } from './entry.ts';
 // An empty stage under the game's own sky, sun and pencil. One thing stands in the
 // middle; you turn it, come closer, or move it aside.
