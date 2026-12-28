@@ -17,20 +17,20 @@
 <canvas id="view" tabindex="0" aria-label="The valley"></canvas>
 <p id="wait" role="status">Drawing the valley…</p>
 <nav id="left">
-  <button id="album">Album</button>
+  <button id="album" data-key="B">Album</button>
   <button id="gate" hidden>What is here</button>
 </nav>
 <div id="right">
-  <button id="hour" title="Move the day on (T)"></button>
-  <button id="season" title="Change the season (Y)"></button>
-  <button id="sound" title="Sound (M)"></button>
+  <button id="hour" data-key="T" title="Move the day on (T)"></button>
+  <button id="season" data-key="Y" title="Change the season (Y)"></button>
+  <button id="sound" data-key="M" title="Sound (M)"></button>
 </div>
 <div id="middle">
   <button id="act" hidden></button>
   <p id="say" role="status"></p>
 </div>
 <div id="low">
-  <button id="way" hidden title="Look from somewhere else (V)">Look from outside</button>
+  <button id="way" data-key="V" hidden title="Look from somewhere else (V)">Look from outside</button>
   <button id="shutter" title="Take a picture (Space)" aria-label="Take a picture"></button>
 </div>
 <div id="flash"></div>

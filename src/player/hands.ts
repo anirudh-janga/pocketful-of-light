@@ -1,3 +1,4 @@
+import { Gaze } from './gaze.ts';
 import type { Wishes } from './photographer.ts';
 // Turns keys, mouse and fingers into wishes. Nothing else in the game knows about them.
 export interface Orders {
@@ -21,9 +22,11 @@ export class Hands {
   private stick: { id: number; x: number; y: number; dx: number; dy: number } | null = null;
   private readonly fingers = new Map<number, { x: number; y: number }>();
   private readonly orders: Orders;
+  private readonly gaze: Gaze;
 
   constructor(canvas: HTMLElement, orders: Orders) {
     this.orders = orders;
+    this.gaze = new Gaze(canvas, orders.look, orders.photo);
     const press: Record<string, () => void> = {
       e: orders.act, ' ': orders.photo, v: orders.way, t: orders.hour, y: orders.season, b: orders.album, m: orders.sound,
       '+': () => orders.zoom(1.2), '=': () => orders.zoom(1.2), '-': () => orders.zoom(1 / 1.2),
@@ -50,7 +53,13 @@ export class Hands {
     for (const end of ['pointerup', 'pointercancel']) canvas.addEventListener(end, (e) => this.lift(e as PointerEvent));
   }
 
+  /** Gives the mouse back, for when there is a page to read. */
+  letGo(): void {
+    this.gaze.letGo();
+  }
+
   private press(canvas: HTMLElement, e: PointerEvent): void {
+    if (this.gaze.on) return;
     canvas.setPointerCapture(e.pointerId);
     const touch = e.pointerType === 'touch';
     if (touch && !this.stick && e.clientX < innerWidth * 0.4 && e.clientY > innerHeight * 0.35) {

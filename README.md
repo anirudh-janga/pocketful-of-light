@@ -20,9 +20,9 @@ On an iPad, *Share → Add to Home Screen* runs it full-screen.
 | | Mouse and keys | Touch |
 |---|---|---|
 | **Walk** | WASD, with Shift to hurry | Hold the lower left of the screen and slide |
-| **Look** | Drag, or the left and right arrows | Drag |
+| **Look** | Click once, then move the mouse; Esc gives it back. Or drag, or the left and right arrows | Drag |
 | **Come closer** | Scroll, or + and - | Pinch |
-| **Take a picture** | Space | The red button |
+| **Take a picture** | Space, or click while the mouse looks round | The red button |
 | **Get on or off the train** | E, while it waits at the station | The button that appears |
 | **See the train from outside** | V, on board | The button |
 | **Change the hour, the season** | T, Y | The buttons at the top |

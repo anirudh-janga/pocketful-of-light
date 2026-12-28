@@ -18,8 +18,8 @@ computer comes first.
 | Thing | Today |
 |---|---|
 | Walking | WASD or the arrows, Shift to hurry. By touch, hold the lower left of the screen and slide. No stick is drawn |
-| Looking | Drag, or the left and right arrows |
-| Other keys | E, Space, V, T, Y, B, M, + and -. Only E is written on its button; the rest show when the mouse rests on one |
+| Looking | Click once, then move the mouse; Esc gives it back. Dragging and the left and right arrows work too. By touch, drag |
+| Other keys | E, Space, V, T, Y, B, M, + and -. E is always written on its button, the rest while the mouse looks round |
 | Quality | Five steps in `src/draw/pace.ts`: how sharp, how much grass, how early details come. It starts from what the computer says it is, goes down if frames are slow, and up once |
 | Saved pictures | 2560 dots on the long side, always at full quality |
 | Browser checks | Run in a small window with no graphics chip, so they say nothing about real speed |
@@ -27,7 +27,7 @@ computer comes first.
 ## The stories
 
 - [ ] **1. Mouse and keyboard.** *I want it to feel natural at my desk.*
-  - On foot, click once and the mouse looks round without holding a button; Esc lets go. Dragging still works for those who like it better.
+  - *Done:* click once and the mouse looks round without holding a button, on foot, on the train and from outside; a click then takes a picture, and Esc lets go. Dragging still works for those who like it better. It is in `src/player/gaze.ts`.
   - Keys: each button shows its key without needing the mouse on it. The keys of today stay. New ones are chosen as the camera, map and journal arrive.
   - By touch, a faint ring shows where the thumb went down. It is never seen on a desktop.
   - Everything can be reached and seen with the keyboard alone, and looking speed can be set.
