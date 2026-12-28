@@ -1,0 +1,38 @@
+// One wind for the whole land: gusts that travel across it.
+export const GUST = `
+  uniform float uTime;
+  float gh(vec2 p){
+  return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);
+  }
+  float gn(vec2 p){
+  vec2 i=floor(p),f=fract(p);
+  f=f*f*(3.-2.*f);
+  return mix(mix(gh(i),gh(i+vec2(1,0)),f.x),mix(gh(i+vec2(0,1)),gh(i+vec2(1,1)),f.x),f.y);
+  }
+  const vec2 WIND=vec2(.92,.39);
+  float gust(vec2 p){
+  vec2 q=vec2(dot(p,WIND),dot(p,vec2(-WIND.y,WIND.x))*.42);
+  float a=gn(q*.26-vec2(uTime*.62,0.)),b=gn(q*.75-vec2(uTime*1.05,3.));
+  return smoothstep(.32,.82,a*.72+b*.28);
+  }`;
+// Grass and flowers lean out of the way of your feet. uFeet holds where you stand and
+// your last few steps: x, z, how strongly, how wide.
+export const PARTED = `
+  uniform vec4 uFeet[6];
+  vec3 parted(vec2 p){
+  vec3 o=vec3(0.);
+  for(int i=0;i<6;i++){
+  vec4 f=uFeet[i];
+  if(f.z<.01) continue;
+  vec2 d=p-f.xy;
+  float l=length(d),k=f.z*(1.-smoothstep(f.w*.25,f.w,l));
+  o+=vec3(d/(l+.03)*k,k);
+  }
+  o.z=min(o.z,1.);
+  float m=length(o.xy);
+  o.xy*=min(1.,1./max(m,.001));
+  return o;
+  }`;
+// How much of a pattern can be seen: 1 when its marks are larger than a dot of the
+// screen, 0 when they are smaller. Without it, far patterns sparkle as you move.
+export const FINE = 'float fine(vec2 v){ return smoothstep(1.1,.35,max(length(dFdx(v)),length(dFdy(v)))); }';

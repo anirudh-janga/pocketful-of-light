@@ -1,0 +1,118 @@
+import { BUILDING, Lifecycle } from '../core/lifecycle.ts';
+import type { Gate, Registry } from '../core/registry.ts';
+import type { Placement, Pose, Senses, Thing } from '../core/thing.ts';
+import type { Mat4 } from '../lib/matrix.ts';
+import type { Land } from '../map/land.ts';
+import { Site } from './site.ts';
+import { trainAt } from './timetable.ts';
+import { DAY } from './state.ts';
+import type { WorldState } from './state.ts';
+// The open world: it tells every admitted thing as the world is built, and then gives a
+// life to whatever is near you. It knows nothing about how anything looks.
+export interface Being {
+  thing: Thing;
+  placement: Placement;
+  /** where it is now, and how its parts are held */
+  at: Mat4;
+  pose: Pose | null;
+  state: unknown;
+  awake: boolean;
+}
+
+const WAKE = 75; // units: nearer than this it has a life of its own
+const SLEEP = 90;
+
+export class World {
+  readonly land: Land;
+  readonly site: Site;
+  readonly life = new Lifecycle();
+  readonly registry: Registry;
+  readonly gate: Gate;
+  state: WorldState;
+  beings: Being[] = [];
+
+  constructor(land: Land, registry: Registry, gate: Gate, state: WorldState) {
+    this.land = land;
+    this.registry = registry;
+    this.gate = gate;
+    this.state = state;
+    this.site = new Site(land);
+  }
+
+  build(): this {
+    for (const t of this.registry.all()) if (t.joins && this.gate.admits(t.id)) this.life.register(t.id, t.joins);
+    for (const phase of BUILDING) {
+      for (const who of this.life.listeners(phase)) this.life.tell(phase, this.site.as(who), who);
+    }
+    this.beings = this.site.placed.map((p) => this.born(p));
+    this.life.tell('ready', { world: this });
+    return this;
+  }
+
+  private born(placement: Placement): Being {
+    return { thing: this.registry.get(placement.thing), placement, at: placement.at, pose: null, state: null, awake: false };
+  }
+
+  /** Lets a thing in while you watch. It hears of every step of the building it missed. */
+  admit(id: string): void {
+    const t = this.registry.get(id);
+    if (!t.joins || this.beings.some((b) => b.thing === t)) return;
+    this.gate.set(id, 'world');
+    this.life.register(id, t.joins);
+    for (const phase of BUILDING) this.life.tell(phase, this.site.as(id), id);
+    this.beings.push(...this.site.placed.filter((p) => p.thing === id).map((p) => this.born(p)));
+    this.life.tell('admitted', { world: this, id });
+  }
+
+  remove(id: string): void {
+    this.gate.set(id, 'drawing');
+    this.life.forget(id);
+    this.site.clear(id);
+    this.beings = this.beings.filter((b) => b.thing.id !== id);
+    this.life.tell('removed', { world: this, id });
+  }
+
+  senses(): Senses {
+    const { land, state } = this;
+    const { you } = state;
+    return {
+      time: state.time, hour: state.hour, visitor: you.aboard ? null : [you.x, you.z], act: '',
+      ground: (x, z) => land.at(x, z),
+      dry: (x, z) => land.inside(x, z) && this.site.open(x, z, 0.9),
+      rail: (back) => trainAt(land.railway, state.time, back),
+    };
+  }
+
+  step(dt: number, eye: readonly [x: number, z: number]): void {
+    const s = this.state;
+    const before = Math.floor(s.hour);
+    s.time += dt;
+    if (s.flowing) s.hour = (s.hour + (dt * 24) / DAY) % 24;
+    const senses = this.senses();
+    for (const b of this.beings) {
+      if (!b.thing.start) continue;
+      const gap = Math.hypot(b.at[12] - eye[0], b.at[14] - eye[1]);
+      const always = !!b.thing.where && !b.thing.step; // a train is somewhere even when nobody looks
+      if (!b.awake && (always || gap < WAKE)) this.wake(b);
+      else if (b.awake && !always && gap > SLEEP) this.sleep(b);
+      if (!b.awake) continue;
+      if (b.thing.step) b.state = b.thing.step(b.state, senses, dt);
+      if (b.thing.where) b.at = b.thing.where(b.state, senses);
+      b.pose = b.thing.pose?.(b.state, senses) ?? null;
+    }
+    this.life.tell('step', { world: this, dt });
+    const now = Math.floor(s.hour);
+    if (now !== before) this.life.tell('hour', { world: this, hour: now });
+  }
+
+  private wake(b: Being): void {
+    const p = b.placement;
+    b.awake = true;
+    b.state ??= b.thing.start?.(p.seed, p.at, p.index);
+    this.life.tell('wake', { world: this, being: b });
+  }
+  private sleep(b: Being): void {
+    b.awake = false; // it holds still where it is, and goes on from there when you come back
+    this.life.tell('sleep', { world: this, being: b });
+  }
+}

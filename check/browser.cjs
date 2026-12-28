@@ -1,0 +1,52 @@
+// What both checks share: a server for the built site, a browser, and a way to count.
+const { spawn } = require('child_process');
+const { chromium } = require('playwright');
+
+const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+exports.play = async (port, page, ready, tests) => {
+  const vite = require.resolve('vite').replace(/node_modules\/vite\/.*/, 'node_modules/vite/bin/vite.js');
+  const server = spawn(process.execPath, [vite, 'preview', '--port', String(port), '--strictPort'], { stdio: 'ignore' });
+  const bad = [];
+  let many = 0;
+  const must = (what, ok, more = '') => {
+    many++;
+    if (!ok) bad.push(more ? `${what} (${more})` : what);
+  };
+  let browser;
+  try {
+    browser = await chromium.launch();
+    const p = await browser.newPage({ viewport: { width: 960, height: 600 } });
+    p.on('pageerror', (e) => must(`no error: ${e.message}`, false));
+    p.on('console', (m) => {
+      if (m.type() === 'error' || /GL_INVALID|THREE\.WebGLProgram/.test(m.text())) must(`no error: ${m.text().slice(0, 200)}`, false);
+    });
+    for (let k = 0; k < 40; k++) {
+      if (await fetch(`http://localhost:${port}/`).then((r) => r.ok, () => false)) break;
+      await wait(150);
+    }
+    await p.goto(`http://localhost:${port}/${page}`);
+    await p.waitForFunction(ready, null, { timeout: 90000 });
+    await tests(p, must);
+  } catch (e) {
+    bad.push(e.message.slice(0, 500));
+  } finally {
+    await browser?.close();
+    server.kill();
+  }
+  for (const b of bad) console.log(`  wrong: ${b}`);
+  console.log(`${page || 'the valley'}: ${many} checks, ${bad.length} wrong`);
+  process.exit(bad.length ? 1 : 0);
+};
+/** Runs in the page: how unlike two pictures are, from 0 to 255 for each dot. */
+exports.tools = () => {
+  globalThis.dots = (r) => {
+    const gl = r.getContext();
+    const [w, h] = [gl.drawingBufferWidth, gl.drawingBufferHeight];
+    const c = document.createElement('canvas');
+    [c.width, c.height] = [240, Math.round((240 * h) / w)];
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(r.domElement, 0, 0, c.width, c.height);
+    return g.getImageData(0, 0, c.width, c.height).data;
+  };
+  globalThis.unlike = (a, b) => a.reduce((n, v, i) => n + Math.abs(v - b[i]), 0) / a.length;
+};

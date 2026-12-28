@@ -1,0 +1,78 @@
+import type { Senses, Thing } from '../core/thing.ts';
+import { METRES } from '../core/thing.ts';
+import { Store } from '../detail/store.ts';
+import { Crowd } from '../draw/crowd.ts';
+import type { Drawn } from '../draw/crowd.ts';
+import { STILL } from '../lib/matrix.ts';
+import type { Mat4 } from '../lib/matrix.ts';
+import { SPEED } from '../world/timetable.ts';
+import type { Entry, Made } from './entry.ts';
+// Shows things by the very same path as the open world: made by the same makers, blended
+// by the same crowd. If it looks right here, it looks right there.
+let store: Store | null = null;
+export const shapes = (): Store => (store ??= new Store());
+
+/** A small crowd of its own, for whoever wants to draw a few things. */
+export function crowdOf(list: (t: number) => Iterable<Drawn>): Made & { crowd: Crowd } {
+  const crowd = new Crowd(shapes());
+  return {
+    crowd, object: crowd.group,
+    detail: (level) => { crowd.fixed = level; },
+    view: ({ cam, high, dt, t }) => crowd.draw(list(t), cam, high, dt),
+    ready: () => shapes().settled(),
+  };
+}
+
+/** What a thing senses on an empty stage: level ground, and rails that run on for ever. */
+function stageSenses(t: number, act: string, room: number): Senses {
+  const running = act !== 'station';
+  return {
+    time: t, hour: 11, visitor: act === 'watch' ? [0, room * 2] : null, act, ground: () => 0,
+    dry: (x, z) => Math.hypot(x, z) < room,
+    rail: () => ({ x: 0, y: 0, z: 0, turn: 0, climb: 0, gone: running ? t * SPEED : 0, speed: running ? SPEED : 0 }),
+  };
+}
+
+export function showThing(thing: Thing, look: number): Made {
+  const { long = 0, wide = 0, high = 0 } = thing.size;
+  const across = long || wide ? Math.max(long, wide) : high * 2; // a clump, when nobody says
+  const roams = !!thing.step && !!thing.where;
+  const room = Math.max(long, 0.6) / METRES * 2;
+  let state = thing.start?.(7, STILL, 1);
+  let act = '';
+  const one: { -readonly [K in keyof Drawn]: Drawn[K] } = { thing, look, seed: 7, at: STILL, pose: null };
+  const place = (t: number): void => {
+    const s = stageSenses(t, act, room);
+    if (!roams) return void (one.pose = thing.pose?.(state, s) ?? null);
+    const at = [...thing.where!(state, s)];
+    [at[12], at[14]] = [0, 0]; // held over one spot, so that you can stay close
+    one.at = at;
+    one.pose = thing.pose?.(state, s) ?? null;
+  };
+  place(0);
+  const body = [across / METRES, high / METRES, across / METRES] as const;
+  const made = crowdOf(() => [one]);
+  return {
+    ...made, told: [long, wide, high],
+    size: body,
+    act: (id) => { act = id; },
+    update: (t, dt) => {
+      if (thing.step) state = thing.step(state, stageSenses(t, act, room), dt);
+      place(t);
+    },
+    forget: () => made.crowd.forget(),
+  };
+}
+
+export const entryOf = (thing: Thing): Entry => ({
+  id: thing.id, name: thing.name, group: thing.group, from: thing.group === 'Flowers' ? [0.6, 0.6] : undefined, looks: thing.looks,
+    acts: thing.acts, make: (look) => showThing(thing, look),
+});
+
+/** A line of the same thing, each one further off than the last. */
+export function rowOf(thing: Thing, many: number, apart: number): Made {
+  const spots: Mat4[] = Array.from({ length: many }, (_, k) => [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, k * apart * 0.35, 0, -(k ** 1.6) * apart, 1]);
+  const list = spots.map((at, k): Drawn => ({ thing, look: 0, seed: k + 1, at, pose: null }));
+  const made = crowdOf(() => list);
+  return { ...made, forget: () => made.crowd.forget() };
+}

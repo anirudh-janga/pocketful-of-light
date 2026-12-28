@@ -1,0 +1,59 @@
+:root {
+  --t: max(12px, env(safe-area-inset-top));
+  --r: max(12px, env(safe-area-inset-right));
+  --b: max(12px, env(safe-area-inset-bottom));
+  --l: max(12px, env(safe-area-inset-left));
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; height: 100%; overflow: hidden; background: #a9cfe0; color: #3b2f26;
+  font: 16px/1.3 Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; cursor: grab; }
+canvas:active { cursor: grabbing; }
+button, nav a {
+  font: inherit; color: inherit; text-decoration: none; background: #fbf4e4; border: 0; border-radius: 10px;
+  min-height: 44px; min-width: 44px; padding: 0 14px; display: inline-grid; place-items: center;
+  box-shadow: 0 2px 10px #1b2a3a33; cursor: pointer; touch-action: manipulation; white-space: nowrap;
+}
+:focus-visible { outline: 3px solid #d9892b; outline-offset: 2px; }
+canvas:focus-visible { outline: none; }
+[hidden] { display: none !important; }
+#wait { position: fixed; inset: 0; margin: 0; display: grid; place-items: center; font-size: 22px; background: #a9cfe0; transition: opacity .8s; z-index: 3; }
+.ready #wait { opacity: 0; pointer-events: none; }
+#left, #right { position: fixed; top: var(--t); display: flex; gap: 8px; flex-wrap: wrap; }
+#left { left: var(--l); }
+#right { right: var(--r); justify-content: flex-end; font-variant-numeric: tabular-nums; }
+#middle { position: fixed; left: 50%; bottom: calc(var(--b) + 96px); transform: translateX(-50%); display: grid; justify-items: center; gap: 10px; pointer-events: none; width: max-content; max-width: 92vw; }
+#act { background: #8c2f2b; color: #fff8ea; font-weight: 700; min-height: 50px; padding: 0 22px; pointer-events: auto; }
+#say { margin: 0; padding: 8px 16px; border-radius: 10px; background: #fbf4e4; text-align: center; transition: opacity .5s; }
+#say:empty { display: none; }
+#low { position: fixed; right: var(--r); bottom: var(--b); display: flex; align-items: center; gap: 12px; }
+#shutter { width: 74px; height: 74px; border-radius: 50%; background: #c0392b; border: 6px solid #fbf4e4; padding: 0; }
+#shutter:active { transform: scale(.94); }
+#shutter:disabled { background: #a99; }
+#flash { position: fixed; inset: 0; background: #fffdf5; opacity: 0; pointer-events: none; }
+#flash.go { animation: go .6s ease-out; }
+@keyframes go { from { opacity: .9; } }
+dialog { border: 0; border-radius: 14px; padding: 0; background: #f4ead4; color: inherit; width: min(1100px, 94vw); height: min(820px, 90vh); }
+dialog::backdrop { background: #1b2a3a80; }
+dialog[open] { display: flex; flex-direction: column; }
+dialog header { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; border-bottom: 1px solid #dcc9a2; }
+dialog h1 { font-size: 24px; margin: 0; }
+dialog h2 { font-size: 17px; margin: 18px 0 6px; }
+#sheetPage { overflow: auto; padding: 16px 18px; flex: 1; }
+.prints { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+.print { background: #fffdf7; padding: 10px; border-radius: 4px; box-shadow: 0 2px 8px #5b463c33; }
+.print img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+.print p { margin: 8px 0; }
+.print div { display: flex; gap: 8px; }
+.print a, .print button { min-height: 44px; box-shadow: none; background: #f0e4c8; border-radius: 8px; padding: 0 12px; display: inline-grid; place-items: center; color: inherit; text-decoration: none; }
+.things { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 16px; }
+.things label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.things input { width: 22px; height: 22px; accent-color: #8c2f2b; }
+@media (max-width: 620px) {
+  button, nav a { padding: 0 10px; font-size: 15px; }
+  #left { max-width: 50vw; }
+  #right { max-width: 46vw; }
+}

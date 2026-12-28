@@ -1,0 +1,118 @@
+import { BUILDING, Lifecycle } from '../src/core/lifecycle.ts';
+import { Gate, Registry } from '../src/core/registry.ts';
+import type { Thing } from '../src/core/thing.ts';
+import { sunAt, TILT } from '../src/draw/hours.ts';
+import { firnmere } from '../src/map/firnmere.ts';
+import { Land } from '../src/map/land.ts';
+import { apply } from '../src/lib/matrix.ts';
+import { firstStep } from '../src/draw/pace.ts';
+import { Paths } from '../src/player/walk.ts';
+import { mixOf } from '../src/sound/mix.ts';
+import { things } from '../src/things/index.ts';
+import { ADMITTED } from '../src/world/admitted.ts';
+import { fresh, restore, save } from '../src/world/state.ts';
+import { roundTrip, standing, trainAt } from '../src/world/timetable.ts';
+import { World } from '../src/world/world.ts';
+import { land } from './map.ts';
+import { between, must } from './say.ts';
+import { NOON } from './standards.ts';
+// The building of the world, the gate, and getting about in it on foot.
+const { at: start } = firnmere.views[0];
+const world = (gate = new Gate(ADMITTED), on = new Land(firnmere)): World => new World(on, things(), gate, fresh(start[0], start[1], 0)).build();
+
+// ---- the moments come in order, and only to those who asked
+const heard: string[] = [];
+const plain = (id: string, joins: Thing['joins']): Thing => ({ id, name: id, group: 'x', size: {}, recipe: () => ({}), joins });
+const hooks = Object.fromEntries(BUILDING.map((p) => [p, () => heard.push(p)]));
+const small = new Registry().add(plain('all', { ...hooks, ready: () => heard.push('ready') }), plain('shut', { town: () => heard.push('never') }));
+new World(land, small, new Gate({ all: 'world', shut: 'drawing' }), fresh(0, 0, 0)).build();
+must('the world is built in order', heard.join() === [...BUILDING, 'ready'].join(), heard.join());
+const life = new Lifecycle();
+life.register('a', { hour: () => {} });
+let twice = false;
+try {
+  life.register('a', { hour: () => {} });
+} catch {
+  twice = true;
+}
+must('nobody is told twice', twice);
+
+// ---- the gate
+const w = world(new Gate(ADMITTED), land);
+const has = (id: string): boolean => w.beings.some((b) => b.thing.id === id);
+for (const t of things().all()) {
+  must(`${t.id} is on the list of who is let in`, t.id in ADMITTED);
+  must(`${t.id} is in the world only if let in`, has(t.id) === (ADMITTED[t.id] === 'world'));
+}
+for (const id of Object.keys(ADMITTED)) must(`${id} exists`, things().all().some((t) => t.id === id));
+const before = JSON.stringify(w.beings.map((b) => b.at));
+w.admit('fox');
+must('a thing can be let in while you watch', has('fox'));
+w.remove('fox');
+must('and taken out, leaving all else alone', !has('fox') && JSON.stringify(w.beings.map((b) => b.at)) === before);
+must('the same map gives the same world', JSON.stringify(world().beings.map((b) => b.at)) === before);
+const without = world(new Gate({ ...ADMITTED, cow: 'drawing' })).beings.filter((b) => b.thing.id === 'farmhouse');
+must('leaving one thing out moves no house', JSON.stringify(without.map((b) => b.at))
+  === JSON.stringify(w.beings.filter((b) => b.thing.id === 'farmhouse').map((b) => b.at)));
+
+// ---- time
+const trip = roundTrip(land.railway.length);
+let stood = 0;
+for (let t = 0; t < trip; t += 0.5) {
+  const [a, b] = [trainAt(land.railway, t, 0), trainAt(land.railway, t + 0.5, 0)];
+  if (standing(land.railway, t)) stood += 0.5;
+  must(`the train goes smoothly at ${t}`, Math.hypot(b.x - a.x, b.z - a.z) < 2);
+}
+between('seconds the train waits for you', stood, 15, 40);
+for (let k = 0; k < 600; k++) w.step(0.1, [start[0], start[1]]);
+must('nobody is lost', w.beings.every((b) => b.at.every(Number.isFinite)));
+
+// ---- on foot: walk out from the platform, by the same steps the player takes
+const paths = new Paths(w.site).learn(w);
+const GRID = 0.4;
+const key = (i: number, j: number): string => `${i},${j}`;
+const been = new Map<string, number>([[key(0, 0), paths.floor(start[0], start[1], 1e3)!]]);
+const next: [number, number][] = [[0, 0]];
+while (next.length) {
+  const [i, j] = next.pop()!;
+  const y = been.get(key(i, j))!;
+  for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+    if (been.has(key(i + a, j + b))) continue;
+    const up = paths.step(start[0] + i * GRID, y, start[1] + j * GRID, start[0] + (i + a) * GRID, start[1] + (j + b) * GRID);
+    if (up === null) continue;
+    been.set(key(i + a, j + b), up);
+    next.push([i + a, j + b]);
+  }
+}
+const reached = (x: number, z: number, within: number): boolean => {
+  const [ci, cj] = [Math.round((x - start[0]) / GRID), Math.round((z - start[1]) / GRID)];
+  const r = Math.ceil(within / GRID);
+  for (let i = -r; i <= r; i++) for (let j = -r; j <= r; j++) if (been.has(key(ci + i, cj + j))) return true;
+  return false;
+};
+for (const v of firnmere.views) must(`you can walk to: ${v.name}`, reached(v.at[0], v.at[1], 1.2));
+for (const b of w.beings) {
+  if (b.thing.id !== 'farmhouse') continue;
+  const [x, , z] = apply(b.at, [0, 0, 2.6]);
+  must(`you can walk to the house at ${x.toFixed(0)}, ${z.toFixed(0)}`, reached(x, z, 1));
+}
+must('you cannot walk on the lake', !reached(0, 0, 1));
+must('you can walk to the train', reached(trainAt(land.railway, 0, 8).x, trainAt(land.railway, 0, 8).z, 2.4));
+
+// ---- the state is kept, and rubbish does no harm
+const box = new Map<string, string>();
+const keeper = { getItem: (k: string) => box.get(k) ?? null, setItem: (k: string, v: string) => void box.set(k, v) };
+w.state.hour = 20.5;
+save(w.state, keeper);
+must('it remembers', restore(fresh(0, 0, 0), keeper).hour === 20.5);
+box.set([...box.keys()][0], '{"version":1,"state":{"hour":"x"}}');
+must('it starts afresh if what was kept is spoilt', restore(fresh(0, 0, 0), keeper).hour === fresh(0, 0, 0).hour);
+
+// ---- light, sound and speed
+const noon = (tilt: number): number => (Math.asin(sunAt(12, tilt)[1]) * 180) / Math.PI;
+between('the sun at noon at midsummer', noon(TILT[1]), ...NOON.summer);
+between('the sun at noon at midwinter', noon(TILT[3]), ...NOON.winter);
+const heardAt = { hour: 23, stars: 1, toLake: 99, toStream: 99, high: 3, time: 0, inside: false };
+must('no birds by night', mixOf(heardAt).day === 0 && mixOf(heardAt).dawn === 0);
+must('a strong machine starts with all the detail', firstStep('ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max)', 16, false) === 0);
+must('a phone starts with less', firstStep('Apple GPU', 6, true) === 3);

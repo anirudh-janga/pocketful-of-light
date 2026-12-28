@@ -1,0 +1,73 @@
+import type { Registry } from '../core/registry.ts';
+import { showThing, rowOf } from './crowded.ts';
+import type { Act, Entry, Made } from './entry.ts';
+import { piece } from './lands.ts';
+import { ODDITIES } from './oddities.ts';
+import { whites } from './skies.ts';
+// The engine at work: one entry for every oddity we know of, showing the very code that
+// keeps it from happening. If one comes back, this is where to see it.
+
+/** 1 up to 4 and back again, with a rest at both ends. */
+export const thereAndBack = (t: number, seconds = 14): number => {
+  const s = (t % seconds) / seconds;
+  const up = s < 0.5 ? s * 2 : 2 - s * 2;
+  return 1 + 3 * Math.min(1, Math.max(0, up * 1.2 - 0.1));
+};
+const LEVELS: readonly Act[] = [['', 'Coarse to fine and back'], ['1', 'Roughest'], ['2', 'Rough'], ['3', 'Fine'], ['4', 'Finest']];
+
+/** One thing, held still while its detail comes and goes. */
+function sweeping(made: Made, how: (t: number) => number): Made {
+  let act = '';
+  return {
+    ...made, act: (id) => { act = id; },
+    update: (t, dt) => {
+      made.update?.(t, dt);
+      made.detail?.(act ? Number(act) : how(t));
+    },
+  };
+}
+const EXAMPLES = ['farmhouse', 'spruce', 'maple', 'coach', 'cow'] as const;
+
+type Shown = Omit<Entry, 'id' | 'name' | 'group' | 'about'>;
+export function workings(things: Registry): Entry[] {
+  const names = EXAMPLES.map((id) => things.get(id).name);
+  const shown = (id: string, look = 0): Made => showThing(things.get(id), look);
+  const PASS: readonly Act[] = [['pass', 'Walk past'], ['', 'Look round by yourself']];
+  const all: Record<string, Shown> = {
+    swap: { looks: names, acts: LEVELS, make: (k) => sweeping(shown(EXAMPLES[k]), (t) => thereAndBack(t)) },
+    dice: { looks: ['Spruce', 'Farmhouse'], acts: LEVELS.slice(1), make: (k) => sweeping(shown(k ? 'farmhouse' : 'spruce'), () => 1) },
+    late: { looks: names, make: (k) => sweeping(shown(EXAMPLES[k]), (t) => 1 + 3 * Math.min(1, (t % 4) / 2.2)) },
+    grass: { ground: false, sky: true, acts: PASS, make: () => piece(-66, 8, 3, 0.8, (t) => [-72 + ((t * 0.9) % 14), 8]) },
+    flowers: {
+      ground: false, acts: [['pass', 'Come near and go away'], ['', 'Look round by yourself']],
+      make: () => driven({ ...rowOf(things.get('flowers'), 9, 0.5), size: [3, 0.4, 5], middle: [0.8, 0.2, -4], told: [0, 0, 0] },
+        (t) => ({ at: [0.6, 0.5, 5 - thereAndBack(t, 16) * 2], to: [0.9, 0.1, -5] })),
+    },
+    shadows: {
+      from: [0, 0.9], ground: false, acts: PASS, hour: 9,
+      make: () => driven({ object: whites(), size: [3, 1.4, 3], told: [0, 0, 0] },
+        (t) => ({ at: [Math.sin(t * 0.4) * 1.5, 1.6, 2.4], to: [Math.sin(t * 0.4) * 1.5, 0, 0] })),
+    },
+    grain: {
+      acts: [['pass', 'Come near and go away'], ['', 'Look round by yourself']],
+      make: () => driven(shown('farmhouse'), (t) => ({ at: [3, 3, 4 + (4 - thereAndBack(t, 18)) * 14], to: [0, 1.4, 0] })),
+    },
+    feet: { looks: ['Cow', 'Fox'], from: [1.57, 0.08], make: (k) => walking(shown(k ? 'fox' : 'cow')) },
+    flat: { hour: 17.5, from: [0.9, 0.12], make: () => shown('bridge') },
+    lamps: { hour: 22, from: [0.5, 0.1], make: () => shown('farmhouse') },
+    water: { ground: false, sky: true, from: [0.3, 0.7], make: () => piece(0, 0, 130, 10) },
+  };
+  return ODDITIES.map((o) => ({
+    ...all[o.id], id: `odd-${o.id}`, name: o.name, group: 'Oddities, and what stops them',
+    about: `${o.seen} Why: ${o.why} Now: ${o.cure}`,
+  }));
+}
+
+function driven(made: Made, way: NonNullable<Made['drive']>): Made {
+  let act = '';
+  return { ...made, act: (id) => { act = id; }, drive: (t) => (act === 'pass' ? way(t) : null) };
+}
+function walking(made: Made): Made {
+  made.act?.('walk');
+  return { ...made, act: undefined };
+}

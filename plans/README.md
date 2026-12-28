@@ -3,13 +3,18 @@
 Everything we mean to build, what is finished, and why it is the way it is.
 Start here, then open the plan you need.
 
+> **The game was written again from the start, in TypeScript.** What players see today is [the demo](DEMO.md). Plans below that say
+> "built" or "finished" were built in the first game. That work is kept in the git history at commit `9f0f056`, where the paths
+> under `valley/` are, its drawings are in the catalogue, and its places in [maps/](../maps/README.md).
+
 | Plan | What it covers | Where it stands |
 |---|---|---|
+| [DEMO.md](DEMO.md) | **What the game is today.** One valley, built the new way | Built |
 | [PHOTOGRAPHER.md](PHOTOGRAPHER.md) | **The current direction.** You, on foot, with a camera | 3 of 7 stories built |
-| [ENGINE.md](ENGINE.md) | **How details are made.** Procedural generation, finer as you come closer, blended without a jump | Planned, not started |
+| [ENGINE.md](ENGINE.md) | **How details are made.** Procedural generation, finer as you come closer, blended without a jump | The core is built; its other stories are not |
 | [RAILWAY.md](RAILWAY.md) | One network: trains that travel between towns instead of circling in each | Planned, not started |
 | [DESKTOP.md](DESKTOP.md) | Desktop first: mouse and keys, large screens, quality | Planned, not started |
-| [CODE.md](CODE.md) | Readable code, TypeScript, smaller files, a trial of modelled animals | Planned, not started |
+| [CODE.md](CODE.md) | Readable code, TypeScript, smaller files, a trial of modelled animals | TypeScript done by the rewrite. The modelled fox is on hold |
 | [TRACK.md](TRACK.md) | Rails, sleepers and stones, worth looking at from close by | Planned, not started |
 | [ISLAND.md](ISLAND.md) | The nine places, the map, the journeys between them | 9 of 13 stories built; 7 of 9 places open |
 | [LANTERNFALL.md](LANTERNFALL.md) | The gorge town of lanterns, still to be built | Planned, not started |
@@ -26,29 +31,11 @@ pull request is merged to `main`.
 
 ## What comes next, in order
 
-1. **Readable lines, then TypeScript set up** (Code 1 and 2)
-2. **The detail engine** and one farmhouse (Engine 1 to 3), then the fox (Engine 4)
-3. **Small things, worth a close look** (Details 1 to 7), made as recipes. The rest of Engine 5 to 7 goes along with whatever is being drawn
-4. **Mouse and keyboard** (Desktop 1)
-5. **The track, close up** (Track 1 to 3)
-6. **One map for the whole island** (steps 3 to 5 in [ARCHITECTURE.md](../ARCHITECTURE.md)). Needs a plan of its own first
-7. **One railway across the island** (Railway 1 to 6)
-8. **A room in every carriage** (Carriages 1 to 7)
-9. **A large screen, and quality for strong computers** (Desktop 2 and 3, Engine 8)
-10. **Wildlife, close up** (Photographer 4)
-11. **The camera** (Photographer 5)
-12. **Homes and lanes, close up** (Photographer 6)
-13. **Lanternfall** (Lanternfall 1 to 4)
-14. **Highcrown** (Island 9)
-15. **Round the island** (Island 12)
-16. **Every main browser** (Desktop 4) and **Opening day** (Island 13), which also finishes Photographer 7
-
-The rest of the move to TypeScript, and splitting large files (Code 3 and 4), happens
-along the way: a file is moved or split just before it gets real work.
-
-The railway comes before new places, because everything built on a ring of track
-would have to be laid again. A place opened after Photographer 6 needs yards and
-signposts too.
+1. **The owner looks at the demo and the catalogue**, and says what to improve.
+2. **Objects, one at a time:** drawn again with more detail, judged in the catalogue, then let in. [DETAILS.md](DETAILS.md), [TRACK.md](TRACK.md) and [CARRIAGES.md](CARRIAGES.md) say what each needs.
+3. **Squares, then one map for the island** ([ARCHITECTURE.md](../ARCHITECTURE.md)), with the seven kept places on it. Needs a plan of its own.
+4. **One railway across the island** ([RAILWAY.md](RAILWAY.md)), and boats again.
+5. Everything else: the camera, wildlife, large screens, Lanternfall, Highcrown and opening day.
 
 ## What the owner has decided
 
@@ -84,6 +71,10 @@ These come from the owner's own words. Do not undo one without asking.
 | Details come from pictures of real things | Look first, then draw |
 | Every carriage has its own room, not just one on each train | You can turn into any of them, and should find something there |
 | Views go indoors in a tunnel, with soft strip lighting | There is nothing to see outside |
+| The game is written again in TypeScript, small first: one valley with a train, a railway, a few homes, grass and a few objects | Basics and architecture first, details later |
+| Objects are built and tested alone, and we control which are let in to the world | The gate and the lifecycle |
+| The catalogue is hidden from players. Its link is in the README | It is for reviewing and developing |
+| Oddities are written down in the code, and each can be watched alone | So that they do not come back |
 | The old pixel game is gone | Only in the git history now |
 
 ## How a story is finished
@@ -100,10 +91,6 @@ The working rules for code, tests and sources are in [AGENTS.md](../AGENTS.md).
 
 ## Known gaps
 
-- Up close, the sleepers float above flat gravel. See [TRACK.md](TRACK.md).
-- Every place has a closed ring of track, all much the same shape, and all five trains run in each. See [RAILWAY.md](RAILWAY.md).
-- The checks run without a graphics chip, so real speed is unknown on any computer or tablet. The feel of the mouse and thumb stick, and Safari itself, are untried too.
-- The thumb stick is shown on desktops as well. See [DESKTOP.md](DESKTOP.md).
-- Nobody has listened to the sound mix. Loudness and balance were measured only.
-- In a narrow canal the view alongside a rowing boat has to look down steeply.
-- No photograph of the inside of a real *Red Arrow* was found, so that room follows other railcars of its day.
+- What is rough in the demo is listed in [DEMO.md](DEMO.md).
+- The checks run without a graphics chip, so real speed is unknown on any computer or tablet. The feel of the mouse and touch, and Safari itself, are untried too.
+- Nobody has listened to the sound mix.
