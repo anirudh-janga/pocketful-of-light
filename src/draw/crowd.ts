@@ -145,8 +145,13 @@ export class Crowd {
     return f;
   }
 
-  /** Takes in shapes that have been made, a few at a time. */
-  private welcome(most: number): void {
+  /** Shapes that have been made and are not yet taken in. */
+  get waiting(): number {
+    return this.arrived.length;
+  }
+
+  /** Takes in shapes that have been made: a few at a time while you watch, or all when nobody does. */
+  welcome(most = Infinity): void {
     for (const made of this.arrived.splice(0, most)) {
       const f = this.family(made.key);
       if (made.level <= f.level) continue;

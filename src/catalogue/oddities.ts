@@ -65,6 +65,20 @@ export const ODDITIES: readonly Oddity[] = [
     check: 'test/style.ts',
   },
   {
+    id: 'loose', name: 'Shadows come loose from what throws them', mended: true,
+    seen: 'A bright gap lies between a thing and its shadow, and the edge of the shadow has teeth like a saw.',
+    why: 'Shadows began half a metre behind what throws them, to keep speckles off. And each spot looked at only five dots of the picture of the shadows.',
+    cure: 'They begin a few centimetres behind. Each spot looks at twelve dots, and the soft edge that gives is drawn clear again.',
+    where: ['src/style/sky.ts', 'src/style/light.ts'], check: 'test/style.ts',
+  },
+  {
+    id: 'curtain', name: 'The village is missing when the game begins', mended: true,
+    seen: 'The first view is empty meadow, and a moment later all the houses are there. A picture could lack its finest details too.',
+    why: 'Shapes are taken in three to a frame, so that nothing stutters. The game waited for them to be made, but not to be taken in.',
+    cure: 'Before the curtain goes up, and before a picture, all of them are taken in at once.',
+    where: ['src/draw/view.ts', 'src/draw/crowd.ts'], check: 'check/demo.cjs',
+  },
+  {
     id: 'grain', name: 'Fine marks shimmer far away', mended: true,
     seen: 'Shingles, boards or gravel sparkle in the distance.',
     why: 'The pattern is finer than one dot of the screen.',

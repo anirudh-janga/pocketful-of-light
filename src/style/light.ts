@@ -19,14 +19,24 @@ export type Light = typeof light;
 const change = (chunk: 'shadowmap_pars_fragment' | 'lights_lambert_pars_fragment', from: string, to: string): void => {
   const text = THREE.ShaderChunk[chunk];
   if (!text.includes(from)) throw new Error(`Three.js has changed: ${chunk}`);
-  THREE.ShaderChunk[chunk] = text.replace(from, to);
+  THREE.ShaderChunk[chunk] = text.replace(from, () => to);
 };
-// Shadows: no random grain, which stayed with the screen and crawled over the land as you
-// moved. They fade before the edge of the area they are drawn in, so none stops in view.
-change('shadowmap_pars_fragment', 'interleavedGradientNoise( gl_FragCoord.xy ) * PI2', '0.6');
-change('shadowmap_pars_fragment', ') * 0.2;', `) * 0.2;
+// Shadows. Their picture is made of dots, and those must not show as teeth along an edge. So
+// each spot looks at many of them round it, and the soft edge that gives is drawn clear again.
+// No random grain, which stayed with the screen and crawled over the land as you moved.
+// Shadows fade before the edge of the area they are drawn in, so none stops in view.
+const LOOKS = 12;
+const WIDE = '2.0'; // dots
+const five = /shadow = \(\s*texture\( shadowMap, vec3\( shadowCoord\.xy \+ vogel[\s\S]*?\) \* 0\.2;/.exec(THREE.ShaderChunk.shadowmap_pars_fragment);
+if (!five) throw new Error('Three.js has changed: its soft shadows');
+change('shadowmap_pars_fragment', five[0], `shadow = 0.0;
+  for ( int i = 0; i < ${LOOKS}; i ++ ) {
+    shadow += texture( shadowMap, vec3( shadowCoord.xy + vogelDiskSample( i, ${LOOKS}, phi ) * radius * ${WIDE}, shadowCoord.z ) );
+  }
+  shadow = smoothstep( 0.2, 0.8, shadow / ${LOOKS}.0 );
   vec2 inside = min( shadowCoord.xy, 1.0 - shadowCoord.xy );
   shadow = mix( 1.0, shadow, smoothstep( 0.0, 0.16, min( inside.x, inside.y ) ) );`);
+change('shadowmap_pars_fragment', 'interleavedGradientNoise( gl_FragCoord.xy ) * PI2', '0.6');
 // Drawn light: a clear edge between sunlit and shaded, then brighter the more it faces the sun.
 const facing = 'dot( geometryNormal, directLight.direction )';
 change('lights_lambert_pars_fragment', `saturate( ${facing} )`,

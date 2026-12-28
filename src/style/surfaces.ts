@@ -137,10 +137,14 @@ export function leafMaterial(): THREE.MeshLambertMaterial {
 export function solidShadow(): THREE.MeshDepthMaterial {
   return adapt(new THREE.MeshDepthMaterial(), 'solid-shadow', shared, solidChanges);
 }
+/** Leaves shade each other only from a little way off, or a crown would be dark all through. */
+const LEAF_GAP = 0.16; // units
 export function leafShadow(): THREE.MeshDepthMaterial {
   const m = new THREE.MeshDepthMaterial({ side: THREE.DoubleSide });
   return adapt(m, 'leaf-shadow', { ...shared, tLeaf: { value: leafSheet() } }, [
     ...leafPlaces,
+    ['vertexShader', '#include <clipping_planes_vertex>',
+      `gl_Position.z-=${LEAF_GAP}*projectionMatrix[2][2];\n#include <clipping_planes_vertex>`],
     ['fragmentShader', '#include <common>', '#include <common>\nuniform sampler2D tLeaf; varying vec2 vLeaf;'],
     ['fragmentShader', '#include <map_fragment>', 'if(texture2D(tLeaf,vLeaf).a<.5) discard;'],
   ]);

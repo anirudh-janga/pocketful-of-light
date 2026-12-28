@@ -11,6 +11,8 @@ import { cloudCards } from './clouds.ts';
 // Sky, sun, moon and the shadows they throw.
 const REACH = 50; // shadows reach this far from you
 const DOTS = 3072; // and their picture is this many dots across: about 10 cm to a dot
+const FAR = 300; // how deep it looks, from the sun
+export const GAP = 0.012; // 4 cm
 
 export class Sky {
   readonly clouds: THREE.Mesh;
@@ -37,9 +39,10 @@ export class Sky {
     const { sun } = this;
     sun.castShadow = true;
     sun.shadow.mapSize.set(DOTS, DOTS);
-    sun.shadow.bias = -0.0006;
-    sun.shadow.normalBias = 0.06;
-    Object.assign(sun.shadow.camera, { left: -REACH, right: REACH, top: REACH, bottom: -REACH, near: 1, far: 300 });
+    // a shadow starts this far behind what throws it: enough to keep speckles off, too little to see
+    sun.shadow.bias = -GAP / FAR;
+    sun.shadow.normalBias = GAP;
+    Object.assign(sun.shadow.camera, { left: -REACH, right: REACH, top: REACH, bottom: -REACH, near: 1, far: FAR });
     sun.shadow.camera.updateProjectionMatrix();
     scene.add(this.dome, this.clouds, sun, sun.target, this.round);
     for (const o of [this.dome, this.clouds, sun, this.round]) o.layers.enable(1);
