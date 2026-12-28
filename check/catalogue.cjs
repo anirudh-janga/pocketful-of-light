@@ -7,6 +7,21 @@ play(4311 + part, 'catalogue.html?still', 'globalThis.catalogue', async (p, must
   const ids = await p.evaluate(() => catalogue.ENTRIES.map((e) => e.id));
   must('everything is listed', ids.length > 200, `${ids.length}`);
   must('nothing is listed as belonging to an older game', !/first game/i.test(await p.evaluate(() => document.body.textContent)));
+  must('every photograph belongs to something listed', await p.evaluate(() => {
+    const { ENTRIES, LIKENESS } = catalogue;
+    return Object.keys(LIKENESS).filter((k) => !ENTRIES.some((e) => e.id === k.split('/')[0])).join();
+  }) === '');
+  must('the photographs stand beside it, and can be put away', await p.evaluate(async () => {
+    catalogue.choose('cow');
+    const pane = document.querySelector('#photos');
+    const pictures = [...pane.querySelectorAll('img')];
+    await Promise.all(pictures.map((i) => i.decode()));
+    const wide = document.querySelector('#view').clientWidth;
+    document.querySelector('#compare').click();
+    const away = pane.hidden && document.querySelector('#view').clientWidth > wide && location.hash.includes('alone');
+    document.querySelector('#compare').click();
+    return pictures.length > 1 && !pane.hidden && away;
+  }));
   for (const id of ids.filter((_, k) => k % parts === part - 1)) {
     const wrong = await p.evaluate(async (id) => {
       const { stage, choose, perform, now } = catalogue;

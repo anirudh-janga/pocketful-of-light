@@ -2,10 +2,13 @@ import { SEASONS } from '../world/state.ts';
 import { ENTRIES, GROUPS } from './entries.ts';
 import type { Act, Entry } from './entry.ts';
 import { handle } from './hands.ts';
+import { LIKENESS, likenessOf } from './likeness.ts';
+import { showPhotos } from './photos.ts';
 import { lightOldLamps, moved } from './sketches.ts';
 import { Stage } from './stage.ts';
 // The catalogue page: a list to choose from, and the buttons and keys that turn, move and
 // light whatever is chosen. The address keeps the choice: #fox/0/night/winter/watch
+// Photographs of the real thing stand beside it, unless you put them away (alone).
 const $ = <T extends HTMLElement>(id: string): T => document.querySelector<T>(`#${id}`)!;
 const HOURS = [['Morning', 6.6], ['Day', 11], ['Evening', 18.6], ['Night', 22]] as const;
 const DETAIL = ['By size', 'Roughest', 'Rough', 'Fine', 'Finest'] as const;
@@ -16,8 +19,8 @@ const low = (s: string): string => s.toLowerCase();
 
 const stage = new Stage($<HTMLCanvasElement>('view'));
 stage.sky.onLamp = lightOldLamps;
-const now: { entry: Entry; look: number; light: number | null; season: number; act: string; detail: number } = {
-  entry: ENTRIES[0], look: 0, light: null, season: 1, act: '', detail: 0,
+const now: { entry: Entry; look: number; light: number | null; season: number; act: string; detail: number; photos: boolean } = {
+  entry: ENTRIES[0], look: 0, light: null, season: 1, act: '', detail: 0, photos: true,
 };
 const rows = new Map<string, { row: HTMLButtonElement; box: HTMLDetailsElement; words: string }>();
 
@@ -44,7 +47,7 @@ function shelve(group: (typeof GROUPS)[number]): HTMLDetailsElement {
       box.append(Object.assign(document.createElement('h3'), { textContent: shelf ?? '' }));
     }
     const row = button(e.name, () => choose(e.id));
-    rows.set(e.id, { row, box, words: low(`${e.name} ${e.shelf ?? ''} ${group.name} ${e.stands ?? ''}`) });
+    rows.set(e.id, { row, box, words: low(`${e.name} ${e.shelf ?? ''} ${group.name} ${e.stands ?? ''} ${likenessOf(e.id).length ? 'photo' : ''}`) });
     box.append(row);
   }
   return box;
@@ -87,6 +90,7 @@ function choose(id: string, look = 0, lamp: number | null = null, act?: string):
 }
 function wear(look: number): void {
   now.look = look;
+  compare();
   stage.show(now.entry, look, now.act);
   refine();
   if (!acts().some(([a]) => a === now.act)) perform(acts()[0]?.[0] ?? '');
@@ -130,14 +134,30 @@ function refine(detail = 0): void {
   press('detail', detail);
 }
 
+/** Puts the photographs beside it, or puts them away. */
+function compare(on = now.photos): void {
+  now.photos = on;
+  const many = showPhotos($('photos'), now.entry.id, now.look);
+  $('photos').hidden = !on || !many;
+  $('compare').hidden = !many;
+  $('compare').setAttribute('aria-pressed', String(on));
+  stage.resize();
+}
+function putAway(): void {
+  compare(!now.photos);
+  remember();
+}
+
 function remember(): void {
-  const parts = [now.entry.id, now.look, now.light !== null && low(HOURS[now.light][0]), now.season !== 1 && low(SEASONS[now.season]), now.act];
+  const parts = [now.entry.id, now.look, now.light !== null && low(HOURS[now.light][0]),
+    now.season !== 1 && low(SEASONS[now.season]), !now.photos && 'alone', now.act];
   history.replaceState(null, '', `#${parts.filter((p) => p !== false && p !== '').join('/')}`);
 }
 function recall(): void {
   const [id, look, ...more] = decodeURIComponent(location.hash.slice(1)).split('/');
   const k = HOURS.findIndex(([name]) => more.includes(low(name)));
   const s = SEASONS.findIndex((name) => more.includes(low(name)));
+  now.photos = !more.includes('alone');
   choose(id, Number(look) || 0, k < 0 ? null : k, more.at(-1));
   if (s >= 0) turnTo(s);
 }
@@ -162,7 +182,7 @@ const KEYS: Record<string, () => void> = {
     if (all.length) perform(all[(all.findIndex(([a]) => a === now.act) + 1) % all.length][0]);
   },
   y: () => turnTo((now.season + 1) % 4), d: () => refine((now.detail + 1) % DETAIL.length),
-  r: () => stage.home(), p: () => play(), '[': () => beside(-1), ']': () => beside(1), l: list,
+  r: () => stage.home(), c: putAway, p: () => play(), '[': () => beside(-1), ']': () => beside(1), l: list,
   1: () => shine(0), 2: () => shine(1), 3: () => shine(2), 4: () => shine(3),
 };
 addEventListener('keydown', (e) => {
@@ -182,7 +202,7 @@ $('detail').append(...DETAIL.map((name, k) => button(name, () => refine(k), { ti
 $('total').textContent = `${ENTRIES.length} things`;
 $('search').addEventListener('input', search);
 const clicks: Record<string, () => void> = {
-  menu: list, play: () => play(), reset: () => stage.home(), nearer: () => stage.zoom(0.75), further: () => stage.zoom(1.33),
+  menu: list, compare: putAway, play: () => play(), reset: () => stage.home(), nearer: () => stage.zoom(0.75), further: () => stage.zoom(1.33),
   before: () => beside(-1), after: () => beside(1),
 };
 for (const [id, what] of Object.entries(clicks)) $(id).addEventListener('click', what);
@@ -202,5 +222,5 @@ const frame = (t: number): void => {
   if (!document.hidden) stage.draw();
   if (!hold) requestAnimationFrame(frame);
 };
-Object.assign(globalThis, { catalogue: { stage, ENTRIES, choose, shine, perform, turnTo, refine, now, frame } });
+Object.assign(globalThis, { catalogue: { stage, ENTRIES, LIKENESS, choose, shine, perform, turnTo, refine, now, frame } });
 requestAnimationFrame(frame);

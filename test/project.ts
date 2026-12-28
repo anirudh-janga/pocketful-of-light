@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { BUILDING } from '../src/core/lifecycle.ts';
+import { LIKENESS, credits } from '../src/catalogue/likeness.ts';
 import { ODDITIES } from '../src/catalogue/oddities.ts';
 import { must } from './say.ts';
 // The rules of the project itself: who may know about whom, and what is written down.
@@ -14,7 +15,7 @@ const MAY: Record<string, readonly string[]> = {
   things: ['lib', 'core', 'map', 'abilities', 'world'], world: ['lib', 'core', 'map'],
   detail: ['lib', 'core', 'things'], draw: ['lib', 'core', 'map', 'detail', 'world', 'style'], sound: ['lib'],
   player: ['lib', 'core', 'map', 'world', 'things', 'draw', 'style'], page: ['player', 'world'],
-  catalogue: ['lib', 'core', 'map', 'abilities', 'things', 'world', 'detail', 'draw', 'style', 'legacy'],
+  catalogue: ['lib', 'core', 'map', 'abilities', 'things', 'world', 'detail', 'draw', 'style', 'legacy', 'references'],
 };
 const CORE_TYPES_ONLY = /import type .*from '\.\.\/world\//;
 for (const f of own) {
@@ -35,6 +36,13 @@ for (const o of ODDITIES) {
   for (const f of [...o.where, ...(o.check ? [o.check] : [])]) must(`${o.id} names a file that exists: ${f}`, fs.existsSync(f));
   must(`${o.id} is shown in the catalogue`, new RegExp(`^    ${o.id}: \\{`, 'm').test(fs.readFileSync('src/catalogue/workings.ts', 'utf8')));
 }
+
+// ---- photographs: each is credited, and each one named is there
+const credited = credits(fs.readFileSync('references/README.md', 'utf8'));
+const photos = files('references').filter((f) => f.endsWith('.jpg')).map((f) => f.slice('references/'.length, -4));
+for (const p of photos) must(`${p} is credited in references/README.md`, credited.has(p));
+for (const p of credited.keys()) must(`the credited photograph ${p} is there`, photos.includes(p));
+for (const [id, names] of Object.entries(LIKENESS)) for (const p of names) must(`${id} is held against a photograph that is there: ${p}`, credited.has(p));
 
 // ---- the documents speak of the game as it is: links lead somewhere, and files they name exist
 for (const f of ['AGENTS.md', 'README.md']) {
