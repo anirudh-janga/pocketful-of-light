@@ -3,7 +3,8 @@
 This says how the game is built, how we want it to be built, and the names of the patterns we use.
 What to build, and in which order, is in [plans/](plans/README.md). Rules for working on it are in [AGENTS.md](AGENTS.md).
 
-**Read this first: some of it is still the aim.** [Where we are now](#where-we-are-now) says which parts exist.
+It describes the game **as it is today**, which is one valley. What we want and do not have yet is marked **Aim**, and listed under
+[What is not built yet](#what-is-not-built-yet).
 
 ## The idea in one minute
 
@@ -15,49 +16,51 @@ An open world: one island, a photographer, and everything worth a picture. Three
 | **The state** | What is happening now | Where you are, the hour, what the fox is doing | All the time | Only what cannot be worked out again |
 | **The picture** | What is drawn from those two | Shapes, blades of grass, shadows | Every frame | Never. It is made again |
 
-The map is **not** state. It is the plan that the world is built from. A house on it is one line, "farmhouse, here, facing
-south, seed 42", and a recipe does the rest. That is why a whole island can be a small download.
+The map is **not** state. It is the plan that the world is built from: a lane is a line with a number of homes along it, a stream is its
+course and its width. Rules and recipes do the rest. That is why a whole island can be a small download.
 
 Things flow one way: **map and state in, picture out.** Drawing never changes the state, and the state never changes the map.
 
 ```mermaid
 flowchart TD
-  Map[(The map)] --> Loader[Loader: the squares round you]
-  Hands[Mouse, keys, touch] --> Actions
-  Loader --> State
-  Actions --> State[(The state)]
-  State -->|senses| Behaviour[Behaviour: pure functions]
-  Behaviour -->|next state| State
-  State --> Sizer[Sizer: how large does it look?]
-  Sizer --> Workshop[Workshop: makes shapes from recipes]
-  Workshop --> Store[Store: keeps and shares shapes]
-  Store --> Blender[Blender: smooth change of detail]
-  State -->|pose| Blender
-  Blender --> Three[Three.js draws it]
-  State --> Sound
-  State --> Journal[Journal and album]
+  Plan[(The map: src/map/firnmere.ts)] --> Land[Land: heights, streams, railway, lanes]
+  Land --> Site[Site: things put themselves down]
+  Gate[The gate: who is let in] --> Site
+  Site --> World[World: every thing, and the state]
+  Hands[Mouse, keys, touch] --> You[The photographer]
+  You --> World
+  World -->|senses| Behaviour[step, where, pose: pure functions]
+  Behaviour -->|next state| World
+  World --> Crowd[Crowd: how large does each look?]
+  Crowd -->|asks for a finer shape| Store[Store: keeps and shares shapes]
+  Store --> Maker[Makers: recipes, in the background]
+  Maker --> Store
+  Store --> Crowd
+  Crowd --> Painter[Painter: the art style, with Three.js]
+  World --> Sound
 ```
 
 ## 1. The map
 
-One map holds the whole island. It is made in layers, and each reads only the ones before it:
+A map is a value, a `MapPlan` (`src/map/types.ts`), handed to whoever needs it. Two can exist at once. Today there is one, Firnmere.
+It is built up in layers, and each reads only the ones before it:
 
-**mountains and valleys → water → railway and paths → towns → trees and flowers → animals**
+**mountains → water → railway → lanes → towns → trees and flowers → animals**
 
-| Layer | What it holds | How it joins the ones before |
+| Layer | How it joins the ones before | Made by |
 |---|---|---|
-| Mountains and valleys | Height at every point, from rules and a few chosen shapes | The first one |
-| Water | Rivers, lakes, sea | Runs downhill, fills hollows, cuts its valley and leaves banks |
-| Railway and paths | Lines, stations, lanes, bridges, tunnels | Follow the valleys. A dip gets a bridge, a hill a tunnel or a cutting |
-| Towns | Buildings, yards, landmarks | Stand near water and the line, on ground made level for them |
-| Trees and flowers | What grows where | By height, slope, damp and distance from paths |
-| Animals | Where each kind lives | By what grows there and what water is near |
+| Mountains and valleys | The first one: a height for every point, from rules and a few chosen shapes | The map |
+| Water | Runs downhill, cuts its bed and leaves banks | `src/map/streams.ts` |
+| Railway | Keeps to slopes and curves a real train could manage, on banks and in cuttings. It crosses streams by bridges | `src/map/railway.ts` |
+| Lanes | Laid on the ground, with a footbridge where one meets a stream | `src/map/land.ts` |
+| Towns | Homes stand beside the lanes, clear of water and rails, on ground made level for them | Things |
+| Trees and flowers | By height, slope, damp and distance from lanes | Things |
+| Animals | Where there is grass or water for them | Things |
 
-- **Joins matter most.** Meadow into forest, rock into snow, lane into yard. Each pair that can meet has its own rule for how it does.
-- **Chosen by hand where it counts.** Towns, landmarks and views are placed by us. Rules fill the space between.
-- **Ask, do not store.** `height(x, z)` works the answer out. Only answers needed often are kept.
-- **Squares.** The island is cut into squares. The loader brings in those near you, and lets go of those behind. Far squares are drawn very simply, so mountains are always there.
-- **Nothing shows at the seams.** A rule may look past the edge of its square but gives the same answer whichever square asks.
+- **Worked out once, at the start.** `Land` turns the plan into a grid with a spot every 0.625 units (about 2 metres): the height, and how far it is to water, rails, lanes and homes. After that anybody can ask `land.at(x, z)`.
+- **Chosen by hand where it counts.** The lake, streams, lanes, station and views are placed by us. Rules fill the space between.
+- **Joins matter most.** Meadow into forest, rock into snow, lane into grass. Each has a rule for how it does.
+- **Aim: squares.** The island will be cut into squares. Those near you are brought in, those behind are let go, and far ones are drawn very simply, so mountains are always there. A rule must give the same answer whichever square asks, so that no seam shows.
 
 ## 2. The state
 
@@ -71,11 +74,11 @@ interface WorldState {                     // src/world/state.ts
 }
 ```
 
-Things near you that can change have a state each, of their own kind. The world keeps those beside this one, and they are not saved.
+Things that move, such as a cow or a train, have a state each, of their own kind. The world keeps those beside this one, and they are not saved.
 
-- **Worked out, not stored, where we can.** Trains keep a timetable, so the hour alone says where each one is. A windmill's sails, waves and wind are the same.
-- **Far away, nothing needs a state.** An animal gets one when you come near, from its seed and the hour. It is put away when you leave.
-- **Saved on your own computer:** where you are, the hour, the season and the album. The journal comes later. The save has a version number, so an old one still opens after an update.
+- **Worked out, not stored, where we can.** Trains keep a timetable (`src/world/timetable.ts`), so the time alone says where each one is. Wind and waves are the same.
+- **Far away, nothing moves on.** An animal wakes when you are within 75 units, starting from its seed. Beyond 90 it stops where it is, and goes on from there when you return. Trains are always awake.
+- **Saved on your own computer:** the state above, and the album. The save has a version number: one made by a version that no longer fits is set aside, and you start afresh.
 
 ## 3. A thing
 
@@ -101,10 +104,10 @@ interface Thing<State> {
 }
 ```
 
-- `recipe`, `step`, `where` and `pose` are **pure functions**: what goes in decides what comes out. They know nothing about the screen, the clock on the wall or each other.
-- `senses` is all it can notice: the ground, the hour, the wind, a train or you nearby.
-- Abilities are **shared functions**, not parent classes. A duck is made with `walk`, `swim` and `fly`; a fox with `walk`.
-- Simple things stay simple. A well has a recipe and nothing else.
+- `recipe`, `step`, `where` and `pose` are **pure functions**: what goes in decides what comes out. They know nothing about the screen or each other.
+- `senses` is all it can notice: the ground, where it is dry, the time and the hour, the railway, and you.
+- Abilities are **shared functions**, not parent classes. They are in `src/abilities/`: `roam` (wander, graze, look, notice you), `legs` (walk without sliding) and `float`. A cow uses the first two.
+- Simple things stay simple. A boulder has a recipe and a place, and nothing else.
 
 How recipes gain detail, and how that is blended, is in [plans/ENGINE.md](plans/ENGINE.md).
 
@@ -129,7 +132,8 @@ export const lamp: Thing = {
 - **`Site`** is what a thing is given while building. It reads the land, asks whether ground is free, and puts itself down. Each thing has dice of its own there, so letting one in never moves another.
 - **The gate** is the list in `src/world/admitted.ts`. `drawing` means in the catalogue only; `world` means in the open world too. New things start as `drawing`.
 - **The road of every object:** draw it, look at it in the catalogue, pass `npm test` (size, weight, detail that only adds), then change its word to `world`.
-- Sound, the album and the page can listen to the same moments.
+- Any other part of the game can listen to the same moments. Today the page does, to learn when something was let in. Nothing listens to `picture` yet; the journal will.
+- Adding `?gate` to the address of the game shows the list, to let things in and out while you watch.
 
 ## 5. Visual oddities
 
@@ -144,51 +148,55 @@ How detail is blended:
 
 ## 6. One frame
 
-1. **Actions.** Mouse, keys and touch become the same few actions, such as `walk`, `climb aboard`, `take picture`.
-2. **State.** Everything near you takes one step.
-3. **Squares.** The loader asks for what you are heading towards.
-4. **Detail.** The sizer says how finely each thing should be drawn. The workshop makes a little more of what is missing.
-5. **Draw.** Poses and blends go to Three.js, then the pencil outlines and colours are added.
-6. **React.** Sound, the journal and the buttons answer to what happened.
+In this order, from `src/main.ts`:
+
+1. **Wishes.** Mouse, keys and touch become the same few wishes and orders: walk, look, zoom, get on, take a picture (`src/player/hands.ts`, `gaze.ts`).
+2. **You** move, on foot or with the train (`photographer.ts`, `walk.ts`).
+3. **The world** takes one step: time, the hour, then everything that is awake.
+4. **The camera** is put where your eyes are, or outside the train.
+5. **Drawing.** Sky and season first. The crowd works out how large each thing looks, asks for finer shapes and takes in up to three new ones. Then the grass, reflections, the picture, and its pencil lines.
+6. **Sound** follows where you are and the hour. The words on the buttons are looked at five times a second.
+
+`src/draw/pace.ts` watches how long frames take, and draws less if they are slow.
 
 ## The design patterns, by name
 
 | Pattern | Plainly | Where we use it |
 |---|---|---|
-| **Data-driven design** | The world is described in data, and code reads it | The map; each place's description |
+| **Data-driven design** | The world is described in data, and code reads it | The map; `Thing` |
 | **Pipeline** | Steps in a row, each using the last | The layers of the map |
 | **Procedural generation** | Rules and a seed make the details | Recipes, trees, grass, terrain |
 | **Factory** | One place that knows how to make a kind of thing | `recipe` |
-| **Composition over inheritance**, close to **Component** | Built from abilities, not from a family tree | `walk`, `swim`, `graze` |
+| **Composition over inheritance**, close to **Component** | Built from abilities, not from a family tree | `src/abilities/`: roam, legs, float |
 | **Functional core, imperative shell** | Deciding is pure; only the outside layer changes things | `step` and `pose` inside, Three.js outside |
-| **State machine** | One mood at a time, with known ways from one to another | Animals, drawbridge, a train at a station |
-| **Strategy** | The same job done in ways that can be swapped | Four ways to blend; ways of walking |
+| **State machine** | One mood at a time, with known ways from one to another | The moods of an animal, in `roam` |
+| **Strategy** | The same job done in ways that can be swapped | The recipe of each thing; the ways to look at a train |
 | **Game Loop** and **Update Method** | The beat of the game: each thing moves on a little every frame | One frame, above |
-| **Spatial Partition** | Cut the world into squares, look only at the near ones | The loader; grass today |
-| **Level of Detail** | Finer when it looks larger | Sizer and blender |
+| **Spatial Partition** | Cut the world into squares, look only at the near ones | Tiles of ground and grass, and the squares `Site` uses to find free ground. **Aim:** everything |
+| **Level of Detail** | Finer when it looks larger | `src/detail/sizer.ts` decides, the crowd draws |
 | **Producer–Consumer** | One side asks for work, another does it in its own time | Sizer asks, makers build, in up to three threads |
 | **Cache** and **Flyweight** | Keep what was made; let many share one | The store; blades of grass, leaves, flowers |
-| **Object Pool** | Use old pieces again rather than make new ones | Squares of grass, puffs of steam |
-| **Command** | A key, a button and a touch all become the same action | Actions |
-| **Observer** | Something happens, and those who care are told | Sound, journal, buttons |
-| **Memento** | Save just enough to come back | Saved state |
+| **Object Pool** | Use old pieces again rather than make new ones | Tiles of grass; the lists of what to draw, filled again each frame |
+| **Command** | A key, a button and a touch all become the same action | `Orders` in `src/player/hands.ts` |
+| **Observer** | Something happens, and those who care are told | The lifecycle; the store telling the crowd that a shape is ready |
+| **Memento** | Save just enough to come back | `save` and `restore` in `src/world/state.ts` |
 | **Adapter** | A thin layer between our world and somebody else's | Between our shapes and Three.js |
 | **Dependency Injection** | A part is handed what it needs; it does not go and fetch it | `senses`; the `Site` a thing is given; the map handed to the world |
 
 ### How they connect
 
-Following one fox from the map to the screen:
+Following one cow from the map to the screen:
 
-1. The **pipeline** decides that foxes live in this meadow, and writes a line of **data**.
-2. You come near. **Spatial partition** brings in the square, and the fox gets a state from its seed.
+1. The **pipeline** has made the land, by the time the `animals` moment comes. The **lifecycle**, an **observer**, tells the cow, and it puts itself down in a meadow.
+2. You come near. It wakes, and gets a state from its seed.
 3. Each beat of the **game loop**, its **state machine** picks a mood, using abilities joined by **composition**. All of it is **functional core**.
 4. **Level of detail** sees that it is now 300 dots tall, and asks for a finer one.
-5. **Producer–consumer** hands that to the workshop, where the **factory** makes it by **procedural generation**.
-6. The **cache** keeps it. A second fox like it shares it, as a **flyweight**.
-7. A blend, chosen by **strategy**, brings in the finer shape. An **adapter** gives it to Three.js.
-8. You press the shutter, a **command**. The journal, an **observer**, writes down a fox.
+5. **Producer–consumer** hands that to a maker, where the **factory** makes it by **procedural generation**.
+6. The **cache** keeps it. Other cows like it share it, as a **flyweight**.
+7. The new parts grow in as you come closer. An **adapter**, the crowd, gives them to Three.js.
+8. You press the shutter, a **command**. The album keeps the picture, and which things were in it.
 
-The catalogue uses the same steps from 3 on. It has no map: it asks for the fox by name.
+The catalogue uses the same steps from 3 on. It has no map: it asks for the cow by name.
 
 ### Patterns we avoid
 
@@ -196,7 +204,7 @@ The catalogue uses the same steps from 3 on. It has no map: it asks for the fox 
 |---|---|
 | **Deep inheritance** | A duck walks, swims and flies. No family tree fits |
 | **Singleton**, one shared thing that everybody reaches for | In the first game it was why only one place could exist at a time |
-| **Entity Component System** | Made for thousands of thinking things. We have dozens near you, and grass lives on the graphics chip |
+| **Entity Component System** | Made for thousands of thinking things. We have dozens, and grass lives on the graphics chip |
 | A pattern for its own sake | Use one when it makes the code easier to read or change |
 
 ### Where we bend the rules
@@ -239,24 +247,24 @@ src/page/       the sheets that open over the world
 src/catalogue/  every thing, one at a time, and the oddities
 src/main.ts     puts them together
 legacy/         sketches: simpler drawings in JavaScript, for the catalogue only, until each is drawn in detail
-maps/           the places of the first game, kept as numbers
+maps/           the places of the first game, kept as numbers. Nothing reads them yet
+style.html      the art style on one small scene; catalogue.html is the catalogue, index.html the game
+test/           checks that need no browser
+check/          checks in a real browser, and the kept pictures of the art style
 ```
 
 `test/project.ts` holds the list of which folder may use which, and fails if one breaks it.
 
-## Where we are now
+## What is not built yet
 
-| Part | Today |
-|---|---|
-| Map | One valley, Firnmere, 360 units across. A map is a value handed to whoever needs it, so two can exist at once |
-| Squares | Grass and ground. Things are not loaded square by square yet; the whole valley is built at the start |
-| State | Pure, and saved on your computer with a version number |
-| Things | Nineteen drawn in detail. The 182 sketches are looked at in the catalogue, and nothing else may use them |
-| Detail | Four levels, blended, for every new thing |
-| Layers | Mountains, water, railway and lanes are made by the map; homes, plants and animals by things, through the lifecycle |
-| Actions | Walk, look, zoom, ride, take a picture |
-| Art style | By itself in `src/style/`, guarded by rules and by pictures. See its [README](src/style/README.md) |
-| Not built yet | Loading things by squares, the journal, boats, and letting go of shapes you have left behind |
+| Part | Today | Aim |
+|---|---|---|
+| Map | One valley, 360 units (about 1 km) across | One island, with the seven kept places on it |
+| Squares | The whole valley is built at the start. Only ground and grass are in tiles | Everything is brought in and let go by squares |
+| Shapes | The store keeps all it has made | It has a total, and lets go of the oldest |
+| Trains | One, on one loop, and `src/player/photographer.ts` knows it by name | A network, where a new train is one new file |
+| Things | Those marked "in the world" in [the catalogue's list](plans/CATALOGUE.md) | The sketches, drawn in detail and let in one by one |
+| Player | Walk, look, zoom, ride, take pictures, keep an album | Boats, a journal, the island map |
 
 ## Getting there
 
@@ -268,8 +276,10 @@ maps/           the places of the first game, kept as numbers
 
 ## How we know it works
 
-- The map: water runs downhill, every door can be reached, and two squares agree along their edge. No browser needed.
-- Behaviour: a day in the life of a fox, run in a moment, never leaves its foot in a lake.
+- The map: water runs downhill, the line is no steeper or tighter than a real one, and every home and view can be reached on foot (`test/map.ts`, `test/world.ts`).
+- Behaviour: an animal wanders for half an hour in a moment. It stays near home, keeps out of the water, and its feet do not slide (`test/animals.ts`).
+- The ride is smooth (`test/ride.ts`), and the art style is as agreed (`test/style.ts`, `check/style.cjs`).
 - The same seed gives the same thing, always.
 - Folders import only what they are allowed to. `npm test` fails if not.
-- When a part is moved and should look the same, pictures before and after are compared dot for dot.
+- When a part is moved and should look the same, we compare pictures before and after, dot for dot.
+- The files and folders named in this document, `AGENTS.md` and `README.md` exist (`test/project.ts`).

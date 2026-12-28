@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { BUILDING } from '../src/core/lifecycle.ts';
 import { ODDITIES } from '../src/catalogue/oddities.ts';
 import { things } from '../src/things/index.ts';
 import { must } from './say.ts';
@@ -48,3 +49,16 @@ for (const f of files('plans')) {
   }
   must(`${f} does not lean on the first game's files`, !/valley\/|\b(fauna|walk|feet|track|main|camera|inside|shell|map|ground)\.js|fingerprint/.test(text));
 }
+
+// ---- so do the documents at the top
+for (const f of ['ARCHITECTURE.md', 'AGENTS.md', 'README.md']) {
+  const text = fs.readFileSync(f, 'utf8');
+  for (const [, to] of text.matchAll(/\]\((?!http)([^)#]+)/g)) must(`${f} links to ${to}`, fs.existsSync(to));
+  for (const [, to] of text.matchAll(/`((?:src|test|check|legacy|maps|plans)\/[\w./-]*)`/g)) must(`${f} names ${to}`, fs.existsSync(to));
+}
+const plan = fs.readFileSync('ARCHITECTURE.md', 'utf8');
+for (const [, to] of plan.matchAll(/^(src\/\w+\/) /gm)) must(`ARCHITECTURE.md lists ${to}, which is there`, fs.existsSync(to));
+for (const d of fs.readdirSync('src', { withFileTypes: true })) {
+  if (d.isDirectory()) must(`ARCHITECTURE.md lists src/${d.name}/`, plan.includes(`\nsrc/${d.name}/ `));
+}
+for (const moment of BUILDING) must(`ARCHITECTURE.md names the moment ${moment}`, plan.includes(`\`${moment}\``));
