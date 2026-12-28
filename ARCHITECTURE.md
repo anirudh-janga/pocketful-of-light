@@ -1,4 +1,4 @@
-# How Inkwell Railways is put together
+# How Pocketful of Light is put together
 
 This says how the game is built, how we want it to be built, and the names of the patterns we use.
 What to build, and in which order, is in [plans/](plans/README.md). Rules for working on it are in [AGENTS.md](AGENTS.md).

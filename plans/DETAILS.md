@@ -22,7 +22,7 @@ Cow, fox and duck are drawn again. Cow and fox walk with feet that stay where th
 
 ## In the sketches
 
-Open the [catalogue](https://anirudh-janga.github.io/train-game/catalogue.html) and add the
+Open the [catalogue](https://anirudh-janga.github.io/pocketful-of-light/catalogue.html) and add the
 name in the third column to the address, after `#`.
 
 | Thing | What is wrong | Look at | Story |

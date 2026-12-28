@@ -1,4 +1,4 @@
-# Working on Inkwell Railways
+# Working on Pocketful of Light
 
 An open world game: you are a photographer exploring a hand-drawn island, taking
 pictures from all kinds of places. Walk, ride the trains, row out on the water, go where you like. It is

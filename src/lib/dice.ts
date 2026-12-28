@@ -19,7 +19,7 @@ function stir(seed: number, name: string): number {
 }
 
 export function dice(seed: number): Dice {
-  let a = stir(seed, 'inkwell');
+  let a = stir(seed, 'inkwell'); // the game's earlier name. Changing it would move every tree
   const next = (): number => {
     a = (a + 0x6d2b79f5) >>> 0;
     let t = a;

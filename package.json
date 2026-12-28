@@ -1,5 +1,5 @@
 {
-  "name": "inkwell-railways",
+  "name": "pocketful-of-light",
   "version": "0.1.0",
   "description": "An open world game about a photographer exploring a hand-drawn island",
   "scripts": {
@@ -12,12 +12,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anirudh-janga/train-game.git"
+    "url": "git+https://github.com/anirudh-janga/pocketful-of-light.git"
   },
   "bugs": {
-    "url": "https://github.com/anirudh-janga/train-game/issues"
+    "url": "https://github.com/anirudh-janga/pocketful-of-light/issues"
   },
-  "homepage": "https://github.com/anirudh-janga/train-game#readme",
+  "homepage": "https://github.com/anirudh-janga/pocketful-of-light#readme",
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@types/three": "^0.188.0",

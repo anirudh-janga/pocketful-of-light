@@ -58,6 +58,7 @@ These come from the owner's own words. Do not undo one without asking.
 |---|---|
 | It is an open world: a photographer explores the island and takes pictures from all kinds of places | The heart of the game |
 | The island and its towns are fictional, but based in reality | Everything in it is inspired by real things |
+| The game is called **Pocketful of Light** | Pictures are light you carry home. It was Inkwell Railways, when it was about trains |
 | It is a work in progress and says so at the top of the README | It will go on being improved |
 | One island you can walk right across. The map is a description, the state is what is happening now, and the two are kept apart | An open world. See [ARCHITECTURE.md](../ARCHITECTURE.md) |
 | Behaviour is pure functions with the state kept separately, not subclasses | Easy to test, replay and show in the catalogue |
