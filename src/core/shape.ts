@@ -3,7 +3,7 @@ import type { Mat4, V3 } from '../lib/matrix.ts';
 import { TAU } from '../lib/numbers.ts';
 import { dice } from '../lib/dice.ts';
 import type { Dice } from '../lib/dice.ts';
-import { KIND, LEAF, YEAR, hue, leafUv } from '../style/paint.ts';
+import { LEAF, YEAR, hue, kindAt, leafUv } from '../style/paint.ts';
 import type { Leaf, Paint } from '../style/paint.ts';
 // A shape is plain lists of numbers. Recipes make them with a Shaper, which knows
 // nothing of the screen, so a shape can be made and measured without a browser.
@@ -42,7 +42,7 @@ export interface Leaves {
 export interface Shape { solid: Solid | null; leaves: Leaves | null }
 
 
-interface Face { level: Level; corners: V3[]; normals: V3[]; color: V3; kind: number; root: V3 }
+interface Face { level: Level; corners: V3[]; normals: V3[]; color: V3; kinds: number[]; root: V3 }
 interface Card {
   level: Level; at: V3; normal: V3; size: number; tile: number; color: V3; turn: number; far: number; sway: number; year: number;
 }
@@ -126,7 +126,7 @@ export class Shaper {
     });
     this.faces.push({
       level: this.now, corners: at, normals: n ?? at.map(() => flat), color: hue(paint.color),
-      kind: KIND[paint.kind ?? 'plain'], root: this.from ?? this.put(middle),
+      kinds: corners.map((c) => kindAt(paint, c)), root: this.from ?? this.put(middle),
     });
   }
 
@@ -263,7 +263,7 @@ function solidOf(faces: Face[]): Solid {
           s.color.set(f.color, i * 3);
           s.grow.set(f.root, i * 4);
           s.grow[i * 4 + 3] = level;
-          s.kind[i] = f.kind;
+          s.kind[i] = f.kinds[c];
           i++;
         }
       }

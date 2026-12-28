@@ -37,14 +37,14 @@ function stageSenses(t: number, act: string, room: number): Senses {
   };
 }
 
-export function showThing(thing: Thing, look: number): Made {
+export function showThing(thing: Thing, look: number, seed = 7): Made {
   const { long = 0, wide = 0, high = 0 } = thing.size;
   const across = long || wide ? Math.max(long, wide) : high * 2; // a clump, when nobody says
   const roams = !!thing.step && !!thing.where;
   const room = Math.max(long, 0.6) / METRES * 2;
   let state = thing.start?.(7, STILL, 1);
   let act = '';
-  const one: { -readonly [K in keyof Drawn]: Drawn[K] } = { thing, look, seed: 7, at: STILL, pose: null };
+  const one: { -readonly [K in keyof Drawn]: Drawn[K] } = { thing, look, seed, at: STILL, pose: null };
   const place = (t: number): void => {
     const s = stageSenses(t, act, room);
     if (!roams) return void (one.pose = thing.pose?.(state, s) ?? null);

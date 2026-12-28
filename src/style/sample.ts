@@ -39,7 +39,7 @@ function field(): { field: Field; cover: FieldCover; ground: THREE.BufferGeometr
   return { field: { count: COUNT, cell: CELL, start: START, wide: WIDE, height, at }, cover, ground: g };
 }
 
-const COLOUR: Record<Exclude<Kind, 'leafy'>, string> = {
+const COLOUR: Record<Exclude<Kind, 'leafy' | 'pied'>, string> = {
   plain: '#c8553d', stone: '#b5aa9a', boards: '#93704e', plaster: '#efe4cf', shingle: '#8a5a44', glass: '#7fa6b8', metal: '#3b5b4c',
   lamp: '#ffd89a', fur: '#c77a43', stem: '#5f8f3e', rock: '#8f8a86',
 };
@@ -53,7 +53,7 @@ function bush(x: number, z: number, seed: number): Card[] {
     return { at: [x + faces[0] * 0.6, at(x, z) + 0.7 + up * 0.7, z + faces[2] * 0.6], size: d.between(0.2, 0.32), faces };
   });
 }
-const KINDS = (Object.keys(KIND) as Kind[]).filter((k) => k !== 'leafy'); // that one is only for the inside of crowns
+const KINDS = (Object.keys(KIND) as Kind[]).filter((k) => k !== 'leafy' && k !== 'pied'); // only for the inside of crowns, and for coats
 
 export class Sample {
   readonly renderer: THREE.WebGLRenderer;

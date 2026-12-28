@@ -1,7 +1,8 @@
 import { Registry } from '../core/registry.ts';
-import { cow, duck, fox } from './animals.ts';
+import { duck, fox } from './animals.ts';
 import { bridge, footbridge } from './bridges.ts';
 import { chapel } from './chapel.ts';
+import { cow } from './cow.ts';
 import { farmhouse } from './farmhouse.ts';
 import { boulder, flowers } from './ground.ts';
 import { hare } from './hare.ts';
