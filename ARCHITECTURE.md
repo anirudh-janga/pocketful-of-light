@@ -229,7 +229,7 @@ src/sound/      what you hear
 src/page/       the sheets that open over the world
 src/catalogue/  every thing, one at a time, and the oddities
 src/main.ts     puts them together
-legacy/         drawings of the first game, in JavaScript, for the catalogue only
+legacy/         sketches: simpler drawings in JavaScript, for the catalogue only, until each is drawn in detail
 maps/           the places of the first game, kept as numbers
 ```
 
@@ -242,7 +242,7 @@ maps/           the places of the first game, kept as numbers
 | Map | One valley, Firnmere, 360 units across. A map is a value handed to whoever needs it, so two can exist at once |
 | Squares | Grass and ground. Things are not loaded square by square yet; the whole valley is built at the start |
 | State | Pure, and saved on your computer with a version number |
-| Things | Nineteen made the new way. The 191 drawings of the first game are looked at in the catalogue, and nothing else may use them |
+| Things | Nineteen drawn in detail. The 182 sketches are looked at in the catalogue, and nothing else may use them |
 | Detail | Four levels, blended, for every new thing |
 | Layers | Mountains, water, railway and lanes are made by the map; homes, plants and animals by things, through the lifecycle |
 | Actions | Walk, look, zoom, ride, take a picture |

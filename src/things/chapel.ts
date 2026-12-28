@@ -7,7 +7,7 @@ import { door, roof, window } from './joinery.ts';
 // The town's landmark: a white chapel with a clock and a tall shingled spire,
 // seen from every part of the line.
 export const chapel: Thing = {
-  id: 'chapel', name: 'Lake chapel', group: 'Homes', solid: 2.5, size: { wide: 8.4, long: 19.5, high: 26 },
+  id: 'chapel', name: 'Lake chapel', group: 'Homes and buildings', place: 'Firnmere', solid: 2.5, size: { wide: 8.4, long: 19.5, high: 26 },
   recipe(_look, seed, level) {
     const s = new Shaper(seed, level);
     const white: Paint = { color: '#f3ecdc', kind: 'plaster' };

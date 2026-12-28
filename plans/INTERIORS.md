@@ -7,13 +7,13 @@ walk inside yet. The first game had five furnished rooms. They are in the catalo
 
 Each room is modelled on photographs of a real one. No photograph is in the game.
 
-| Train | Room | Modelled on | Only this room has | First drawing |
+| Train | Room | Modelled on | Only this room has | Sketch |
 |---|---|---|---|---|
-| **Lakeside Express** | Dining saloon | London & North Western dining car No. 76, 1900 | Tables laid for dinner, flowered armchairs, amber wood panels, etched quarterlights, white ornamented ceiling | `old-room-express` |
-| **Meadow Local** | Compartment | Brighton first class carriage No. 7598, 1903 | Deep buttoned blue seats with lace, net luggage racks, a route map and little pictures, a picnic basket | `old-room-local` |
-| **Mountain Goods** | Guard's van | Santa Fe caboose, photographed in 1943 | Pot-bellied stove with a kettle, a bunk with a patchwork quilt, a desk and logbook, a swinging lantern | `old-room-goods` |
-| **Tea Garden Railcar** | Front saloon | The Swiss *Red Arrow*, 1935, and railcars of its day | Windows all round, the driver's desk with the line ahead, chrome rails, baskets of tea | `old-room-railcar` |
-| **Moonlight Sleeper** | Sleeping compartment | Wagons-Lits sleeping car No. 3792, 1936 | A made bed with a monogrammed blanket, the arched washbasin, inlaid flowers, a night light | `old-room-sleeper` |
+| **Lakeside Express** | Dining saloon | London & North Western dining car No. 76, 1900 | Tables laid for dinner, flowered armchairs, amber wood panels, etched quarterlights, white ornamented ceiling | `room-express` |
+| **Meadow Local** | Compartment | Brighton first class carriage No. 7598, 1903 | Deep buttoned blue seats with lace, net luggage racks, a route map and little pictures, a picnic basket | `room-local` |
+| **Mountain Goods** | Guard's van | Santa Fe caboose, photographed in 1943 | Pot-bellied stove with a kettle, a bunk with a patchwork quilt, a desk and logbook, a swinging lantern | `room-goods` |
+| **Tea Garden Railcar** | Front saloon | The Swiss *Red Arrow*, 1935, and railcars of its day | Windows all round, the driver's desk with the line ahead, chrome rails, baskets of tea | `room-railcar` |
+| **Moonlight Sleeper** | Sleeping compartment | Wagons-Lits sleeping car No. 3792, 1936 | A made bed with a monogrammed blanket, the arched washbasin, inlaid flowers, a night light | `room-sleeper` |
 
 **Light.** Every room has a thin strip of soft light hidden along the edge of
 its ceiling, in its own shade of white. Sunlight falls through the windows and

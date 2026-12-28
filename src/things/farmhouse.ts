@@ -14,7 +14,7 @@ const LOOKS = [
 ] as const;
 
 export const farmhouse: Thing = {
-  id: 'farmhouse', name: 'Farmhouse', group: 'Homes', looks: LOOKS.map((l) => l.name), variants: 2, solid: 2.2,
+  id: 'farmhouse', name: 'Farmhouse', group: 'Homes and buildings', place: 'Firnmere', looks: LOOKS.map((l) => l.name), variants: 2, solid: 2.2,
   size: { wide: 11.7, long: 12, high: 9 },
   recipe(look, seed, level) {
     const c = LOOKS[look % LOOKS.length];

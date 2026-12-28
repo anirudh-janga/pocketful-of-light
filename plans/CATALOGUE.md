@@ -34,314 +34,301 @@ judged before they go out on the island.
 
 ## What is in it
 
-- **Every new thing**, by itself, from `src/things/`. **Detail** holds it at one of four levels, so you can see what each adds.
+- **Everything on the island**, in groups by what it is, and then by where it belongs. Under its name it says how far it has come:
+  - *In the open world:* drawn in detail, and let in.
+  - *Drawn in detail, and not let in yet.* **Detail** holds these two at one of four levels, so you can see what each adds.
+  - *A sketch:* a simpler drawing, waiting for its turn. Type `sketch` in the search box to see only these.
 - **Land:** grass, lane, shore, streams, glacier, slopes and peaks, cut from the real map with nothing on it.
 - **Light, sky and seasons:** sun, moon, stars, clouds, mist, shadows and lamplight, each alone, and a year going by.
 - **Oddities, and what stops them:** one page for each thing that has looked wrong. The list, with causes and files, is `src/catalogue/oddities.ts`.
-- **First game:** all 191 drawings of the game before the rewrite, from `legacy/`. Their ids begin with `old-`; old links still work.
 
 ## Adding something
 
-Put a new thing in `src/things/index.ts` and it is here at once. List it below: `npm test` asks for it. Anything else, such as an
+Put a new thing in `src/things/index.ts` and it is here at once. List it below: `npm test` asks for it. If it takes the place of a sketch, name the two in
+`DONE` in `src/catalogue/sketches.ts`: it is then listed once, old links lead to the new one, and the sketch can be deleted from `legacy/` when the owner likes the new one better. Anything else, such as an
 effect or a piece of land, gets an entry in `lands.ts`, `skies.ts` or `workings.ts` in `src/catalogue/`.
 
-## Made the new way
+## The list
 
-| Thing | Group | What it does | In the world | Id |
-|---|---|---|---|---|
-| Track | Railway |  | yes | `track` |
-| Stone railway bridge | Railway |  | yes | `bridge` |
-| Platform | Railway |  | yes | `platform` |
-| Green tank engine | Trains | Run, Stand at the station | yes | `engine` |
-| Balcony carriage | Trains | Run, Stand at the station | yes | `coach` |
-| Station house | Railway |  | yes | `station` |
-| Lake chapel | Homes |  | not yet | `chapel` |
-| Wooden footbridge | Yards and lanes |  | yes | `footbridge` |
-| Farmhouse | Homes |  | yes | `farmhouse` |
-| Lane lantern | Yards and lanes |  | yes | `lamp` |
-| Mountain maple | Trees |  | yes | `maple` |
-| Birch | Trees |  | not yet | `birch` |
-| Larch | Trees |  | not yet | `larch` |
-| Spruce | Trees |  | yes | `spruce` |
-| Boulder | Ground |  | not yet | `boulder` |
-| Wild flowers | Flowers |  | yes | `flowers` |
-| Alpine cow | Animals | A day in the meadow, Walk, Graze, Chew and look about, Notice you | yes | `cow` |
-| Fox | Animals | Out and about, Trot, Sit, Look about, Notice you | not yet | `fox` |
-| Mallard | Animals | Paddle and dip | not yet | `duck` |
+**201 things, in 16 groups:** 13 are in the world, 6 are drawn in detail and not let in yet, and 182 are sketches.
 
-## From the first game
+### Trains (31)
 
-**191 things, in 16 groups.**
-
-### Whole trains (5)
-
-| Thing | What it does | Looks | Id |
-|---|---|---|---|
-| Lakeside Express | Run, Creep into the station, Stand at the platform | 1 | `old-train-express` |
-| Meadow Local | Run, Creep into the station, Stand at the platform | 1 | `old-train-local` |
-| Mountain Goods | Run, Creep into the station, Stand at the platform | 1 | `old-train-goods` |
-| Tea Garden Railcar | Run, Creep into the station, Stand at the platform | 1 | `old-train-railcar` |
-| Moonlight Sleeper | Run, Creep into the station, Stand at the platform | 1 | `old-train-sleeper` |
-
-### Engines and carriages (24)
-
-| Thing | Where | What it does | Looks | Id |
-|---|---|---|---|---|
-| Engine | Lakeside Express | Run, Creep into the station, Stand at the platform | 1 | `old-car-express` |
-| Tender | Lakeside Express | Run, Creep into the station, Stand at the platform | 1 | `old-car-expressTender` |
-| Coach | Lakeside Express | Run, Creep into the station, Stand at the platform | 1 | `old-car-expressCoach` |
-| Dining car | Lakeside Express | Run, Creep into the station, Stand at the platform | 1 | `old-car-expressDining` |
-| Observation car | Lakeside Express | Run, Creep into the station, Stand at the platform | 1 | `old-car-expressTail` |
-| Engine | Meadow Local | Run, Creep into the station, Stand at the platform | 1 | `old-car-local` |
-| Luggage van | Meadow Local | Run, Creep into the station, Stand at the platform | 1 | `old-car-localLuggage` |
-| Carriage | Meadow Local | Run, Creep into the station, Stand at the platform | 1 | `old-car-localCarriage` |
-| Milk wagon | Meadow Local | Run, Creep into the station, Stand at the platform | 1 | `old-car-localMilk` |
-| Engine | Mountain Goods | Run, Creep into the station, Stand at the platform | 1 | `old-car-goods` |
-| Tender | Mountain Goods | Run, Creep into the station, Stand at the platform | 1 | `old-car-goodsTender` |
-| Log wagon | Mountain Goods | Run, Creep into the station, Stand at the platform | 1 | `old-car-goodsLogs` |
-| Barrel wagon | Mountain Goods | Run, Creep into the station, Stand at the platform | 1 | `old-car-goodsBarrels` |
-| Boat wagon | Mountain Goods | Run, Creep into the station, Stand at the platform | 1 | `old-car-goodsBoat` |
-| Hay wagon | Mountain Goods | Run, Creep into the station, Stand at the platform | 1 | `old-car-goodsHay` |
-| Stone wagon | Mountain Goods | Run, Creep into the station, Stand at the platform | 1 | `old-car-goodsStone` |
-| Guard's van | Mountain Goods | Run, Creep into the station, Stand at the platform | 1 | `old-car-goodsVan` |
-| Front car | Tea Garden Railcar | Run, Creep into the station, Stand at the platform | 1 | `old-car-arrow` |
-| Back car | Tea Garden Railcar | Run, Creep into the station, Stand at the platform | 1 | `old-car-arrowTrailer` |
-| Engine | Moonlight Sleeper | Run, Creep into the station, Stand at the platform | 1 | `old-car-sleeper` |
-| Tender | Moonlight Sleeper | Run, Creep into the station, Stand at the platform | 1 | `old-car-sleeperTender` |
-| Sleeping car | Moonlight Sleeper | Run, Creep into the station, Stand at the platform | 1 | `old-car-sleeperCar` |
-| Saloon | Moonlight Sleeper | Run, Creep into the station, Stand at the platform | 1 | `old-car-sleeperSaloon` |
-| Last car | Moonlight Sleeper | Run, Creep into the station, Stand at the platform | 1 | `old-car-sleeperLast` |
+| Thing | Where | What it does | Looks | How far | Id |
+|---|---|---|---|---|---|
+| Lakeside Express | Whole trains | Run, Creep into the station, Stand at the platform | 1 | Sketch | `train-express` |
+| Meadow Local | Whole trains | Run, Creep into the station, Stand at the platform | 1 | Sketch | `train-local` |
+| Mountain Goods | Whole trains | Run, Creep into the station, Stand at the platform | 1 | Sketch | `train-goods` |
+| Tea Garden Railcar | Whole trains | Run, Creep into the station, Stand at the platform | 1 | Sketch | `train-railcar` |
+| Moonlight Sleeper | Whole trains | Run, Creep into the station, Stand at the platform | 1 | Sketch | `train-sleeper` |
+| Green tank engine | Firnmere railway | Run, Stand at the station | 1 | In the world | `engine` |
+| Balcony carriage | Firnmere railway | Run, Stand at the station | 2 | In the world | `coach` |
+| Engine | Lakeside Express | Run, Creep into the station, Stand at the platform | 1 | Sketch | `car-express` |
+| Tender | Lakeside Express | Run, Creep into the station, Stand at the platform | 1 | Sketch | `car-expressTender` |
+| Coach | Lakeside Express | Run, Creep into the station, Stand at the platform | 1 | Sketch | `car-expressCoach` |
+| Dining car | Lakeside Express | Run, Creep into the station, Stand at the platform | 1 | Sketch | `car-expressDining` |
+| Observation car | Lakeside Express | Run, Creep into the station, Stand at the platform | 1 | Sketch | `car-expressTail` |
+| Engine | Meadow Local | Run, Creep into the station, Stand at the platform | 1 | Sketch | `car-local` |
+| Luggage van | Meadow Local | Run, Creep into the station, Stand at the platform | 1 | Sketch | `car-localLuggage` |
+| Carriage | Meadow Local | Run, Creep into the station, Stand at the platform | 1 | Sketch | `car-localCarriage` |
+| Milk wagon | Meadow Local | Run, Creep into the station, Stand at the platform | 1 | Sketch | `car-localMilk` |
+| Engine | Mountain Goods | Run, Creep into the station, Stand at the platform | 1 | Sketch | `car-goods` |
+| Tender | Mountain Goods | Run, Creep into the station, Stand at the platform | 1 | Sketch | `car-goodsTender` |
+| Log wagon | Mountain Goods | Run, Creep into the station, Stand at the platform | 1 | Sketch | `car-goodsLogs` |
+| Barrel wagon | Mountain Goods | Run, Creep into the station, Stand at the platform | 1 | Sketch | `car-goodsBarrels` |
+| Boat wagon | Mountain Goods | Run, Creep into the station, Stand at the platform | 1 | Sketch | `car-goodsBoat` |
+| Hay wagon | Mountain Goods | Run, Creep into the station, Stand at the platform | 1 | Sketch | `car-goodsHay` |
+| Stone wagon | Mountain Goods | Run, Creep into the station, Stand at the platform | 1 | Sketch | `car-goodsStone` |
+| Guard's van | Mountain Goods | Run, Creep into the station, Stand at the platform | 1 | Sketch | `car-goodsVan` |
+| Front car | Tea Garden Railcar | Run, Creep into the station, Stand at the platform | 1 | Sketch | `car-arrow` |
+| Back car | Tea Garden Railcar | Run, Creep into the station, Stand at the platform | 1 | Sketch | `car-arrowTrailer` |
+| Engine | Moonlight Sleeper | Run, Creep into the station, Stand at the platform | 1 | Sketch | `car-sleeper` |
+| Tender | Moonlight Sleeper | Run, Creep into the station, Stand at the platform | 1 | Sketch | `car-sleeperTender` |
+| Sleeping car | Moonlight Sleeper | Run, Creep into the station, Stand at the platform | 1 | Sketch | `car-sleeperCar` |
+| Saloon | Moonlight Sleeper | Run, Creep into the station, Stand at the platform | 1 | Sketch | `car-sleeperSaloon` |
+| Last car | Moonlight Sleeper | Run, Creep into the station, Stand at the platform | 1 | Sketch | `car-sleeperLast` |
 
 ### Inside the trains (5)
 
-| Thing | Where | What it does | Looks | Id |
+| Thing | Where | What it does | Looks | How far | Id |
+|---|---|---|---|---|---|
+| Dining saloon | Lakeside Express | Out in the open, Through a tunnel | 1 | Sketch | `room-express` |
+| Blue compartment | Meadow Local | Out in the open, Through a tunnel | 1 | Sketch | `room-local` |
+| Guard's van | Mountain Goods | Out in the open, Through a tunnel | 1 | Sketch | `room-goods` |
+| Front saloon | Tea Garden Railcar | Out in the open, Through a tunnel | 1 | Sketch | `room-railcar` |
+| Sleeping compartment | Moonlight Sleeper | Out in the open, Through a tunnel | 1 | Sketch | `room-sleeper` |
+
+### Railway (9)
+
+| Thing | What it does | Looks | How far | Id |
 |---|---|---|---|---|
-| Dining saloon | Lakeside Express | Out in the open, Through a tunnel | 1 | `old-room-express` |
-| Blue compartment | Meadow Local | Out in the open, Through a tunnel | 1 | `old-room-local` |
-| Guard's van | Mountain Goods | Out in the open, Through a tunnel | 1 | `old-room-goods` |
-| Front saloon | Tea Garden Railcar | Out in the open, Through a tunnel | 1 | `old-room-railcar` |
-| Sleeping compartment | Moonlight Sleeper | Out in the open, Through a tunnel | 1 | `old-room-sleeper` |
-
-### Railway (6)
-
-| Thing | What it does | Looks | Id |
-|---|---|---|---|
-| Track |  | 1 | `old-track` |
-| Track on a gravel bank |  | 1 | `old-track-bank` |
-| One arch of a bridge |  | 7 | `old-arch` |
-| Tunnel mouth |  | 1 | `old-tunnel-mouth` |
-| Inside the tunnel |  | 1 | `old-tunnel` |
-| Station platform |  | 7 | `old-platform` |
+| Track |  | 1 | In the world | `track` |
+| Stone railway bridge |  | 6 | In the world | `bridge` |
+| Platform |  | 1 | In the world | `platform` |
+| Station house |  | 1 | In the world | `station` |
+| Track on a gravel bank |  | 1 | Sketch | `track-bank` |
+| One arch of a bridge |  | 7 | Sketch | `arch` |
+| Tunnel mouth |  | 1 | Sketch | `tunnel-mouth` |
+| Inside the tunnel |  | 1 | Sketch | `tunnel` |
+| Platforms of seven places |  | 7 | Sketch | `platforms` |
 
 ### Landmarks (20)
 
-| Thing | Where | What it does | Looks | Id |
+| Thing | Where | What it does | Looks | How far | Id |
+|---|---|---|---|---|---|
+| Viaduct | Edelbrook |  | 1 | Sketch | `piece-edelbrook-viaduct` |
+| Water mill with its wheel turning | Edelbrook |  | 1 | Sketch | `piece-edelbrook-watermill` |
+| Tea house | Edelbrook |  | 4 | Sketch | `landmark-edelbrook-teahouse` |
+| Chapel | Edelbrook |  | 4 | Sketch | `landmark-edelbrook-chapel` |
+| Lighthouse with its lamp turning | Port Marigold |  | 1 | Sketch | `piece-marigold-light` |
+| Tiled-dome church | Port Marigold |  | 4 | Sketch | `landmark-marigold-church` |
+| Fish market | Port Marigold |  | 4 | Sketch | `landmark-marigold-market` |
+| Marigold Central | Port Marigold |  | 4 | Sketch | `landmark-marigold-station` |
+| Windmill with its sails turning | Windmere |  | 4 | Sketch | `piece-windmere-turning` |
+| Drawbridge | Windmere |  | 1 | Sketch | `piece-windmere-drawbridge` |
+| Cheese weigh house | Windmere |  | 4 | Sketch | `landmark-windmere-weighhouse` |
+| Great wheel | Coppermill |  | 1 | Sketch | `piece-coppermill-greatwheel` |
+| Copper dome station | Coppermill |  | 4 | Sketch | `landmark-coppermill-station` |
+| Ice cave | Snowbell |  | 4 | Sketch | `landmark-snowbell-icecave` |
+| Stave church | Snowbell |  | 4 | Sketch | `landmark-snowbell-stave` |
+| The Whistling Arch | Saltwhistle |  | 4 | Sketch | `landmark-saltwhistle-arch` |
+| Sea stack | Saltwhistle |  | 4 | Sketch | `landmark-saltwhistle-stack` |
+| Pier station | Saltwhistle |  | 4 | Sketch | `landmark-saltwhistle-station` |
+| Dovecote | Lavender End |  | 4 | Sketch | `landmark-lavender-dovecote` |
+| Bell chapel | Lavender End |  | 4 | Sketch | `landmark-lavender-chapel` |
+
+### Homes and buildings (44)
+
+| Thing | Where | What it does | Looks | How far | Id |
+|---|---|---|---|---|---|
+| Lake chapel | Firnmere |  | 1 | Drawn, not let in | `chapel` |
+| Farmhouse | Firnmere |  | 4 | In the world | `farmhouse` |
+| Flower-balcony chalet | Edelbrook |  | 4 | Sketch | `home-edelbrook-chalet` |
+| Thatched cottage | Edelbrook |  | 4 | Sketch | `home-edelbrook-cottage` |
+| Timbered house | Edelbrook |  | 4 | Sketch | `home-edelbrook-timber` |
+| Water mill | Edelbrook |  | 4 | Sketch | `home-edelbrook-mill` |
+| Stone farmhouse | Edelbrook |  | 4 | Sketch | `home-edelbrook-farm` |
+| Hay barn | Edelbrook |  | 4 | Sketch | `home-edelbrook-barn` |
+| Shepherd hut | Edelbrook |  | 4 | Sketch | `home-edelbrook-hut` |
+| Village station | Edelbrook |  | 4 | Sketch | `home-edelbrook-station` |
+| Tall harbour house | Port Marigold |  | 4 | Sketch | `home-marigold-tall` |
+| Arcade house | Port Marigold |  | 4 | Sketch | `home-marigold-arcade` |
+| Customs house | Port Marigold |  | 4 | Sketch | `home-marigold-customs` |
+| Boathouse | Port Marigold |  | 4 | Sketch | `home-marigold-boathouse` |
+| Striped lighthouse | Port Marigold |  | 4 | Sketch | `home-marigold-lighthouse` |
+| Step-gabled house | Windmere |  | 4 | Sketch | `home-windmere-steps` |
+| Bell-gabled house | Windmere |  | 4 | Sketch | `home-windmere-bell` |
+| Thatched farm | Windmere |  | 4 | Sketch | `home-windmere-farm` |
+| Glasshouse | Windmere |  | 4 | Sketch | `home-windmere-glasshouse` |
+| Windmill | Windmere |  | 4 | Sketch | `home-windmere-windmill` |
+| Canal-side station | Windmere |  | 4 | Sketch | `home-windmere-station` |
+| Copper-roofed house | Coppermill |  | 4 | Sketch | `home-coppermill-mill_house` |
+| Copper works | Coppermill |  | 4 | Sketch | `home-coppermill-works` |
+| Sawmill | Coppermill |  | 4 | Sketch | `home-coppermill-sawmill` |
+| Woodcutter cottage | Coppermill |  | 4 | Sketch | `home-coppermill-cottage` |
+| Coppersmith | Coppermill |  | 4 | Sketch | `home-coppermill-coppersmith` |
+| Wheel house | Coppermill |  | 4 | Sketch | `home-coppermill-wheelhouse` |
+| Log cabin | Snowbell |  | 4 | Sketch | `home-snowbell-cabin` |
+| Snowbell inn | Snowbell |  | 4 | Sketch | `home-snowbell-lodge` |
+| Bakehouse | Snowbell |  | 4 | Sketch | `home-snowbell-bakery` |
+| Sled barn | Snowbell |  | 4 | Sketch | `home-snowbell-sledbarn` |
+| Snow shed station | Snowbell |  | 4 | Sketch | `home-snowbell-station` |
+| Hut on stilts | Saltwhistle |  | 4 | Sketch | `home-saltwhistle-stilt` |
+| Net shed | Saltwhistle |  | 4 | Sketch | `home-saltwhistle-netshed` |
+| Boat house | Saltwhistle |  | 4 | Sketch | `home-saltwhistle-upturned` |
+| Beach huts | Saltwhistle |  | 4 | Sketch | `home-saltwhistle-beachhuts` |
+| Bandstand | Saltwhistle |  | 4 | Sketch | `home-saltwhistle-bandstand` |
+| Ice cream parlour | Saltwhistle |  | 4 | Sketch | `home-saltwhistle-parlour` |
+| Vine-covered farm | Lavender End |  | 4 | Sketch | `home-lavender-mas` |
+| Hill village house | Lavender End |  | 4 | Sketch | `home-lavender-village` |
+| Lavender still | Lavender End |  | 4 | Sketch | `home-lavender-stillhouse` |
+| Dry-stone hut | Lavender End |  | 4 | Sketch | `home-lavender-borie` |
+| Wisteria halt | Lavender End |  | 4 | Sketch | `home-lavender-station` |
+| Blue shop | Lavender End |  | 4 | Sketch | `home-lavender-shop` |
+
+### Round the houses (7)
+
+| Thing | What it does | Looks | How far | Id |
 |---|---|---|---|---|
-| Viaduct | Edelbrook |  | 1 | `old-piece-edelbrook-viaduct` |
-| Water mill with its wheel turning | Edelbrook |  | 1 | `old-piece-edelbrook-watermill` |
-| Tea house | Edelbrook |  | 4 | `old-landmark-edelbrook-teahouse` |
-| Chapel | Edelbrook |  | 4 | `old-landmark-edelbrook-chapel` |
-| Lighthouse with its lamp turning | Port Marigold |  | 1 | `old-piece-marigold-light` |
-| Tiled-dome church | Port Marigold |  | 4 | `old-landmark-marigold-church` |
-| Fish market | Port Marigold |  | 4 | `old-landmark-marigold-market` |
-| Marigold Central | Port Marigold |  | 4 | `old-landmark-marigold-station` |
-| Ice cave | Snowbell |  | 4 | `old-landmark-snowbell-icecave` |
-| Stave church | Snowbell |  | 4 | `old-landmark-snowbell-stave` |
-| Windmill with its sails turning | Windmere |  | 4 | `old-piece-windmere-turning` |
-| Drawbridge | Windmere |  | 1 | `old-piece-windmere-drawbridge` |
-| Cheese weigh house | Windmere |  | 4 | `old-landmark-windmere-weighhouse` |
-| Dovecote | Lavender End |  | 4 | `old-landmark-lavender-dovecote` |
-| Bell chapel | Lavender End |  | 4 | `old-landmark-lavender-chapel` |
-| The Whistling Arch | Saltwhistle |  | 4 | `old-landmark-saltwhistle-arch` |
-| Sea stack | Saltwhistle |  | 4 | `old-landmark-saltwhistle-stack` |
-| Pier station | Saltwhistle |  | 4 | `old-landmark-saltwhistle-station` |
-| Great wheel | Coppermill |  | 1 | `old-piece-coppermill-greatwheel` |
-| Copper dome station | Coppermill |  | 4 | `old-landmark-coppermill-station` |
-
-### Homes and buildings (42)
-
-| Thing | Where | What it does | Looks | Id |
-|---|---|---|---|---|
-| Flower-balcony chalet | Edelbrook |  | 4 | `old-home-edelbrook-chalet` |
-| Thatched cottage | Edelbrook |  | 4 | `old-home-edelbrook-cottage` |
-| Timbered house | Edelbrook |  | 4 | `old-home-edelbrook-timber` |
-| Water mill | Edelbrook |  | 4 | `old-home-edelbrook-mill` |
-| Stone farmhouse | Edelbrook |  | 4 | `old-home-edelbrook-farm` |
-| Hay barn | Edelbrook |  | 4 | `old-home-edelbrook-barn` |
-| Shepherd hut | Edelbrook |  | 4 | `old-home-edelbrook-hut` |
-| Village station | Edelbrook |  | 4 | `old-home-edelbrook-station` |
-| Tall harbour house | Port Marigold |  | 4 | `old-home-marigold-tall` |
-| Arcade house | Port Marigold |  | 4 | `old-home-marigold-arcade` |
-| Customs house | Port Marigold |  | 4 | `old-home-marigold-customs` |
-| Boathouse | Port Marigold |  | 4 | `old-home-marigold-boathouse` |
-| Striped lighthouse | Port Marigold |  | 4 | `old-home-marigold-lighthouse` |
-| Log cabin | Snowbell |  | 4 | `old-home-snowbell-cabin` |
-| Snowbell inn | Snowbell |  | 4 | `old-home-snowbell-lodge` |
-| Bakehouse | Snowbell |  | 4 | `old-home-snowbell-bakery` |
-| Sled barn | Snowbell |  | 4 | `old-home-snowbell-sledbarn` |
-| Snow shed station | Snowbell |  | 4 | `old-home-snowbell-station` |
-| Step-gabled house | Windmere |  | 4 | `old-home-windmere-steps` |
-| Bell-gabled house | Windmere |  | 4 | `old-home-windmere-bell` |
-| Thatched farm | Windmere |  | 4 | `old-home-windmere-farm` |
-| Glasshouse | Windmere |  | 4 | `old-home-windmere-glasshouse` |
-| Windmill | Windmere |  | 4 | `old-home-windmere-windmill` |
-| Canal-side station | Windmere |  | 4 | `old-home-windmere-station` |
-| Vine-covered farm | Lavender End |  | 4 | `old-home-lavender-mas` |
-| Hill village house | Lavender End |  | 4 | `old-home-lavender-village` |
-| Lavender still | Lavender End |  | 4 | `old-home-lavender-stillhouse` |
-| Dry-stone hut | Lavender End |  | 4 | `old-home-lavender-borie` |
-| Wisteria halt | Lavender End |  | 4 | `old-home-lavender-station` |
-| Blue shop | Lavender End |  | 4 | `old-home-lavender-shop` |
-| Hut on stilts | Saltwhistle |  | 4 | `old-home-saltwhistle-stilt` |
-| Net shed | Saltwhistle |  | 4 | `old-home-saltwhistle-netshed` |
-| Boat house | Saltwhistle |  | 4 | `old-home-saltwhistle-upturned` |
-| Beach huts | Saltwhistle |  | 4 | `old-home-saltwhistle-beachhuts` |
-| Bandstand | Saltwhistle |  | 4 | `old-home-saltwhistle-bandstand` |
-| Ice cream parlour | Saltwhistle |  | 4 | `old-home-saltwhistle-parlour` |
-| Copper-roofed house | Coppermill |  | 4 | `old-home-coppermill-mill_house` |
-| Copper works | Coppermill |  | 4 | `old-home-coppermill-works` |
-| Sawmill | Coppermill |  | 4 | `old-home-coppermill-sawmill` |
-| Woodcutter cottage | Coppermill |  | 4 | `old-home-coppermill-cottage` |
-| Coppersmith | Coppermill |  | 4 | `old-home-coppermill-coppersmith` |
-| Wheel house | Coppermill |  | 4 | `old-home-coppermill-wheelhouse` |
-
-### Round the houses (6)
-
-| Thing | What it does | Looks | Id |
-|---|---|---|---|
-| Garden fence |  | 1 | `old-fence` |
-| Washing line |  | 1 | `old-washing` |
-| Beehives |  | 1 | `old-beehives` |
-| Well |  | 1 | `old-well` |
-| Woodpile |  | 1 | `old-woodpile` |
-| Footbridge |  | 1 | `old-footbridge` |
+| Wooden footbridge |  | 2 | In the world | `footbridge` |
+| Lane lantern |  | 1 | In the world | `lamp` |
+| Garden fence |  | 1 | Sketch | `fence` |
+| Washing line |  | 1 | Sketch | `washing` |
+| Beehives |  | 1 | Sketch | `beehives` |
+| Well |  | 1 | Sketch | `well` |
+| Woodpile |  | 1 | Sketch | `woodpile` |
 
 ### Boats (4)
 
-| Thing | Where | What it does | Looks | Id |
-|---|---|---|---|---|
-| Paddle steamer | Everywhere | Steam along, Lie still | 1 | `old-boat-steamer` |
-| Sailing boat | Everywhere |  | 8 | `old-boat-sail` |
-| Rowing boat | Everywhere | Row, Rest its oars | 4 | `old-boat-row` |
-| Fishing boat | Port Marigold |  | 2 | `old-boat-fisher` |
+| Thing | Where | What it does | Looks | How far | Id |
+|---|---|---|---|---|---|
+| Paddle steamer | All over the island | Steam along, Lie still | 1 | Sketch | `boat-steamer` |
+| Sailing boat | All over the island |  | 8 | Sketch | `boat-sail` |
+| Rowing boat | All over the island | Row, Rest its oars | 4 | Sketch | `boat-row` |
+| Fishing boat | Port Marigold |  | 2 | Sketch | `boat-fisher` |
 
 ### By the water (11)
 
-| Thing | Where | What it does | Looks | Id |
-|---|---|---|---|---|
-| Jetty | Everywhere |  | 1 | `old-jetty` |
-| Water lilies | Everywhere |  | 3 | `old-lilies` |
-| Harbour wall | Port Marigold |  | 1 | `old-piece-marigold-mole` |
-| Quay | Port Marigold |  | 1 | `old-piece-marigold-quay` |
-| Houseboat | Windmere |  | 5 | `old-piece-windmere-houseboat` |
-| Canal side | Windmere |  | 1 | `old-piece-windmere-canalside` |
-| Starfish | Saltwhistle |  | 3 | `old-piece-saltwhistle-starfish` |
-| Shell | Saltwhistle |  | 3 | `old-piece-saltwhistle-shell` |
-| Driftwood | Saltwhistle |  | 1 | `old-piece-saltwhistle-driftwood` |
-| Beavers' lodge | Coppermill |  | 1 | `old-piece-coppermill-lodge` |
-| Beavers' dam | Coppermill |  | 1 | `old-piece-coppermill-dam` |
+| Thing | Where | What it does | Looks | How far | Id |
+|---|---|---|---|---|---|
+| Jetty | All over the island |  | 1 | Sketch | `jetty` |
+| Water lilies | All over the island |  | 3 | Sketch | `lilies` |
+| Harbour wall | Port Marigold |  | 1 | Sketch | `piece-marigold-mole` |
+| Quay | Port Marigold |  | 1 | Sketch | `piece-marigold-quay` |
+| Houseboat | Windmere |  | 5 | Sketch | `piece-windmere-houseboat` |
+| Canal side | Windmere |  | 1 | Sketch | `piece-windmere-canalside` |
+| Beavers' lodge | Coppermill |  | 1 | Sketch | `piece-coppermill-lodge` |
+| Beavers' dam | Coppermill |  | 1 | Sketch | `piece-coppermill-dam` |
+| Starfish | Saltwhistle |  | 3 | Sketch | `piece-saltwhistle-starfish` |
+| Shell | Saltwhistle |  | 3 | Sketch | `piece-saltwhistle-shell` |
+| Driftwood | Saltwhistle |  | 1 | Sketch | `piece-saltwhistle-driftwood` |
 
 ### Animals (23)
 
-| Thing | Where | What it does | Looks | Id |
-|---|---|---|---|---|
-| Cow | All over the island | Graze, Look about, Notice a train | 4 | `old-animal-cow` |
-| Sheep | All over the island | Graze, Look about, Notice a train, Skip | 4 | `old-animal-sheep` |
-| Goat | All over the island | Graze, Look about, Notice a train | 4 | `old-animal-goat` |
-| Deer | All over the island | Graze, Look about, Notice a train | 4 | `old-animal-deer` |
-| Rabbit | All over the island | Hop about, Sit and look, Run from a train | 3 | `old-animal-rabbit` |
-| Fox | All over the island | Walk, Notice a train | 2 | `old-animal-fox` |
-| Hedgehog | All over the island | Walk, Tuck its nose in | 4 | `old-animal-hedgehog` |
-| Squirrel | All over the island | Dash, Sit and look, Notice a train | 2 | `old-animal-squirrel` |
-| Marmot | All over the island | Stand up, Lie low, Notice a train | 4 | `old-animal-marmot` |
-| Hen and chicks | All over the island | Look about, Peck | 4 | `old-animal-hen` |
-| Cat | All over the island | Look about, Notice a train | 2 | `old-animal-cat` |
-| Ducks | All over the island | Swim, Dip its head under | 4 | `old-animal-duck` |
-| Swan | All over the island | Swim, Dip its head under | 4 | `old-animal-swan` |
-| Songbird | All over the island | Peck, Fly up and circle | 3 | `old-animal-bird` |
-| Eagle | All over the island | Soar, Beat its wings | 1 | `old-animal-eagle` |
-| Dolphins | Port Marigold | Swim, Leap | 4 | `old-animal-dolphin` |
-| Reindeer | Snowbell | Graze, Look about, Notice a train | 4 | `old-animal-reindeer` |
-| Snow bears | Snowbell | Graze, Look about, Notice a train | 4 | `old-animal-snowbear` |
-| Storks | Windmere | Look for frogs, Look about, Notice a train | 3 | `old-animal-stork` |
-| Donkeys | Lavender End | Graze, Look about, Notice a train | 4 | `old-animal-donkey` |
-| Seals | Saltwhistle | Lift its nose, Look about, Notice a train | 4 | `old-animal-seal` |
-| Puffins | Saltwhistle | Bow its head, Look about, Notice a train | 3 | `old-animal-puffin` |
-| Beavers | Coppermill | Nibble, Look about, Notice a train | 4 | `old-animal-beaver` |
+| Thing | Where | What it does | Looks | How far | Id |
+|---|---|---|---|---|---|
+| Alpine cow | All over the island | A day in the meadow, Walk, Graze, Chew and look about, Notice you | 2 | In the world | `cow` |
+| Fox | All over the island | Out and about, Trot, Sit, Look about, Notice you | 1 | Drawn, not let in | `fox` |
+| Mallard | All over the island | Paddle and dip | 2 | Drawn, not let in | `duck` |
+| Sheep | All over the island | A bit of everything, Graze, Look about, Notice a train, Skip | 4 | Sketch | `animal-sheep` |
+| Goat | All over the island | A bit of everything, Graze, Look about, Notice a train | 4 | Sketch | `animal-goat` |
+| Deer | All over the island | A bit of everything, Graze, Look about, Notice a train | 4 | Sketch | `animal-deer` |
+| Rabbit | All over the island | A bit of everything, Hop about, Sit and look, Run from a train | 3 | Sketch | `animal-rabbit` |
+| Hedgehog | All over the island | A bit of everything, Walk, Tuck its nose in | 4 | Sketch | `animal-hedgehog` |
+| Squirrel | All over the island | A bit of everything, Dash, Sit and look, Notice a train | 2 | Sketch | `animal-squirrel` |
+| Marmot | All over the island | A bit of everything, Stand up, Lie low, Notice a train | 4 | Sketch | `animal-marmot` |
+| Hen and chicks | All over the island | A bit of everything, Look about, Peck | 4 | Sketch | `animal-hen` |
+| Cat | All over the island | A bit of everything, Look about, Notice a train | 2 | Sketch | `animal-cat` |
+| Swan | All over the island | A bit of everything, Swim, Dip its head under | 4 | Sketch | `animal-swan` |
+| Songbird | All over the island | Peck, Fly up and circle | 3 | Sketch | `animal-bird` |
+| Eagle | All over the island | A bit of everything, Soar, Beat its wings | 1 | Sketch | `animal-eagle` |
+| Dolphins | Port Marigold | A bit of everything, Swim, Leap | 4 | Sketch | `animal-dolphin` |
+| Storks | Windmere | A bit of everything, Look for frogs, Look about, Notice a train | 3 | Sketch | `animal-stork` |
+| Beavers | Coppermill | A bit of everything, Nibble, Look about, Notice a train | 4 | Sketch | `animal-beaver` |
+| Reindeer | Snowbell | A bit of everything, Graze, Look about, Notice a train | 4 | Sketch | `animal-reindeer` |
+| Snow bears | Snowbell | A bit of everything, Graze, Look about, Notice a train | 4 | Sketch | `animal-snowbear` |
+| Seals | Saltwhistle | A bit of everything, Lift its nose, Look about, Notice a train | 4 | Sketch | `animal-seal` |
+| Puffins | Saltwhistle | A bit of everything, Bow its head, Look about, Notice a train | 3 | Sketch | `animal-puffin` |
+| Donkeys | Lavender End | A bit of everything, Graze, Look about, Notice a train | 4 | Sketch | `animal-donkey` |
 
 ### Butterflies, bees and fireflies (3)
 
-| Thing | What it does | Looks | Id |
-|---|---|---|---|
-| Butterfly |  | 5 | `old-butterfly` |
-| Bees |  | 1 | `old-bees` |
-| Fireflies |  | 1 | `old-fireflies` |
+| Thing | What it does | Looks | How far | Id |
+|---|---|---|---|---|
+| Butterfly |  | 5 | Sketch | `butterfly` |
+| Bees |  | 1 | Sketch | `bees` |
+| Fireflies |  | 1 | Sketch | `fireflies` |
 
 ### Trees and bushes (17)
 
-| Thing | What it does | Looks | Id |
-|---|---|---|---|
-| Spruce |  | 4 | `old-tree-spruce` |
-| Larch |  | 4 | `old-tree-larch` |
-| Pine |  | 4 | `old-tree-pine` |
-| Birch |  | 4 | `old-tree-birch` |
-| Oak |  | 4 | `old-tree-oak` |
-| Beech |  | 4 | `old-tree-beech` |
-| Willow |  | 4 | `old-tree-willow` |
-| Poplar |  | 4 | `old-tree-poplar` |
-| Maple |  | 4 | `old-tree-maple` |
-| Rowan |  | 4 | `old-tree-rowan` |
-| Cherry in blossom |  | 4 | `old-tree-cherry` |
-| Apple tree |  | 4 | `old-tree-apple` |
-| Hazel bush |  | 4 | `old-tree-hazel` |
-| Tea bush |  | 4 | `old-tree-tea` |
-| Cypress |  | 4 | `old-tree-cypress` |
-| Palm |  | 4 | `old-tree-palm` |
-| Bamboo |  | 4 | `old-tree-bamboo` |
+| Thing | What it does | Looks | How far | Id |
+|---|---|---|---|---|
+| Mountain maple |  | 1 | In the world | `maple` |
+| Birch |  | 1 | Drawn, not let in | `birch` |
+| Larch |  | 1 | Drawn, not let in | `larch` |
+| Spruce |  | 1 | In the world | `spruce` |
+| Pine |  | 4 | Sketch | `tree-pine` |
+| Oak |  | 4 | Sketch | `tree-oak` |
+| Beech |  | 4 | Sketch | `tree-beech` |
+| Willow |  | 4 | Sketch | `tree-willow` |
+| Poplar |  | 4 | Sketch | `tree-poplar` |
+| Rowan |  | 4 | Sketch | `tree-rowan` |
+| Cherry in blossom |  | 4 | Sketch | `tree-cherry` |
+| Apple tree |  | 4 | Sketch | `tree-apple` |
+| Hazel bush |  | 4 | Sketch | `tree-hazel` |
+| Tea bush |  | 4 | Sketch | `tree-tea` |
+| Cypress |  | 4 | Sketch | `tree-cypress` |
+| Palm |  | 4 | Sketch | `tree-palm` |
+| Bamboo |  | 4 | Sketch | `tree-bamboo` |
 
-### Flowers (18)
+### Flowers (19)
 
-| Thing | What it does | Looks | Id |
-|---|---|---|---|
-| Oxeye daisy | In the breeze, Somebody walks through | 2 | `old-flower-daisy` |
-| Buttercup | In the breeze, Somebody walks through | 2 | `old-flower-buttercup` |
-| Poppy | In the breeze, Somebody walks through | 2 | `old-flower-poppy` |
-| Cornflower | In the breeze, Somebody walks through | 2 | `old-flower-cornflower` |
-| Red clover | In the breeze, Somebody walks through | 2 | `old-flower-clover` |
-| Cowslip | In the breeze, Somebody walks through | 2 | `old-flower-cowslip` |
-| Lupin | In the breeze, Somebody walks through | 2 | `old-flower-lupin` |
-| Foxglove | In the breeze, Somebody walks through | 2 | `old-flower-foxglove` |
-| Bluebell | In the breeze, Somebody walks through | 2 | `old-flower-bluebell` |
-| Gentian | In the breeze, Somebody walks through | 2 | `old-flower-gentian` |
-| Edelweiss | In the breeze, Somebody walks through | 2 | `old-flower-edelweiss` |
-| Alpenrose | In the breeze, Somebody walks through | 2 | `old-flower-alpenrose` |
-| Marsh marigold | In the breeze, Somebody walks through | 2 | `old-flower-marigold` |
-| Yellow flag iris | In the breeze, Somebody walks through | 2 | `old-flower-iris` |
-| Dandelion clock | In the breeze, Somebody walks through | 2 | `old-flower-clock` |
-| Garden tulip | In the breeze, Somebody walks through | 2 | `old-flower-tulip` |
-| Lavender | In the breeze, Somebody walks through | 2 | `old-flower-lavender` |
-| Sunflower | In the breeze, Somebody walks through | 2 | `old-flower-sunflower` |
+| Thing | What it does | Looks | How far | Id |
+|---|---|---|---|---|
+| Wild flowers |  | 5 | In the world | `flowers` |
+| Oxeye daisy | In the breeze, Somebody walks through | 2 | Sketch | `flower-daisy` |
+| Buttercup | In the breeze, Somebody walks through | 2 | Sketch | `flower-buttercup` |
+| Poppy | In the breeze, Somebody walks through | 2 | Sketch | `flower-poppy` |
+| Cornflower | In the breeze, Somebody walks through | 2 | Sketch | `flower-cornflower` |
+| Red clover | In the breeze, Somebody walks through | 2 | Sketch | `flower-clover` |
+| Cowslip | In the breeze, Somebody walks through | 2 | Sketch | `flower-cowslip` |
+| Lupin | In the breeze, Somebody walks through | 2 | Sketch | `flower-lupin` |
+| Foxglove | In the breeze, Somebody walks through | 2 | Sketch | `flower-foxglove` |
+| Bluebell | In the breeze, Somebody walks through | 2 | Sketch | `flower-bluebell` |
+| Gentian | In the breeze, Somebody walks through | 2 | Sketch | `flower-gentian` |
+| Edelweiss | In the breeze, Somebody walks through | 2 | Sketch | `flower-edelweiss` |
+| Alpenrose | In the breeze, Somebody walks through | 2 | Sketch | `flower-alpenrose` |
+| Marsh marigold | In the breeze, Somebody walks through | 2 | Sketch | `flower-marigold` |
+| Yellow flag iris | In the breeze, Somebody walks through | 2 | Sketch | `flower-iris` |
+| Dandelion clock | In the breeze, Somebody walks through | 2 | Sketch | `flower-clock` |
+| Garden tulip | In the breeze, Somebody walks through | 2 | Sketch | `flower-tulip` |
+| Lavender | In the breeze, Somebody walks through | 2 | Sketch | `flower-lavender` |
+| Sunflower | In the breeze, Somebody walks through | 2 | Sketch | `flower-sunflower` |
 
 ### Grass (2)
 
-| Thing | What it does | Looks | Id |
-|---|---|---|---|
-| Patch of grass | In the breeze, Somebody walks through | 6 | `old-grass` |
-| Meadow with wild flowers | In the breeze, Somebody walks through | 6 | `old-meadow` |
+| Thing | What it does | Looks | How far | Id |
+|---|---|---|---|---|
+| Patch of grass | In the breeze, Somebody walks through | 6 | Sketch | `grass` |
+| Meadow with wild flowers | In the breeze, Somebody walks through | 6 | Sketch | `meadow` |
+
+### Land (1)
+
+| Thing | What it does | Looks | How far | Id |
+|---|---|---|---|---|
+| Boulder |  | 1 | Drawn, not let in | `boulder` |
 
 ### Lights (1)
 
-| Thing | What it does | Looks | Id |
-|---|---|---|---|
-| String of lights |  | 3 | `old-string-lights` |
+| Thing | What it does | Looks | How far | Id |
+|---|---|---|---|---|
+| String of lights |  | 3 | Sketch | `string-lights` |
 
 ### Smoke, steam and weather (4)
 
-| Thing | Where | What it does | Looks | Id |
-|---|---|---|---|---|
-| Chimney smoke | Everywhere |  | 1 | `old-chimney-smoke` |
-| An engine's steam | Everywhere |  | 1 | `old-engine-steam` |
-| Falling snow | Snowbell |  | 1 | `old-weather-snowbell` |
-| Falling leaves | Coppermill |  | 1 | `old-weather-coppermill` |
-
-<!-- end of the list -->
+| Thing | Where | What it does | Looks | How far | Id |
+|---|---|---|---|---|---|
+| Chimney smoke | All over the island |  | 1 | Sketch | `chimney-smoke` |
+| An engine's steam | All over the island |  | 1 | Sketch | `engine-steam` |
+| Falling leaves | Coppermill |  | 1 | Sketch | `weather-coppermill` |
+| Falling snow | Snowbell |  | 1 | Sketch | `weather-snowbell` |

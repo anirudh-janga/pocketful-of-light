@@ -5,6 +5,7 @@ import { Crowd } from '../draw/crowd.ts';
 import type { Drawn } from '../draw/crowd.ts';
 import { STILL } from '../lib/matrix.ts';
 import type { Mat4 } from '../lib/matrix.ts';
+import { ADMITTED } from '../world/admitted.ts';
 import { SPEED } from '../world/timetable.ts';
 import type { Entry, Made } from './entry.ts';
 // Shows things by the very same path as the open world: made by the same makers, blended
@@ -65,8 +66,9 @@ export function showThing(thing: Thing, look: number): Made {
 }
 
 export const entryOf = (thing: Thing): Entry => ({
-  id: thing.id, name: thing.name, group: thing.group, from: thing.group === 'Flowers' ? [0.6, 0.6] : undefined, looks: thing.looks,
-    acts: thing.acts, make: (look) => showThing(thing, look),
+  id: thing.id, name: thing.name, group: thing.group, shelf: thing.place, stands: ADMITTED[thing.id] ?? 'drawing',
+   from: thing.group === 'Flowers' ? [0.6, 0.6] : undefined, looks: thing.looks,
+  acts: thing.acts, make: (look) => showThing(thing, look),
 });
 
 /** A line of the same thing, each one further off than the last. */

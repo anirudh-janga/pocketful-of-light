@@ -5,7 +5,7 @@ Start here, then open the plan you need.
 
 > **The game was written again from the start, in TypeScript,** and the plans were rewritten to match. A tick means it is in the game
 > today. What the first game had and this one does not is unticked, and says so. That game is in the git history at commit `9f0f056`, its drawings
-> are in the catalogue under "First game", and its places are in [maps/](../maps/README.md).
+> are in the catalogue as sketches, and its places are in [maps/](../maps/README.md).
 
 | Plan | What it covers | Where it stands |
 |---|---|---|

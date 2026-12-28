@@ -45,7 +45,8 @@ The seven places of the first game (Edelbrook, Port Marigold, Windmere, Coppermi
 ## The catalogue, for whoever works on the game
 **<https://anirudh-janga.github.io/train-game/catalogue.html>**
 
-Everything in the game, one thing at a time: objects, animals, pieces of land, light, sky and seasons, and every drawing of the first game.
+Everything in the game, one thing at a time: objects, animals, pieces of land, light, sky and seasons. Each says whether it is in the
+world, ready to be let in, or still a sketch.
 Turn it, come closer, change the hour and the season, ask it to do each thing it can, and hold its detail at any level.
 Under "Oddities" are the things that have looked wrong, and what stops them. Players are not shown the way there.
 

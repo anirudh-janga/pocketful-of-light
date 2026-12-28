@@ -43,6 +43,8 @@ for (const f of files('plans')) {
   const text = fs.readFileSync(f, 'utf8');
   for (const [, to] of text.matchAll(/\]\((?!http)([^)#]+)/g)) must(`${f} links to ${to}`, fs.existsSync(path.join('plans', to)));
   for (const [, to] of text.matchAll(/`((?:src|test|check|legacy|maps)\/[\w./-]*)`/g)) must(`${f} names ${to}`, fs.existsSync(to));
-  for (const [, id] of text.matchAll(/`(old-\w[\w-]*)[^`]*`/g)) must(`${f} names ${id}`, listed.includes(`\`${id}\``));
+  for (const [, id] of text.matchAll(/`((?:animal|boat|car|home|landmark|piece|room|train|tree|flower|old)-\w[\w-]*)[^`]*`/g)) {
+    must(`${f} names ${id}`, listed.includes(`\`${id}\``));
+  }
   must(`${f} does not lean on the first game's files`, !/valley\/|\b(fauna|walk|feet|track|main|camera|inside|shell|map|ground)\.js|fingerprint/.test(text));
 }

@@ -16,7 +16,7 @@ files with one job, shared parts in libraries, checks against the real world.
 
 - [ ] **1. The old drawings go, one by one.** *I want one way of making things.*
   - `legacy/` is JavaScript, only for the catalogue. When a thing has been drawn again and the owner likes it better, its old drawing is deleted in the same pull request.
-  - When the last one goes, so do the folder, `src/catalogue/old.ts` and `test/standards-old.mjs`.
+  - When the last one goes, so do the folder, `src/catalogue/sketches.ts` and `test/standards-old.mjs`.
   - *Checks:* nothing outside the catalogue reads `legacy/`, as today.
 - [ ] **2. Trains without names in the engine.** *I want a second train to be a new file, and nothing else.*
   - `src/player/photographer.ts` knows today's train by name: its carriage, seat and lengths. A train should say itself where its doors, seats and floors are.

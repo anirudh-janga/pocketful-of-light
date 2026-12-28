@@ -6,7 +6,7 @@ import { stand } from '../lib/matrix.ts';
 import { TAU, hills, noise, smooth } from '../lib/numbers.ts';
 // Small things that lie or grow on the ground.
 export const boulder: Thing = {
-  id: 'boulder', name: 'Boulder', group: 'Ground', variants: 4, solid: 0.45, size: { wide: 3, high: 2 },
+  id: 'boulder', name: 'Boulder', group: 'Land', variants: 4, solid: 0.45, size: { wide: 3, high: 2 },
   recipe(_look, seed, level) {
     const s = new Shaper(seed, level);
     const d = s.dice('shape');

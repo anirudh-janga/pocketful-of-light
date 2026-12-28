@@ -1,5 +1,5 @@
 // Figures from the real world, in metres, each with where it comes from. Ours are measured
-// against them. The ones for the drawings of the first game are in standards-old.mjs.
+// against them. The ones for the sketches are in standards-old.mjs.
 type Range = readonly [low: number, high: number];
 export interface Standard { long?: Range; wide?: Range; high?: Range; source: string }
 export const STANDARDS: Readonly<Record<string, Standard>> = {
