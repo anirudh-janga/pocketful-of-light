@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Inkwell Railways</title>
+<meta name="description" content="Explore a hand-drawn valley as a photographer. Ride the train, wander, and take pictures.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#a9cfe0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="stylesheet" href="./src/page/demo.css">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="The valley"></canvas>
+<p id="wait" role="status">Drawing the valley…</p>
+<nav id="left">
+  <button id="album">Album</button>
+  <button id="gate">What is here</button>
+  <a href="./catalogue.html">Catalogue</a>
+</nav>
+<div id="right">
+  <button id="hour" title="Move the day on (T)"></button>
+  <button id="season" title="Change the season (Y)"></button>
+  <button id="sound" title="Sound (M)"></button>
+</div>
+<div id="middle">
+  <button id="act" hidden></button>
+  <p id="say" role="status"></p>
+</div>
+<div id="low">
+  <button id="way" hidden title="Look from somewhere else (V)">Look from outside</button>
+  <button id="shutter" title="Take a picture (Space)" aria-label="Take a picture"></button>
+</div>
+<div id="flash"></div>
+<dialog id="sheet" aria-labelledby="sheetName">
+  <header><h1 id="sheetName"></h1><button id="shut">Close</button></header>
+  <div id="sheetPage"></div>
+</dialog>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>
