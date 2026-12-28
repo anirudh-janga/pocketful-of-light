@@ -48,6 +48,32 @@ export function workings(things: Registry): Entry[] {
       make: () => driven({ object: whites(), size: [3, 1.4, 3], told: [0, 0, 0] },
         (t) => ({ at: [Math.sin(t * 0.4) * 1.5, 1.6, 2.4], to: [Math.sin(t * 0.4) * 1.5, 0, 0] })),
     },
+    sundial: {
+      from: [0, 0.9], ground: false,
+      make: () => ({ object: whites(), size: [3, 1.4, 3], told: [0, 0, 0], light: (t) => ({ hour: 14 + ((t / 30) % 3) }) }),
+    },
+    loose: {
+      from: [-0.5, 0.45], ground: false,
+      make: () => ({ object: whites(), size: [3, 1.4, 3], told: [0, 0, 0], light: () => ({ hour: 15.5 }) }),
+    },
+    curtain: {
+      ground: false,
+      make: () => {
+        const row = rowOf(things.get('farmhouse'), 9, 3); // nine shapes: more than one frame takes in
+        let asked = false;
+        row.object.visible = false; // the curtain
+        const ready = async (): Promise<void> => {
+          await row.ready?.();
+          row.object.visible = true;
+        };
+        const view: Made['view'] = (c) => {
+          row.view?.(c);
+          if (!asked) void ready();
+          asked = true;
+        };
+        return { ...row, view, ready, size: [9, 3, 9], middle: [4, 1, -12], told: [0, 0, 0] };
+      },
+    },
     grain: {
       acts: [['pass', 'Come near and go away'], ['', 'Look round by yourself']],
       make: () => driven(shown('farmhouse'), (t) => ({ at: [3, 3, 4 + (4 - thereAndBack(t, 18)) * 14], to: [0, 1.4, 0] })),

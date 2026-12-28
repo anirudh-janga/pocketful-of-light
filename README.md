@@ -21,7 +21,7 @@ On an iPad, *Share → Add to Home Screen* runs it full-screen.
 | **Look** | Click once, then move the mouse; Esc gives it back. Or drag, or the left and right arrows | Drag |
 | **Come closer** | Scroll, or + and - | Pinch |
 | **Take a picture** | Space, or click while the mouse looks round | The red button |
-| **Get on or off the train** | E, while it waits at the station | The button that appears |
+| **Get on or off the train** | You begin on board. E, while it waits at the station | The button that appears |
 | **See the train from outside** | V, on board | The button |
 | **Change the hour, the season** | T, Y | The buttons at the top |
 | **Album, sound** | B, M | The buttons at the top |

@@ -1,6 +1,10 @@
 import fs from 'node:fs';
 import { things } from '../src/things/index.ts';
-import { daylight, tableHour, TILT } from '../src/style/hours.ts';
+import { daylight, sunAt, tableHour, TILT } from '../src/style/hours.ts';
+import { GAP } from '../src/style/sky.ts';
+import { steady } from '../src/style/steady.ts';
+import { cross, dot, unit } from '../src/lib/matrix.ts';
+import type { V3 } from '../src/lib/matrix.ts';
 import { between, must } from './say.ts';
 // The art style, as far as it can be judged without a picture: it stands alone, nobody else
 // draws in a style of their own, and colours keep to its rules. check/style.cjs looks at pictures.
@@ -13,7 +17,7 @@ for (const f of files('src/style')) {
   for (const from of imports(f)) must(`${f} needs only three, lib and itself, not ${from}`, from === 'three' || /^\.\/|^(\.\.\/)+lib\//.test(from));
 }
 for (const f of files('src/lib')) for (const from of imports(f)) must(`${f} needs nothing outside lib, not ${from}`, from.startsWith('./'));
-const PURE = ['paint', 'palette', 'hours'];
+const PURE = ['paint', 'palette', 'hours', 'steady'];
 for (const f of PURE) must(`style/${f}.ts is numbers only`, !imports(`src/style/${f}.ts`).includes('three'));
 for (const f of files('src')) {
   const [, folder] = f.split('/');
@@ -59,3 +63,41 @@ for (const tilt of TILT) {
     if (h < 5 || h > 20) must(`lamps are lit ${when}`, d.lamp > 1.5);
   }
 }
+
+// ---- shadows glide: the dots they are drawn with keep to their spots on the ground
+const SIZE = 100 / 3072;
+const axes = (hour: number): [side: V3, up: V3, sun: V3] => {
+  const sun = sunAt(hour, TILT[1]);
+  const side = unit(cross([0, 1, 0], sun));
+  return [side, cross(sun, side), sun];
+};
+const FRAME = 24 / 720 / 60; // hours: a day is twelve minutes, and there are 60 frames in a second
+const you: V3 = [120, 4, -90]; // far from the middle of the valley
+let middle: V3 = you;
+let slip = 0;
+for (let k = 0, hour = 14; k < 1200; k++, hour += FRAME) {
+  const spot: V3 = [you[0] + 8, 3, you[2] + 6]; // on the ground, ten units (30 m) from you
+  const lies = (at: number): number => {
+    const [side, up, sun] = axes(at);
+    middle = steady(middle, you, side, up, sun, SIZE);
+    return dot([spot[0] - middle[0], spot[1] - middle[1], spot[2] - middle[2]], side) / SIZE;
+  };
+  const moved = lies(hour + FRAME) - lies(hour);
+  slip = Math.max(slip, Math.abs(moved - Math.round(moved)));
+}
+between('how far shadows slip on the ground in a frame while the sun moves, in dots', slip, 0, 0.08);
+{
+  const [side, up, sun] = axes(15);
+  let worst = 0;
+  let last = steady(you, you, side, up, sun, SIZE);
+  for (let k = 0; k < 300; k++) {
+    const next = steady(last, [you[0] + k * 0.013, you[1], you[2] + k * 0.02], side, up, sun, SIZE);
+    for (const way of [side, up]) {
+      const went = dot([next[0] - last[0], next[1] - last[1], next[2] - last[2]], way) / SIZE;
+      worst = Math.max(worst, Math.abs(went - Math.round(went)));
+    }
+    last = next;
+  }
+  between('and they move with you by whole dots', worst, 0, 1e-6);
+}
+between('how far behind a thing its shadow begins, in metres', GAP * 2 * 3, 0.03, 0.1);

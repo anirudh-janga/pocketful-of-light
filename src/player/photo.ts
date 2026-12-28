@@ -5,7 +5,7 @@ import type { View } from '../draw/view.ts';
 const LONG = 2560;
 const EDGE = 72;
 
-export async function takePhoto(view: View, cam: PerspectiveCamera, settled: () => Promise<void>): Promise<HTMLCanvasElement> {
+export async function takePhoto(view: View, cam: PerspectiveCamera): Promise<HTMLCanvasElement> {
   const a = cam.aspect;
   const W = Math.round((a >= 1 ? LONG : LONG * a) / 2) * 2;
   const H = Math.round((a >= 1 ? LONG / a : LONG) / 2) * 2;
@@ -14,7 +14,7 @@ export async function takePhoto(view: View, cam: PerspectiveCamera, settled: () 
   const { mirror, painter, renderer } = view;
   // shapes fine enough for a picture this large
   view.prepare(own, 0, H);
-  await settled();
+  await view.settled();
   const kept = [mirror.high, painter.shade] as const;
   [mirror.high, painter.shade] = [1024, true];
   view.prepare(own, 10, H); // time for the last details to have grown
