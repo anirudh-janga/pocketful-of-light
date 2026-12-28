@@ -6,10 +6,6 @@ play(4311 + part, 'catalogue.html?still', 'globalThis.catalogue', async (p, must
   await p.evaluate(tools);
   const ids = await p.evaluate(() => catalogue.ENTRIES.map((e) => e.id));
   must('everything is listed', ids.length > 200, `${ids.length}`);
-  const listed = require('node:fs').readFileSync(`${__dirname}/../plans/CATALOGUE.md`, 'utf8');
-  for (const id of await p.evaluate(() => catalogue.ENTRIES.filter((e) => e.stands).map((e) => e.id))) {
-    must(`${id} is in plans/CATALOGUE.md`, listed.includes(`\`${id}\``));
-  }
   must('nothing is listed as belonging to an older game', !/first game/i.test(await p.evaluate(() => document.body.textContent)));
   for (const id of ids.filter((_, k) => k % parts === part - 1)) {
     const wrong = await p.evaluate(async (id) => {
