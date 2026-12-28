@@ -56,6 +56,7 @@ export function workings(things: Registry): Entry[] {
     flat: { hour: 17.5, from: [0.9, 0.12], make: () => shown('bridge') },
     lamps: { hour: 22, from: [0.5, 0.1], make: () => shown('farmhouse') },
     ride: { ground: false, sky: true, acts: [['pass', 'Ride round the line'], ['', 'Look round by yourself']], make: ride },
+    bridge: { looks: things.get('bridge').looks, from: [0.4, 0.8], make: (k) => shown('bridge', k) },
     water: { ground: false, sky: true, from: [0.3, 0.7], make: () => piece(0, 0, 130, 10) },
   };
   return ODDITIES.map((o) => ({

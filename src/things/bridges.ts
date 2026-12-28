@@ -6,13 +6,23 @@ import { along } from '../map/railway.ts';
 import { tint } from './joinery.ts';
 // Bridges find their own places: one wherever the railway crosses water, and a
 // smaller wooden one wherever a lane does.
+const PIECE = 0.75; // long parts are drawn in pieces about this long, so that they can bend
 const SPANS = [{ name: 'Wide', open: 2.75, long: 15 }, { name: 'Narrow', open: 1.7, long: 12 }] as const;
 
+/** How sharply a bridge can curve, in radians for each unit. The first three are the ones shown in the catalogue. */
+const STEP = 0.0025;
+const CURVES = [0, 5, -5, ...Array.from({ length: 24 }, (_, k) => k + 1).filter((k) => k !== 5).flatMap((k) => [k, -k])].map((k) => k * STEP);
+const SHOWN = ['', ', curving left', ', curving right'];
+/** A look is a span and a curve. */
+export const bridgeLook = (span: number, curve: number): number =>
+  span + SPANS.length * CURVES.reduce((best, c, k) => (Math.abs(c - curve) < Math.abs(CURVES[best] - curve) ? k : best), 0);
+export const curveOf = (look: number): number => CURVES[Math.floor(look / SPANS.length)];
+
 export const bridge: Thing = {
-  id: 'bridge', name: 'Stone railway bridge', group: 'Railway', looks: SPANS.map((q) => q.name), size: { long: 45, wide: 4 },
+  id: 'bridge', name: 'Stone railway bridge', group: 'Railway', looks: SHOWN.flatMap((c) => SPANS.map((q) => q.name + c)), size: { long: 45, wide: 4 },
   recipe(look, seed, level) {
     const s = new Shaper(seed, level);
-    const { open, long } = SPANS[look];
+    const { open, long } = SPANS[look % SPANS.length];
     const stone: Paint = { color: '#b5aa9a', kind: 'stone' };
     const cut: Paint = { color: '#c6bcab', kind: 'rock' };
     const [half, deck, spring, foot] = [0.62, -0.2, -1.5, -3.4];
@@ -22,10 +32,12 @@ export const bridge: Thing = {
       return [Math.cos(a) * open, spring + Math.sin(a) * rise];
     });
     // walls, drawn along the line: turned so that the outline's x runs along the track
-    s.frame(stand(0, 0, 0, Math.PI / 2), () => {
+    s.bend(curveOf(look), () => s.frame(stand(0, 0, 0, Math.PI / 2), () => {
       for (const m of [-1, 1]) {
-        s.slab([[m * open, foot], [m * long / 2, foot], [m * long / 2, deck], [m * open, deck]].sort((a, b) => order(a, b, m)) as [number, number][],
-          -half, half, stone);
+        for (const [a, b] of pieces(open, long / 2)) {
+          const [x0, x1] = m > 0 ? [a, b] : [-b, -a];
+          s.slab([[x0, foot], [x1, foot], [x1, deck], [x0, deck]], -half, half, stone);
+        }
       }
       for (let k = 0; k < 16; k++) { // the spandrels above the arch, and its underside
         const [a, b] = [arch[k], arch[k + 1]];
@@ -40,8 +52,11 @@ export const bridge: Thing = {
         });
       }
       for (const m of [-1, 1]) {
-        s.box([0, deck + 0.07, m * half], [long, 0.2, 0.12], stone);
-        s.level(2, () => s.box([0, deck + 0.19, m * half], [long + 0.08, 0.05, 0.18], cut));
+        const run = pieces(-long / 2, long / 2);
+        for (const [a, b] of run) s.box([(a + b) / 2, deck + 0.07, m * half], [b - a, 0.2, 0.12], stone);
+        s.level(2, () => {
+          for (const [a, b] of run) s.box([(a + b) / 2, deck + 0.19, m * half], [b - a, 0.05, 0.18], cut);
+        });
         s.level(3, () => {
           for (let k = 0; k < long / 0.5; k++) s.box([-long / 2 + 0.25 + k * 0.5, deck - 0.06, m * (half + 0.03)], [0.09, 0.07, 0.1], cut);
         });
@@ -52,27 +67,33 @@ export const bridge: Thing = {
           });
         }
       }
-    });
+    }));
     return { bridge: s.done() };
   },
   joins: {
     railway(site) {
       const r = site.land.railway;
       r.crossings.forEach((c) => {
-        const p = along(r, (c.at / r.x.length) * r.length);
-        const small = c.to - c.from < 19;
-        site.put({ x: p.x, z: p.z, at: stand(p.x, p.y, p.z, p.turn, 1, -p.climb), look: small ? 1 : 0, seed: 1 });
-        const [dx, dz, h] = [Math.sin(p.turn), Math.cos(p.turn), 7];
-        site.deck({ a: [p.x - dx * h, p.y - 0.12, p.z - dz * h], b: [p.x + dx * h, p.y - 0.12, p.z + dz * h], half: 0.6 });
+        const at = (c.at / r.x.length) * r.length;
+        const p = along(r, at);
+        const span = c.to - c.from < 19 ? 1 : 0;
+        const reach = SPANS[span].long / 2;
+        const [first, last] = [along(r, at - reach), along(r, at + reach)];
+        const curve = Math.atan2(Math.sin(last.turn - first.turn), Math.cos(last.turn - first.turn)) / (reach * 2);
+        site.put({ x: p.x, z: p.z, at: stand(p.x, p.y, p.z, p.turn, 1, -p.climb), look: bridgeLook(span, curve), seed: 1 });
+        for (const [from, to] of pieces(-reach, reach)) { // the floor to walk on bends with it
+          const [a, b] = [along(r, at + from), along(r, at + to)];
+          site.deck({ a: [a.x, a.y - 0.12, a.z], b: [b.x, b.y - 0.12, b.z], half: 0.6 });
+        }
       });
     },
   },
 };
-/** Keeps a four-sided outline against the clock on either side. */
-const order = (a: readonly number[], b: readonly number[], m: number): number => {
-  const turn = (p: readonly number[]): number => Math.atan2(p[1] + 1.8, p[0] - m * 4.6);
-  return turn(a) - turn(b);
-};
+/** Cuts a length into short pieces. */
+function pieces(from: number, to: number): [number, number][] {
+  const n = Math.max(1, Math.ceil((to - from) / PIECE));
+  return Array.from({ length: n }, (_, k) => [from + ((to - from) * k) / n, from + ((to - from) * (k + 1)) / n]);
+}
 
 export const footbridge: Thing = {
   id: 'footbridge', name: 'Wooden footbridge', group: 'Yards and lanes', looks: ['Long', 'Short'], size: { long: 21, wide: 3.6 },

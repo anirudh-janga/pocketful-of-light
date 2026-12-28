@@ -89,6 +89,13 @@ export const ODDITIES: readonly Oddity[] = [
     where: ['src/map/railway.ts'], check: 'test/ride.ts',
   },
   {
+    id: 'bridge', name: 'A straight bridge under a curved line', mended: true,
+    seen: 'The track runs in a curve over a bridge that is straight, and nearly leaves it at the ends.',
+    why: 'Every bridge was one straight shape, laid at the middle of the crossing.',
+    cure: 'A shape can be bent. Each bridge, and the floor you walk on, curves as much as the line it carries.',
+    where: ['src/things/bridges.ts', 'src/core/shape.ts', 'src/lib/matrix.ts'], check: 'test/world.ts',
+  },
+  {
     id: 'water', name: 'Water in the wrong place', mended: true,
     seen: 'Land in the lake, a stream that runs uphill, or a bridge under water.',
     why: 'Land, water and railway were each laid without asking the others.',

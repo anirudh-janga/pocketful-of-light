@@ -1,4 +1,4 @@
-import { STILL, apply, cross, minus, times, unit } from '../lib/matrix.ts';
+import { STILL, apply, bent, cross, minus, times, unit } from '../lib/matrix.ts';
 import type { Mat4, V3 } from '../lib/matrix.ts';
 import { TAU } from '../lib/numbers.ts';
 import { dice } from '../lib/dice.ts';
@@ -78,6 +78,7 @@ export class Shaper {
   private now: Level = 1;
   private place: Mat4 = STILL;
   private from: V3 | null = null;
+  private curve = 0;
 
   constructor(seed: number, wanted: Level) {
     this.wanted = wanted;
@@ -112,23 +113,39 @@ export class Shaper {
     this.place = before;
   }
 
+  /** Everything drawn inside follows a curve along z, turning this many radians for each unit.
+   * Long parts have to be drawn in short pieces, as only their corners are moved. */
+  bend(curve: number, draw: () => void): void {
+    const before = this.curve;
+    this.curve = curve;
+    draw();
+    this.curve = before;
+  }
+  private put(v: V3): V3 {
+    return bent(apply(this.place, v), this.curve);
+  }
+
   /** Everything drawn inside grows from this one spot. */
   growFrom(spot: V3, draw: () => void): void {
     const before = this.from;
-    this.from = apply(this.place, spot);
+    this.from = this.put(spot);
     draw();
     this.from = before;
   }
 
   /** A flat face, its corners against the clock as seen from in front. */
   face(corners: readonly V3[], paint: Paint, middle: V3 = corners[0], normals?: readonly V3[]): void {
-    const at = corners.map((c) => apply(this.place, c));
+    const at = corners.map((c) => this.put(c));
     const flat = unit(cross(minus(at[1], at[0]), minus(at[2], at[0])));
     const o = apply(this.place, [0, 0, 0]);
-    const n = normals?.map((v) => unit(minus(apply(this.place, v), o)));
+    const n = normals?.map((v, k) => {
+      const way = minus(apply(this.place, v), o);
+      const a = apply(this.place, corners[k])[2] * this.curve;
+      return unit([way[0] * Math.cos(a) + way[2] * Math.sin(a), way[1], way[2] * Math.cos(a) - way[0] * Math.sin(a)]);
+    });
     this.faces.push({
       level: this.now, corners: at, normals: n ?? at.map(() => flat), color: hue(paint.color),
-      kind: KIND[paint.kind ?? 'plain'], root: this.from ?? apply(this.place, middle),
+      kind: KIND[paint.kind ?? 'plain'], root: this.from ?? this.put(middle),
     });
   }
 
