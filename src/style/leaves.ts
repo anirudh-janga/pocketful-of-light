@@ -74,7 +74,8 @@ export function leafSheet(): THREE.Texture {
     dot(x, y, r * 0.36, 'rgb(190,190,190)');
   }
   g.fillStyle = '#fff';
-  g.fillRect(0, T + 4, T * 4, 60);
+  g.fillRect(0, T + 4, T * 4 - LEAF_STRIP, 60);
+  leaf(T * 4 - LEAF_STRIP / 2, T + LEAF_STRIP / 2, 25, 13, 0.7, '#fff');
   sheet = new THREE.CanvasTexture(c);
   sheet.anisotropy = 4;
   return sheet;

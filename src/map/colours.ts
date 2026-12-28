@@ -39,7 +39,7 @@ export interface Cover {
   normal: Float32Array;
   /** the colour of the bare ground */
   ground: Float32Array;
-  /** the colour of the grass on it */
+  /** the colour of the grass on it, and where leaves fall */
   grass: Uint8Array;
   /** how far to a lane, a rail and a home, and how long the grass is */
   map: Uint8Array;
@@ -67,7 +67,7 @@ export function coverOf(land: Land): Cover {
       c.normal.set([-gx * up, up, -gz * up], k * 3);
       c.ground.set(dim(landColour(land.map, x, y, z, up, land.toWater[k]), shade), k * 3);
       const g = dim(blend(meadowColour(x, z), WOOD, smooth(14, 34, y) * 0.45), shade);
-      c.grass.set([screen(g[0]), screen(g[1]), screen(g[2]), 255], k * 4);
+      c.grass.set([screen(g[0]), screen(g[1]), screen(g[2]), 255 * (1 - land.litter[k])], k * 4);
       const low = smooth(44, 32, y + noise(x / 6, z / 6) * 8) * (1 - snowAt(x, y, z, up));
       const bare = land.map.ice(x, z) > 0 ? 0 : 1 - land.shade[k] * 0.25;
       const long = smooth(0.4, 0.5, up) * smooth(0.25, 0.9, land.toWater[k]) * low * bare;

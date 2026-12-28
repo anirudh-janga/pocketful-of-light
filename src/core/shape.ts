@@ -3,7 +3,7 @@ import type { Mat4, V3 } from '../lib/matrix.ts';
 import { TAU } from '../lib/numbers.ts';
 import { dice } from '../lib/dice.ts';
 import type { Dice } from '../lib/dice.ts';
-import { KIND, LEAF, LEAF_DOTS, LEAF_STRIP, YEAR, hue } from '../style/paint.ts';
+import { KIND, LEAF, YEAR, hue, leafUv } from '../style/paint.ts';
 import type { Leaf, Paint } from '../style/paint.ts';
 // A shape is plain lists of numbers. Recipes make them with a Shaper, which knows
 // nothing of the screen, so a shape can be made and measured without a browser.
@@ -289,7 +289,7 @@ function leavesOf(cards: Card[]): Leaves {
         l.position.set(q.at, i * 3);
         l.normal.set(q.normal, i * 3);
         l.color.set(q.color, i * 3);
-        l.uv.set([(q.tile + 0.5 + a * 0.485) / 4, (LEAF_STRIP + LEAF_DOTS * (0.5 + b * 0.485)) / (LEAF_DOTS + LEAF_STRIP)], i * 2);
+        l.uv.set(leafUv(q.tile, a, b), i * 2);
         l.card.set([a * c - b * s, a * s + b * c, q.sway], i * 3);
         l.grow.set([level, q.far, q.year], i * 3);
         i++;

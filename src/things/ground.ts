@@ -3,6 +3,7 @@ import { Shaper } from '../core/shape.ts';
 import type { Paint } from '../core/shape.ts';
 import type { V3 } from '../lib/matrix.ts';
 import { stand } from '../lib/matrix.ts';
+import { about } from '../abilities/year.ts';
 import { TAU, hills, noise, smooth } from '../lib/numbers.ts';
 // Small things that lie or grow on the ground.
 export const boulder: Thing = {
@@ -51,13 +52,16 @@ export const boulder: Thing = {
 };
 
 const STEM: Paint = { color: '#6f9a45', kind: 'stem' };
-interface Bloom { name: string; colors: readonly string[]; heart: string; petals: number; long: number; wide: number; cup: number; tall: number; many: number }
+interface Bloom { name: string; colors: readonly string[]; heart: string; petals: number; long: number; wide: number; cup: number; tall: number; many: number
+  /** the first and the last season it flowers in: 0 spring, 1 summer, 2 autumn */
+  from: number; to: number }
 const BLOOMS: readonly Bloom[] = [
-  { name: 'Ox-eye daisies', colors: ['#fbf7ea'], heart: '#e9b02f', petals: 13, long: 0.034, wide: 0.011, cup: 0.12, tall: 0.24, many: 7 },
-  { name: 'Poppies', colors: ['#d8392b', '#e04a34'], heart: '#2f2a2c', petals: 5, long: 0.04, wide: 0.034, cup: 0.65, tall: 0.23, many: 5 },
-  { name: 'Bellflowers', colors: ['#5d6fc4', '#7382d2'], heart: '#f1e8c4', petals: 6, long: 0.033, wide: 0.018, cup: 1.05, tall: 0.2, many: 8 },
-  { name: 'Buttercups', colors: ['#f4c51f', '#f8d23c'], heart: '#d9a51a', petals: 5, long: 0.02, wide: 0.018, cup: 0.55, tall: 0.2, many: 10 },
-  { name: 'Pink campion', colors: ['#e07aa0', '#ec94b2'], heart: '#fbe3e8', petals: 5, long: 0.024, wide: 0.02, cup: 0.25, tall: 0.24, many: 8 },
+  { name: 'Ox-eye daisies', colors: ['#fbf7ea'], heart: '#e9b02f', petals: 13, long: 0.034, wide: 0.011, cup: 0.12, tall: 0.24, many: 7, from: 1, to: 1 },
+  { name: 'Poppies', colors: ['#d8392b', '#e04a34'], heart: '#2f2a2c', petals: 5, long: 0.04, wide: 0.034, cup: 0.65, tall: 0.23, many: 5, from: 1, to: 1 },
+  { name: 'Bellflowers', colors: ['#5d6fc4', '#7382d2'], heart: '#f1e8c4', petals: 6, long: 0.033, wide: 0.018, cup: 1.05, tall: 0.2, many: 8, from: 1, to: 1 },
+  { name: 'Buttercups', colors: ['#f4c51f', '#f8d23c'], heart: '#d9a51a', petals: 5, long: 0.02, wide: 0.018, cup: 0.55, tall: 0.2, many: 10, from: 0, to: 1 },
+  { name: 'Pink campion', colors: ['#e07aa0', '#ec94b2'], heart: '#fbe3e8', petals: 5, long: 0.024, wide: 0.02, cup: 0.25, tall: 0.24, many: 8,
+    from: 0, to: 2 },
 ];
 
 /** One flower on its stem. Petals are set round the heart as real ones are. */
@@ -101,6 +105,7 @@ function petal(s: Shaper, b: Bloom, color: string): void {
 
 export const flowers: Thing = {
   id: 'flowers', name: 'Wild flowers', group: 'Flowers', looks: BLOOMS.map((b) => b.name), variants: 3, size: { high: 1.1 },
+  about: (look, year) => about(year, BLOOMS[look].from, BLOOMS[look].to),
   recipe(look, seed, level) {
     const s = new Shaper(seed, level);
     const d = s.dice('bunch');

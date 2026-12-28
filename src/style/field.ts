@@ -15,7 +15,7 @@ export interface Field {
 }
 /** Four numbers from 0 to 255 for each height. */
 export interface FieldCover {
-  /** the colour of the grass: red, green, blue, 255 */
+  /** the colour of the grass: red, green, blue; and 255, or less where leaves come down in autumn */
   grass: Uint8Array;
   /** how far to a lane, to a railway and to a home (255 is 8 units or more), and how long the grass is */
   map: Uint8Array;

@@ -178,7 +178,7 @@ export class Stage {
     this.aim();
     const own = made?.light?.(this.t);
     const season = own?.season ?? this.season;
-    setSeason(season);
+    setSeason(season, own?.ice);
     this.sky.set(own?.hour ?? this.hour, season);
     this.sky.follow(cam.position);
     const { width: w, height: h } = this.renderer.domElement;

@@ -26,7 +26,7 @@ On an iPad, *Share → Add to Home Screen* runs it full-screen.
 | **Change the hour, the season** | T, Y | The buttons at the top |
 | **Album, sound** | B, M | The buttons at the top |
 
-A day takes twelve minutes. Pictures stay on your own device, in the album.
+A day takes twelve minutes. In winter the grass lies under snow, the cattle are indoors, white hares are out, and the lake freezes if the days are cold enough. Pictures stay on your own device, in the album.
 
 ## Working on it
 

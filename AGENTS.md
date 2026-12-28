@@ -77,6 +77,9 @@ It is built in layers, each reading only the ones before: **mountains → water 
 fits is set aside. Things that move keep a state each beside it, which is not saved.
 
 - **Worked out, not stored, where we can.** Trains follow a timetable (`src/world/timetable.ts`), so the time alone says where each one is. Wind and waves are the same.
+- **The year is lived, not painted on.** Leaves fall in autumn and trees that shed are bare in winter. Snow buries the grass. A thing with `about`
+  is there for only a part of the year: wild flowers have their months, cattle go in to the warm, and what lives in the snow comes out.
+- **Every day has its own weather,** worked out from which day it is (`src/world/weather.ts`). After some cold days the lake freezes, from the shore inwards; in a thaw it opens.
 - **Far away, nothing moves on.** An animal wakes within 75 units of you, and stops beyond 90. Trains are always awake.
 
 ### A thing
@@ -85,6 +88,7 @@ Every object, from a lantern to a train, is described in the same way: a `Thing`
 
 - `id`, `name`, `group`, `size` (metres, from the real thing) and `looks` say what it is.
 - `recipe(look, seed, level)` makes its shape. `acts`, `start`, `step`, `where` and `pose` say what it does. Simple things have only a recipe and a place.
+- `about` says how much of it there is at a time of year, 0 to 1. Without it, a thing is always there.
 - `joins` says where it belongs in the world. It reads the land only through the `site` it is given.
 - `recipe`, `step`, `where` and `pose` are **pure**: same in, same out. All that a thing can notice comes in as `senses`.
 - Abilities are shared functions in `src/abilities/` (`roam`, `legs`, `float`), not parent classes.
@@ -146,9 +150,9 @@ finer shapes made in the background, and the crowd (`src/draw/crowd.ts`) draws a
 src/lib/        numbers, dice, matrices. Knows nothing of the game
 src/core/       what a shape and a thing are; the lifecycle; the registry and the gate
 src/map/        the plan of the land: terrain, streams, railway, colours. Numbers only
-src/abilities/  roam, legs, float: shared by things
+src/abilities/  roam, legs, float, year: shared by things
 src/things/     one description for each object; index.ts lists them all
-src/world/      the world being built and lived in; the state; the timetable; who is let in
+src/world/      the world being built and lived in; the state; the timetable; the weather; who is let in
 src/detail/     sizer, store, and the makers that work in the background
 src/style/      the art style by itself: light, sky, pencil, surfaces, grass, water. Needs only Three.js and lib
 src/draw/       draws our world in that style: crowd, land, water, and how much this machine can draw

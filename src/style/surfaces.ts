@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { KIND } from './paint.ts';
+import { KIND, YEAR } from './paint.ts';
 import type { V3 } from '../lib/matrix.ts';
 import { adapt, light } from './light.ts';
 import type { Change } from './light.ts';
@@ -10,18 +10,18 @@ import { FINE, GUST } from './shaders/wind.ts';
 // root by how near you are, so nothing is ever swapped.
 //
 // aNow, for each one drawn: how much detail, whether snow settles on it, which leaves fall.
-const GROW = `attribute vec4 grow; attribute vec2 aNow;
+const GROW = `attribute vec4 grow; attribute vec2 aNow; uniform float uFall;
   float grown(float level){ return level<1.5?1.:smoothstep(level-1.,level,aNow.x); }`;
 const is = (kind: keyof typeof KIND): string => `abs(kind-${KIND[kind]}.)<.5`;
 
-const SOLID_PLACE = `vec3 transformed=mix(grow.xyz,position,grown(grow.w));
+const SOLID_PLACE = `vec3 transformed=mix(grow.xyz,position,grown(grow.w)*(${is('leafy')}?1.-smoothstep(.05,.5,uFall):1.));
   vLocal=position; vKind=kind; vSnowy=aNow.y;
   vec4 wp=vec4(transformed,1.), wn=vec4(normal,0.);
   #ifdef USE_INSTANCING
   wp=instanceMatrix*wp; wn=instanceMatrix*wn;
   #endif
   vWorld=(modelMatrix*wp).xyz; vWn=normalize((modelMatrix*wn).xyz); vLn=normal;
-  if(${is('stem')}){ float up=min(max(transformed.y,0.),.3); transformed.xz+=(gust(vWorld.xz)*.5+sin(uTime*2.1+vWorld.x*3.)*.08)*up*up*1.6; }`;
+  if(${is('stem')}||${is('leafy')}){ float up=min(max(transformed.y,0.),.3); transformed.xz+=(gust(vWorld.xz)*.5+sin(uTime*2.1+vWorld.x*3.)*.08)*up*up*1.6; }`;
 
 // marks are laid in the thing's own space, so they travel with it
 const MARKS = `
@@ -48,6 +48,7 @@ const MARKS = `
   else if(${is('fur')}){ vec2 g=vec2(atan(q3.x,q3.y-.1)*.12,q3.z); float n=gn(g*vec2(420.,90.)); base*=1.+(n-.5)*.24*fine(g*vec2(420.,90.));
     base*=.9+.16*smoothstep(-.6,.6,Ln.y); }
   else if(${is('stem')}){ base*=.82+.36*smoothstep(0.,.2,q3.y); }
+  else if(${is('leafy')}){ base=mix(base*1.18,vec3(.42,.2,.05),uAutumn); }
   float snow=uSnow*vSnowy*smoothstep(.3,.62,Nw.y+(gn(vWorld.xz*2.3)-.5)*.3); if(${is('lamp')}||${is('glass')}) snow=0.;
   diffuseColor.rgb=mix(base,vec3(.95,.965,1.),snow);`;
 
@@ -69,14 +70,14 @@ const FINISH = `{ vec3 own=diffuseColor.rgb, V=normalize(vViewPosition), Vw=inve
   vec3 low=step(uRoomLow,vLocal), high=step(vLocal,uRoomHigh); float inside=low.x*low.y*low.z*high.x*high.y*high.z;
   outgoingLight+=own*inside*mix(uSky*.24,vec3(1.,.72,.42)*(.42+.3*smoothstep(uRoomLow.y,uRoomHigh.y,vLocal.y)),smoothstep(.2,1.4,uLamp)); }
   #include <opaque_fragment>
-  if(abs(vKind-${KIND.stem}.)<.5) gl_FragColor.a=0.; // no pencil line on thin stems`;
+  if(abs(vKind-${KIND.stem}.)<.5||abs(vKind-${KIND.leafy}.)<.5) gl_FragColor.a=0.; // no pencil line on thin stems`;
 
 const VARY = 'varying vec3 vLocal,vWorld,vWn,vLn; varying float vKind,vSnowy;';
 const solidChanges: readonly Change[] = [
   ['vertexShader', '#include <common>', `#include <common>\n${GUST}\n${GROW}\nattribute float kind; ${VARY}`],
   ['vertexShader', '#include <begin_vertex>', SOLID_PLACE],
 ];
-const shared = { uTime: light.uTime, uSnow: light.uSnow, uAutumn: light.uAutumn, uSpring: light.uSpring };
+const shared = { uTime: light.uTime, uSnow: light.uSnow, uAutumn: light.uAutumn, uSpring: light.uSpring, uFall: light.uFall };
 
 /** For solid shapes. `room` is a space inside it that has lamps of its own. */
 export function solidMaterial(room?: readonly [V3, V3]): THREE.MeshLambertMaterial {
@@ -88,7 +89,7 @@ export function solidMaterial(room?: readonly [V3, V3]): THREE.MeshLambertMateri
   return adapt(new THREE.MeshLambertMaterial({ vertexColors: true }), 'solid', uniforms, [
     ...solidChanges,
     ['fragmentShader', '#include <common>', `#include <common>\n${GUST}\n${FINE}\n${VARY}
-      uniform vec3 uSun,uSunC,uSky,uHor,uZen,uRoomLow,uRoomHigh; uniform float uMoon,uLamp,uSnow;`],
+      uniform vec3 uSun,uSunC,uSky,uHor,uZen,uRoomLow,uRoomHigh; uniform float uMoon,uLamp,uSnow,uAutumn;`],
     ['fragmentShader', '#include <color_fragment>', `#include <color_fragment>\n${MARKS}`],
     ['fragmentShader', '#include <opaque_fragment>', FINISH],
   ]);
@@ -96,16 +97,26 @@ export function solidMaterial(room?: readonly [V3, V3]): THREE.MeshLambertMateri
 
 // Leaves: cards that face you, or face the sun when their shadow is drawn.
 const LEAF_HEAD = `#include <common>\n${GUST}
-  attribute vec3 grow,card; attribute vec2 aNow; uniform float uAutumn,uSpring,uSnow; varying vec2 vLeaf; varying vec3 vYear; varying float vUp;
+  attribute vec3 grow,card; attribute vec2 aNow; uniform float uAutumn,uSpring,uSnow,uFall; varying vec2 vLeaf; varying vec3 vYear; varying float vUp;
+  bool of(float year){ return abs(grow.z-year)<.5; }
   float grown(float level){ return level<1.5?1.:smoothstep(level-1.,level,aNow.x); }`;
 const LEAF_PLACE = `vec3 transformed=position; vLeaf=uv; vec4 wAt=vec4(position,1.); float big=1.;
   #ifdef USE_INSTANCING
   wAt=instanceMatrix*wAt; big=length(instanceMatrix[0].xyz);
   #endif
   wAt=modelMatrix*wAt; vUp=normal.y; vYear=vec3(grow.z,gh(position.xz*3.7+position.y),aNow.y);
-  float bare=uSnow*step(.5,grow.z)*step(grow.z,1.5)*aNow.y; float size=big*grown(grow.x)*mix(grow.y,1.,smoothstep(1.,3.,aNow.x))*(1.-bare*step(.12,vYear.y));`;
+  float there=1.;
+  if(of(${YEAR.turning}.)) there=1.-smoothstep(vYear.y-.06,vYear.y+.02,uFall*1.1-.08); // each in its own time
+  if(of(${YEAR.summer}.)) there=1.-smoothstep(.1,.7,uSnow);
+  if(of(${YEAR.falling}.)){ // from where it hung down to the ground, over and over, swinging as it goes
+    float t=fract(uTime*(.05+.03*vYear.y)+vYear.y*7.), way=t*(9.+vYear.y*5.)+vYear.y*40.;
+    wAt.xyz+=vec3(sin(way)*.16+t*.7,-t*position.y*big,cos(way*.7)*.14+t*.35);
+    there=smoothstep(.35,.85,uAutumn)*smoothstep(0.,.06,t)*smoothstep(1.,.95,t); }
+  float size=big*grown(grow.x)*mix(grow.y,1.,smoothstep(1.,3.,aNow.x))*there;`;
 const LEAF_FACE = `vec4 mvPosition=viewMatrix*wAt; { float g=gust(wAt.xz), a=(sin(uTime*(1.1+vYear.y)+wAt.x*1.7+wAt.y)*.05+g*.11)*card.z;
+  if(of(${YEAR.falling}.)) a+=uTime*(1.+vYear.y)+vYear.y*6.;
   vec2 e=mat2(cos(a),sin(a),-sin(a),cos(a))*card.xy;
+  if(of(${YEAR.falling}.)) e.x*=.35+.65*abs(sin(uTime*2.+vYear.y*9.));
   mvPosition.xy+=e*size; mvPosition.x+=g*.03*card.z; }
   gl_Position=projectionMatrix*mvPosition;`;
 const leafPlaces: readonly Change[] = [
@@ -120,7 +131,8 @@ export function leafMaterial(): THREE.MeshLambertMaterial {
       ['fragmentShader', '#include <common>', `#include <common>
         uniform sampler2D tLeaf; uniform vec3 uSunC,uSun; uniform float uAutumn,uSpring,uSnow; varying vec2 vLeaf; varying vec3 vYear; varying float vUp;`],
       ['fragmentShader', '#include <color_fragment>', `#include <color_fragment>
-        vec4 leaf=texture2D(tLeaf,vLeaf); if(leaf.a<.5) discard; float turning=step(.5,vYear.x)*step(vYear.x,1.5); vec3 c=diffuseColor.rgb;
+        vec4 leaf=texture2D(tLeaf,vLeaf); if(leaf.a<.5) discard; float falling=step(2.5,vYear.x)*step(vYear.x,3.5);
+        float turning=step(.5,vYear.x)*step(vYear.x,1.5)+falling; vec3 c=diffuseColor.rgb;
         vec3 gold=mix(vec3(.75,.42,.07),vec3(.62,.16,.05),step(.6,vYear.y))*(.7+.6*vYear.y);
           c=mix(c,gold*mix(.7,1.15,vUp*.5+.5),turning*smoothstep(vYear.y*.6,vYear.y*.6+.4,uAutumn));
         c=mix(c,c*vec3(1.12,1.14,.8),uSpring*turning*.7); c=mix(c,vec3(.93,.95,1.),uSnow*vYear.z*smoothstep(.1,.75,vUp+(leaf.r-.8))*.85);

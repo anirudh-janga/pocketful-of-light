@@ -15,6 +15,8 @@ export interface WorldState {
   /** seconds since the world began: trains and wind go by it */
   time: number;
   hour: number;
+  /** how many days have gone by. The weather goes by it */
+  day: number;
   season: Season;
   /** does the day go by, or is the light held? */
   flowing: boolean;
@@ -23,8 +25,14 @@ export interface WorldState {
 
 export const DAY = 720; // seconds in a day
 export const fresh = (x: number, z: number, turn: number): WorldState => ({
-  time: 0, hour: 9.2, season: 1, flowing: true, you: { x, z, turn, pitch: 0, aboard: false },
+  time: 0, hour: 9.2, day: 0, season: 1, flowing: true, you: { x, z, turn, pitch: 0, aboard: false },
 });
+
+/** Goes on to another hour. An earlier one is tomorrow's. */
+export function turnTo(state: WorldState, hour: number): void {
+  if (hour < state.hour) state.day++;
+  state.hour = hour;
+}
 
 const VERSION = 1;
 interface Keeper { getItem(key: string): string | null; setItem(key: string, value: string): void }
@@ -46,7 +54,7 @@ export function restore(first: WorldState, keeper: Keeper): WorldState {
     if (kept?.version !== VERSION) return first;
     const { you, ...rest } = kept.state;
     const all = { ...first, ...rest, you: { ...first.you, ...you } };
-    const good = [all.time, all.hour, all.season, ...[all.you.x, all.you.z, all.you.turn, all.you.pitch]].every(Number.isFinite);
+    const good = [all.time, all.hour, all.day, all.season, ...[all.you.x, all.you.z, all.you.turn, all.you.pitch]].every(Number.isFinite);
     return good ? all : first;
   } catch {
     return first;

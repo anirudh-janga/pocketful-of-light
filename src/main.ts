@@ -12,7 +12,7 @@ import { showAlbum, showGate } from './page/sheets.ts';
 import { Speaker } from './sound/speaker.ts';
 import { things } from './things/index.ts';
 import { ADMITTED } from './world/admitted.ts';
-import { fresh, restore, save, SEASONS } from './world/state.ts';
+import { fresh, restore, save, SEASONS, turnTo } from './world/state.ts';
 import type { Season } from './world/state.ts';
 import { opening } from './world/timetable.ts';
 import { World } from './world/world.ts';
@@ -72,7 +72,7 @@ async function begin(): Promise<void> {
   const orders = {
     look: (dx: number, dy: number) => you.look(dx, dy), zoom: (by: number) => you.zoomBy(by), photo: () => void photo(),
     act: () => you.offer()?.act(), way: () => you.nextWay(),
-    hour: () => { state.hour = HOURS.find((h) => h > state.hour + 0.2) ?? HOURS[0]; },
+    hour: () => turnTo(state, HOURS.find((h) => h > state.hour + 0.2) ?? HOURS[0]),
     season: () => { state.season = ((state.season + 1) % 4) as Season; },
     album: () => { hands.letGo(); void showAlbum(album); },
     sound: () => { $('sound').textContent = speaker.toggle() ? 'Sound on' : 'Sound off'; },
@@ -110,7 +110,7 @@ async function begin(): Promise<void> {
     const { x, y, z } = cam.position;
     speaker.update({
       hour: state.hour, stars: view.sky.now.star, toLake: Math.max(0, firnmere.lake(x, z)), toStream: land.gap(land.toWater, x, z),
-      high: y, time: state.time, inside: state.you.aboard && you.way === 'eyes',
+      high: y, time: state.time, winter: state.season === 3 ? 1 : 0, ice: view.year.ice, inside: state.you.aboard && you.way === 'eyes',
     }, dt);
   };
   Object.assign(globalThis, { demo: { world, view, you, store, frame, album, pace, photo } });

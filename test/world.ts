@@ -129,7 +129,7 @@ must('it starts afresh if what was kept is spoilt', restore(fresh(0, 0, 0), keep
 const noon = (tilt: number): number => (Math.asin(sunAt(12, tilt)[1]) * 180) / Math.PI;
 between('the sun at noon at midsummer', noon(TILT[1]), ...NOON.summer);
 between('the sun at noon at midwinter', noon(TILT[3]), ...NOON.winter);
-const heardAt = { hour: 23, stars: 1, toLake: 99, toStream: 99, high: 3, time: 0, inside: false };
+const heardAt = { hour: 23, stars: 1, toLake: 99, toStream: 99, high: 3, time: 0, inside: false, winter: 0, ice: 0 };
 must('no birds by night', mixOf(heardAt).day === 0 && mixOf(heardAt).dawn === 0);
 must('a strong machine starts with all the detail', firstStep('ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max)', 16, false) === 0);
 must('a phone starts with less', firstStep('Apple GPU', 6, true) === 3);

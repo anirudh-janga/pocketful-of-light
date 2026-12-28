@@ -57,6 +57,13 @@ export const ODDITIES: readonly Oddity[] = [
     cure: 'It moves in whole dots, and never goes by which way you look.', where: ['src/style/sky.ts'], check: 'check/demo.cjs',
   },
   {
+    id: 'hearts', name: 'Green blobs in winter trees', mended: true,
+    seen: 'In winter smooth green balls with caps of snow hang in the maples, among a few last tufts of green leaves.',
+    why: 'A crown is filled out from inside by round shapes, so that it is not thin in summer. The leaves fell, but nobody told the shapes behind them.',
+    cure: 'They are "leafy": they go gold and shrink away as the leaves fall. All the leaves come down, and twigs are left.',
+    where: ['src/things/trees.ts', 'src/style/surfaces.ts'], check: 'test/year.ts',
+  },
+  {
     id: 'sundial', name: 'Shadows stutter as the sun moves', mended: true,
     seen: 'You stand still, and the edge of a shadow on the grass jumps about instead of gliding.',
     why: 'The picture of the shadows is made of dots, laid out from the middle of the valley. As the sun moved they turned about that far spot, and '

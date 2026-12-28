@@ -13,8 +13,8 @@ export interface Made {
   act?(id: string): Partial<Made> | void;
   /** last thing before it is drawn */
   view?(seen: Seen): void;
-  /** the hour and the season, if it sets them itself */
-  light?(t: number): { hour?: number; season?: number };
+  /** the hour, the season and the ice, if it sets them itself */
+  light?(t: number): { hour?: number; season?: number; ice?: number };
   /** moves the camera by itself, or null to leave it to you */
   drive?(t: number): { at: Numbers; to: Numbers } | null;
   /** the camera stays above this */

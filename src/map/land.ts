@@ -25,6 +25,8 @@ export class Land {
   readonly toLane: Float32Array;
   readonly toHome: Float32Array;
   readonly shade: Float32Array;
+  /** where leaves come down in autumn, 0 to 1 */
+  readonly litter: Float32Array;
   readonly streams: Stream[];
   readonly railway: Railway;
   readonly lanes: Lane[];
@@ -39,6 +41,7 @@ export class Land {
     const gaps = (): Float32Array => new Float32Array(n).fill(FAR);
     [this.toWater, this.toRail, this.toLane, this.toHome] = [gaps(), gaps(), gaps(), gaps()];
     this.shade = new Float32Array(n);
+    this.litter = new Float32Array(n);
     this.each((k, x, z) => {
       this.height[k] = map.terrain(x, z);
       this.toWater[k] = clamp(map.lake(x, z), -FAR, FAR);

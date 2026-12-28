@@ -8,6 +8,7 @@ import { bend, fourLegs, hinge } from '../abilities/legs.ts';
 import type { Leg } from '../abilities/legs.ts';
 import { onGround, roam, settle } from '../abilities/roam.ts';
 import type { Habits, Roaming } from '../abilities/roam.ts';
+import { about } from '../abilities/year.ts';
 import { afloat, drift } from '../abilities/float.ts';
 import type { Floating } from '../abilities/float.ts';
 // The animals. Each has a skin over a row of ovals, legs of two parts that step, and
@@ -46,6 +47,7 @@ const COWS = [
 export const cow: Thing<Roaming> = {
   id: 'cow', name: 'Alpine cow', group: 'Animals', looks: COWS.map((c) => c.name), variants: 2, solid: 0.35,
   size: { long: 2.4, high: 1.45 },
+  about: (_look, year) => about(year, 0, 2), // cattle spend the winter in the warm, under the farmhouse roof
   acts: [['', 'A day in the meadow'], ['walk', 'Walk'], ['graze', 'Graze'], ['look', 'Chew and look about'], ['watch', 'Notice you']],
   recipe(look, seed, level) {
     const c = COWS[look];
@@ -252,6 +254,7 @@ const DUCKS = [
 ] as const;
 export const duck: Thing<Floating> = {
   id: 'duck', name: 'Mallard', group: 'Animals', looks: DUCKS.map((d) => d.name), variants: 1, size: { long: 0.58, high: 0.36 },
+  about: (_look, year) => smooth(0.5, 0.25, year.ice), // when the lake freezes they fly to open water
   acts: [['', 'Paddle and dip']],
   recipe(look, seed, level) {
     const c = DUCKS[look];

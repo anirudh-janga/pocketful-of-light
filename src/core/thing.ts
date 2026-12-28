@@ -10,6 +10,9 @@ export const METRES = 3; // one unit is about this many
 export type Parts = Record<string, Shape>;
 export type Pose = Record<string, readonly Mat4[]>;
 
+/** The time of year: the season, which may be in between two (2.5 is late autumn), and how much of the lake is ice. */
+export interface Year { season: number; ice: number }
+
 /** All that a living or moving thing can notice. It never looks anything up for itself. */
 export interface Senses {
   time: number;
@@ -57,6 +60,9 @@ export interface Thing<State = unknown> {
   where?(state: State, senses: Senses): Mat4;
   /** where its moving parts are. Things without it hold still */
   pose?(state: State, senses: Senses): Pose;
+
+  /** how much of it there is at this time of year, from 0 to 1. Things without it are always there */
+  about?(look: number, year: Year): number;
 
   /** where it belongs: it asks to be told as the world is built */
   joins?: Hooks;
