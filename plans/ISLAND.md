@@ -1,28 +1,41 @@
-# The Island
+# One island
 
-*All plans: [README.md](README.md). How you explore it: [PHOTOGRAPHER.md](PHOTOGRAPHER.md).*
+*Planned, not started. All plans: [README.md](README.md). Today there is one valley: [DEMO.md](DEMO.md). The line between the towns: [RAILWAY.md](RAILWAY.md).*
 
-The valley becomes one stop on a railway round a large island. An 8-bit map
-shows the whole island with every train moving on it. Tap a train to follow it.
+**The wish, from the owner.** One large island you can walk right across, with cities, towns and villages that are each
+their own, and an 8-bit map of it all.
 
-**What stays true:** the hand-drawn look, no people, no timers, no failing. You
-can ride, walk or row through every place, and take pictures.
+In the first game each place was a separate world, loaded one at a time, with a tunnel in between. That is gone. There is
+**one map and one world**: you see the next hills, walk over them, and are there.
 
-**How the island is made.** Every place is its own hand-built landscape, about
-as large as the valley, with its own ring of track. Long tunnels join the
-places. (The rings will become one network: see [RAILWAY.md](RAILWAY.md).) Only one place is drawn in 3D at a time, so any computer or tablet can keep up; the
-trains everywhere else keep running on the map. Going to another place shows
-the inside of a tunnel for a moment while it loads.
+## How it is made
 
-**Uniqueness, measured.** No two places share a building design, station,
-colour palette or main landmark. A check compares them.
+- **One plan for the whole island,** in the layers the valley uses now: mountains, water, railway and lanes, towns, plants, animals ([ARCHITECTURE.md](../ARCHITECTURE.md#1-the-map)).
+- **Squares.** Only what is near you has shapes and a life. Far land is drawn simply but is always there.
+- **Nothing is loaded in front of you.** No tunnel or curtain hides a change of place.
+- **Places are data.** Each has its colours, its buildings and what grows and lives there, handed to the engine. The engine never names a place.
+- **The first seven are kept** as numbers in [maps/](../maps/README.md). Their ground, water, lanes and homes are set down on the new map. Their buildings are drawn again, one at a time.
+
+### How large
+
+A first proposal, to be tried in story 1. The kept island map is 400 dots wide. At **7.5 units to a dot** the island is about
+2,400 by 1,400 units, or 7 by 4 km. Each kept place is 300 by 250 units, and they lie 520 units or more from each other.
+
+| From one town to the nearest | About |
+|---|---|
+| Walking, at today's pace | 9 minutes and up, or 4 if you hurry |
+| By train, at today's speed | 4 minutes and up |
+
+Far enough for real country between them, near enough to walk for the pleasure of it.
 
 ## The places
 
-Two cities, three towns and four villages. Counts are what `npm test` measures today.
+Two cities, three towns and four villages, and Firnmere. No two share a building design, station, colours or main landmark.
+The number of buildings is what each had in the first game.
 
 | Place | Kind | Landscape | Station | Landmark | Only here | Buildings |
 |---|---|---|---|---|---|---|
+| **Firnmere** | Village | A lake under a glacier | Station house on the lake loop | The glacier | *In the game now* | see [DEMO.md](DEMO.md) |
 | **Edelbrook** | Village | Alpine valley, lakes, waterfall, tea gardens | Red village halt with a clock | The long viaduct | Tea gardens, the quiet moonlit lakes | 46 |
 | **Port Marigold** | City | Harbour bay, sea on one side | Marigold Central, a glass and iron arched hall | Striped lighthouse on the breakwater | Dolphins, fishing boats, the sea bridge | 228 |
 | **Windmere** | Town | Flat green land, canals | White boards beside a canal | A row of windmills | Storks, tulip fields, the drawbridge | 72 |
@@ -30,10 +43,10 @@ Two cities, three towns and four villages. Counts are what `npm test` measures t
 | **Snowbell** | Village | High snowy pass | Snow shed with a stove and a bell | Ice cave | Snow bear and cubs, reindeer, frozen lake, northern lights | 55 |
 | **Saltwhistle** | Village | Beaches, sea stacks, tide pools | At the end of a wooden pier | The Whistling Arch | Seals, puffins, the lagoon huts | 64 |
 | **Lavender End** | Village | Rolling purple and gold fields | Stone halt under wisteria | Hilltop dovecote | Donkeys, lavender, sunflowers | 51 |
-| **Lanternfall** | Town | Deep gorge with waterfalls | On the middle of a bridge | Seven-storey pagoda | A panda, hundreds of paper lanterns | *to build* |
-| **Highcrown** | City | A great rock above a river bend | Vaulted hall under the castle rock | Castle with blue roofs | A peacock, city walls, spires | *to build* |
+| **Lanternfall** | Town | Deep gorge with waterfalls | On the middle of a bridge | Seven-storey pagoda | A panda, hundreds of paper lanterns | *new* |
+| **Highcrown** | City | A great rock above a river bend | Vaulted hall under the castle rock | Castle with blue roofs | A peacock, city walls, spires | *new* |
 
-### Buildings of the open places
+### Buildings to draw again
 
 - **Edelbrook:** flower-balcony chalet, thatched cottage, timbered house, water mill, stone farmhouse, hay barn, chapel, shepherd hut, tea house.
 - **Port Marigold:** tall harbour house, arcade house, fish market, tiled-dome church, customs house, boathouse, lighthouse.
@@ -43,18 +56,13 @@ Two cities, three towns and four villages. Counts are what `npm test` measures t
 - **Saltwhistle:** hut on stilts, net shed, boat house, beach huts, bandstand, ice cream parlour.
 - **Lavender End:** vine-covered farm, hill village house, lavender still, bell chapel, dry-stone hut, dovecote, blue shop.
 
-## The two still to build
-
-### Lanternfall
-
-*A town that hangs its lanterns over a waterfall.* It has a plan of its own:
-[LANTERNFALL.md](LANTERNFALL.md).
+Their first drawings are in the catalogue under "First game".
 
 ### Highcrown
 
-*A castle city on a rock, lit window by window at dusk.*
+*A castle city on a rock, lit window by window at dusk.* [Lanternfall](LANTERNFALL.md) has a plan of its own.
 
-- **Land.** One great rock in the bend of a wide river, with city streets wrapped round its foot and a road winding up to the castle. Low hills and vineyards beyond. `lib/cliffs.js` already draws layered rock.
+- **Land.** One great rock in the bend of a wide river, with city streets wrapped round its foot and a road winding up to the castle. Low hills and vineyards beyond.
 - **Line.** Follows the river, passes under the city walls, and runs into the rock itself.
 - **Station.** A vaulted stone hall cut into the rock beneath the castle, with grand steps up to the city.
 - **Buildings.** Stone town house with a steep roof, corner house with a turret, spired church, covered bridge gate, market hall, wall tower, and the castle.
@@ -62,44 +70,33 @@ Two cities, three towns and four villages. Counts are what `npm test` measures t
 - **Night.** Lit windows by the hundred, climbing the rock.
 - **Animal.** A peacock in the castle garden, which opens its tail when it is in the mood.
 - **Viewpoints.** The castle terrace, the river bank opposite, the station steps.
-- **Moments.** The castle in golden light; the peacock with its tail open; the city after dark with a train below.
 - **Measured.** The castle stands between 30 and 66 m (Neuschwanstein's highest tower is 65 m). Everything on the rock can be reached on foot.
-- **Watch.** This will be the heaviest place to draw. Port Marigold, with 228 buildings, is the most so far.
-
-**Trains.** Five trains, described in [TRAINS.md](TRAINS.md), serve the whole
-island rather than two for each place.
 
 ## The stories
 
-One story is one pull request. Before it merges the site builds, every check
-passes, and day and night pictures of it have been looked at.
+- [ ] **1. The island in numbers.** *I want to see where everything lies.*
+  - One plan holds the coast, mountains, rivers and the ground between places. The seven kept places and Firnmere are set down on it, and their edges run into the country round them. No homes or railway yet.
+  - The plan allows many lakes, stations and lines. Today's has one of each.
+  - *Checks, without a browser:* water runs downhill to the sea; no step or crease along any edge; no kept place is changed inside its middle; you can walk from every town to every other.
+- [ ] **2. Squares.** *I want to walk on and on without a pause.*
+  - Things are placed, woken and let go square by square. Each square has dice of its own, so it is the same whichever way you came.
+  - *Checks:* a square built alone and beside its neighbours is the same; walking right across and back gives the same world; memory comes back; no frame waits for a square. Needs [ENGINE.md](ENGINE.md) story 4.
+- [ ] **3. The far country.** *I want to see the snow of Snowbell from the lavender.*
+  - The whole island's shape is there in the distance, simply drawn, and gains detail as you come. The sea lies all round.
+  - *Checks:* walking towards a far hill, no step shows; the check from [ENGINE.md](ENGINE.md) story 2 covers land as well.
+- [ ] **4. The first town comes back.** Edelbrook, beside Firnmere's country: its own station, buildings, tea gardens and lakes, drawn the new way.
+- [ ] **5. The other six,** one place at a time, each split into as many pull requests as it needs.
+- [ ] **6. The island map.** *I want to see where I am, and what lies beyond.*
+  - One 8-bit map, drawn from the same plan as the world, so the two cannot disagree. It shows you, every train and every town.
+  - It is the one thing in the game drawn in 8-bit style.
+- [ ] **7. [Lanternfall](LANTERNFALL.md)** and **8. Highcrown.**
+- [ ] **9. Opening day.** Walked right across, ridden all round, and played at desktop, tablet and phone size, with pictures from every place.
 
-- [x] **1. The plan.** This file.
-- [x] **2. The island map.** *I want to see the whole island and pick a train.*
-  - One 8-bit map of the island: sea, beaches, hills, snow, forest, and all nine places drawn as their own small pictures.
-  - Every open place's trains move on the map, and match where they are in 3D.
-  - Tap a train, on the map or in a list beside it, to follow it. The map opens with one button and closes the same way.
-  - Places not built yet are marked, and say so when tapped.
-- [x] **3. Many places, one railway.** *I want to go anywhere on the island.*
-  - The game can load any place by name; Edelbrook looks and measures the same as before.
-  - Choosing a place on the map takes your train through a tunnel, and you come out of it there. Album, journal, hour and settings come along.
-  - `npm test` measures every place in seconds without a browser, against real-world figures (`valley/test/standards.mjs`).
-- [x] **4. Port Marigold.** Sea to the horizon, harbour boats, the hall, the lighthouse sweeping at night.
-- [x] **5. Snowbell.** Snow on everything, a frozen lake, northern lights, snow falling.
-- [x] **6. Windmere.** Canals, turning windmills, tulip stripes, the drawbridge.
-- [ ] **7. Lanternfall.** The gorge, the bridge station, hundreds of paper lanterns. Its four stories are in [LANTERNFALL.md](LANTERNFALL.md).
-- [x] **8. Saltwhistle.** Waves on the sand, sea stacks, the pier.
-- [ ] **9. Highcrown.** The castle rock, city walls, lit windows by the hundred.
-- [x] **10. Lavender End.** Fields in rows, bees, the cypress avenue.
-- [x] **11. Coppermill.** Autumn woods, rapids, the great wheel.
-  - *Stories 4 to 11 are each done when:* the train passes the landmark, station and homes on every lap; nothing floats, sinks or overlaps the line; the place has five building designs and one animal found nowhere else; it has its own journal page and two special moments.
-  - *Since the photographer came along, also when:* every door and viewpoint can be reached on foot from the platform, open water has a boat to row, and nothing looks unfinished from close by.
-- [ ] **12. Round the island.** *I want one long journey.*
-  - The Grand Tour, on any of the five trains, visits every place in turn, one lap at each, and the map shows how far you have come.
-  - You can get down at any stop, wander off, and carry on with the next train. Nothing is lost by dawdling.
-  - Each stop is stamped in the journal once it has been visited, with your favourite picture of it.
-  - It can be left and picked up again another day.
-- [ ] **13. Island opening day.** A full play-through at desktop, tablet and phone size, every place visited, and pictures from each.
-  - In each place: arrive by tunnel, get down, reach the landmark, row if there is water, photograph its animal, and climb aboard again. No errors.
-  - Memory comes back after every journey, going round all nine places twice.
-  - The map has no place still marked as not built.
+*A place is done when:* its station, landmark and homes are seen from the line; nothing floats, sinks or overlaps; every door and
+viewpoint can be reached on foot; it has at least five buildings and one animal found nowhere else; open water has a boat, once there are
+boats; and it holds up from half a metre away, day and night, in all four seasons.
+
+## Questions for the owner
+
+1. **Is this size right?** Closer towns mean shorter rides. Further ones mean more empty country to fill.
+2. **Where does Firnmere lie?** The plan suggests high in the mountains between Edelbrook and Snowbell, as a tenth place.

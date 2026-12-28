@@ -39,7 +39,7 @@ two ways to do one, prefer the one that gives a better picture.
 - **Everything is seen from arm's length.** The player can walk to any wall, tree, boat or animal. There is no back that nobody sees. Look at new things from half a metre as well as from the train.
 - **The world answers gently.** Grass leans, flowers sway, animals look up. Nothing snaps, startles or punishes.
 - **Every place works in all four ways:** ridden, walked, rowed (if it has water) and looked at from outside.
-- **Trains go somewhere.** Each place has a ring of track today. That is to become one network with a route for each train ([plans/RAILWAY.md](plans/RAILWAY.md)). Do not add anything new that depends on the ring.
+- **Trains go somewhere.** Today there is one train on one loop. It is to become one network with a route for each train ([plans/RAILWAY.md](plans/RAILWAY.md)). Do not add anything that only works on a loop, or for one train.
 - **Offer, do not instruct.** When something can be done, a button appears saying what. No tutorials, markers or lists of chores.
 
 ## Based in reality

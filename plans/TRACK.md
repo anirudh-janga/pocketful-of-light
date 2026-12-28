@@ -1,22 +1,21 @@
 # The track, close up
 
-*Planned, not started. All plans: [README.md](README.md). Pictures: [references](../references/README.md#track).*
+*Begun: the new track has a bed of stones. All plans: [README.md](README.md). Pictures: [references](../references/README.md#track).*
 
 **The wish, from the owner.** Add depth to the train tracks themselves, from
 pictures of real ones.
 
-You now walk beside the line, wait on platforms next to it and photograph from
-the ground. The track was drawn to be seen from a train.
+You walk beside the line, wait on platforms next to it and photograph from the ground.
 
-## What is wrong today
+## How it is today
 
-Seen from standing beside the line at Edelbrook:
+Look at `track` in the catalogue, with its detail held at 4. It was drawn again for the demo.
 
-- **Sleepers float.** They hang above the gravel with their shadows on the ground below.
-- **Gravel is a flat pattern** of two greys, like camouflage. It has no stones and no thickness.
-- **Rails are plain grey bars** of one colour, with nothing holding them down.
+- **Better than before:** sleepers lie in the bed and do not float. There are loose stones close by, four different lengths, a polished top on the rail, and a plate and bolts on each sleeper.
+- **Rails have straight sides,** all one grey, with no rust and no joints.
+- **The stones** are small balls, thinly spread, over a smooth bed of one colour.
 - **The edge is a line.** Grass stops and grey begins.
-- Everything repeats exactly, every 1.3 metres.
+- **Bridges** carry the same track, without timbers or guard rails. They curve with the line.
 
 ## What real track looks like
 
@@ -35,7 +34,7 @@ Seen from standing beside the line at Edelbrook:
 
 - [ ] **1. A bed of stones.** *I want the line to sit in the ground.*
   - Stones have height, their own shapes and mixed colours near you, and become a quiet pattern further off with no visible change.
-  - Sleepers are sunk in them. Nothing floats and no shadow has a gap under it, on level ground, banks and bridges.
+  - Many more of them, sharp and not round, up to the top of the sleepers. Nothing floats, on level ground, banks and bridges.
   - The sides slope, and grass and flowers creep in unevenly.
 - [ ] **2. Rails and what holds them.** *I want to kneel down and find it is all there.*
   - Rail with a waist, rusty sides and a bright top that catches the low sun.
@@ -44,19 +43,17 @@ Seen from standing beside the line at Edelbrook:
 - [ ] **3. Each place's own line.** *I want the track to belong where it is.*
   - Snow between the rails in Snowbell, sand blown over it in Saltwhistle, red leaves in Coppermill, petals in Edelbrook, neat brick edging in Port Marigold.
   - Buffer stops, a ground signal, a stack of spare sleepers and a boarded crossing where a lane meets the line.
-  - It is described in each place's data, never by naming a place in the engine.
+  - It is part of each place's description on the map, never a place named in the engine. The first four come with their places; Firnmere can have the crossing, the buffer stop and winter snow now.
 
 **Done when:** pictures from standing and kneeling height, by day, at sunset
 and at night, hold up beside the photographs; wheels still sit on the rails;
 nothing is higher than the wheels can clear; and the frame rate is no worse
 from the train. Real sizes (rail height, sleeper size and spacing, rail length,
-depth of stone) are looked up and cited in `valley/test/standards.mjs` first,
+depth of stone) are looked up and cited in `test/standards.ts` first,
 with a check that measures ours against them.
 
-**How.** `track.js` lays bridges, sleepers, rails and tunnel mouths in one file.
-Split it first: numbers in one, and the bed, the rails and the bridges each
-drawn in their own. Near stones should be instances, only where you are, like
-the grass.
+**How.** A piece of track is a thing, `src/things/track.ts`, two units long and laid end to end. All pieces share four sets of
+shapes, and only near ones have stones. Ragged edges need the ground and the grass to know about the line, so they are done in
+`src/map/colours.ts` and `src/draw/grass.ts`.
 
-**Order.** This does not depend on [RAILWAY.md](RAILWAY.md), as the track is
-drawn along whatever line it is given. It is the smaller job, so it can go first.
+**Order.** It does not wait for [RAILWAY.md](RAILWAY.md), as the track is laid along whatever line it is given.

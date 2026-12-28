@@ -1,6 +1,6 @@
 # The closer you look, the more there is
 
-*Planned, not started. All plans: [README.md](README.md). What needs better details: [DETAILS.md](DETAILS.md). Quality for strong computers: story 3 of [DESKTOP.md](DESKTOP.md).*
+*The core is built and runs in [the demo](DEMO.md). Four stories remain. All plans: [README.md](README.md). How it fits with the rest: [ARCHITECTURE.md](../ARCHITECTURE.md).*
 
 **The direction, from the owner.** Details are made by procedural generation: rules in
 code, not models drawn by hand. An object is drawn roughly from far away and gains
@@ -13,152 +13,71 @@ Nothing. A farmhouse across the lake is a clear, simple drawing. Walk up to it a
 are tiles, then the nail in a shutter, then the grain of the wood. At no moment did
 anything pop, flicker, or pause.
 
-## Where we are now
+## How it works today
 
-| Thing | Far and near today |
-|---|---|
-| Grass | Blades thin out with distance and grow in one by one. The best example we have |
-| Flowers | A near and a far shape, melting from one to the other through a fine speckle |
-| Trees | A near and a far shape, blended with distance |
-| Fine marks on the ground | Fade before they get too small to see (`fine()` in `ground.js`) |
-| Homes, stations, landmarks | One shape at every distance, joined into large pieces of the town |
-| Trains, boats, animals | One shape at every distance |
-| Everything | Built once, when a place opens |
-
-So homes, trains and animals are drawn finer than needed far off, and not nearly fine
-enough at arm's length. One view of Edelbrook is about 5.7 million triangles. A carriage is 16,000
-to 24,000 of them and a cow about 4,600, so there is room for much more close by.
-
-## How it works
-
-### 1. A recipe, not a model
-
-Each object is a recipe: given a **seed**, a few **choices** (how wide, which roof, how old) and a **level of
-detail**, it makes the shape. The same three always make exactly the same thing.
-
-- **Real rules make the details.** How bricks are laid, how tiles overlap, how leaves are set round a stem, how fur lies.
-  The numbers come from the real thing, with a source, in `valley/test/standards.mjs`.
-- **Random only within what is real.** A tile may be a little crooked or missing. It is never the wrong size.
-- **Each part has its own dice.** Its seed comes from the object's seed and the part's name. Adding a doorknob
-  never moves a window, and a closer look never deals the numbers again.
-
-### 2. Finer adds, it never replaces
-
-| Level | What it holds | A house | A fox |
-|---|---|---|---|
-| 1. Far | Outline and main colours | Walls, roof, chimney | Body, head, tail, colours in the right place |
-| 2. Middle | Parts you can name | Windows, door, shutters, beams | Ears, legs, muzzle, bib, stockings |
-| 3. Near | What each part is made of | Single tiles, boards, stones, panes, hinges | Eyes, nose, toes, whiskers, tufts at the edges |
-| 4. Close | Wear and touch | Grain, nails, moss, chips, spider's web | Fur in layers, wet nose, light in the eye |
-
-Each level keeps everything in the one before: same place, size and colour. Level 1 is made to match the *average*
-of what the finer ones show, so that a tiled roof far away has the colour of its tiles, joints included.
-
-### 3. How large it looks decides, not how far it is
-
-The engine works out how tall a thing is **in dots on the screen**. That takes in distance, its size, the camera's zoom and how sharp
-the screen is, all at once. Zooming in on a far church is the same as walking to it.
-
-First numbers to try, to be settled by looking: level 2 from about 40 dots high, level 3 from 250, level 4 from 1,000. For something
-large, like a long building, each part is judged by itself: the door in front of you is close, the far end is not.
-
-It never depends on which way you look. Turning your head changes nothing.
-
-### 4. Four ways to blend
-
-Use the first that suits.
-
-| Way | For | How |
+| Part | Its one job | File |
 |---|---|---|
-| **Fade the marks** | Grain, joints, fur, speckles | The pattern gets fainter before it is too small to see |
-| **Grow in** | Nails, tiles' edges, moss, whiskers | A small part rises out of its surface from nothing |
-| **Slide** | Curves getting rounder | Each point of the fine shape starts on the rough one and moves to its own place |
-| **Melt** | Leaves and flowers only | One shape dissolves into the other. Last choice, as it can look like speckle |
+| Recipe | Turns a look, a seed and a level into shapes. Knows nothing of the camera | one for each object, in `src/things/` |
+| Shaper | The tools a recipe draws with. Marks each part with its level and the spot it grows from | `src/core/shape.ts` |
+| Sizer | How many dots tall is it, and so how much detail | `src/detail/sizer.ts` |
+| Maker | Makes shapes in the background, in up to three threads | `src/detail/maker.ts` |
+| Store | Keeps and shares shapes. The nearest are made first | `src/detail/store.ts` |
+| Crowd | Draws all that share a shape together, and grows the parts in | `src/draw/crowd.ts` |
+| Pace | How much this machine can draw | `src/draw/pace.ts` |
 
-- **Blending follows your movement, not a clock.** Stand still and nothing changes. Step back and it goes back the same way.
-- **A wide overlap.** A blend is spread over a long approach, so no single step shows. Levels start and stop at slightly different
-  sizes, so standing on the edge does not make it flicker.
-- **If a level is not ready in time**, it comes in softly over about a second. This is the only time a clock is used.
-- **Pencil outlines** belong to it too. A new line starts thin and pale. Lines closer than a few dots are left out, or
-  a detailed wall turns black.
-- **Shadows** use a steady, simpler shape, so they do not twitch as the details come.
+### Finer adds, it never replaces
 
-### 5. Never a stutter
+| Level | Fully there at | What it holds | A house | A fox |
+|---|---|---|---|---|
+| 1. Far | up to 25 dots tall | Outline and main colours | Walls, roof, chimney | Body, head, tail, colours in the right place |
+| 2. Middle | 60 | Parts you can name | Windows, door, shutters, beams | Ears, legs, muzzle, bib, stockings |
+| 3. Near | 320 | What each part is made of | Single tiles, boards, stones, panes, hinges | Eyes, nose, toes, whiskers, tufts at the edges |
+| 4. Close | 1,200 | Wear and touch | Grain, nails, moss, chips, spider's web | Fur in layers, wet nose, light in the eye |
 
-- **Ahead of time.** The engine makes a level before you reach it, going by where you are heading.
-- **Off to the side.** Shapes are worked out in a second thread (a web worker), so the picture never waits for them.
-- **A small helping each frame.** Handing finished shapes to the graphics chip is held to about 2 thousandths of a second
-  per frame. The rest waits for the next one.
-- **Nearest and largest first.**
-- **Shared and thrown away.** Things made alike share one shape. Close levels are kept while there is room and let go when you leave, oldest first.
-- **A total to stay within.** If too much is close at once, the least important details wait. The one in the middle of the frame wins.
+This is what each level is *for*. Few of today's objects fill the last two yet.
 
-### 6. More for a strong computer
+- **Dots on the screen decide.** Distance, size and zoom all count, so zooming in on a far church is the same as walking to it. Turning your head changes nothing.
+- **Real rules, small real faults.** How bricks are laid, how tiles overlap, how fur lies. The numbers come from the real thing, with a source, in `test/standards.ts`.
+- **Each part has its own dice,** so adding a doorknob never moves a window.
+- **Blending follows your movement, not a clock.** Stand still and nothing changes. Only a shape that arrives late grows in by itself, over about a second.
 
-The level is the same idea with a different total. A strong computer gets larger totals, so levels 3 and 4 begin
-earlier, reach more things and hold more parts. A weaker one gets less. The chip is not guessed from its name, which
-browsers do not tell reliably: the game tries a step up and keeps it if it stays smooth. You can also choose.
+### Ways to blend
 
-**Saved pictures wait for the best.** When you press the shutter, everything in the frame is finished at its finest first, on any computer.
-
-## The parts of the engine
-
-One job each, with numbers kept apart from drawing. New files, in TypeScript.
-
-| Part | Its one job |
-|---|---|
-| Recipes, one file for each object | Turn a seed, choices and a level into shapes. Know nothing of the camera |
-| Sizer | How many dots tall is it, and so which level and how far through the blend. Numbers only, runs without a browser |
-| Workshop | Makes shapes in the second thread, in order of need |
-| Store | Keeps, shares and throws away. Holds to the total |
-| Blender | Shows the blend on the screen, the four ways above |
-
-An object says what it is and what its levels hold. It never does its own blending.
+| Way | For | Today |
+|---|---|---|
+| **Grow in** | Nails, tiles, whiskers: a part rises out of its surface | Used for every object |
+| **Fade the marks** | Grain, joints, speckles | Used on the ground |
+| **Slide** | Curves getting rounder: each point moves to its own place | Not built |
+| **Melt** | Leaves and flowers only, as a last choice | Not needed so far |
 
 ## The stories
 
-- [ ] **1. See it and measure it.** *I want to judge each level by itself.*
-  - The catalogue gets a slider from far to close that keeps the thing the same size on screen, buttons to hold one level, and a readout of triangles, time per frame and what is being made.
-  - *Checks:* the sizer is tested without a browser: distance, zoom and screen give the level they should, and turning gives no change.
-- [ ] **2. One farmhouse, all the way.** *I want to walk up to a door and keep finding more.*
-  - One Edelbrook farmhouse as a recipe with four levels, from photographs, using *grow*, *slide* and *fade*.
-  - Seen in the catalogue and in its place in the game, day and night.
-  - *Checks:* the same seed gives the same house every time; finer levels keep every part of the ones before; the outline stays within a dot or two through each blend.
-- [ ] **3. The workshop.** *I want no hitch, ever.*
-  - Shapes made in a second thread, ahead of you, within the time and the total. Leaving a place gives back its memory.
-  - *Checks:* a run through a town, and a sudden zoom, never spend more than the allowed time on one frame; the store never goes over its total; a level that comes late arrives softly.
-- [ ] **4. A living thing.** *I want a fox that holds up when it fills the frame.*
-  - The fox as a recipe, with fur in layers. Its levels blend while it walks.
-  - *Checks:* no level changes how it moves or where its feet are.
-- [ ] **5. Every home and landmark**, one town in each pull request.
-- [ ] **6. Trains, boats and bridges.** Rivets, grain, brass and rope, with the moving parts still moving.
-- [ ] **7. Animals, trees and flowers.** Trees and flowers change from two shapes to the same system. Speckled melting goes where another way works.
-- [ ] **8. As much as the computer can do.** With Desktop 3: levels of quality, measured on real computers, the owner's M5 Max among them. Saved pictures wait for the finest level.
+- [x] **1. The core.** Recipes in four levels, made in the background, blended by size on the screen. The catalogue holds any level with **Detail** or the key D.
+  - *Checks:* the same seed gives the same shape; finer levels leave the rougher ones alone (`test/shapes.ts`); turning away and back gives the same picture, and a tiny step a small change (`check/demo.cjs`).
+- [ ] **2. See what it costs.** *I want to judge each level, and know what it asks of the computer.*
+  - The catalogue shows triangles, time for a frame and what is still being made, and has a slider from far to close.
+  - *Checks:* the sizer has a test of its own for distance, zoom and screen. A walk towards one object, in tiny steps, fails if any step changes the picture more than walking alone would.
+- [ ] **3. One farmhouse, all the way.** *I want to walk up to a door and keep finding more.*
+  - The farmhouse is in the world already. Its levels 3 and 4 are filled from photographs: laid stone, hinges and nails, grain, moss, a worn step.
+  - Curves *slide*, if growing in is not enough for them.
+  - *Checks:* level 1 seen from afar has the average colour of level 4. The outline stays within a dot or two through each blend.
+  - It is the example for every home after it, so the owner sees it before others follow.
+- [ ] **4. Room for a whole island.** *I want no hitch, ever.*
+  - The store has a total. Close levels are let go when you leave, oldest first. Today it keeps all it has made.
+  - Shapes are asked for by where you are heading. Handing them to the graphics chip is held to about 2 thousandths of a second a frame. Today it takes three shapes a frame, whatever their size.
+  - If too much is close at once, the least important waits. The middle of the frame wins.
+  - *Checks:* a run through the village and a sudden zoom stay within the time and the total. Needed before [ISLAND.md](ISLAND.md) story 2.
+- [ ] **5. As much as the computer can do.** Levels of quality measured on real computers, the owner's M5 Max among them. See story 3 of [DESKTOP.md](DESKTOP.md).
 
-Stories 1 to 3 are the engine. Nothing else moves over until the farmhouse is right and the owner has walked up to it.
-
-## How we know it is smooth
-
-- **Creep closer.** A test walks the camera towards an object in tiny steps and compares each picture with the next. The change must be no
-  larger than walking alone gives. It fails first on a sudden swap, to prove it can see one.
-- **Stand still.** The camera stays, time stops, and two pictures must be the same, dot for dot, with all levels ready.
-- **Turn round and come back.** The same view gives the same picture.
-- **There and back.** Walking away retraces walking closer.
-- **By eye.** The owner tries it. The computers that build the game have no graphics chip, so real speed and the feel of it cannot be tested there.
+Which objects are drawn next is in [README.md](README.md). Each one uses this as it is.
 
 ## What could go wrong
 
 | Risk | What we do |
 |---|---|
 | Fine lines crawl or shimmer as you move | Fade marks before they are smaller than a dot; pale, thin new lines |
-| Homes are now joined into big pieces, which is quick to draw. Splitting them costs speed | Far homes stay joined. Only the few near you are drawn separately |
 | Everything looks computer-made: too even | Real rules, small real faults, and different choices for each house |
 | Details for their own sake | A level is kept only if it makes a better picture |
-| A lot of work before anything shows | One farmhouse first, seen by the owner, before the rest |
+| Real speed cannot be measured where the game is built | Count what is drawn, and ask the owner to try it |
 
-## Still to decide
-
-- **The modelled fox** (story 5 in [CODE.md](CODE.md)). That trial was for a model made by hand in a 3D tool. This direction makes shapes from rules, so the
-  trial is on hold, and story 4 here takes its place unless the owner says otherwise.
-
-How the engine fits with the map, the state and behaviour is in [ARCHITECTURE.md](../ARCHITECTURE.md).
+What has gone wrong before, and what stops it, is in `src/catalogue/oddities.ts`.
