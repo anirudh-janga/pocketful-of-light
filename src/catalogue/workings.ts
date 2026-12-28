@@ -56,6 +56,21 @@ export function workings(things: Registry): Entry[] {
       from: [-0.5, 0.45], ground: false,
       make: () => ({ object: whites(), size: [3, 1.4, 3], told: [0, 0, 0], light: () => ({ hour: 15.5 }) }),
     },
+    curtain: {
+      ground: false,
+      make: () => {
+        const row = rowOf(things.get('farmhouse'), 9, 3); // nine shapes: more than one frame takes in
+        let asked = false;
+        row.object.visible = false; // the curtain
+        const view: Made['view'] = (c) => {
+          row.view?.(c);
+          if (asked) return;
+          asked = true;
+          void row.ready?.().then(() => { row.object.visible = true; });
+        };
+        return { ...row, view, size: [9, 3, 9], middle: [4, 1, -12], told: [0, 0, 0] };
+      },
+    },
     grain: {
       acts: [['pass', 'Come near and go away'], ['', 'Look round by yourself']],
       make: () => driven(shown('farmhouse'), (t) => ({ at: [3, 3, 4 + (4 - thereAndBack(t, 18)) * 14], to: [0, 1.4, 0] })),

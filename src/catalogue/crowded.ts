@@ -20,7 +20,10 @@ export function crowdOf(list: (t: number) => Iterable<Drawn>): Made & { crowd: C
     crowd, object: crowd.group,
     detail: (level) => { crowd.fixed = level; },
     view: ({ cam, high, dt, t }) => crowd.draw(list(t), cam, high, dt),
-    ready: () => shapes().settled(),
+    ready: async () => {
+      await shapes().settled();
+      crowd.welcome();
+    },
   };
 }
 

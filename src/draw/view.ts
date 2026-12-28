@@ -17,6 +17,7 @@ export class View {
   readonly meadow: Meadow;
   readonly mirror: Mirror;
   private readonly world: World;
+  private readonly store: Store;
   private ground: THREE.Group;
   private pictures: FieldPictures;
   /** which season is on the ground now; it slides towards the one that was asked for */
@@ -24,6 +25,7 @@ export class View {
 
   constructor(canvas: HTMLCanvasElement, world: World, store: Store) {
     this.world = world;
+    this.store = store;
     this.season = world.state.season;
     this.renderer = plainRenderer(canvas);
     this.sky = new Sky(this.scene);
@@ -63,6 +65,12 @@ export class View {
   draw(cam: THREE.PerspectiveCamera, dt: number, size: { w: number; h: number }): void {
     this.prepare(cam, dt, size.h);
     this.painter.render(this.scene, cam, { ...size, lamp: this.sky.now.lamp });
+  }
+
+  /** When every shape asked for has been made and taken in: before the curtain goes up, and before a picture. */
+  async settled(): Promise<void> {
+    await this.store.settled();
+    this.crowd.welcome();
   }
 
   /** All that has to be ready before a picture is drawn. */

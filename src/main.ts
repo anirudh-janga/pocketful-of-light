@@ -53,7 +53,7 @@ async function begin(): Promise<void> {
     void $('flash').offsetWidth;
     $('flash').classList.add('go');
     try {
-      const big = await takePhoto(view, you.camera, () => store.settled());
+      const big = await takePhoto(view, you.camera);
       const seen = [...view.crowd.seen];
       const picture = {
         id: Date.now(), blob: await toFile(big), thumb: await toFile(smaller(big), 0.85),
@@ -131,7 +131,7 @@ async function begin(): Promise<void> {
     if (!still) requestAnimationFrame(tick);
   };
   frame(0.01);
-  await store.settled();
+  await view.settled();
   tick(performance.now());
   document.body.classList.add('ready');
   canvas.focus();

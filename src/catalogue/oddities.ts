@@ -72,6 +72,13 @@ export const ODDITIES: readonly Oddity[] = [
     where: ['src/style/sky.ts', 'src/style/light.ts'], check: 'test/style.ts',
   },
   {
+    id: 'curtain', name: 'The village is missing when the game begins', mended: true,
+    seen: 'The first view is empty meadow, and a moment later all the houses are there. A picture could lack its finest details too.',
+    why: 'Shapes are taken in three to a frame, so that nothing stutters. The game waited for them to be made, but not to be taken in.',
+    cure: 'Before the curtain goes up, and before a picture, all of them are taken in at once.',
+    where: ['src/draw/view.ts', 'src/draw/crowd.ts'], check: 'check/demo.cjs',
+  },
+  {
     id: 'grain', name: 'Fine marks shimmer far away', mended: true,
     seen: 'Shingles, boards or gravel sparkle in the distance.',
     why: 'The pattern is finer than one dot of the screen.',
