@@ -55,7 +55,7 @@ Inspected against `check/style/down-in-the-grass.png` and `summer-day.png`:
 in this environment because `playwright` is not installed locally; visual gaps were
 verified directly from the kept renders in `check/style/` and shader math in `src/style/`.
 
-## 2. Reference photographs (5 views, 3 Alpine meadow species)
+## 2. Reference photographs (5 views, 2 Alpine meadow grass genera)
 
 All five photographs are stored in `references/plants/`, resized to 1100 px on the
 long side with EXIF/IPTC/XMP camera metadata stripped, and credited in `references/README.md`.
@@ -66,7 +66,7 @@ long side with EXIF/IPTC/XMP camera metadata stripped, and credited in `referenc
 | [grass-2.jpg](grass-2.jpg) | Grazing arm's-length (`0.3–1.2 m`), direct high sun | Cock's-foot (*Dactylis glomerata*) | Broad strongly V-folded blades (`4–10 mm` wide): one half of the fold catches intense specular sun while the other sits in deep shade; pale central keel; blades arch out from overlapping basal sheaths; mix of smooth undamaged arches and sharply kinked/weathered blades. |
 | [grass-3.jpg](grass-3.jpg) | Close macro (`0.1–0.3 m`), backlit (changed light) | Meadow grass (*Poaceae*) | Translucent yellow-green subsurface glow reveals fine parallel veins and a prominent midrib that projects off-centre when viewed obliquely; overlapping blades cast crisp dark-green shadows onto neighbours; twisted blades narrow to razor-thin bright rims. |
 | [grass-4.jpg](grass-4.jpg) | Macro detail (`0.05–0.15 m`), soft daylight | Alpine meadow-grass (*Poa alpina*) | Tubular sheath clasps the culm tightly, terminating at a crisp white membranous ligule where the tightly V-folded, parallel-veined, boat-shaped blade separates upward to a reddish-purple drying tip. |
-| [grass-5.jpg](grass-5.jpg) | Low grazing angle (`0.2–0.6 m`), overcast Alpine light (changed light) | Smooth meadow-grass (*Poa pratensis*) | Sparse Alpine tuft on bare gravel/soil: multiple narrow blades (`2–4 mm`) emerge from a shared reddish-tan basal sheath crown, overlap tightly at the base, fan outward, and show yellowing/tan dried tips on older outer blades beside fresh green inner blades. |
+| [grass-5.jpg](grass-5.jpg) | Low grazing angle (`0.2–0.6 m`), overcast Alpine light (changed light) | Alpine meadow-grass (*Poa alpina*) | Sparse Alpine tuft on bare gravel/soil: multiple narrow blades (`2–4 mm`) emerge from a shared reddish-tan basal sheath crown, overlap tightly at the base, fan outward, and show yellowing/tan dried tips on older outer blades beside fresh green inner blades. |
 
 ## 3. Feature hypotheses tested against real grass
 
@@ -104,12 +104,12 @@ reference views:
 - **Broad tussock grass (*Dactylis glomerata*, `grass-2.jpg`)**: Wide (`2–9 mm`), bluish-green,
   strongly keeled blades arching cleanly out of dense tufts; strong specular contrast between
   fold halves; tall flowering culms (`30–120 cm`).
-- **Narrow sward grass (*Poa pratensis*, `grass-5.jpg`)**: Narrow (`1–5 mm`), darker green
-  blades in lower tufts/mats with visible bare soil/gravel and reddish-tan basal sheaths;
-  shorter basal foliage (`10–20 cm`).
-- **High-Alpine compact grass (*Poa alpina*, `grass-4.jpg`)**: Short (`3–15 cm`), tightly
-  folded boat-tipped blades with prominent pale ligules and purplish-brown tip/stem tinting
-  under harsh mountain light.
+- **Compact Alpine tuft grass (*Poa alpina*, `grass-4.jpg`, `grass-5.jpg`)**: Narrow (`2–5 mm`),
+  short (`3–15 cm`), tightly folded boat-tipped blades with prominent pale membranous ligules,
+  purplish-reddish drying tips, and reddish-tan basal sheaths emerging from bare Alpine gravel.
+- **Lowland / valley sward grass (*Poa pratensis*, flora reference)**: Narrow (`1–5 mm`),
+  darker green blades (`10–20 cm`, up to `45 cm`) forming dense rhizomatous swards in valley-floor
+  pastures like the mown/grazed zones of `grass-1.jpg`.
 - **Meadow-scale variation (`grass-1.jpg`)**: Unmown edge clumps are taller, darker, and
   deeply shadowed between tufts; grazed/mown tracks are shorter and brighter yellow-green;
   uncut hay meadows carry a warm straw haze of seed heads above the green leaf layer.
@@ -164,7 +164,7 @@ Three neighbouring blades emerging from the central tussock crown around `(50%, 
   - *Right blade*: Emerges behind the centre blade near `(38%, 95%)` and separates rightward
     across `(62%, 50%)` to `(92%, 0%)`, showing fine parallel venation and intact smooth edges.
 - **Low overcast Alpine tuft (`grass-5.jpg`)**: From a low grazing angle on bare gravel,
-  three+ neighbouring *Poa pratensis* blades emerge from one shared reddish-tan basal sheath
+  three+ neighbouring *Poa alpina* blades emerge from one shared reddish-tan basal sheath
   crown at `(25–33%, 88%)`, overlap tightly at the collar, and separate radially. Older outer
   blades at `(26%, 91%)` show **yellowing/tan drying tips**, directly beside fresh
   **undamaged** green inner blades at `(32%, 82%)`.
