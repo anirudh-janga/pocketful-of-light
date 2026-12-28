@@ -14,6 +14,7 @@ import { things } from './things/index.ts';
 import { ADMITTED } from './world/admitted.ts';
 import { fresh, restore, save, SEASONS } from './world/state.ts';
 import type { Season } from './world/state.ts';
+import { opening } from './world/timetable.ts';
 import { World } from './world/world.ts';
 // Puts the parts together and runs the clock. Nothing is decided here.
 const $ = <T extends HTMLElement>(id: string): T => document.querySelector<T>(`#${id}`)!;
@@ -31,6 +32,8 @@ async function begin(): Promise<void> {
   const canvas = $<HTMLCanvasElement>('view');
   const view = new View(canvas, world, store);
   const you = new Photographer(world);
+  state.time = opening(land.railway.length);
+  you.board(); // every visit begins by the window
   const album = new Album();
   await album.open();
   const speaker = new Speaker();

@@ -65,6 +65,13 @@ export const ODDITIES: readonly Oddity[] = [
     check: 'test/style.ts',
   },
   {
+    id: 'loose', name: 'Shadows come loose from what throws them', mended: true,
+    seen: 'A bright gap lies between a thing and its shadow, and the edge of the shadow has teeth like a saw.',
+    why: 'Shadows began half a metre behind what throws them, to keep speckles off. And each spot looked at only five dots of the picture of the shadows.',
+    cure: 'They begin a few centimetres behind. Each spot looks at twelve dots, and the soft edge that gives is drawn clear again.',
+    where: ['src/style/sky.ts', 'src/style/light.ts'], check: 'test/style.ts',
+  },
+  {
     id: 'grain', name: 'Fine marks shimmer far away', mended: true,
     seen: 'Shingles, boards or gravel sparkle in the distance.',
     why: 'The pattern is finer than one dot of the screen.',

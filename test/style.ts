@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import { things } from '../src/things/index.ts';
 import { daylight, sunAt, tableHour, TILT } from '../src/style/hours.ts';
+import { GAP } from '../src/style/sky.ts';
 import { steady } from '../src/style/steady.ts';
 import { cross, dot, unit } from '../src/lib/matrix.ts';
 import type { V3 } from '../src/lib/matrix.ts';
@@ -99,3 +100,4 @@ between('how far shadows slip on the ground in a frame while the sun moves, in d
   }
   between('and they move with you by whole dots', worst, 0, 1e-6);
 }
+between('how far behind a thing its shadow begins, in metres', GAP * 2 * 3, 0.03, 0.1);

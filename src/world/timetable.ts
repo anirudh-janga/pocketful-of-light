@@ -13,6 +13,9 @@ export function roundTrip(length: number): number {
   return WAIT + (length + EASE * 2) / SPEED;
 }
 
+/** The moment a visit begins: rolling in past the village, with the station half a minute away. */
+export const opening = (length: number): number => roundTrip(length) - 30;
+
 /** How far it has gone since it last stood at the station. */
 export function gone(length: number, time: number): { distance: number; speed: number } {
   const whole = roundTrip(length);

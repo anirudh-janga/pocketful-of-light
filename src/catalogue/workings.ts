@@ -52,6 +52,10 @@ export function workings(things: Registry): Entry[] {
       from: [0, 0.9], ground: false,
       make: () => ({ object: whites(), size: [3, 1.4, 3], told: [0, 0, 0], light: (t) => ({ hour: 14 + ((t / 30) % 3) }) }),
     },
+    loose: {
+      from: [-0.5, 0.45], ground: false,
+      make: () => ({ object: whites(), size: [3, 1.4, 3], told: [0, 0, 0], light: () => ({ hour: 15.5 }) }),
+    },
     grain: {
       acts: [['pass', 'Come near and go away'], ['', 'Look round by yourself']],
       make: () => driven(shown('farmhouse'), (t) => ({ at: [3, 3, 4 + (4 - thereAndBack(t, 18)) * 14], to: [0, 1.4, 0] })),

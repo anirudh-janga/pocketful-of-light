@@ -7,6 +7,24 @@ play(4311, '?still', READY, async (p, must) => {
   must('there is no way to the catalogue on the screen', await see(() => !/catalogue/i.test(document.body.innerText)));
   must('the gate is only shown when asked for', !(await p.locator('#gate').isVisible()));
 
+  must('the first ride comes in to the station soon', await see(() => {
+    const { world } = demo;
+    const { x, turn } = world.senses().rail(0);
+    return Number.isFinite(x + turn) && world.state.time > 200 && world.state.time < 215;
+  }));
+  must('you begin in the train, by a window', await see(() => {
+    const { world, you, frame } = demo;
+    frame(0.01);
+    const at = you.camera.position;
+    const near = Math.min(...world.beings.filter((b) => b.thing.id === 'coach').map((b) => Math.hypot(b.at[12] - at.x, b.at[14] - at.z)));
+    return world.state.you.aboard && you.way === 'eyes' && near < 1.5;
+  }));
+  await see(() => { // and now on foot, by the first view
+    const { you, land } = { you: demo.world.state.you, land: demo.world.land };
+    const { at, look } = land.map.views[0];
+    Object.assign(you, { aboard: false, x: at[0], z: at[1], turn: Math.atan2(at[0] - look[0], at[1] - look[1]), pitch: 0 });
+  });
+
   const first = await see(() => {
     const { view, frame } = demo;
     frame(0.01);

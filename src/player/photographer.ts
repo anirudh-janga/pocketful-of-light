@@ -66,7 +66,8 @@ export class Photographer {
     const { you } = this.world.state;
     return Math.min(...this.world.beings.filter((b) => b.thing.id === 'coach').map((b) => Math.hypot(b.at[12] - you.x, b.at[14] - you.z)), Infinity);
   }
-  private board(): void {
+  /** Takes your seat by the window. A visit begins there, and so does every ride. */
+  board(): void {
     const { you } = this.world.state;
     you.aboard = true;
     you.turn = -Math.PI / 2; // out of the window, over the lake

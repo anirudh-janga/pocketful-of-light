@@ -8,7 +8,7 @@ fit together: **Firnmere**, a lake under a glacier, with a village on its west s
 ## What is in it
 
 - [x] **One valley you can walk right across.** Four streams: the river from the glacier, two becks, and the way out.
-- [x] **One train on one loop.** It waits at the station; get on, sit by the window, look at it from outside, get off again.
+- [x] **One train on one loop.** You begin on board, by the window, half a minute from the station. It waits at the station; get on, sit by the window, look at it from outside, get off again.
 - [x] **A few objects:** farmhouses, station, bridges, lanterns, spruce and maple, wild flowers, cows, and a great deal of grass.
 - [x] **A camera and an album.** Pictures from the first game are still in it.
 - [x] **Every hour and four seasons.**
