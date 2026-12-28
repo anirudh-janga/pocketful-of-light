@@ -2,14 +2,14 @@ import * as THREE from 'three';
 import { adapt, light } from './light.ts';
 import { fieldGlsl } from './field.ts';
 import type { Field, FieldPictures } from './field.ts';
-import { FINE, GUST, SOD } from './shaders/wind.ts';
+import { FINE, GUST, SOD, TURF } from './shaders/wind.ts';
 import { FAR_MARKS, NEAR_MARKS } from './shaders/land.ts';
 // How the ground close by and the mountains far off are painted.
 const seasons = { uTime: light.uTime, uSnow: light.uSnow, uAutumn: light.uAutumn, uSpring: light.uSpring };
 
 /** For a mesh with a colour at each corner, set down where the field is. */
 export function groundMaterial(field: Field, pictures: FieldPictures): THREE.MeshLambertMaterial {
-  const head = `#include <common>\n${GUST}\n${SOD}\n${FINE}\n${fieldGlsl(field)}
+  const head = `#include <common>\n${GUST}\n${SOD}\n${FINE}\n${TURF}\n${fieldGlsl(field)}
     varying vec3 vW; uniform float uLamp,uSnow,uAutumn,uSpring;`;
   return adapt(new THREE.MeshLambertMaterial({ vertexColors: true }), `ground${field.count}/${field.cell}/${field.start}`,
     { ...seasons, ...pictures, uLamp: light.uLamp }, [

@@ -28,7 +28,13 @@ export const SOD = `
       vec2 c=g+vec2(i%2,i/2), o=(c+.5+(vec2(gh(c),gh(c+7.3))-.5)*.8)*size;
       float d=distance(o,p); if(d<best.z) best=vec3(o,d); }
     return best; }
-  const float SOD_TUFT=.11, MEADOW_TUFT=.2;`;
+  const float SOD_TUFT=.045, MEADOW_TUFT=.2;`;
+// Sod up close: countless tips, too small to tell apart. The ground and what stands on it are
+// painted with the same ones, so that no single piece can be made out. Needs FINE.
+export const TURF = `
+  float turf(vec2 p){
+    vec2 q=p+(vec2(gn(p*31.),gn(p*31.+9.))-.5)*.02; // so that no straight rows show
+    return 1.+(gn(p*13.)-.5)*.14+(gn(q*62.)-.5)*.3*fine(p*62.)+(gn(q*vec2(170.,130.))-.5)*.42*fine(p*170.); }`;
 // Grass and flowers lean out of the way of your feet. uFeet holds where you stand and
 // your last few steps: x, z, how strongly, how wide.
 export const PARTED = `
