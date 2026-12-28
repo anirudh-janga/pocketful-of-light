@@ -46,8 +46,8 @@ The island and its names are made up. What is in it is inspired by real things.
 - **In our style.** It is a drawing. Leave out what does not help the picture.
 
 Pictures and sounds from outside must be public domain, CC0 or clearly licensed, and are credited: sounds and anything else the game
-uses in `public/`, photographs in `references/`, by the rules in [its README](references/README.md). The game never imports from
-`references/`. Respect a site's robots.txt and rate limits; if it refuses, use another source rather than a way round.
+uses in `public/`, photographs in `references/`, by the rules in [its README](references/README.md). Only the catalogue may show them; the game never
+imports from `references/`. Respect a site's robots.txt and rate limits; if it refuses, use another source rather than a way round.
 iNaturalist's public API has CC0 photographs of animals and plants. Never send anything about the owner to another site.
 
 ## How it is built
@@ -163,7 +163,7 @@ src/catalogue/  every thing, one at a time, and the oddities
 src/main.ts     puts them together
 legacy/         sketches: simpler drawings in JavaScript, for the catalogue only, until each is drawn in detail
 maps/           the seven places of the first game, kept as numbers. Nothing reads them yet
-references/     photographs to draw from. Never imported
+references/     photographs to draw from. Shown in the catalogue, never in the game
 test/           checks that need no browser; standards.ts holds real sizes, with their sources
 check/          checks in a real browser, and the kept pictures of the art style
 style.html      the art style on one small scene; catalogue.html is the catalogue, index.html the game
@@ -187,6 +187,7 @@ style.html      the art style on one small scene; catalogue.html is the catalogu
 `catalogue.html` shows whatever can be seen, alone. It is for us: players are not shown a way to it, and the link is in the README.
 
 - The address names what you see, such as `#cow/0/night/winter/graze`. The key D holds the detail at a level.
+- Photographs of the real thing stand beside ours, to find what is missing: name them in `src/catalogue/likeness.ts`. The key C puts them away, and the search finds every thing that has some under `photo`.
 - Things appear by themselves. Land, sky and effects get an entry in `lands.ts`, `skies.ts` or `workings.ts` in `src/catalogue/`. A new effect, blend or trick needs one too.
 - **See something odd? Write it in `src/catalogue/oddities.ts` first:** what is seen, why, what stops it, where. Give it an entry in `workings.ts` that shows it, then mend it.
 

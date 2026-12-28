@@ -1,8 +1,10 @@
 # Reference pictures
 
 Photographs of real things, kept so that what we draw is right. **They are for
-looking at only.** None is in the game, and the built site does not include this
-folder. Study the shapes and details, then draw your own.
+looking at only.** None is in the game. The catalogue shows them beside our own
+drawings, with their credits, so that what is missing can be seen; which picture
+belongs to which thing is in `src/catalogue/likeness.ts`. Study the shapes and
+details, then draw your own.
 
 ## Rules for adding one
 
@@ -11,7 +13,7 @@ folder. Study the shapes and details, then draw your own.
 - Make it about 1100 pixels on the long side, and leave out the camera data, which can hold a location.
 - Say in the story which details to take from it.
 
-These pictures were made smaller; nothing else was changed. Licences were read from each source on 27 December 2026.
+These pictures were made smaller, and cropped where it says so; nothing else was changed. Licences were read from each source on 27 and 28 December 2026. The catalogue reads the tables below, so keep their five columns.
 
 ## Track
 
@@ -31,6 +33,7 @@ These pictures were made smaller; nothing else was changed. Licences were read f
 | [ground-signal-close.jpg](track/ground-signal-close.jpg) | The same signal from the side | RichardAsh1981 | CC BY-SA 2.0 | [page](https://www.flickr.com/photos/30661871@N03/48799182193/) |
 | [girder-bridge.jpg](track/girder-bridge.jpg) | Rails and long timbers through an iron truss bridge | BLM Oregon & Washington | CC BY-SA 2.0 | [page](https://www.flickr.com/photos/blmoregon/13999993799/) |
 | [viaduct-deck.jpg](track/viaduct-deck.jpg) | Track on a viaduct with guard rails between the running rails | Nicholas_T | CC BY 2.0 | [page](https://www.flickr.com/photos/nicholas_t/6158266022/) |
+| [stone-viaduct.jpg](track/stone-viaduct.jpg) | A stone viaduct on the Wengernalp railway, about 1895: round arches between thick piers, pale cut stone, a low wall along the top | Library of Congress | No known restrictions | [page](https://www.loc.gov/item/2001701274/) |
 
 ## Wildlife
 
@@ -40,8 +43,8 @@ These pictures were made smaller; nothing else was changed. Licences were read f
 | [eagle-2.jpg](wildlife/eagle-2.jpg) | Golden Eagle (*Aquila chrysaetos*) | Andy Kleinhesselink | CC0 | [page](https://www.inaturalist.org/observations/74952402) |
 | [eagle-4.jpg](wildlife/eagle-4.jpg) | Golden Eagle (*Aquila chrysaetos*) | Лариса Артемьева | CC0 | [page](https://www.inaturalist.org/observations/140535877) |
 | [eagle-6.jpg](wildlife/eagle-6.jpg) | Golden Eagle (*Aquila chrysaetos*) | Braden J. Judson | CC0 | [page](https://www.inaturalist.org/observations/119615929) |
-| [fox-1.jpg](wildlife/fox-1.jpg) | Red Fox (*Vulpes vulpes*) | Terry Brunholtz | CC0 | [page](https://www.inaturalist.org/observations/327531235) |
-| [fox-3.jpg](wildlife/fox-3.jpg) | Red Fox (*Vulpes vulpes*) | Reuven Martin | CC0 | [page](https://www.inaturalist.org/observations/9070740) |
+| [fox-1.jpg](wildlife/fox-1.jpg) | Standing: black stockings to the knee and hock, white bib and tail tip, long thin legs, body no deeper than the head is long. *Vulpes vulpes* | Terry Brunholtz | CC0 | [page](https://www.inaturalist.org/observations/327531235) |
+| [fox-3.jpg](wildlife/fox-3.jpg) | Two lying down: tail round the body, black backs to the ears, fur thick on the cheeks. *Vulpes vulpes* | Reuven Martin | CC0 | [page](https://www.inaturalist.org/observations/9070740) |
 | [fox-6.jpg](wildlife/fox-6.jpg) | Egyptian Red Fox (*Vulpes vulpes niloticus*) | Andrew Deacon | CC0 | [page](https://www.inaturalist.org/observations/191176159) |
 | [hedgehog-2.jpg](wildlife/hedgehog-2.jpg) | Common Hedgehog (*Erinaceus europaeus*) | steve b | CC0 | [page](https://www.inaturalist.org/observations/176330797) |
 | [hedgehog-4.jpg](wildlife/hedgehog-4.jpg) | Common Hedgehog (*Erinaceus europaeus*) | Jaco Grundling | CC0 | [page](https://www.inaturalist.org/observations/113670638) |
@@ -69,6 +72,50 @@ These pictures were made smaller; nothing else was changed. Licences were read f
 | [swan-3.jpg](wildlife/swan-3.jpg) | Whooper Swan (*Cygnus cygnus*) | Lihai Song | CC0 | [page](https://www.inaturalist.org/observations/419108828) |
 | [swan-5.jpg](wildlife/swan-5.jpg) | Whooper Swan (*Cygnus cygnus*) | Margit Kildevang | CC0 | [page](https://www.inaturalist.org/observations/286856526) |
 | [swan-6.jpg](wildlife/swan-6.jpg) | Whooper Swan (*Cygnus cygnus*) | Лариса Артемьева | CC0 | [page](https://www.inaturalist.org/observations/63570738) |
+| [cow-1.jpg](wildlife/cow-1.jpg) | Red and white cow on an alp: brown patches with wavy edges, one over the shoulder and neck, one on the ribs, one on the hip; white face, brown ears, white forelegs, udder, bell (cropped). *Bos taurus* | Sebastian Uzum | CC0 | [page](https://www.inaturalist.org/observations/367706341) |
+| [cow-2.jpg](wildlife/cow-2.jpg) | Grey-brown cow from the front: wide ears held out level, pale ring round the dark nose, bell on a strap, dark knees, bony hips | Justus Müller-Kiefer | CC0 | [page](https://www.inaturalist.org/observations/88804793) |
+| [cow-3.jpg](wildlife/cow-3.jpg) | Grazing, from the side: straight back, deep belly, dewlap, thin tail with a tuft, knees and hocks, split hooves | Jolesh | CC0 | [page](https://www.inaturalist.org/observations/46712998) |
+| [hare-1.jpg](wildlife/hare-1.jpg) | Mountain hare in its winter coat, sitting low: feet hidden under it, ears laid back, grey shading on the face, dark ear tips. *Lepus timidus* | Simon Tonge | CC0 | [page](https://www.inaturalist.org/observations/203933864) |
+| [hare-2.jpg](wildlife/hare-2.jpg) | Mountain hare in winter, among rocks: ears up, short for a hare | AJ Beavan | CC0 | [page](https://www.inaturalist.org/observations/339595034) |
+| [duck-1.jpg](wildlife/duck-1.jpg) | Drake: green head with a sheen, thin white collar, chestnut breast, pale grey sides, black curled tail feathers, how deep it sits in the water. *Anas platyrhynchos* | Ben | CC0 | [page](https://www.inaturalist.org/observations/409758570) |
+| [duck-2.jpg](wildlife/duck-2.jpg) | Duck: every feather brown with a pale edge, dark line through the eye, blue patch edged with white on the wing, orange legs and webbed feet | Sean B | CC0 | [page](https://www.inaturalist.org/observations/77299726) |
+
+## Plants
+
+| Picture | What to look at | By | Licence | Source |
+|---|---|---|---|---|
+| [maple-1.jpg](plants/maple-1.jpg) | Sycamore maple, whole tree: a tall egg of leaves in lumps, with gaps where the sky shows, on a short trunk. *Acer pseudoplatanus* | Andrew Smith | CC0 | [page](https://www.inaturalist.org/observations/164031202) |
+| [maple-2.jpg](plants/maple-2.jpg) | Its leaf: five toothed lobes, veins fanning from the stalk | Mirko Ubović | CC0 | [page](https://www.inaturalist.org/observations/119879420) |
+| [maple-3.jpg](plants/maple-3.jpg) | Its leaves in autumn: orange to red, with darker veins, never all one colour | Stephen James McWilliam | CC0 | [page](https://www.inaturalist.org/observations/159284480) |
+| [birch-1.jpg](plants/birch-1.jpg) | Silver birches standing in a group: thin white trunks, several from one root, light crowns that hang at the ends. *Betula pendula* | Татьяна Горбушина | CC0 | [page](https://www.inaturalist.org/observations/146126284) |
+| [birch-2.jpg](plants/birch-2.jpg) | Its bark, pale with dark cracks and rings, and small yellow leaves in autumn | Jesse Rorabaugh | CC0 | [page](https://www.inaturalist.org/observations/145615830) |
+| [birch-3.jpg](plants/birch-3.jpg) | Its bare twigs: very thin, hanging, with catkins | Svetlana Polevova | CC0 | [page](https://www.inaturalist.org/observations/358844814) |
+| [larch-1.jpg](plants/larch-1.jpg) | An old larch on an alp: thick leaning trunk spread at the root, few level branches, tufts with gaps between them. *Larix decidua* | Andreas Manz | CC0 | [page](https://www.inaturalist.org/observations/155603151) |
+| [larch-2.jpg](plants/larch-2.jpg) | A larch in late autumn, from below: gold needles going thin, scaly bark | Ilkka Kaita-aho | CC0 | [page](https://www.inaturalist.org/observations/97752389) |
+| [larch-3.jpg](plants/larch-3.jpg) | Its needles: soft tufts along the twig, like small brushes | Stephen James McWilliam | CC0 | [page](https://www.inaturalist.org/observations/42153452) |
+| [spruce-1.jpg](plants/spruce-1.jpg) | Norway spruce, whole tree: a narrow point, branches lifted at the top and sinking lower down, an uneven edge. *Picea abies* | Игорь Загребин | CC0 | [page](https://www.inaturalist.org/observations/217518356) |
+| [spruce-2.jpg](plants/spruce-2.jpg) | Its twigs hanging like fringes from the branch, with pale new tips | Stephen James McWilliam | CC0 | [page](https://www.inaturalist.org/observations/115431748) |
+| [spruce-3.jpg](plants/spruce-3.jpg) | Its bark: small thin grey-brown scales | Robert H. Wardell | CC0 | [page](https://www.inaturalist.org/observations/17967870) |
+| [daisy-1.jpg](plants/daisy-1.jpg) | Ox-eye daisy: about twenty long petals with blunt, notched ends, a wide yellow heart dented in the middle. *Leucanthemum vulgare* | Ken Kneidel | CC0 | [page](https://www.inaturalist.org/observations/12714687) |
+| [daisy-2.jpg](plants/daisy-2.jpg) | Ox-eye daisies in grass: one flower to a tall bare stem | Michelle Moyer | CC0 | [page](https://www.inaturalist.org/observations/330806254) |
+| [poppy-1.jpg](plants/poppy-1.jpg) | Poppies in grass: petals like thin paper, hanging hairy buds, round seed heads. *Papaver rhoeas* | Patrick Le Mao | CC0 | [page](https://www.inaturalist.org/observations/145447174) |
+| [poppy-2.jpg](plants/poppy-2.jpg) | Common poppy: four wide petals that overlap, a black blotch at the foot of each, a ring of dark stamens | Anna C | CC0 | [page](https://www.inaturalist.org/observations/74230005) |
+| [bellflower-1.jpg](plants/bellflower-1.jpg) | Harebells: several flowers to a thread-thin stem, buds standing up like points. *Campanula rotundifolia* | Stuart | CC0 | [page](https://www.inaturalist.org/observations/304235705) |
+| [bellflower-2.jpg](plants/bellflower-2.jpg) | Harebells up close: a hanging bell with five short points, thin veins | Alex Baumgartner | CC0 | [page](https://www.inaturalist.org/observations/298768886) |
+| [buttercup-1.jpg](plants/buttercup-1.jpg) | Meadow buttercup: five round shiny petals, a thick ring of yellow stamens. *Ranunculus acris* | eth | CC0 | [page](https://www.inaturalist.org/observations/254032523) |
+| [buttercup-2.jpg](plants/buttercup-2.jpg) | Buttercups in tall grass: small flowers at the top of thin branching stems, all near one height | Katerina Grishina | CC0 | [page](https://www.inaturalist.org/observations/261093050) |
+| [campion-1.jpg](plants/campion-1.jpg) | Pink campion: five petals, each split deeply in two, so that it seems to have ten. *Silene × hampeana* | Steve Milsom | CC0 | [page](https://www.inaturalist.org/observations/80776433) |
+| [campion-2.jpg](plants/campion-2.jpg) | Red campion: a dark swollen cup behind the petals, leaves in pairs, several flowers together | eth | CC0 | [page](https://www.inaturalist.org/observations/253326917) |
+
+## Buildings
+
+| Picture | What to look at | By | Licence | Source |
+|---|---|---|---|---|
+| [chalet-1.jpg](buildings/chalet-1.jpg) | House in the Bernese Oberland, about 1895: very wide roof with a clipped gable, boarded arch under it, rows of small windows, a vine up the front, a trough before the door | Library of Congress | No known restrictions | [page](https://www.loc.gov/item/2001702419/) |
+| [chalet-2.jpg](buildings/chalet-2.jpg) | Chalet at Grindelwald, about 1895: low roof of boards held down by stones, dark timber on a pale stone foot | Library of Congress | No known restrictions | [page](https://www.loc.gov/item/2001701303/) |
+| [chalet-3.jpg](buildings/chalet-3.jpg) | Farmhouse near Davos in snow: a thick rounded layer on the roof, open log gable, sheds close by (cropped) | Library of Congress | No known restrictions | [page](https://www.loc.gov/item/2017651758/) |
+| [station-1.jpg](buildings/station-1.jpg) | Brünig station, about 1895: long low house with a turret, red roof, deep canopy over the platform, curving track | Library of Congress | No known restrictions | [page](https://www.loc.gov/item/2001701129/) |
+| [station-2.jpg](buildings/station-2.jpg) | Wengernalp station, about 1895: small engine and red carriages, oil lamp on the wall, a gravel platform with no edge, luggage, people waiting | Library of Congress | No known restrictions | [page](https://www.loc.gov/item/2001701273/) |
 
 ## Interiors
 
@@ -91,6 +138,7 @@ These pictures were made smaller; nothing else was changed. Licences were read f
 |---|---|---|---|---|
 | [princess-elizabeth.jpg](trains/princess-elizabeth.jpg) | Lakeside Express (*Princess Elizabeth*) | Tutenkhamun Sleeping | CC BY 2.0 | [page](https://www.flickr.com/photos/tutenkhamunsleeping/5393767670/) |
 | [wagons-lits.jpg](trains/wagons-lits.jpg) | Moonlight Sleeper (Wagons-Lits cars) | airlines470 | CC BY-SA 4.0 | [page](https://www.flickr.com/photos/airlines470/55432541946/) |
+| [wengernalp.jpg](trains/wengernalp.jpg) | A small mountain train from the end, about 1895: boxy black cab with two windows, a plain buffer beam low over the rails, red carriages with open upper sides (cropped, so not sharp) | Library of Congress | No known restrictions | [page](https://www.loc.gov/item/2001701273/) |
 
 ## Used, but linked only
 
