@@ -172,5 +172,5 @@ do not allow changed copies, so they cannot be stored here.
 
 - [Brighton first class carriage No. 7598](https://www.bluebell-railway.co.uk/bluebell/coach7598.html), Bluebell Railway
 - [*Mallard* in York](https://commons.wikimedia.org/wiki/File:Number_4468_Mallard_in_York.jpg), Wikimedia Commons, CC BY-SA 3.0. May be stored; Commons was refusing downloads that day
-- Places, buildings and measurements: the links are beside each figure in `valley/test/standards.mjs`
+- Places, buildings and measurements: the links are beside each figure in `test/standards.ts` and `test/standards-old.mjs`
 

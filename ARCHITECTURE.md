@@ -251,7 +251,7 @@ maps/           the places of the first game, kept as numbers
 1. ~~TypeScript, the `Thing` pattern, the detail engine, a map that is handed over.~~ Done in [the demo](plans/DEMO.md).
 2. **Objects, one at a time:** drawn again in the catalogue with more detail, then let in.
 3. **Squares** for everything, so that the world can be larger than what is built at the start.
-4. **One map.** The seven kept places are set down on it, and the country between them is made. Needs a plan of its own.
+4. **One map.** The seven kept places are set down on it, and the country between them is made. See [the island](plans/ISLAND.md).
 5. The railway across it ([Railway](plans/RAILWAY.md)).
 
 ## How we know it works

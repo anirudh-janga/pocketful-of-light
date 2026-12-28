@@ -29,6 +29,8 @@ Their old drawings are in the catalogue under "First game", to be drawn again on
 
 ## What we know is still rough
 
+Each of these has a story in [VALLEY.md](VALLEY.md) or [DETAILS.md](DETAILS.md).
+
 - The fox sits too stiffly, like a wedge. It stays behind the gate until that is mended.
 - Wild flowers are few and plain. They should fill a meadow, with leaves and heads worth a close look.
 - Close up, needles of the spruce are large, flat stars.

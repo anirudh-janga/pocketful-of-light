@@ -2,8 +2,8 @@
 
 *Planned, not started. All plans: [README.md](README.md). The other places: [ISLAND.md](ISLAND.md).*
 
-**A town that hangs its lanterns over a waterfall.** It is story 7 of the island
-plan, and the place to be after dark.
+**A town that hangs its lanterns over a waterfall.** It is story 7 of the [island
+plan](ISLAND.md), and the place to be after dark. It is a piece of the one map, reached on foot, by train or by water.
 
 ## The land
 
@@ -14,7 +14,7 @@ plan, and the place to be after dark.
 
 ## The line and the station
 
-- The line crosses the gorge **once, straight over, on one high bridge**, about 14 units above sea level and 12 above the river. (An earlier sketch had a loop; the [railway plan](RAILWAY.md) replaces it.)
+- The line crosses the gorge **once, straight over, on one high bridge**, about 14 units above sea level and 12 above the river. Where it goes from there is in the [railway plan](RAILWAY.md).
 - The **station** is an open timber hall in the middle of that bridge, with a red lantern at every post.
 - There must be a way off on foot at both ends of the bridge, down to the upper ledge.
 
@@ -33,8 +33,8 @@ Every one is new, and none is used anywhere else.
 | Bridge station | See above |
 
 **Roofs** sag in the middle and sweep up at the corners, with a dark ridge and
-gold tips. They and the paper lanterns are shapes other places might use one
-day, so they go in `lib/`.
+gold tips. The bent roof is a tool other buildings might use one
+day, so it goes beside the ones in `src/things/joinery.ts`.
 
 **Colours.** Dark brown timber, warm paper windows with thin bars, tiles in slate
 blue, grey-green and grey-violet. Red is kept for the lanterns and the gate.
@@ -64,21 +64,21 @@ One story is one pull request.
 
 - [ ] **1. The gorge.** *I want to stand in it and look up.*
   - River, pool, both waterfalls, ledges, rock towers, and the line over the bridge.
-  - Streams stay in their banks, the pool holds water, and nothing spills. `npm test lanternfall` passes for land and water.
+  - Streams stay in their banks, the pool holds water, and nothing spills. The gorge joins the country round it without a crease. `npm test` measures it.
 - [ ] **2. The town.** *I want to wander along the ledges.*
-  - All seven designs, at least 40 buildings, lanes and steps.
+  - All seven designs, each drawn alone in the catalogue first, at least 40 buildings, lanes and steps.
   - Every door and viewpoint can be reached on foot from the platform.
   - The pagoda stands 28 to 46 m high. For comparison, [Horyu-ji's](https://en.wikipedia.org/wiki/H%C5%8Dry%C5%AB-ji) five floors make 32.5 m.
 - [ ] **3. Lanterns.** *I want to be there after dark.*
   - Everything under Night above, still smooth, with no more than 3 in 100 dots of the picture burnt out to white.
 - [ ] **4. Life, and opening the town.** *I want to find the panda.*
   - The panda, trees and flowers, the boat, a page in the journal, and three moments: the pagoda in golden light, the bridge with a train after dark, the panda at lunch.
-  - Its picture on the island map, and the place opened.
+  - Its picture on the island map, and everything let in through the gate.
   - Everything asked of every place in [ISLAND.md](ISLAND.md), and pictures by day, sunset and night from the train, on foot and from the water.
 
 ## Before starting
 
-- Do the [railway](RAILWAY.md) stories 1 and 2 first, so the line is laid the right way once.
+- The one map ([ISLAND.md](ISLAND.md) stories 1 to 3) and the line across it ([RAILWAY.md](RAILWAY.md) stories 1 and 2) come first.
 - Gather photographs of mountain tea houses, pagodas, gorge towns, lanterns and pandas into [references](../references/README.md). None have been gathered yet.
 - Likely trouble: the way off the bridge on foot, streams where they go over the edge, and the cost of hundreds of lanterns on an ordinary laptop or a tablet.
-- An early sketch of the code, never run, is in the git history at commit `2b91911`, under `plans/drafts/lanternfall`. It may save some time, but this plan is what counts.
+- An early sketch, never run and made for the first game's code, is in the git history at commit `2b91911`. Take ideas from it, not code.

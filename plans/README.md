@@ -3,39 +3,52 @@
 Everything we mean to build, what is finished, and why it is the way it is.
 Start here, then open the plan you need.
 
-> **The game was written again from the start, in TypeScript.** What players see today is [the demo](DEMO.md). Plans below that say
-> "built" or "finished" were built in the first game. That work is kept in the git history at commit `9f0f056`, where the paths
-> under `valley/` are, its drawings are in the catalogue, and its places in [maps/](../maps/README.md).
+> **The game was written again from the start, in TypeScript,** and the plans were rewritten to match. A tick means it is in the game
+> today. What the first game had and this one does not is unticked, and says so. That game is in the git history at commit `9f0f056`, its drawings
+> are in the catalogue under "First game", and its places are in [maps/](../maps/README.md).
 
 | Plan | What it covers | Where it stands |
 |---|---|---|
 | [DEMO.md](DEMO.md) | **What the game is today.** One valley, built the new way | Built |
-| [PHOTOGRAPHER.md](PHOTOGRAPHER.md) | **The current direction.** You, on foot, with a camera | 3 of 7 stories built |
-| [ENGINE.md](ENGINE.md) | **How details are made.** Procedural generation, finer as you come closer, blended without a jump | The core is built; its other stories are not |
-| [RAILWAY.md](RAILWAY.md) | One network: trains that travel between towns instead of circling in each | Planned, not started |
-| [DESKTOP.md](DESKTOP.md) | Desktop first: mouse and keys, large screens, quality | Planned, not started |
-| [CODE.md](CODE.md) | Readable code, TypeScript, smaller files, a trial of modelled animals | TypeScript done by the rewrite. The modelled fox is on hold |
-| [TRACK.md](TRACK.md) | Rails, sleepers and stones, worth looking at from close by | Planned, not started |
-| [ISLAND.md](ISLAND.md) | The nine places, the map, the journeys between them | 9 of 13 stories built; 7 of 9 places open |
-| [LANTERNFALL.md](LANTERNFALL.md) | The gorge town of lanterns, still to be built | Planned, not started |
-| [TRAINS.md](TRAINS.md) | The five trains, outside | Finished |
-| [INTERIORS.md](INTERIORS.md) | The five trains, inside | Finished |
-| [CARRIAGES.md](CARRIAGES.md) | A room in every carriage, and walking through the train | Planned, not started |
-| [CATALOGUE.md](CATALOGUE.md) | Everything we draw, listed, and the page that shows each thing alone | Built. Waiting for the owner's remarks |
-| [DETAILS.md](DETAILS.md) | What the first look through the catalogue found, from gliding animals to a plain seashell | Planned, not started |
-| [VALLEY.md](VALLEY.md) | The first valley, and the look of everything | Finished |
+| [PHOTOGRAPHER.md](PHOTOGRAPHER.md) | **The current direction.** You, on foot, with a camera | 1 of 7 stories built |
+| [VALLEY.md](VALLEY.md) | Filling the valley: flowers, trees, homes, animals, boats, night | Next |
+| [DETAILS.md](DETAILS.md) | What each object has to get right when it is drawn again | Next, along with the valley |
+| [ENGINE.md](ENGINE.md) | **How details are made.** Procedural generation, finer as you come closer, blended without a jump | Core built, 4 stories to go |
+| [CATALOGUE.md](CATALOGUE.md) | Everything we draw, listed, and the page that shows each thing alone | Built |
+| [TRACK.md](TRACK.md) | Rails, sleepers and stones, worth looking at from close by | Begun |
+| [TRAINS.md](TRAINS.md) | The five trains, outside | To be drawn again |
+| [INTERIORS.md](INTERIORS.md) | Their five main rooms, and walking about on board | To be drawn again |
+| [CARRIAGES.md](CARRIAGES.md) | A room in every other carriage, and walking through the train | Planned |
+| [ISLAND.md](ISLAND.md) | One map you can walk right across, with ten places on it | Planned |
+| [RAILWAY.md](RAILWAY.md) | One network: trains that travel between towns | Planned, after the one map |
+| [LANTERNFALL.md](LANTERNFALL.md) | The gorge town of lanterns, still to be built | Planned |
+| [DESKTOP.md](DESKTOP.md) | Desktop first: mouse and keys, large screens, quality | Partly built |
+| [CODE.md](CODE.md) | Keeping the code easy to work on | TypeScript done, 3 small stories to go |
 | [references/](../references/README.md) | Photographs of real things to draw from, with their licences | Track, wildlife, interiors, trains |
-
-"Built" means coded, checked and ticked in its plan. It reaches players when its
-pull request is merged to `main`.
 
 ## What comes next, in order
 
-1. **The owner looks at the demo and the catalogue**, and says what to improve.
-2. **Objects, one at a time:** drawn again with more detail, judged in the catalogue, then let in. [DETAILS.md](DETAILS.md), [TRACK.md](TRACK.md) and [CARRIAGES.md](CARRIAGES.md) say what each needs.
-3. **Squares, then one map for the island** ([ARCHITECTURE.md](../ARCHITECTURE.md)), with the seven kept places on it. Needs a plan of its own.
-4. **One railway across the island** ([RAILWAY.md](RAILWAY.md)), and boats again.
-5. Everything else: the camera, wildlife, large screens, Lanternfall, Highcrown and opening day.
+1. **The owner looks at the demo and the catalogue**, and says what to improve. That comes before anything below.
+2. **Fill the valley, one object at a time** ([VALLEY.md](VALLEY.md), [DETAILS.md](DETAILS.md)): flowers first, then the farmhouse all the way in (Engine 3), animals, homes and trees.
+3. **The first real train** and its rooms: the Meadow Local (Code 2, Trains 1, Interiors 1), and [the track](TRACK.md) under it.
+4. **A boat on the lake** (Photographer 3), and **the camera** (Photographer 5).
+5. **One map for the island** (Engine 4, then Island 1 to 3). The largest step.
+6. **Edelbrook comes back** (Island 4), **and the line that joins it** (Railway 1 to 3), with the second train.
+7. **The other places and trains,** one at a time, with the island map. Then Lanternfall and Highcrown.
+8. **Opening day.**
+
+Desktop and quality stories (Desktop 1 to 4) fit in anywhere. Only one, Desktop 3, needs the owner's computer.
+
+## The road of every object
+
+Every plan here leans on this, and does not repeat it.
+
+1. **Study** real photographs. Write down what makes it itself, and its size with a source in `test/standards.ts`.
+2. **Draw** it as a thing in `src/things/`, in four levels of detail. It begins as `'drawing'` in `src/world/admitted.ts`.
+3. **Look** at it alone in the catalogue: every level, day and night, all four seasons, and everything it can do.
+4. **Test** it with `npm test`, and let the owner see it.
+5. **Let it in:** change its word to `'world'`. Then look at it in its place.
+6. **Delete** its old drawing.
 
 ## What the owner has decided
 
@@ -50,7 +63,7 @@ These come from the owner's own words. Do not undo one without asking.
 | Behaviour is pure functions with the state kept separately, not subclasses | Easy to test, replay and show in the catalogue |
 | Details come from procedural generation. Rough far away, finer as the frame gets closer, blended so the player never notices | Real detail at arm's length, without a stutter |
 | You are a photographer in first person. Get down at any station, ride any train or boat, walk anywhere on the island | The point of the game is to enjoy the ride and take pictures |
-| Trains travel between towns on different routes, and you take a particular train to reach a town | Today every place has the same loop, with all five trains on it |
+| Trains travel between towns on different routes, and you take a particular train to reach a town | In the first game every place had the same loop, with all five trains on it |
 | The track needs depth, drawn from pictures of real track | You stand beside it now |
 | Every object is drawn on its own and shown in a catalogue, with everything it can do | The owner looks closely at each one there and says what to improve |
 | Reference pictures are kept in the repository | So the next person can look at the same things |

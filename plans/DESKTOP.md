@@ -1,12 +1,9 @@
 # Desktop first, on the web
 
-*Planned, not started. All plans: [README.md](README.md). Controls today: [PHOTOGRAPHER.md](PHOTOGRAPHER.md#controls).*
+*Partly built with [the demo](DEMO.md). All plans: [README.md](README.md). Controls today: [PHOTOGRAPHER.md](PHOTOGRAPHER.md#controls).*
 
 **The decision, from the owner.** The game is for the web, and a desktop
 computer comes first.
-
-It was built for an iPad in Safari until now. That set how much is drawn, how
-big the buttons are, and what the text says ("thumb stick", "pinch").
 
 ## What it means
 
@@ -20,31 +17,31 @@ big the buttons are, and what the text says ("thumb stick", "pinch").
 
 | Thing | Today |
 |---|---|
-| Walking | Arrow keys or WASD, Shift to hurry. The thumb stick is drawn for everybody |
-| Looking | Hold the mouse button and drag |
-| Sharpness | The picture on screen is at most about 1500 lines high, and starts at 1200 |
-| Quality | One set of amounts for grass, shadows and distance, lowered if frames are slow. It is never raised for a strong computer |
-| Saved pictures | 2560 pixels on the long side |
-| Browser checks | Run in small windows with no graphics chip, so they say nothing about real speed |
+| Walking | WASD or the arrows, Shift to hurry. By touch, hold the lower left of the screen and slide. No stick is drawn |
+| Looking | Drag, or the left and right arrows |
+| Other keys | E, Space, V, T, Y, B, M, + and -. Only E is written on its button; the rest show when the mouse rests on one |
+| Quality | Five steps in `src/draw/pace.ts`: how sharp, how much grass, how early details come. It starts from what the computer says it is, goes down if frames are slow, and up once |
+| Saved pictures | 2560 dots on the long side, always at full quality |
+| Browser checks | Run in a small window with no graphics chip, so they say nothing about real speed |
 
 ## The stories
 
 - [ ] **1. Mouse and keyboard.** *I want it to feel natural at my desk.*
   - On foot, click once and the mouse looks round without holding a button; Esc lets go. Dragging still works for those who like it better.
-  - Keys: WASD or arrows to walk, Shift to hurry, E to do what the button offers, C for the camera, Space or click to take the picture, M map, J journal, number keys for the views. Each button shows its key.
-  - The thumb stick is drawn only once a screen has been touched, and goes away when the mouse or keys are used.
+  - Keys: each button shows its key without needing the mouse on it. The keys of today stay. New ones are chosen as the camera, map and journal arrive.
+  - By touch, a faint ring shows where the thumb went down. It is never seen on a desktop.
   - Everything can be reached and seen with the keyboard alone, and looking speed can be set.
-  - *Checks:* a whole outing with the keyboard and mouse only (ride, get down, walk, row, photograph, climb aboard), and the same with touch only.
+  - *Checks:* a whole outing with the keyboard and mouse only (walk, photograph, get on, ride, get off), and the same with touch only.
 - [ ] **2. Made for a large screen.** *I want to be in the valley, not looking at buttons.*
   - Buttons and text sit well at every size above. They fade away when you are walking or looking, and come back when the mouse moves to them.
-  - A full screen button. The map, album and journal use the room they have.
+  - A full screen button. The album, and later the map and journal, use the room they have.
   - Help and hints talk about the mouse and keys on a desktop, and about touch on a tablet.
 - [ ] **3. As good as your computer can draw.** *I want it to look its best here.*
-  - Three levels, low, medium and high, picked by measuring the first few seconds, and a setting to choose for yourself. Today's look is medium.
-  - High has denser and further grass, sharper shadows and reflections, a longer view before things get simpler, and the full sharpness of the screen.
+  - The steps are there. What is missing is a setting to choose for yourself, and proof that each step is right for the computers it is meant for.
+  - The highest has denser and further grass, sharper shadows and reflections, a longer view before things get simpler, and the full sharpness of the screen.
   - Moving between levels is never seen as a jump.
   - Saved pictures can be 3840 pixels wide.
-  - *Goal:* 60 frames a second on an ordinary laptop at medium, and on a computer with a graphics card at high. Measured on real computers, with the results written here.
+  - *Goal:* 60 frames a second on an ordinary laptop at a middle step, and on a strong one, such as an M5 Max, at the highest. Measured on real computers, with the results written here.
 - [ ] **4. Every main browser.** *I want it to work whatever I use.*
   - Played through in Chrome, Edge, Safari and Firefox on a desktop, then once on an iPad and a phone.
   - What was tried, on which computer and how fast it ran is listed in this file.

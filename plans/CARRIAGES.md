@@ -1,23 +1,22 @@
 # A room in every carriage
 
-*Planned, not started. All plans: [README.md](README.md). The five rooms there are now: [INTERIORS.md](INTERIORS.md). The trains outside: [TRAINS.md](TRAINS.md).*
+*Planned, not started. Comes with each train as it is drawn again. All plans: [README.md](README.md). The five main rooms: [INTERIORS.md](INTERIORS.md). The trains outside: [TRAINS.md](TRAINS.md).*
 
 **The wish, from the owner.** Every carriage has its own interior, not just one on each train.
 
 You will be able to get on at one end of a train, walk through it to the other,
 and find something worth a picture in every carriage.
 
-## Why there is only one today
+## Where we start from
 
-It was a shortcut. A room is furnished by hand, so one was made for each train to
-begin with, and pressing **Inside** always takes you to that one. Three of the
-five are also only part of their carriage. Nothing in the way the game works
-prevents more: it already draws a room only while you are in it.
+In the first game each train had one furnished room, and three of the five filled only part of their carriage. In the new
+game the two balcony carriages share one plain saloon, which is part of the carriage itself: outside and inside are one shape, so you can see
+in from the platform. That stays true for every carriage here.
 
 ## Every carriage
 
-Thirteen carriages have walls and a roof. "Part" means a room exists, but fills
-only some of the carriage. Lengths are in game units; one is about 3 metres.
+Thirteen carriages have walls and a roof. The second column says what the **first game** had. "Part" means a room that filled
+only some of the carriage. "As now" means as in that room, described in [INTERIORS.md](INTERIORS.md). Lengths are in game units; one is about 3 metres.
 
 ### Lakeside Express: a grand day out
 
@@ -31,7 +30,7 @@ Crimson, gold and polished wood. Open gangways join all five.
 | 4. Third coach | None | **Reading room.** Shelves with rails, green lamps, a map table | A large map of the island, a globe, picture books left open |
 | 5. Observation car | None | **Sofas facing the glass end** | A door to the **brass balcony**, where you can stand outside over the rails |
 
-The three coaches look the same from outside today. Each gets its own name board
+The three coaches looked the same from outside. Each gets its own name board
 and curtains, so you can tell which is which from the platform.
 
 ### Meadow Local: a village on wheels
@@ -70,7 +69,7 @@ Midnight blue, brass and inlaid wood. Gangways join all three.
 | 2. Saloon | None | **Night lounge.** Velvet chairs, small lamps, a bar of cut glass | Moulded glass panels of grapes, a piano with its lid up, cocoa on a tray |
 | 3. Last car | None | **Stargazer's suite.** One large room with a desk and a deep window seat | A brass telescope, star charts, a skylight, the moon-shaped tail sign glowing outside the end window |
 
-**In total:** eight carriages with no room yet, three to be completed, and two to be added to.
+**In total:** eight rooms nobody has drawn yet, three that need the rest of their carriage, and two to be added to.
 
 ## True for every room
 
@@ -85,16 +84,15 @@ Midnight blue, brass and inlaid wood. Gangways join all three.
 
 One story is one pull request.
 
-- [ ] **1. The right room, wherever you step in.** *When I turn into a carriage I want to be in that one.*
-  - Each carriage names its own room. Until it has one, you are taken to the nearest that does, as now.
-  - Turning or zooming into a carriage, or climbing aboard by its door, puts you in that carriage, where you came in.
-  - The compartment, the railcar and the sleeping car get their full length: walls, floor and windows. Stories 4 to 6 furnish the added parts.
-  - Each room is a file of its own, by train. `inside.js` only shows them.
-  - *Checks:* for every carriage, window and door positions inside and outside agree to within 5 cm on the real thing. The five rooms of today look the same where they have not been changed.
+- [ ] **1. The right room, wherever you step in.** *When I get on by a door I want to be in that carriage.*
+  - Today you always sit in the same carriage. Climbing aboard puts you in the one you stand beside, where you came in.
+  - From outside, coming closer to a carriage takes you into that one.
+  - *Checks:* window and door positions inside and outside are the same numbers, for every carriage.
+  - Needs [INTERIORS.md](INTERIORS.md) story 1 and [CODE.md](CODE.md) story 2.
 - [ ] **2. Walk through the train.** *I want to stroll from one end to the other.*
   - Doors slide open as you come near, and close behind you. Gangways sway a little on curves, and you hear the wind and the rails there.
   - On the Meadow Local you cross in the open air, between the balconies.
-  - The next carriage can be seen through the glass of its door. No more than two rooms are drawn at once.
+  - The next carriage can be seen through the glass of its door. Rooms further off are drawn roughly, like everything else.
   - Nobody gets stuck: a check walks every train from end to end and back, standing and moving, straight and on curves.
 - [ ] **3. Lakeside Express.** Its three coaches, the observation car with its balcony, and the kitchen.
 - [ ] **4. Meadow Local.** The luggage carriage, the second compartment and the milk van.
@@ -103,7 +101,6 @@ One story is one pull request.
 - [ ] **7. Worth photographing.** *I want a reason to visit every carriage.*
   - Every room is a page in the journal, and each train has a new moment, such as the moon through the telescope window, or steam seen from the brass balcony.
   - Pictures name the carriage: "Reading room, Lakeside Express".
-  - Views through the windows are as sharp and complete as those outside.
 
 *Stories 3 to 6 are each done when* everything in their rows is there, every line of
 "True for every room" holds, and pictures by day, at sunset, at night and in a
@@ -112,9 +109,9 @@ tunnel have been looked at, from standing height and from half a metre away.
 ## How it will be built
 
 - **Shared parts, different rooms.** Chairs, lamps, shelves, curtains and doors come from a small library that is told size, shape and cloth. A room lists what stands where. That is how eight more can be made without copying.
-- **One truth for each carriage.** Length, windows and doors are written once, and both the outside and the inside are drawn from it.
+- **One truth for each carriage.** Length, windows and doors are written once, in the carriage's own file in `src/things/`, and both the outside and the inside are drawn from it.
 - **Balconies are outdoors.** The weather, the wind and the whole landscape are there, with a rail you cannot walk through.
-- **Speed.** A room is made the first time you go in. The two nearest are kept; the rest are let go.
+- **Detail.** The furniture is levels 2 to 4 of the carriage. From the platform you see seats and lamps; close up, the stitching.
 
 ## What to study first
 
@@ -139,5 +136,5 @@ ones, not copies of them.
 
 ## When
 
-After the railway joins the towns ([RAILWAY.md](RAILWAY.md)): journeys are longer
-then, so there is time to explore. It does not depend on it, and can come sooner.
+A train's rooms are made with the train, so the Meadow Local (story 4) comes first, after stories 1 and 2. Story 7 needs the journal
+([VALLEY.md](VALLEY.md) story 8).
