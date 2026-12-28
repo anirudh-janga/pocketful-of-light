@@ -8,7 +8,7 @@ export const NEAR_MARKS = `
   diffuseColor.rgb+=vec3(.07,.075,.025)*gust(vW.xz)*gr*(1.-uSnow);
   vec4 map=texture2D(tMap,landUv(vW.xz));
   float e=(gn(vW.xz*3.)-.5)*.3;
-  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.6,.46,.29)*mix(.86,1.08,gn(vW.xz*7.)),smoothstep(.52,.36,
+  diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.6,.46,.29)*mix(.86,1.08,gn(vW.xz*7.)),smoothstep(.45,.37,
     map.r*8.+e));
   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.5,.45,.38)*mix(.8,1.12,mix(.5,smoothstep(.35,.65,gn(vW.xz*
     26.)),fine(vW.xz*26.))),smoothstep(1.0,.86,map.g*8.+e*.6));
@@ -20,6 +20,13 @@ export const NEAR_MARKS = `
     mix(.5,gn(X*4.6),fine(X*4.6))*.3)-.5)*.26*f2*fine(X*1.7)+(smoothstep(.35,.65,gn(X*.42)*.65+gn(X*
     1.1)*.35)-.5)*.3;
   diffuseColor.rgb*=1.+gr*pth*tf*mix(.3,1.,fd);
+  // close by the ground is seen between the blades: as thick as they are on the sod, and in their shade in the meadow
+  float close=gr*pth*(1.-smoothstep(2.,9.,DD))*smoothstep(.1,.5,map.a)*(1.-smoothstep(.1,.8,uSnow));
+  if(close>0.){
+    float so=sodAt(map,vW.xz);
+    float a=1.-smoothstep(0.,.09,tuft(vW.xz,SOD_TUFT).z), b=1.-smoothstep(0.,.16,tuft(vW.xz,MEADOW_TUFT).z);
+    float blades=(gn(vW.xz*vec2(120.,50.)+gn(vW.xz*9.)*5.)-.5)*fine(vW.xz*120.); // short blades, painted
+    diffuseColor.rgb*=mix(1.,mix(.72+.1*b,.74+.12*a,so)+blades*.3,close); }
   vec2 fc=floor(X*1.9),fp=fract(X*1.9)-.5-(vec2(gh(fc+3.),gh(fc+8.))-.5)*.5;
   float pn=gn(X*.11+20.),kind=floor(gn(X*.07+51.)*5.99);
   vec3 fl=kind<2.?vec3(.95,.93,.86):kind<3.?vec3(.95,.72,.1):kind<4.?vec3(.8,.09,.06):vec3(.16,.26,.8);

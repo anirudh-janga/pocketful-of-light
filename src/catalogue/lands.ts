@@ -82,6 +82,9 @@ export const LANDS: readonly Entry[] = [
   spot('meadow', 'Grass', -66, 8, 2.6, 0.7, 0.6, {
     from: [0.6, 0.16], acts: [['', 'Sway in the wind'], ['parts', 'Part as somebody walks']],
   }),
+  spot('sod', 'Sod beside a lane', -67.6, 9, 2.2, 0.3, 0.6, {
+    from: [0.6, 0.3], about: 'Short, soft and thick where people walk, and long in the meadow beyond.',
+  }),
   spot('lane', 'Lane through a meadow', -66.5, 2, 5, 0.6, 0.2),
   spot('shore', 'Lake shore', -35.5, 0, 9, 1, -1.1),
   spot('stream', 'Mountain stream', -98, -43, 9, 2, 0.4),
