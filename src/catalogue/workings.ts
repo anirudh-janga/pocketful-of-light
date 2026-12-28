@@ -62,13 +62,16 @@ export function workings(things: Registry): Entry[] {
         const row = rowOf(things.get('farmhouse'), 9, 3); // nine shapes: more than one frame takes in
         let asked = false;
         row.object.visible = false; // the curtain
+        const ready = async (): Promise<void> => {
+          await row.ready?.();
+          row.object.visible = true;
+        };
         const view: Made['view'] = (c) => {
           row.view?.(c);
-          if (asked) return;
+          if (!asked) void ready();
           asked = true;
-          void row.ready?.().then(() => { row.object.visible = true; });
         };
-        return { ...row, view, size: [9, 3, 9], middle: [4, 1, -12], told: [0, 0, 0] };
+        return { ...row, view, ready, size: [9, 3, 9], middle: [4, 1, -12], told: [0, 0, 0] };
       },
     },
     grain: {
