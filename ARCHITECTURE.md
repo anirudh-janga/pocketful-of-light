@@ -62,37 +62,46 @@ One map holds the whole island. It is made in layers, and each reads only the on
 ## 2. The state
 
 ```ts
-interface World {
+interface WorldState {                     // src/world/state.ts
+  time: number;                            // seconds since the world began: trains and wind go by it
   hour: number;
-  photographer: Photographer;             // where, looking which way, on foot, aboard or rowing
-  things: Map<ThingId, ThingState>;       // only for things near you that can change
+  season: Season;
+  flowing: boolean;                        // does the day go by, or is the light held?
+  you: Photographer;                       // where, looking which way, on foot or aboard
 }
 ```
+
+Things near you that can change have a state each, of their own kind. The world keeps those beside this one, and they are not saved.
 
 - **Worked out, not stored, where we can.** Trains keep a timetable, so the hour alone says where each one is. A windmill's sails, waves and wind are the same.
 - **Far away, nothing needs a state.** An animal gets one when you come near, from its seed and the hour. It is put away when you leave.
-- **Saved on your own computer:** where you are, the hour, settings, album and journal. The save has a version number, so an old one still opens after an update.
+- **Saved on your own computer:** where you are, the hour, the season and the album. The journal comes later. The save has a version number, so an old one still opens after an update.
 
 ## 3. A thing
 
-Every object, from a shell to a train, is described in the same way. Only `id` and `recipe` are always needed.
+Every object, from a lantern to a train, is described in the same way. This is the short form; all of it is in `src/core/thing.ts`.
 
 ```ts
-interface Thing<Look, State, Pose> {
+interface Thing<State> {
   id: string;                                              // 'fox', 'farmhouse'
-  size: Metres;                                            // from the real thing, with a source
-  looks: Look[];                                           // the choices: colour, age, which roof
+  name: string;
+  group: string;                                           // where it is in the catalogue: 'Animals'
+  size: { long?, wide?, high? };                           // metres, from the real thing, with a source
+  looks?: string[];                                        // the choices: colour, age, which roof
 
-  recipe(look: Look, seed: number, level: Level): Shape;   // makes it, as finely as asked
+  recipe(look, seed, level): Parts;                        // makes it, as finely as asked
 
-  acts?: Act[];                                            // what it can do, by name
-  start?(seed: number, hour: number): State;
-  step?(state: State, senses: Senses, dt: number): State;  // what it does next
-  pose?(state: State): Pose;                               // how it holds itself
+  acts?: [id, name][];                                     // what it can do, by name
+  start?(seed, at, index): State;
+  step?(state, senses, dt): State;                         // what it does next
+  where?(state, senses): Mat4;                             // where it has got to
+  pose?(state, senses): Pose;                              // how it holds itself
+
+  joins?: Hooks;                                           // where it belongs in the world
 }
 ```
 
-- `recipe`, `step` and `pose` are **pure functions**: what goes in decides what comes out. They know nothing about the screen, the clock on the wall or each other.
+- `recipe`, `step`, `where` and `pose` are **pure functions**: what goes in decides what comes out. They know nothing about the screen, the clock on the wall or each other.
 - `senses` is all it can notice: the ground, the hour, the wind, a train or you nearby.
 - Abilities are **shared functions**, not parent classes. A duck is made with `walk`, `swim` and `fly`; a fox with `walk`.
 - Simple things stay simple. A well has a recipe and nothing else.
@@ -105,7 +114,7 @@ The world is built in steps. A thing asks, in `joins`, to be told about the ones
 
 ```ts
 export const lamp: Thing = {
-  id: 'lamp', name: 'Lane lantern', group: 'Yards and lanes', size: { high: 3.3 },
+  id: 'lamp', name: 'Lane lantern', group: 'Round the houses', size: { high: 3.3 },
   recipe: (look, seed, level) => ({ … }),
   joins: { town(site) { for (const spot of …) site.put(spot); } },
 };
@@ -157,14 +166,14 @@ How detail is blended:
 | **Game Loop** and **Update Method** | The beat of the game: each thing moves on a little every frame | One frame, above |
 | **Spatial Partition** | Cut the world into squares, look only at the near ones | The loader; grass today |
 | **Level of Detail** | Finer when it looks larger | Sizer and blender |
-| **Producer–Consumer** | One side asks for work, another does it in its own time | Sizer asks, workshop makes, in a second thread |
+| **Producer–Consumer** | One side asks for work, another does it in its own time | Sizer asks, makers build, in up to three threads |
 | **Cache** and **Flyweight** | Keep what was made; let many share one | The store; blades of grass, leaves, flowers |
 | **Object Pool** | Use old pieces again rather than make new ones | Squares of grass, puffs of steam |
 | **Command** | A key, a button and a touch all become the same action | Actions |
 | **Observer** | Something happens, and those who care are told | Sound, journal, buttons |
 | **Memento** | Save just enough to come back | Saved state |
 | **Adapter** | A thin layer between our world and somebody else's | Between our shapes and Three.js |
-| **Dependency Injection** | A part is handed what it needs; it does not go and fetch it | `senses`; the way places are given the engine today |
+| **Dependency Injection** | A part is handed what it needs; it does not go and fetch it | `senses`; the `Site` a thing is given; the map handed to the world |
 
 ### How they connect
 
@@ -186,7 +195,7 @@ The catalogue uses the same steps from 3 on. It has no map: it asks for the fox 
 | Pattern | Why not |
 |---|---|
 | **Deep inheritance** | A duck walks, swims and flies. No family tree fits |
-| **Singleton**, one shared thing that everybody reaches for | It is why only one place can exist at a time today |
+| **Singleton**, one shared thing that everybody reaches for | In the first game it was why only one place could exist at a time |
 | **Entity Component System** | Made for thousands of thinking things. We have dozens near you, and grass lives on the graphics chip |
 | A pattern for its own sake | Use one when it makes the code easier to read or change |
 
@@ -209,7 +218,7 @@ The catalogue uses the same steps from 3 on. It has no map: it asks for the fox 
 | A physics engine | No | Walking, boats and trains need only simple rules |
 | WebGPU | Later | Our grass, water and outlines would have to be written again |
 
-Only the outside layer may import Three.js. Shapes from recipes are plain lists of numbers, so they can be made in a second thread and tested
+Only the outside layer may import Three.js. Shapes from recipes are plain lists of numbers, so they can be made in the background and tested
 without a browser, and so that a move to something else would touch one layer.
 
 ## Folders
@@ -224,7 +233,7 @@ src/world/      the world being built and lived in; the state; the timetable; wh
 src/detail/     sizer, store, and the makers that work in the background
 src/style/      the art style by itself: light, sky, pencil, surfaces, grass, water. Needs only Three.js and lib
 src/draw/       draws our world in that style: crowd, land, water, and how much this machine can draw
-src/player/     hands, walking, camera, pictures, album
+src/player/     hands, looking with the mouse, walking, camera, pictures, album
 src/sound/      what you hear
 src/page/       the sheets that open over the world
 src/catalogue/  every thing, one at a time, and the oddities
@@ -246,6 +255,8 @@ maps/           the places of the first game, kept as numbers
 | Detail | Four levels, blended, for every new thing |
 | Layers | Mountains, water, railway and lanes are made by the map; homes, plants and animals by things, through the lifecycle |
 | Actions | Walk, look, zoom, ride, take a picture |
+| Art style | By itself in `src/style/`, guarded by rules and by pictures. See its [README](src/style/README.md) |
+| Not built yet | Loading things by squares, the journal, boats, and letting go of shapes you have left behind |
 
 ## Getting there
 

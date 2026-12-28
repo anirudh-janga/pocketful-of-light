@@ -88,6 +88,9 @@ These come from the owner's own words. Do not undo one without asking.
 | Objects are built and tested alone, and we control which are let in to the world | The gate and the lifecycle |
 | The catalogue is hidden from players. Its link is in the README | It is for reviewing and developing |
 | Oddities are written down in the code, and each can be watched alone | So that they do not come back |
+| The catalogue is one list. Each thing is there once, and says how far it has come | No sorting by which game it came from |
+| The art style is kept apart from the game, and guarded by tests | So other projects can use it, and it does not drift |
+| The mouse looks round without a button being held | The owner asked for it. Dragging still works |
 | The old pixel game is gone | Only in the git history now |
 
 ## How a story is finished

@@ -12,12 +12,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/asrijanga/train-game.git"
+    "url": "git+https://github.com/anirudh-janga/train-game.git"
   },
   "bugs": {
-    "url": "https://github.com/asrijanga/train-game/issues"
+    "url": "https://github.com/anirudh-janga/train-game/issues"
   },
-  "homepage": "https://github.com/asrijanga/train-game#readme",
+  "homepage": "https://github.com/anirudh-janga/train-game#readme",
   "devDependencies": {
     "@types/node": "^26.6.12",
     "@types/three": "^0.188.0",
