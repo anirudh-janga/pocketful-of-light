@@ -56,13 +56,13 @@ Adding [`?gate`](https://anirudh-janga.github.io/train-game/?gate) to the addres
 ```
 npm install
 npm run dev        # the game, on a local server
-npm test           # types, and every rule that needs no browser, in seconds
+npm test           # types, and every rule that needs no browser, in half a minute
 npm run build      # static site in dist/
-npm run check      # after a build: plays the game and opens the whole catalogue in a real browser (needs Playwright)
+npm run check      # after a build: plays the game, opens the whole catalogue and checks the art style in a real browser (needs Playwright)
 ```
 It is written in TypeScript with Three.js, and needs Node 22.6 or newer. Start with [AGENTS.md](AGENTS.md), which explains how
 to work on it, [ARCHITECTURE.md](ARCHITECTURE.md), which explains how it is put together, and [plans/](plans/README.md), which says what is finished and
-what comes next. [references/](references/README.md) holds the photographs we draw
+what comes next. [src/style/](src/style/README.md) is the art style by itself, for use in other projects too. [references/](references/README.md) holds the photographs we draw
 from, each with its own licence and credit.
 
 Pushes to `main` deploy to GitHub Pages through `.github/workflows/deploy.yml`.

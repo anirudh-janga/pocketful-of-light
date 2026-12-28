@@ -136,7 +136,7 @@ second and must keep working. See [plans/DESKTOP.md](plans/DESKTOP.md).
 
 TypeScript, checked strictly. `legacy/` is the exception: it is packed tight and in JavaScript. Do not copy its style, and do not tidy it.
 
-- One statement to a line, and lines under about 110 characters,.
+- One statement to a line, and lines under about 110 characters. The check fails at 160.
 - Use words for names, except for x, y, z and simple loop counters.
 - Do not reformat a file in the same pull request as a change to what it does.
 - Edit files directly or with Node. No Python in the project.
