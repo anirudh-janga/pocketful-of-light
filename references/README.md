@@ -106,6 +106,11 @@ These pictures were made smaller, and cropped where it says so; nothing else was
 | [buttercup-2.jpg](plants/buttercup-2.jpg) | Buttercups in tall grass: small flowers at the top of thin branching stems, all near one height | Katerina Grishina | CC0 | [page](https://www.inaturalist.org/observations/261093050) |
 | [campion-1.jpg](plants/campion-1.jpg) | Pink campion: five petals, each split deeply in two, so that it seems to have ten. *Silene × hampeana* | Steve Milsom | CC0 | [page](https://www.inaturalist.org/observations/80776433) |
 | [campion-2.jpg](plants/campion-2.jpg) | Red campion: a dark swollen cup behind the petals, leaves in pairs, several flowers together | eth | CC0 | [page](https://www.inaturalist.org/observations/253326917) |
+| [grass-1.jpg](plants/grass-1.jpg) | Wide Alpine hay meadow: tall dark-green unmown clumps with deep shade between tufts, a bright mown strip, and warm straw seed heads beyond | Robert J Heath | CC BY 2.0 | [page](https://commons.wikimedia.org/wiki/File:Alpine_Meadow_-_Flickr_-_Robert_J_Heath.jpg) |
+| [grass-2.jpg](plants/grass-2.jpg) | Cock's-foot clump in direct sun: broad V-folded blades with one half bright and one shaded, pale central keel, overlapping basal sheaths, intact arches beside a kinked blade. *Dactylis glomerata* | Terri Koontz | CC0 | [page](https://www.inaturalist.org/observations/158328981) |
+| [grass-3.jpg](plants/grass-3.jpg) | Backlit grass blades up close: translucent yellow-green glow, fine parallel veins, prominent keel projecting off-centre at oblique angles, crisp cast shadows, thin edge-on rims | Peter Balcerzak | CC BY-SA 3.0 | [page](https://commons.wikimedia.org/wiki/File:Backlit_Grass_(180762853).jpeg) |
+| [grass-4.jpg](plants/grass-4.jpg) | Alpine meadow-grass sheath and collar: tight tubular sheath clasping the stem, white membranous ligule, tightly folded boat-shaped blade with parallel veins and reddish-purple drying tip. *Poa alpina* | asebian | CC0 | [page](https://www.inaturalist.org/observations/291599135) |
+| [grass-5.jpg](plants/grass-5.jpg) | Smooth meadow-grass tuft on Alpine gravel in overcast light: narrow blades emerging from one reddish-tan basal sheath crown, overlapping at the base, older outer blades with tan dried tips beside fresh green inner ones. *Poa pratensis* | Jonathan Hughes | CC0 | [page](https://www.inaturalist.org/observations/225723253) |
 
 ## Buildings
 
@@ -221,4 +226,6 @@ do not allow changed copies, so they cannot be stored here.
 - [Brighton first class carriage No. 7598](https://www.bluebell-railway.co.uk/bluebell/coach7598.html), Bluebell Railway
 - [*Mallard* in York](https://commons.wikimedia.org/wiki/File:Number_4468_Mallard_in_York.jpg), Wikimedia Commons, CC BY-SA 3.0. May be stored; Commons was refusing downloads that day
 - Places, buildings and measurements: the links are beside each figure in `test/standards.ts` and `test/standards-old.mjs`
+- Patch of grass study, three-blade trace, motion frames, and handoff for POL-9: [plants/grass-study.md](plants/grass-study.md)
+- Wind-canopy mechanics (linked only, all rights reserved): E. de Langre (2008), *Effects of Wind on Plants*, [Annual Review of Fluid Mechanics 40:141–168](https://doi.org/10.1146/annurev.fluid.40.111406.102135); C. Py, E. de Langre & B. Moulia (2006), *A frequency lock-in mechanism in the interaction between wind and crop canopies*, [Journal of Fluid Mechanics 568:425–449](https://doi.org/10.1017/S0022112006002667)
 
