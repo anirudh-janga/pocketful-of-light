@@ -28,7 +28,7 @@ export const fresh = (x: number, z: number, turn: number): WorldState => ({
 
 const VERSION = 1;
 interface Keeper { getItem(key: string): string | null; setItem(key: string, value: string): void }
-const KEY = 'inkwell-world';
+const KEY = 'inkwell-world'; // from the game's earlier name. A new one would lose where everybody was
 
 export function save(state: WorldState, keeper: Keeper): boolean {
   try {

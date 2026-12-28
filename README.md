@@ -1,4 +1,4 @@
-# Inkwell Railways
+# Pocketful of Light
 
 > [!IMPORTANT]
 > **🚧 A work in progress.** The island is still being built and drawn, and keeps getting better.
@@ -12,7 +12,7 @@ It is hand-drawn and cozy. There are no people, no money, no timers and no way t
 It runs in a web browser, with nothing to install. Desktop comes first; it also
 works on tablets and phones by touch.
 
-### ▶ [Play Inkwell Railways](https://anirudh-janga.github.io/train-game/)
+### ▶ [Play Pocketful of Light](https://anirudh-janga.github.io/pocketful-of-light/)
 
 On an iPad, *Share → Add to Home Screen* runs it full-screen.
 
@@ -43,14 +43,14 @@ The seven places of the first game (Edelbrook, Port Marigold, Windmere, Coppermi
 [kept as maps](maps/README.md) and will return as parts of one island you can walk right across. See [the plans](plans/README.md).
 
 ## The catalogue, for whoever works on the game
-**<https://anirudh-janga.github.io/train-game/catalogue.html>**
+**<https://anirudh-janga.github.io/pocketful-of-light/catalogue.html>**
 
 Everything in the game, one thing at a time: objects, animals, pieces of land, light, sky and seasons. Each says whether it is in the
 world, ready to be let in, or still a sketch.
 Turn it, come closer, change the hour and the season, ask it to do each thing it can, and hold its detail at any level.
 Under "Oddities" are the things that have looked wrong, and what stops them. Players are not shown the way there.
 
-Adding [`?gate`](https://anirudh-janga.github.io/train-game/?gate) to the address of the game brings up a list of what is let in to the world.
+Adding [`?gate`](https://anirudh-janga.github.io/pocketful-of-light/?gate) to the address of the game brings up a list of what is let in to the world.
 
 ## Development
 ```

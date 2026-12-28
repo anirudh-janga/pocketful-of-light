@@ -1,7 +1,7 @@
 # The catalogue: everything we draw, one thing at a time
 
 *Built. It is for us, not for players: the game shows no way to it. All plans: [README.md](README.md). See it at
-[the catalogue page](https://anirudh-janga.github.io/train-game/catalogue.html), or `/catalogue.html` while running the game yourself.*
+[the catalogue page](https://anirudh-janga.github.io/pocketful-of-light/catalogue.html), or `/catalogue.html` while running the game yourself.*
 
 The page shows each thing on its own, under the game's own light, pencil lines and wind, and moving as
 it does in the game. It is where the owner looks closely and says what to improve, and where new things are

@@ -3,7 +3,7 @@
 A hand-drawn 1970s Alpine animation: clear colour, fine pencil outlines, warm light and blue
 shade, and grass you can lie down in. This folder holds all of it and nothing of the game.
 
-See it at [style.html](https://anirudh-janga.github.io/train-game/style.html).
+See it at [style.html](https://anirudh-janga.github.io/pocketful-of-light/style.html).
 
 ## Use it in another project
 
