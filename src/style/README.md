@@ -35,7 +35,7 @@ One unit is about 3 metres, and marks such as bricks are sized for that.
 
 | You want | Use |
 |---|---|
-| Any solid shape, made of something | `dressed(shape, { color, kind })`. Kinds: plain, stone, boards, plaster, shingle, glass, metal, lamp, fur, stem, rock |
+| Any solid shape, made of something | `dressed(shape, { color, kind })`. Kinds: plain, stone, boards, plaster, shingle, glass, metal, lamp, fur, stem, rock. `pied` is fur with patches: its `mark` says how far inside one a spot is |
 | Leaves, needles, hanging strands, blossom | `foliage(cards, color, picture, year)` |
 | Grass that moves in the wind and parts at your feet | `Meadow`, on a `Field` |
 | Ground, mountains, still and running water | `groundMaterial`, `mountainMaterial`, `lakeMaterial`, `streamMaterial` |

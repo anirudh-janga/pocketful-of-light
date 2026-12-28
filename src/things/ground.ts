@@ -54,10 +54,14 @@ export const boulder: Thing = {
 const STEM: Paint = { color: '#6f9a45', kind: 'stem' };
 interface Bloom { name: string; colors: readonly string[]; heart: string; petals: number; long: number; wide: number; cup: number; tall: number; many: number
   /** the first and the last season it flowers in: 0 spring, 1 summer, 2 autumn */
-  from: number; to: number }
+  from: number; to: number
+  /** petals like bowls of thin paper, that overlap round a dark ring; and what else stands among them */
+  paper?: { blotch: string; seed: string; buds: number; pods: number } }
 const BLOOMS: readonly Bloom[] = [
   { name: 'Ox-eye daisies', colors: ['#fbf7ea'], heart: '#e9b02f', petals: 13, long: 0.034, wide: 0.011, cup: 0.12, tall: 0.24, many: 7, from: 1, to: 1 },
-  { name: 'Poppies', colors: ['#d8392b', '#e04a34'], heart: '#2f2a2c', petals: 5, long: 0.04, wide: 0.034, cup: 0.65, tall: 0.23, many: 5, from: 1, to: 1 },
+  { name: 'Poppies', colors: ['#d4241c', '#de3323', '#c91d1a'], heart: '#241d22', petals: 4, long: 0.043, wide: 0.04, cup: 0.5, tall: 0.23,
+    many: 6, from: 1, to: 1,
+    paper: { blotch: '#2a1418', seed: '#9fae72', buds: 3, pods: 1 } },
   { name: 'Bellflowers', colors: ['#5d6fc4', '#7382d2'], heart: '#f1e8c4', petals: 6, long: 0.033, wide: 0.018, cup: 1.05, tall: 0.2, many: 8, from: 1, to: 1 },
   { name: 'Buttercups', colors: ['#f4c51f', '#f8d23c'], heart: '#d9a51a', petals: 5, long: 0.02, wide: 0.018, cup: 0.55, tall: 0.2, many: 10, from: 0, to: 1 },
   { name: 'Pink campion', colors: ['#e07aa0', '#ec94b2'], heart: '#fbe3e8', petals: 5, long: 0.024, wide: 0.02, cup: 0.25, tall: 0.24, many: 8,
@@ -74,7 +78,8 @@ function bloom(s: Shaper, b: Bloom, at: V3, k: number): void {
     s.level(2, () => {
       s.tube(at, top, 0.005, 0.0035, STEM, 4, false);
       const color = d.pick(b.colors);
-      s.frame(stand(...top, d.next() * TAU, 1, d.between(0.1, 0.5)), () => {
+      s.frame(stand(...top, d.next() * TAU, 1, d.between(0.1, b.paper ? 0.95 : 0.5)), () => {
+        if (b.paper) return void paper(s, b, b.paper, color, k);
         for (let p = 0; p < b.petals; p++) {
           s.frame(stand(0, 0, 0, (p / b.petals) * TAU, 1, -b.cup), () => petal(s, b, color));
         }
@@ -93,6 +98,64 @@ function bloom(s: Shaper, b: Bloom, at: V3, k: number): void {
         s.face([...leaf].reverse(), STEM);
       }
     });
+  });
+}
+/** A poppy, open: two petals within two others, crumpled, each with a dark blotch at its foot. */
+function paper(s: Shaper, b: Bloom, { blotch, seed }: NonNullable<Bloom['paper']>, color: string, k: number): void {
+  const d = s.dice(`paper${k}`);
+  const ROWS = [0, 0.34, 0.75, 1];
+  for (let p = 0; p < b.petals; p++) {
+    const inner = p % 2;
+    const [reach, cup, wave] = [b.long * d.between(0.92, 1.08) * (inner ? 0.94 : 1), b.cup + inner * 0.14 + d.between(-0.08, 0.08), d.next() * TAU];
+    const spot = (row: number, u: number): V3 => { // u goes from -1 to 1 across the petal
+      const v = ROWS[row];
+      const crumple = Math.sin(u * 5.2 + wave) * 0.1 * v * v;
+      const r = reach * v * (1 - 0.13 * u * u * v + crumple * 0.6);
+      const a = u * 1.02;
+      return [Math.sin(a) * r, reach * (cup * v ** 1.7 + crumple), Math.cos(a) * r];
+    };
+    s.frame(stand(0, 0, 0, (p / b.petals) * TAU, 1), () => {
+      for (let row = 0; row < 3; row++) {
+        for (let c = 0; c < 4; c++) {
+          const [u, w] = [c / 2 - 1, (c + 1) / 2 - 1];
+          const four = row ? [spot(row, u), spot(row + 1, u), spot(row + 1, w), spot(row, w)] : [spot(0, 0), spot(1, u), spot(1, w)];
+          const paint: Paint = { color: row === 0 && (c === 1 || c === 2) ? blotch : color, kind: 'stem' };
+          s.face(four, paint);
+          s.face([...four].reverse(), { color, kind: 'stem' }); // the blotch does not show from below
+        }
+      }
+    });
+  }
+  s.ball([0, 0.007, 0], [b.long * 0.13, b.long * 0.2, b.long * 0.13], { color: seed, kind: 'stem' }, 8, 4);
+  s.level(3, () => {
+    for (let q = 0; q < 14; q++) { // the ring of dark stamens
+      const [a, out] = [(q / 14) * TAU + d.between(-0.15, 0.15), b.long * d.between(0.24, 0.36)];
+      const tip: V3 = [Math.sin(a) * out, 0.011 + d.between(0, 0.004), Math.cos(a) * out];
+      s.tube([Math.sin(a) * out * 0.3, 0.006, Math.cos(a) * out * 0.3], tip, 0.0006, 0.0006, { color: b.heart, kind: 'stem' }, 3, false);
+      s.ball(tip, [0.0017, 0.0013, 0.0017], { color: b.heart, kind: 'stem' }, 5, 3);
+    }
+  });
+}
+/** What stands among the open poppies: buds hanging from a bent neck, and pods with a flat lid. */
+function among(s: Shaper, { seed, buds, pods }: NonNullable<Bloom['paper']>, tall: number): void {
+  s.level(2, () => {
+    const d = s.dice('buds');
+    for (let k = 0; k < buds + pods; k++) {
+      const [a, r, way] = [d.next() * TAU, Math.sqrt(d.next()) * 0.3, d.next() * TAU];
+      const [at, high]: [V3, number] = [[Math.cos(a) * r, 0, Math.sin(a) * r], tall * d.between(1, 1.45)];
+      const out = (o: number, y: number): V3 => [at[0] + Math.sin(way) * o, y, at[2] + Math.cos(way) * o];
+      s.growFrom(at, () => {
+        s.tube(at, out(0.02, high), 0.0045, 0.003, STEM, 4, false);
+        if (k < buds) {
+          s.tube(out(0.02, high), out(0.034, high + 0.006), 0.003, 0.003, STEM, 4, false);
+          s.tube(out(0.034, high + 0.006), out(0.042, high - 0.012), 0.003, 0.003, STEM, 4, false);
+          s.ball(out(0.044, high - 0.026), [0.0095, 0.018, 0.0095], { color: '#7f9a55', kind: 'stem' }, 7, 5);
+        } else {
+          s.ball(out(0.02, high + 0.01), [0.0105, 0.015, 0.0105], { color: seed, kind: 'stem' }, 8, 5);
+          s.tube(out(0.02, high + 0.022), out(0.02, high + 0.026), 0.0115, 0.0105, { color: '#7d7a4e', kind: 'stem' }, 8);
+        }
+      });
+    }
   });
 }
 function petal(s: Shaper, b: Bloom, color: string): void {
@@ -114,6 +177,7 @@ export const flowers: Thing = {
       const [a, r] = [d.next() * TAU, Math.sqrt(d.next()) * 0.32];
       bloom(s, b, [Math.cos(a) * r, 0, Math.sin(a) * r], k);
     }
+    if (b.paper) among(s, b.paper, b.tall);
     return { flowers: s.done() };
   },
   joins: {

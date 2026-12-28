@@ -64,6 +64,13 @@ export const ODDITIES: readonly Oddity[] = [
     where: ['src/things/trees.ts', 'src/style/surfaces.ts'], check: 'test/year.ts',
   },
   {
+    id: 'patches', name: 'Square patches on the cows', mended: true,
+    seen: 'A red and white cow wears a brown rectangle, as if a cloth were laid on its back.',
+    why: 'A shape is made of flat pieces, and each piece had one colour. The edges of the pieces showed.',
+    cure: 'Each corner of a "pied" shape knows how far inside a patch it is. The edge is found between them for every dot, and made to wander.',
+    where: ['src/things/cow.ts', 'src/style/paint.ts', 'src/style/surfaces.ts'], check: null,
+  },
+  {
     id: 'sundial', name: 'Shadows stutter as the sun moves', mended: true,
     seen: 'You stand still, and the edge of a shadow on the grass jumps about instead of gliding.',
     why: 'The picture of the shadows is made of dots, laid out from the middle of the valley. As the sun moved they turned about that far spot, and '

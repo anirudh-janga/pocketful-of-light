@@ -7,9 +7,20 @@ export const KIND = {
   plain: 0, stone: 1, boards: 2, plaster: 3, shingle: 4, glass: 5, metal: 6, lamp: 7, fur: 8, stem: 9, rock: 10,
   /** what fills a crown behind its leaves. It goes with them, and shrinks into its middle */
   leafy: 11,
+  /** fur with markings: a pale coat, and patches of the paint's own colour where its `mark` says */
+  pied: 12,
 } as const;
 export type Kind = keyof typeof KIND;
-export interface Paint { color: string; kind?: Kind }
+export interface Paint {
+  color: string;
+  kind?: Kind;
+  /** For pied fur: how far inside a patch a spot is, from -1 well outside to 1 well inside. */
+  mark?: (at: V3) => number;
+}
+/** What a surface is made of and how marked it is, as one number: the kind, and up to 0.45 either way. */
+export function kindAt({ kind = 'plain', mark }: Paint, at: V3): number {
+  return KIND[kind] + (mark ? Math.max(-1, Math.min(1, mark(at))) * 0.45 : 0);
+}
 
 /** The drawn sheet of leaves: four pictures side by side, each this many dots across, over a white strip
  * with one single leaf at its end. */

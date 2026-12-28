@@ -52,6 +52,7 @@ export function workings(things: Registry): Entry[] {
       looks: ['Mountain maple', 'Birch', 'Larch'], from: [0.6, 0.1],
       make: (k) => ({ ...shown((['maple', 'birch', 'larch'] as const)[k]), light: (t) => ({ season: 1 + (thereAndBack(t, 18) - 1) * (2 / 3) }) }),
     },
+    patches: { looks: ['One cow', 'Another'], from: [1.4, 0.15], make: (k) => showThing(things.get('cow'), 1, 7 + k) },
     sundial: {
       from: [0, 0.9], ground: false,
       make: () => ({ object: whites(), size: [3, 1.4, 3], told: [0, 0, 0], light: (t) => ({ hour: 14 + ((t / 30) % 3) }) }),
