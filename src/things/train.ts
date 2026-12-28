@@ -48,7 +48,7 @@ const R = 0.15;
 const CRANK = 0.07;
 
 export const engine: Thing<Rolling> = {
-  id: 'engine', name: 'Green tank engine', group: 'Trains', size: { long: 8.7, wide: 2.5, high: 3.5 },
+  id: 'engine', name: 'Green tank engine', group: 'Trains', place: 'Firnmere railway', size: { long: 8.7, wide: 2.5, high: 3.5 },
   acts: [['', 'Run'], ['station', 'Stand at the station']],
   recipe(_look, seed, level) {
     const rods = new Shaper(seed, level);
@@ -187,7 +187,7 @@ const PAINTS = [
 ] as const;
 
 export const coach: Thing<Rolling> = {
-  id: 'coach', name: 'Balcony carriage', group: 'Trains', looks: PAINTS.map((p) => p.name),
+  id: 'coach', name: 'Balcony carriage', group: 'Trains', place: 'Firnmere railway', looks: PAINTS.map((p) => p.name),
   room: [[-0.4, 0.31, -1.57], [0.4, 1.05, 1.57]], size: { long: 12, wide: 2.6, high: 3.5 },
   acts: [['', 'Run'], ['station', 'Stand at the station']],
   recipe(look, seed, level) {

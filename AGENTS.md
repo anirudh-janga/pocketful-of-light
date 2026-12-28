@@ -85,7 +85,7 @@ src/style/README.md           the art style, and how to use it elsewhere
 - Whatever can be seen can be looked at alone. That goes for the engine too: a new effect, blend or trick gets an entry in the catalogue.
 - **See something odd? Write it in `oddities.ts` first:** what is seen, why, what stops it, where. Give it an entry in `workings.ts` that shows it, then mend it.
 - The catalogue is for us. Players are not shown a way to it; the link is in the README.
-- `legacy/` is only to be looked at. Never import it outside `src/catalogue/old.ts`. When something there has been drawn again, delete the old drawing.
+- `legacy/` is only to be looked at. Never import it outside `src/catalogue/sketches.ts`. The catalogue calls its drawings sketches. When one has been drawn again, name the two in `DONE` there, so that it is listed once; delete the sketch when the owner likes the new one better.
 
 ### One job each
 

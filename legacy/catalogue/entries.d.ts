@@ -1,5 +1,5 @@
 import type { Object3D, PerspectiveCamera, Vector3 } from 'three';
-// What the drawings of the first game look like from TypeScript.
+// What the sketches look like from TypeScript.
 export type Act = readonly [id: string, name: string];
 export interface OldMade {
   object: Object3D;

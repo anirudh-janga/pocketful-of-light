@@ -136,7 +136,7 @@ function grove(kind: string, tries: number, room: number, suits: Suits) {
 const wood = (x: number, z: number): number => smooth(0.46, 0.6, hills(x / 30 + 60, z / 30, 3));
 
 export const spruce: Thing = {
-  id: 'spruce', name: 'Spruce', group: 'Trees', variants: 3, solid: 0.2, size: { high: 15, wide: 7.5 },
+  id: 'spruce', name: 'Spruce', group: 'Trees and bushes', variants: 3, solid: 0.2, size: { high: 15, wide: 7.5 },
   recipe: conifer('spruce'),
   joins: {
     plants: grove('spruce', 15000, 0.75, (_s, x, z, y, slope) =>
@@ -144,17 +144,17 @@ export const spruce: Thing = {
   },
 };
 export const larch: Thing = {
-  id: 'larch', name: 'Larch', group: 'Trees', variants: 3, solid: 0.2, size: { high: 15, wide: 6.5 },
+  id: 'larch', name: 'Larch', group: 'Trees and bushes', variants: 3, solid: 0.2, size: { high: 15, wide: 6.5 },
   recipe: conifer('larch'),
   joins: { plants: grove('larch', 5000, 0.8, (_s, _x, _z, y, slope) => (slope > 0.9 ? 0 : smooth(4, 12, y) * smooth(46, 34, y) * 0.3)) },
 };
 export const birch: Thing = {
-  id: 'birch', name: 'Birch', group: 'Trees', variants: 3, solid: 0.2, size: { high: 13, wide: 7.5 },
+  id: 'birch', name: 'Birch', group: 'Trees and bushes', variants: 3, solid: 0.2, size: { high: 13, wide: 7.5 },
   recipe: broadleaf('birch'),
   joins: { plants: grove('birch', 3400, 0.9, (_s, x, z, y, slope) => (slope > 0.6 ? 0 : (0.05 + wood(x + 90, z) * 0.24) * smooth(12, 6, y))) },
 };
 export const maple: Thing = {
-  id: 'maple', name: 'Mountain maple', group: 'Trees', variants: 3, solid: 0.3, size: { high: 12, wide: 11 },
+  id: 'maple', name: 'Mountain maple', group: 'Trees and bushes', variants: 3, solid: 0.3, size: { high: 12, wide: 11 },
   recipe: broadleaf('maple'),
   joins: { plants: grove('maple', 2600, 1.25, (_s, x, z, y, slope) => (slope > 0.45 ? 0 : (0.045 + wood(x, z + 120) * 0.13) * smooth(10, 5, y))) },
 };

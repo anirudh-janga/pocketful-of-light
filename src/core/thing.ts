@@ -39,6 +39,8 @@ export interface Thing<State = unknown> {
   id: string;
   name: string;
   group: string;
+  /** the place or the railway it belongs to, if it is found only there */
+  place?: string;
   /** in metres, from the real thing, with the source in test/standards.ts */
   size: { long?: number; wide?: number; high?: number };
   looks?: readonly string[];

@@ -25,7 +25,7 @@ that lasts until the page is closed. To let one in for good, change its word in 
 ## Not in it, on purpose
 
 Boats, the other four trains and their rooms, the other places, the journal, the island map, fireflies and strings of lights.
-Their old drawings are in the catalogue under "First game", to be drawn again one at a time.
+They are in the catalogue as sketches, to be drawn in detail one at a time.
 
 ## What we know is still rough
 

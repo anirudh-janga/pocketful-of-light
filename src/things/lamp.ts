@@ -3,7 +3,7 @@ import { Shaper } from '../core/shape.ts';
 import type { Paint } from '../core/shape.ts';
 // A lantern on a post, beside the lanes.
 export const lamp: Thing = {
-  id: 'lamp', name: 'Lane lantern', group: 'Yards and lanes', size: { high: 3.3, wide: 0.6 },
+  id: 'lamp', name: 'Lane lantern', group: 'Round the houses', size: { high: 3.3, wide: 0.6 },
   recipe(_look, seed, level) {
     const s = new Shaper(seed, level);
     const iron: Paint = { color: '#3b4440', kind: 'metal' };

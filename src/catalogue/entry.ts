@@ -42,6 +42,8 @@ export interface Entry {
   name: string;
   group: string;
   shelf?: string;
+  /** how far it has come, for anything that is to stand in the world */
+  stands?: 'world' | 'drawing' | 'sketch';
   looks?: readonly string[];
   acts?: readonly Act[];
   /** the hour it is best seen at */

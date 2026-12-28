@@ -6,8 +6,8 @@
 improve it there. This game is all about small details, because we take pictures.
 
 This plan holds what we found on the first look through the catalogue. Nearly all of it is about
-drawings of the **first game**, which are not in the new one. They are not mended there: the list says what each has to get right
-when it is **drawn again** as a thing in `src/things/`. The owner's own remarks are added as they come.
+**sketches**: simpler drawings that are not in the game yet. They are not mended as they are. The list says what each has to get right
+when it is **drawn in detail** as a thing in `src/things/`. The owner's own remarks are added as they come.
 
 ## In the new game
 
@@ -20,32 +20,32 @@ when it is **drawn again** as a thing in `src/things/`. The owner's own remarks 
 
 Cow, fox and duck are drawn again. Cow and fox walk with feet that stay where they are put, which `test/animals.ts` checks.
 
-## In the drawings of the first game
+## In the sketches
 
 Open the [catalogue](https://anirudh-janga.github.io/train-game/catalogue.html) and add the
 name in the third column to the address, after `#`.
 
 | Thing | What is wrong | Look at | Story |
 |---|---|---|---|
-| Fox, hedgehog, hen's chicks | They glide. The legs are part of the body and never move | `old-animal-fox/0/walk` | 1 |
-| Rabbit, squirrel | They jump in one stiff piece; the back legs do not push | `old-animal-rabbit/0/hop` | 1 |
-| Cow, sheep, goat, deer and all that graze | They never take a step. Each stands on one spot for ever, turning a little without lifting a foot | `old-animal-cow` | 1 |
-| Butterfly | Flat wings of one colour, no markings, no feelers | `old-butterfly` | 2 |
-| Bee | Two balls and a wing | `old-bees` | 2 |
-| Eagle | Wings are flat leaves with no feathers, and the tail is an oval | `old-animal-eagle` | 2 |
-| Shell | A smooth oval, like a pebble | `old-piece-saltwhistle-shell` | 3 |
-| Driftwood | A clean, straight pole | `old-piece-saltwhistle-driftwood` | 3 |
-| Starfish | Five smooth ovals | `old-piece-saltwhistle-starfish` | 3 |
-| Beehives | Four flat rings, like a cake. No way in for the bees | `old-beehives` | 4 |
-| Well | A ring of upright rocks with gaps between. No bucket, rope, handle or water | `old-well` | 4 |
-| Washing | Five stiff cards that hang still in the wind | `old-washing` | 4 |
-| Woodpile | Logs with blank ends and no bark | `old-woodpile` | 4 |
-| Beavers' lodge | A smooth brown ball under the sticks | `old-piece-coppermill-lodge` | 4 |
-| Harbour wall and quay | Plain blocks with no stones, steps or weed; the rocks look stuck to the wall | `old-piece-marigold-mole` | 4 |
-| Paddle steamer | The round box over each paddle is there, but no wheel turns inside it, and the flag is stiff | `old-boat-steamer` | 5 |
-| Sailing boats | Sails and flags do not stir | `old-boat-sail` | 5 |
-| Drawbridge | It never opens | `old-piece-windmere-drawbridge` | 5 |
-| Platform and jetty by night | They turn almost black, though a lamp is lit just above | `old-platform`, `old-jetty` | 6 |
+| Hedgehog, hen's chicks | They glide. The legs are part of the body and never move | `animal-hedgehog/0/walk` | 1 |
+| Rabbit, squirrel | They jump in one stiff piece; the back legs do not push | `animal-rabbit/0/hop` | 1 |
+| Sheep, goat, deer and all that graze | They never take a step. Each stands on one spot for ever, turning a little without lifting a foot | `animal-sheep` | 1 |
+| Butterfly | Flat wings of one colour, no markings, no feelers | `butterfly` | 2 |
+| Bee | Two balls and a wing | `bees` | 2 |
+| Eagle | Wings are flat leaves with no feathers, and the tail is an oval | `animal-eagle` | 2 |
+| Shell | A smooth oval, like a pebble | `piece-saltwhistle-shell` | 3 |
+| Driftwood | A clean, straight pole | `piece-saltwhistle-driftwood` | 3 |
+| Starfish | Five smooth ovals | `piece-saltwhistle-starfish` | 3 |
+| Beehives | Four flat rings, like a cake. No way in for the bees | `beehives` | 4 |
+| Well | A ring of upright rocks with gaps between. No bucket, rope, handle or water | `well` | 4 |
+| Washing | Five stiff cards that hang still in the wind | `washing` | 4 |
+| Woodpile | Logs with blank ends and no bark | `woodpile` | 4 |
+| Beavers' lodge | A smooth brown ball under the sticks | `piece-coppermill-lodge` | 4 |
+| Harbour wall and quay | Plain blocks with no stones, steps or weed; the rocks look stuck to the wall | `piece-marigold-mole` | 4 |
+| Paddle steamer | The round box over each paddle is there, but no wheel turns inside it, and the flag is stiff | `boat-steamer` | 5 |
+| Sailing boats | Sails and flags do not stir | `boat-sail` | 5 |
+| Drawbridge | It never opens | `piece-windmere-drawbridge` | 5 |
+| Platform and jetty by night | They turn almost black, though a lamp is lit just above | `platforms`, `jetty` | 6 |
 
 **One correction.** We first said the steamer's paddle wheels do not turn. What looks
 like a wheel is painted on the box that covers it, and a box like that should stay

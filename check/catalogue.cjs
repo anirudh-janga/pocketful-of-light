@@ -6,6 +6,11 @@ play(4311 + part, 'catalogue.html?still', 'globalThis.catalogue', async (p, must
   await p.evaluate(tools);
   const ids = await p.evaluate(() => catalogue.ENTRIES.map((e) => e.id));
   must('everything is listed', ids.length > 200, `${ids.length}`);
+  const listed = require('node:fs').readFileSync(`${__dirname}/../plans/CATALOGUE.md`, 'utf8');
+  for (const id of await p.evaluate(() => catalogue.ENTRIES.filter((e) => e.stands).map((e) => e.id))) {
+    must(`${id} is in plans/CATALOGUE.md`, listed.includes(`\`${id}\``));
+  }
+  must('nothing is listed as belonging to an older game', !/first game/i.test(await p.evaluate(() => document.body.textContent)));
   for (const id of ids.filter((_, k) => k % parts === part - 1)) {
     const wrong = await p.evaluate(async (id) => {
       const { stage, choose, perform, now } = catalogue;
@@ -28,7 +33,7 @@ play(4311 + part, 'catalogue.html?still', 'globalThis.catalogue', async (p, must
         if (unlike(there, draw()) < 0.02) out.push('cannot be seen');
         object.visible = true;
       }
-      if (!id.startsWith('old-')) {
+      if (now.entry.stands !== 'sketch') {
         for (const [act] of now.entry.acts ?? []) {
           perform(act);
           for (let k = 0; k < 3; k++) stage.step(0.3);
@@ -47,9 +52,11 @@ play(4311 + part, 'catalogue.html?still', 'globalThis.catalogue', async (p, must
     }, id).catch((e) => [e.message.slice(0, 200)]);
     must(id, !wrong.length, wrong.join());
   }
-  must('an old link still works', await p.evaluate(async () => {
-    location.hash = '#animal-fox/0';
-    await new Promise((ok) => setTimeout(ok, 100));
-    return catalogue.now.entry.id === 'old-animal-fox';
-  }));
+  for (const [from, to] of [['old-animal-hen', 'animal-hen'], ['animal-hen', 'animal-hen'], ['old-animal-fox', 'fox'], ['old-platform', 'platforms']]) {
+    must(`the old link ${from} still works`, await p.evaluate(async ([a, b]) => {
+      location.hash = `#${a}/0`;
+      await new Promise((ok) => setTimeout(ok, 100));
+      return catalogue.now.entry.id === b;
+    }, [from, to]));
+  }
 });

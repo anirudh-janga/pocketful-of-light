@@ -56,7 +56,7 @@ The number of buildings is what each had in the first game.
 - **Saltwhistle:** hut on stilts, net shed, boat house, beach huts, bandstand, ice cream parlour.
 - **Lavender End:** vine-covered farm, hill village house, lavender still, bell chapel, dry-stone hut, dovecote, blue shop.
 
-Their first drawings are in the catalogue under "First game".
+Their sketches are in the catalogue, each under the name of its place.
 
 ### Highcrown
 

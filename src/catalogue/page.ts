@@ -2,13 +2,16 @@ import { SEASONS } from '../world/state.ts';
 import { ENTRIES, GROUPS } from './entries.ts';
 import type { Act, Entry } from './entry.ts';
 import { handle } from './hands.ts';
-import { lightOldLamps } from './old.ts';
+import { lightOldLamps, moved } from './sketches.ts';
 import { Stage } from './stage.ts';
 // The catalogue page: a list to choose from, and the buttons and keys that turn, move and
 // light whatever is chosen. The address keeps the choice: #fox/0/night/winter/watch
 const $ = <T extends HTMLElement>(id: string): T => document.querySelector<T>(`#${id}`)!;
 const HOURS = [['Morning', 6.6], ['Day', 11], ['Evening', 18.6], ['Night', 22]] as const;
 const DETAIL = ['By size', 'Roughest', 'Rough', 'Fine', 'Finest'] as const;
+const STANDS = {
+  world: 'In the open world.', drawing: 'Drawn in detail, and not let in to the world yet.', sketch: 'A sketch, waiting to be drawn in detail.',
+} as const;
 const low = (s: string): string => s.toLowerCase();
 
 const stage = new Stage($<HTMLCanvasElement>('view'));
@@ -41,7 +44,7 @@ function shelve(group: (typeof GROUPS)[number]): HTMLDetailsElement {
       box.append(Object.assign(document.createElement('h3'), { textContent: shelf ?? '' }));
     }
     const row = button(e.name, () => choose(e.id));
-    rows.set(e.id, { row, box, words: low(`${e.name} ${e.shelf ?? ''} ${group.name}`) });
+    rows.set(e.id, { row, box, words: low(`${e.name} ${e.shelf ?? ''} ${group.name} ${e.stands ?? ''}`) });
     box.append(row);
   }
   return box;
@@ -65,8 +68,7 @@ function search(): void {
 const acts = (): readonly Act[] => stage.made?.acts ?? now.entry.acts ?? [];
 
 function choose(id: string, look = 0, lamp: number | null = null, act?: string): void {
-  // links from before the rewrite still work
-  const entry = ENTRIES.find((e) => e.id === id) ?? ENTRIES.find((e) => e.id === `old-${id}`) ?? ENTRIES[0];
+  const entry = ENTRIES.find((e) => e.id === moved(id)) ?? ENTRIES[0];
   const looks = entry.looks ?? [];
   rows.get(now.entry.id)?.row.removeAttribute('aria-current');
   const wanted = entry.acts?.some(([a]) => a === act) ? act! : (entry.acts?.[0]?.[0] ?? '');
@@ -76,7 +78,7 @@ function choose(id: string, look = 0, lamp: number | null = null, act?: string):
   box.open = true;
   row.scrollIntoView({ block: 'nearest' });
   $('name').textContent = entry.name;
-  $('more').textContent = entry.about ?? '';
+  $('more').textContent = [entry.stands && STANDS[entry.stands], entry.about].filter(Boolean).join(' ');
   $('looks').replaceChildren(...(looks.length > 1 ? looks.map((name, k) => button(name, () => wear(k))) : []));
   document.body.classList.remove('listing');
   $('menu').setAttribute('aria-expanded', 'false');

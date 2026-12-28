@@ -96,7 +96,7 @@ function pieces(from: number, to: number): [number, number][] {
 }
 
 export const footbridge: Thing = {
-  id: 'footbridge', name: 'Wooden footbridge', group: 'Yards and lanes', looks: ['Long', 'Short'], size: { long: 21, wide: 3.6 },
+  id: 'footbridge', name: 'Wooden footbridge', group: 'Round the houses', looks: ['Long', 'Short'], size: { long: 21, wide: 3.6 },
   recipe(look, seed, level) {
     const s = new Shaper(seed, level);
     const wood: Paint = { color: '#93704e', kind: 'boards' };

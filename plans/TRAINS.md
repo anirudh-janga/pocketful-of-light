@@ -8,13 +8,13 @@ drawings are in the catalogue. In the new game only a small **green tank engine*
 Each is modelled on a real historic train, from photographs of it. In the game
 they keep their own names.
 
-| Train | Modelled on | Only this train has | First drawing |
+| Train | Modelled on | Only this train has | Sketch |
 |---|---|---|---|
-| **Lakeside Express** | *Princess Elizabeth*, LMS No. 6201, built at Crewe in 1933 | Crimson and gold, working valve gear, a dining car with table lamps, an observation car with a brass balcony | `old-train-express` |
-| **Meadow Local** | *Boxhill*, a Brighton "Terrier" tank engine by William Stroudley | A tiny engine in golden ochre and green, open balconies with flower boxes, a little van of milk churns | `old-train-local` |
-| **Mountain Goods** | *Inyo*, Virginia & Truckee No. 22, built by Baldwin in 1875 | Balloon chimney, cowcatcher, big oil headlamp, a swinging bell, and six different loads | `old-train-goods` |
-| **Tea Garden Railcar** | The Swiss *Red Arrow*, SBB No. 1001, built in 1935 | A rounded bonnet at each end, a silver roof, a folding pantograph, wipers, a little trailer of tea chests | `old-train-railcar` |
-| **Moonlight Sleeper** | *Mallard*, LNER No. 4468, with 1929 Wagons-Lits sleeping cars | A streamlined blue engine, bunks behind half-drawn curtains, brass crests, a small red tail sign | `old-train-sleeper` |
+| **Lakeside Express** | *Princess Elizabeth*, LMS No. 6201, built at Crewe in 1933 | Crimson and gold, working valve gear, a dining car with table lamps, an observation car with a brass balcony | `train-express` |
+| **Meadow Local** | *Boxhill*, a Brighton "Terrier" tank engine by William Stroudley | A tiny engine in golden ochre and green, open balconies with flower boxes, a little van of milk churns | `train-local` |
+| **Mountain Goods** | *Inyo*, Virginia & Truckee No. 22, built by Baldwin in 1875 | Balloon chimney, cowcatcher, big oil headlamp, a swinging bell, and six different loads | `train-goods` |
+| **Tea Garden Railcar** | The Swiss *Red Arrow*, SBB No. 1001, built in 1935 | A rounded bonnet at each end, a silver roof, a folding pantograph, wipers, a little trailer of tea chests | `train-railcar` |
+| **Moonlight Sleeper** | *Mallard*, LNER No. 4468, with 1929 Wagons-Lits sleeping cars | A streamlined blue engine, bunks behind half-drawn curtains, brass crests, a small red tail sign | `train-sleeper` |
 
 **True for all five**
 
