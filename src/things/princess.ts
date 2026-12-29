@@ -23,7 +23,6 @@ const WHEELS = [
 ] as const;
 const LONG = 7.6; // engine and tender, in units
 const FRONT = 2.7; // from the front buffers to the middle wheels
-const TENDER = 10.7; // metres from the middle wheels to the middle of the tender
 
 const turned = ([x, y]: P, a: number): P => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
 const plus = (a: P, b: P): P => [a[0] + b[0], a[1] + b[1]];
@@ -59,6 +58,20 @@ export function rods(turn: number): Record<string, readonly [P, number, number]>
 const set = ([x, y]: P, z: number, a: number): Mat4 =>
   [Math.cos(a), Math.sin(a), 0, 0, -Math.sin(a), Math.cos(a), 0, 0, 0, 0, 1, 0, x, y, z, 1];
 
+const under = (senses: Senses, x: number): Mat4 => onRails({ back: FRONT - x / 3 }, senses);
+/** Where a stiff body lies that rests on the rails at two spots, told in metres along it. */
+function rest(senses: Senses, front: number, rear: number): Mat4 {
+  const [a, b] = [under(senses, front), under(senses, rear)];
+  const [dx, dy, dz] = [a[12] - b[12], a[13] - b[13], a[14] - b[14]];
+  const k = -rear / (front - rear);
+  return stand(b[12] + dx * k, b[13] + dy * k, b[14] + dz * k, Math.atan2(dx, dz), 1, -Math.atan2(dy, Math.hypot(dx, dz)));
+}
+/** Where the rails are under one axle, as the body above it sees them: in metres, x forward. */
+function axle(senses: Senses, off: Mat4, x: number): Mat4 {
+  const m = times(off, under(senses, x));
+  return stand(m[14] * 3, m[13] * 3, -m[12] * 3, Math.atan2(m[8], m[10]));
+}
+
 export const princess: Thing<Rolling> = {
   id: 'princess', name: 'Princess Elizabeth (Blender test)', group: 'Trains', place: 'Firnmere railway', size: { long: 22.8, wide: 2.72, high: 4.04 },
   acts: [['', 'Run'], ['station', 'Stand at the station']],
@@ -72,17 +85,23 @@ export const princess: Thing<Rolling> = {
   start: () => ({ back: LONG / 2 }),
   where: onRails,
   pose(s, senses: Senses): Pose {
-    // engine and tender each follow the curve for themselves
     const home = back(onRails(s, senses));
-    const on = (behind: number, x: number): Mat4 => times(times(home, onRails({ back: behind }, senses)), stand(0, 0, x / 3));
-    const pose: Record<string, readonly Mat4[]> = { block: [stand(0, 0, 0)], body: [on(FRONT, 0)], tender: [on(FRONT + TENDER / 3, TENDER)] };
+    // each body is stiff, and rests on its first and last big wheels; the others find the rails for themselves
+    const engine = rest(senses, 2.44, -2.21);
+    const tender = rest(senses, -8.41, -12.98);
+    const pose: Record<string, readonly Mat4[]> = { block: [stand(0, 0, 0)], body: [times(home, engine)], tender: [times(home, tender)] };
+    const [offEngine, offTender] = [back(engine), back(tender)];
+    pose.bogie_frame = [times(axle(senses, offEngine, 5.33), stand(-5.33, 0, 0))];
     const { gone } = senses.rail(s.back);
     const roll = (gone * 3) / DRIVING;
     for (const [side, m] of [['r', 1], ['l', -1]] as const) {
       const quarter = m < 0 ? -Math.PI / 2 : 0; // the cranks are a quarter turn apart, so that she can always start
       for (const [name, r, z, spots] of WHEELS) {
         const a = -((gone * 3) / r + (r === DRIVING ? quarter : 0));
-        spots.forEach((x, k) => { pose[`${name}_${side}${k + 1}`] = [set([x, r], z * m, a)]; });
+        spots.forEach((x, k) => {
+          const under = r === DRIVING ? stand(x, 0, 0) : axle(senses, x < -7 ? offTender : offEngine, x);
+          pose[`${name}_${side}${k + 1}`] = [times(under, set([0, r], z * m, a))];
+        });
       }
       for (const [name, [at, a, z]] of Object.entries(rods(roll + quarter))) pose[`${name}_${side}`] = [set(at, z * m, a)];
     }

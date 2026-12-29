@@ -4,7 +4,7 @@ import type { Paint } from '../core/shape.ts';
 import { stand } from '../lib/matrix.ts';
 import { along } from '../map/railway.ts';
 // Two units of track. The line is laid from these, end to end, bending a little at each join.
-export const GAUGE = 1.435 / 3; // widened for the test engine, which is standard gauge; it was 1 metre
+export const GAUGE = 1.435 / 3 + 0.024; // from the middle of one rail to the other: 1.435 m between them, for the test engine. It was 1 metre
 export const PIECE = 2;
 const SLEEPERS = 10; // one every 60 cm
 export const RAIL_TOP = 0.0; // everything on the line is measured from here
