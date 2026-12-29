@@ -7,7 +7,6 @@ export interface Finish { w: number; h: number; lamp: number }
 type Pass = 'shade' | 'even' | 'base' | 'pencil' | 'copy';
 
 export class Painter {
-  /** the last picture made, for reading back */
   /** soft shade in corners; the first thing to go on a slow machine */
   shade = true;
   /** true for things smaller than a table */
