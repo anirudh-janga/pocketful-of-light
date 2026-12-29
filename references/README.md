@@ -116,6 +116,8 @@ These pictures were made smaller, and cropped, marked or set side by side where 
 | [meadow-3.jpg](plants/meadow-3.jpg) | Close unmown Swiss hay meadow (*Jurawiese*): multi-tiered canopy of purple meadow sage, nodding grass seed heads, dandelion seed puffs, buttercups, lower red clover and deep shaded inter-tussock cavities | Daniel Ballmer | CC BY-SA 4.0 | [page](https://commons.wikimedia.org/wiki/File:Jurawiese_Daniel_Ballmer.jpg) |
 | [meadow-4.jpg](plants/meadow-4.jpg) | Shaded damp stream-margin meadow (*Feuchtwiese an der Nieste*): glossy kidney-shaped marsh marigold leaves and yellow flowers (*Caltha palustris*), tall coarse sedges, dark wet earth and dead-stem litter openings beside a brook | Jjkorff | CC BY-SA 4.0 | [page](https://commons.wikimedia.org/wiki/File:Feuchtwiese_an_der_Nieste.jpg) |
 | [meadow-5.jpg](plants/meadow-5.jpg) | Top-down short grazed/mown turf (*Wiese*): dense low common daisies (*Bellis perennis*) and dandelions across compact dark-green grass rosettes with a bare dark-soil opening at bottom-left | Bianca Urbicht | CC0 | [page](https://commons.wikimedia.org/wiki/File:0009_Wiese_CC0_1.0.jpg) |
+| [lane-1.jpg](plants/lane-1.jpg) | Fort Widley approach, pale gravel bending past a raised lip into shadow | Basher Eyre | CC BY-SA 2.0 | [page](https://commons.wikimedia.org/wiki/File:Well_worn_path_approaching_Fort_Widley_on_Portsdown_Hill_-_geograph.org.uk_-_1018728.jpg) |
+| [lane-2.jpg](plants/lane-2.jpg) | Esclusham Mountain, short left shoulder and long leaves crossing the stony tread from the right | John Haynes | CC BY-SA 2.0 | [page](https://commons.wikimedia.org/wiki/File:Well_worn_path_into_Esclusham_Mountain_-_geograph.org.uk_-_209468.jpg) |
 | [valley-1.jpg](plants/valley-1.jpg) | Alpine turf looking uphill: an even green skin with stems hidden, and a patch of bare orange soil under a ragged turf lip | Bouke ten Cate | CC BY 4.0 | [page](https://commons.wikimedia.org/wiki/File:Tymfristos_grassland.jpg) |
 | [valley-1-marked.jpg](plants/valley-1-marked.jpg) | The same, with our marks: soil, broken edge, turf | Bouke ten Cate | CC BY 4.0 | [page](https://commons.wikimedia.org/wiki/File:Tymfristos_grassland.jpg) |
 | [valley-2.jpg](plants/valley-2.jpg) | The same mountain looking across the slope: long blades crossing, a tuft like a cushion at the left, green dark between tufts, thrift in flower | Bouke ten Cate | CC BY 4.0 | [page](https://commons.wikimedia.org/wiki/File:Tymfristos_flower-rich_grassland.jpg) |
@@ -130,6 +132,10 @@ These pictures were made smaller, and cropped, marked or set side by side where 
 | [valley-7-marked.jpg](plants/valley-7-marked.jpg) | The same, with our marks: flat, edge, untouched | Michael Coghlan | CC BY-SA 2.0 | [page](https://www.flickr.com/photos/mikecogh/50321535436/) |
 | [valley-8.jpg](plants/valley-8.jpg) | A walked line through long grass: from far off only a narrow change of tone | N Chadwick | CC BY-SA 2.0 | [page](https://commons.wikimedia.org/wiki/File:Path_through_long_grass_-_geograph.org.uk_-_7437725.jpg) |
 | [valley-9.jpg](plants/valley-9.jpg) | Eight frames of a film, 0.2 seconds apart: a gust bends Yorkshire fog and it springs back. *Holcus lanatus* | AnRo0002 | CC0 | [page](https://commons.wikimedia.org/wiki/File:20150509Holcus_lanatus5.ogv) |
+
+[Lane verge study for POL-12](plants/lane-study.md) follows wear, drainage and blade movement
+across two bends. Both Geograph originals are 640 × 480, kept at source size with metadata
+removed. Licences checked 29 December 2026. See also valley-7 to valley-9 above.
 
 ## Buildings
 
