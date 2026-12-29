@@ -3,7 +3,7 @@
 A study only (POL-3). Nothing that draws grass was changed. It covers what the blade study
 ([grass-study.md](grass-study.md)) and the meadow study ([meadow-study.md](meadow-study.md)) leave open:
 how deep grass looks on a **slope** and in **shade**, and how it sways, parts and recovers **in place**.
-Our own drawing was looked at on `main` at `3497de1`. Places are `(x%, y%)` from the top left of a picture.
+Our own drawing was looked at on `main` at `aeeba5c`, after the painted tufts were taken out. Places are `(x%, y%)` from the top left of a picture.
 
 ## In short
 
@@ -11,9 +11,8 @@ Our own drawing was looked at on `main` at `3497de1`. Places are `(x%, y%)` from
    green stays the same green. Bare soil is orange even in shade. Ours falls only to about half.
 2. **How dark our roots are depends on how near you stand.** Real shade belongs to the tuft. This is the
    "shade painted onto the camera" to look for.
-3. **A wide tuft sheet can stand clear of steep ground** on its downhill side: by sums, 1.6 cm close by and
-   4.5 cm further off on a slope of 22°.
-4. **Our sway leans as far as real grass, but slower.** The film goes through a gust and back in 1.4 s. Ours is still bending at 1.5 s.
+3. **Every blade stands on the ground, also on a slope.** Single blades are narrow and sunk 6 cm, so no root shows clear. Keep it so.
+4. **Our sway leans as far as real grass, but slower.** The film goes through a gust and back in 1.4 s. Ours takes about 3 s.
 5. **In the game, trodden grass recovers in jumps,** and behind you, if you stand still, it never recovers.
 
 ## The pictures
@@ -116,7 +115,7 @@ all edges in the grass, taken ten times a second. The films are held by hand, th
 
 - Yorkshire fog leans 28° on average, and between 19° and 39° for eight tenths of the time. It sways mostly 0.7 to 1.0 times a second.
 - False oat-grass, taller, leans 30° on average (14° to 48°) and sways about 0.5 times a second. Taller is slower.
-- **Ours, measured the same way** from the side: 25° to 42°, a good match. But it went from 25° to 42° in 1.5 s with no spring back. Its own sway
+- **Ours, measured the same way** from the side for 4 s: 26° to 41°, a good match. But one gust, from 26° to 41° and back, took about 3.2 s. Its own sway
   is 2.3 radians a second, 0.37 times a second. Its gusts cross the land at 7.2 and 4.2 m/s.
 - In the films neighbours are out of step and heads trail behind their stems. The feet do not slide.
 
@@ -151,9 +150,9 @@ blade 0.9 units (2.7 m) behind you stays 0.65 held for ever. On boarding, the ho
 
 | Fault | What to look for | Ours |
 |---|---|---|
-| **Floating roots** | On a slope, look across at 0.1 units: light or soil under the downhill edge of a tuft | Blades are safe: sunk 6 cm. The widest tuft sheet is flat along its foot. On 22° its downhill root is clear by 1.6 cm at 2 units and 4.5 cm at 16. On 10.6° it is still buried. **By sums, not yet seen** |
-| **Sliding roots** | Mark a foot, then run wind and parting: it must not move | The middle stays put. Sheets partly turn to face you beyond 1 unit, so their feet swing a little as you walk round |
-| **Shade painted onto the camera** | Hold time still and walk from 3.5 units to 0.5: the root of one tuft must keep its tone | Root to tip goes from 0.45 to 0.52 (`src/style/shaders/grass.ts`, the `smoothstep(3.,.8,R)` in `vG`). Grass also grows shorter as you come near |
+| **Floating roots** | On a slope, look across at 0.1 units: light or soil under the downhill edge of a blade | Safe by sums: roots are sunk 6 cm, and even far off the widest blade, on 40°, needs 5 cm. A wide sheet with many blades on it would fail on steep ground |
+| **Sliding roots** | Mark a foot, then run wind and parting: it must not move | The root stays put |
+| **Shade painted onto the camera** | Hold time still and walk from 3.5 units to 0.5: the root of one tuft must keep its tone | Root to tip goes from 0.45 to 0.52 (`src/style/shaders/grass.ts`, the `smoothstep(3.,.8,R)` in `vG`). Grass also grows up to a tenth shorter as you come near, and blades right below you lean over by how near you are |
 | **Soil for shadow** | Red to green in the dark places must stay below 1 | Not measured |
 | **One darkness for two** | In tree shade the tips must darken too | Not measured |
 
@@ -165,9 +164,9 @@ crowded part and root of 1 : 0.7 : 0.25 with red to green within 0.05 of the tip
 It held on valley-5, which was not used to write it, for the green middle (red to green 0.90) and the straw ring (1.06). The brightness of the roots cannot be
 checked from above, because the light falls straight into them. A second tuft from the side is still wanted.
 
-1. Compare uphill and across at `(-75, 30)`, slope 10.6°, uphill towards `(-0.87, -0.49)`, eyes at 0.55. The scene of `#land-meadow` itself is almost flat (2.3°) and cannot show a floating root. Use ground of 22° too, such as `(60, -60)`.
+1. Compare uphill and across at `(-75, 30)`, slope 10.6°, uphill towards `(-0.87, -0.49)`, eyes at 0.55. The scene of `#land-meadow` itself is almost flat (2.3°) and cannot show what a slope does. Use ground of 22° too, such as `(60, -60)`.
 2. Tie the dark to the tuft, not to the distance `R`.
-3. Seat each foot of a sheet on the ground, or sink the sheet by its width and the slope.
-4. Add a quicker spring back to the sway: 0.7 to 1.0 times a second for knee-high grass, slower for taller.
+3. If wide sheets of grass ever come back, seat each foot on the ground.
+4. Make the spring back after a gust quicker: 0.7 to 1.0 times a second for knee-high grass, slower for taller.
 5. Let footprints fade by the clock, and make the catalogue action use the same code as the game.
 6. Keep `#land-meadow` and both actions where they are.
