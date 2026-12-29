@@ -4,6 +4,9 @@ import * as THREE from 'three';
 const u = <T>(value: T): { value: T } => ({ value });
 const c = (hex: string): { value: THREE.Color } => u(new THREE.Color(hex));
 
+/** A line so far west that no land lies beyond it. */
+export const NO_SOD = -1e4;
+
 export const light = {
   uSun: u(new THREE.Vector3(0.5, 0.7, 0.4)), uSunC: c('#fff'), uSky: c('#88a'), uGnd: c('#665'),
   uFog: c('#cde'), uFogD: u(0.0045), uTime: u(0), uWide: u(1), uThick: u(1),
@@ -11,6 +14,9 @@ export const light = {
   uSunP: u(new THREE.Vector3(0, 1, 0)), uMoonP: u(new THREE.Vector3(0, 1, 0)), uMoon: u(0),
   uGlow: c('#000'), uLamp: u(0), uAurora: u(0),
   uFeet: u(Array.from({ length: 6 }, () => new THREE.Vector4(0, 0, 0, 1))),
+  // where sod lies: beside lanes and homes (0 or 1); and west of a line along z, at x, going over
+  // into meadow across so many units. The open world has none yet: only the catalogue lays it.
+  uSod: u(new THREE.Vector3(0, NO_SOD, 1)),
   // the year: each goes from 0 to 1
   uSpring: u(0), uAutumn: u(0), uSnow: u(0),
   // how many of the leaves have fallen, and how much of still water is frozen
