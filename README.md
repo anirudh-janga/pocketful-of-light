@@ -46,6 +46,14 @@ and checks it in Chromium. Repeat after any changes and include the results in t
 On a fresh Linux machine, add `--with-deps` to the browser install command.
 Use `SAY=1 npm run verify` to see the renderer and the differences for each picture.
 
+On Apple silicon, give the Podman machine 16 GiB of memory for the browser checks.
+Start the machine and run `npm run verify:podman` after `npm ci`.
+It runs the tests and build on the Mac, then checks that build in disposable Linux containers.
+The demo runs in a virtual desktop so Chromium reports mouse movement correctly.
+The demo and catalogue use ARM64. The kept pictures match the x64 version of Chromium's
+software renderer. Podman emulates that browser, so the first run downloads two images and
+the picture comparisons take longer. No separate browser install is needed for this command.
+
 - [The catalogue](https://anirudh-janga.github.io/pocketful-of-light/catalogue.html) shows everything in the game, one thing at a time.
 - [AGENTS.md](AGENTS.md) says how the game is built, and the rules for working on it.
 - [references/](references/README.md) credits the photographs we draw from, and [public/sound/](public/sound/CREDITS.md) the sounds.

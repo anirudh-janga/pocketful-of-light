@@ -7,6 +7,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --experimental-strip-types --no-warnings test/run.ts",
+    "verify:podman": "npm test && npm run build && node check/podman.cjs",
     "check": "node check/run.cjs",
     "verify": "npm test && npm run build && npm run check",
     "style:keep": "vite build && node check/style.cjs --keep"
