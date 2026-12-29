@@ -20,3 +20,10 @@ export const RAIL = {
 export const JANUARY = { mean: -4.7, usual: [-8.8, 0], source: 'Davos, 1,594 m. https://en.wikipedia.org/wiki/Davos' } as const;
 /** How high the sun stands at noon at 46.6 degrees north: 90 - 46.6, and 23.4 more or less at midsummer and midwinter. */
 export const NOON = { summer: [64, 68], winter: [19, 22] } as const;
+
+/** Cock's-foot, along the head from the first branch to the tip, and along one spikelet, in metres. */
+export const COCKSFOOT = {
+  panicle: [0.15, 0.30],
+  spikelet: [0.005, 0.009],
+  source: 'NSW Flora Online, Dactylis glomerata. https://plantnet.rbgsyd.nsw.gov.au/cgi-bin/NSWfl.pl?lvl=sp&name=Dactylis~glomerata&page=nswfl',
+} as const;

@@ -132,6 +132,14 @@ These pictures were made smaller, and cropped, marked or set side by side where 
 | [valley-7-marked.jpg](plants/valley-7-marked.jpg) | The same, with our marks: flat, edge, untouched | Michael Coghlan | CC BY-SA 2.0 | [page](https://www.flickr.com/photos/mikecogh/50321535436/) |
 | [valley-8.jpg](plants/valley-8.jpg) | A walked line through long grass: from far off only a narrow change of tone | N Chadwick | CC BY-SA 2.0 | [page](https://commons.wikimedia.org/wiki/File:Path_through_long_grass_-_geograph.org.uk_-_7437725.jpg) |
 | [valley-9.jpg](plants/valley-9.jpg) | Eight frames of a film, 0.2 seconds apart: a gust bends Yorkshire fog and it springs back. *Holcus lanatus* | AnRo0002 | CC0 | [page](https://commons.wikimedia.org/wiki/File:20150509Holcus_lanatus5.ogv) |
+| [seed-1.jpg](plants/seed-1.jpg) | Cock’s-foot, plate B only. Follow the slanting stem from the folded leaf to the widely spaced lower branches | Otto Wilhelm Thomé, 1885 | Public domain | [page](https://commons.wikimedia.org/wiki/File:Illustration_Dactylis_glomerata0.jpg) |
+| [seed-2.jpg](plants/seed-2.jpg) | Side in rim light. Bare stem between left and right fans, then crowded tips | AnRo0002 | CC0 | [page](https://commons.wikimedia.org/wiki/File:20150521Dactylis_glomerata1.jpg) |
+| [seed-3.jpg](plants/seed-3.jpg) | From below. Sun on the upper edges, dark hanging clusters below the bending axis | AnRo0002 | CC0 | [page](https://commons.wikimedia.org/wiki/File:20170531Dactylis_glomerata3.jpg) |
+| [seed-4.jpg](plants/seed-4.jpg) | Against bright cloud. Tight pointed crown with a small gap above the right cluster | AnRo0002 | CC0 | [page](https://commons.wikimedia.org/wiki/File:20170531Dactylis_glomerata1.jpg) |
+| [seed-5.jpg](plants/seed-5.jpg) | Flowering side view. Pink hanging anthers around green scales and a long exposed lower fork | AnRo0002 | CC0 | [page](https://commons.wikimedia.org/wiki/File:20170609Dactylis_glomerata.jpg) |
+
+[Grass seed head study for POL-13](plants/seed-study.md) traces the joints, compares light and loaded bends,
+and gives the scale of cock’s-foot. Sources checked 29 December 2026. See meadow-2 and valley-9 above.
 
 [Lane verge study for POL-12](plants/lane-study.md) follows wear, drainage and blade movement
 across two bends. Both Geograph originals are 640 × 480, kept at source size with metadata
