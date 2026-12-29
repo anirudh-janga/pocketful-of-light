@@ -131,31 +131,39 @@ async function main() {
   const vite = path.join(process.cwd(), 'node_modules/vite/bin/vite.js');
   const server = spawn(process.execPath, [vite, 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'ignore' });
   const flags = ['--disable-gpu-watchdog', ...(process.env.FLAGS ?? '').split(' ').filter(Boolean)];
-  const browser = await chromium.launch({ args: flags });
+  let browser;
   try {
     for (let k = 0; k < 60; k++) {
       if (await fetch(`http://localhost:${PORT}/`).then((r) => r.ok, () => false)) break;
       await new Promise((ok) => setTimeout(ok, 150));
     }
-    const page = await browser.newPage({ viewport: { width, height } });
-    page.setDefaultTimeout(600000);
     const errors = [];
-    page.on('pageerror', (e) => errors.push(e.message));
-    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-    await page.goto(`http://localhost:${PORT}/?still`);
-    await page.waitForFunction(() => globalThis.demo && document.body.classList.contains('ready'));
-    const device = await page.evaluate(() => {
-      const gl = demo.view.renderer.getContext();
-      const info = gl.getExtension('WEBGL_debug_renderer_info');
-      return { renderer: info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : 'not told', userAgent: navigator.userAgent, threads: navigator.hardwareConcurrency };
-    });
-    Object.assign(device, { flags, browser: browser.version(), platform: `${process.platform} ${process.arch}`, node: process.version, processor: os.cpus()[0]?.model, processors: os.cpus().length, memoryBytes: os.totalmem() });
+    // Every picture gets a new browser. A page that has drawn before keeps traces of it, such as
+    // parts half grown in, and the game takes up its saved place again even in a page just opened.
+    const open = async () => {
+      await browser?.close();
+      browser = await chromium.launch({ args: flags });
+      const page = await browser.newPage({ viewport: { width, height } });
+      page.setDefaultTimeout(600000);
+      page.on('pageerror', (e) => errors.push(e.message));
+      page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+      await page.goto(`http://localhost:${PORT}/?still`);
+      await page.waitForFunction(() => globalThis.demo && document.body.classList.contains('ready'));
+      return page;
+    };
     const only = (process.env.ONLY ?? '').split(',').filter(Boolean); // such as daylight/eye
     for (const [scene, light] of Object.entries(route.scenes)) {
       for (const [name, view] of Object.entries(route.views)) {
         if (only.length && !only.includes(`${scene}/${name}`)) continue;
         if (fs.existsSync(path.join(out, commit, scene, name, size, quality, 'told.json'))) continue; // taken before: go on from there
         const from = Date.now();
+        const page = await open();
+        const device = await page.evaluate(() => {
+          const gl = demo.view.renderer.getContext();
+          const info = gl.getExtension('WEBGL_debug_renderer_info');
+          return { renderer: info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : 'not told', userAgent: navigator.userAgent, threads: navigator.hardwareConcurrency };
+        });
+        Object.assign(device, { flags, browser: browser.version(), platform: `${process.platform} ${process.arch}`, node: process.version, processor: os.cpus()[0]?.model, processors: os.cpus().length, memoryBytes: os.totalmem() });
         const shot = await page.evaluate(take, { ...route, view, scene: light, step: route.qualities[quality], size: [width, height], timed: TIMED });
         const saved = await page.evaluate(shutter);
         const files = { 'frame.png': bytes(shot.frame), 'crop.png': bytes(shot.cropped) };
@@ -176,7 +184,7 @@ async function main() {
     }
     if (errors.length) throw new Error(errors.join('\n'));
   } finally {
-    await browser.close();
+    await browser?.close();
     server.kill();
   }
 }
