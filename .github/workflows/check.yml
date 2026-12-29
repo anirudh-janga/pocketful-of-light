@@ -1,0 +1,36 @@
+name: Check the game
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm test
+      - run: npm run build
+      - run: npm run check
+        env:
+          SAY: '1'
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: style-differences
+          path: check/style/now/
+          if-no-files-found: ignore

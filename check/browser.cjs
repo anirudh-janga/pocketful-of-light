@@ -16,6 +16,14 @@ exports.play = async (port, page, ready, tests) => {
   try {
     browser = await chromium.launch();
     const p = await browser.newPage({ viewport: { width: 960, height: 600 } });
+    if (process.env.SAY) {
+      const renderer = await p.evaluate(() => {
+        const gl = document.createElement('canvas').getContext('webgl2');
+        const info = gl?.getExtension('WEBGL_debug_renderer_info');
+        return info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : 'renderer unavailable';
+      });
+      console.log(page, process.platform, process.arch, process.version, browser.version(), p.viewportSize(), renderer);
+    }
     p.on('pageerror', (e) => must(`no error: ${e.message}`, false));
     p.on('console', (m) => {
       if (m.type() === 'error' || /GL_INVALID|THREE\.WebGLProgram/.test(m.text())) must(`no error: ${m.text().slice(0, 200)}`, false);

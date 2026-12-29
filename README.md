@@ -33,12 +33,17 @@ A day takes twelve minutes. In winter the grass lies under snow, the cattle are 
 Needs Node 22.6 or newer.
 
 ```
-npm install
+npm ci
+npx playwright install --only-shell chromium
 npm run dev        # the game, on a local server
 npm test           # every check that needs no browser
 npm run build      # the site, into dist/
-npm run check      # after a build: plays the game in a real browser (needs Playwright)
+npm run check      # after a build: plays the game in Chromium
 ```
+
+The **Check the game** workflow runs these checks on Ubuntu 24.04 (x64) for each pull request
+and again on `main`. On a fresh Linux machine, add `--with-deps` to the browser install command.
+Use `SAY=1 npm run check` to see the renderer and the differences for each picture.
 
 - [The catalogue](https://anirudh-janga.github.io/pocketful-of-light/catalogue.html) shows everything in the game, one thing at a time.
 - [AGENTS.md](AGENTS.md) says how the game is built, and the rules for working on it.
