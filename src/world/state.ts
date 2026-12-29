@@ -2,7 +2,7 @@
 export type Season = 0 | 1 | 2 | 3;
 export const SEASONS = ['Spring', 'Summer', 'Autumn', 'Winter'] as const;
 
-export interface Photographer {
+export interface You {
   x: number;
   z: number;
   /** which way you look, and how far up or down */
@@ -20,7 +20,7 @@ export interface WorldState {
   season: Season;
   /** does the day go by, or is the light held? */
   flowing: boolean;
-  you: Photographer;
+  you: You;
 }
 
 export const DAY = 720; // seconds in a day

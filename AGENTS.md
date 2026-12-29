@@ -1,6 +1,6 @@
 # Working on Pocketful of Light
 
-An open world game: you are a photographer exploring a hand-drawn island, taking pictures from all kinds of places.
+An open world game: you explore a hand-drawn island, on foot and by train, and see it from all kinds of places.
 It is a web game in TypeScript with Three.js, for desktop browsers first; tablets and phones work too.
 This file says how the game is built and the rules for working on it. Keep it true: change it in the same pull request as the code.
 
@@ -66,12 +66,12 @@ fails. Measure the visible result at equal times across frame rates. Leave still
 
 These are the owner's decisions. Do not undo one without asking.
 
-- **An open world.** The player decides where to go and what to photograph. Never fence off, order or unlock places, unless the ground itself is in the way. The aim is one island you can walk right across; add nothing that makes that harder.
-- **First person, with a camera.** Ride any train or boat, get down at any station, walk anywhere dry, take pictures. Point and shoot, for now. The views of trains and boats from outside stay; in a tunnel, the view goes indoors. You never see your own body: grass and flowers move as you pass instead.
+- **An open world.** The player decides where to go and what to look at. Never fence off, order or unlock places, unless the ground itself is in the way. The aim is one island you can walk right across; add nothing that makes that harder.
+- **First person.** Ride any train or boat, get down at any station, walk anywhere dry, come close to anything. There is no camera, shutter or album: exploring is the game. The views of trains and boats from outside stay; in a tunnel, the view goes indoors. You never see your own body: grass and flowers move as you pass instead.
 - **No timers, scores or failing.** Offer, do not instruct: when something can be done, a button appears saying what. No tutorials, markers or lists of chores.
 - **Never any people**, not even far away. Life is shown by animals, washing, smoke and lit windows. Animals are small, cute and rounded, with correct markings.
 - **The look is a hand-drawn 1970s Alpine animation:** clear colour, fine pencil outlines, detail you can lean in to. Not brush strokes, not photographs. Only the island map is 8-bit. Never name or copy a studio, film or character.
-- **Grass and cozy homes matter most.** Small things matter, because pictures are taken from close by.
+- **Grass and cozy homes matter most.** Small things matter, because you see them from close by.
 - **Five trains**, each with its own body, interior and moving parts, and a room in every carriage. They travel between towns on different routes. Make one better before suggesting a sixth, and add nothing that only works on a loop, or for one train.
 - **Every place has its own** buildings, station, colours, landmark and animal. Nothing is reused with a new coat of paint.
 - **Sound is the world outside:** real recordings of water, wind and birds. No horns, tones or generated effects. The train is quieter than the nature round it.
@@ -142,7 +142,7 @@ Every object, from a lantern to a train, is described in the same way: a `Thing`
 | When | Moments a thing can ask for in `joins` |
 |---|---|
 | Building, in this order | `terrain`, `water`, `railway`, `town`, `plants`, `animals`, then `ready` |
-| Living in it | `step`, `hour`, `wake` and `sleep`, `picture` |
+| Living in it | `step`, `hour`, `wake` and `sleep` |
 | Changing it while you watch | `admitted`, `removed` |
 
 **The gate** is the list in `src/world/admitted.ts`: `'drawing'` is in the catalogue only, `'world'` is in the open world too.
@@ -159,7 +159,7 @@ Know these limits, and do not build further on them:
 
 - The whole valley is built at the start. Only ground and grass are in tiles. The aim is squares, brought in near you and let go behind you, with the same result whichever square asks.
 - The shape store keeps all it has made. It needs a total.
-- `src/player/photographer.ts` knows today's one train by name. A new train should be one new file.
+- `src/player/explorer.ts` knows today's one train by name. A new train should be one new file.
 
 ### Choices already made
 
@@ -200,7 +200,7 @@ src/world/      the world being built and lived in; the state; the timetable; th
 src/detail/     sizer, store, and the makers that work in the background
 src/style/      the art style by itself: light, sky, pencil, surfaces, grass, water. Needs only Three.js and lib
 src/draw/       draws our world in that style: crowd, land, water, and how much this machine can draw
-src/player/     hands, looking with the mouse, walking, camera, pictures, album
+src/player/     hands, looking with the mouse, walking, what your eyes see
 src/sound/      what you hear
 src/page/       the sheets that open over the world
 src/catalogue/  every thing, one at a time, and the oddities
@@ -274,7 +274,7 @@ style.html      the art style on one small scene; catalogue.html is the catalogu
 - Design at 1440 x 900 and 1920 x 1080, then see that it still works at tablet and phone size.
 - Every action has a key and a button. Never depend on hovering, or on a touch gesture, alone. The mouse looks round without a button being held.
 - Buttons are at least 44 px for touch, and stay clear of rounded corners.
-- `src/draw/pace.ts` starts from what the machine says it is, and lowers quality step by step if frames are slow. Pictures always get full quality.
+- `src/draw/pace.ts` starts from what the machine says it is, and lowers quality step by step if frames are slow.
 - No random grain fixed to the screen, and no pattern finer than a dot of it: both crawl as you move. In ground colours, fade fine marks with `fine()`.
 
 ## Pull requests

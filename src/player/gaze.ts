@@ -8,8 +8,8 @@ export class Gaze {
   private readonly canvas: HTMLElement;
   private from: { x: number; y: number } | null = null;
 
-  /** `look` hears of every move, and `click` of every click made while looking. */
-  constructor(canvas: HTMLElement, look: (dx: number, dy: number) => void, click: () => void) {
+  /** `look` hears of every move. */
+  constructor(canvas: HTMLElement, look: (dx: number, dy: number) => void) {
     this.canvas = canvas;
     const calm = (v: number): number => Math.max(-MOST, Math.min(MOST, v)) * SPEED;
     document.addEventListener('mousemove', (e) => {
@@ -20,9 +20,8 @@ export class Gaze {
       document.body.classList.toggle('looking', this.on);
     });
     canvas.addEventListener('pointerdown', (e) => {
-      if (e.pointerType !== 'mouse' || e.button !== 0) return;
-      if (this.on) click();
-      else this.from = { x: e.clientX, y: e.clientY };
+      if (e.pointerType !== 'mouse' || e.button !== 0 || this.on) return;
+      this.from = { x: e.clientX, y: e.clientY };
     });
     canvas.addEventListener('pointerup', (e) => {
       const { from } = this;
@@ -38,8 +37,5 @@ export class Gaze {
     try {
       await this.canvas.requestPointerLock();
     } catch { /* refused, as just after Esc: dragging still works, and so does another click */ }
-  }
-  letGo(): void {
-    if (this.on) document.exitPointerLock();
   }
 }

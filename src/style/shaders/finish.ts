@@ -120,7 +120,7 @@ export const PENCIL = `
   vec4 b=texture2D(tBase,vUv);
   vec3 c=b.rgb;
   float d0=b.a;
-  vec2 q=uPx*max(1.,.0011*uWhole/uPx.y);
+  vec2 q=uPx*max(1.,.0011/uPx.y);
   // pencil: where one thing stands in front of another, lighter with distance
   float dd=abs(dep(vUv+vec2(q.x,0.))+dep(vUv-vec2(q.x,0.))-2.*d0)+abs(dep(vUv+vec2(0.,q.y))+
     dep(vUv-vec2(0.,q.y))-2.*d0);

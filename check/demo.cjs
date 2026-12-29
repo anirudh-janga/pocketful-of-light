@@ -1,5 +1,5 @@
 const { play, tools } = require('./browser.cjs');
-// Plays the built valley: look, walk, ride, take a picture, and let a thing in.
+// Plays the built valley: look, walk, ride, and let a thing in.
 const READY = 'globalThis.demo && document.body.classList.contains("ready")';
 play(4311, '?still', READY, async (p, must) => {
   await p.evaluate(tools);
@@ -39,7 +39,6 @@ play(4311, '?still', READY, async (p, must) => {
   // The mouse looks round by itself after one click, and Esc gives it back.
   const facing = () => see(() => [demo.world.state.you.turn, demo.world.state.you.pitch]);
   const locked = (on) => p.waitForFunction((v) => document.body.classList.contains('looking') === v, on, { timeout: 5000 }).then(() => true, () => false);
-  const album = () => see(async () => (await demo.album.all()).length);
   const before = await facing();
   await p.mouse.move(400, 300);
   await p.mouse.move(440, 300);
@@ -49,29 +48,20 @@ play(4311, '?still', READY, async (p, must) => {
   await p.mouse.up();
   const dragged = await facing();
   must('dragging still turns you, the way the picture is pulled', dragged[0] > before[0] && !(await see(() => !!document.pointerLockElement)));
-  const pictures = await album();
   await p.mouse.click(480, 300);
   must('one click lets the mouse look', await locked(true));
-  must('that click takes no picture', (await album()) === pictures);
   await p.mouse.move(560, 300, { steps: 4 });
   const right = await facing();
   must('moving right looks right', right[0] < dragged[0] - 0.05, `${dragged} ${right}`);
   await p.mouse.move(560, 360, { steps: 4 });
   must('moving down looks down', (await facing())[1] < right[1] - 0.05);
-  must('buttons say their keys', await see(() => getComputedStyle(document.querySelector('#album'), '::after').content.includes('B')));
+  must('buttons say their keys', await see(() => getComputedStyle(document.querySelector('#hour'), '::after').content.includes('T')));
+  const looking = await facing();
   await p.mouse.click(560, 360);
-  must('a click while looking takes a picture', await see(async (n) => {
-    const shutter = document.querySelector('#shutter');
-    for (let k = 0; k < 300; k++) {
-      if (!shutter.disabled && (await demo.album.all()).length === n + 1) return true;
-      await new Promise((ok) => setTimeout(ok, 100));
-    }
-    return false;
-  }, pictures));
-  await p.keyboard.press('b');
-  must('the album gives the mouse back', await locked(false));
-  await p.waitForFunction(() => document.querySelector('#sheet').open); // it opens once its pictures are read
-  await see(() => document.querySelector('#sheet').close());
+  must('a click while looking changes nothing', await see(() => document.body.classList.contains('looking')) && String(await facing()) === String(looking));
+  must('there is no camera, shutter or album', await see(() => !document.querySelector('#shutter, #album, #flash') && !/album|photo|picture/i.test(document.body.innerText)));
+  await see(() => document.exitPointerLock());
+  must('the mouse can be given back', await locked(false));
 
   await p.keyboard.down('w');
   const walked = await see(() => {
@@ -152,13 +142,6 @@ play(4311, '?still', READY, async (p, must) => {
     return !demo.world.state.you.aboard && demo.you.way === 'eyes';
   }));
 
-  must('a picture lands in the album', await see(async () => {
-    const before = (await demo.album.all()).length;
-    await demo.photo();
-    const all = await demo.album.all();
-    const map = await createImageBitmap(all[0].blob);
-    return all.length === before + 1 && Math.max(map.width, map.height) === 2560;
-  }));
   must('a thing can be let in', await see(() => {
     demo.world.admit('chapel');
     demo.frame(0.1);

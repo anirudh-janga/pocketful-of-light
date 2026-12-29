@@ -1,5 +1,5 @@
 import { firnmere } from '../src/map/firnmere.ts';
-import { Photographer, WAYS } from '../src/player/photographer.ts';
+import { Explorer, WAYS } from '../src/player/explorer.ts';
 import { things } from '../src/things/index.ts';
 import { ADMITTED } from '../src/world/admitted.ts';
 import { Gate } from '../src/core/registry.ts';
@@ -15,7 +15,7 @@ const TURN = 0.0012; // radians: about one dot on a screen 900 high
 const MOVE = 0.0025; // units, 7 mm
 const world = new World(land, things(), new Gate(ADMITTED), fresh(firnmere.views[0].at[0], firnmere.views[0].at[1], 0)).build();
 world.beings = world.beings.filter((b) => b.thing.group === 'Trains');
-const you = new Photographer(world);
+const you = new Explorer(world);
 you.offer(); // stands at the platform
 const { state } = world;
 for (const way of WAYS) {

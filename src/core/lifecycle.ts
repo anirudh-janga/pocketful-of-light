@@ -19,8 +19,6 @@ export interface Living {
   step: { world: World; dt: number };
   /** the hour passed a whole number: lamps, doors, bells */
   hour: { world: World; hour: number };
-  /** a picture was taken, with these things in it */
-  picture: { world: World; things: readonly string[] };
   /** a thing was let in or taken out while you watched */
   admitted: { world: World; id: string };
   removed: { world: World; id: string };

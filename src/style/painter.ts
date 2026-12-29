@@ -3,12 +3,10 @@ import { light } from './light.ts';
 import { BASE, COPY, EVEN, NOISE, PENCIL, SHADE } from './shaders/finish.ts';
 // Finishes the 3D view like a drawing: soft pencil outlines in a warm brown, and a little
 // glow. No filter ever blurs the picture: what is drawn stays sharp.
-export interface Finish { w: number; h: number; lamp: number; whole?: number; screen?: boolean }
+export interface Finish { w: number; h: number; lamp: number }
 type Pass = 'shade' | 'even' | 'base' | 'pencil' | 'copy';
 
 export class Painter {
-  /** the last picture made, for reading back */
-  readonly out: () => THREE.WebGLRenderTarget;
   /** soft shade in corners; the first thing to go on a slow machine */
   shade = true;
   /** true for things smaller than a table */
@@ -32,7 +30,7 @@ export class Painter {
     this.u = {
       tSrc: none(), tDepth: none(), tBase: none(), tInk: none(), tAO: none(), uAO: { value: 1 }, uR: { value: 1 },
       uPx: { value: new THREE.Vector2() }, uNF: { value: new THREE.Vector2(0.1, 1500) }, uTan: { value: new THREE.Vector2() },
-      uOff: { value: new THREE.Vector2() }, uDark: { value: 0 }, uDay: { value: 0 }, uExp: { value: 1 }, uWhole: { value: 1 },
+      uOff: { value: new THREE.Vector2() }, uDark: { value: 0 }, uDay: { value: 0 }, uExp: { value: 1 },
       uInv: { value: new THREE.Matrix4() }, uEye: { value: new THREE.Vector3() }, uMistC: { value: new THREE.Color() },
       uMist: light.uMist, uTime: light.uTime, uClouds: this.clouds,
     };
@@ -40,10 +38,9 @@ export class Painter {
       uniforms: this.u, depthTest: false, depthWrite: false,
       vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }',
       fragmentShader: `varying vec2 vUv; uniform sampler2D tSrc,tDepth,tBase,tInk; uniform vec2 uPx,uNF;
-        uniform float uDark,uDay,uExp,uWhole; ${NOISE}\n${body}`,
+        uniform float uDark,uDay,uExp; ${NOISE}\n${body}`,
     });
     this.pass = { shade: make(SHADE), even: make(EVEN), base: make(BASE), pencil: make(PENCIL), copy: make(COPY) };
-    this.out = () => this.to!.out;
   }
 
   private size(w: number, h: number): NonNullable<typeof this.to> {
@@ -67,15 +64,14 @@ export class Painter {
     this.r.render(this.scene, this.cam);
   }
 
-  /** Paints into out(), and onto the screen unless told not to. */
-  render(scene: THREE.Scene, cam: THREE.PerspectiveCamera, { w, h, lamp, whole = 1, screen = true }: Finish): void {
+  /** Paints onto the screen. */
+  render(scene: THREE.Scene, cam: THREE.PerspectiveCamera, { w, h, lamp }: Finish): void {
     const { u, r } = this;
     const t = this.size(w, h);
     // how a picture is developed for the hour: by day a little darker, so colours keep their depth
     u.uExp.value = 0.92 - 0.15 * Math.max(0, 1 - lamp / 0.6);
     u.uDay.value = Math.max(0, 1 - lamp / 0.9);
     u.uDark.value = Math.min(1, lamp / 2.2);
-    u.uWhole.value = whole;
     u.uNF.value.set(cam.near, cam.far);
     u.uInv.value.copy(cam.matrixWorld).multiply(cam.projectionMatrixInverse);
     u.uEye.value.copy(cam.position);
@@ -99,7 +95,7 @@ export class Painter {
     u.tBase.value = t.base.texture;
     this.run('pencil', t.out);
     u.tInk.value = t.out.texture;
-    if (screen) this.run('copy', null);
+    this.run('copy', null);
     r.setRenderTarget(null);
   }
 }
