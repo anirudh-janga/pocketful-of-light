@@ -13,7 +13,7 @@ details, then draw your own.
 - Make it about 1100 pixels on the long side, and leave out the camera data, which can hold a location.
 - Say in the story which details to take from it.
 
-These pictures were made smaller, and cropped where it says so; nothing else was changed. Licences were read from each source on 27 and 28 December 2026. The catalogue reads the tables below, so keep their five columns.
+These pictures were made smaller, and cropped, marked or set side by side where it says so; nothing else was changed. Licences were read from each source on 27 and 28 December 2026. The catalogue reads the tables below, so keep their five columns.
 
 ## Track
 
@@ -116,6 +116,20 @@ These pictures were made smaller, and cropped where it says so; nothing else was
 | [meadow-3.jpg](plants/meadow-3.jpg) | Close unmown Swiss hay meadow (*Jurawiese*): multi-tiered canopy of purple meadow sage, nodding grass seed heads, dandelion seed puffs, buttercups, lower red clover and deep shaded inter-tussock cavities | Daniel Ballmer | CC BY-SA 4.0 | [page](https://commons.wikimedia.org/wiki/File:Jurawiese_Daniel_Ballmer.jpg) |
 | [meadow-4.jpg](plants/meadow-4.jpg) | Shaded damp stream-margin meadow (*Feuchtwiese an der Nieste*): glossy kidney-shaped marsh marigold leaves and yellow flowers (*Caltha palustris*), tall coarse sedges, dark wet earth and dead-stem litter openings beside a brook | Jjkorff | CC BY-SA 4.0 | [page](https://commons.wikimedia.org/wiki/File:Feuchtwiese_an_der_Nieste.jpg) |
 | [meadow-5.jpg](plants/meadow-5.jpg) | Top-down short grazed/mown turf (*Wiese*): dense low common daisies (*Bellis perennis*) and dandelions across compact dark-green grass rosettes with a bare dark-soil opening at bottom-left | Bianca Urbicht | CC0 | [page](https://commons.wikimedia.org/wiki/File:0009_Wiese_CC0_1.0.jpg) |
+| [valley-1.jpg](plants/valley-1.jpg) | Alpine turf looking uphill: an even green skin with stems hidden, and a patch of bare orange soil under a ragged turf lip | Bouke ten Cate | CC BY 4.0 | [page](https://commons.wikimedia.org/wiki/File:Tymfristos_grassland.jpg) |
+| [valley-1-marked.jpg](plants/valley-1-marked.jpg) | The same, with our marks: soil, broken edge, turf | Bouke ten Cate | CC BY 4.0 | [page](https://commons.wikimedia.org/wiki/File:Tymfristos_grassland.jpg) |
+| [valley-2.jpg](plants/valley-2.jpg) | The same mountain looking across the slope: long blades crossing, a tuft like a cushion at the left, green dark between tufts, thrift in flower | Bouke ten Cate | CC BY 4.0 | [page](https://commons.wikimedia.org/wiki/File:Tymfristos_flower-rich_grassland.jpg) |
+| [valley-2-marked.jpg](plants/valley-2-marked.jpg) | The same, with our marks: tuft, dark between tufts, crossing blades, slope | Bouke ten Cate | CC BY 4.0 | [page](https://commons.wikimedia.org/wiki/File:Tymfristos_flower-rich_grassland.jpg) |
+| [valley-3.jpg](plants/valley-3.jpg) | One mountain pasture half in tree shade: the shaded grass is far darker and bluer, and its blades still show | GT1976 | CC BY-SA 4.0 | [page](https://commons.wikimedia.org/wiki/File:2017-09-30_Loicheck_-_Eisenstein_(113).jpg) |
+| [valley-3-marked.jpg](plants/valley-3-marked.jpg) | The same, with our marks: sun, shade, and the edge between them | GT1976 | CC BY-SA 4.0 | [page](https://commons.wikimedia.org/wiki/File:2017-09-30_Loicheck_-_Eisenstein_(113).jpg) |
+| [valley-4.jpg](plants/valley-4.jpg) | A mat-grass tuft from the side: lit blades, darker where they crowd, a narrow dark green foot, dead straw blades round it. *Nardus stricta* | Conny | CC BY-SA 3.0 | [page](https://commons.wikimedia.org/wiki/File:Nardus_stricta_mountain_medow.JPG) |
+| [valley-4-marked.jpg](plants/valley-4-marked.jpg) | The same, with our marks: lit blades, crowded part, roots, dead sheaths | Conny | CC BY-SA 3.0 | [page](https://commons.wikimedia.org/wiki/File:Nardus_stricta_mountain_medow.JPG) |
+| [valley-5.jpg](plants/valley-5.jpg) | A mat-grass tuft from above: green middle, ring of dead straw blades, then litter and bare ground. *Nardus stricta* | Kristian Peters | CC BY-SA 3.0 | [page](https://commons.wikimedia.org/wiki/File:Nardus_stricta_horst.jpeg) |
+| [valley-6.jpg](plants/valley-6.jpg) | Tufts on a steep bank from the side: stems turn upwards, old blades hang down, bare earth between. *Sesleria caerulea* | Chmee2 | CC BY-SA 3.0 | [page](https://commons.wikimedia.org/wiki/File:Sesleria_caerulea_in_natural_monument_Calvary_in_Motol_in_spring_2012_(1).JPG) |
+| [valley-7.jpg](plants/valley-7.jpg) | Grass pressed flat in sheaves, pale backs of the blades showing, with untouched grass at the front | Michael Coghlan | CC BY-SA 2.0 | [page](https://www.flickr.com/photos/mikecogh/50321535436/) |
+| [valley-7-marked.jpg](plants/valley-7-marked.jpg) | The same, with our marks: flat, edge, untouched | Michael Coghlan | CC BY-SA 2.0 | [page](https://www.flickr.com/photos/mikecogh/50321535436/) |
+| [valley-8.jpg](plants/valley-8.jpg) | A walked line through long grass: from far off only a narrow change of tone | N Chadwick | CC BY-SA 2.0 | [page](https://commons.wikimedia.org/wiki/File:Path_through_long_grass_-_geograph.org.uk_-_7437725.jpg) |
+| [valley-9.jpg](plants/valley-9.jpg) | Eight frames of a film, 0.2 seconds apart: a gust bends Yorkshire fog and it springs back. *Holcus lanatus* | AnRo0002 | CC0 | [page](https://commons.wikimedia.org/wiki/File:20150509Holcus_lanatus5.ogv) |
 
 ## Buildings
 
@@ -233,5 +247,6 @@ do not allow changed copies, so they cannot be stored here.
 - Places, buildings and measurements: the links are beside each figure in `test/standards.ts` and `test/standards-old.mjs`
 - Patch of grass study, three-blade trace, motion frames, and handoff for POL-9: [plants/grass-study.md](plants/grass-study.md)
 - Meadow with wild flowers study, wide-view markings, patch comparison, motion frames, and handoff for POL-10: [plants/meadow-study.md](plants/meadow-study.md)
+- Grass in the valley study: slope and shade, wind, parting and recovery, and handoff for POL-11: [plants/valley-grass-study.md](plants/valley-grass-study.md)
 - Wind-canopy mechanics (linked only, all rights reserved): E. de Langre (2008), *Effects of Wind on Plants*, [Annual Review of Fluid Mechanics 40:141–168](https://doi.org/10.1146/annurev.fluid.40.111406.102135); C. Py, E. de Langre & B. Moulia (2006), *A frequency lock-in mechanism in the interaction between wind and crop canopies*, [Journal of Fluid Mechanics 568:425–449](https://doi.org/10.1017/S0022112006002667)
 
