@@ -5,6 +5,7 @@ It is a web game in TypeScript with Three.js, for desktop browsers first; tablet
 This file says how the game is built and the rules for working on it. Keep it true: change it in the same pull request as the code.
 
 - [The work](#the-work) · [The game](#the-game-in-rules-that-do-not-change) · [Based in reality](#based-in-reality)
+- [Ten rules for each story](#ten-rules-for-each-story) · [Measuring movement](#measuring-movement)
 - [How it is built](#how-it-is-built) · [Detail](#detail-the-closer-you-look-the-more-there-is) · [Folders](#folders) · [Writing code](#writing-code)
 - [Checking your work](#checking-your-work) · [Screens and speed](#screens-input-and-speed) · [Pull requests](#pull-requests)
 
@@ -17,6 +18,49 @@ Some POL stories were written when the repository still held its plans. Read the
 - **ARCHITECTURE.md** is part of this file now.
 - **"Register it in `plans/CATALOGUE.md`"** is no longer needed. A thing in `src/things/index.ts` is in the catalogue.
 - **"Tick it", "update `plans/README.md`", "record it in plans"** mean: record it in agenda. Lasting rules go in this file.
+
+## Ten rules for each story
+
+1. **Keep one entry per ID.** Look in `src/catalogue/lands.ts` for `land-*` and
+   `src/catalogue/skies.ts` for `light-*`, `sky-*` and `seasons`. Even if a story calls an existing
+   entry new, improve it in place. Keep its looks, actions and links.
+2. **Fit the checks to the subject.** In each Improve story, make a small table of poses, actions,
+   transitions and how to measure each. Explain any checks that do not fit. For a still object,
+   record what stays fixed as the camera moves. Choose the allowed error before testing.
+   Two centimetres might suit a hoof but would hide a whole bee. See POL-8.
+3. **Keep evidence before redrawing.** Record each known fault in POL-789 with a failing picture
+   or measurement. In the matching Correct story, repeat the check, show the fix and keep the test.
+4. **Get approval before admission.** Before changing `src/world/admitted.ts` to `'world'`, link the
+   owner's review in the pull request and include a picture taken in the game. Use `?gate`
+   (`src/main.ts`) to try the drawing in its place first.
+5. **Label every close view.** Say whether the player can take it. On foot, eyes are 0.55 units
+   above ground (`src/player/walk.ts`). A low catalogue camera can show a root. To show the player
+   can get that view too, take it in the game.
+6. **Take turns on grass.** Build changes to Meadow (`src/style/grass.ts`), its shaders or the wind
+   on POL-791. Merge one at a time and start each comparison from the latest merged work.
+7. **Name the machine.** Speed and memory figures stay provisional until measured on a named
+   machine. A software renderer can show that the game works. Check playing speed on hardware
+   in POL-785.
+8. **Check within the wave.** If a check needs a later wave, explain what is missing in Agenda
+   and use `block_story`. Leave the check open. When an owner decision replaces a check, record
+   both check IDs and the decision.
+9. **Give variety a reason.** Follow POL-132 and the design for each town. Explain why a plant
+   grows there or a window opens that way. A count alone cannot tell you where either belongs.
+10. **Study each subject separately.** Give every new object you can look at on its own, even a
+    bicycle in a luggage room, its own study and drawing stories in Agenda before drawing it.
+    Each room story names five subjects to see up close and three moving details.
+
+### Measuring movement
+
+Keep the source and range for real sizes in `test/standards.ts` (a fox stands 0.35–0.50 m at the shoulder).
+Label drawing choices, such as how far a flower leans. Use POL-8 and the Agenda plan note on motion
+and physics for test cases with known answers. For each moving part give the origin, axes, positive
+direction, units, attachment, driving input, clock and limits. Convert once at the boundary using exactly
+3 m per world unit and 9 m² per square unit in tests. Use elapsed simulation seconds and radians.
+Keep camera time and time of day separate. Cite the physical law or describe the chosen curve, then
+work out one answer independently. For example, a test hinge starting at zero and moving at +0.4 rad/s
+for 2 s should turn +0.8 rad about its fixed pin. Check that it passes and a deliberately reversed turn
+fails. Measure the visible result at equal times across frame rates. Leave still objects still.
 
 ## The game, in rules that do not change
 
@@ -179,7 +223,8 @@ style.html      the art style on one small scene; catalogue.html is the catalogu
 1. **Study** photographs, and record its size in `test/standards.ts`.
 2. **Draw** it in `src/things/`, in four levels, and add it to `src/things/index.ts`. It starts as `'drawing'` in `src/world/admitted.ts`.
 3. **Look** at it in the catalogue: every level, look and act, by day and night, in all four seasons. If it takes the place of a sketch, name the two in `DONE` in `src/catalogue/sketches.ts`.
-4. **Let it in** when it is right there, `npm test` passes and the owner has seen it: change its word to `'world'`, then look at it in its place.
+4. **Let it in** after the catalogue review, passing tests and [approval](#ten-rules-for-each-story).
+   Change its word to `'world'`, then look at it in its place.
 5. **Delete** the sketch from `legacy/` when the owner likes the new one better.
 
 ### The catalogue
@@ -234,6 +279,17 @@ style.html      the art style on one small scene; catalogue.html is the catalogu
 
 ## Pull requests
 
+Attach the revision, exact replay command, inputs, expected and actual results for each check.
+When two changes touch the same kept picture, record their common starting commit and merge one
+at a time. Compare the second against updated `main`. Show its effect alone and both changes together.
+Get the owner's approval for any intentional change to a kept picture in that pull request before
+merging. Never refresh pictures just to pass or defer approval to a later review.
+
+- Run `npm run verify` locally before opening each pull request and again after any changes.
+  On Apple silicon, use `npm run verify:podman` for the same checks in Linux browsers.
+  Include the results in the pull request. This runs all three checks below in order.
+- Do not add or trigger CI workflows for pull request checks. Run them locally so work can
+  continue without waiting for a CI runner. Keep the existing deployment workflow for `main`.
 - One story, one pull request, from a branch. A new idea starts as a story in agenda, with criteria that can be checked, before any code.
 - Merge only when `npm test`, `npm run build` and `npm run check` all pass. Merging to `main` publishes the site, so leave nothing finished on another branch.
 - Change `README.md` if the player can do something new. Keep it short, and keep its "work in progress" banner until the owner says to take it down.
