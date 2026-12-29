@@ -7,7 +7,9 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --experimental-strip-types --no-warnings test/run.ts",
+    "verify:podman": "npm test && npm run build && node check/podman.cjs",
     "check": "node check/run.cjs",
+    "verify": "npm test && npm run build && npm run check",
     "style:keep": "vite build && node check/style.cjs --keep"
   },
   "repository": {
@@ -23,6 +25,7 @@
     "@types/three": "^0.188.0",
     "eslint": "^9.39.5",
     "globals": "^17.15.1",
+    "playwright": "1.56.1",
     "three": "^0.188.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.77.0",

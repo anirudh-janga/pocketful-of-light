@@ -234,6 +234,11 @@ style.html      the art style on one small scene; catalogue.html is the catalogu
 
 ## Pull requests
 
+- Run `npm run verify` locally before opening each pull request and again after any changes.
+  On Apple silicon, use `npm run verify:podman` for the same checks in Linux browsers.
+  Include the results in the pull request. This runs all three checks below in order.
+- Do not add or trigger CI workflows for pull request checks. Run them locally so work can
+  continue without waiting for a CI runner. Keep the existing deployment workflow for `main`.
 - One story, one pull request, from a branch. A new idea starts as a story in agenda, with criteria that can be checked, before any code.
 - Merge only when `npm test`, `npm run build` and `npm run check` all pass. Merging to `main` publishes the site, so leave nothing finished on another branch.
 - Change `README.md` if the player can do something new. Keep it short, and keep its "work in progress" banner until the owner says to take it down.

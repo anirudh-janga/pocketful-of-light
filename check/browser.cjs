@@ -14,8 +14,21 @@ exports.play = async (port, page, ready, tests) => {
   };
   let browser;
   try {
-    browser = await chromium.launch();
+    // The emulated x64 browser must launch each child directly under QEMU.
+    const args = process.env.EMULATED_CHROMIUM === '1' ? ['--no-zygote'] : [];
+    const desktop = process.env.DESKTOP_CHROMIUM === '1';
+    // The software renderer needs time for the four full-resolution photo tiles.
+    if (desktop) args.push('--disable-gpu-watchdog');
+    browser = await chromium.launch({ args, headless: !desktop });
     const p = await browser.newPage({ viewport: { width: 960, height: 600 } });
+    if (process.env.SAY) {
+      const renderer = await p.evaluate(() => {
+        const gl = document.createElement('canvas').getContext('webgl2');
+        const info = gl?.getExtension('WEBGL_debug_renderer_info');
+        return info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : 'renderer unavailable';
+      });
+      console.log(page, process.platform, process.arch, process.version, browser.version(), p.viewportSize(), renderer);
+    }
     p.on('pageerror', (e) => must(`no error: ${e.message}`, false));
     p.on('console', (m) => {
       if (m.type() === 'error' || /GL_INVALID|THREE\.WebGLProgram/.test(m.text())) must(`no error: ${m.text().slice(0, 200)}`, false);
