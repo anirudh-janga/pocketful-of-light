@@ -4,8 +4,8 @@
 > **🚧 A work in progress.** The game has been written again from the start, so today it is one small valley.
 > The rest of the island comes back piece by piece.
 
-**An open world game about a photographer exploring an island.** Wander wherever you like, ride the train, and take
-pictures of what you find: mountains, a glacier and a lake, cozy homes, wild flowers and animals, from sunrise to
+**An open world game about exploring an island.** Wander wherever you like, ride the train, and come close
+to what you find: mountains, a glacier and a lake, cozy homes, wild flowers and animals, from sunrise to
 starlight and from spring to winter. It is hand-drawn and cozy, with no people, no timers and no way to fail.
 
 ### ▶ [Play Pocketful of Light](https://anirudh-janga.github.io/pocketful-of-light/)
@@ -20,13 +20,12 @@ On an iPad, *Share → Add to Home Screen* runs it full-screen.
 | **Walk** | WASD, with Shift to hurry | Hold the lower left of the screen and slide |
 | **Look** | Click once, then move the mouse; Esc gives it back. Or drag, or the left and right arrows | Drag |
 | **Come closer** | Scroll, or + and - | Pinch |
-| **Take a picture** | Space, or click while the mouse looks round | The red button |
 | **Get on or off the train** | You begin on board. E, while it waits at the station | The button that appears |
 | **See the train from outside** | V, on board | The button |
 | **Change the hour, the season** | T, Y | The buttons at the top |
-| **Album, sound** | B, M | The buttons at the top |
+| **Sound** | M | The button at the top |
 
-A day takes twelve minutes. In winter the grass lies under snow, the cattle are indoors, white hares are out, and the lake freezes if the days are cold enough. Pictures stay on your own device, in the album.
+A day takes twelve minutes. In winter the grass lies under snow, the cattle are indoors, white hares are out, and the lake freezes if the days are cold enough.
 
 ## Working on it
 

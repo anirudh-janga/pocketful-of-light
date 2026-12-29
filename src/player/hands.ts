@@ -1,15 +1,13 @@
 import { Gaze } from './gaze.ts';
-import type { Wishes } from './photographer.ts';
+import type { Wishes } from './explorer.ts';
 // Turns keys, mouse and fingers into wishes. Nothing else in the game knows about them.
 export interface Orders {
   look(dx: number, dy: number): void;
   zoom(times: number): void;
   act(): void;
-  photo(): void;
   way(): void;
   hour(): void;
   season(): void;
-  album(): void;
   sound(): void;
 }
 const HELD: Record<string, readonly [number, number]> = {
@@ -26,9 +24,9 @@ export class Hands {
 
   constructor(canvas: HTMLElement, orders: Orders) {
     this.orders = orders;
-    this.gaze = new Gaze(canvas, orders.look, orders.photo);
+    this.gaze = new Gaze(canvas, orders.look);
     const press: Record<string, () => void> = {
-      e: orders.act, ' ': orders.photo, v: orders.way, t: orders.hour, y: orders.season, b: orders.album, m: orders.sound,
+      e: orders.act, v: orders.way, t: orders.hour, y: orders.season, m: orders.sound,
       '+': () => orders.zoom(1.2), '=': () => orders.zoom(1.2), '-': () => orders.zoom(1 / 1.2),
     };
     addEventListener('keydown', (e) => {
@@ -51,11 +49,6 @@ export class Hands {
     canvas.addEventListener('pointerdown', (e) => this.press(canvas, e));
     canvas.addEventListener('pointermove', (e) => this.move(canvas, e));
     for (const end of ['pointerup', 'pointercancel']) canvas.addEventListener(end, (e) => this.lift(e as PointerEvent));
-  }
-
-  /** Gives the mouse back, for when there is a page to read. */
-  letGo(): void {
-    this.gaze.letGo();
   }
 
   private press(canvas: HTMLElement, e: PointerEvent): void {

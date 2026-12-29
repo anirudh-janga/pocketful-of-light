@@ -6,7 +6,7 @@ import { COACH, ENGINE, SEAT } from '../things/train.ts';
 import { standing } from '../world/timetable.ts';
 import type { World } from '../world/world.ts';
 import { EYE, PACE, Paths } from './walk.ts';
-// You: a photographer with a camera. Either on foot, or in a seat by a window. From the train
+// You, and what your eyes see. Either on foot, or in a seat by a window. From the train
 // you can also look at it from outside. What you want comes in as wishes, not keys.
 export interface Wishes { ahead: number; aside: number; hurry: boolean }
 export type Way = 'eyes' | 'beside' | 'above';
@@ -15,7 +15,7 @@ export const WAYS: readonly Way[] = ['eyes', 'beside', 'above'];
 const FIELD = 52; // degrees from top to bottom, before any zoom
 const REACH = 3.4; // how near a carriage has to be to step in
 
-export class Photographer {
+export class Explorer {
   readonly camera = new THREE.PerspectiveCamera(FIELD, 1.6, 0.05, 1600);
   readonly paths: Paths;
   way: Way = 'eyes';

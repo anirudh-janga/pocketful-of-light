@@ -87,9 +87,9 @@ export const ODDITIES: readonly Oddity[] = [
   },
   {
     id: 'curtain', name: 'The village is missing when the game begins', mended: true,
-    seen: 'The first view is empty meadow, and a moment later all the houses are there. A picture could lack its finest details too.',
+    seen: 'The first view is empty meadow, and a moment later all the houses are there.',
     why: 'Shapes are taken in three to a frame, so that nothing stutters. The game waited for them to be made, but not to be taken in.',
-    cure: 'Before the curtain goes up, and before a picture, all of them are taken in at once.',
+    cure: 'Before the curtain goes up, all of them are taken in at once.',
     where: ['src/draw/view.ts', 'src/draw/crowd.ts'], check: 'check/demo.cjs',
   },
   {

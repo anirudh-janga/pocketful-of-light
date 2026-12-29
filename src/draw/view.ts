@@ -73,26 +73,21 @@ export class View {
   }
 
   draw(cam: THREE.PerspectiveCamera, dt: number, size: { w: number; h: number }): void {
-    this.prepare(cam, dt, size.h);
-    this.painter.render(this.scene, cam, { ...size, lamp: this.sky.now.lamp });
-  }
-
-  /** When every shape asked for has been made and taken in: before the curtain goes up, and before a picture. */
-  async settled(): Promise<void> {
-    await this.store.settled();
-    this.crowd.welcome();
-  }
-
-  /** All that has to be ready before a picture is drawn. */
-  prepare(cam: THREE.PerspectiveCamera, dt: number, high: number): void {
     const { year, world: { state, beings } } = this;
     light.uTime.value = state.time;
     this.turnYear(dt);
     this.sky.set(state.hour, year.season);
     this.sky.follow(cam.position);
-    this.crowd.draw(drawn(beings, year), cam, high, dt);
+    this.crowd.draw(drawn(beings, year), cam, size.h, dt);
     this.meadow.update(cam);
     this.mirror.update(this.scene, cam);
+    this.painter.render(this.scene, cam, { ...size, lamp: this.sky.now.lamp });
+  }
+
+  /** When every shape asked for has been made and taken in, before the curtain goes up. */
+  async settled(): Promise<void> {
+    await this.store.settled();
+    this.crowd.welcome();
   }
 }
 
