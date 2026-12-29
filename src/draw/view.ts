@@ -87,6 +87,7 @@ export class View {
   /** When every shape asked for has been made and taken in, before the curtain goes up. */
   async settled(): Promise<void> {
     await this.store.settled();
+    await this.crowd.models();
     this.crowd.welcome();
   }
 }

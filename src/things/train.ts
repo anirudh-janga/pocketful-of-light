@@ -5,10 +5,11 @@ import { stand } from '../lib/matrix.ts';
 import type { Mat4 } from '../lib/matrix.ts';
 import { TAU } from '../lib/numbers.ts';
 import { tint } from './joinery.ts';
+import { GAUGE } from './track.ts';
 // The first train, drawn anew: a small green tank engine, and wooden carriages with a
 // balcony at each end. Where each is comes from the timetable. z is forward, y is up
 // from the top of the rail.
-export const ENGINE = 2.9;
+export const ENGINE = 7.6; // the test engine with its tender; the green one is 2.9
 export const COACH = 4.1;
 export const COACHES = 3;
 const GREEN: Paint = { color: '#356b4e', kind: 'metal' };
@@ -17,8 +18,8 @@ const RED: Paint = { color: '#b0382f', kind: 'metal' };
 const BRASS: Paint = { color: '#d2a544', kind: 'metal' };
 const STEEL: Paint = { color: '#a9adb0', kind: 'metal' };
 
-interface Rolling { back: number }
-const onRails = (s: Rolling, senses: Senses): Mat4 => {
+export interface Rolling { back: number }
+export const onRails = (s: Rolling, senses: Senses): Mat4 => {
   const p = senses.rail(s.back);
   return stand(p.x, p.y, p.z, p.turn, 1, -p.climb);
 };
@@ -28,7 +29,7 @@ const spin = (gone: number, r: number, spots: readonly number[]): Mat4[] =>
 function wheels(seed: number, level: 1 | 2 | 3 | 4, r: number, paint: Paint, spokes: number): Shape {
   const s = new Shaper(seed, level);
   for (const m of [-1, 1]) {
-    const x = m * 0.165;
+    const x = (m * GAUGE) / 2;
     s.tube([x - 0.018, 0, 0], [x + 0.018, 0, 0], r, r, STEEL, 20);
     s.tube([x - m * 0.012, 0, 0], [x - m * 0.028, 0, 0], r + 0.016, r + 0.016, STEEL, 20);
     s.level(2, () => {
@@ -63,7 +64,7 @@ export const engine: Thing<Rolling> = {
       body: engineBody(seed, level), wheel: wheels(seed, level, R, RED, 10), small: wheels(seed, level, 0.1, RED, 8), rods: rods.done(),
     };
   },
-  start: () => ({ back: ENGINE / 2 }),
+  start: () => ({ back: 1.45 }),
   where: onRails,
   pose(s, senses): Pose {
     const { gone } = senses.rail(s.back);
@@ -73,7 +74,6 @@ export const engine: Thing<Rolling> = {
       rods: [stand(0, R + Math.cos(a) * CRANK, Math.sin(a) * CRANK)],
     };
   },
-  joins: { railway: (site) => void site.put({ x: 0, z: 0, seed: 1 }) },
 };
 
 function engineBody(seed: number, level: 1 | 2 | 3 | 4): Shape {

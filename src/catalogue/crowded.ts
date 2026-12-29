@@ -22,6 +22,7 @@ export function crowdOf(list: (t: number) => Iterable<Drawn>): Made & { crowd: C
     view: ({ cam, high, dt, t }) => crowd.draw(list(t), cam, high, dt),
     ready: async () => {
       await shapes().settled();
+      await crowd.models();
       crowd.welcome();
     },
   };
@@ -33,7 +34,7 @@ function stageSenses(t: number, act: string, room: number): Senses {
   return {
     time: t, hour: 11, visitor: act === 'watch' ? [0, room * 2] : null, act, ground: () => 0,
     dry: (x, z) => Math.hypot(x, z) < room,
-    rail: () => ({ x: 0, y: 0, z: 0, turn: 0, climb: 0, gone: running ? t * SPEED : 0, speed: running ? SPEED : 0 }),
+    rail: (back) => ({ x: 0, y: 0, z: -back, turn: 0, climb: 0, gone: running ? t * SPEED : 0, speed: running ? SPEED : 0 }),
   };
 }
 

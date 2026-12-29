@@ -10,6 +10,7 @@ export type { Kind, Leaf, Paint } from './paint.ts';
 export { dressed, foliage } from './dress.ts';
 export type { Card } from './dress.ts';
 export { leafMaterial, leafShadow, solidMaterial, solidShadow } from './surfaces.ts';
+export { asMade } from './model.ts';
 export { fieldPictures } from './field.ts';
 export type { Field, FieldCover, FieldPictures } from './field.ts';
 export { groundMaterial, mountainMaterial } from './ground.ts';

@@ -27,6 +27,12 @@ export function times(a: Mat4, b: Mat4): Mat4 {
   return out;
 }
 
+/** The way back, for a place that is turned and moved and no larger or smaller. */
+export function back(m: Mat4): Mat4 {
+  const to = (k: number): number => -(m[k] * m[12] + m[k + 1] * m[13] + m[k + 2] * m[14]);
+  return [m[0], m[4], m[8], 0, m[1], m[5], m[9], 0, m[2], m[6], m[10], 0, to(0), to(4), to(8), 1];
+}
+
 export function apply(m: Mat4, [x, y, z]: V3): V3 {
   return [
     m[0] * x + m[4] * y + m[8] * z + m[12],

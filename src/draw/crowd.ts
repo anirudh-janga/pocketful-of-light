@@ -8,6 +8,7 @@ import { detailOf, levelFor } from '../detail/sizer.ts';
 import type { Mat4 } from '../lib/matrix.ts';
 import { smooth } from '../lib/numbers.ts';
 import { stand, times } from '../lib/matrix.ts';
+import { Model } from './model.ts';
 import { leafMaterial, leafShadow, solidMaterial, solidShadow } from '../style/index.ts';
 // Draws every thing there is, however many. All that share a shape are drawn together, in
 // up to four groups by how much detail they need just now.
@@ -116,6 +117,7 @@ export class Crowd {
   private readonly leaf = leafMaterial();
   private readonly shadows = { solid: solidShadow(), leaves: leafShadow() };
   private readonly rooms = new Map<string, THREE.Material>();
+  private readonly made = new Map<string, Model>();
   private readonly ball = new THREE.Sphere();
   private readonly view = new THREE.Frustum();
   private readonly m = new THREE.Matrix4();
@@ -135,6 +137,20 @@ export class Crowd {
     this.families.clear();
     this.arrived.length = 0;
     this.store.hush(this.hear);
+  }
+
+  /** When the shapes that come from files are here. */
+  async models(): Promise<void> {
+    await Promise.all([...this.made.values()].map((m) => m.ready));
+  }
+
+  private model(d: Drawn): void {
+    let m = this.made.get(d.thing.id);
+    if (!m) {
+      this.made.set(d.thing.id, (m = new Model(d.thing)));
+      this.group.add(m.group);
+    }
+    m.place(d.at, d.pose);
   }
 
   private family(key: string): Family {
@@ -185,8 +201,10 @@ export class Crowd {
     const lens = (screen * cam.projectionMatrix.elements[5]) / 2;
     const eye = cam.position;
     this.seen.clear();
+    for (const m of this.made.values()) m.group.visible = false;
     for (const d of list) this.one(d, eye, lens);
     this.corners = 0;
+    for (const m of this.made.values()) if (m.group.visible) this.corners += m.corners;
     for (const f of this.families.values()) {
       for (const kinds of f.parts.values()) {
         for (const l of kinds) {
@@ -218,6 +236,7 @@ export class Crowd {
     const inView = this.view.intersectsSphere(this.ball);
     if ((blooms || gap > SHADOW) && !inView) return;
     if (inView && dots > NOTICED) this.seen.add(thing.id);
+    if (thing.model) return void this.model(d);
     if (thing.room && !this.rooms.has(thing.id)) this.rooms.set(thing.id, solidMaterial(thing.room));
     if (there < 1) at = times(at, stand(0, 0, 0, 0, Math.max(0.02, there)));
     const want = this.fixed ?? detailOf(dots, this.sharp);

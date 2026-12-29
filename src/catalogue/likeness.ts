@@ -2,7 +2,7 @@
 // at, and whose they are, is read from the tables in references/README.md, and nowhere else.
 /** A look of its own is written after a stroke: flowers/1 is the poppies. */
 export const LIKENESS: Readonly<Record<string, readonly string[]>> = {
-  engine: ['trains/wengernalp'], coach: ['trains/wengernalp'],
+  princess: ['trains/princess-elizabeth'], engine: ['trains/wengernalp'], coach: ['trains/wengernalp'],
   'train-express': ['trains/princess-elizabeth'], 'car-express': ['trains/princess-elizabeth'],
   'train-sleeper': ['trains/wagons-lits'], 'car-sleeperCar': ['trains/wagons-lits', 'interiors/sleeper-outside', 'interiors/sleeper-livery'],
   'room-sleeper': ['interiors/sleeper-bed', 'interiors/sleeper-basin', 'interiors/sleeper-drawing'],

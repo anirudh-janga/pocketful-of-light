@@ -52,6 +52,9 @@ export interface Thing<State = unknown> {
   /** pure: the same look, seed and level always give the same shape */
   recipe(look: number, seed: number, level: Level): Parts;
 
+  /** its shape is a file made elsewhere; `apart` names the parts that belong to a second vehicle */
+  model?: { file: string; apart: Readonly<Record<string, readonly string[]>> };
+
   acts?: readonly (readonly [id: string, name: string])[];
   start?(seed: number, at: Mat4, index: number): State;
   /** pure for whoever looks on: what it does next */
