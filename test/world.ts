@@ -5,7 +5,7 @@ import { sunAt, TILT } from '../src/style/hours.ts';
 import { firnmere } from '../src/map/firnmere.ts';
 import { coverOf } from '../src/map/colours.ts';
 import { Land } from '../src/map/land.ts';
-import { MOST, thick } from '../src/style/shaders/grass.ts';
+import { MOST, grown, thick } from '../src/style/shaders/grass.ts';
 import { apply, bent } from '../src/lib/matrix.ts';
 import { along } from '../src/map/railway.ts';
 import { curveOf } from '../src/things/bridges.ts';
@@ -78,6 +78,13 @@ must('leaving one thing out moves no house', JSON.stringify(without.map((b) => b
   must('there are flowers', flowers.length > 100);
   must('no flower stands on a built floor', flowers.every((b) => w.land.toFloor(b.at[12], b.at[14]) > 0.5));
   between('blades beside you at the edge of a lane, for each there can be', thick(0, 1) / MOST, 0.99, 1.001);
+  // as you walk a step, no blade that is wide enough to see grows much taller
+  for (let far = 1.5; far < 12; far += 0.5) {
+    for (let rank = 0; rank < thick(far, 0); rank += 50) {
+      const [before, after] = [far, far - 0.33].map((d) => grown((thick(d, 0) - rank) / thick(d, 0)));
+      between(`how much a blade grows in a step, ${far} away`, after.tall - before.tall, 0, 0.1);
+    }
+  }
 }
 
 // ---- time

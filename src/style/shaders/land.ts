@@ -21,7 +21,8 @@ export const NEAR_MARKS = `
   diffuseColor.rgb*=1.+gr*pth*tf*mix(.3,1.,fd);
   // close by the ground is seen between the blades: in their shade, and darkest between the tufts
   float below=gr*smoothstep(.38,.41,lane)*(1.-smoothstep(2.,9.,DD))*smoothstep(.1,.5,map.a)*(1.-smoothstep(.1,.8,uSnow));
-  if(below>0.) diffuseColor.rgb*=mix(1.,.72+.1*(1.-smoothstep(0.,.16,tuft(vW.xz,MEADOW_TUFT).z)),below);
+  float hollow=mix(.5,.72,smoothstep(1.5,5.,distance(vW.xz,cameraPosition.xz))); // right at your feet a gap is deep shade
+  if(below>0.) diffuseColor.rgb*=mix(1.,hollow+.1*(1.-smoothstep(0.,.16,tuft(vW.xz,MEADOW_TUFT).z)),below);
   vec2 fc=floor(X*1.9),fp=fract(X*1.9)-.5-(vec2(gh(fc+3.),gh(fc+8.))-.5)*.5;
   float pn=gn(X*.11+20.),kind=floor(gn(X*.07+51.)*5.99);
   vec3 fl=kind<2.?vec3(.95,.93,.86):kind<3.?vec3(.95,.72,.1):kind<4.?vec3(.8,.09,.06):vec3(.16,.26,.8);

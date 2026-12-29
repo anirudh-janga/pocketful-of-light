@@ -37,7 +37,7 @@ One unit is about 3 metres, and marks such as bricks are sized for that.
 |---|---|
 | Any solid shape, made of something | `dressed(shape, { color, kind })`. Kinds: plain, stone, boards, plaster, shingle, glass, metal, lamp, fur, stem, rock. `pied` is fur with patches: its `mark` says how far inside one a spot is |
 | Leaves, needles, hanging strands, blossom | `foliage(cards, color, picture, year)` |
-| Grass that moves in the wind and parts at your feet | `Meadow`, on a `Field`. Its `FieldCover` says where lanes and floors end: grass hangs over a lane, and none grows through a floor |
+| Grass that moves in the wind and parts at your feet | `Meadow`, on a `Field`. Neighbours lie and sway together, and close by you see the veins of real blades ([veins.ts](veins.ts)). Its `FieldCover` says where lanes and floors end: grass hangs over a lane, and none grows through a floor |
 | Ground, mountains, still and running water | `groundMaterial`, `mountainMaterial`, `lakeMaterial`, `streamMaterial` |
 | Reflections in water | `Mirror` |
 | The hour, the season, the sun and moon | `Sky`, `setSeason`, `daylight`, `sunAt`, `moonAt` |

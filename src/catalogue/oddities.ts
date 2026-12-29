@@ -158,6 +158,20 @@ export const ODDITIES: readonly Oddity[] = [
     cure: 'The ground under the blades lies in their shade. Blades are narrow at the root, and the edge of a lane is as thick as the meadow.',
     where: ['src/style/grass.ts', 'src/style/shaders/land.ts'], check: 'check/style.cjs',
   },
+  {
+    id: 'sprouting', name: 'Grass grows as you walk', mended: true,
+    seen: 'Walk through a meadow and look a few steps ahead: new blades rise out of the ground.',
+    why: 'Far grass has fewer blades. Each one that joined as you came near started with no height.',
+    cure: 'A new blade is nearly as tall as the rest but thin as a hair, and thickens as you come.',
+    where: ['src/style/shaders/grass.ts'], check: 'test/world.ts',
+  },
+  {
+    id: 'crossing', name: 'Blades cut through each other', mended: true,
+    seen: 'In the wind, blades that stand side by side swing through one another.',
+    why: 'Each blade leaned its own way and swayed to its own beat.',
+    cure: 'Neighbours lie the same way and sway as one, in ripples that run through the field. A few still touch, most of them at the root.',
+    where: ['src/style/shaders/grass.ts'], check: null,
+  },
 ];
 export const oddity = (id: string): Oddity => {
   const o = ODDITIES.find((q) => q.id === id);
