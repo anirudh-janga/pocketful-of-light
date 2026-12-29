@@ -41,10 +41,14 @@ export function workings(things: Registry): Entry[] {
     paving: { from: [0.6, 0.6], make: () => shown('platform') },
     bare: {
       ground: false, sky: true, acts: PASS,
-      make: () => driven(piece(-68.4, 14, 3, 0.8), (t) => { // along the edge of a lane, looking down
-        const z = 15 - thereAndBack(t, 24) * 2;
-        return { at: [-68.2, 1.1, z], to: [-68.7, 0, z - 1.2] };
-      }),
+      make: () => {
+        const made = piece(-68.4, 14, 3, 0.8);
+        return driven(made, (t) => { // along the edge of a lane, looking down
+          const z = 15 - thereAndBack(t, 24) * 2;
+          const y = made.floor?.(-68.2, z) ?? 0;
+          return { at: [-68.2, y + 0.6, z], to: [-68.7, y, z - 0.8] };
+        });
+      },
     },
     blades: {
       ground: false, sky: true, acts: PASS,
