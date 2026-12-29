@@ -129,7 +129,7 @@ export const PENCIL = `
   float near=smoothstep(.86,.34,d0);
   float ln=smoothstep(.0035,.014,dd);
   ln=max(ln,smoothstep(.16,.42,length(l-r)+length(u-d))*.55*smoothstep(.62,.3,d0));
-  ln*=mix(.22,1.,near)*smoothstep(.55,1.,min(texture2D(tSrc,vUv).a,min(min(texture2D(tSrc,vUv+vec2(q.x,
+  ln*=mix(.22,1.,near)*smoothstep(.9,1.,min(texture2D(tSrc,vUv).a,min(min(texture2D(tSrc,vUv+vec2(q.x,
     0.)).a,texture2D(tSrc,vUv-vec2(q.x,0.)).a),min(texture2D(tSrc,vUv+vec2(0.,q.y)).a,texture2D(tSrc,
     vUv-vec2(0.,q.y)).a))))*(.72+.28*ns(vUv/uPx*.11));
   if(d0>.995)ln=0.;

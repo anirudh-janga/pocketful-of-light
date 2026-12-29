@@ -109,7 +109,7 @@ export const platform: Thing = {
         site.take(x, z, 1.3);
         site.put({ x, z, at: stand(x, p.y - 0.06, z, p.turn), seed: (k % 3) + 1 });
         const [dx, dz] = [Math.sin(p.turn), Math.cos(p.turn)];
-        site.deck({ a: [x - dx, p.y - 0.06, z - dz], b: [x + dx, p.y - 0.06, z + dz], half: 0.85 });
+        site.deck({ a: [x - dx, p.y - 0.06, z - dz], b: [x + dx, p.y - 0.06, z + dz], half: 0.85 }, true);
       });
     },
   },

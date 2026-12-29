@@ -12,6 +12,8 @@ import type { Card, Field, FieldCover } from './index.ts';
 const [COUNT, CELL, WIDE] = [81, 0.5, 40];
 const START = -WIDE / 2;
 const POND = [7, 5, 4.5] as const;
+const EDGES = 320;
+const lane = (x: number, z: number): number => Math.abs(x + 1.5 + Math.sin(z * 0.4));
 
 const at = (x: number, z: number): number => {
   const shore = Math.hypot(x - POND[0], z - POND[1]) - POND[2];
@@ -20,7 +22,9 @@ const at = (x: number, z: number): number => {
 
 function field(): { field: Field; cover: FieldCover; ground: THREE.BufferGeometry } {
   const height = new Float32Array(COUNT * COUNT);
-  const cover = { grass: new Uint8Array(COUNT * COUNT * 4), map: new Uint8Array(COUNT * COUNT * 4) };
+  const cover = {
+    grass: new Uint8Array(COUNT * COUNT * 4), map: new Uint8Array(COUNT * COUNT * 4), edge: new Uint8Array(EDGES * EDGES * 2),
+  };
   const g = new THREE.PlaneGeometry(WIDE, WIDE, COUNT - 1, COUNT - 1).rotateX(-Math.PI / 2);
   const p = g.attributes.position;
   const color = new Float32Array(COUNT * COUNT * 3);
@@ -30,9 +34,12 @@ function field(): { field: Field; cover: FieldCover; ground: THREE.BufferGeometr
     p.setY(k, height[k]);
     const c = GRASS[hills(x / 5, z / 5, 2) > 0.5 ? 1 : 0];
     color.set(c, k * 3);
-    const lane = Math.min(255, Math.abs(x + 1.5 + Math.sin(z * 0.4)) * 32);
     cover.grass.set([...c.map((v) => v ** (1 / 2.2) * 255), 255], k * 4);
-    cover.map.set([lane, 255, 255, height[k] > 0.12 ? 255 : 0], k * 4);
+    cover.map.set([Math.min(255, lane(x, z) * 32), 255, 255, height[k] > 0.12 ? 255 : 0], k * 4);
+  }
+  for (let k = 0; k < EDGES * EDGES; k++) {
+    const [x, z] = [k % EDGES, Math.floor(k / EDGES)].map((v) => START + (v + 0.5) * (WIDE / EDGES));
+    cover.edge.set([Math.min(1, lane(x, z) / 3) * 255, 255], k * 2);
   }
   g.setAttribute('color', new THREE.BufferAttribute(color, 3));
   g.computeVertexNormals();

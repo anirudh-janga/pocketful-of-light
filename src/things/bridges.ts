@@ -136,8 +136,8 @@ export const footbridge: Thing = {
         const y = Math.max(site.land.at(f.x - dx * half, f.z - dz * half), site.land.at(f.x + dx * half, f.z + dz * half)) + 0.03;
         site.take(f.x, f.z, half + 0.4);
         site.put({ x: f.x, z: f.z, y, turn: f.turn, look: long ? 0 : 1, seed: 1 });
-        site.deck({ a: [f.x - dx * half, y, f.z - dz * half], b: [f.x, y + 0.3, f.z], half: 0.45 });
-        site.deck({ a: [f.x, y + 0.3, f.z], b: [f.x + dx * half, y, f.z + dz * half], half: 0.45 });
+        site.deck({ a: [f.x - dx * half, y, f.z - dz * half], b: [f.x, y + 0.3, f.z], half: 0.45 }, true);
+        site.deck({ a: [f.x, y + 0.3, f.z], b: [f.x + dx * half, y, f.z + dz * half], half: 0.45 }, true);
       }
     },
   },

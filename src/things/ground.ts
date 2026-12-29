@@ -189,7 +189,7 @@ export const flowers: Thing = {
         const patch = smooth(0.5, 0.66, hills(x / 11 + 20, z / 11, 3));
         if (luck > 0.05 + patch * 0.62) continue;
         const y = land.at(x, z);
-        if (y > 24 || land.slope(x, z) > 0.6 || !site.open(x, z, 0.7) || land.gap(land.shade, x, z) > 0.5) continue;
+        if (y > 24 || land.slope(x, z) > 0.6 || !site.open(x, z, 0.7) || land.toFloor(x, z) < 0.6 || land.gap(land.shade, x, z) > 0.5) continue;
         const kind = Math.floor(noise(x / 16 + 51, z / 16) * 0.999 * 7) % BLOOMS.length;
         site.put({ x, z, y, turn, size, look: d.chance(0.8) ? kind : Math.floor(d.next() * BLOOMS.length), seed: (k % 3) + 1 });
       }

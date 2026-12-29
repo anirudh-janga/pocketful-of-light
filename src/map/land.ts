@@ -11,6 +11,14 @@ import type { Railway } from './railway.ts';
 
 export const CELL = 0.625;
 const FAR = 8; // distances are kept up to this many units
+/** A built floor on the ground, from a to b and so far to each side: nothing grows through it. */
+export interface Floor { ax: number; az: number; bx: number; bz: number; half: number }
+/** How far a spot is from a line between two others. */
+export const offLine = (x: number, z: number, ax: number, az: number, bx: number, bz: number): number => {
+  const [dx, dz] = [bx - ax, bz - az];
+  const t = clamp(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1), 0, 1);
+  return Math.hypot(x - ax - dx * t, z - az - dz * t);
+};
 export interface Lane { name: string; homes: number; line: Point[] }
 /** Where a lane meets a stream. */
 export interface Ford { x: number; z: number; y: number; turn: number; half: number }
@@ -31,6 +39,7 @@ export class Land {
   readonly railway: Railway;
   readonly lanes: Lane[];
   readonly fords: Ford[] = [];
+  readonly floors: Floor[] = [];
 
   constructor(map: MapPlan) {
     this.map = map;
@@ -164,6 +173,11 @@ export class Land {
     const i = clamp(Math.round((x - this.start) / CELL), 0, this.count - 1);
     const j = clamp(Math.round((z - this.start) / CELL), 0, this.count - 1);
     return list[j * this.count + i];
+  }
+
+  /** How far to the nearest built floor; 0 on it. */
+  toFloor(x: number, z: number): number {
+    return this.floors.reduce((m, f) => Math.min(m, Math.max(0, offLine(x, z, f.ax, f.az, f.bx, f.bz) - f.half)), FAR);
   }
 
   slope(x: number, z: number): number {

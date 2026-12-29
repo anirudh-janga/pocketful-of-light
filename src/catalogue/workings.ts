@@ -38,6 +38,18 @@ export function workings(things: Registry): Entry[] {
     dice: { looks: ['Spruce', 'Farmhouse'], acts: LEVELS.slice(1), make: (k) => sweeping(shown(k ? 'farmhouse' : 'spruce'), () => 1) },
     late: { looks: names, make: (k) => sweeping(shown(EXAMPLES[k]), (t) => 1 + 3 * Math.min(1, (t % 4) / 2.2)) },
     grass: { ground: false, sky: true, acts: PASS, make: () => piece(-66, 8, 3, 0.8, (t) => [-72 + ((t * 0.9) % 14), 8]) },
+    paving: { from: [0.6, 0.6], make: () => shown('platform') },
+    bare: {
+      ground: false, sky: true, acts: PASS,
+      make: () => {
+        const made = piece(-68.4, 14, 3, 0.8);
+        return driven(made, (t) => { // along the edge of a lane, looking down
+          const z = 15 - thereAndBack(t, 24) * 2;
+          const y = made.floor?.(-68.2, z) ?? 0;
+          return { at: [-68.2, y + 0.6, z], to: [-68.7, y, z - 0.8] };
+        });
+      },
+    },
     blades: {
       ground: false, sky: true, acts: PASS,
       make: () => {
