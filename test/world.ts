@@ -3,7 +3,9 @@ import { Gate, Registry } from '../src/core/registry.ts';
 import type { Thing } from '../src/core/thing.ts';
 import { sunAt, TILT } from '../src/style/hours.ts';
 import { firnmere } from '../src/map/firnmere.ts';
+import { coverOf } from '../src/map/colours.ts';
 import { Land } from '../src/map/land.ts';
+import { MOST, thickBlades } from '../src/style/shaders/grass.ts';
 import { apply, bent } from '../src/lib/matrix.ts';
 import { along } from '../src/map/railway.ts';
 import { curveOf } from '../src/things/bridges.ts';
@@ -57,6 +59,26 @@ must('the same map gives the same world', JSON.stringify(world().beings.map((b) 
 const without = world(new Gate({ ...ADMITTED, cow: 'drawing' })).beings.filter((b) => b.thing.id === 'farmhouse');
 must('leaving one thing out moves no house', JSON.stringify(without.map((b) => b.at))
   === JSON.stringify(w.beings.filter((b) => b.thing.id === 'farmhouse').map((b) => b.at)));
+
+// ---- nothing grows through a floor that lies on the ground
+{
+  const { edge } = coverOf(w.land);
+  const net = Math.sqrt(edge.length / 2);
+  const spot = (v: number): number => Math.floor(((v - w.land.start) / w.land.map.wide) * net);
+  const floors = w.beings.filter((b) => b.thing.id === 'platform');
+  must('the station has a platform', floors.length > 5);
+  for (const { at } of floors) {
+    for (const aside of [-0.8, 0, 0.8]) {
+      const [x, , z] = apply(at, [aside, 0, 0]);
+      const off = (edge[(spot(z) * net + spot(x)) * 2 + 1] / 255) * 1.5;
+      between(`units off the platform, as the grass sees it, at ${x.toFixed(1)}, ${z.toFixed(1)}`, off, 0, 0.034); // it stands from .035 on
+    }
+  }
+  const flowers = w.beings.filter((b) => b.thing.id === 'flowers');
+  must('there are flowers', flowers.length > 100);
+  must('no flower stands on a built floor', flowers.every((b) => w.land.toFloor(b.at[12], b.at[14]) > 0.5));
+  between('blades beside you at the edge of a lane, for each there can be', thickBlades(0, 1) / MOST, 0.99, 1.001);
+}
 
 // ---- time
 const trip = roundTrip(land.railway.length);

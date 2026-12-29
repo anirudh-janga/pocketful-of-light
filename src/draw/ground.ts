@@ -8,8 +8,10 @@ import type { Field, FieldPictures } from '../style/index.ts';
 // The ground you walk on, and the mountains it runs on into.
 
 /** The land as the style wants to know it. */
-export const fieldOf = (land: Land): Field =>
-  ({ count: land.count, cell: CELL, start: land.start, wide: land.map.wide, height: land.height, at: (x, z) => land.at(x, z) });
+export const fieldOf = (land: Land): Field => ({
+  count: land.count, cell: CELL, start: land.start, wide: land.map.wide, height: land.height,
+  at: (x, z) => land.at(x, z), lane: (x, z) => land.gap(land.toLane, x, z),
+});
 
 const TILE = 48; // spots to a side of each piece, so that what is out of view costs nothing
 

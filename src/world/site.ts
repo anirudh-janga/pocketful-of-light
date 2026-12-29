@@ -46,8 +46,10 @@ export class Site {
     return p;
   }
 
-  deck(d: Deck): void {
+  /** `low`: it lies on the ground, so nothing may grow through it */
+  deck(d: Deck, low = false): void {
     this.decks.push(d);
+    if (low) this.land.floors.push({ ax: d.a[0], az: d.a[2], bx: d.b[0], bz: d.b[2], half: d.half });
   }
 
   /** Keeps others from being put here. */

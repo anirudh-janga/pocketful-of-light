@@ -2,7 +2,7 @@ import { hills, mix, noise, smooth } from '../lib/numbers.ts';
 import type { V3 } from '../lib/matrix.ts';
 import { GRASS, HAY, ICE, ROCK, SAND, SLATE, SNOW, WOOD } from '../style/palette.ts';
 import type { Land } from './land.ts';
-import { CELL } from './land.ts';
+import { CELL, offLine } from './land.ts';
 import type { MapPlan } from './types.ts';
 // What colour the land is, and how long the grass grows on it. Numbers only.
 
@@ -43,9 +43,36 @@ export interface Cover {
   grass: Uint8Array;
   /** how far to a lane, a rail and a home, and how long the grass is */
   map: Uint8Array;
+  /** how far to a lane and to a built floor, on a finer net */
+  edge: Uint8Array;
 }
 const FAR = 8;
 const screen = (v: number): number => (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055) * 255;
+
+/** Where lanes and built floors end, on a finer net: how far to each, 255 being 3 units and 1.5. */
+const EDGES = 1920;
+function edgesOf(land: Land): Uint8Array {
+  const out = new Uint8Array(EDGES * EDGES * 2).fill(255);
+  const cell = land.map.wide / EDGES;
+  const draw = (at: 0 | 1, far: number, half: number, ax: number, az: number, bx: number, bz: number): void => {
+    const r = far + half;
+    const span = (a: number, b: number): [number, number] => [Math.max(0, Math.floor((Math.min(a, b) - r - land.start) / cell)),
+      Math.min(EDGES - 1, Math.ceil((Math.max(a, b) + r - land.start) / cell))];
+    const [i0, i1] = span(ax, bx);
+    const [j0, j1] = span(az, bz);
+    for (let j = j0; j <= j1; j++) {
+      for (let i = i0; i <= i1; i++) {
+        const d = offLine(land.start + (i + 0.5) * cell, land.start + (j + 0.5) * cell, ax, az, bx, bz) - half;
+        const k = (j * EDGES + i) * 2 + at;
+        out[k] = Math.min(out[k], (Math.max(0, d) / far) * 255);
+      }
+    }
+  };
+  for (const { line } of land.lanes) for (let i = 1; i < line.length; i++) draw(0, 3, 0, ...line[i - 1], ...line[i]);
+  // one spot wider all round, so that nothing stands on the rim of a floor
+  for (const f of land.floors) draw(1, 1.5, f.half + cell, f.ax, f.az, f.bx, f.bz);
+  return out;
+}
 
 /** The whole of the land at once, spot by spot. */
 export function coverOf(land: Land): Cover {
@@ -53,7 +80,7 @@ export function coverOf(land: Land): Cover {
   const total = n * n;
   const c: Cover = {
     normal: new Float32Array(total * 3), ground: new Float32Array(total * 3),
-    grass: new Uint8Array(total * 4), map: new Uint8Array(total * 4),
+    grass: new Uint8Array(total * 4), map: new Uint8Array(total * 4), edge: edgesOf(land),
   };
   const h = land.height;
   for (let j = 0; j < n; j++) {

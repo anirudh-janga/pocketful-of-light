@@ -144,6 +144,20 @@ export const ODDITIES: readonly Oddity[] = [
     why: 'Blades turn to face you, but not those right below you. The backs of those were lit as if they faced into the ground.',
     cure: 'Both sides of a blade are lit from above.', where: ['src/style/grass.ts'], check: 'check/style.cjs',
   },
+  {
+    id: 'paving', name: 'Grass through the platform', mended: true,
+    seen: 'Grass and flowers come up between the stones of the station platform, and through the ends of footbridges.',
+    why: 'You could walk on those floors, but the land was never told that they were there.',
+    cure: 'A floor that lies on the ground is told to the land, and nothing grows within it.',
+    where: ['src/world/site.ts', 'src/map/colours.ts', 'src/things/ground.ts'], check: 'test/world.ts',
+  },
+  {
+    id: 'bare', name: 'Bare green between the blades', mended: true,
+    seen: 'Look down at your feet, or at the edge of a lane, and flat green shows between a few blades with their ends cut square.',
+    why: 'The ground had nothing on it, and there can never be enough blades to hide all of it.',
+    cure: 'Short grass is painted on the ground. Tufts fill the gaps, everything is narrow at the root, and the edge of a lane is as thick as the meadow.',
+    where: ['src/style/grass.ts', 'src/style/strokes.ts', 'src/style/shaders/land.ts'], check: 'check/style.cjs',
+  },
 ];
 export const oddity = (id: string): Oddity => {
   const o = ODDITIES.find((q) => q.id === id);
