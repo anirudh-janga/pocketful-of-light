@@ -1,0 +1,20 @@
+{
+  "about": "Four places to look at one patch of meadow from, in four lights. Lengths are in world units (3 m each), angles in radians, hours on the clock of the game.",
+  "patch": [-66, 8],
+  "time": 225.5,
+  "day": 0,
+  "views": {
+    "ground": { "stand": [-70, 8], "camera": [-66.9, 0.1, 8], "to": [-65.7, 0.08, 8], "zoom": 1, "reach": "A study only: no player can put their eyes 0.1 units above the ground." },
+    "eye": { "stand": [-67.6, 8], "to": [-66, 0, 8], "zoom": 1, "reach": "On foot, with eyes 0.55 units above the ground." },
+    "train": { "aboard": true, "turn": -1.5708, "pitch": -0.12, "zoom": 1, "reach": "From the seat by the window, as the train runs past." },
+    "zoom": { "stand": [-72, 8], "to": [-66, 0.1, 8], "zoom": 5, "reach": "On foot, with the view drawn in five times." }
+  },
+  "scenes": {
+    "daylight": { "hour": 13, "season": 1 },
+    "backlight": { "hour": 6.6, "season": 1 },
+    "dusk": { "hour": 20.2, "season": 1 },
+    "winter": { "hour": 12, "season": 3 }
+  },
+  "sizes": [[1440, 900], [1920, 1080]],
+  "qualities": { "highest": 0, "lowest": 4 }
+}

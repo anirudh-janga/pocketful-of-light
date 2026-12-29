@@ -25,7 +25,7 @@ function check(architecture, command) {
 
 async function verify() {
   try {
-    for (const name of ['package.json', 'package-lock.json', 'check', 'dist']) {
+    for (const name of ['package.json', 'package-lock.json', 'check', 'dist', 'test/catalogue-inventory.json']) {
       cpSync(name, join(input, name), { recursive: true, filter: (path) => path !== 'check/style/now' });
     }
     const results = await Promise.all([

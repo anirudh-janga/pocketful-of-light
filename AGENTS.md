@@ -16,7 +16,7 @@ Some POL stories were written when the repository still held its plans. Read the
 
 - **"DETAILS 1/2", "ISLAND 5" and the like** name an old plan and its stories. The text is in agenda, in the plan *Pocketful of Light: source plans* (`POS`), which is only for reading. Never claim from it. Where the two disagree, the POL story wins.
 - **ARCHITECTURE.md** is part of this file now.
-- **"Register it in `plans/CATALOGUE.md`"** is no longer needed. A thing in `src/things/index.ts` is in the catalogue.
+- **"Register it in `plans/CATALOGUE.md`"** means: give it a row in `test/catalogue-inventory.json` with `npm run inventory`.
 - **"Tick it", "update `plans/README.md`", "record it in plans"** mean: record it in agenda. Lasting rules go in this file.
 
 ## Ten rules for each story
@@ -24,6 +24,10 @@ Some POL stories were written when the repository still held its plans. Read the
 1. **Keep one entry per ID.** Look in `src/catalogue/lands.ts` for `land-*` and
    `src/catalogue/skies.ts` for `light-*`, `sky-*` and `seasons`. Even if a story calls an existing
    entry new, improve it in place. Keep its looks, actions and links.
+   Every entry has one row in `test/catalogue-inventory.json`: its old links, its stories in agenda,
+   its known faults and whether it is let in. When you add, rename or take out an entry, run
+   `npm run inventory`, then write its stories and a line under `changes` in the same pull request.
+   `npm test` fails until you do. Never touch `test/catalogue-baseline.json`: it is the list as it once was.
 2. **Fit the checks to the subject.** In each Improve story, make a small table of poses, actions,
    transitions and how to measure each. Explain any checks that do not fit. For a still object,
    record what stays fixed as the camera moves. Choose the allowed error before testing.
@@ -261,6 +265,8 @@ style.html      the art style on one small scene; catalogue.html is the catalogu
 | `npm run build` | Builds the site into `dist/` | seconds |
 | `npm run check` | Plays the built game in a browser, opens the whole catalogue, and compares the art style with its kept pictures. Add `-- demo`, `-- catalogue` or `-- style` for one part | 2 to 4 minutes |
 | `npm run dev` | Serves the game while you work | |
+| `npm run inventory` | Writes the list of the catalogue again, and says what is still to be filled in | seconds |
+| `npm run archive -- COMMIT FOLDER` | Takes fixed pictures of the meadow in any version, with what each one costs. Needs Podman. The places are in `check/archive/route.json` | over an hour |
 
 - Test against the **real world**, not only against the code: gradients, curves, heights and widths come from cited sources.
 - A bug gets a check that fails first, then the fix. If a computer could have found it, teach `test/map.ts` or `test/shapes.ts` to.

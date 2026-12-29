@@ -1,4 +1,5 @@
 const { play, tools } = require('./browser.cjs');
+const { rows } = require('../test/catalogue-inventory.json');
 // Opens every entry in the catalogue, in turn, and asks each new thing for all it can do.
 // PART=1/2 does half of them, so that two can run side by side.
 // Every check has a port of its own: demo 4311, these 4312 and 4313, style 4314. The last takes no other.
@@ -7,6 +8,12 @@ play(4311 + part, 'catalogue.html?still', 'globalThis.catalogue', async (p, must
   await p.evaluate(tools);
   const ids = await p.evaluate(() => catalogue.ENTRIES.map((e) => e.id));
   must('everything is listed', ids.length > 200, `${ids.length}`);
+  const listed = new Set(rows.map((r) => r.id));
+  const strays = [...ids.filter((id) => !listed.has(id)), ...[...listed].filter((id) => !ids.includes(id))];
+  must('the page shows what the list in test/catalogue-inventory.json says', rows.length === listed.size && !strays.length, strays.join());
+  const lost = await p.evaluate((all) => all.filter(([link, id]) => catalogue.moved(link) !== id).map(([link]) => link),
+    rows.flatMap((r) => r.links.map((link) => [link, r.id])));
+  must('every old link in the list leads to its entry', !lost.length, lost.join());
   must('nothing is listed as belonging to an older game', !/first game/i.test(await p.evaluate(() => document.body.textContent)));
   must('every photograph belongs to something listed', await p.evaluate(() => {
     const { ENTRIES, LIKENESS } = catalogue;

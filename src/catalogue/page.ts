@@ -222,5 +222,5 @@ const frame = (t: number): void => {
   if (!document.hidden) stage.draw();
   if (!hold) requestAnimationFrame(frame);
 };
-Object.assign(globalThis, { catalogue: { stage, ENTRIES, LIKENESS, choose, shine, perform, turnTo, refine, now, frame } });
+Object.assign(globalThis, { catalogue: { stage, ENTRIES, LIKENESS, moved, choose, shine, perform, turnTo, refine, now, frame } });
 requestAnimationFrame(frame);
