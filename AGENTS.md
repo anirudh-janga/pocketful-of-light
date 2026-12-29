@@ -234,6 +234,8 @@ style.html      the art style on one small scene; catalogue.html is the catalogu
 
 ## Pull requests
 
+- Run `npm run verify` locally before opening a pull request and again if the revision changes.
+  Include the results in the pull request. This runs all three checks below in order.
 - One story, one pull request, from a branch. A new idea starts as a story in agenda, with criteria that can be checked, before any code.
 - Merge only when `npm test`, `npm run build` and `npm run check` all pass. Merging to `main` publishes the site, so leave nothing finished on another branch.
 - Change `README.md` if the player can do something new. Keep it short, and keep its "work in progress" banner until the owner says to take it down.

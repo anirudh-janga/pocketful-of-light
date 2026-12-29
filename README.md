@@ -41,9 +41,10 @@ npm run build      # the site, into dist/
 npm run check      # after a build: plays the game in Chromium
 ```
 
-The **Check the game** workflow runs these checks on Ubuntu 24.04 (x64) for each pull request
-and again on `main`. On a fresh Linux machine, add `--with-deps` to the browser install command.
-Use `SAY=1 npm run check` to see the renderer and the differences for each picture.
+Before opening a pull request, run `npm run verify` locally. It runs the tests, builds the site
+and checks it in Chromium. Repeat after any changes and include the results in the pull request.
+On a fresh Linux machine, add `--with-deps` to the browser install command.
+Use `SAY=1 npm run verify` to see the renderer and the differences for each picture.
 
 - [The catalogue](https://anirudh-janga.github.io/pocketful-of-light/catalogue.html) shows everything in the game, one thing at a time.
 - [AGENTS.md](AGENTS.md) says how the game is built, and the rules for working on it.
