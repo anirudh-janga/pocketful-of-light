@@ -5,7 +5,7 @@ import { sunAt, TILT } from '../src/style/hours.ts';
 import { firnmere } from '../src/map/firnmere.ts';
 import { coverOf } from '../src/map/colours.ts';
 import { Land } from '../src/map/land.ts';
-import { MOST, thickBlades } from '../src/style/shaders/grass.ts';
+import { MOST, thick } from '../src/style/shaders/grass.ts';
 import { apply, bent } from '../src/lib/matrix.ts';
 import { along } from '../src/map/railway.ts';
 import { curveOf } from '../src/things/bridges.ts';
@@ -77,7 +77,7 @@ must('leaving one thing out moves no house', JSON.stringify(without.map((b) => b
   const flowers = w.beings.filter((b) => b.thing.id === 'flowers');
   must('there are flowers', flowers.length > 100);
   must('no flower stands on a built floor', flowers.every((b) => w.land.toFloor(b.at[12], b.at[14]) > 0.5));
-  between('blades beside you at the edge of a lane, for each there can be', thickBlades(0, 1) / MOST, 0.99, 1.001);
+  between('blades beside you at the edge of a lane, for each there can be', thick(0, 1) / MOST, 0.99, 1.001);
 }
 
 // ---- time
