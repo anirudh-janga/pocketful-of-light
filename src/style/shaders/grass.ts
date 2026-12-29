@@ -6,6 +6,14 @@ export const thick = (away: number, rim: number): number =>
   Math.min(3700, 6800 * Math.max(away, 1) ** -1.43) * (1 + 0.3 * rim * (1 - smooth(1, 5, away)));
 /** The most there can be, right beside you at the edge of a lane. */
 export const MOST = 4810;
+/** A new blade is nearly as tall as it will be, but thin as a hair, and thickens as you come: none is seen to
+ *  sprout. How tall and how wide it stands, of 1, where `room` is how much of the grass there comes after it. */
+const NEW = 0.8;
+const VEINED = 3; // real blades, side by side in the picture of veins
+export const grown = (room: number): { tall: number; wide: number } => {
+  const come = smooth(0, 0.8, room);
+  return { tall: NEW + (1 - NEW) * come, wide: come };
+};
 
 export const BLADE = `
   vec2 ed=edges(xz);
@@ -27,34 +35,39 @@ export const BLADE = `
   }
   else {
   // short grass fills the ground between the tufts of the meadow
-  bool low=aQ.z>.55&&R<14.;
+  bool low=aQ.z>.55; // wherever you are: a short one must not turn into a tall one as you come
   vec3 tu=tuft(xz,low?.11:MEADOW_TUFT);
-  vec2 out_=(xz-tu.xy)/max(tu.z,.002);
   float mid=1.-smoothstep(0.,low?.09:.16,tu.z);
-  xz=mix(xz,tu.xy,low?.1:mix(.3,.14,beside)); // blades of a tuft stand close together, and lean out from its middle
+  xz=mix(xz,tu.xy,low?.05:mix(.15,.07,beside)); // blades of a tuft stand a little closer together
   float y0=ground(xz);
   vec2 cell=vec2(floor(xz.x/.4+hs(vec2(floor(xz.y/.4),3.))*.8),floor(xz.y/.4));
   float cl=hs(cell),c2=hs(cell+vec2(40.,-9.)),v=aP.w,far=smoothstep(4.,34.,R);
+  float come=smoothstep(0.,.8,(want-rank)/want), tall=mix(${NEW},1.,come); // as in grown()
   float h=.6*(.19+.17*gn(xz*.34)*.95+.1*c2)*mix(.62,1.25,aQ.x*.6+v*.4)*mix(.9,1.,smoothstep(.4,2.4,R))*len*
-    mix(1.,.85,far)*smoothstep(0.,.45,(want-rank)/want+.03);
-  if(low) h=(.062+.022*mid+.022*v)*mix(.55,1.,smoothstep(.05,.7,len))*smoothstep(0.,.3,(want-rank)/want+.05);
-  float an=cl*6.3+(aQ.y-.5)*1.5, lean=low?.3+.75*aQ.y:.15+.35*aQ.z+c2*.25, ph=aQ.w;
-  vec2 dir=vec2(cos(an),sin(an));
-  dir=low?normalize(dir*.7+out_):normalize(dir+out_*.8);
+    mix(1.,.85,far)*tall;
+  if(low) h=(.062+.022*mid+.022*v)*mix(.55,1.,smoothstep(.05,.7,len))*tall;
+  // neighbours lie the same way and sway as one, so that they pass beside each other and not through
+  float turn=gn(xz*.9+vec2(7.,0.))-.5, lie=turn*7.+(aQ.y-.5)*.7, ph=xz.x*5.+xz.y*3.7,
+    lean=(.6+.17*sin(turn*14.))*(1.+(aQ.z-.5)*.35);
+  vec2 dir=vec2(cos(lie),sin(lie));
   if(rim>.05){ // the last ones before a lane hang out over it
     vec2 off=vec2(edges(xz+vec2(.12,0.)).x,edges(xz+vec2(0.,.12)).x)-ed.x;
     dir=normalize(dir*.75-off/max(length(off),.01)*rim*1.5);
     lean+=.4*rim;
   }
-  vec2 bd=dir*lean+WIND*(G*.62+.1+sin(uTime*2.3+ph)*.07*(.5+G))*(low?.35:1.);
+  // ripples run through the field, and the tips trail behind the roots
+  float lag=ph-h*7.5*t;
+  float wave=1.4*(.14*sin(uTime*2.1+lag)+.08*sin(uTime*3.7+lag*1.7+1.))*(.45+G);
+  vec2 bd=dir*lean+WIND*(G*.8+.08+wave)+vec2(-WIND.y,WIND.x)*wave*.45;
+  bd*=h/.2; // one curve for all: a short blade is the lower part of a long one
   // narrow at the root, so that no cut end shows
-  float w=mix(.0064,.038,far)*(.75+.5*aQ.x)*uWide*(low?(1.-pow(t,5.))*mix(.88,1.,far):(1.-pow(t,3.))*(.8+.3*t))*
+  float w=mix(.008,.0475,far)*come*(.75+.5*aQ.x)*uWide*(low?(1.-pow(t,5.))*mix(.88,1.,far):(1.-pow(t,3.))*(.8+.3*t))*
     mix(.4,1.,smoothstep(0.,.4,t));
   if(R<12.){
   vec3 ft=parted(xz);
-  bd=bd*(1.-.7*ft.z)+ft.xy*(low?.2:.6+.3*v);
+  bd=bd*(1.-.7*ft.z)+ft.xy*(low?.1:.3);
   h*=1.-.22*ft.z;
-  bd+=dir*(.5+.8*aQ.y)*(1.-smoothstep(.2,1.1,R)); // right below you they would be seen end on, and hide nothing
+  bd+=dir*.75*(1.-smoothstep(.2,1.1,R)); // right below you they would be seen end on, and hide nothing
   w*=1.+.5*(1.-smoothstep(.2,.9,R));
   }
   float bb=dot(bd,bd);
@@ -62,8 +75,8 @@ export const BLADE = `
   vec3 rt=vec3(-to.y,0.,to.x)*smoothstep(.1,1.4,R);
   vec3 sd=normalize(rt+vec3(-dir.y,0.,dir.x)*.45);
   P=vec3(xz.x-modelMatrix[3].x,y0-.02,xz.y-modelMatrix[3].z)+vec3(bd.x,0.,bd.y)*h*t*t+vec3(0.,h*t*
-    (1.-.26*bb*t),0.)+sd*position.x*w;
-  vG=vec4(position.x,low?.36+.34*t+.08*mid:mix(.24+.76*t,.42+.42*t,.4*smoothstep(3.,.8,R)),low?G*.4:G,ph);
+    (1.-.34/(1.+.5*bb)*bb*t),0.)+sd*position.x*w;
+  vG=vec4(position.x,low?.36+.34*t+.08*mid:mix(.24+.76*t,.42+.42*t,.4*smoothstep(3.,.8,R)),low?G*.4:G,aQ.w);
   vec4 own=textureLod(tCol,landUv(xz),0.);
   leaves=(1.-own.a)*uAutumn;
   vTint=own.rgb*mix(.72,1.2,v)*mix(.88,1.08,cl)*vec3(1.+(v-.5)*.12,1.,1.)*mix(vec3(1.),vec3(1.5,1.,.62),
@@ -82,4 +95,10 @@ export const BLADE_COLOUR = `
   vec3 c=vTint*mix(.42,1.12,smoothstep(0.,.85,t));
   c=mix(c,c*vec3(1.16,1.12,.92)+vec3(.02,.025,0.),smoothstep(.55,1.,t)*.8);
   c*=mix(.93,1.04,smoothstep(-.12,.12,vG.x));
+  // the veins of a real blade, laid along this one, for as far as they can be seen
+  float near=1.-smoothstep(9.,16.,length(vViewPosition)), wide=fwidth(vG.x); // how much of a blade is in one dot
+  if(near>0.){
+  float lift=textureLod(tVeins,vec2((floor(fract(vG.w*3.71)*${VEINED}.)+clamp(vG.x*.5+.5,.04,.96))/${VEINED}.,t),log2(max(1.,16.*wide))).r*2.;
+  c*=mix(1.,mix(1.,lift,.85)*mix(.62,1.04,smoothstep(0.,.55,t)),near);
+  }
   c+=vec3(.12,.13,.05)*vG.z*smoothstep(.25,1.,t);`;

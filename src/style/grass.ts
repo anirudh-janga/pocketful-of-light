@@ -6,6 +6,7 @@ import { fieldGlsl } from './field.ts';
 import type { Field, FieldPictures } from './field.ts';
 import { GUST, PARTED, TUFTED } from './shaders/wind.ts';
 import { BLADE, BLADE_COLOUR, MOST, thick } from './shaders/grass.ts';
+import { veins } from './veins.ts';
 // The meadow follows you. The ground is divided into squares; every square in view draws
 // the same handful of blades, which look up their own height, colour and length from the
 // land. Nothing is made while you walk.
@@ -156,7 +157,7 @@ function bladeMaterial(size: number, field: Field, pictures: FieldPictures): THR
     vec2 xz=org+fract(aP.xy+vec2(hs(org),hs(org+7.)))*${CELL}.; float G=gust(xz); vec3 objectNormal; ${BLADE}`;
   const uniforms = {
     ...pictures, uTime: light.uTime, uWide: light.uWide, uFeet: light.uFeet, uThick: light.uThick, uLamp: light.uLamp,
-    uSnow: light.uSnow, uAutumn: light.uAutumn,
+    uSnow: light.uSnow, uAutumn: light.uAutumn, tVeins: { value: veins() },
   };
   return adapt(new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }), `grass${size}/${field.count}/${field.cell}/${field.start}`, uniforms, [
     ['vertexShader', '#include <common>', `#include <common>\n${GUST}\n${TUFTED}\n${PARTED}\n${fieldGlsl(field)}
@@ -165,7 +166,7 @@ function bladeMaterial(size: number, field: Field, pictures: FieldPictures): THR
       float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}`],
     ['vertexShader', '#include <beginnormal_vertex>', place],
     ['vertexShader', '#include <begin_vertex>', 'vec3 transformed=P;'],
-    ['fragmentShader', '#include <common>', '#include <common>\nvarying vec4 vG; varying vec3 vTint;'],
+    ['fragmentShader', '#include <common>', '#include <common>\nvarying vec4 vG; varying vec3 vTint; uniform sampler2D tVeins;'],
     ['fragmentShader', '#include <color_fragment>', `${BLADE_COLOUR}\n diffuseColor.rgb=c;`],
     // both faces of a blade are lit from above: turned over, the back of it would be black
     ['fragmentShader', '#include <normal_fragment_begin>', 'vec3 normal=normalize(vNormal); vec3 nonPerturbedNormal=normal;'],

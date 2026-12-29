@@ -61,6 +61,15 @@ export function workings(things: Registry): Entry[] {
         });
       },
     },
+    sprouting: { ground: false, sky: true, acts: PASS, make: () => piece(-66, 8, 3, 0.8, (t) => [-72 + ((t * 0.6) % 14), 8.4]) },
+    crossing: {
+      ground: false, sky: true, acts: [['pass', 'Stand and look down'], ['', 'Look round by yourself']],
+      make: () => {
+        const made = piece(-66, 8, 3, 0.8);
+        const y = made.floor?.(-66, 8) ?? 0;
+        return driven(made, () => ({ at: [-66, y + 0.55, 8.6], to: [-66, y, 7.9] }));
+      },
+    },
     flowers: {
       ground: false, acts: [['pass', 'Come near and go away'], ['', 'Look round by yourself']],
       make: () => driven({ ...rowOf(things.get('flowers'), 9, 0.5), size: [3, 0.4, 5], middle: [0.8, 0.2, -4], told: [0, 0, 0] },
