@@ -11,6 +11,7 @@ export const LIKENESS: Readonly<Record<string, readonly string[]>> = {
   track: ['track/chairs-and-keys', 'track/rail-joint', 'track/sleepers-on-stone', 'track/stones-and-timber', 'track/track-through-woods'],
   bridge: ['track/stone-viaduct', 'track/viaduct-deck'], platform: ['buildings/station-2', 'buildings/station-1'],
   station: ['buildings/station-1', 'buildings/station-2'], farmhouse: ['buildings/chalet-1', 'buildings/chalet-2', 'buildings/chalet-3'],
+  barn: ['buildings/chalet-3', 'buildings/chalet-2'], stalled: ['wildlife/cow-3', 'wildlife/cow-2'],
   cow: ['wildlife/cow-3', 'wildlife/cow-2'], 'cow/1': ['wildlife/cow-1', 'wildlife/cow-3', 'wildlife/cow-2'],
   fox: ['wildlife/fox-1', 'wildlife/fox-3'], hare: ['wildlife/hare-1', 'wildlife/hare-2'],
   duck: ['wildlife/duck-1'], 'duck/1': ['wildlife/duck-2'],
@@ -26,6 +27,7 @@ export const LIKENESS: Readonly<Record<string, readonly string[]>> = {
   'flower-daisy': ['plants/daisy-1', 'plants/daisy-2'], 'flower-poppy': ['plants/poppy-1', 'plants/poppy-2'],
   'flower-buttercup': ['plants/buttercup-2', 'plants/buttercup-1'],
   grass: ['plants/grass-1', 'plants/grass-2', 'plants/grass-3', 'plants/grass-4', 'plants/grass-5'],
+  'land-sod': ['plants/grass-1'],
   meadow: ['plants/meadow-1', 'plants/meadow-2', 'plants/meadow-3', 'plants/meadow-4', 'plants/meadow-5'],
   'land-meadow': ['plants/grass-1', 'plants/grass-2', 'plants/grass-3', 'plants/grass-4', 'plants/grass-5'],
 };

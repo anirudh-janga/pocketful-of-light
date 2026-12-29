@@ -8,10 +8,9 @@ import { bend, fourLegs, hinge } from '../abilities/legs.ts';
 import type { Leg } from '../abilities/legs.ts';
 import { onGround, roam, settle } from '../abilities/roam.ts';
 import type { Habits, Roaming } from '../abilities/roam.ts';
-import { about } from '../abilities/year.ts';
 import { afloat, drift } from '../abilities/float.ts';
 import type { Floating } from '../abilities/float.ts';
-// The animals. Each has a skin over a row of ovals, legs of two parts that step, and
+// The wild animals. Each has a skin over a row of ovals, legs of two parts that step, and
 // habits. What they can do is shared, in abilities/; only what is their own is here.
 const make = (seed: number, level: Level, draw: (s: Shaper) => void): Shape => {
   const s = new Shaper(seed, level);
@@ -30,106 +29,6 @@ function eyes(s: Shaper, x: number, y: number, z: number, r: number): void {
     }
   });
 }
-
-// ---- cow: 145 cm at the shoulder
-const COW_LEGS: readonly Leg[] = [
-  { x: 0.1, hip: 0.27, z: 0.27, upper: 0.14, lower: 0.135, hind: false, beat: 0.25 },
-  { x: -0.1, hip: 0.27, z: 0.27, upper: 0.14, lower: 0.135, hind: false, beat: 0.75 },
-  { x: 0.1, hip: 0.27, z: -0.29, upper: 0.14, lower: 0.135, hind: true, beat: 0 },
-  { x: -0.1, hip: 0.27, z: -0.29, upper: 0.14, lower: 0.135, hind: true, beat: 0.5 },
-];
-const COW: Habits = { pace: 0.2, range: 4.5, shy: 2.2, pastimes: [['graze', 16], ['graze', 24], ['look', 6]] };
-const COWS = [
-  { name: 'Brown', coat: '#9c7252', dark: '#7d583f', patch: '#9c7252' },
-  { name: 'Red and white', coat: '#efe6d6', dark: '#d9cdb9', patch: '#a3553a' },
-] as const;
-
-export const cow: Thing<Roaming> = {
-  id: 'cow', name: 'Alpine cow', group: 'Animals', looks: COWS.map((c) => c.name), variants: 2, solid: 0.35,
-  size: { long: 2.4, high: 1.45 },
-  about: (_look, year) => about(year, 0, 2), // cattle spend the winter in the warm, under the farmhouse roof
-  acts: [['', 'A day in the meadow'], ['walk', 'Walk'], ['graze', 'Graze'], ['look', 'Chew and look about'], ['watch', 'Notice you']],
-  recipe(look, seed, level) {
-    const c = COWS[look];
-    return {
-      body: make(seed, level, (s) => {
-        const d = s.dice('patches');
-        const spots = Array.from({ length: 5 }, () => [d.next(), d.next() * TAU, d.between(0.12, 0.26)] as const);
-        const coat = (along: number, round: number): Paint => {
-          const on = spots.some(([a, r, w]) => Math.hypot(along - a, Math.sin((round - r) / 2) * 0.55) < w);
-          const under = Math.cos(round) < -0.75;
-          return fur(on ? c.patch : under ? c.dark : c.coat);
-        };
-        s.skin([ring(-0.4, 0.39, 0.05, 0.07), ring(-0.37, 0.385, 0.115, 0.115), ring(-0.27, 0.375, 0.145, 0.135), ring(-0.12, 0.36, 0.155, 0.145),
-          ring(0.06, 0.355, 0.155, 0.15), ring(0.2, 0.37, 0.14, 0.145), ring(0.31, 0.385, 0.11, 0.13), ring(0.38, 0.4, 0.06, 0.09)], coat, 16);
-        s.level(2, () => {
-          s.ball([0, 0.235, -0.2], [0.065, 0.045, 0.075], { color: '#e2b3a0', kind: 'fur' }, 10, 6); // udder
-          for (const m of [-1, 1]) {
-            for (const [z, w] of [[0.27, 0.075], [-0.3, 0.09]] as const) s.ball([m * 0.095, 0.33, z], [0.055, 0.1, w], fur(c.coat), 10, 7);
-          }
-        });
-      }),
-      neck: make(seed, level, (s) => s.skin([ring(-0.05, -0.01, 0.07, 0.105), ring(0.07, 0, 0.065, 0.085), ring(0.18, 0.01, 0.056, 0.066)], fur(c.patch), 12)),
-      head: make(seed, level, (s) => {
-        s.skin([ring(-0.05, 0.005, 0.045, 0.05), ring(0, 0.01, 0.063, 0.063), ring(0.07, -0.005, 0.054, 0.052), ring(0.13, -0.02, 0.046,
-          0.042), ring(0.165, -0.025, 0.03, 0.028)],
-          (t) => fur(t > 0.72 ? '#e9cdbd' : c.patch), 12);
-        eyes(s, 0.054, 0.024, 0.035, 0.011);
-        s.level(2, () => {
-          for (const m of [-1, 1]) {
-            s.ball([m * 0.095, 0.02, -0.015], [0.045, 0.016, 0.024], fur(c.dark), 8, 5);
-            s.tube([m * 0.04, 0.06, -0.015], [m * 0.085, 0.085, 0], 0.012, 0.009, { color: '#e8dfc9' }, 7);
-            s.tube([m * 0.085, 0.085, 0], [m * 0.095, 0.125, 0.012], 0.009, 0, { color: '#cdbfa3' }, 7);
-          }
-        });
-        s.level(3, () => { for (const m of [-1, 1]) s.ball([m * 0.02, -0.015, 0.166], [0.008, 0.007, 0.004], { color: '#5b4038' }, 7, 5); });
-      }),
-      bell: make(seed, level, (s) => s.level(2, () => {
-        s.tube([0, 0, 0], [0, -0.045, 0], 0.022, 0.032, { color: '#d2a544', kind: 'metal' }, 12);
-        s.box([0, 0.06, 0], [0.13, 0.13, 0.018], { color: '#8a3a30' });
-      })),
-      tail: make(seed, level, (s) => {
-        s.tube([0, 0, 0], [0, -0.23, -0.02], 0.013, 0.008, fur(c.coat), 6);
-        s.level(2, () => s.ball([0, -0.26, -0.02], [0.016, 0.045, 0.016], fur(c.dark), 7, 5));
-      }),
-      upper: make(seed, level, (s) => s.tube([0, 0.03, 0], [0, -0.14, 0], 0.045, 0.026, fur(c.coat), 9)),
-      lower: make(seed, level, (s) => {
-        s.tube([0, 0.012, 0], [0, -0.11, 0], 0.025, 0.018, fur(c.coat), 8);
-        s.tube([0, -0.108, 0.003], [0, -0.137, 0.008], 0.021, 0.026, { color: '#4a4040' }, 8);
-      }),
-    };
-  },
-  start: (seed, at) => settle(seed, at, 'graze'),
-  step: (s, senses, dt) => roam(s, COW, senses, dt),
-  where: (s, senses) => onGround(s, COW, senses, 0.28),
-  pose(s, senses): Pose {
-    const t = senses.time + s.seed;
-    const legs = fourLegs(COW_LEGS, s.gone, s.going, 0.36, 0.035);
-    const chew = Math.sin(t * 5) * 0.02 * (1 - s.going);
-    const nod = Math.sin((s.gone / 0.36) * TAU * 2) * 0.03 * s.going;
-    const neck = hinge(0, 0.43, 0.34, mix(-0.35, 1.12, s.down) + nod - s.alert * 0.2, Math.sin(t * 0.3) * 0.3 * (1 - s.down) * (1 - s.going));
-    const head = times(neck, hinge(0, 0.02, 0.2, mix(0.5, 0.15, s.down) + chew));
-    return {
-      body: [stand(0, 0, 0)], neck: [neck], head: [head], bell: [times(neck, stand(0, -0.075, 0.12, 0, 1, -mix(-0.35, 1.12, s.down)))],
-      tail: [hinge(0, 0.47, -0.4, 0.1, 0, Math.sin(t * 1.9) * 0.25 * smooth(0.2, 0.8, Math.sin(t * 0.7)))], ...legs,
-    };
-  },
-  joins: {
-    animals(site) {
-      const d = site.dice('herds');
-      const { land } = site;
-      for (const [hx, hz] of [[-74, 4], [-24, -52], [30, -50], [62, 40], [-12, 62]] as const) {
-        for (let k = 0, got = 0; k < 60 && got < 4; k++) {
-          const [x, z] = [hx + d.between(-9, 9), hz + d.between(-7, 7)];
-          if (!site.open(x, z, 1.6) || land.slope(x, z) > 0.35 || !site.free(x, z, 0.8)) continue;
-          site.take(x, z, 0.6);
-          site.put({ x, z, look: got % 2, index: got, seed: k * 13 + Math.round(hx) + 200 });
-          got++;
-        }
-      }
-    },
-  },
-};
 
 // ---- fox: 40 cm at the shoulder, and a tail nearly half as long as the rest
 const FOX_LEGS: readonly Leg[] = [

@@ -64,6 +64,13 @@ export const ODDITIES: readonly Oddity[] = [
     where: ['src/things/trees.ts', 'src/style/surfaces.ts'], check: 'test/year.ts',
   },
   {
+    id: 'patches', name: 'Square patches on the cows', mended: true,
+    seen: 'A red and white cow wears a brown rectangle, as if a cloth were laid on its back.',
+    why: 'A shape is made of flat pieces, and each piece had one colour. The edges of the pieces showed.',
+    cure: 'Each corner of a "pied" shape knows how far inside a patch it is. The edge is found between them for every dot, and made to wander.',
+    where: ['src/things/cow.ts', 'src/style/paint.ts', 'src/style/surfaces.ts'], check: null,
+  },
+  {
     id: 'sundial', name: 'Shadows stutter as the sun moves', mended: true,
     seen: 'You stand still, and the edge of a shadow on the grass jumps about instead of gliding.',
     why: 'The picture of the shadows is made of dots, laid out from the middle of the valley. As the sun moved they turned about that far spot, and '
@@ -130,6 +137,12 @@ export const ODDITIES: readonly Oddity[] = [
     why: 'Land, water and railway were each laid without asking the others.',
     cure: 'They are laid in one order, each reading the ones before it.', where: ['src/map/land.ts', 'src/map/streams.ts', 'src/map/railway.ts'],
     check: 'test/map.ts',
+  },
+  {
+    id: 'blades', name: 'Black grass at your feet', mended: true,
+    seen: 'Look down, and some of the blades around your feet are black.',
+    why: 'Blades turn to face you, but not those right below you. The backs of those were lit as if they faced into the ground.',
+    cure: 'Both sides of a blade are lit from above.', where: ['src/style/grass.ts'], check: 'check/style.cjs',
   },
 ];
 export const oddity = (id: string): Oddity => {

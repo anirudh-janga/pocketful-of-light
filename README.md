@@ -33,12 +33,26 @@ A day takes twelve minutes. In winter the grass lies under snow, the cattle are 
 Needs Node 22.6 or newer.
 
 ```
-npm install
+npm ci
+npx playwright install --only-shell chromium
 npm run dev        # the game, on a local server
 npm test           # every check that needs no browser
 npm run build      # the site, into dist/
-npm run check      # after a build: plays the game in a real browser (needs Playwright)
+npm run check      # after a build: plays the game in Chromium
 ```
+
+Before opening a pull request, run `npm run verify` locally. It runs the tests, builds the site
+and checks it in Chromium. Repeat after any changes and include the results in the pull request.
+On a fresh Linux machine, add `--with-deps` to the browser install command.
+Use `SAY=1 npm run verify` to see the renderer and the differences for each picture.
+
+On Apple silicon, give the Podman machine 16 GiB of memory for the browser checks.
+Start the machine and run `npm run verify:podman` after `npm ci`.
+It runs the tests and build on the Mac, then checks that build in disposable Linux containers.
+The demo runs in a virtual desktop so Chromium reports mouse movement correctly.
+The demo and catalogue use ARM64. The kept pictures match the x64 version of Chromium's
+software renderer. Podman emulates that browser, so the first run downloads two images and
+the picture comparisons take longer. No separate browser install is needed for this command.
 
 - [The catalogue](https://anirudh-janga.github.io/pocketful-of-light/catalogue.html) shows everything in the game, one thing at a time.
 - [AGENTS.md](AGENTS.md) says how the game is built, and the rules for working on it.

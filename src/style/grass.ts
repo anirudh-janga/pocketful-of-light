@@ -4,7 +4,7 @@ import { TAU } from '../lib/numbers.ts';
 import { adapt, light } from './light.ts';
 import { fieldGlsl } from './field.ts';
 import type { Field, FieldPictures } from './field.ts';
-import { GUST, PARTED } from './shaders/wind.ts';
+import { FINE, GUST, PARTED, SOD, TURF } from './shaders/wind.ts';
 import { BLADE, BLADE_COLOUR } from './shaders/grass.ts';
 // The meadow follows you. The ground is divided into squares; every square in view draws
 // the same handful of blades, which look up their own height, colour and length from the
@@ -16,7 +16,7 @@ import { BLADE, BLADE_COLOUR } from './shaders/grass.ts';
 const CELL = 4; // the smallest square; larger ones are made of these
 const SIZES = [4, 8, 16] as const;
 const BIG = 16;
-const MOST = 3000; // blades to a square unit, right beside you
+const MOST = 4200; // blades to a square unit, right beside you
 const REACH = 62;
 const PER_BLADE = 8; // numbers each blade has of its own
 const thick = (away: number): number => Math.min(MOST, 8600 * Math.max(away, 1) ** -1.43);
@@ -155,16 +155,18 @@ function bladeMaterial(size: number, field: Field, pictures: FieldPictures): THR
     vec2 xz=org+fract(aP.xy+vec2(hs(org),hs(org+7.)))*${CELL}.; float G=gust(xz); vec3 objectNormal; ${BLADE}`;
   const uniforms = {
     ...pictures, uTime: light.uTime, uWide: light.uWide, uFeet: light.uFeet, uThick: light.uThick, uLamp: light.uLamp,
-    uSnow: light.uSnow, uAutumn: light.uAutumn,
+    uSnow: light.uSnow, uAutumn: light.uAutumn, uSod: light.uSod,
   };
   return adapt(new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }), `grass${size}/${field.count}/${field.cell}/${field.start}`, uniforms, [
-    ['vertexShader', '#include <common>', `#include <common>\n${GUST}\n${PARTED}\n${fieldGlsl(field)}
-      varying vec4 vG; varying vec3 vTint; uniform float uWide,uThick,uLamp,uSnow,uAutumn; attribute vec4 aP,aQ;
+    ['vertexShader', '#include <common>', `#include <common>\n${GUST}\n${SOD}\n${PARTED}\n${fieldGlsl(field)}
+      varying vec4 vG; varying vec3 vTint,vSod; uniform float uWide,uThick,uLamp,uSnow,uAutumn; attribute vec4 aP,aQ;
       float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}`],
     ['vertexShader', '#include <beginnormal_vertex>', place],
     ['vertexShader', '#include <begin_vertex>', 'vec3 transformed=P;'],
-    ['fragmentShader', '#include <common>', '#include <common>\nvarying vec4 vG; varying vec3 vTint;'],
+    ['fragmentShader', '#include <common>', `#include <common>\n${GUST}\n${FINE}\n${TURF}\nvarying vec4 vG; varying vec3 vTint,vSod;`],
     ['fragmentShader', '#include <color_fragment>', BLADE_COLOUR],
+    // both faces of a blade are lit from above: turned over, the back of it would be black
+    ['fragmentShader', '#include <normal_fragment_begin>', 'vec3 normal=normalize(vNormal); vec3 nonPerturbedNormal=normal;'],
     ['fragmentShader', '#include <opaque_fragment>', '#include <opaque_fragment>\n gl_FragColor.a=0.;'], // no pencil line on grass
   ]);
 }

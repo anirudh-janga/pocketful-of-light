@@ -28,6 +28,9 @@ const MARKS = `
   vec3 Nw=normalize(vWn), Ln=normalize(vLn), q3=vLocal; float kind=floor(vKind+.5), rough=0.;
   bool flat_=abs(Ln.y)>.9; vec3 T=flat_?vec3(1.,0.,0.):normalize(cross(vec3(0.,1.,0.),Ln));
   vec2 q=vec2(dot(q3,T),flat_?q3.z:q3.y); float px=length(fwidth(q)), seen=smoothstep(.09,.02,px); vec3 base=diffuseColor.rgb;
+  if(${is('pied')}){ // patches with a soft wavy edge; the corners only say about how far inside they are
+    vec2 g=q3.zy+q3.x*.7; float wave=(gn(g*13.)-.5)*1.1+(gn(g*34.+5.)-.5)*.35, in_=(vKind-kind)/.45+wave, w=max(fwidth(in_),.05);
+    base=mix(vec3(.86,.79,.68),base,smoothstep(-w,w,in_)); }
   if(${is('stone')}){ // courses of cut stone, each block its own shade, damp below
     float row=floor(q.y/.17), wide=.29+.12*gh(vec2(row,3.)); vec2 g=vec2(q.x/wide+.5*mod(row,2.)+gh(vec2(row,9.))*.3,q.y/.17), id=floor(g),
       f=abs(fract(g)-.5)*vec2(wide,.17);
@@ -45,11 +48,12 @@ const MARKS = `
     float row=floor(g.y/.115), c=g.x/.105+mod(row,2.)*.5; float t=gh(vec2(floor(c),row)), fy=fract(g.y/.115);
     float s2=smoothstep(.07,.018,px); base*=.9+.24*t*s2; base*=1.-.34*s2*max(smoothstep(.2,.0,fy),smoothstep(.12,.0,.5-abs(fract(c)-.5)));
       base*=.9+.2*gn(q*1.7); }
-  else if(${is('fur')}){ vec2 g=vec2(atan(q3.x,q3.y-.1)*.12,q3.z); float n=gn(g*vec2(420.,90.)); base*=1.+(n-.5)*.24*fine(g*vec2(420.,90.));
+  else if(${is('fur')}||${is('pied')}){ vec2 g=vec2(atan(q3.x,q3.y-.1)*.12,q3.z); float n=gn(g*vec2(420.,90.)); base*=1.+(n-.5)*.24*fine(g*vec2(420.,90.));
     base*=.9+.16*smoothstep(-.6,.6,Ln.y); }
   else if(${is('stem')}){ base*=.82+.36*smoothstep(0.,.2,q3.y); }
   else if(${is('leafy')}){ base=mix(base*1.18,vec3(.42,.2,.05),uAutumn); }
   float snow=uSnow*vSnowy*smoothstep(.3,.62,Nw.y+(gn(vWorld.xz*2.3)-.5)*.3); if(${is('lamp')}||${is('glass')}) snow=0.;
+  if(all(greaterThan(vLocal,uRoomLow))&&all(lessThan(vLocal,uRoomHigh))) snow=0.; // none falls indoors
   diffuseColor.rgb=mix(base,vec3(.95,.965,1.),snow);`;
 
 const FINISH = `{ vec3 own=diffuseColor.rgb, V=normalize(vViewPosition), Vw=inverseTransformDirection(V,viewMatrix), N2=normalize(vWn);

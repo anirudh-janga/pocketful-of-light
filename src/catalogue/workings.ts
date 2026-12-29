@@ -38,6 +38,17 @@ export function workings(things: Registry): Entry[] {
     dice: { looks: ['Spruce', 'Farmhouse'], acts: LEVELS.slice(1), make: (k) => sweeping(shown(k ? 'farmhouse' : 'spruce'), () => 1) },
     late: { looks: names, make: (k) => sweeping(shown(EXAMPLES[k]), (t) => 1 + 3 * Math.min(1, (t % 4) / 2.2)) },
     grass: { ground: false, sky: true, acts: PASS, make: () => piece(-66, 8, 3, 0.8, (t) => [-72 + ((t * 0.9) % 14), 8]) },
+    blades: {
+      ground: false, sky: true, acts: PASS,
+      make: () => {
+        const made = piece(-66, 8, 3, 0.8);
+        return driven(made, (t) => { // up and down a little way, looking at the ground
+          const x = -66 + Math.sin(t * 0.3) * 0.8;
+          const y = made.floor?.(x, 8) ?? 0;
+          return { at: [x, y + 0.55, 8.3], to: [x, y, 7.9] };
+        });
+      },
+    },
     flowers: {
       ground: false, acts: [['pass', 'Come near and go away'], ['', 'Look round by yourself']],
       make: () => driven({ ...rowOf(things.get('flowers'), 9, 0.5), size: [3, 0.4, 5], middle: [0.8, 0.2, -4], told: [0, 0, 0] },
@@ -52,6 +63,7 @@ export function workings(things: Registry): Entry[] {
       looks: ['Mountain maple', 'Birch', 'Larch'], from: [0.6, 0.1],
       make: (k) => ({ ...shown((['maple', 'birch', 'larch'] as const)[k]), light: (t) => ({ season: 1 + (thereAndBack(t, 18) - 1) * (2 / 3) }) }),
     },
+    patches: { looks: ['One cow', 'Another'], from: [1.4, 0.15], make: (k) => showThing(things.get('cow'), 1, 7 + k) },
     sundial: {
       from: [0, 0.9], ground: false,
       make: () => ({ object: whites(), size: [3, 1.4, 3], told: [0, 0, 0], light: (t) => ({ hour: 14 + ((t / 30) % 3) }) }),

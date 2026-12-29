@@ -1,7 +1,9 @@
 import { Registry } from '../core/registry.ts';
-import { cow, duck, fox } from './animals.ts';
+import { duck, fox } from './animals.ts';
+import { barn, stalled } from './barn.ts';
 import { bridge, footbridge } from './bridges.ts';
 import { chapel } from './chapel.ts';
+import { cow } from './cow.ts';
 import { farmhouse } from './farmhouse.ts';
 import { boulder, flowers } from './ground.ts';
 import { hare } from './hare.ts';
@@ -14,7 +16,7 @@ import { birch, larch, maple, spruce } from './trees.ts';
 // comes first chooses its ground first.
 export const things = (): Registry => new Registry().add(
   track, bridge, platform, engine, coach,
-  station, chapel, footbridge, farmhouse, lamp,
+  station, chapel, footbridge, farmhouse, barn, lamp,
   maple, birch, larch, spruce, boulder, flowers,
-  cow, fox, duck, hare,
+  cow, stalled, fox, duck, hare,
 );
