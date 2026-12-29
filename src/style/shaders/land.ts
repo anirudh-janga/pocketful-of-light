@@ -19,13 +19,9 @@ export const NEAR_MARKS = `
     mix(.5,gn(X*4.6),fine(X*4.6))*.3)-.5)*.26*f2*fine(X*1.7)+(smoothstep(.35,.65,gn(X*.42)*.65+gn(X*
     1.1)*.35)-.5)*.3;
   diffuseColor.rgb*=1.+gr*pth*tf*mix(.3,1.,fd);
-  // close by, the ground shows between the blades: short grass is painted there, so that none of it is bare.
-  // Two layers of it, turned and of two sizes, so that it is not seen to repeat
-  float below=gr*smoothstep(.38,.41,lane)*(1.-smoothstep(5.,16.,DD))*smoothstep(.05,.3,map.a)*(1.-smoothstep(.1,.8,uSnow));
-  if(below>0.){
-    vec2 q=vW.xz*1.45, r=vec2(q.x*.8-q.y*.6,q.x*.6+q.y*.8)*1.37;
-    float s=mix(texture2D(tUnder,q).r,texture2D(tUnder,r).r,smoothstep(.35,.65,gn(vW.xz*2.3)));
-    diffuseColor.rgb*=mix(vec3(1.),mix(vec3(.4,.47,.36),vec3(1.12,1.1,1.),smoothstep(.1,.85,s)),below); }
+  // close by the ground is seen between the blades: in their shade, and darkest between the tufts
+  float below=gr*smoothstep(.38,.41,lane)*(1.-smoothstep(2.,9.,DD))*smoothstep(.1,.5,map.a)*(1.-smoothstep(.1,.8,uSnow));
+  if(below>0.) diffuseColor.rgb*=mix(1.,.72+.1*(1.-smoothstep(0.,.16,tuft(vW.xz,MEADOW_TUFT).z)),below);
   vec2 fc=floor(X*1.9),fp=fract(X*1.9)-.5-(vec2(gh(fc+3.),gh(fc+8.))-.5)*.5;
   float pn=gn(X*.11+20.),kind=floor(gn(X*.07+51.)*5.99);
   vec3 fl=kind<2.?vec3(.95,.93,.86):kind<3.?vec3(.95,.72,.1):kind<4.?vec3(.8,.09,.06):vec3(.16,.26,.8);
