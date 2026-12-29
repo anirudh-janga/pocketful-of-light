@@ -153,10 +153,10 @@ export const ODDITIES: readonly Oddity[] = [
   },
   {
     id: 'bare', name: 'Bare green between the blades', mended: true,
-    seen: 'Look down at your feet, or at the edge of a lane, and flat green shows between a few blades with their ends cut square.',
-    why: 'The ground had nothing on it, and there can never be enough blades to hide all of it.',
-    cure: 'Short grass is painted on the ground. Tufts fill the gaps, everything is narrow at the root, and the edge of a lane is as thick as the meadow.',
-    where: ['src/style/grass.ts', 'src/style/strokes.ts', 'src/style/shaders/land.ts'], check: 'check/style.cjs',
+    seen: 'Look down at your feet, or at the edge of a lane, and a few blades with their ends cut square stand on flat, bright green.',
+    why: 'The ground had nothing on it, and the edge of a lane had fewer blades than the meadow.',
+    cure: 'The ground under the blades lies in their shade. Blades are narrow at the root, and the edge of a lane is as thick as the meadow.',
+    where: ['src/style/grass.ts', 'src/style/shaders/land.ts'], check: 'check/style.cjs',
   },
 ];
 export const oddity = (id: string): Oddity => {
