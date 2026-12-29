@@ -16,7 +16,10 @@ exports.play = async (port, page, ready, tests) => {
   try {
     // The emulated x64 browser must launch each child directly under QEMU.
     const args = process.env.EMULATED_CHROMIUM === '1' ? ['--no-zygote'] : [];
-    browser = await chromium.launch({ args, headless: process.env.DESKTOP_CHROMIUM !== '1' });
+    const desktop = process.env.DESKTOP_CHROMIUM === '1';
+    // The software renderer needs time for the four full-resolution photo tiles.
+    if (desktop) args.push('--disable-gpu-watchdog');
+    browser = await chromium.launch({ args, headless: !desktop });
     const p = await browser.newPage({ viewport: { width: 960, height: 600 } });
     if (process.env.SAY) {
       const renderer = await p.evaluate(() => {
