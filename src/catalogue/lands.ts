@@ -3,7 +3,7 @@ import { coverOf } from '../map/colours.ts';
 import { firnmere } from '../map/firnmere.ts';
 import { Land } from '../map/land.ts';
 import { fieldOf, groundMesh, mountainMesh } from '../draw/ground.ts';
-import { Meadow, Mirror, fieldPictures, light } from '../style/index.ts';
+import { Meadow, Mirror, NO_SOD, fieldPictures, light } from '../style/index.ts';
 import { waterOf } from '../draw/water.ts';
 import { trainAt, WAIT } from '../world/timetable.ts';
 import type { Entry, Made } from './entry.ts';
@@ -74,6 +74,21 @@ export function ride(): Made {
   };
 }
 
+// Sod is laid here only, and taken up again: on a flat piece of meadow far from any lane, and at a real lane.
+const [SOD_X, SOD_Z] = [-77, 8];
+type Laying = readonly [name: string, x: number, z: number, wide: number, sod: readonly [lanes: number, line: number, over: number]];
+const SODS: readonly Laying[] = [
+  ['By itself', SOD_X, SOD_Z, 1.4, [0, 1e4, 1]],
+  ['Into long grass', SOD_X, SOD_Z, 5, [0, SOD_X, 5]],
+  ['Beside a lane', -67.6, 9, 3.6, [1, NO_SOD, 1]],
+];
+function sod(look: number): Made {
+  const [, x, z, wide, laid] = SODS[look];
+  const made = piece(x, z, wide, 0.2);
+  light.uSod.value.set(...laid);
+  return { ...made, forget: () => { made.forget?.(); light.uSod.value.set(0, NO_SOD, 1); } };
+}
+
 const GROUP = 'Land';
 const spot = (id: string, name: string, x: number, z: number, wide: number, high: number, turn: number, more: Partial<Entry> = {}): Entry => ({
   id: `land-${id}`, name, group: GROUP, ground: false, sky: true, from: [turn, 0.32], make: () => piece(x, z, wide, high), ...more,
@@ -82,8 +97,9 @@ export const LANDS: readonly Entry[] = [
   spot('meadow', 'Grass', -66, 8, 2.6, 0.7, 0.6, {
     from: [0.6, 0.16], acts: [['', 'Sway in the wind'], ['parts', 'Part as somebody walks']],
   }),
-  spot('sod', 'Sod beside a lane', -67.6, 9, 2.2, 0.3, 0.6, {
-    from: [0.6, 0.3], about: 'Short, soft and thick where people walk, and long in the meadow beyond.',
+  spot('sod', 'Sod', SOD_X, SOD_Z, 1.4, 0.2, 0.6, {
+    looks: SODS.map(([name]) => name), acts: [['', 'Stand in the wind'], ['parts', 'Walk over it']], from: [0.35, 0.42],
+    about: 'Short, soft and thick. Not in the open world yet: only here, to be looked at first.', make: sod,
   }),
   spot('lane', 'Lane through a meadow', -66.5, 2, 5, 0.6, 0.2),
   spot('shore', 'Lake shore', -35.5, 0, 9, 1, -1.1),

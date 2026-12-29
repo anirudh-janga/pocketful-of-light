@@ -16,7 +16,9 @@ export const BLADE = `
   vTint=vec3(0.);
   }
   else {
-  bool lawn=sodAt(map,xz)>aP.w*.98+.01, sod=lawn||(aQ.z>.55&&R<14.); // where the two meet, blades of both are mixed; and low
+  // on the way from meadow to sod the long grass first grows shorter, then more and more of it is sod
+  float so=sodAt(map,xz), still=1.-.9*so;
+  bool lawn=smoothstep(.25,1.,so)>aP.w*.98+.01, sod=lawn||(aQ.z>.55&&R<14.); // and low
   // grass fills the ground between the tufts of the meadow
   vec3 tu=tuft(xz,lawn?SOD_TUFT:sod?.11:MEADOW_TUFT);
   vec2 out_=(xz-tu.xy)/max(tu.z,.002);
@@ -27,13 +29,15 @@ export const BLADE = `
   float cl=hs(cell),c2=hs(cell+vec2(40.,-9.)),v=aP.w,far=smoothstep(4.,34.,R);
   float h=.6*(.19+.17*gn(xz*.34)*.95+.1*c2)*mix(.62,1.25,aQ.x*.6+v*.4)*mix(.5,1.,smoothstep(.4,2.4,R))*len*
     mix(1.,.85,far)*smoothstep(0.,.45,(want-rank)/want+.03);
-  if(sod) h=(lawn?.019+.012*mid+.006*v:.062+.022*mid+.022*v)*mix(.55,1.,smoothstep(.05,.7,len))*smoothstep(0.,.3,(want-rank)/want+.05);
+  if(sod) h=(lawn?.019+.012*mid+.006*v:.062+.022*mid+.022*v)*mix(.55,1.,smoothstep(.05,.7,len))*
+    (lawn?1.:mix(1.,.45,so))*smoothstep(0.,.3,(want-rank)/want+.05);
+  else h*=mix(1.,.1,smoothstep(0.,.85,so));
   float an=cl*6.3+(aQ.y-.5)*1.5, lean=.15+.35*aQ.z+c2*.25, ph=aQ.w;
   vec2 dir=vec2(cos(an),sin(an));
   if(sod){ dir=normalize(dir*.7+out_); lean=lawn?.5+.6*aQ.y:.3+.75*aQ.y; }
   else dir=normalize(dir+out_*.8);
   vec2 bd=dir*lean+WIND*(G*.62+.1+sin(uTime*2.3+ph)*.07*(.5+G))*
-    (lawn?0.:sod?.35:1.); // the wind goes over the sod, and only the meadow moves
+    (lawn?0.:sod?.35:1.)*still; // the wind goes over the sod, and only the meadow moves
   if(R<12.){
   vec3 ft=parted(xz);
   bd=bd*(1.-.7*ft.z)+ft.xy*(lawn?0.:sod?.2:.6+.3*v);
@@ -51,11 +55,11 @@ export const BLADE = `
     float a=t*6.2832+ph, r=(.0125+.007*v)*mix(.6,1.,smoothstep(.05,.7,len))*mix(1.,2.6,smoothstep(3.,20.,R))*uWide;
     top=step(.5,position.x);
     vec2 q=xz+(top>.5?dir*r*.3:vec2(cos(a),sin(a))*r*(.8+.4*gh(vec2(t,ph))));
-    P=vec3(q.x-modelMatrix[3].x,(top>.5?y0+h*.8:ground(q)-.001),q.y-modelMatrix[3].z);
+    P=vec3(q.x-modelMatrix[3].x,(top>.5?y0+h*mix(.3,.75,smoothstep(.3,2.2,R)):ground(q)-.001),q.y-modelMatrix[3].z);
   }
   vSod=vec3(P.x+modelMatrix[3].x,P.z+modelMatrix[3].z,lawn?1.:0.);
-  vG=vec4(lawn?0.:position.x,lawn?.49+.05*top+.03*mid:
-    sod?.36+.34*t+.08*mid:mix(t,.3+.7*t,smoothstep(3.,.8,R)),lawn?0.:sod?G*.4:G,ph); // sod is thick: no dark shows at its roots
+  vG=vec4(lawn?0.:position.x,lawn?.5+.03*top+.03*mid:
+    sod?.36+.34*t+.08*mid:mix(.24+.76*t,.42+.42*t,max(so,.4*smoothstep(3.,.8,R))),(lawn?0.:sod?G*.4:G)*still,ph); // sod is thick: no dark shows at its roots
   float lit=lawn?.98+.05*v:mix(.72,1.2,v)*mix(.88,1.08,cl);
   vec4 own=textureLod(tCol,landUv(xz),0.);
   leaves=(1.-own.a)*uAutumn;

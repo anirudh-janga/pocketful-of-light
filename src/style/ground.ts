@@ -12,7 +12,7 @@ export function groundMaterial(field: Field, pictures: FieldPictures): THREE.Mes
   const head = `#include <common>\n${GUST}\n${SOD}\n${FINE}\n${TURF}\n${fieldGlsl(field)}
     varying vec3 vW; uniform float uLamp,uSnow,uAutumn,uSpring;`;
   return adapt(new THREE.MeshLambertMaterial({ vertexColors: true }), `ground${field.count}/${field.cell}/${field.start}`,
-    { ...seasons, ...pictures, uLamp: light.uLamp }, [
+    { ...seasons, ...pictures, uLamp: light.uLamp, uSod: light.uSod }, [
       ['vertexShader', '#include <common>', '#include <common>\nvarying vec3 vW;'],
       ['vertexShader', '#include <begin_vertex>', '#include <begin_vertex>\nvW=position;'],
       ['fragmentShader', '#include <common>', head],

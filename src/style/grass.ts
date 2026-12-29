@@ -155,7 +155,7 @@ function bladeMaterial(size: number, field: Field, pictures: FieldPictures): THR
     vec2 xz=org+fract(aP.xy+vec2(hs(org),hs(org+7.)))*${CELL}.; float G=gust(xz); vec3 objectNormal; ${BLADE}`;
   const uniforms = {
     ...pictures, uTime: light.uTime, uWide: light.uWide, uFeet: light.uFeet, uThick: light.uThick, uLamp: light.uLamp,
-    uSnow: light.uSnow, uAutumn: light.uAutumn,
+    uSnow: light.uSnow, uAutumn: light.uAutumn, uSod: light.uSod,
   };
   return adapt(new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }), `grass${size}/${field.count}/${field.cell}/${field.start}`, uniforms, [
     ['vertexShader', '#include <common>', `#include <common>\n${GUST}\n${SOD}\n${PARTED}\n${fieldGlsl(field)}

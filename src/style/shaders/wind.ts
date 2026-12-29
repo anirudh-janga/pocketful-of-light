@@ -15,13 +15,15 @@ export const GUST = `
   float a=gn(q*.26-vec2(uTime*.62,0.)),b=gn(q*.75-vec2(uTime*1.05,3.));
   return smoothstep(.32,.82,a*.72+b*.28);
   }`;
-// Two kinds of grass. SOD, short and soft, is where people go: beside lanes and round houses.
-// Beyond it is meadow, long and overgrown. Both grow in tufts, and the ground under them knows
+// Two kinds of grass. SOD, short and soft, is where people go. Beyond it is meadow, long and
+// overgrown. One goes over into the other little by little. Both grow in tufts, and the ground under them knows
 // where each tuft stands.
 export const SOD = `
-  float sodAt(vec4 map,vec2 p){ // 0 in the meadow, 1 on the sod; the edge between them wanders
+  uniform vec3 uSod;
+  float sodAt(vec4 map,vec2 p){ // 0 in the meadow, 1 on the sod, and all between; the way over wanders
     float e=(gn(p*.55+11.)-.5)*1.8;
-    return max(smoothstep(3.6,2.2,map.r*8.+e),smoothstep(3.4,2.,map.b*8.+e)); }
+    float lanes=max(smoothstep(4.8,1.6,map.r*8.+e),smoothstep(4.8,1.6,map.b*8.+e));
+    return max(uSod.x*lanes,smoothstep(.5,-.5,(p.x-uSod.y+e*.6)/uSod.z)); }
   vec3 tuft(vec2 p,float size){ // the middle of the nearest tuft, and how far off it is
     vec2 g=floor(p/size-.5); vec3 best=vec3(p,9.);
     for(int i=0;i<4;i++){
