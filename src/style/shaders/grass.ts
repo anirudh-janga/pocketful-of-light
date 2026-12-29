@@ -9,6 +9,8 @@ export const MOST = 4810;
 /** A new blade is nearly as tall as it will be, but thin as a hair, and thickens as you come: none is seen to
  *  sprout. How tall and how wide it stands, of 1, where `room` is how much of the grass there comes after it. */
 const NEW = 0.8;
+/** How strongly the veins show right beside you, of 1. They fade out slowly with distance. */
+const VEINS = 0.5;
 const VEINED = 3; // real blades, side by side in the picture of veins
 export const grown = (room: number): { tall: number; wide: number } => {
   const come = smooth(0, 0.8, room);
@@ -96,9 +98,9 @@ export const BLADE_COLOUR = `
   c=mix(c,c*vec3(1.16,1.12,.92)+vec3(.02,.025,0.),smoothstep(.55,1.,t)*.8);
   c*=mix(.93,1.04,smoothstep(-.12,.12,vG.x));
   // the veins of a real blade, laid along this one, for as far as they can be seen
-  float near=1.-smoothstep(9.,16.,length(vViewPosition)), wide=fwidth(vG.x); // how much of a blade is in one dot
+  float near=${VEINS}*(1.-smoothstep(2.,16.,length(vViewPosition))), wide=fwidth(vG.x); // how much of a blade is in one dot
   if(near>0.){
   float lift=textureLod(tVeins,vec2((floor(fract(vG.w*3.71)*${VEINED}.)+clamp(vG.x*.5+.5,.04,.96))/${VEINED}.,t),log2(max(1.,16.*wide))).r*2.;
-  c*=mix(1.,mix(1.,lift,.85)*mix(.62,1.04,smoothstep(0.,.55,t)),near);
+  c*=mix(1.,lift*mix(.62,1.04,smoothstep(0.,.55,t)),near);
   }
   c+=vec3(.12,.13,.05)*vG.z*smoothstep(.25,1.,t);`;
