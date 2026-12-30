@@ -3,7 +3,8 @@ import { METRES } from '../core/thing.ts';
 import type { Thing } from '../core/thing.ts';
 import { Shaper } from '../core/shape.ts';
 import type { Dice } from '../lib/dice.ts';
-import type { V3 } from '../lib/matrix.ts';
+import type { Mat4, V3 } from '../lib/matrix.ts';
+import { times } from '../lib/matrix.ts';
 import { TAU, clamp, hills, mix, smooth } from '../lib/numbers.ts';
 import { about } from '../abilities/year.ts';
 import { GOLDEN, bell, facing, leaf, onPetal, petal, plant, ring, sheet, skyIn, stem } from './petals.ts';
@@ -31,16 +32,24 @@ interface Kind {
 
 const GREEN = '#6f9a45';
 const DEEP = '#55803a';
+const LEAVES = [DEEP, GREEN] as const;
 const pick = <T>(list: readonly T[], k: number): T => list[k % list.length];
 const round = (a: number, out: number, y = 0): V3 => [Math.sin(a) * out, y, Math.cos(a) * out];
 const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+
+/** Close detail inside the frame `m`. It grows out of the stem at the height where it sits. */
+function close({ s, at }: Plant, m: Mat4, draw: () => void): void {
+  s.level(3, () => s.growFrom([at[0], m[13], at[2]], () => s.frame(m, draw)));
+}
 
 // ---- foxglove: bells down one side of a tall stem, the lowest the largest and open first
 const BELLS = [
   { out: ['#c0528f', '#d96ba6', '#e88bbb'], in: '#fbe9ef' }, { out: ['#a9549f', '#c475b8', '#d999cc'], in: '#f8e8f3' },
   { out: ['#e3cfae', '#f2e3c8', '#fbf3e2'], in: '#fffaf0' },
 ] as const;
-function foxglove({ s, d, at, tall, k, lone }: Plant): void {
+const BELL = [[0.17, 0], [0.28, 0.4], [0.32, 0.82], [0.43, 1]] as const; // of its length
+function foxglove(p: Plant): void {
+  const { s, d, at, tall, k, lone } = p;
   const way = lone ? 0.5 : d.next() * TAU; // the side its bells hang on
   const up = stem(s, at, add(at, round(way, 0.02, tall)), round(way + 2, 0.006), 0.0062, GREEN, 4);
   const look = pick(BELLS, k);
@@ -55,23 +64,20 @@ function foxglove({ s, d, at, tall, k, lone }: Plant): void {
       s.ball(b, [r * 0.8, r * 1.25, r * 0.8], plant(i < open + 2 ? look.out[2] : '#c9d79a'), 4, 3);
       continue;
     }
-    s.frame(facing(foot, [Math.sin(a), -0.7 - d.between(0, 0.35), Math.cos(a)], d.next()), () => {
-      const l = 0.058 * size;
-      bell(s, { rings: [[0.17, 0], [0.28, 0.4], [0.32, 0.82], [0.43, 1]].map(([r, y]) => [r * l, y * l] as const),
-        sides: 7, colors: look.out, inside: look.in });
-      s.level(3, () => { // a little green cap, and dark spots in the throat
-        ring(s, 5, 0, { long: l * 0.34, wide: l * 0.24, open: 0.75, curl: 0.35, tip: 'point', colors: [DEEP], plain: true });
-        for (let q = 0; q < 6; q++) {
-          const [turn, r] = [q * GOLDEN, l * (0.1 + 0.032 * q)];
-          s.ball([Math.sin(turn) * r, l * 0.825, Math.cos(turn) * r], [l * 0.03, l * 0.01, l * 0.03], plant('#7d2b56'), 5, 2);
-        }
-      });
+    const m = facing(foot, [Math.sin(a), -0.7 - d.between(0, 0.35), Math.cos(a)], d.next());
+    const l = 0.058 * size;
+    s.frame(m, () => bell(s, { rings: BELL.map(([r, y]) => [r * l, y * l] as const), sides: 7, colors: look.out, inside: look.in }));
+    close(p, m, () => { // a little green cap, and dark spots in the throat
+      ring(s, 5, 0, { long: l * 0.34, wide: l * 0.24, open: 0.75, curl: 0.35, tip: 'point', colors: [DEEP], plain: true });
+      for (let q = 0; q < 6; q++) s.ball(round(q * GOLDEN, l * (0.1 + 0.032 * q), l * 0.825), [l * 0.03, l * 0.01, l * 0.03], plant('#7d2b56'), 5, 2);
     });
   }
-  for (let i = 0; i < 6; i++) leaf(s, add(at, [0, 0.004, 0]), way + i * GOLDEN, d.between(0.45, 0.95), d.between(0.1, 0.14), 0.05, i % 2 ? GREEN : DEEP, { tip: 'small' });
-  s.level(3, () => {
-    for (let i = 0; i < 4; i++) leaf(s, up(0.12 + i * 0.07), way + 1 + i * GOLDEN, 0.6, 0.075 - i * 0.012, 0.026, GREEN);
-  });
+  for (let i = 0; i < 6; i++) {
+    leaf(s, add(at, [0, 0.004, 0]), way + i * GOLDEN, d.between(0.45, 0.95), d.between(0.1, 0.14), 0.05, pick(LEAVES, i), { tip: 'small' });
+  }
+  for (let i = 0; i < 4; i++) {
+    close(p, facing(up(0.12 + i * 0.07), [0, 1, 0]), () => leaf(s, [0, 0, 0], way + 1 + i * GOLDEN, 0.6, 0.075 - i * 0.012, 0.026, GREEN));
+  }
 }
 
 // ---- lupin: rings of pea flowers, closing to a green point, over leaves like open hands
@@ -90,7 +96,8 @@ function lupin({ s, d, at, tall, k }: Plant): void {
         const shut = i > 6;
         // the keel, as plump as a pea, and the banner that stands up behind it once it is open
         s.ball([0, size * 0.66, 0], [size * 0.3, size * 0.52, size * 0.36], plant(shut ? (i > 8 ? '#b9cf8d' : look[1]) : look[0]), 4, 2);
-        if (!shut) petal(s, Math.PI, { long: size * 1.12, wide: size, open: 0.15, curl: 1.0, tip: 'small', plain: true, colors: [look[0], look[1], look[2]], out: size * 0.12 });
+        if (shut) return;
+        petal(s, Math.PI, { long: size * 1.12, wide: size, open: 0.15, curl: 1, tip: 'small', plain: true, colors: look, out: size * 0.12 });
       });
     }
   }
@@ -101,29 +108,32 @@ function hand(s: Shaper, d: Dice, at: V3, a: number, high: number): void {
   s.tube(at, top, 0.0028, 0.002, plant(GREEN), 3, false);
   s.frame(facing(top, [Math.sin(a) * 0.5, 1, Math.cos(a) * 0.5]), () => {
     for (let q = 0; q < 7; q++) {
-      petal(s, (q / 7) * TAU, { long: 0.055 * d.between(0.85, 1.1), wide: 0.02, open: 1.15, curl: 1.6, tip: 'strap', plain: true, colors: [q % 2 ? '#7aa64e' : '#6b9743'] });
+      const long = 0.055 * d.between(0.85, 1.1);
+      petal(s, (q / 7) * TAU, { long, wide: 0.02, open: 1.15, curl: 1.6, tip: 'strap', plain: true, colors: [q % 2 ? '#7aa64e' : '#6b9743'] });
     }
   });
 }
 
 // ---- cornflower: flared, toothed trumpets round a violet tuft, on a scaly egg
 const BLUES = [['#2f55c9', '#4b76ea', '#7298f5'], ['#3a4fc4', '#5a6ce6', '#8895f4'], ['#3b6fd2', '#5c93ee', '#8db6f8']] as const;
-function cornflower({ s, d, at, tall, k }: Plant): void {
+function cornflower(p: Plant): void {
+  const { s, d, at, tall, k } = p;
   const way = d.next() * TAU;
   const head = add(at, round(way, 0.03, tall));
   const up = stem(s, at, head, round(way + 1.8, 0.008), 0.0034, '#7f9f68', 2);
   const look = pick(BLUES, k);
-  s.frame(facing(head, round(way, d.between(0.15, 0.6), 1), d.next() * TAU), () => {
+  const m = facing(head, round(way, d.between(0.15, 0.6), 1), d.next() * TAU);
+  s.frame(m, () => {
     s.ball([0, 0.004, 0], [0.0105, 0.0155, 0.0105], plant('#7d8a55'), 6, 4);
     for (let i = 0; i < 8; i++) trumpet(s, (i / 8) * TAU + d.between(-0.1, 0.1), 0.05 * d.between(0.9, 1.1), d.between(0.85, 1.05), look);
     ring(s, 7, 0.3, { long: 0.026, wide: 0.008, open: 0.35, curl: 0.1, tip: 'point', plain: true, colors: ['#6a3fa8', '#8a5cc8'], out: 0.004 });
-    s.level(3, () => {
-      for (let row = 0; row < 3; row++) { // dark-edged scales, overlapping like tiles
-        s.frame([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, row * 0.006 - 0.009, 0, 1], () =>
-          ring(s, 7, row * 0.45, { long: 0.0095, wide: 0.0075, open: 0.3, curl: -0.1, tip: 'point', plain: true, colors: ['#93a063', '#66643f'], out: 0.0088 + (row === 1 ? 0.0022 : 0.0008) }));
-      }
-      for (let q = 0; q < 8; q++) s.tube(round(q * GOLDEN, 0.005, 0.02), round(q * GOLDEN, 0.009, 0.037), 0.0008, 0.0011, plant('#43277a'), 3, false);
-    });
+  });
+  const scale = { long: 0.0095, wide: 0.0075, open: 0.3, curl: -0.1, tip: 'point', plain: true, colors: ['#93a063', '#66643f'] } as const;
+  close(p, m, () => {
+    for (let row = 0; row < 3; row++) { // scales, overlapping like tiles
+      s.frame(facing([0, row * 0.006 - 0.009, 0], [0, 1, 0]), () => ring(s, 7, row * 0.45, { ...scale, out: row === 1 ? 0.011 : 0.0096 }));
+    }
+    for (let q = 0; q < 8; q++) s.tube(round(q * GOLDEN, 0.005, 0.02), round(q * GOLDEN, 0.009, 0.037), 0.0008, 0.0011, plant('#43277a'), 3, false);
   });
   for (let i = 0; i < 4; i++) leaf(s, up(0.12 + i * 0.17), way + 1 + i * GOLDEN, 0.95, 0.085 - i * 0.012, 0.0095, '#86a873', { tip: 'strap', plain: true });
 }
@@ -132,13 +142,14 @@ function trumpet(s: Shaper, turn: number, long: number, open: number, colors: re
   petal(s, turn, { long: long * 0.6, wide: long * 0.46, open, curl: open + 0.15, tip: 'small', plain: true, colors });
   const [r, y] = [Math.sin(open + 0.05) * long * 0.52, Math.cos(open + 0.05) * long * 0.52];
   for (const side of [-1, 0, 1]) {
-    s.frame([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, Math.sin(turn + side * 0.25) * r, y, Math.cos(turn + side * 0.25) * r, 1], () =>
-      petal(s, turn + side * 0.42, { long: long * (side ? 0.43 : 0.5), wide: long * 0.19, open: open - 0.05, tip: 'point', plain: true, colors: [colors[1], colors[2]] }));
+    const point = { long: long * (side ? 0.43 : 0.5), wide: long * 0.19, open: open - 0.05, tip: 'point', plain: true, colors: colors.slice(1) } as const;
+    s.frame(facing(round(turn + side * 0.25, r, y), [0, 1, 0]), () => petal(s, turn + side * 0.42, point));
   }
 }
 
 // ---- cowslip: a one-sided bunch of nodding yellow flowers in long pale sleeves, over a rosette
-function cowslip({ s, d, at, tall, lone }: Plant): void {
+function cowslip(p: Plant): void {
+  const { s, d, at, tall, lone } = p;
   const way = lone ? 0.5 : d.next() * TAU;
   const up = stem(s, at, add(at, round(way, 0.02, tall)), round(way + 2, 0.005), 0.0046, '#a4bb72');
   const top = up(1);
@@ -150,56 +161,57 @@ function cowslip({ s, d, at, tall, lone }: Plant): void {
     const down = high ? -0.1 : d.between(-1.5, -0.8);
     const m = facing(hang, [Math.sin(a), down, Math.cos(a)], d.next());
     const sky = skyIn(m);
-    s.frame(m, () => {
-      bell(s, { rings: [[0.002, 0], [0.0086, 0.011], [0.0074, 0.03]], sides: 5, colors: ['#c3d296', '#dbe5b4'] });
-      s.frame([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0.027, 0, 1], () => {
-        ring(s, 5, 0, { long: 0.0165, wide: 0.0155, open: 0.75, curl: 1.0, tip: 'small', plain: true, sky, soft: 0.7, colors: ['#f4b92c', '#fbd743'] });
-        s.level(3, () => ring(s, 5, 0, { long: 0.0062, wide: 0.0046, open: 0.7, tip: 'round', plain: true, sky, colors: ['#e2701f'], out: 0.0012 }));
-      });
-    });
+    s.frame(m, () => bell(s, { rings: [[0.002, 0], [0.0086, 0.011], [0.0074, 0.03]], sides: 5, colors: ['#c3d296', '#dbe5b4'] }));
+    const mouth = times(m, facing([0, 0.027, 0], [0, 1, 0]));
+    const flower = { long: 0.0165, wide: 0.0155, open: 0.75, curl: 1, tip: 'small', plain: true, sky, soft: 0.7 } as const;
+    s.frame(mouth, () => ring(s, 5, 0, { ...flower, colors: ['#f4b92c', '#fbd743'] }));
+    close(p, mouth, () => ring(s, 5, 0, { ...flower, long: 0.0062, wide: 0.0046, open: 0.7, curl: 0.7, tip: 'round', colors: ['#e2701f'], out: 0.0012 }));
   }
-  for (let i = 0; i < 6; i++) leaf(s, add(at, [0, 0.003, 0]), way + i * GOLDEN, d.between(0.45, 0.95), d.between(0.08, 0.11), 0.034, i % 2 ? '#7ea650' : DEEP, { tip: 'small' });
+  for (let i = 0; i < 6; i++) {
+    leaf(s, add(at, [0, 0.003, 0]), way + i * GOLDEN, d.between(0.45, 0.95), d.between(0.08, 0.11), 0.034, i % 2 ? '#7ea650' : DEEP, { tip: 'small' });
+  }
 }
 
 // ---- red clover: a ball of small florets over leaves of three, each with a pale mark
 const BALLS = [['#c8558f', '#e283b1', '#f6c3d9'], ['#b9509b', '#d57fbd', '#f0c0e2'], ['#e3b3c6', '#f5dbe4', '#fff6f8']] as const;
-function clover({ s, d, at, tall, k }: Plant): void {
+function clover(p: Plant): void {
+  const { s, d, at, tall, k } = p;
   const way = d.next() * TAU;
   const head = add(at, round(way, 0.022, tall));
   const up = stem(s, at, head, round(way + 2, 0.007), 0.0034, GREEN, 2);
   const look = pick(BALLS, k);
-  s.frame(facing(head, round(way, 0.3, 1), way), () => {
+  const m = facing(head, round(way, 0.3, 1), way);
+  const floret = (i: number, many: number, long: number): void => { // each as plump as a grain, pale at the top
+    const y = 1 - ((i + 0.5) / many) * 1.8;
+    const out = round(i * GOLDEN, Math.sqrt(1 - y * y), y);
+    s.frame(facing([out[0] * 0.012, 0.014 + y * 0.012, out[2] * 0.012], add(out, [0, 0.3, 0]), i), () =>
+      s.ball([0, long * 0.5, 0], [0.0047, long * 0.62, 0.0047], plant(look[y > 0.45 ? 2 : i % 3 ? 1 : 0]), 4, 2));
+  };
+  s.frame(m, () => {
     s.ball([0, 0.014, 0], [0.0165, 0.0165, 0.0165], plant(look[1]), 6, 4);
-    const floret = (i: number, many: number, long: number): void => { // each as plump as a grain, pale at the top
-      const y = 1 - ((i + 0.5) / many) * 1.8;
-      const r = Math.sqrt(1 - y * y);
-      const out: V3 = [Math.sin(i * GOLDEN) * r, y, Math.cos(i * GOLDEN) * r];
-      s.frame(facing([out[0] * 0.012, 0.014 + out[1] * 0.012, out[2] * 0.012], [out[0], out[1] + 0.3, out[2]], i), () =>
-        s.ball([0, long * 0.5, 0], [0.0047, long * 0.62, 0.0047], plant(look[y > 0.45 ? 2 : i % 3 ? 1 : 0]), 4, 2));
-    };
     for (let i = 0; i < 26; i++) floret(i, 26, 0.0165);
-    s.level(3, () => { for (let i = 0; i < 27; i++) floret(i + 0.5, 28, 0.0145); });
   });
-  trefoil(s, add(head, [0, -0.012, 0]), way + 1, 0.032, 1.0);
+  close(p, m, () => { for (let i = 0; i < 27; i++) floret(i + 0.5, 28, 0.0145); });
+  trefoil(p, add(head, [0, -0.012, 0]), way + 1, 0.032, 1.0);
   for (let i = 0; i < 4; i++) {
     const a = way + 2 + i * GOLDEN;
     const from = i < 1 ? up(0.45) : at;
     const to = add(from, round(a, d.between(0.035, 0.06), i < 1 ? 0.04 : tall * d.between(0.3, 0.62)));
     s.tube(from, to, 0.002, 0.0016, plant(GREEN), 3, false);
-    trefoil(s, to, a, d.between(0.036, 0.046), 1.15);
+    trefoil(p, to, a, d.between(0.036, 0.046), 1.15);
   }
 }
-function trefoil(s: Shaper, at: V3, turn: number, long: number, open: number): void {
-  s.frame(facing(at, round(turn, 0.55, 1)), () => {
-    const blade = { long, wide: long * 0.78, open, curl: open + 0.2, tip: 'small', cup: 0.3, colors: ['#6a9b48', '#76a850'] } as const;
-    ring(s, 3, turn, blade);
-    s.level(3, () => { // the pale mark across each, a hair above the leaf
-      for (let q = 0; q < 3; q++) {
-        const spot = onPetal(turn + (q / 3) * TAU, blade);
-        const over = (t: number, across: number): V3 => add(spot(t, 0.9, across), [0, long * 0.05, 0]);
-        sheet(s, [[over(0.44, -0.72), over(0.6, 0), over(0.44, 0.72)], [over(0.54, -0.72), over(0.74, 0), over(0.54, 0.72)]], ['#c4d9a0']);
-      }
-    });
+function trefoil(p: Plant, at: V3, turn: number, long: number, open: number): void {
+  const { s } = p;
+  const m = facing(at, round(turn, 0.55, 1));
+  const blade = { long, wide: long * 0.78, open, curl: open + 0.2, tip: 'small', cup: 0.3, colors: ['#6a9b48', '#76a850'] } as const;
+  s.frame(m, () => ring(s, 3, turn, blade));
+  close(p, m, () => { // the pale mark across each, a hair above the leaf
+    for (let q = 0; q < 3; q++) {
+      const spot = onPetal(turn + (q / 3) * TAU, blade);
+      const over = (t: number, across: number): V3 => add(spot(t, 0.9, across), [0, long * 0.05, 0]);
+      sheet(s, [[over(0.44, -0.72), over(0.6, 0), over(0.44, 0.72)], [over(0.54, -0.72), over(0.74, 0), over(0.54, 0.72)]], ['#c4d9a0']);
+    }
   });
 }
 
@@ -208,7 +220,8 @@ const open = ({ water, lane, rail, home, shade }: Spot, clear = 0.7): boolean =>
 const KINDS: readonly Kind[] = [
   { // the edge of the wood, and banks where the sun comes in
     id: 'flower-foxglove', name: 'Foxglove', high: 1.5, many: 3, spread: 0.2, from: 1, to: 1, draw: foxglove, drift: 9, share: 0.5,
-    likes: (p) => (open({ ...p, shade: 0 }, 1) && p.shade < 0.75 ? Math.max(smooth(0.02, 0.2, p.shade), smooth(0.2, 0.4, p.slope) * 0.5) * smooth(30, 24, p.y) : 0),
+    likes: (p) => (open({ ...p, shade: 0 }, 1) && p.shade < 0.75
+      ? Math.max(smooth(0.02, 0.2, p.shade), smooth(0.2, 0.4, p.slope) * 0.5) * smooth(30, 24, p.y) : 0),
   },
   { // gravel by streams and beside the railway, where it has run wild
     id: 'flower-lupin', name: 'Lupin', high: 1.2, many: 3, spread: 0.24, from: 0, to: 1, draw: lupin, drift: 12, share: 0.42,

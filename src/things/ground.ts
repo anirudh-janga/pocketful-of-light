@@ -51,7 +51,7 @@ export const boulder: Thing = {
   },
 };
 
-const STEM: Paint = { color: '#6f9a45', kind: 'stem' };
+const STEM: Paint = { color: '#6f9a45', kind: 'flower' };
 interface Bloom { name: string; colors: readonly string[]; heart: string; petals: number; long: number; wide: number; cup: number; tall: number; many: number
   /** the first and the last season it flowers in: 0 spring, 1 summer, 2 autumn */
   from: number; to: number
@@ -83,7 +83,7 @@ function bloom(s: Shaper, b: Bloom, at: V3, k: number): void {
         for (let p = 0; p < b.petals; p++) {
           s.frame(stand(0, 0, 0, (p / b.petals) * TAU, 1, -b.cup), () => petal(s, b, color));
         }
-        s.ball([0, 0.004, 0], [b.long * 0.3, b.long * 0.18, b.long * 0.3], { color: b.heart, kind: 'stem' }, 7, 4);
+        s.ball([0, 0.004, 0], [b.long * 0.3, b.long * 0.18, b.long * 0.3], { color: b.heart, kind: 'flower' }, 7, 4);
       });
     });
     s.level(3, () => {
@@ -119,20 +119,20 @@ function paper(s: Shaper, b: Bloom, { blotch, seed }: NonNullable<Bloom['paper']
         for (let c = 0; c < 4; c++) {
           const [u, w] = [c / 2 - 1, (c + 1) / 2 - 1];
           const four = row ? [spot(row, u), spot(row + 1, u), spot(row + 1, w), spot(row, w)] : [spot(0, 0), spot(1, u), spot(1, w)];
-          const paint: Paint = { color: row === 0 && (c === 1 || c === 2) ? blotch : color, kind: 'stem' };
+          const paint: Paint = { color: row === 0 && (c === 1 || c === 2) ? blotch : color, kind: 'flower' };
           s.face(four, paint);
-          s.face([...four].reverse(), { color, kind: 'stem' }); // the blotch does not show from below
+          s.face([...four].reverse(), { color, kind: 'flower' }); // the blotch does not show from below
         }
       }
     });
   }
-  s.ball([0, 0.007, 0], [b.long * 0.13, b.long * 0.2, b.long * 0.13], { color: seed, kind: 'stem' }, 8, 4);
+  s.ball([0, 0.007, 0], [b.long * 0.13, b.long * 0.2, b.long * 0.13], { color: seed, kind: 'flower' }, 8, 4);
   s.level(3, () => {
     for (let q = 0; q < 14; q++) { // the ring of dark stamens
       const [a, out] = [(q / 14) * TAU + d.between(-0.15, 0.15), b.long * d.between(0.24, 0.36)];
       const tip: V3 = [Math.sin(a) * out, 0.011 + d.between(0, 0.004), Math.cos(a) * out];
-      s.tube([Math.sin(a) * out * 0.3, 0.006, Math.cos(a) * out * 0.3], tip, 0.0006, 0.0006, { color: b.heart, kind: 'stem' }, 3, false);
-      s.ball(tip, [0.0017, 0.0013, 0.0017], { color: b.heart, kind: 'stem' }, 5, 3);
+      s.tube([Math.sin(a) * out * 0.3, 0.006, Math.cos(a) * out * 0.3], tip, 0.0006, 0.0006, { color: b.heart, kind: 'flower' }, 3, false);
+      s.ball(tip, [0.0017, 0.0013, 0.0017], { color: b.heart, kind: 'flower' }, 5, 3);
     }
   });
 }
@@ -149,10 +149,10 @@ function among(s: Shaper, { seed, buds, pods }: NonNullable<Bloom['paper']>, tal
         if (k < buds) {
           s.tube(out(0.02, high), out(0.034, high + 0.006), 0.003, 0.003, STEM, 4, false);
           s.tube(out(0.034, high + 0.006), out(0.042, high - 0.012), 0.003, 0.003, STEM, 4, false);
-          s.ball(out(0.044, high - 0.026), [0.0095, 0.018, 0.0095], { color: '#7f9a55', kind: 'stem' }, 7, 5);
+          s.ball(out(0.044, high - 0.026), [0.0095, 0.018, 0.0095], { color: '#7f9a55', kind: 'flower' }, 7, 5);
         } else {
-          s.ball(out(0.02, high + 0.01), [0.0105, 0.015, 0.0105], { color: seed, kind: 'stem' }, 8, 5);
-          s.tube(out(0.02, high + 0.022), out(0.02, high + 0.026), 0.0115, 0.0105, { color: '#7d7a4e', kind: 'stem' }, 8);
+          s.ball(out(0.02, high + 0.01), [0.0105, 0.015, 0.0105], { color: seed, kind: 'flower' }, 8, 5);
+          s.tube(out(0.02, high + 0.022), out(0.02, high + 0.026), 0.0115, 0.0105, { color: '#7d7a4e', kind: 'flower' }, 8);
         }
       });
     }
@@ -161,7 +161,7 @@ function among(s: Shaper, { seed, buds, pods }: NonNullable<Bloom['paper']>, tal
 function petal(s: Shaper, b: Bloom, color: string): void {
   const [l, w] = [b.long, b.wide];
   const edge: V3[] = [[0, 0, 0], [w * 0.7, 0.002, l * 0.4], [w * 0.62, 0, l * 0.85], [0, -0.001, l], [-w * 0.62, 0, l * 0.85], [-w * 0.7, 0.002, l * 0.4]];
-  const paint: Paint = { color, kind: 'stem' };
+  const paint: Paint = { color, kind: 'flower' };
   s.face(edge, paint);
   s.face([...edge].reverse(), paint);
 }

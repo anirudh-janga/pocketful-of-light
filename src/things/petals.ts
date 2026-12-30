@@ -7,7 +7,7 @@ import { TAU } from '../lib/numbers.ts';
 // cupped across it, and bells turned in one piece, come from Sunday Garden, our other game; here they
 // are plump and plain, coloured in flat steps like the rest of the drawing.
 
-export const plant = (color: string): Paint => ({ color, kind: 'stem' });
+export const plant = (color: string): Paint => ({ color, kind: 'flower' });
 export const GOLDEN = 2.39996; // radians from one leaf or floret to the next, as most plants set them
 
 const plus = (a: V3, b: V3, by = 1): V3 => [a[0] + b[0] * by, a[1] + b[1] * by, a[2] + b[2] * by];
