@@ -17,8 +17,8 @@ On an iPad, *Share → Add to Home Screen* runs it full-screen.
 
 | | Mouse and keys | Touch |
 |---|---|---|
-| **Walk** | WASD, with Shift to hurry | Hold the lower left of the screen and slide |
-| **Look** | Click once, then move the mouse; Esc gives it back. Or drag, or the left and right arrows | Drag |
+| **Walk** | WASD, with Shift to hurry | The left stick. Slide past its rim to hurry |
+| **Look** | Click and drag, or the left and right arrows | The right stick, or drag anywhere else |
 | **Come closer** | Scroll, or + and - | Pinch |
 | **Get on or off the train** | You begin on board. E, while it waits at the station | The button that appears |
 | **See the train from outside** | V, on board | The button |

@@ -41,43 +41,80 @@ play(4311, '?still', READY, async (p, must) => {
 
   await screenshot(p, 'valley');
 
-  // The mouse looks round by itself after one click, and Esc gives it back.
+  // Drag to look, tap to touch, and never both. The mouse is never taken away.
   const facing = () => see(() => [demo.world.state.you.turn, demo.world.state.you.pitch]);
-  const locked = (on) => p.waitForFunction((v) => document.body.classList.contains('looking') === v, on, { timeout: 5000 }).then(() => true, () => false);
+  const taps = () => see(() => globalThis.taps.length);
+  await see(() => {
+    globalThis.taps = [];
+    demo.orders.tap = (x, y) => globalThis.taps.push([x, y]);
+  });
   const before = await facing();
   await p.mouse.move(400, 300);
   await p.mouse.move(440, 300);
-  must('the mouse does nothing before a click', String(await facing()) === String(before));
+  must('the mouse does nothing until it is pressed', String(await facing()) === String(before));
   await p.mouse.down();
   await p.mouse.move(520, 300, { steps: 4 });
+  const across = await facing();
+  await p.mouse.move(520, 360, { steps: 4 });
   await p.mouse.up();
   const dragged = await facing();
-  must('dragging still turns you, the way the picture is pulled', dragged[0] > before[0] && !(await see(() => !!document.pointerLockElement)));
-  await p.mouse.click(480, 300);
-  must('one click lets the mouse look', await locked(true));
-  // While the mouse is held, a browser without a screen sends moves of its own between ours. So these
-  // moves are made and measured in one go, before any other can come.
-  const moved = (x, y) => see(([movementX, movementY]) => {
+  must('dragging turns you, the way the picture is pulled', across[0] > before[0] + 0.1 && dragged[1] > across[1] + 0.05, `${before} ${dragged}`);
+  must('a drag is not also a tap', await taps() === 0);
+  await p.mouse.move(600, 300);
+  must('letting go ends the look', String(await facing()) === String(dragged));
+  await p.mouse.click(720, 150);
+  must('a click is a tap on that spot', await see(() => String(globalThis.taps) === '0.5,0.5'), await see(() => String(globalThis.taps)));
+  must('a click keeps the mouse free and turns nothing', !(await see(() => !!document.pointerLockElement)) && String(await facing()) === String(dragged));
+
+  // Fingers: two sticks come up, and go again once a mouse is used.
+  const shown = (id) => p.locator(id).isVisible();
+  must('no sticks for a mouse', !(await shown('#walk')) && !(await shown('#gaze')));
+  const cdp = await p.context().newCDPSession(p);
+  const touch = (type, ...at) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: at.map(([x, y], id) => ({ x, y, id })) });
+  const go = (many) => see((n) => {
     const { you } = demo.world.state;
-    const from = [you.turn, you.pitch];
-    for (let k = 0; k < 4; k++) document.dispatchEvent(new MouseEvent('mousemove', { movementX, movementY }));
-    return [you.turn - from[0], you.pitch - from[1]];
-  }, [x, y]);
-  const right = await moved(20, 0);
-  must('moving right looks right', right[0] < -0.05 && right[1] === 0, String(right));
-  const down = await moved(0, 15);
-  must('moving down looks down', down[1] < -0.05 && Math.abs(down[0]) < 1e-9, String(down));
-  must('buttons say their keys', await see(() => getComputedStyle(document.querySelector('#hour'), '::after').content.includes('T')));
-  must('a click while looking changes nothing', await see(() => {
-    const { you } = demo.world.state;
-    const from = String([you.turn, you.pitch]);
-    const at = { bubbles: true, pointerType: 'mouse', clientX: 480, clientY: 300 };
-    for (const what of ['pointerdown', 'pointerup']) demo.view.renderer.domElement.dispatchEvent(new PointerEvent(what, at));
-    return document.body.classList.contains('looking') && String([you.turn, you.pitch]) === from;
+    const from = [you.x, you.z, you.turn];
+    for (let k = 0; k < n; k++) demo.frame(0.1);
+    return { far: Math.hypot(you.x - from[0], you.z - from[1]), turn: you.turn - from[2] };
+  }, many);
+  await see(() => document.body.classList.add('afoot'));
+  await touch('touchStart', [480, 200]);
+  await touch('touchEnd');
+  must('a touch brings the two sticks up', await shown('#walk') && await shown('#gaze'));
+  must('a quick touch is a tap', await taps() === 2);
+  const boxes = await see(() => ['walk', 'gaze'].map((id) => {
+    const b = document.getElementById(id).getBoundingClientRect();
+    return { x: b.x + b.width / 2, y: b.y + b.height / 2, wide: b.width, free: b.x >= 12 && b.right <= innerWidth - 12 && b.bottom <= innerHeight - 12 };
   }));
+  must('the sticks are large enough and clear of the corners', boxes.every((b) => b.wide >= 100 && b.free), JSON.stringify(boxes));
+  const [w, g] = boxes;
+  await touch('touchStart', [w.x, w.y], [g.x, g.y]);
+  await touch('touchMove', [w.x, w.y - 50], [g.x + 50, g.y]);
+  const both = await go(10);
+  must('one thumb walks while the other looks', both.far > 0.3 && both.turn < -0.5, JSON.stringify(both));
+  await see(() => dispatchEvent(new Event('resize')));
+  await go(10);
+  const turned = await go(5);
+  must('turning the screen round lets go of both sticks', turned.far < 1e-3 && Math.abs(turned.turn) < 1e-3, JSON.stringify(turned));
+  await touch('touchEnd');
+  await touch('touchStart', [w.x, w.y]);
+  await touch('touchMove', [w.x, w.y - 50]);
+  await touch('touchEnd');
+  must('a thumb lifted stops you', (await go(5)).far < 1e-3);
+  must('a stick is not also a tap', await taps() === 2);
+  const free = await facing();
+  await touch('touchStart', [480, 200]);
+  await touch('touchMove', [560, 200]);
+  await touch('touchEnd');
+  must('a finger anywhere else drags the view', (await facing())[0] > free[0] + 0.1);
+  await touch('touchStart', [440, 200], [520, 200]);
+  await touch('touchMove', [400, 200], [560, 200]);
+  must('two fingers come closer', await see(() => demo.you.zoom > 1.3));
+  await touch('touchEnd');
+  await see(() => { demo.you.zoom = 1; });
+  await p.mouse.click(480, 200);
+  must('a mouse puts the sticks away', !(await shown('#walk')) && !(await shown('#gaze')));
   must('there is no camera, shutter or album', await see(() => !document.querySelector('#shutter, #album, #flash') && !/album|photo|picture/i.test(document.body.innerText)));
-  await see(() => document.exitPointerLock());
-  must('the mouse can be given back', await locked(false));
 
   await p.keyboard.down('w');
   const walked = await see(() => {

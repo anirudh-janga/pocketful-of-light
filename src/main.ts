@@ -43,12 +43,13 @@ async function begin(): Promise<void> {
   };
   const orders = {
     look: (dx: number, dy: number) => you.look(dx, dy), zoom: (by: number) => you.zoomBy(by),
+    tap: (_x: number, _y: number) => {}, // things that answer a tap will hear of it here
     act: () => you.offer()?.act(), way: () => you.nextWay(),
     hour: () => turnTo(state, HOURS.find((h) => h > state.hour + 0.2) ?? HOURS[0]),
     season: () => { state.season = ((state.season + 1) % 4) as Season; },
     sound: () => { $('sound').textContent = speaker.toggle() ? 'Sound on' : 'Sound off'; },
   };
-  const hands = new Hands(canvas, orders);
+  const hands = new Hands(canvas, { walk: $('walk'), gaze: $('gaze') }, orders);
   for (const id of ['hour', 'season', 'sound', 'act', 'way'] as const) $(id).onclick = orders[id];
   // for whoever is working on the game: ?gate in the address shows what is let in to the world
   $('gate').hidden = !asked.has('gate');
@@ -66,6 +67,7 @@ async function begin(): Promise<void> {
     const offer = you.offer();
     $('act').hidden = !offer;
     if (offer) $('act').textContent = `${offer.text} (E)`;
+    document.body.classList.toggle('afoot', !state.you.aboard);
     $('way').hidden = !state.you.aboard && you.way === 'eyes';
     $('hour').textContent = clock(state.hour);
     $('season').textContent = SEASONS[state.season];
@@ -83,7 +85,7 @@ async function begin(): Promise<void> {
       high: y, time: state.time, winter: state.season === 3 ? 1 : 0, ice: view.year.ice, inside: state.you.aboard && you.way === 'eyes',
     }, dt);
   };
-  Object.assign(globalThis, { demo: { world, view, you, store, frame, pace } });
+  Object.assign(globalThis, { demo: { world, view, you, store, frame, pace, orders } });
   let last = performance.now();
   let shown = 0;
   const still = asked.has('still');
@@ -103,7 +105,7 @@ async function begin(): Promise<void> {
   tick(performance.now());
   document.body.classList.add('ready');
   canvas.focus();
-  if (matchMedia('(pointer: fine)').matches) say('Click once to look round with the mouse. Esc gives it back.');
+  if (!document.body.classList.contains('touch')) say('Drag to look round.');
 }
 
 export const clock = (hour: number): string => {
