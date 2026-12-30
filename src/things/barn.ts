@@ -6,7 +6,7 @@ import type { Mat4, V3 } from '../lib/matrix.ts';
 import { TAU, mix } from '../lib/numbers.ts';
 import { about } from '../abilities/year.ts';
 import type { Site } from '../world/site.ts';
-import { PASTURES, cow, cowPose } from './cow.ts';
+import { LOW, PASTURES, cow, cowPose } from './cow.ts';
 import { roof, tint, window } from './joinery.ts';
 // Where the cattle spend the winter: a low timber barn on a stone foot, with hay above to keep
 // them warm, and its doors held open so that you can look in at them.
@@ -252,7 +252,6 @@ function weights(s: Shaper): void {
 
 // ---- the cattle inside
 interface Stalled { at: Mat4; seed: number; lying: boolean }
-const LOW = 0.185; // how far she sinks when she lies down
 
 /** A cow in her stall, for as long as the snow lies. She is the same cow that grazes in summer. */
 export const stalled: Thing<Stalled> = {
