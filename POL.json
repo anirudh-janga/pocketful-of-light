@@ -487,9 +487,154 @@
             }
           },
           {
-            "id": 90002,
+            "id": 94100,
             "wave_id": 1001,
             "position": 6,
+            "title": "Blender as our workshop",
+            "goal": "Soft, round shapes that are hard to write by hand.",
+            "details": "Anirudh: use Blender where it makes sense. Blender runs as a Python package (bpy) and only makes shapes. A small script for each thing is kept in blender/, and writes a small file of points, colours and our own surface names, in the four levels. A normal recipe reads it, so our pencil lines, light, snow, wind and shared drawing all still work. A .glb with materials of its own, as on the branch claude/blender-engine-test, would lose those. Python is allowed in blender/ only.",
+            "status": "todo",
+            "assignee": "",
+            "blocked_reason": "",
+            "summary": "",
+            "started_at": null,
+            "completed_at": null,
+            "code": "POL-932",
+            "worked_by": [],
+            "tasks": [],
+            "checks": [
+              {
+                "id": 96400,
+                "story_id": 94100,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "One command makes the file again from its script, and gives the same bytes.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              },
+              {
+                "id": 96401,
+                "story_id": 94100,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "A thing made this way has our pencil lines, takes snow, and is drawn together with others of its kind.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              },
+              {
+                "id": 96402,
+                "story_id": 94100,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "All four levels of an animal are at most 60 KB, and have no more triangles than what they replace.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              },
+              {
+                "id": 96403,
+                "story_id": 94100,
+                "kind": "acceptance",
+                "position": 4,
+                "text": "npm test, the build and the site need no Blender.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              },
+              {
+                "id": 96404,
+                "story_id": 94100,
+                "kind": "acceptance",
+                "position": 5,
+                "text": "Anything not made by us is CC0 or clearly licensed, and credited.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              }
+            ],
+            "added": {
+              "date": "2026-12-30",
+              "by": "claude"
+            }
+          },
+          {
+            "id": 94101,
+            "wave_id": 1001,
+            "position": 7,
+            "title": "Code that is easy to change",
+            "goal": "Every pull request makes the next one easier.",
+            "details": "Anirudh: organize the code, keep an eye on quality, make development smoother and faster with every iteration. Look for files with more than one reason to change, things named in the engine, and slow or hand-made steps. Small pull requests that change nothing else. Known now: src/player/explorer.ts knows one train by name; src/core/shape.ts, src/things/train.ts and src/things/barn.ts are long.",
+            "status": "todo",
+            "assignee": "",
+            "blocked_reason": "",
+            "summary": "",
+            "started_at": null,
+            "completed_at": null,
+            "code": "POL-933",
+            "worked_by": [],
+            "tasks": [],
+            "checks": [
+              {
+                "id": 96410,
+                "story_id": 94101,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "No file in src is over 250 lines, or its first lines say why.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              },
+              {
+                "id": 96411,
+                "story_id": 94101,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "The engine names no thing by its id, and npm test fails if it does.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              },
+              {
+                "id": 96412,
+                "story_id": 94101,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "npm run verify takes under 90 seconds on a cloud machine with 4 cores.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              },
+              {
+                "id": 96413,
+                "story_id": 94101,
+                "kind": "acceptance",
+                "position": 4,
+                "text": "A person new to the project can add a small still object by touching two files.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              }
+            ],
+            "added": {
+              "date": "2026-12-30",
+              "by": "claude"
+            }
+          },
+          {
+            "id": 90002,
+            "wave_id": 1001,
+            "position": 8,
             "title": "Give every machine a budget, and hold to it",
             "goal": "No reload, no heat, no stutter.",
             "details": "Measured in a test browser at 8c8b1e1: about 300 MB of graphics memory on an iPhone and iPad, and 3 to 7 million triangles a frame. On a Mac about 515 MB, and 5 to 10 million. Bring phones and tablets well under that. Do not aim for native 4K.",
@@ -552,7 +697,7 @@
           {
             "id": 199,
             "wave_id": 1001,
-            "position": 7,
+            "position": 9,
             "title": "Bound shape memory and prevent stale results",
             "goal": "A forced 4-before-2 completion cannot downgrade the shape. Failed orders retry or resolve explicitly without hanging settled().",
             "details": "Land the shared memory ledger, generation tokens and visible resource lifetime before POL-23. Test with a synthetic intake client here. POL-23 integrates the live upload scheduler.\n\nENGINE 4, src/detail/store.ts and draw/crowd.ts. Current workers can finish the same key out of order. Read the corresponding source stories and preserve their full criteria. The renderer can afford close work without degrading the live view.\n\nUse POS ENGINE §4 (983) and POL-793. Agree a byte ledger and pin lifetime with POL-23 before either changes intake. First test request ordering, then disposal, then stress the combined path. Keep active scene resources available during movement.",
@@ -659,7 +804,7 @@
           {
             "id": 200,
             "wave_id": 1001,
-            "position": 8,
+            "position": 10,
             "title": "Schedule large uploads by measured time",
             "goal": "Per-frame upload work stays within about 2 ms on the named target machine during a cold sprint and sudden zoom. Report p95, maximum and exceptions.",
             "details": "Agree on the contract early and merge after POL-22. Rerun the POL-22 memory and lifetime tests with the real upload queue.\n\nENGINE 4. Replace the fixed three-shape intake in draw/crowd.ts. Read the corresponding source stories and preserve their full criteria. The renderer can afford close work without degrading the live view.\n\nUse POS ENGINE §4 (983), the POL-793 recorder and POL-22’s lifetime contract. Separate queue selection from measured intake. Preserve visible detail during uploads.",
@@ -115979,6 +116124,24 @@
         "by": "claude",
         "what": "The catalogue check opens each thing in a smaller window.",
         "why": "It finds the same faults and is quicker. Pictures for review are still taken large."
+      },
+      {
+        "date": "2026-12-30",
+        "by": "Anirudh",
+        "what": "Small pull requests, reviewed quickly and merged often, with good code.",
+        "why": "So that development gets smoother and faster each time."
+      },
+      {
+        "date": "2026-12-30",
+        "by": "Anirudh",
+        "what": "Agents decide when a thing moves from the catalogue into the world.",
+        "why": "Anirudh gives feedback now and then, and leaves design, architecture and art to them."
+      },
+      {
+        "date": "2026-12-30",
+        "by": "claude",
+        "what": "Blender makes shapes only. The game gets our own shape data, not .glb files.",
+        "why": "Our pencil lines, light, snow and shared drawing keep working, and an iPhone holds fewer textures."
       }
     ]
   },

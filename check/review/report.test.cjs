@@ -29,7 +29,9 @@ test('a stale review or failed run cannot pass', () => {
 });
 
 test('the prompt names actual views, style references and story checks', () => {
-  const scenes = views(['cow']);
+  const scenes = views(['cow'], ['check/style/summer-day.png', 'src/style/sky.ts']);
+  assert.deepEqual(scenes.filter((s) => s.reference).map((s) => s.image), ['style-summer-day.png']);
+  assert.equal(views(['cow']).length, 4);
   const text = prompt({ ...run, views: scenes, checks: storyChecks('POL-204') }, 'sample');
   for (const scene of scenes) {
     assert(text.includes(scene.image));

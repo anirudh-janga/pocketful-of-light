@@ -16,7 +16,9 @@ function storyChecks(code) {
   ];
 }
 
-function views(ids) {
+/** What to look at: the game, some of the catalogue, and those kept pictures of the art style that are new.
+ * The style check compares the others by itself. */
+function views(ids, changed = []) {
   const scenes = [
     ['train', 'From the starting seat, check the window opening, carriage edges and view outside.'],
     ['valley', 'From the first walking viewpoint, inspect grass depth, roof edges and the distant slopes.'],
@@ -34,7 +36,7 @@ function views(ids) {
   }
   const kept = readdirSync('check/style').filter((file) => file.endsWith('.png')).sort();
   if (!kept.length) throw Error('No style references');
-  for (const file of kept) {
+  for (const file of kept.filter((name) => changed.includes('check/style/' + name))) {
     scenes.push({
       image: 'style-' + file,
       reference: 'check/style/' + file,
