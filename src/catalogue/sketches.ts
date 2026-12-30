@@ -28,6 +28,9 @@ export function moved(id: string): string {
   const plain = id.replace(/^old-/, '');
   return id === plain ? (DONE[id] ?? id) : (CALLED[plain] ?? DONE[plain] ?? plain);
 }
+/** Every link from before, whether or not its sketch is still here. */
+export const OLD_LINKS: readonly string[] = GROUPS.flatMap((g) => g.entries.flatMap(({ id }) =>
+  (moved(id) === id ? [`old-${id}`] : [`old-${id}`, id])));
 export const SKETCHES: readonly Entry[] = GROUPS.flatMap((g) => g.entries.filter((e) => !DONE[e.id]).map((e): Entry => ({
   ...e, id: CALLED[e.id] ?? e.id, name: NAMES[e.id] ?? e.name, group: GROUP[g.name] ?? g.name, stands: 'sketch',
   shelf: g.name === 'Whole trains' ? g.name : e.shelf,
