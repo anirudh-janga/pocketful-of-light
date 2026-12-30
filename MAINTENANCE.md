@@ -5,10 +5,10 @@ This is the list it works from. It runs by itself, apart from the threads that b
 
 ## When it is due
 
-A wave in `POL.json` is due when it has `finished` and no `maintained`. Waves marked `record` never count. This lists them:
+A wave in `POL.json` is due when it has `finished` and no `maintenance`. Waves marked `record` never count. This lists them:
 
 ```sh
-node -e "for (const w of require('./POL.json').plan.waves) if (w.finished && !w.maintained && !w.record) console.log(w.id, w.title, w.finished)"
+node -e "for (const w of require('./POL.json').plan.waves) if (w.finished && !w.maintenance && !w.record) console.log(w.id, w.title, w.finished)"
 ```
 
 Nothing listed means nothing to do. If several are due, one round covers them all.
@@ -46,6 +46,7 @@ The game must look and play the same afterwards: no kept picture may change.
 
 ## When it is done
 
-In the last pull request, give each wave it covered `"maintained": "YYYY-MM-DD"`, and add one entry to `plan.decisions` with the sizes
+In the last pull request, give each wave it covered
+`"maintenance": {"date": "YYYY-MM-DD", "summary": "…", "pull_requests": [1, 2]}`, and add one entry to `plan.decisions` with the sizes
 before and after, what was removed, and what was left and why. Work too large for a round becomes a story.
 Then see that the site was published.
