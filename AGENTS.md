@@ -37,6 +37,7 @@ Read `plan.context` in it first. It holds the direction Anirudh set, which wins 
 - A new idea starts as a story in `POL.json`, numbered on from the highest `POL-9xx`, with `added` saying whose it is.
 - **Never delete a story.** One that will not be done gets `status` `wont_do` and a `decision` with the date and why, and moves to the last
   wave. Choices about the plan as a whole go in `plan.decisions`, so that we can remember why.
+- Tidying up after each wave is a scheduled task of its own. [MAINTENANCE.md](MAINTENANCE.md) says what it does. Leave it to that task.
 - A story whose `assignee` names a thread is being done there. Leave it to that thread.
 
 Words in older stories mean this now:
