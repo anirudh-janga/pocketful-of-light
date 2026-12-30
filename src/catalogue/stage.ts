@@ -23,6 +23,7 @@ export class Stage {
   made: (Made & { entry: Entry }) | null = null;
   /** in metres: long, wide, high */
   metres: Numbers | null = null;
+  private bare = false;
   private dt = 0;
   private turn = 0;
   private high = 0;
@@ -45,6 +46,7 @@ export class Stage {
 
   show(entry: Entry, look = 0, act = ''): void {
     this.clear();
+    this.bare = false;
     this.t = 0;
     const made = (this.made = { ...entry.make(look), entry });
     if (!made.keep) made.object.traverse((o) => { o.layers.enable(1); }); // the land knows for itself what is reflected
@@ -68,6 +70,13 @@ export class Stage {
     this.measure(this.made);
     this.home();
     Object.assign(this, { turn, high });
+  }
+
+  /** Puts it on another ground. Nothing but its shadow shows on the flat one. */
+  stand(ground: string): void {
+    this.made?.stand?.(ground);
+    this.bare = ground !== '';
+    this.floor.visible = !this.bare && this.made?.entry.ground !== false;
   }
 
   clear(): void {
@@ -109,7 +118,7 @@ export class Stage {
       [this.turn, this.high] = entry.from ?? [0.6, 0.2];
       this.dist = this.fits();
     }
-    this.floor.visible = entry.ground !== false;
+    this.floor.visible = !this.bare && entry.ground !== false;
     this.floor.position.y = Math.min(0, this.box.min.y) - 0.002;
     this.floor.scale.setScalar(this.radius * 4);
   }

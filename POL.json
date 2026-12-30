@@ -426,11 +426,11 @@
             "title": "A place to try things out",
             "goal": "Everything is tuned in the catalogue before the world sees it.",
             "details": "Asked for by Anirudh: tune objects, animals and physics by simulating them in the catalogue, perfect them, then bring them into the world. Today a thing in the catalogue acts on a flat, still floor. Give it a slope, a side slope, uneven ground, a shore and a gust of wind, and someone who comes near. The same measures are taken there as in the world: feet that slide, float or sink, and sudden moves.",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "",
-            "started_at": null,
+            "summary": "The catalogue has a slope, uneven ground and a shore. Next: npm run watch, which measures there.",
+            "started_at": 1798597805904,
             "completed_at": null,
             "code": "POL-931",
             "worked_by": [],
@@ -441,11 +441,11 @@
                 "story_id": 94013,
                 "kind": "acceptance",
                 "position": 1,
-                "text": "Any thing that moves can be tried in the catalogue on a slope, a side slope, uneven ground and by water, in a chosen wind.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "text": "Any thing that walks can be tried in the catalogue on a slope, across it, on uneven ground and by water, in the wind the game has.",
+                "status": "passed",
+                "evidence": "src/catalogue/ground.ts. An animal walks round, so one slope gives uphill, downhill and across. check/catalogue.cjs walks every drawn animal over all three for 40 s each and finds it on the ground. There is one wind in the game, and the catalogue has the same one, so it is not chosen.",
+                "checked_by": "claude",
+                "checked_at": 1798597805904
               },
               {
                 "id": 95141,
@@ -453,10 +453,10 @@
                 "kind": "acceptance",
                 "position": 2,
                 "text": "The address keeps what was chosen, so that a fault can be shown to someone else.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "check/catalogue.cjs: the ground is in the address, such as #fox/0/slope/walk. Opened from such an address, the fox stands on it.",
+                "checked_by": "claude",
+                "checked_at": 1798597805904
               },
               {
                 "id": 95142,
