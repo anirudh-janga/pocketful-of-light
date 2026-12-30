@@ -6,7 +6,7 @@ let bad = 0;
 let left = jobs.length;
 for (const [name, env] of jobs) {
   spawn(process.execPath, [`${__dirname}/${name}.cjs`], { stdio: 'inherit', env: { ...process.env, ...env } }).on('exit', (code) => {
-    bad += code ? 1 : 0;
+    bad += code === 0 ? 0 : 1;
     if (!--left) process.exit(bad ? 1 : 0);
   });
 }

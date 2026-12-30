@@ -1,4 +1,5 @@
 const { play, tools } = require('./browser.cjs');
+const { screenshot, selected } = require('./review/capture.cjs');
 const { rows } = require('../test/catalogue-inventory.json');
 // Opens every entry in the catalogue, in turn, and asks each new thing for all it can do.
 // PART=1/2 does half of them, so that two can run side by side.
@@ -70,6 +71,18 @@ play(4311 + part, 'catalogue.html?still', 'globalThis.catalogue', async (p, must
       return out;
     }, id).catch((e) => [e.message.slice(0, 200)]);
     must(id, !wrong.length, wrong.join());
+    if (selected.has(id)) {
+      await p.evaluate(async (id) => {
+        const { stage, choose } = catalogue;
+        choose(id);
+        stage.step(1);
+        stage.draw();
+        await stage.made.ready?.();
+        await Promise.all([...document.querySelectorAll("#photos img")].map((image) => image.decode()));
+        stage.draw();
+      }, id);
+      await screenshot(p, 'catalogue-' + id);
+    }
   }
   for (const [from, to] of [['old-animal-hen', 'animal-hen'], ['animal-hen', 'animal-hen'], ['old-animal-fox', 'fox'], ['old-platform', 'platforms']]) {
     must(`the old link ${from} still works`, await p.evaluate(async ([a, b]) => {

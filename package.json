@@ -6,12 +6,13 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --experimental-strip-types --no-warnings test/run.ts",
-    "verify:podman": "npm test && npm run build && node check/podman.cjs",
+    "test": "node --experimental-strip-types --no-warnings test/run.ts && node --test check/review/report.test.cjs",
+    "verify:podman": "node check/review/verify.cjs --podman",
     "check": "node check/run.cjs",
     "inventory": "node --experimental-strip-types --no-warnings test/list-catalogue.ts",
     "archive": "node check/archive/run.cjs",
-    "verify": "npm test && npm run build && npm run check",
+    "verify": "node check/review/verify.cjs",
+    "review": "node check/review/validate.cjs",
     "style:keep": "vite build && node check/style.cjs --keep"
   },
   "repository": {
