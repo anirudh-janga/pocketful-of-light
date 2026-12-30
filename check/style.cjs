@@ -6,6 +6,7 @@ const { play } = require('./browser.cjs');
 // left in check/style/now/ to look at.
 //
 // To change the style on purpose: `npm run style:keep`, look at every picture, and show them.
+const { save } = require('./review/capture.cjs');
 const KEPT = path.join(__dirname, 'style');
 const NOW = path.join(KEPT, 'now');
 const keep = process.argv.includes('--keep');
@@ -26,6 +27,7 @@ play(Number(process.env.PORT ?? 4314), 'style.html?still', 'globalThis.style', a
       fs.writeFileSync(path.join(KEPT, file), bytes(drawn));
       continue;
     }
+    save('style-' + file, bytes(drawn));
     const kept = path.join(KEPT, file);
     if (!fs.existsSync(kept)) {
       must(`${name} has a kept picture`, false);

@@ -12,6 +12,9 @@ function check(architecture, command) {
   const args = [
     'run', '--rm', '--init', '--platform', 'linux/' + architecture, '--shm-size=2g',
     '-v', input + ':/input:ro', '-e', 'SAY=1',
+    ...(process.env.REVIEW_DIR ? [
+      '-v', process.env.REVIEW_DIR + ':/review', '-e', 'REVIEW_DIR=/review', '-e', 'REVIEW_IDS',
+    ] : []),
     '-e', 'EMULATED_CHROMIUM=' + (arm && architecture === 'amd64' ? '1' : '0'),
     'mcr.microsoft.com/playwright:v' + playwright + '-noble',
     'bash', '-ec', 'cp -R /input /work && cd /work && npm ci --no-audit && ' + command,
