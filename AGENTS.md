@@ -11,60 +11,48 @@ This file says how the game is built and the rules for working on it. Keep it tr
 
 ## The work
 
-**What to build next is in agenda**, in the plan **Pocketful of Light** (`POL`), not in this repository. Do not add plans here.
+**What to build next is in `POL.json`**: the first open story, in order. It is the plan of record since 30 December 2026.
+Read `plan.context` in it first. It holds the direction Anirudh set, which wins over any older brief:
+
+- **Learn from real things.** Pictures, film, and how they work: the rods of an engine, the flow of a river.
+- **One object at a time.** Study it, write down how it works, draw it in the catalogue, let it into the world, watch it live there with
+  the land, wind and water, check the frame time, publish. The story ends in the game.
+- **Smooth, always.** No choppiness and no jank, on an iPhone, an iPad and a Mac. If a thing is too heavy, make it lighter or leave it out.
+- **Cozy and comfortable,** with finely tuned natural sound.
+- **Agents decide.** Anirudh looks in from time to time and says what looks odd. That goes ahead of the next story: first a check that
+  shows it, then the mend, then word that it is live.
 
 ### Working autonomously
 
-Use Agenda for live assignments, dependencies, status and evidence. Read `POL.json` for the
-delegated review rules and wave checks. It is a working copy of the export and can have stale
-statuses. Match stories by code and wave checks by ID. Apply these rules to older requests for
-owner approval in Agenda as well. If an older brief conflicts with the game rules below, follow
-the game rules. Skip the story codes in `POL.json` under `out_of_scope` and ignore player photography
-requirements in older briefs. Use the exploration checks in the working copy instead. Record any
-other conflict in Agenda and leave incompatible checks open.
+- Choose what best meets the story's checks, by the rules of the game below. Between equals, take the simpler one that can be undone.
+  Say in the pull request what was chosen and why.
+- Open the pull request, and merge it when everything passes. Then take the next open story.
+- **Mark the work in `POL.json`, in the same pull request.** Set `status` to `in_progress` or `done` on the story and to `passed` on each
+  check, with a line of `evidence`. A check that needs a real device, a listener or a source nobody could reach stays `pending`, with
+  what is missing. A story can be `done` with such a check open if nothing else depends on it. Never invent a result.
+- One branch for each story, such as `pol/POL-203`. Look for an open branch or pull request first, so that no two agents do the same.
+- A second agent looks over what everything shares: grass, light, water, movement, sound and loading. One object needs only its own review.
+- A new idea starts as a story in `POL.json`, numbered on from the highest `POL-9xx`.
 
-- Choose and implement the option that best meets the story's acceptance criteria and post-success
-  checks. Preserve the settled game rules. For equally good results prefer the simpler reversible
-  change. Record the choice, alternatives, check IDs and evidence in Agenda and link them in the PR.
-- Agents can approve designs, admissions, baseline changes and replacements. When a check requires
-  a second or blind review, have a different agent repeat it. Record who reviewed it and the verdict.
-  Run each wave's `agent_checks` against the assembled build. Link the results in Agenda.
-- Verify, open the PR and merge passing work without waiting for the owner. Continue with the next
-  eligible story in wave order. If evidence or access is missing, keep that check open, record how
-  to resume, block only dependent work and move on. Any qualified tester may provide device or
-  listening evidence. Never invent results.
-  If nothing is eligible, wait for a change instead of repeatedly claiming the same blocked work.
+Words in older stories mean this now:
 
-If Agenda cannot offer the next story solely because it expects an owner verdict or a retired
-story, continue in the repository. Check the preceding wave on merged main, including each
-applicable agent review. Use the working copy in wave order. Check for existing claims, branches
-and PRs first. Coordinate with one shared branch name per story, such as `pol/POL-17`, and move on to another eligible story
-if another agent already owns the work. Link the prerequisite evidence and record the verdict
-and results in the PR. Use merged PRs to identify completed work. Reconcile Agenda when it allows
-updates. Leave human-only fields untouched. Never treat a missing technical result as an approval.
-
-Some POL stories were written when the repository still held its plans. Read them like this:
-
-- **"DETAILS 1/2", "ISLAND 5" and the like** name an old plan and its stories. The text is in agenda, in the plan *Pocketful of Light: source plans* (`POS`), which is only for reading. Never claim from it. Where the two disagree, the POL story wins.
-- **ARCHITECTURE.md** is part of this file now.
-- **"Register it in `plans/CATALOGUE.md`"** means: give it a row in `test/catalogue-inventory.json` with `npm run inventory`.
-- **"Tick it", "update `plans/README.md`", "record it in plans"** mean: record it in agenda. Lasting rules go in this file.
+- **An absorbed code.** `absorbs` lists older stories that became part of one. A brief that names one means the story that absorbed it.
+- **Agenda, POS, "DETAILS 1/2", "ISLAND 5".** The planning tool the stories came from. Its texts are not needed. Never wait for it.
+- **ARCHITECTURE.md** is part of this file. **`plans/CATALOGUE.md`** is `test/catalogue-inventory.json`, written by `npm run inventory`.
 
 ## Ten rules for each story
 
 1. **Keep one entry per ID.** Look in `src/catalogue/lands.ts` for `land-*` and
    `src/catalogue/skies.ts` for `light-*`, `sky-*` and `seasons`. Even if a story calls an existing
    entry new, improve it in place. Keep its looks, actions and links.
-   Every entry has one row in `test/catalogue-inventory.json`: its old links, its stories in agenda,
+   Every entry has one row in `test/catalogue-inventory.json`: its old links, its stories,
    its known faults and whether it is let in. When you add, rename or take out an entry, run
    `npm run inventory`, then write its stories and a line under `changes` in the same pull request.
    `npm test` fails until you do. Never touch `test/catalogue-baseline.json`: it is the list as it once was.
-2. **Fit the checks to the subject.** In each Improve story, make a small table of poses, actions,
-   transitions and how to measure each. Explain any checks that do not fit. For a still object,
-   record what stays fixed as the camera moves. Choose the allowed error before testing.
-   Two centimetres might suit a hoof but would hide a whole bee. See POL-8.
-3. **Keep evidence before redrawing.** Record each known fault in POL-789 with a failing picture
-   or measurement. In the matching Correct story, repeat the check, show the fix and keep the test.
+2. **Fit the checks to the subject.** Say what moves, what stays still, and how much error is allowed, before testing.
+   Two centimetres might suit a hoof but would hide a whole bee.
+3. **Keep evidence before redrawing.** Record a known fault with a failing picture or measurement when its object's
+   turn comes. Then mend it and keep the test.
 4. **Get approval before admission.** Before changing `src/world/admitted.ts` to `'world'`, link the
    agent's review in the pull request and include a screenshot of the game. Use `?gate`
    (`src/main.ts`) to try the drawing in its place first.
@@ -76,20 +64,16 @@ Some POL stories were written when the repository still held its plans. Read the
 7. **Name the machine.** Speed and memory figures stay provisional until measured on a named
    machine. A software renderer can show that the game works. Check playing speed on hardware
    in POL-785.
-8. **Check within the wave.** If a check needs a later wave, explain what is missing in Agenda
-   and use `block_story`. Leave the check open. When a prior owner decision replaces a check, record
-   both check IDs and the decision.
+8. **Do not wait.** If a check needs something that comes later, leave it open in `POL.json`, say what is missing, and go on.
 9. **Give variety a reason.** Follow POL-132 and the design for each town. Explain why a plant
    grows there or a window opens that way. A count alone cannot tell you where either belongs.
-10. **Study each subject separately.** Give every new object you can look at on its own, even a
-    bicycle in a luggage room, its own study and drawing stories in Agenda before drawing it.
-    Each room story names five subjects to see up close and three moving details.
+10. **Study before drawing.** Every object you can look at by itself is held against the real thing first, in the same story
+    that draws it. Small parts only ever seen together, such as a hinge and its door, are one story.
 
 ### Measuring movement
 
 Keep the source and range for real sizes in `test/standards.ts` (a fox stands 0.35–0.50 m at the shoulder).
-Label drawing choices, such as how far a flower leans. Use POL-8 and the Agenda plan note on motion
-and physics for test cases with known answers. For each moving part give the origin, axes, positive
+Label drawing choices, such as how far a flower leans. For each moving part give the origin, axes, positive
 direction, units, attachment, driving input, clock and limits. Convert once at the boundary using exactly
 3 m per world unit and 9 m² per square unit in tests. Use elapsed simulation seconds and radians.
 Keep camera time and time of day separate. Cite the physical law or describe the chosen curve, then
@@ -311,8 +295,8 @@ style.html      the art style on one small scene; catalogue.html is the catalogu
 
 Commit the changes first. Full verification keeps the rendered images in a fresh local folder
 under `visual-review/`. Include changed catalogue entries with `REVIEW_IDS=cow,grass` and, for a story
-in the working copy, add `REVIEW_STORY=POL-204` to put the relevant checks in the prompt. For a newer
-story, read its checks in Agenda alongside the prompt.
+in the working copy, add `REVIEW_STORY=POL-204` to put the relevant checks in the prompt. An absorbed
+code finds the story that absorbed it.
 
 1. Open the printed `prompt.md` and use a vision-capable agent to inspect each image and reference.
    The agent reading this can do that unless the story requires an independent or blind review.
@@ -345,7 +329,7 @@ merging. Never refresh pictures just to pass or defer approval to a later review
   Include the results in the pull request. This runs all three checks below in order.
 - Do not add or trigger CI workflows for pull request checks. Run them locally so work can
   continue without waiting for a CI runner. Keep the existing deployment workflow for `main`.
-- One story, one pull request, from a branch. A new idea starts as a story in agenda, with criteria that can be checked, before any code.
+- One story, one pull request, from a branch. A new idea starts as a story in `POL.json`, with criteria that can be checked, before any code.
 - Merge only when `npm test`, `npm run build`, `npm run check` and `npm run review` all pass. Merging to `main` publishes the site, so leave nothing finished on another branch.
 - Change `README.md` if the player can do something new. Keep it short, and keep its "work in progress" banner until the owner says to take it down.
 - Write for a reader who is not a programmer: short, plain, what changed for the player first.
