@@ -1190,11 +1190,11 @@
             "title": "Flowers from Sunday Garden",
             "goal": "Anirudh's own flowers grow in the valley.",
             "details": "Asked for by Anirudh. Brought over from the sunday-garden repository and drawn in this game's style.",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "thread \"Bring in Sunday Garden flowers\"",
             "blocked_reason": "",
-            "summary": "",
-            "started_at": null,
+            "summary": "Foxglove, lupin, cornflower, cowslip and red clover are in the catalogue. Next: the world, then gentian, edelweiss, crocus and forget-me-not.",
+            "started_at": 1798597349335,
             "completed_at": null,
             "code": "POL-930",
             "worked_by": [],
@@ -20725,11 +20725,11 @@
             "title": "Improve Cornflower [flower-cornflower]",
             "goal": "Make Cornflower recognizable in a wide shot and rewarding at arm’s length.",
             "details": "One object, start to finish. Catalogue: #flower-cornflower. Look for fringed blue florets, bracts and wiry stems. Acts: In the breeze, Somebody walks through.",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "",
-            "started_at": null,
+            "summary": "Drawn in the catalogue from the Sunday Garden study. Not yet in the world.",
+            "started_at": 1798597349335,
             "completed_at": null,
             "code": "POL-73",
             "tasks": [
@@ -20797,7 +20797,7 @@
                 "position": 1,
                 "text": "At least three real views, from different sides, are credited in references/README.md or linked. If it moves or flows, one of them is film, or a measured source says how fast and in what order.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "One photograph so far, brought from Sunday Garden with its credit. More sides and film are still to be found.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -20818,10 +20818,10 @@
                 "kind": "acceptance",
                 "position": 3,
                 "text": "Matched views show fringed blue florets, bracts and wiry stems or a documented source-backed correction. Identify the improvement over the previous crop.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "Outer florets are flared, toothed trumpets round a violet tuft, on a scaly egg. Held against the photograph in references/plants.",
+                "checked_by": "claude",
+                "checked_at": 1798597349335
               },
               {
                 "id": 90244,
@@ -20879,11 +20879,11 @@
             "title": "Improve Red clover [flower-clover]",
             "goal": "Make Red clover recognizable in a wide shot and rewarding at arm’s length.",
             "details": "One object, start to finish. Catalogue: #flower-clover. Look for clustered florets and pale chevrons on three leaflets. Acts: In the breeze, Somebody walks through.",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "",
-            "started_at": null,
+            "summary": "Drawn in the catalogue from the Sunday Garden study. Not yet in the world.",
+            "started_at": 1798597349335,
             "completed_at": null,
             "code": "POL-74",
             "tasks": [
@@ -20951,7 +20951,7 @@
                 "position": 1,
                 "text": "At least three real views, from different sides, are credited in references/README.md or linked. If it moves or flows, one of them is film, or a measured source says how fast and in what order.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "One photograph so far, brought from Sunday Garden with its credit. More sides and film are still to be found.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -20972,10 +20972,10 @@
                 "kind": "acceptance",
                 "position": 3,
                 "text": "Matched views show clustered florets and pale chevrons on three leaflets or a documented source-backed correction. Identify the improvement over the previous crop.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "A ball of plump florets, paler at the top, over leaves of three with a pale mark on each leaflet. Held against the photograph in references/plants.",
+                "checked_by": "claude",
+                "checked_at": 1798597349335
               },
               {
                 "id": 90256,
@@ -21033,11 +21033,11 @@
             "title": "Improve Cowslip [flower-cowslip]",
             "goal": "Make Cowslip recognizable in a wide shot and rewarding at arm’s length.",
             "details": "One object, start to finish. Catalogue: #flower-cowslip. Look for drooping yellow tubes on a common stalk and basal rosette. Acts: In the breeze, Somebody walks through.",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "",
-            "started_at": null,
+            "summary": "Drawn in the catalogue from the Sunday Garden study. Not yet in the world.",
+            "started_at": 1798597349335,
             "completed_at": null,
             "code": "POL-75",
             "tasks": [
@@ -21105,7 +21105,7 @@
                 "position": 1,
                 "text": "At least three real views, from different sides, are credited in references/README.md or linked. If it moves or flows, one of them is film, or a measured source says how fast and in what order.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "One photograph so far, brought from Sunday Garden with its credit. More sides and film are still to be found.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -21126,10 +21126,10 @@
                 "kind": "acceptance",
                 "position": 3,
                 "text": "Matched views show drooping yellow tubes on a common stalk and basal rosette or a documented source-backed correction. Identify the improvement over the previous crop.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "A one-sided bunch of nodding flowers in long pale sleeves, orange spots in the throat, over a rosette. Held against the photograph in references/plants.",
+                "checked_by": "claude",
+                "checked_at": 1798597349335
               },
               {
                 "id": 90268,
@@ -21187,11 +21187,11 @@
             "title": "Improve Lupin [flower-lupin]",
             "goal": "Make Lupin recognizable in a wide shot and rewarding at arm’s length.",
             "details": "One object, start to finish. Catalogue: #flower-lupin. Look for tiered pea flowers and radial leaflets. Acts: In the breeze, Somebody walks through.",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "",
-            "started_at": null,
+            "summary": "Drawn in the catalogue from the Sunday Garden study. Not yet in the world.",
+            "started_at": 1798597349335,
             "completed_at": null,
             "code": "POL-76",
             "tasks": [
@@ -21259,7 +21259,7 @@
                 "position": 1,
                 "text": "At least three real views, from different sides, are credited in references/README.md or linked. If it moves or flows, one of them is film, or a measured source says how fast and in what order.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "One photograph so far, brought from Sunday Garden with its credit. More sides and film are still to be found.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -21280,10 +21280,10 @@
                 "kind": "acceptance",
                 "position": 3,
                 "text": "Matched views show tiered pea flowers and radial leaflets or a documented source-backed correction. Identify the improvement over the previous crop.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "Rings of pea flowers closing to a green point, over leaves of seven fingers. Held against the photograph in references/plants.",
+                "checked_by": "claude",
+                "checked_at": 1798597349335
               },
               {
                 "id": 90280,
@@ -21341,11 +21341,11 @@
             "title": "Improve Foxglove [flower-foxglove]",
             "goal": "Make Foxglove recognizable in a wide shot and rewarding at arm’s length.",
             "details": "One object, start to finish. Catalogue: #flower-foxglove. Look for spotted tubular bells opening progressively up the spike. Acts: In the breeze, Somebody walks through.",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "",
-            "started_at": null,
+            "summary": "Drawn in the catalogue from the Sunday Garden study. Not yet in the world.",
+            "started_at": 1798597349335,
             "completed_at": null,
             "code": "POL-77",
             "tasks": [
@@ -21413,7 +21413,7 @@
                 "position": 1,
                 "text": "At least three real views, from different sides, are credited in references/README.md or linked. If it moves or flows, one of them is film, or a measured source says how fast and in what order.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "One photograph so far, brought from Sunday Garden with its credit. More sides and film are still to be found.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -21434,10 +21434,10 @@
                 "kind": "acceptance",
                 "position": 3,
                 "text": "Matched views show spotted tubular bells opening progressively up the spike or a documented source-backed correction. Identify the improvement over the previous crop.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "Spotted bells down one side of the stem, largest at the foot, with shut buds at the tip. Held against the photograph in references/plants.",
+                "checked_by": "claude",
+                "checked_at": 1798597349335
               },
               {
                 "id": 90292,
@@ -66540,10 +66540,11 @@
             }
           }
         ],
-        "agent_checks": []
+        "agent_checks": [],
+        "record": true
       },
       {
-        "id": 1099,
+        "id": 1100,
         "plan_id": 4,
         "position": 28,
         "title": "Won't do, and why",
@@ -66551,7 +66552,7 @@
         "stories": [
           {
             "id": 185,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 1,
             "title": "Measure movement and shimmer in repeatable camera passes",
             "goal": "Injected single-frame swaps, crawling marks and repeated animation frames fail a documented threshold while smooth controls pass.",
@@ -66766,7 +66767,7 @@
           },
           {
             "id": 966,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 2,
             "title": "Record every known defect before anything is redrawn",
             "goal": "The failing picture or measurement of each known defect is kept before a drawing story can erase it.",
@@ -66893,7 +66894,7 @@
           },
           {
             "id": 202,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 3,
             "title": "Research Daylight [light-day]",
             "goal": "Establish the real shapes and movement behind Daylight.",
@@ -67020,7 +67021,7 @@
           },
           {
             "id": 203,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 4,
             "title": "Research Light and shade [light-shade]",
             "goal": "Establish the real shapes and movement behind Light and shade.",
@@ -67147,7 +67148,7 @@
           },
           {
             "id": 204,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 5,
             "title": "Research Cast shadows [light-shadow]",
             "goal": "Establish the real shapes and movement behind Cast shadows.",
@@ -67274,7 +67275,7 @@
           },
           {
             "id": 205,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 6,
             "title": "Research Sun [sky-sun]",
             "goal": "Establish the real shapes and movement behind Sun.",
@@ -67401,7 +67402,7 @@
           },
           {
             "id": 206,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 7,
             "title": "Research Moon [sky-moon]",
             "goal": "Establish the real shapes and movement behind Moon.",
@@ -67528,7 +67529,7 @@
           },
           {
             "id": 207,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 8,
             "title": "Research Stars [sky-stars]",
             "goal": "Establish the real shapes and movement behind Stars.",
@@ -67655,7 +67656,7 @@
           },
           {
             "id": 208,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 9,
             "title": "Research Clouds [sky-clouds]",
             "goal": "Establish the real shapes and movement behind Clouds.",
@@ -67782,7 +67783,7 @@
           },
           {
             "id": 209,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 10,
             "title": "Research Sky dome [sky-dome]",
             "goal": "Establish the real shapes and movement behind Sky dome.",
@@ -67909,7 +67910,7 @@
           },
           {
             "id": 210,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 11,
             "title": "Research Mist [light-mist]",
             "goal": "Establish the real shapes and movement behind Mist.",
@@ -68036,7 +68037,7 @@
           },
           {
             "id": 211,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 12,
             "title": "Research Lamplight [light-lamps]",
             "goal": "Establish the real shapes and movement behind Lamplight.",
@@ -68163,7 +68164,7 @@
           },
           {
             "id": 212,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 13,
             "title": "Research Season cycle [seasons]",
             "goal": "Establish the real shapes and movement behind Season cycle.",
@@ -68290,7 +68291,7 @@
           },
           {
             "id": 228,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 14,
             "title": "Research Wild flowers [flowers]",
             "goal": "Establish the real shapes and movement behind Wild flowers.",
@@ -68417,7 +68418,7 @@
           },
           {
             "id": 229,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 15,
             "title": "Research Oxeye daisy [flower-daisy]",
             "goal": "Establish the real shapes and movement behind Oxeye daisy.",
@@ -68544,7 +68545,7 @@
           },
           {
             "id": 230,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 16,
             "title": "Research Buttercup [flower-buttercup]",
             "goal": "Establish the real shapes and movement behind Buttercup.",
@@ -68671,7 +68672,7 @@
           },
           {
             "id": 231,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 17,
             "title": "Research Poppy [flower-poppy]",
             "goal": "Establish the real shapes and movement behind Poppy.",
@@ -68798,7 +68799,7 @@
           },
           {
             "id": 232,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 18,
             "title": "Research Cornflower [flower-cornflower]",
             "goal": "Establish the real shapes and movement behind Cornflower.",
@@ -68925,7 +68926,7 @@
           },
           {
             "id": 233,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 19,
             "title": "Research Red clover [flower-clover]",
             "goal": "Establish the real shapes and movement behind Red clover.",
@@ -69052,7 +69053,7 @@
           },
           {
             "id": 234,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 20,
             "title": "Research Cowslip [flower-cowslip]",
             "goal": "Establish the real shapes and movement behind Cowslip.",
@@ -69179,7 +69180,7 @@
           },
           {
             "id": 235,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 21,
             "title": "Research Lupin [flower-lupin]",
             "goal": "Establish the real shapes and movement behind Lupin.",
@@ -69306,7 +69307,7 @@
           },
           {
             "id": 236,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 22,
             "title": "Research Foxglove [flower-foxglove]",
             "goal": "Establish the real shapes and movement behind Foxglove.",
@@ -69433,7 +69434,7 @@
           },
           {
             "id": 237,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 23,
             "title": "Research Bluebell [flower-bluebell]",
             "goal": "Establish the real shapes and movement behind Bluebell.",
@@ -69560,7 +69561,7 @@
           },
           {
             "id": 238,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 24,
             "title": "Research Gentian [flower-gentian]",
             "goal": "Establish the real shapes and movement behind Gentian.",
@@ -69687,7 +69688,7 @@
           },
           {
             "id": 239,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 25,
             "title": "Research Edelweiss [flower-edelweiss]",
             "goal": "Establish the real shapes and movement behind Edelweiss.",
@@ -69814,7 +69815,7 @@
           },
           {
             "id": 240,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 26,
             "title": "Research Alpenrose [flower-alpenrose]",
             "goal": "Establish the real shapes and movement behind Alpenrose.",
@@ -69941,7 +69942,7 @@
           },
           {
             "id": 241,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 27,
             "title": "Research Marsh marigold [flower-marigold]",
             "goal": "Establish the real shapes and movement behind Marsh marigold.",
@@ -70068,7 +70069,7 @@
           },
           {
             "id": 242,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 28,
             "title": "Research Yellow flag iris [flower-iris]",
             "goal": "Establish the real shapes and movement behind Yellow flag iris.",
@@ -70195,7 +70196,7 @@
           },
           {
             "id": 243,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 29,
             "title": "Research Dandelion clock [flower-clock]",
             "goal": "Establish the real shapes and movement behind Dandelion clock.",
@@ -70322,7 +70323,7 @@
           },
           {
             "id": 244,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 30,
             "title": "Research Campion [flower-campion]",
             "goal": "Establish the real shapes and movement behind Campion.",
@@ -70449,7 +70450,7 @@
           },
           {
             "id": 245,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 31,
             "title": "Research Bellflower [flower-bell]",
             "goal": "Establish the real shapes and movement behind Bellflower.",
@@ -70576,7 +70577,7 @@
           },
           {
             "id": 265,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 32,
             "title": "Correct sparse, uniform flowers",
             "goal": "At least 12 flora-backed Alpine kinds have distinct heads, leaves and heights. Each meadow viewpoint shows ≥3 kinds in bloom. No invalid placements on water, track or lanes.",
@@ -70703,7 +70704,7 @@
           },
           {
             "id": 269,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 33,
             "title": "Research Door leaf [door-leaf]",
             "goal": "Establish the real shapes and movement behind Door leaf.",
@@ -70830,7 +70831,7 @@
           },
           {
             "id": 270,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 34,
             "title": "Research Door surround [door-frame]",
             "goal": "Establish the real shapes and movement behind Door surround.",
@@ -70957,7 +70958,7 @@
           },
           {
             "id": 271,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 35,
             "title": "Research Door handle [door-handle]",
             "goal": "Establish the real shapes and movement behind Door handle.",
@@ -71084,7 +71085,7 @@
           },
           {
             "id": 272,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 36,
             "title": "Research Door hinges [hinges]",
             "goal": "Establish the real shapes and movement behind Door hinges.",
@@ -71211,7 +71212,7 @@
           },
           {
             "id": 273,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 37,
             "title": "Research Door lock [door-lock]",
             "goal": "Establish the real shapes and movement behind Door lock.",
@@ -71338,7 +71339,7 @@
           },
           {
             "id": 274,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 38,
             "title": "Research Doorstep [threshold]",
             "goal": "Establish the real shapes and movement behind Doorstep.",
@@ -71465,7 +71466,7 @@
           },
           {
             "id": 275,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 39,
             "title": "Research Window frame [window-sash]",
             "goal": "Establish the real shapes and movement behind Window frame.",
@@ -71592,7 +71593,7 @@
           },
           {
             "id": 276,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 40,
             "title": "Research Glazing [window-glass]",
             "goal": "Establish the real shapes and movement behind Glazing.",
@@ -71719,7 +71720,7 @@
           },
           {
             "id": 277,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 41,
             "title": "Research Shutters [shutters]",
             "goal": "Establish the real shapes and movement behind Shutters.",
@@ -71846,7 +71847,7 @@
           },
           {
             "id": 278,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 42,
             "title": "Research Window sill [sill]",
             "goal": "Establish the real shapes and movement behind Window sill.",
@@ -71973,7 +71974,7 @@
           },
           {
             "id": 279,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 43,
             "title": "Research Curtains [curtain]",
             "goal": "Establish the real shapes and movement behind Curtains.",
@@ -72100,7 +72101,7 @@
           },
           {
             "id": 280,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 44,
             "title": "Research Room behind a window [window-room]",
             "goal": "Establish the real shapes and movement behind Room behind a window.",
@@ -72227,7 +72228,7 @@
           },
           {
             "id": 281,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 45,
             "title": "Research Window flower box [flower-box]",
             "goal": "Establish the real shapes and movement behind Window flower box.",
@@ -72354,7 +72355,7 @@
           },
           {
             "id": 282,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 46,
             "title": "Research Planter brackets [box-bracket]",
             "goal": "Establish the real shapes and movement behind Planter brackets.",
@@ -72481,7 +72482,7 @@
           },
           {
             "id": 283,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 47,
             "title": "Research Planter soil [box-soil]",
             "goal": "Establish the real shapes and movement behind Planter soil.",
@@ -72608,7 +72609,7 @@
           },
           {
             "id": 284,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 48,
             "title": "Research Trailing window flowers [trailing-blooms]",
             "goal": "Establish the real shapes and movement behind Trailing window flowers.",
@@ -72735,7 +72736,7 @@
           },
           {
             "id": 285,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 49,
             "title": "Research Upright window flowers [window-blooms]",
             "goal": "Establish the real shapes and movement behind Upright window flowers.",
@@ -72862,7 +72863,7 @@
           },
           {
             "id": 286,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 50,
             "title": "Research Eaves [eaves]",
             "goal": "Establish the real shapes and movement behind Eaves.",
@@ -72989,7 +72990,7 @@
           },
           {
             "id": 287,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 51,
             "title": "Research Rain gutter [gutter]",
             "goal": "Establish the real shapes and movement behind Rain gutter.",
@@ -73116,7 +73117,7 @@
           },
           {
             "id": 288,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 52,
             "title": "Research Chimney [chimney]",
             "goal": "Establish the real shapes and movement behind Chimney.",
@@ -73243,7 +73244,7 @@
           },
           {
             "id": 290,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 53,
             "title": "Improve Door surround [door-frame]",
             "goal": "Make Door surround recognizable in a wide shot and rewarding at arm’s length.",
@@ -73381,7 +73382,7 @@
           },
           {
             "id": 291,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 54,
             "title": "Improve Door handle [door-handle]",
             "goal": "Make Door handle recognizable in a wide shot and rewarding at arm’s length.",
@@ -73519,7 +73520,7 @@
           },
           {
             "id": 292,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 55,
             "title": "Improve Door hinges [hinges]",
             "goal": "Make Door hinges recognizable in a wide shot and rewarding at arm’s length.",
@@ -73668,7 +73669,7 @@
           },
           {
             "id": 293,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 56,
             "title": "Improve Door lock [door-lock]",
             "goal": "Make Door lock recognizable in a wide shot and rewarding at arm’s length.",
@@ -73817,7 +73818,7 @@
           },
           {
             "id": 294,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 57,
             "title": "Improve Doorstep [threshold]",
             "goal": "Make Doorstep recognizable in a wide shot and rewarding at arm’s length.",
@@ -73955,7 +73956,7 @@
           },
           {
             "id": 296,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 58,
             "title": "Improve Glazing [window-glass]",
             "goal": "Make Glazing recognizable in a wide shot and rewarding at arm’s length.",
@@ -74104,7 +74105,7 @@
           },
           {
             "id": 297,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 59,
             "title": "Improve Shutters [shutters]",
             "goal": "Make Shutters recognizable in a wide shot and rewarding at arm’s length.",
@@ -74264,7 +74265,7 @@
           },
           {
             "id": 298,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 60,
             "title": "Improve Window sill [sill]",
             "goal": "Make Window sill recognizable in a wide shot and rewarding at arm’s length.",
@@ -74402,7 +74403,7 @@
           },
           {
             "id": 299,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 61,
             "title": "Improve Curtains [curtain]",
             "goal": "Make Curtains recognizable in a wide shot and rewarding at arm’s length.",
@@ -74551,7 +74552,7 @@
           },
           {
             "id": 300,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 62,
             "title": "Improve Room behind a window [window-room]",
             "goal": "Make Room behind a window recognizable in a wide shot and rewarding at arm’s length.",
@@ -74689,7 +74690,7 @@
           },
           {
             "id": 302,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 63,
             "title": "Improve Planter brackets [box-bracket]",
             "goal": "Make Planter brackets recognizable in a wide shot and rewarding at arm’s length.",
@@ -74838,7 +74839,7 @@
           },
           {
             "id": 303,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 64,
             "title": "Improve Planter soil [box-soil]",
             "goal": "Make Planter soil recognizable in a wide shot and rewarding at arm’s length.",
@@ -74976,7 +74977,7 @@
           },
           {
             "id": 304,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 65,
             "title": "Improve Trailing window flowers [trailing-blooms]",
             "goal": "Make Trailing window flowers recognizable in a wide shot and rewarding at arm’s length.",
@@ -75125,7 +75126,7 @@
           },
           {
             "id": 305,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 66,
             "title": "Improve Upright window flowers [window-blooms]",
             "goal": "Make Upright window flowers recognizable in a wide shot and rewarding at arm’s length.",
@@ -75274,7 +75275,7 @@
           },
           {
             "id": 307,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 67,
             "title": "Improve Rain gutter [gutter]",
             "goal": "Make Rain gutter recognizable in a wide shot and rewarding at arm’s length.",
@@ -75423,7 +75424,7 @@
           },
           {
             "id": 308,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 68,
             "title": "Improve Chimney [chimney]",
             "goal": "Make Chimney recognizable in a wide shot and rewarding at arm’s length.",
@@ -75561,7 +75562,7 @@
           },
           {
             "id": 310,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 69,
             "title": "Research Farmhouse [farmhouse]",
             "goal": "Establish the real shapes and movement behind Farmhouse.",
@@ -75688,7 +75689,7 @@
           },
           {
             "id": 313,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 70,
             "title": "Research Lake chapel [chapel]",
             "goal": "Establish the real shapes and movement behind Lake chapel.",
@@ -75815,7 +75816,7 @@
           },
           {
             "id": 314,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 71,
             "title": "Research Station house [station]",
             "goal": "Establish the real shapes and movement behind Station house.",
@@ -75942,7 +75943,7 @@
           },
           {
             "id": 315,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 72,
             "title": "Research Dairy house [dairy-house]",
             "goal": "Establish the real shapes and movement behind Dairy house.",
@@ -76069,7 +76070,7 @@
           },
           {
             "id": 316,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 73,
             "title": "Research Orchard cottage [orchard-home]",
             "goal": "Establish the real shapes and movement behind Orchard cottage.",
@@ -76196,7 +76197,7 @@
           },
           {
             "id": 317,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 74,
             "title": "Research Lakeshore home [lake-home]",
             "goal": "Establish the real shapes and movement behind Lakeshore home.",
@@ -76323,7 +76324,7 @@
           },
           {
             "id": 1010,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 75,
             "title": "Research Cow barn [barn]",
             "goal": "Establish the real shapes and construction behind Cow barn.",
@@ -76428,7 +76429,7 @@
           },
           {
             "id": 323,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 76,
             "title": "Research Wooden footbridge [footbridge]",
             "goal": "Establish the real shapes and movement behind Wooden footbridge.",
@@ -76555,7 +76556,7 @@
           },
           {
             "id": 324,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 77,
             "title": "Research Lane lantern [lamp]",
             "goal": "Establish the real shapes and movement behind Lane lantern.",
@@ -76682,7 +76683,7 @@
           },
           {
             "id": 325,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 78,
             "title": "Research Garden fence [fence]",
             "goal": "Establish the real shapes and movement behind Garden fence.",
@@ -76809,7 +76810,7 @@
           },
           {
             "id": 326,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 79,
             "title": "Research Washing line [washing]",
             "goal": "Establish the real shapes and movement behind Washing line.",
@@ -76936,7 +76937,7 @@
           },
           {
             "id": 327,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 80,
             "title": "Research Beehives [beehives]",
             "goal": "Establish the real shapes and movement behind Beehives.",
@@ -77063,7 +77064,7 @@
           },
           {
             "id": 328,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 81,
             "title": "Research Well [well]",
             "goal": "Establish the real shapes and movement behind Well.",
@@ -77190,7 +77191,7 @@
           },
           {
             "id": 329,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 82,
             "title": "Research Woodpile [woodpile]",
             "goal": "Establish the real shapes and movement behind Woodpile.",
@@ -77317,7 +77318,7 @@
           },
           {
             "id": 330,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 83,
             "title": "Research Chimney smoke [chimney-smoke]",
             "goal": "Establish the real shapes and movement behind Chimney smoke.",
@@ -77444,7 +77445,7 @@
           },
           {
             "id": 331,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 84,
             "title": "Research String of lights [string-lights]",
             "goal": "Establish the real shapes and movement behind String of lights.",
@@ -77571,7 +77572,7 @@
           },
           {
             "id": 332,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 85,
             "title": "Research Bench [bench]",
             "goal": "Establish the real shapes and movement behind Bench.",
@@ -77698,7 +77699,7 @@
           },
           {
             "id": 333,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 86,
             "title": "Research Signpost [signpost]",
             "goal": "Establish the real shapes and movement behind Signpost.",
@@ -77825,7 +77826,7 @@
           },
           {
             "id": 334,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 87,
             "title": "Research Boots [boots]",
             "goal": "Establish the real shapes and movement behind Boots.",
@@ -77952,7 +77953,7 @@
           },
           {
             "id": 335,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 88,
             "title": "Research Watering can [watering-can]",
             "goal": "Establish the real shapes and movement behind Watering can.",
@@ -78079,7 +78080,7 @@
           },
           {
             "id": 336,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 89,
             "title": "Research Cooling loaf [bread]",
             "goal": "Establish the real shapes and movement behind Cooling loaf.",
@@ -78206,7 +78207,7 @@
           },
           {
             "id": 337,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 90,
             "title": "Research Kitchen garden [garden]",
             "goal": "Establish the real shapes and movement behind Kitchen garden.",
@@ -78333,7 +78334,7 @@
           },
           {
             "id": 353,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 91,
             "title": "Correct stiff washing",
             "goal": "Pinned edges stay attached. Free hems lag the common gust and settle without intersections.",
@@ -78471,7 +78472,7 @@
           },
           {
             "id": 354,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 92,
             "title": "Correct sealed ring-shaped hives",
             "goal": "Coils form a tapered skep with a clear entrance and reachable bee flight path.",
@@ -78609,7 +78610,7 @@
           },
           {
             "id": 355,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 93,
             "title": "Correct open gaps in the well",
             "goal": "Fitted courses enclose water. Rope meets the crank and bucket through its travel under a tiled roof.",
@@ -78747,7 +78748,7 @@
           },
           {
             "id": 356,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 94,
             "title": "Correct blank log ends",
             "goal": "End grain, splits and bark follow each cut and a block rests level among varied logs.",
@@ -78885,7 +78886,7 @@
           },
           {
             "id": 358,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 95,
             "title": "Research Fox [fox]",
             "goal": "Establish the real shapes and movement behind Fox.",
@@ -79023,7 +79024,7 @@
           },
           {
             "id": 359,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 96,
             "title": "Research Alpine cow [cow]",
             "goal": "Establish the real shapes and movement behind Alpine cow.",
@@ -79161,7 +79162,7 @@
           },
           {
             "id": 360,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 97,
             "title": "Research Mallard [duck]",
             "goal": "Establish the real shapes and movement behind Mallard.",
@@ -79299,7 +79300,7 @@
           },
           {
             "id": 361,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 98,
             "title": "Research Sheep [animal-sheep]",
             "goal": "Establish the real shapes and movement behind Sheep.",
@@ -79437,7 +79438,7 @@
           },
           {
             "id": 362,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 99,
             "title": "Research Goat [animal-goat]",
             "goal": "Establish the real shapes and movement behind Goat.",
@@ -79575,7 +79576,7 @@
           },
           {
             "id": 363,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 100,
             "title": "Research Deer [animal-deer]",
             "goal": "Establish the real shapes and movement behind Deer.",
@@ -79713,7 +79714,7 @@
           },
           {
             "id": 364,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 101,
             "title": "Research Rabbit [animal-rabbit]",
             "goal": "Establish the real shapes and movement behind Rabbit.",
@@ -79851,7 +79852,7 @@
           },
           {
             "id": 365,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 102,
             "title": "Research Hedgehog [animal-hedgehog]",
             "goal": "Establish the real shapes and movement behind Hedgehog.",
@@ -79989,7 +79990,7 @@
           },
           {
             "id": 366,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 103,
             "title": "Research Squirrel [animal-squirrel]",
             "goal": "Establish the real shapes and movement behind Squirrel.",
@@ -80127,7 +80128,7 @@
           },
           {
             "id": 367,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 104,
             "title": "Research Marmot [animal-marmot]",
             "goal": "Establish the real shapes and movement behind Marmot.",
@@ -80265,7 +80266,7 @@
           },
           {
             "id": 368,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 105,
             "title": "Research Hen and chicks [animal-hen]",
             "goal": "Establish the real shapes and movement behind Hen and chicks.",
@@ -80403,7 +80404,7 @@
           },
           {
             "id": 369,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 106,
             "title": "Research Cat [animal-cat]",
             "goal": "Establish the real shapes and movement behind Cat.",
@@ -80541,7 +80542,7 @@
           },
           {
             "id": 370,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 107,
             "title": "Research Swan [animal-swan]",
             "goal": "Establish the real shapes and movement behind Swan.",
@@ -80679,7 +80680,7 @@
           },
           {
             "id": 371,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 108,
             "title": "Research Songbird [animal-bird]",
             "goal": "Establish the real shapes and movement behind Songbird.",
@@ -80817,7 +80818,7 @@
           },
           {
             "id": 372,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 109,
             "title": "Research Eagle [animal-eagle]",
             "goal": "Establish the real shapes and movement behind Eagle.",
@@ -80955,7 +80956,7 @@
           },
           {
             "id": 373,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 110,
             "title": "Research Butterfly [butterfly]",
             "goal": "Establish the real shapes and movement behind Butterfly.",
@@ -81093,7 +81094,7 @@
           },
           {
             "id": 374,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 111,
             "title": "Research Bees [bees]",
             "goal": "Establish the real shapes and movement behind Bees.",
@@ -81231,7 +81232,7 @@
           },
           {
             "id": 375,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 112,
             "title": "Research Fireflies [fireflies]",
             "goal": "Establish the real shapes and movement behind Fireflies.",
@@ -81369,7 +81370,7 @@
           },
           {
             "id": 376,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 113,
             "title": "Research Fawn [fawn]",
             "goal": "Establish the real shapes and movement behind Fawn.",
@@ -81507,7 +81508,7 @@
           },
           {
             "id": 377,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 114,
             "title": "Research Chicks [chicks]",
             "goal": "Establish the real shapes and movement behind Chicks.",
@@ -81645,7 +81646,7 @@
           },
           {
             "id": 378,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 115,
             "title": "Research Cygnets [cygnets]",
             "goal": "Establish the real shapes and movement behind Cygnets.",
@@ -81783,7 +81784,7 @@
           },
           {
             "id": 1006,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 116,
             "title": "Research Mountain hare [hare]",
             "goal": "Establish the real shapes and movement behind Mountain hare.",
@@ -81888,7 +81889,7 @@
           },
           {
             "id": 1007,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 117,
             "title": "Research Cow in the barn [stalled]",
             "goal": "Establish how a real cow stands, eats hay and lies down in a stall.",
@@ -81993,7 +81994,7 @@
           },
           {
             "id": 402,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 118,
             "title": "Correct wedge-shaped sitting fox",
             "goal": "Hips lower, hocks fold, forepaws stay planted and the tail settles around the flank. Sit and rise reverse without a jump.",
@@ -82142,7 +82143,7 @@
           },
           {
             "id": 403,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 119,
             "title": "Correct gliding hedgehog",
             "goal": "Four legs cycle under the coat. Planted toes drift ≤2 cm.",
@@ -82280,7 +82281,7 @@
           },
           {
             "id": 404,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 120,
             "title": "Correct sliding chicks",
             "goal": "Each alternating foot lifts and plants independently at following speed. No drift over 2 cm.",
@@ -82418,7 +82419,7 @@
           },
           {
             "id": 405,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 121,
             "title": "Correct rigid rabbit hop",
             "goal": "Hind legs compress, push, fold and follow the front landing with visible spine flex.",
@@ -82556,7 +82557,7 @@
           },
           {
             "id": 406,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 122,
             "title": "Correct rigid squirrel leap",
             "goal": "Hind push precedes flight, front paws land first and tail lags the body.",
@@ -82694,7 +82695,7 @@
           },
           {
             "id": 407,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 123,
             "title": "Correct stationary grazing sheep",
             "goal": "A grazing bout includes forward steps and a stepping turn with hoof drift ≤2 cm.",
@@ -82832,7 +82833,7 @@
           },
           {
             "id": 408,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 124,
             "title": "Correct stationary grazing goat",
             "goal": "A grazing bout includes forward steps and a stepping turn with hoof drift ≤2 cm.",
@@ -82970,7 +82971,7 @@
           },
           {
             "id": 409,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 125,
             "title": "Correct stationary grazing deer",
             "goal": "A grazing bout includes forward steps and a stepping turn with hoof drift ≤2 cm.",
@@ -83108,7 +83109,7 @@
           },
           {
             "id": 410,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 126,
             "title": "Correct flat butterfly wings",
             "goal": "Four identifiable upper and lower patterns fold clear of the abdomen. Rest on a flower follows the swaying head.",
@@ -83246,7 +83247,7 @@
           },
           {
             "id": 411,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 127,
             "title": "Correct featureless bee flight",
             "goal": "Both wing pairs, legs and stripes read at rest. Flight visits separate blossoms and returns through the hive entrance.",
@@ -83384,7 +83385,7 @@
           },
           {
             "id": 412,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 128,
             "title": "Correct leaf-shaped eagle wings",
             "goal": "Banking spreads distinct primaries and a steering tail fan. Wing rows fold without crossing the torso.",
@@ -83522,7 +83523,7 @@
           },
           {
             "id": 414,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 129,
             "title": "Research Mountain maple [maple]",
             "goal": "Establish the real shapes and movement behind Mountain maple.",
@@ -83649,7 +83650,7 @@
           },
           {
             "id": 415,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 130,
             "title": "Research Birch [birch]",
             "goal": "Establish the real shapes and movement behind Birch.",
@@ -83776,7 +83777,7 @@
           },
           {
             "id": 416,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 131,
             "title": "Research Larch [larch]",
             "goal": "Establish the real shapes and movement behind Larch.",
@@ -83903,7 +83904,7 @@
           },
           {
             "id": 417,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 132,
             "title": "Research Spruce [spruce]",
             "goal": "Establish the real shapes and movement behind Spruce.",
@@ -84030,7 +84031,7 @@
           },
           {
             "id": 418,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 133,
             "title": "Research Pine [tree-pine]",
             "goal": "Establish the real shapes and movement behind Pine.",
@@ -84157,7 +84158,7 @@
           },
           {
             "id": 419,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 134,
             "title": "Research Oak [tree-oak]",
             "goal": "Establish the real shapes and movement behind Oak.",
@@ -84284,7 +84285,7 @@
           },
           {
             "id": 420,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 135,
             "title": "Research Beech [tree-beech]",
             "goal": "Establish the real shapes and movement behind Beech.",
@@ -84411,7 +84412,7 @@
           },
           {
             "id": 421,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 136,
             "title": "Research Willow [tree-willow]",
             "goal": "Establish the real shapes and movement behind Willow.",
@@ -84538,7 +84539,7 @@
           },
           {
             "id": 422,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 137,
             "title": "Research Poplar [tree-poplar]",
             "goal": "Establish the real shapes and movement behind Poplar.",
@@ -84665,7 +84666,7 @@
           },
           {
             "id": 423,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 138,
             "title": "Research Rowan [tree-rowan]",
             "goal": "Establish the real shapes and movement behind Rowan.",
@@ -84792,7 +84793,7 @@
           },
           {
             "id": 424,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 139,
             "title": "Research Cherry in blossom [tree-cherry]",
             "goal": "Establish the real shapes and movement behind Cherry in blossom.",
@@ -84919,7 +84920,7 @@
           },
           {
             "id": 425,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 140,
             "title": "Research Apple tree [tree-apple]",
             "goal": "Establish the real shapes and movement behind Apple tree.",
@@ -85046,7 +85047,7 @@
           },
           {
             "id": 426,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 141,
             "title": "Research Hazel bush [tree-hazel]",
             "goal": "Establish the real shapes and movement behind Hazel bush.",
@@ -85173,7 +85174,7 @@
           },
           {
             "id": 427,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 142,
             "title": "Research Fir [tree-fir]",
             "goal": "Establish the real shapes and movement behind Fir.",
@@ -85300,7 +85301,7 @@
           },
           {
             "id": 442,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 143,
             "title": "Correct flat star needles",
             "goal": "At 0.5 m attached needles taper around layered twigs. Side and underside orbits never expose star cards. Distant branch masses remain stable.",
@@ -85427,7 +85428,7 @@
           },
           {
             "id": 444,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 144,
             "title": "Research Boulder [boulder]",
             "goal": "Establish the real shapes and movement behind Boulder.",
@@ -85554,7 +85555,7 @@
           },
           {
             "id": 445,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 145,
             "title": "Research Land · shore [land-shore]",
             "goal": "Establish the real shapes and movement behind Land · shore.",
@@ -85681,7 +85682,7 @@
           },
           {
             "id": 446,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 146,
             "title": "Research Land · stream [land-stream]",
             "goal": "Establish the real shapes and movement behind Land · stream.",
@@ -85808,7 +85809,7 @@
           },
           {
             "id": 447,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 147,
             "title": "Research Land · river [land-river]",
             "goal": "Establish the real shapes and movement behind Land · river.",
@@ -85935,7 +85936,7 @@
           },
           {
             "id": 448,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 148,
             "title": "Research Land · mouth [land-mouth]",
             "goal": "Establish the real shapes and movement behind Land · mouth.",
@@ -86062,7 +86063,7 @@
           },
           {
             "id": 449,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 149,
             "title": "Research Land · ice [land-ice]",
             "goal": "Establish the real shapes and movement behind Land · ice.",
@@ -86189,7 +86190,7 @@
           },
           {
             "id": 450,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 150,
             "title": "Research Land · slope [land-slope]",
             "goal": "Establish the real shapes and movement behind Land · slope.",
@@ -86316,7 +86317,7 @@
           },
           {
             "id": 451,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 151,
             "title": "Research Land · peak [land-peak]",
             "goal": "Establish the real shapes and movement behind Land · peak.",
@@ -86443,7 +86444,7 @@
           },
           {
             "id": 452,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 152,
             "title": "Research Land · valley [land-valley]",
             "goal": "Establish the real shapes and movement behind Land · valley.",
@@ -86570,7 +86571,7 @@
           },
           {
             "id": 453,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 153,
             "title": "Research Beck waterfall [beck-fall]",
             "goal": "Establish the real shapes and movement behind Beck waterfall.",
@@ -86697,7 +86698,7 @@
           },
           {
             "id": 1012,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 154,
             "title": "Research Lake freezing over [land-frost]",
             "goal": "Establish how a real mountain lake freezes from the shore and opens again.",
@@ -86802,7 +86803,7 @@
           },
           {
             "id": 465,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 155,
             "title": "Correct abrupt glacier step",
             "goal": "A walkable overlook reveals a recessed ice cave, blue fractures, moraine and an unobstructed downhill river. The glacier joins the slope without a vertical cutoff.",
@@ -86929,7 +86930,7 @@
           },
           {
             "id": 467,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 156,
             "title": "Research Track [track]",
             "goal": "Establish the real shapes and movement behind Track.",
@@ -87067,7 +87068,7 @@
           },
           {
             "id": 468,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 157,
             "title": "Research Stone railway bridge [bridge]",
             "goal": "Establish the real shapes and movement behind Stone railway bridge.",
@@ -87205,7 +87206,7 @@
           },
           {
             "id": 469,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 158,
             "title": "Research Platform [platform]",
             "goal": "Establish the real shapes and movement behind Platform.",
@@ -87343,7 +87344,7 @@
           },
           {
             "id": 470,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 159,
             "title": "Research Track on a gravel bank [track-bank]",
             "goal": "Establish the real shapes and movement behind Track on a gravel bank.",
@@ -87481,7 +87482,7 @@
           },
           {
             "id": 471,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 160,
             "title": "Research One arch of a bridge [arch]",
             "goal": "Establish the real shapes and movement behind One arch of a bridge.",
@@ -87619,7 +87620,7 @@
           },
           {
             "id": 472,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 161,
             "title": "Research Tunnel mouth [tunnel-mouth]",
             "goal": "Establish the real shapes and movement behind Tunnel mouth.",
@@ -87757,7 +87758,7 @@
           },
           {
             "id": 473,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 162,
             "title": "Research Inside the tunnel [tunnel]",
             "goal": "Establish the real shapes and movement behind Inside the tunnel.",
@@ -87895,7 +87896,7 @@
           },
           {
             "id": 474,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 163,
             "title": "Research Platforms of seven places [platforms]",
             "goal": "Establish the real shapes and movement behind Platforms of seven places.",
@@ -88033,7 +88034,7 @@
           },
           {
             "id": 475,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 164,
             "title": "Research Buffer stop [buffer-stop]",
             "goal": "Establish the real shapes and movement behind Buffer stop.",
@@ -88171,7 +88172,7 @@
           },
           {
             "id": 476,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 165,
             "title": "Research Ground signal [ground-signal]",
             "goal": "Establish the real shapes and movement behind Ground signal.",
@@ -88309,7 +88310,7 @@
           },
           {
             "id": 477,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 166,
             "title": "Research Spare sleepers [spare-sleepers]",
             "goal": "Establish the real shapes and movement behind Spare sleepers.",
@@ -88447,7 +88448,7 @@
           },
           {
             "id": 478,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 167,
             "title": "Research Boarded crossing [crossing]",
             "goal": "Establish the real shapes and movement behind Boarded crossing.",
@@ -88585,7 +88586,7 @@
           },
           {
             "id": 479,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 168,
             "title": "Research Rail joint [rail-joint]",
             "goal": "Establish the real shapes and movement behind Rail joint.",
@@ -88723,7 +88724,7 @@
           },
           {
             "id": 495,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 169,
             "title": "Correct round scattered ballast",
             "goal": "Angular varied stones fill to sleeper tops, taper on banks and become a quiet filtered pattern.",
@@ -88861,7 +88862,7 @@
           },
           {
             "id": 496,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 170,
             "title": "Correct sharp grass boundary",
             "goal": "Vegetation interleaves irregularly with the shoulder but never enters the wheel envelope.",
@@ -88999,7 +89000,7 @@
           },
           {
             "id": 497,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 171,
             "title": "Correct flat grey rail sides",
             "goal": "A head, waist, rusty web and foot read under a narrow polished top at sunset.",
@@ -89137,7 +89138,7 @@
           },
           {
             "id": 498,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 172,
             "title": "Correct missing rail joints",
             "goal": "Regular measured joint spacing survives segment joins. Each joint has four nuts and sleepers carry plates.",
@@ -89275,7 +89276,7 @@
           },
           {
             "id": 499,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 173,
             "title": "Correct bare bridge deck",
             "goal": "Long timbers and twin guard rails track the curve without wheel collision.",
@@ -89413,7 +89414,7 @@
           },
           {
             "id": 500,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 174,
             "title": "Correct black platform under a lamp",
             "goal": "Under-lamp luminance exceeds that three units away. Unlit boards exceed the agreed blue floor and the daylight baseline holds.",
@@ -89562,7 +89563,7 @@
           },
           {
             "id": 508,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 175,
             "title": "Research Meadow Local [train-local]",
             "goal": "Establish the real shapes and movement behind Meadow Local.",
@@ -89700,7 +89701,7 @@
           },
           {
             "id": 509,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 176,
             "title": "Research Green tank engine [engine]",
             "goal": "Establish the real shapes and movement behind Green tank engine.",
@@ -89838,7 +89839,7 @@
           },
           {
             "id": 510,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 177,
             "title": "Research Balcony carriage [coach]",
             "goal": "Establish the real shapes and movement behind Balcony carriage.",
@@ -89976,7 +89977,7 @@
           },
           {
             "id": 511,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 178,
             "title": "Research Engine [car-local]",
             "goal": "Establish the real shapes and movement behind Engine.",
@@ -90114,7 +90115,7 @@
           },
           {
             "id": 512,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 179,
             "title": "Research Luggage van [car-localLuggage]",
             "goal": "Establish the real shapes and movement behind Luggage van.",
@@ -90252,7 +90253,7 @@
           },
           {
             "id": 513,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 180,
             "title": "Research Carriage [car-localCarriage]",
             "goal": "Establish the real shapes and movement behind Carriage.",
@@ -90390,7 +90391,7 @@
           },
           {
             "id": 514,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 181,
             "title": "Research Milk wagon [car-localMilk]",
             "goal": "Establish the real shapes and movement behind Milk wagon.",
@@ -90528,7 +90529,7 @@
           },
           {
             "id": 515,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 182,
             "title": "Research An engine's steam [engine-steam]",
             "goal": "Establish the real shapes and movement behind An engine's steam.",
@@ -90666,7 +90667,7 @@
           },
           {
             "id": 524,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 183,
             "title": "Research Blue compartment [room-local]",
             "goal": "Establish the real shapes and movement behind Blue compartment.",
@@ -90815,7 +90816,7 @@
           },
           {
             "id": 525,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 184,
             "title": "Research Luggage room [room-luggage]",
             "goal": "Establish the real shapes and movement behind Luggage room.",
@@ -90964,7 +90965,7 @@
           },
           {
             "id": 526,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 185,
             "title": "Research Milk van [room-milk]",
             "goal": "Establish the real shapes and movement behind Milk van.",
@@ -91113,7 +91114,7 @@
           },
           {
             "id": 527,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 186,
             "title": "Research Third class compartment [room-third]",
             "goal": "Establish the real shapes and movement behind Third class compartment.",
@@ -91262,7 +91263,7 @@
           },
           {
             "id": 533,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 187,
             "title": "Research Paddle steamer [boat-steamer]",
             "goal": "Establish the real shapes and movement behind Paddle steamer.",
@@ -91400,7 +91401,7 @@
           },
           {
             "id": 534,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 188,
             "title": "Research Sailing boat [boat-sail]",
             "goal": "Establish the real shapes and movement behind Sailing boat.",
@@ -91538,7 +91539,7 @@
           },
           {
             "id": 535,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 189,
             "title": "Research Rowing boat [boat-row]",
             "goal": "Establish the real shapes and movement behind Rowing boat.",
@@ -91676,7 +91677,7 @@
           },
           {
             "id": 536,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 190,
             "title": "Research Fishing boat [boat-fisher]",
             "goal": "Establish the real shapes and movement behind Fishing boat.",
@@ -91814,7 +91815,7 @@
           },
           {
             "id": 537,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 191,
             "title": "Research Jetty [jetty]",
             "goal": "Establish the real shapes and movement behind Jetty.",
@@ -91952,7 +91953,7 @@
           },
           {
             "id": 538,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 192,
             "title": "Research Water lilies [lilies]",
             "goal": "Establish the real shapes and movement behind Water lilies.",
@@ -92090,7 +92091,7 @@
           },
           {
             "id": 539,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 193,
             "title": "Research Oar [oar]",
             "goal": "Establish the real shapes and movement behind Oar.",
@@ -92228,7 +92229,7 @@
           },
           {
             "id": 547,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 194,
             "title": "Correct missing paddle wheel",
             "goal": "A visible wheel turns inside each fixed housing in proportion to distance, stops at rest and throws white water underway.",
@@ -92366,7 +92367,7 @@
           },
           {
             "id": 548,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 195,
             "title": "Correct rigid steamer flag",
             "goal": "The hoist stays attached and the free edge follows apparent wind through a full turn.",
@@ -92504,7 +92505,7 @@
           },
           {
             "id": 549,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 196,
             "title": "Correct unmoving sail",
             "goal": "Sheet, belly and flag fill and cross on a tack without cutting through mast or deck.",
@@ -92642,7 +92643,7 @@
           },
           {
             "id": 550,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 197,
             "title": "Correct black jetty boards",
             "goal": "Posts and boards under the lamp exceed luminance three units away. Unlit boards retain blue detail above the approved floor. Daylight stays unchanged.",
@@ -92791,7 +92792,7 @@
           },
           {
             "id": 582,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 198,
             "title": "Research Sea [island-sea]",
             "goal": "Establish the real shapes and movement behind Sea.",
@@ -92918,7 +92919,7 @@
           },
           {
             "id": 583,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 199,
             "title": "Research Far country [island-horizon]",
             "goal": "Establish the real shapes and movement behind Far country.",
@@ -93045,7 +93046,7 @@
           },
           {
             "id": 584,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 200,
             "title": "Research Island rivers [island-river]",
             "goal": "Establish the real shapes and movement behind Island rivers.",
@@ -93172,7 +93173,7 @@
           },
           {
             "id": 590,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 201,
             "title": "Research Viaduct [piece-edelbrook-viaduct]",
             "goal": "Establish the real shapes and movement behind Viaduct.",
@@ -93299,7 +93300,7 @@
           },
           {
             "id": 591,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 202,
             "title": "Research Water mill with its wheel turning [piece-edelbrook-watermill]",
             "goal": "Establish the real shapes and movement behind Water mill with its wheel turning.",
@@ -93426,7 +93427,7 @@
           },
           {
             "id": 592,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 203,
             "title": "Research Tea house [landmark-edelbrook-teahouse]",
             "goal": "Establish the real shapes and movement behind Tea house.",
@@ -93553,7 +93554,7 @@
           },
           {
             "id": 593,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 204,
             "title": "Research Chapel [landmark-edelbrook-chapel]",
             "goal": "Establish the real shapes and movement behind Chapel.",
@@ -93680,7 +93681,7 @@
           },
           {
             "id": 594,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 205,
             "title": "Research Flower-balcony chalet [home-edelbrook-chalet]",
             "goal": "Establish the real shapes and movement behind Flower-balcony chalet.",
@@ -93807,7 +93808,7 @@
           },
           {
             "id": 595,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 206,
             "title": "Research Thatched cottage [home-edelbrook-cottage]",
             "goal": "Establish the real shapes and movement behind Thatched cottage.",
@@ -93934,7 +93935,7 @@
           },
           {
             "id": 596,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 207,
             "title": "Research Timbered house [home-edelbrook-timber]",
             "goal": "Establish the real shapes and movement behind Timbered house.",
@@ -94061,7 +94062,7 @@
           },
           {
             "id": 597,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 208,
             "title": "Research Water mill [home-edelbrook-mill]",
             "goal": "Establish the real shapes and movement behind Water mill.",
@@ -94188,7 +94189,7 @@
           },
           {
             "id": 598,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 209,
             "title": "Research Stone farmhouse [home-edelbrook-farm]",
             "goal": "Establish the real shapes and movement behind Stone farmhouse.",
@@ -94315,7 +94316,7 @@
           },
           {
             "id": 599,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 210,
             "title": "Research Hay barn [home-edelbrook-barn]",
             "goal": "Establish the real shapes and movement behind Hay barn.",
@@ -94442,7 +94443,7 @@
           },
           {
             "id": 600,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 211,
             "title": "Research Shepherd hut [home-edelbrook-hut]",
             "goal": "Establish the real shapes and movement behind Shepherd hut.",
@@ -94569,7 +94570,7 @@
           },
           {
             "id": 601,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 212,
             "title": "Research Village station [home-edelbrook-station]",
             "goal": "Establish the real shapes and movement behind Village station.",
@@ -94696,7 +94697,7 @@
           },
           {
             "id": 602,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 213,
             "title": "Research Tea bush [tree-tea]",
             "goal": "Establish the real shapes and movement behind Tea bush.",
@@ -94823,7 +94824,7 @@
           },
           {
             "id": 603,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 214,
             "title": "Research High lake waterfall [edel-fall]",
             "goal": "Establish the real shapes and movement behind High lake waterfall.",
@@ -94950,7 +94951,7 @@
           },
           {
             "id": 604,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 215,
             "title": "Research Alpine ibex [edel-ibex]",
             "goal": "Establish the real shapes and movement behind Alpine ibex.",
@@ -95077,7 +95078,7 @@
           },
           {
             "id": 623,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 216,
             "title": "Research Turnout [turnout]",
             "goal": "Establish the real shapes and movement behind Turnout.",
@@ -95204,7 +95205,7 @@
           },
           {
             "id": 624,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 217,
             "title": "Research Passing loop [passing-loop]",
             "goal": "Establish the real shapes and movement behind Passing loop.",
@@ -95331,7 +95332,7 @@
           },
           {
             "id": 625,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 218,
             "title": "Research Cutting [rail-cutting]",
             "goal": "Establish the real shapes and movement behind Cutting.",
@@ -95458,7 +95459,7 @@
           },
           {
             "id": 626,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 219,
             "title": "Research Station board [departure-board]",
             "goal": "Establish the real shapes and movement behind Station board.",
@@ -95585,7 +95586,7 @@
           },
           {
             "id": 634,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 220,
             "title": "Research Lakeside Express [train-express]",
             "goal": "Establish the real shapes and movement behind Lakeside Express.",
@@ -95712,7 +95713,7 @@
           },
           {
             "id": 635,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 221,
             "title": "Research Engine [car-express]",
             "goal": "Establish the real shapes and movement behind Engine.",
@@ -95839,7 +95840,7 @@
           },
           {
             "id": 636,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 222,
             "title": "Research Tender [car-expressTender]",
             "goal": "Establish the real shapes and movement behind Tender.",
@@ -95966,7 +95967,7 @@
           },
           {
             "id": 637,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 223,
             "title": "Research Coach [car-expressCoach]",
             "goal": "Establish the real shapes and movement behind Coach.",
@@ -96093,7 +96094,7 @@
           },
           {
             "id": 638,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 224,
             "title": "Research Dining car [car-expressDining]",
             "goal": "Establish the real shapes and movement behind Dining car.",
@@ -96220,7 +96221,7 @@
           },
           {
             "id": 639,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 225,
             "title": "Research Observation car [car-expressTail]",
             "goal": "Establish the real shapes and movement behind Observation car.",
@@ -96347,7 +96348,7 @@
           },
           {
             "id": 646,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 226,
             "title": "Research Dining saloon [room-express]",
             "goal": "Establish the real shapes and movement behind Dining saloon.",
@@ -96474,7 +96475,7 @@
           },
           {
             "id": 647,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 227,
             "title": "Research Corridor coach [room-corridor]",
             "goal": "Establish the real shapes and movement behind Corridor coach.",
@@ -96601,7 +96602,7 @@
           },
           {
             "id": 648,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 228,
             "title": "Research Parlour [room-parlour]",
             "goal": "Establish the real shapes and movement behind Parlour.",
@@ -96728,7 +96729,7 @@
           },
           {
             "id": 649,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 229,
             "title": "Research Kitchen [room-kitchen]",
             "goal": "Establish the real shapes and movement behind Kitchen.",
@@ -96855,7 +96856,7 @@
           },
           {
             "id": 650,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 230,
             "title": "Research Reading room [room-reading]",
             "goal": "Establish the real shapes and movement behind Reading room.",
@@ -96982,7 +96983,7 @@
           },
           {
             "id": 651,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 231,
             "title": "Research Observation room [room-observation]",
             "goal": "Establish the real shapes and movement behind Observation room.",
@@ -97109,7 +97110,7 @@
           },
           {
             "id": 660,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 232,
             "title": "Research Lighthouse with its lamp turning [piece-marigold-light]",
             "goal": "Establish the real shapes and movement behind Lighthouse with its lamp turning.",
@@ -97236,7 +97237,7 @@
           },
           {
             "id": 661,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 233,
             "title": "Research Tiled-dome church [landmark-marigold-church]",
             "goal": "Establish the real shapes and movement behind Tiled-dome church.",
@@ -97363,7 +97364,7 @@
           },
           {
             "id": 662,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 234,
             "title": "Research Fish market [landmark-marigold-market]",
             "goal": "Establish the real shapes and movement behind Fish market.",
@@ -97490,7 +97491,7 @@
           },
           {
             "id": 663,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 235,
             "title": "Research Marigold Central [landmark-marigold-station]",
             "goal": "Establish the real shapes and movement behind Marigold Central.",
@@ -97617,7 +97618,7 @@
           },
           {
             "id": 664,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 236,
             "title": "Research Tall harbour house [home-marigold-tall]",
             "goal": "Establish the real shapes and movement behind Tall harbour house.",
@@ -97744,7 +97745,7 @@
           },
           {
             "id": 665,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 237,
             "title": "Research Arcade house [home-marigold-arcade]",
             "goal": "Establish the real shapes and movement behind Arcade house.",
@@ -97871,7 +97872,7 @@
           },
           {
             "id": 666,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 238,
             "title": "Research Customs house [home-marigold-customs]",
             "goal": "Establish the real shapes and movement behind Customs house.",
@@ -97998,7 +97999,7 @@
           },
           {
             "id": 667,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 239,
             "title": "Research Boathouse [home-marigold-boathouse]",
             "goal": "Establish the real shapes and movement behind Boathouse.",
@@ -98125,7 +98126,7 @@
           },
           {
             "id": 668,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 240,
             "title": "Research Striped lighthouse [home-marigold-lighthouse]",
             "goal": "Establish the real shapes and movement behind Striped lighthouse.",
@@ -98252,7 +98253,7 @@
           },
           {
             "id": 669,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 241,
             "title": "Research Harbour wall [piece-marigold-mole]",
             "goal": "Establish the real shapes and movement behind Harbour wall.",
@@ -98379,7 +98380,7 @@
           },
           {
             "id": 670,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 242,
             "title": "Research Quay [piece-marigold-quay]",
             "goal": "Establish the real shapes and movement behind Quay.",
@@ -98506,7 +98507,7 @@
           },
           {
             "id": 671,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 243,
             "title": "Research Dolphins [animal-dolphin]",
             "goal": "Establish the real shapes and movement behind Dolphins.",
@@ -98633,7 +98634,7 @@
           },
           {
             "id": 672,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 244,
             "title": "Research Palm [tree-palm]",
             "goal": "Establish the real shapes and movement behind Palm.",
@@ -98760,7 +98761,7 @@
           },
           {
             "id": 673,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 245,
             "title": "Research Fishing nets [nets]",
             "goal": "Establish the real shapes and movement behind Fishing nets.",
@@ -98887,7 +98888,7 @@
           },
           {
             "id": 674,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 246,
             "title": "Research Sea bridge [sea-bridge]",
             "goal": "Establish the real shapes and movement behind Sea bridge.",
@@ -99014,7 +99015,7 @@
           },
           {
             "id": 690,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 247,
             "title": "Correct block harbour wall",
             "goal": "Stone courses and wet weed band meet a loose rock heap, never glued to the wall.",
@@ -99152,7 +99153,7 @@
           },
           {
             "id": 691,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 248,
             "title": "Correct featureless quay",
             "goal": "Steps meet water and rings attach to separate worn blocks without blocking the landing.",
@@ -99290,7 +99291,7 @@
           },
           {
             "id": 694,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 249,
             "title": "Research Windmill with its sails turning [piece-windmere-turning]",
             "goal": "Establish the real shapes and movement behind Windmill with its sails turning.",
@@ -99417,7 +99418,7 @@
           },
           {
             "id": 695,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 250,
             "title": "Research Drawbridge [piece-windmere-drawbridge]",
             "goal": "Establish the real shapes and movement behind Drawbridge.",
@@ -99544,7 +99545,7 @@
           },
           {
             "id": 696,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 251,
             "title": "Research Cheese weigh house [landmark-windmere-weighhouse]",
             "goal": "Establish the real shapes and movement behind Cheese weigh house.",
@@ -99671,7 +99672,7 @@
           },
           {
             "id": 697,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 252,
             "title": "Research Step-gabled house [home-windmere-steps]",
             "goal": "Establish the real shapes and movement behind Step-gabled house.",
@@ -99798,7 +99799,7 @@
           },
           {
             "id": 698,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 253,
             "title": "Research Bell-gabled house [home-windmere-bell]",
             "goal": "Establish the real shapes and movement behind Bell-gabled house.",
@@ -99925,7 +99926,7 @@
           },
           {
             "id": 699,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 254,
             "title": "Research Thatched farm [home-windmere-farm]",
             "goal": "Establish the real shapes and movement behind Thatched farm.",
@@ -100052,7 +100053,7 @@
           },
           {
             "id": 700,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 255,
             "title": "Research Glasshouse [home-windmere-glasshouse]",
             "goal": "Establish the real shapes and movement behind Glasshouse.",
@@ -100179,7 +100180,7 @@
           },
           {
             "id": 701,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 256,
             "title": "Research Windmill [home-windmere-windmill]",
             "goal": "Establish the real shapes and movement behind Windmill.",
@@ -100306,7 +100307,7 @@
           },
           {
             "id": 702,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 257,
             "title": "Research Canal-side station [home-windmere-station]",
             "goal": "Establish the real shapes and movement behind Canal-side station.",
@@ -100433,7 +100434,7 @@
           },
           {
             "id": 703,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 258,
             "title": "Research Houseboat [piece-windmere-houseboat]",
             "goal": "Establish the real shapes and movement behind Houseboat.",
@@ -100560,7 +100561,7 @@
           },
           {
             "id": 704,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 259,
             "title": "Research Canal side [piece-windmere-canalside]",
             "goal": "Establish the real shapes and movement behind Canal side.",
@@ -100687,7 +100688,7 @@
           },
           {
             "id": 705,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 260,
             "title": "Research Storks [animal-stork]",
             "goal": "Establish the real shapes and movement behind Storks.",
@@ -100814,7 +100815,7 @@
           },
           {
             "id": 706,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 261,
             "title": "Research Garden tulip [flower-tulip]",
             "goal": "Establish the real shapes and movement behind Garden tulip.",
@@ -100941,7 +100942,7 @@
           },
           {
             "id": 707,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 262,
             "title": "Research Clogs [clogs]",
             "goal": "Establish the real shapes and movement behind Clogs.",
@@ -101068,7 +101069,7 @@
           },
           {
             "id": 722,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 263,
             "title": "Correct immobile drawbridge",
             "goal": "Open and Let a boat through operate in the catalogue. Weights descend as the deck rises. Interlocks keep trains and walkers clear, a tall boat passes and all doors remain reachable.",
@@ -101206,7 +101207,7 @@
           },
           {
             "id": 725,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 264,
             "title": "Research Great wheel [piece-coppermill-greatwheel]",
             "goal": "Establish the real shapes and movement behind Great wheel.",
@@ -101333,7 +101334,7 @@
           },
           {
             "id": 726,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 265,
             "title": "Research Copper dome station [landmark-coppermill-station]",
             "goal": "Establish the real shapes and movement behind Copper dome station.",
@@ -101460,7 +101461,7 @@
           },
           {
             "id": 727,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 266,
             "title": "Research Copper-roofed house [home-coppermill-mill_house]",
             "goal": "Establish the real shapes and movement behind Copper-roofed house.",
@@ -101587,7 +101588,7 @@
           },
           {
             "id": 728,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 267,
             "title": "Research Copper works [home-coppermill-works]",
             "goal": "Establish the real shapes and movement behind Copper works.",
@@ -101714,7 +101715,7 @@
           },
           {
             "id": 729,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 268,
             "title": "Research Sawmill [home-coppermill-sawmill]",
             "goal": "Establish the real shapes and movement behind Sawmill.",
@@ -101841,7 +101842,7 @@
           },
           {
             "id": 730,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 269,
             "title": "Research Woodcutter cottage [home-coppermill-cottage]",
             "goal": "Establish the real shapes and movement behind Woodcutter cottage.",
@@ -101968,7 +101969,7 @@
           },
           {
             "id": 731,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 270,
             "title": "Research Coppersmith [home-coppermill-coppersmith]",
             "goal": "Establish the real shapes and movement behind Coppersmith.",
@@ -102095,7 +102096,7 @@
           },
           {
             "id": 732,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 271,
             "title": "Research Wheel house [home-coppermill-wheelhouse]",
             "goal": "Establish the real shapes and movement behind Wheel house.",
@@ -102222,7 +102223,7 @@
           },
           {
             "id": 733,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 272,
             "title": "Research Beavers' lodge [piece-coppermill-lodge]",
             "goal": "Establish the real shapes and movement behind Beavers' lodge.",
@@ -102349,7 +102350,7 @@
           },
           {
             "id": 734,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 273,
             "title": "Research Beavers' dam [piece-coppermill-dam]",
             "goal": "Establish the real shapes and movement behind Beavers' dam.",
@@ -102476,7 +102477,7 @@
           },
           {
             "id": 735,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 274,
             "title": "Research Beavers [animal-beaver]",
             "goal": "Establish the real shapes and movement behind Beavers.",
@@ -102603,7 +102604,7 @@
           },
           {
             "id": 736,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 275,
             "title": "Research Falling leaves [weather-coppermill]",
             "goal": "Establish the real shapes and movement behind Falling leaves.",
@@ -102730,7 +102731,7 @@
           },
           {
             "id": 749,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 276,
             "title": "Correct smooth ball beneath lodge",
             "goal": "Mud and interlocked sticks form a wider-than-high waterline mound with shoots, no visible base sphere.",
@@ -102868,7 +102869,7 @@
           },
           {
             "id": 752,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 277,
             "title": "Research Ice cave [landmark-snowbell-icecave]",
             "goal": "Establish the real shapes and movement behind Ice cave.",
@@ -102995,7 +102996,7 @@
           },
           {
             "id": 753,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 278,
             "title": "Research Stave church [landmark-snowbell-stave]",
             "goal": "Establish the real shapes and movement behind Stave church.",
@@ -103122,7 +103123,7 @@
           },
           {
             "id": 754,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 279,
             "title": "Research Log cabin [home-snowbell-cabin]",
             "goal": "Establish the real shapes and movement behind Log cabin.",
@@ -103249,7 +103250,7 @@
           },
           {
             "id": 755,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 280,
             "title": "Research Snowbell inn [home-snowbell-lodge]",
             "goal": "Establish the real shapes and movement behind Snowbell inn.",
@@ -103376,7 +103377,7 @@
           },
           {
             "id": 756,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 281,
             "title": "Research Bakehouse [home-snowbell-bakery]",
             "goal": "Establish the real shapes and movement behind Bakehouse.",
@@ -103503,7 +103504,7 @@
           },
           {
             "id": 757,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 282,
             "title": "Research Sled barn [home-snowbell-sledbarn]",
             "goal": "Establish the real shapes and movement behind Sled barn.",
@@ -103630,7 +103631,7 @@
           },
           {
             "id": 758,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 283,
             "title": "Research Snow shed station [home-snowbell-station]",
             "goal": "Establish the real shapes and movement behind Snow shed station.",
@@ -103757,7 +103758,7 @@
           },
           {
             "id": 759,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 284,
             "title": "Research Reindeer [animal-reindeer]",
             "goal": "Establish the real shapes and movement behind Reindeer.",
@@ -103884,7 +103885,7 @@
           },
           {
             "id": 760,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 285,
             "title": "Research Snow bears [animal-snowbear]",
             "goal": "Establish the real shapes and movement behind Snow bears.",
@@ -104011,7 +104012,7 @@
           },
           {
             "id": 761,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 286,
             "title": "Research Falling snow [weather-snowbell]",
             "goal": "Establish the real shapes and movement behind Falling snow.",
@@ -104138,7 +104139,7 @@
           },
           {
             "id": 762,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 287,
             "title": "Research Bear cubs [bear-cub]",
             "goal": "Establish the real shapes and movement behind Bear cubs.",
@@ -104265,7 +104266,7 @@
           },
           {
             "id": 763,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 288,
             "title": "Research Snow shovel [shovel]",
             "goal": "Establish the real shapes and movement behind Snow shovel.",
@@ -104392,7 +104393,7 @@
           },
           {
             "id": 764,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 289,
             "title": "Research Northern lights [aurora]",
             "goal": "Establish the real shapes and movement behind Northern lights.",
@@ -104519,7 +104520,7 @@
           },
           {
             "id": 780,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 290,
             "title": "Research Mountain Goods [train-goods]",
             "goal": "Establish the real shapes and movement behind Mountain Goods.",
@@ -104646,7 +104647,7 @@
           },
           {
             "id": 781,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 291,
             "title": "Research Engine [car-goods]",
             "goal": "Establish the real shapes and movement behind Engine.",
@@ -104773,7 +104774,7 @@
           },
           {
             "id": 782,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 292,
             "title": "Research Tender [car-goodsTender]",
             "goal": "Establish the real shapes and movement behind Tender.",
@@ -104900,7 +104901,7 @@
           },
           {
             "id": 783,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 293,
             "title": "Research Log wagon [car-goodsLogs]",
             "goal": "Establish the real shapes and movement behind Log wagon.",
@@ -105027,7 +105028,7 @@
           },
           {
             "id": 784,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 294,
             "title": "Research Barrel wagon [car-goodsBarrels]",
             "goal": "Establish the real shapes and movement behind Barrel wagon.",
@@ -105154,7 +105155,7 @@
           },
           {
             "id": 785,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 295,
             "title": "Research Boat wagon [car-goodsBoat]",
             "goal": "Establish the real shapes and movement behind Boat wagon.",
@@ -105281,7 +105282,7 @@
           },
           {
             "id": 786,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 296,
             "title": "Research Hay wagon [car-goodsHay]",
             "goal": "Establish the real shapes and movement behind Hay wagon.",
@@ -105408,7 +105409,7 @@
           },
           {
             "id": 787,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 297,
             "title": "Research Stone wagon [car-goodsStone]",
             "goal": "Establish the real shapes and movement behind Stone wagon.",
@@ -105535,7 +105536,7 @@
           },
           {
             "id": 788,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 298,
             "title": "Research Guard's van [car-goodsVan]",
             "goal": "Establish the real shapes and movement behind Guard's van.",
@@ -105662,7 +105663,7 @@
           },
           {
             "id": 798,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 299,
             "title": "Research Guard's van [room-goods]",
             "goal": "Establish the real shapes and movement behind Guard's van.",
@@ -105789,7 +105790,7 @@
           },
           {
             "id": 801,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 300,
             "title": "Research The Whistling Arch [landmark-saltwhistle-arch]",
             "goal": "Establish the real shapes and movement behind The Whistling Arch.",
@@ -105916,7 +105917,7 @@
           },
           {
             "id": 802,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 301,
             "title": "Research Sea stack [landmark-saltwhistle-stack]",
             "goal": "Establish the real shapes and movement behind Sea stack.",
@@ -106043,7 +106044,7 @@
           },
           {
             "id": 803,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 302,
             "title": "Research Pier station [landmark-saltwhistle-station]",
             "goal": "Establish the real shapes and movement behind Pier station.",
@@ -106170,7 +106171,7 @@
           },
           {
             "id": 804,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 303,
             "title": "Research Hut on stilts [home-saltwhistle-stilt]",
             "goal": "Establish the real shapes and movement behind Hut on stilts.",
@@ -106297,7 +106298,7 @@
           },
           {
             "id": 805,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 304,
             "title": "Research Net shed [home-saltwhistle-netshed]",
             "goal": "Establish the real shapes and movement behind Net shed.",
@@ -106424,7 +106425,7 @@
           },
           {
             "id": 806,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 305,
             "title": "Research Boat house [home-saltwhistle-upturned]",
             "goal": "Establish the real shapes and movement behind Boat house.",
@@ -106551,7 +106552,7 @@
           },
           {
             "id": 807,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 306,
             "title": "Research Beach huts [home-saltwhistle-beachhuts]",
             "goal": "Establish the real shapes and movement behind Beach huts.",
@@ -106678,7 +106679,7 @@
           },
           {
             "id": 808,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 307,
             "title": "Research Bandstand [home-saltwhistle-bandstand]",
             "goal": "Establish the real shapes and movement behind Bandstand.",
@@ -106805,7 +106806,7 @@
           },
           {
             "id": 809,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 308,
             "title": "Research Ice cream parlour [home-saltwhistle-parlour]",
             "goal": "Establish the real shapes and movement behind Ice cream parlour.",
@@ -106932,7 +106933,7 @@
           },
           {
             "id": 810,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 309,
             "title": "Research Starfish [piece-saltwhistle-starfish]",
             "goal": "Establish the real shapes and movement behind Starfish.",
@@ -107059,7 +107060,7 @@
           },
           {
             "id": 811,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 310,
             "title": "Research Shell [piece-saltwhistle-shell]",
             "goal": "Establish the real shapes and movement behind Shell.",
@@ -107186,7 +107187,7 @@
           },
           {
             "id": 812,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 311,
             "title": "Research Driftwood [piece-saltwhistle-driftwood]",
             "goal": "Establish the real shapes and movement behind Driftwood.",
@@ -107313,7 +107314,7 @@
           },
           {
             "id": 813,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 312,
             "title": "Research Seals [animal-seal]",
             "goal": "Establish the real shapes and movement behind Seals.",
@@ -107440,7 +107441,7 @@
           },
           {
             "id": 814,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 313,
             "title": "Research Puffins [animal-puffin]",
             "goal": "Establish the real shapes and movement behind Puffins.",
@@ -107567,7 +107568,7 @@
           },
           {
             "id": 815,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 314,
             "title": "Research Seaweed [wrack]",
             "goal": "Establish the real shapes and movement behind Seaweed.",
@@ -107694,7 +107695,7 @@
           },
           {
             "id": 816,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 315,
             "title": "Research Tide pool [tide-pool]",
             "goal": "Establish the real shapes and movement behind Tide pool.",
@@ -107821,7 +107822,7 @@
           },
           {
             "id": 833,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 316,
             "title": "Correct pebble shells",
             "goal": "Three ribbed or spiral kinds include broken and inverted variants without identical neighbours.",
@@ -107959,7 +107960,7 @@
           },
           {
             "id": 834,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 317,
             "title": "Correct oval starfish arms",
             "goal": "Five uneven textured arms taper naturally, with one curling above the sand.",
@@ -108097,7 +108098,7 @@
           },
           {
             "id": 835,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 318,
             "title": "Correct pole-like driftwood",
             "goal": "Forks, splits and knots meet sand above high water. All finds clear doors and cast grounded shadows.",
@@ -108235,7 +108236,7 @@
           },
           {
             "id": 838,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 319,
             "title": "Research Dovecote [landmark-lavender-dovecote]",
             "goal": "Establish the real shapes and movement behind Dovecote.",
@@ -108362,7 +108363,7 @@
           },
           {
             "id": 839,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 320,
             "title": "Research Bell chapel [landmark-lavender-chapel]",
             "goal": "Establish the real shapes and movement behind Bell chapel.",
@@ -108489,7 +108490,7 @@
           },
           {
             "id": 840,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 321,
             "title": "Research Vine-covered farm [home-lavender-mas]",
             "goal": "Establish the real shapes and movement behind Vine-covered farm.",
@@ -108616,7 +108617,7 @@
           },
           {
             "id": 841,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 322,
             "title": "Research Hill village house [home-lavender-village]",
             "goal": "Establish the real shapes and movement behind Hill village house.",
@@ -108743,7 +108744,7 @@
           },
           {
             "id": 842,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 323,
             "title": "Research Lavender still [home-lavender-stillhouse]",
             "goal": "Establish the real shapes and movement behind Lavender still.",
@@ -108870,7 +108871,7 @@
           },
           {
             "id": 843,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 324,
             "title": "Research Dry-stone hut [home-lavender-borie]",
             "goal": "Establish the real shapes and movement behind Dry-stone hut.",
@@ -108997,7 +108998,7 @@
           },
           {
             "id": 844,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 325,
             "title": "Research Wisteria halt [home-lavender-station]",
             "goal": "Establish the real shapes and movement behind Wisteria halt.",
@@ -109124,7 +109125,7 @@
           },
           {
             "id": 845,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 326,
             "title": "Research Blue shop [home-lavender-shop]",
             "goal": "Establish the real shapes and movement behind Blue shop.",
@@ -109251,7 +109252,7 @@
           },
           {
             "id": 846,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 327,
             "title": "Research Donkeys [animal-donkey]",
             "goal": "Establish the real shapes and movement behind Donkeys.",
@@ -109378,7 +109379,7 @@
           },
           {
             "id": 847,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 328,
             "title": "Research Cypress [tree-cypress]",
             "goal": "Establish the real shapes and movement behind Cypress.",
@@ -109505,7 +109506,7 @@
           },
           {
             "id": 848,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 329,
             "title": "Research Lavender [flower-lavender]",
             "goal": "Establish the real shapes and movement behind Lavender.",
@@ -109632,7 +109633,7 @@
           },
           {
             "id": 849,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 330,
             "title": "Research Sunflower [flower-sunflower]",
             "goal": "Establish the real shapes and movement behind Sunflower.",
@@ -109759,7 +109760,7 @@
           },
           {
             "id": 850,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 331,
             "title": "Research Wisteria [wisteria]",
             "goal": "Establish the real shapes and movement behind Wisteria.",
@@ -109886,7 +109887,7 @@
           },
           {
             "id": 866,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 332,
             "title": "Research Tea Garden Railcar [train-railcar]",
             "goal": "Establish the real shapes and movement behind Tea Garden Railcar.",
@@ -110013,7 +110014,7 @@
           },
           {
             "id": 867,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 333,
             "title": "Research Front car [car-arrow]",
             "goal": "Establish the real shapes and movement behind Front car.",
@@ -110140,7 +110141,7 @@
           },
           {
             "id": 868,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 334,
             "title": "Research Back car [car-arrowTrailer]",
             "goal": "Establish the real shapes and movement behind Back car.",
@@ -110267,7 +110268,7 @@
           },
           {
             "id": 872,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 335,
             "title": "Research Front saloon [room-railcar]",
             "goal": "Establish the real shapes and movement behind Front saloon.",
@@ -110394,7 +110395,7 @@
           },
           {
             "id": 873,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 336,
             "title": "Research Middle lobby [room-lobby]",
             "goal": "Establish the real shapes and movement behind Middle lobby.",
@@ -110521,7 +110522,7 @@
           },
           {
             "id": 874,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 337,
             "title": "Research Rear saloon [room-rear]",
             "goal": "Establish the real shapes and movement behind Rear saloon.",
@@ -110648,7 +110649,7 @@
           },
           {
             "id": 879,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 338,
             "title": "Research Bamboo [tree-bamboo]",
             "goal": "Establish the real shapes and movement behind Bamboo.",
@@ -110775,7 +110776,7 @@
           },
           {
             "id": 880,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 339,
             "title": "Research Ledge tea house [ledge-tea]",
             "goal": "Establish the real shapes and movement behind Ledge tea house.",
@@ -110902,7 +110903,7 @@
           },
           {
             "id": 881,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 340,
             "title": "Research Noodle shop [noodle]",
             "goal": "Establish the real shapes and movement behind Noodle shop.",
@@ -111029,7 +111030,7 @@
           },
           {
             "id": 882,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 341,
             "title": "Research Moon-door home [moon-door]",
             "goal": "Establish the real shapes and movement behind Moon-door home.",
@@ -111156,7 +111157,7 @@
           },
           {
             "id": 883,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 342,
             "title": "Research Lantern workshop [workshop]",
             "goal": "Establish the real shapes and movement behind Lantern workshop.",
@@ -111283,7 +111284,7 @@
           },
           {
             "id": 884,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 343,
             "title": "Research Red gate [red-gate]",
             "goal": "Establish the real shapes and movement behind Red gate.",
@@ -111410,7 +111411,7 @@
           },
           {
             "id": 885,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 344,
             "title": "Research Pagoda [pagoda]",
             "goal": "Establish the real shapes and movement behind Pagoda.",
@@ -111537,7 +111538,7 @@
           },
           {
             "id": 886,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 345,
             "title": "Research Bridge station [bridge-station]",
             "goal": "Establish the real shapes and movement behind Bridge station.",
@@ -111664,7 +111665,7 @@
           },
           {
             "id": 887,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 346,
             "title": "Research Panda [panda]",
             "goal": "Establish the real shapes and movement behind Panda.",
@@ -111791,7 +111792,7 @@
           },
           {
             "id": 888,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 347,
             "title": "Research Paper lantern [paper-lamp]",
             "goal": "Establish the real shapes and movement behind Paper lantern.",
@@ -111918,7 +111919,7 @@
           },
           {
             "id": 889,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 348,
             "title": "Research Floating lantern [float-lamp]",
             "goal": "Establish the real shapes and movement behind Floating lantern.",
@@ -112045,7 +112046,7 @@
           },
           {
             "id": 890,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 349,
             "title": "Research Fern [fern]",
             "goal": "Establish the real shapes and movement behind Fern.",
@@ -112172,7 +112173,7 @@
           },
           {
             "id": 891,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 350,
             "title": "Research Veil waterfall [veil]",
             "goal": "Establish the real shapes and movement behind Veil waterfall.",
@@ -112299,7 +112300,7 @@
           },
           {
             "id": 892,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 351,
             "title": "Research Ribbon waterfall [ribbon]",
             "goal": "Establish the real shapes and movement behind Ribbon waterfall.",
@@ -112426,7 +112427,7 @@
           },
           {
             "id": 893,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 352,
             "title": "Research Rock tower [rock-tower]",
             "goal": "Establish the real shapes and movement behind Rock tower.",
@@ -112553,7 +112554,7 @@
           },
           {
             "id": 912,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 353,
             "title": "Research Steep-roofed stone house [crown-0]",
             "goal": "Establish the real shapes and movement behind Steep-roofed stone house.",
@@ -112680,7 +112681,7 @@
           },
           {
             "id": 913,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 354,
             "title": "Research Turreted corner house [crown-1]",
             "goal": "Establish the real shapes and movement behind Turreted corner house.",
@@ -112807,7 +112808,7 @@
           },
           {
             "id": 914,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 355,
             "title": "Research Spired church [crown-2]",
             "goal": "Establish the real shapes and movement behind Spired church.",
@@ -112934,7 +112935,7 @@
           },
           {
             "id": 915,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 356,
             "title": "Research Covered bridge gate [crown-3]",
             "goal": "Establish the real shapes and movement behind Covered bridge gate.",
@@ -113061,7 +113062,7 @@
           },
           {
             "id": 916,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 357,
             "title": "Research Market hall [crown-4]",
             "goal": "Establish the real shapes and movement behind Market hall.",
@@ -113188,7 +113189,7 @@
           },
           {
             "id": 917,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 358,
             "title": "Research Wall tower [crown-5]",
             "goal": "Establish the real shapes and movement behind Wall tower.",
@@ -113315,7 +113316,7 @@
           },
           {
             "id": 918,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 359,
             "title": "Research Blue-roofed castle [crown-6]",
             "goal": "Establish the real shapes and movement behind Blue-roofed castle.",
@@ -113442,7 +113443,7 @@
           },
           {
             "id": 919,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 360,
             "title": "Research Vaulted station [crown-7]",
             "goal": "Establish the real shapes and movement behind Vaulted station.",
@@ -113569,7 +113570,7 @@
           },
           {
             "id": 920,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 361,
             "title": "Research Peacock [peacock]",
             "goal": "Establish the real shapes and movement behind Peacock.",
@@ -113696,7 +113697,7 @@
           },
           {
             "id": 921,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 362,
             "title": "Research Vines [vine]",
             "goal": "Establish the real shapes and movement behind Vines.",
@@ -113823,7 +113824,7 @@
           },
           {
             "id": 934,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 363,
             "title": "Research Moonlight Sleeper [train-sleeper]",
             "goal": "Establish the real shapes and movement behind Moonlight Sleeper.",
@@ -113950,7 +113951,7 @@
           },
           {
             "id": 935,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 364,
             "title": "Research Engine [car-sleeper]",
             "goal": "Establish the real shapes and movement behind Engine.",
@@ -114077,7 +114078,7 @@
           },
           {
             "id": 936,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 365,
             "title": "Research Tender [car-sleeperTender]",
             "goal": "Establish the real shapes and movement behind Tender.",
@@ -114204,7 +114205,7 @@
           },
           {
             "id": 937,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 366,
             "title": "Research Sleeping car [car-sleeperCar]",
             "goal": "Establish the real shapes and movement behind Sleeping car.",
@@ -114331,7 +114332,7 @@
           },
           {
             "id": 938,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 367,
             "title": "Research Saloon [car-sleeperSaloon]",
             "goal": "Establish the real shapes and movement behind Saloon.",
@@ -114458,7 +114459,7 @@
           },
           {
             "id": 939,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 368,
             "title": "Research Last car [car-sleeperLast]",
             "goal": "Establish the real shapes and movement behind Last car.",
@@ -114585,7 +114586,7 @@
           },
           {
             "id": 946,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 369,
             "title": "Research Sleeping compartment [room-sleeper]",
             "goal": "Establish the real shapes and movement behind Sleeping compartment.",
@@ -114712,7 +114713,7 @@
           },
           {
             "id": 947,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 370,
             "title": "Research Sleeper corridor [room-night-corridor]",
             "goal": "Establish the real shapes and movement behind Sleeper corridor.",
@@ -114839,7 +114840,7 @@
           },
           {
             "id": 948,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 371,
             "title": "Research Second cabin [room-stars]",
             "goal": "Establish the real shapes and movement behind Second cabin.",
@@ -114966,7 +114967,7 @@
           },
           {
             "id": 949,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 372,
             "title": "Research Night lounge [room-lounge]",
             "goal": "Establish the real shapes and movement behind Night lounge.",
@@ -115093,7 +115094,7 @@
           },
           {
             "id": 950,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 373,
             "title": "Research Stargazer suite [room-suite]",
             "goal": "Establish the real shapes and movement behind Stargazer suite.",
@@ -115220,7 +115221,7 @@
           },
           {
             "id": 380,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 374,
             "title": "Improve Fox [fox]",
             "goal": "Make Fox recognizable in a wide shot and rewarding at arm’s length.",
@@ -115395,7 +115396,7 @@
           },
           {
             "id": 382,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 375,
             "title": "Improve Mallard [duck]",
             "goal": "Make Mallard recognizable in a wide shot and rewarding at arm’s length.",
@@ -115558,7 +115559,7 @@
           },
           {
             "id": 381,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 376,
             "title": "Improve Alpine cow [cow]",
             "goal": "Make Alpine cow recognizable in a wide shot and rewarding at arm’s length.",
@@ -115721,7 +115722,7 @@
           },
           {
             "id": 1008,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 377,
             "title": "Improve Mountain hare [hare]",
             "goal": "Make Mountain hare recognizable in a wide shot and rewarding at arm’s length.",
@@ -115884,7 +115885,7 @@
           },
           {
             "id": 386,
-            "wave_id": 1099,
+            "wave_id": 1100,
             "position": 378,
             "title": "Improve Rabbit [animal-rabbit]",
             "goal": "Make Rabbit recognizable in a wide shot and rewarding at arm’s length.",
@@ -116059,7 +116060,8 @@
           }
         ],
         "agent_checks": [],
-        "details": ""
+        "details": "",
+        "record": true
       }
     ],
     "out_of_scope": [

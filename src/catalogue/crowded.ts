@@ -5,6 +5,7 @@ import { Crowd } from '../draw/crowd.ts';
 import type { Drawn } from '../draw/crowd.ts';
 import { STILL } from '../lib/matrix.ts';
 import type { Mat4 } from '../lib/matrix.ts';
+import { light } from '../style/index.ts';
 import { ADMITTED } from '../world/admitted.ts';
 import { SPEED } from '../world/timetable.ts';
 import type { Entry, Made } from './entry.ts';
@@ -37,6 +38,14 @@ function stageSenses(t: number, act: string, room: number): Senses {
   };
 }
 
+/** Somebody walking to and fro through it, as your own steps are left behind you in the world. */
+function tread(t: number, on: boolean): void {
+  light.uFeet.value.forEach((f, k) => {
+    const a = t * 0.8 - k * 0.3;
+    f.set(Math.sin(a) * 0.9, Math.sin(a * 2) * 0.22, on ? Math.max(0, 1 - k * 0.2) : 0, 0.5);
+  });
+}
+
 export function showThing(thing: Thing, look: number, seed = 7): Made {
   const { long = 0, wide = 0, high = 0 } = thing.size;
   const across = long || wide ? Math.max(long, wide) : high * 2; // a clump, when nobody says
@@ -44,6 +53,7 @@ export function showThing(thing: Thing, look: number, seed = 7): Made {
   const room = Math.max(long, 0.6) / METRES * 2;
   let state = thing.start?.(7, STILL, 1);
   let act = '';
+  const walked = !!thing.acts?.some(([id]) => id === 'walk') && !thing.step;
   const one: { -readonly [K in keyof Drawn]: Drawn[K] } = { thing, look, seed, at: STILL, pose: null };
   const place = (t: number): void => {
     const s = stageSenses(t, act, room);
@@ -63,8 +73,12 @@ export function showThing(thing: Thing, look: number, seed = 7): Made {
     update: (t, dt) => {
       if (thing.step) state = thing.step(state, stageSenses(t, act, room), dt);
       place(t);
+      if (walked) tread(t, act === 'walk');
     },
-    forget: () => made.crowd.forget(),
+    forget: () => {
+      if (walked) tread(0, false);
+      made.crowd.forget();
+    },
   };
 }
 
