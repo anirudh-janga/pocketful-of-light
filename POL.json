@@ -1187,6 +1187,62 @@
               "date": "2026-12-30",
               "by": "Anirudh"
             }
+          },
+          {
+            "id": 95044,
+            "wave_id": 1001,
+            "position": 15,
+            "title": "Come back and be there",
+            "goal": "A later visit fetches nothing it already has, and starts without a connection.",
+            "details": "Asked for by Anirudh: load the game from GitHub Pages a little at a time. GitHub Pages lets a browser keep files for ten minutes only. A small worker keeps them on the device, by the names that say what is in them.",
+            "status": "done",
+            "assignee": "thread \"Speed up game loading\"",
+            "blocked_reason": "",
+            "summary": "public/sw.js keeps the scripts and the sounds that were heard. The page is asked for afresh each visit, so a new version shows at once, and the files of the old one are let go.",
+            "started_at": 1798615642458,
+            "completed_at": 1798615642458,
+            "code": "POL-944",
+            "worked_by": [],
+            "tasks": [],
+            "checks": [
+              {
+                "id": 97440,
+                "story_id": 95044,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "A second visit fetches no script, and the game starts with no connection.",
+                "status": "passed",
+                "evidence": "check/load.cjs does both in the built game.",
+                "checked_by": "claude",
+                "checked_at": 1798615642458
+              },
+              {
+                "id": 97441,
+                "story_id": 95044,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "A new version shows at the very next visit.",
+                "status": "passed",
+                "evidence": "Tried with a second version put on a local server: the page was new, only the changed script and the shape maker were fetched, and the old script was let go.",
+                "checked_by": "claude",
+                "checked_at": 1798615642458
+              },
+              {
+                "id": 97442,
+                "story_id": 95044,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "It works from the home screen of an iPhone.",
+                "status": "pending",
+                "evidence": "Needs a real iPhone.",
+                "checked_by": "",
+                "checked_at": null
+              }
+            ],
+            "added": {
+              "date": "2026-12-30",
+              "by": "Anirudh"
+            }
           }
         ],
         "agent_checks": []
