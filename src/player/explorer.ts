@@ -1,10 +1,13 @@
 import * as THREE from 'three';
 import { clamp } from '../lib/numbers.ts';
 import { apply } from '../lib/matrix.ts';
+import type { V3 } from '../lib/matrix.ts';
 import { light } from '../style/index.ts';
 import { COACH, ENGINE, SEAT } from '../things/train.ts';
 import { standing } from '../world/timetable.ts';
 import type { World } from '../world/world.ts';
+import { Reach } from './reach.ts';
+import type { Offer, Sight } from './reach.ts';
 import { EYE, PACE, Paths } from './walk.ts';
 // You, and what your eyes see. Either on foot, or in a seat by a window. From the train
 // you can also look at it from outside. What you want comes in as wishes, not keys.
@@ -18,6 +21,7 @@ const REACH = 3.4; // how near a carriage has to be to step in
 export class Explorer {
   readonly camera = new THREE.PerspectiveCamera(FIELD, 1.6, 0.05, 1600);
   readonly paths: Paths;
+  readonly reach: Reach;
   way: Way = 'eyes';
   zoom = 1;
   private readonly world: World;
@@ -31,6 +35,7 @@ export class Explorer {
   constructor(world: World) {
     this.world = world;
     this.paths = new Paths(world.site).learn(world);
+    this.reach = new Reach(world);
     const { you } = world.state;
     this.y = this.paths.floor(you.x, you.z, 1e3) ?? world.land.at(you.x, you.z);
     this.seen = this.y;
@@ -50,12 +55,28 @@ export class Explorer {
   }
 
   /** What there is to do here, if anything. */
-  offer(): { text: string; act: () => void } | null {
+  offer(): Offer | null {
     const { state, land } = this.world;
     const stands = standing(land.railway, state.time);
-    if (state.you.aboard) return stands ? { text: 'Get off here', act: () => this.leave() } : null;
-    if (!stands || this.coachGap() > REACH) return null;
-    return { text: 'Get on the train', act: () => this.board() };
+    if (state.you.aboard) return stands ? { text: 'Get off here', act: () => this.leave(), at: this.coachMiddle() } : null;
+    if (this.way !== 'eyes') return null;
+    const near = this.reach.offer(this.sight());
+    if (near || !stands || this.coachGap() > REACH) return near;
+    return { text: 'Get on the train', act: () => this.board(), at: this.coachMiddle() };
+  }
+  /** A tap or a click on the picture, from -1 to 1 across and up. */
+  tap(x: number, y: number): void {
+    if (this.world.state.you.aboard || this.way !== 'eyes') return;
+    this.reach.tap(this.sight(x, y));
+  }
+  /** Where you look from, and which way: straight on, or through a spot on the picture. */
+  private sight(x = 0, y = 0): Sight {
+    const { position } = this.camera;
+    const way = new THREE.Vector3(x, y, 0.5).unproject(this.camera).sub(position).normalize();
+    return { from: [position.x, position.y, position.z], way: [way.x, way.y, way.z] };
+  }
+  private coachMiddle(): V3 {
+    return apply(this.middle().elements, [0, 0.8, 0]);
   }
 
   private middle(): THREE.Matrix4 {

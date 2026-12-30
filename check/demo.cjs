@@ -46,6 +46,7 @@ play(4311, '?still', READY, async (p, must) => {
   const taps = () => see(() => globalThis.taps.length);
   await see(() => {
     globalThis.taps = [];
+    globalThis.wired = demo.orders.tap;
     demo.orders.tap = (x, y) => globalThis.taps.push([x, y]);
   });
   const before = await facing();
@@ -166,6 +167,39 @@ play(4311, '?still', READY, async (p, must) => {
     return most;
   });
   must('a small step makes a small change', step < 6, `${step}`);
+
+  // A cow: go up to her, press E, and she shuts her eyes and leans in.
+  const cow = await see(() => {
+    const { world, you } = demo;
+    const at = world.state.you;
+    const her = world.beings.find((b) => b.thing.id === 'cow');
+    [at.x, at.z] = [her.at[12] + 3, her.at[14]];
+    world.step(0.01, [at.x, at.z]);
+    [at.x, at.z] = [her.at[12] + her.at[8] * 1.3, her.at[14] + her.at[10] * 1.3];
+    at.turn = Math.atan2(at.x - her.at[12], at.z - her.at[14]);
+    at.pitch = 0;
+    you.y = you.seen = world.land.at(at.x, at.z);
+    you.aim(1.6);
+    const offer = you.offer();
+    const { x, y } = offer ? you.camera.position.clone().set(...offer.at).project(you.camera) : {};
+    return { text: offer?.text, x: (x + 1) / 2, y: (1 - y) / 2 };
+  });
+  must('a cow beside you can be petted', cow.text === 'Pet the cow', cow.text);
+  await p.keyboard.press('e');
+  must('and she enjoys it', await see(() => {
+    const { world } = demo;
+    const { x, z } = world.state.you;
+    for (let k = 0; k < 5; k++) world.step(0.1, [x, z]);
+    const { state } = world.beings.find((b) => b.thing.id === 'cow');
+    return state.mood === 'pet' && state.joy > 0.6;
+  }));
+  await see(() => {
+    demo.orders.tap = globalThis.wired;
+    demo.world.beings.find((b) => b.thing.id === 'cow').state.mood = 'look';
+  });
+  const wide = p.viewportSize();
+  await p.mouse.click(cow.x * wide.width, cow.y * wide.height);
+  must('a click on her does the same', await see(() => demo.world.beings.find((b) => b.thing.id === 'cow').state.mood === 'pet'));
 
   // The train: it waits, you get on, it goes, and you may not get off until it stops.
   const ride = await see(() => {

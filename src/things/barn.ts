@@ -251,23 +251,30 @@ function weights(s: Shaper): void {
 }
 
 // ---- the cattle inside
-interface Stalled { at: Mat4; seed: number; lying: boolean }
+interface Stalled { at: Mat4; seed: number; lying: boolean
+  /** seconds she will go on enjoying being petted, and how much she does, 0 to 1 */
+  left: number; joy: number }
 
 /** A cow in her stall, for as long as the snow lies. She is the same cow that grazes in summer. */
 export const stalled: Thing<Stalled> = {
   id: 'stalled', name: 'Cow in the barn', group: 'Animals', place: 'Firnmere', looks: cow.looks, variants: 2, size: cow.size,
   room: [[-1, -1, -1], [1, 1, 1]], // the lanterns light her too
   about: (_look, year) => about(year, 3, 3),
-  acts: [['', 'As she likes'], ['graze', 'Eat hay'], ['sit', 'Lie in the straw']],
+  acts: [['', 'As she likes'], ['graze', 'Eat hay'], ['sit', 'Lie in the straw'], ['pet', 'Being petted']],
   recipe: (look, seed, level) => cow.recipe(look, seed, level),
-  start: (seed, at, index) => ({ at, seed, lying: index % 3 === 1 }),
-  step: (s) => s,
+  start: (seed, at, index) => ({ at, seed, lying: index % 3 === 1, left: 0, joy: 0 }),
+  step(s, { act }, dt) {
+    const left = act === 'pet' ? 5 : Math.max(0, s.left - dt);
+    if (!left && s.joy < 0.001) return s;
+    return { ...s, left, joy: s.joy + ((left > 0 ? 1 : 0) - s.joy) * (1 - Math.exp(-2.6 * dt)) };
+  },
+  use: { text: () => 'Pet the cow', act: (s) => ({ ...s, left: 5 }), near: 1.75, middle: [0, 0.4, 0.2], round: 0.36, front: true },
   where: (s) => s.at,
   pose(s, { time, act }): Pose {
     const t = time + s.seed;
-    if (act ? act === 'sit' : s.lying) return cowPose(t * 0.6, { gone: 0, going: 0, down: 0, alert: 0 }, LOW);
+    if (act ? act === 'sit' : s.lying) return cowPose(t * 0.6, { gone: 0, going: 0, down: 0, alert: 0, joy: s.joy }, LOW);
     const eating = act === 'graze' ? 1 : 0.5 + 0.5 * Math.sin(t * 0.21); // down for a mouthful, and up to chew it
-    return cowPose(t, { gone: 0, going: 0, down: Math.min(1, Math.max(0, eating * 1.6 - 0.3)) * 0.78, alert: 0 });
+    return cowPose(t, { gone: 0, going: 0, down: Math.min(1, Math.max(0, eating * 1.6 - 0.3)) * 0.78 * (1 - s.joy), alert: 0, joy: s.joy });
   },
   joins: {
     animals(site) {

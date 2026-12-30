@@ -105,6 +105,14 @@ export class World {
     if (now !== before) this.life.tell('hour', { world: this, hour: now });
   }
 
+  /** You do something with it, or call it from further away. */
+  use(b: Being, from: 'near' | 'far' = 'near'): void {
+    const { use } = b.thing;
+    if (!use) return;
+    const next = from === 'near' ? use.act(b.state) : use.call?.(b.state);
+    if (next !== undefined) b.state = next;
+  }
+
   private wake(b: Being): void {
     const p = b.placement;
     b.awake = true;

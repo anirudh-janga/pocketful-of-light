@@ -1118,10 +1118,10 @@
             "title": "Pet the animals",
             "goal": "Come close, reach out, and it is glad.",
             "details": "Near a cow or a hare, tap it or press E, and it answers gently. No counter and no score.",
-            "status": "todo",
+            "status": "done",
             "assignee": "thread \"Pet animals and use objects\"",
             "blocked_reason": "",
-            "summary": "",
+            "summary": "Tap a cow, press E or press the button beside her: she shuts her eyes, leans in, then comes along for a while. A tap from further off calls her over. The hare follows with POL-920.",
             "started_at": null,
             "completed_at": null,
             "code": "POL-919",
@@ -1134,9 +1134,9 @@
                 "kind": "acceptance",
                 "position": 1,
                 "text": "By touch, mouse and key, an animal in reach can be petted, and the button says so.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
+                "status": "passed",
+                "evidence": "E in check/demo.cjs, the button in the running game, and taps in test/reach.ts. A real click on her is in check/demo.cjs too.",
+                "checked_by": "claude",
                 "checked_at": null
               },
               {
@@ -1145,9 +1145,9 @@
                 "kind": "acceptance",
                 "position": 2,
                 "text": "It answers within half a second, and never startles or jumps from one pose to another.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
+                "status": "passed",
+                "evidence": "test/animals.ts holds her head to an easy speed. She is 0.73 of the way there after half a second, and check/demo.cjs asks for 0.6.",
+                "checked_by": "claude",
                 "checked_at": null
               },
               {
@@ -1156,9 +1156,9 @@
                 "kind": "acceptance",
                 "position": 3,
                 "text": "Nothing is counted, unlocked or asked for.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
+                "status": "passed",
+                "evidence": "Nothing is counted or kept: petting is not in the saved state.",
+                "checked_by": "claude",
                 "checked_at": null
               }
             ],

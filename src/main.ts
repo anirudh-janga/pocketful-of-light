@@ -43,7 +43,7 @@ async function begin(): Promise<void> {
   };
   const orders = {
     look: (dx: number, dy: number) => you.look(dx, dy), zoom: (by: number) => you.zoomBy(by),
-    tap: (_x: number, _y: number) => {}, // things that answer a tap will hear of it here
+    tap: (x: number, y: number) => you.tap(x, y),
     act: () => you.offer()?.act(), way: () => you.nextWay(),
     hour: () => turnTo(state, HOURS.find((h) => h > state.hour + 0.2) ?? HOURS[0]),
     season: () => { state.season = ((state.season + 1) % 4) as Season; },
