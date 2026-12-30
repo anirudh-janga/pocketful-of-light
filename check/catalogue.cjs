@@ -32,6 +32,33 @@ play(4320 + part, 'catalogue.html?still', 'globalThis.catalogue', async (p, must
     return pictures.length > 1 && !pane.hidden && away;
   }));
   await p.setViewportSize({ width: 640, height: 400 }); // large enough to see each thing, and quicker
+  if (part === 1) {
+    const grounds = await p.evaluate(async () => {
+      const { stage, choose, tread, perform } = catalogue;
+      const walkers = [];
+      const off = [];
+      for (const { id } of catalogue.ENTRIES.filter((e) => e.group === 'Animals' && e.stands !== 'sketch')) {
+        choose(id);
+        if (!stage.made.stand) continue;
+        walkers.push(id);
+        for (const ground of ['slope', 'uneven', 'shore']) {
+          tread(ground);
+          perform('walk');
+          for (let k = 0; k < 400; k++) {
+            stage.step(0.1);
+            const { at, height } = stage.made.being();
+            if (Math.abs(at[13] - height(at[12], at[14])) > 0.05 || (ground === 'shore' && at[13] < 0)) off.push(`${id} on ${ground}`);
+          }
+          if (!location.hash.includes(ground)) off.push(`${ground} is not in the address`);
+        }
+        tread('');
+      }
+      choose('duck');
+      return { walkers, off: [...new Set(off)], duck: !!stage.made.stand };
+    });
+    must('what walks can be tried on other ground, and stays on it', grounds.walkers.includes('cow') && !grounds.off.length, JSON.stringify(grounds));
+    must('what swims is not put on a slope', !grounds.duck);
+  }
   const long = [];
   for (const id of ids.filter((_, k) => k % parts === part - 1)) {
     const from = Date.now();
