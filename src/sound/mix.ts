@@ -25,3 +25,9 @@ export function mixOf({ hour, stars, toLake, toStream, high, time, inside, winte
   for (const b of BEDS) m[b] *= wall;
   return m;
 }
+
+/** Which recording to fetch next: the loudest that belongs here and has not been asked for. */
+export function nextBed(mix: Readonly<Record<Bed, number>>, asked: ReadonlySet<Bed>): Bed | null {
+  const wanted = BEDS.filter((b) => mix[b] > 0.003 && !asked.has(b));
+  return wanted.length ? wanted.reduce((a, b) => (mix[b] > mix[a] ? b : a)) : null;
+}

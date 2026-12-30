@@ -1,8 +1,10 @@
-import { BEDS, mixOf } from './mix.ts';
+import { mixOf, nextBed } from './mix.ts';
 import type { Bed, Heard } from './mix.ts';
 // Plays the world outside and nothing else: real birds, water and wind, recorded in
 // national parks (see public/sound/CREDITS.md). No sound here is made by the game.
+// Each is fetched when it is first about to be heard: they are large, and larger still once opened.
 const KEY = 'valley-sound';
+const THRUSH = 10; // seconds before it sings, that it is fetched
 const SEAM = 0.5; // each loop carries this much of itself at both ends, so it joins without a gap
 
 export class Speaker {
@@ -10,7 +12,10 @@ export class Speaker {
   private c: AudioContext | null = null;
   private out: GainNode | null = null;
   private readonly beds = new Map<Bed, GainNode>();
-  private thrush: AudioBuffer | null = null;
+  private readonly asked = new Set<Bed>();
+  /** one at a time, so that opening them never holds up the picture */
+  private fetching = false;
+  private thrush: Promise<AudioBuffer | null> | null = null;
   private due = 14;
 
   constructor() {
@@ -34,7 +39,6 @@ export class Speaker {
     even.ratio.value = 3;
     this.out.connect(even).connect(c.destination);
     this.level();
-    void this.load();
   }
   toggle(): boolean {
     this.on = !this.on;
@@ -49,20 +53,23 @@ export class Speaker {
     if (this.c) this.out!.gain.setTargetAtTime(this.on ? 2.1 : 0, this.c.currentTime, this.on ? 0.8 : 0.15);
   }
 
-  private async load(): Promise<void> {
-    const get = async (name: string): Promise<AudioBuffer | null> => {
-      try {
-        const r = await fetch(`sound/${name}.mp3`);
-        return r.ok ? await this.c!.decodeAudioData(await r.arrayBuffer()) : null;
-      } catch {
-        return null; // a valley with one voice fewer is still a valley
-      }
-    };
-    for (const name of BEDS) {
-      const b = await get(name);
-      if (b) this.beds.set(name, this.loop(b));
+  private async open(name: string): Promise<AudioBuffer | null> {
+    try {
+      const r = await fetch(`sound/${name}.mp3`);
+      return r.ok ? await this.c!.decodeAudioData(await r.arrayBuffer()) : null;
+    } catch {
+      return null; // a valley with one voice fewer is still a valley
     }
-    this.thrush = await get('thrush');
+  }
+  /** Fetches the bed that is most wanted here, and lets it in quietly. */
+  private async fetchNext(mix: Record<Bed, number>): Promise<void> {
+    const name = this.fetching ? null : nextBed(mix, this.asked);
+    if (!name) return;
+    this.asked.add(name);
+    this.fetching = true;
+    const b = await this.open(name);
+    if (b) this.beds.set(name, this.loop(b));
+    this.fetching = false;
   }
   private loop(b: AudioBuffer): GainNode {
     const c = this.c!;
@@ -81,12 +88,17 @@ export class Speaker {
     if (this.c?.state !== 'running' || !this.on) return;
     const mix = mixOf(heard);
     for (const [name, g] of this.beds) g.gain.setTargetAtTime(mix[name], this.c.currentTime, 1.6);
+    void this.fetchNext(mix);
     this.due -= dt; // now and then a thrush sings by itself in the woods
+    if (this.due < THRUSH && heard.stars <= 0.25) this.thrush ??= this.open('thrush');
     if (this.due > 0) return;
     this.due = 38 + Math.random() * 50;
-    if (!this.thrush || heard.stars > 0.25) return;
+    if (heard.stars <= 0.25) void this.thrush?.then((b) => this.sing(b));
+  }
+  private sing(b: AudioBuffer | null): void {
+    if (!b || !this.c) return;
     const [s, g] = [this.c.createBufferSource(), this.c.createGain()];
-    s.buffer = this.thrush;
+    s.buffer = b;
     g.gain.value = 0.35 + Math.random() * 0.25;
     s.connect(g).connect(this.out!);
     s.start();

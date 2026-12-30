@@ -974,6 +974,51 @@
               "date": "2026-12-30",
               "by": "Anirudh"
             }
+          },
+          {
+            "id": 95041,
+            "wave_id": 1001,
+            "position": 12,
+            "title": "Hear only what is near",
+            "goal": "Each recording is fetched when it is first about to be heard.",
+            "details": "Asked for by Anirudh: load things a little at a time. All seven recordings, 2.5 MB, were fetched at the first touch, and stayed open in memory at about 14 MB each.",
+            "status": "done",
+            "assignee": "thread \"Speed up game loading\"",
+            "blocked_reason": "",
+            "summary": "The loudest that belongs to the place and hour is fetched first, one at a time, and fades in. The thrush is fetched ten seconds before it sings.",
+            "started_at": 1798598157718,
+            "completed_at": 1798598157718,
+            "code": "POL-941",
+            "worked_by": [],
+            "tasks": [],
+            "checks": [
+              {
+                "id": 97410,
+                "story_id": 95041,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "At the start only what can be heard there and then is fetched.",
+                "status": "passed",
+                "evidence": "test/world.ts: at midday away from water, the birds, then the wind, then nothing. In the built game the marsh came on reaching the lake, and the frogs when night fell.",
+                "checked_by": "claude",
+                "checked_at": 1798598157718
+              },
+              {
+                "id": 97411,
+                "story_id": 95041,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "No recording starts suddenly.",
+                "status": "pending",
+                "evidence": "Each fades in over about two seconds, as before. Needs a listener on a real device.",
+                "checked_by": "",
+                "checked_at": null
+              }
+            ],
+            "added": {
+              "date": "2026-12-30",
+              "by": "Anirudh"
+            }
           }
         ],
         "agent_checks": []
