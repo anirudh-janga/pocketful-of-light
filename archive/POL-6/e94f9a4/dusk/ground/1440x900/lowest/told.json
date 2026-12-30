@@ -1,0 +1,119 @@
+{
+  "commit": "e94f9a4",
+  "scene": "dusk",
+  "view": "ground",
+  "reach": "A study only: no player can put their eyes 0.1 units above the ground.",
+  "quality": "lowest",
+  "window": [
+    1440,
+    900
+  ],
+  "drawn": [
+    1200,
+    750
+  ],
+  "pixelRatio": 1,
+  "crop": [
+    344,
+    104,
+    512,
+    512
+  ],
+  "inFrame": true,
+  "camera": {
+    "position": [
+      -66.9,
+      1.581713361740112,
+      8
+    ],
+    "quaternion": [
+      0.015427879737631444,
+      -0.7069384559682697,
+      0.015427879737631444,
+      0.7069384559682697
+    ],
+    "fieldDegrees": 52.00000000000001,
+    "aspect": 1.6,
+    "near": 0.05,
+    "far": 1600,
+    "zoom": 1,
+    "unitsAboveGround": 0.10000000000000009
+  },
+  "state": {
+    "time": 225.5,
+    "hour": 20.2,
+    "day": 0,
+    "season": 1,
+    "flowing": false,
+    "you": {
+      "x": -70,
+      "z": 8,
+      "turn": -1.5707963267948966,
+      "pitch": -0.032433802421866095,
+      "aboard": false
+    }
+  },
+  "year": {
+    "season": 1,
+    "ice": 0
+  },
+  "settings": {
+    "step": 4,
+    "sharp": 0.6,
+    "grass": 0.35,
+    "density": 0.35,
+    "mirror": 260,
+    "shade": true
+  },
+  "cost": {
+    "blades": 207030,
+    "thingTriangles": 973702,
+    "triangles": 5408336,
+    "calls": 719,
+    "geometries": 362,
+    "textures": 15
+  },
+  "pending": {
+    "orders": 0,
+    "arrivals": 0,
+    "rounds": 3
+  },
+  "frameMs": [
+    6383.5,
+    2951.5,
+    2935.9,
+    2975.7,
+    3103.9
+  ],
+  "frameMsMiddle": 2975.7,
+  "frameMsWorst": 6383.5,
+  "export": {
+    "size": [
+      2560,
+      1600
+    ],
+    "from": "the game's own shutter, at this quality setting"
+  },
+  "sha256": {
+    "frame.png": "8e3a03d65713caa56054ac9d88014aac14427681e5634aee43728e11b2e4ad42",
+    "crop.png": "b8c02e81473fce8d39be6d511228188f9e93f2d1deacb71b6e369a692bf9939a",
+    "export.jpg": "60733f4924bab356076f041263eefe6b9b27683b33fdebaee2055da11c4357eb"
+  },
+  "device": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.7390.37 Safari/537.36",
+    "threads": 18,
+    "flags": [
+      "--disable-gpu-watchdog",
+      "--single-process",
+      "--no-zygote"
+    ],
+    "browser": "141.0.7390.37",
+    "platform": "darwin arm64",
+    "node": "v26.15.1",
+    "processor": "Apple M5 Max",
+    "processors": 18,
+    "memoryBytes": 38654705664
+  },
+  "errors": []
+}

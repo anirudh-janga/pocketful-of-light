@@ -1,0 +1,119 @@
+{
+  "commit": "e94f9a4",
+  "scene": "daylight",
+  "view": "train",
+  "reach": "From the seat by the window, as the train runs past.",
+  "quality": "lowest",
+  "window": [
+    1920,
+    1080
+  ],
+  "drawn": [
+    1265,
+    712
+  ],
+  "pixelRatio": 1,
+  "crop": [
+    512,
+    102,
+    512,
+    512
+  ],
+  "inFrame": true,
+  "camera": {
+    "position": [
+      -88.4443678090169,
+      4.484664002617691,
+      5.152790708297026
+    ],
+    "quaternion": [
+      -0.03570134775786469,
+      -0.6850400303740475,
+      -0.04952000829789502,
+      0.7259430689328005
+    ],
+    "fieldDegrees": 52.00000000000001,
+    "aspect": 1.776685393258427,
+    "near": 0.05,
+    "far": 1600,
+    "zoom": 1,
+    "unitsAboveGround": 1.1032938815448103
+  },
+  "state": {
+    "time": 225.5,
+    "hour": 13,
+    "day": 0,
+    "season": 1,
+    "flowing": false,
+    "you": {
+      "x": -70,
+      "z": 25,
+      "turn": -1.5708,
+      "pitch": -0.12,
+      "aboard": true
+    }
+  },
+  "year": {
+    "season": 1,
+    "ice": 0
+  },
+  "settings": {
+    "step": 4,
+    "sharp": 0.6,
+    "grass": 0.35,
+    "density": 0.35,
+    "mirror": 260,
+    "shade": true
+  },
+  "cost": {
+    "blades": 227134,
+    "thingTriangles": 858272,
+    "triangles": 5193978,
+    "calls": 878,
+    "geometries": 402,
+    "textures": 15
+  },
+  "pending": {
+    "orders": 0,
+    "arrivals": 0,
+    "rounds": 3
+  },
+  "frameMs": [
+    6502.3,
+    3013,
+    3022.2,
+    3031.5,
+    3011.2
+  ],
+  "frameMsMiddle": 3022.2,
+  "frameMsWorst": 6502.3,
+  "export": {
+    "size": [
+      2560,
+      1440
+    ],
+    "from": "the game's own shutter, at this quality setting"
+  },
+  "sha256": {
+    "frame.png": "5edd2f7719f5b419995a13476b7888e2458b3b09d4bf1e32639dbf8aac03d08a",
+    "crop.png": "b66f2018ffdad1b00c6cb9a27632fb8aba3b01065211313b483d2d84522275cd",
+    "export.jpg": "75bad3b2dadb77851d6d1bc4406699a874cac2bdf6d4956412f19cc5d672efbc"
+  },
+  "device": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.7390.37 Safari/537.36",
+    "threads": 18,
+    "flags": [
+      "--disable-gpu-watchdog",
+      "--single-process",
+      "--no-zygote"
+    ],
+    "browser": "141.0.7390.37",
+    "platform": "darwin arm64",
+    "node": "v26.15.1",
+    "processor": "Apple M5 Max",
+    "processors": 18,
+    "memoryBytes": 38654705664
+  },
+  "errors": []
+}

@@ -1,0 +1,119 @@
+{
+  "commit": "e94f9a4",
+  "scene": "backlight",
+  "view": "train",
+  "reach": "From the seat by the window, as the train runs past.",
+  "quality": "highest",
+  "window": [
+    1920,
+    1080
+  ],
+  "drawn": [
+    1920,
+    1080
+  ],
+  "pixelRatio": 1,
+  "crop": [
+    910,
+    287,
+    512,
+    512
+  ],
+  "inFrame": true,
+  "camera": {
+    "position": [
+      -88.4443678090169,
+      4.484664002617691,
+      5.152790708297026
+    ],
+    "quaternion": [
+      -0.03570134775786469,
+      -0.6850400303740475,
+      -0.04952000829789502,
+      0.7259430689328005
+    ],
+    "fieldDegrees": 52.00000000000001,
+    "aspect": 1.7777777777777777,
+    "near": 0.05,
+    "far": 1600,
+    "zoom": 1,
+    "unitsAboveGround": 1.1032938815448103
+  },
+  "state": {
+    "time": 225.5,
+    "hour": 6.6,
+    "day": 0,
+    "season": 1,
+    "flowing": false,
+    "you": {
+      "x": -70,
+      "z": 25,
+      "turn": -1.5708,
+      "pitch": -0.12,
+      "aboard": true
+    }
+  },
+  "year": {
+    "season": 1,
+    "ice": 0
+  },
+  "settings": {
+    "step": 0,
+    "sharp": 1.7,
+    "grass": 1,
+    "density": 1,
+    "mirror": 900,
+    "shade": true
+  },
+  "cost": {
+    "blades": 648659,
+    "thingTriangles": 1953502,
+    "triangles": 10962629,
+    "calls": 889,
+    "geometries": 406,
+    "textures": 15
+  },
+  "pending": {
+    "orders": 0,
+    "arrivals": 0,
+    "rounds": 3
+  },
+  "frameMs": [
+    15929.5,
+    7701.3,
+    7718.1,
+    7668.1,
+    7640.7
+  ],
+  "frameMsMiddle": 7701.3,
+  "frameMsWorst": 15929.5,
+  "export": {
+    "size": [
+      2560,
+      1440
+    ],
+    "from": "the game's own shutter, at this quality setting"
+  },
+  "sha256": {
+    "frame.png": "27911e574e324c1cb9c644dcdaf28a3a205d4d021dce5d69dc9d9f2b79070a5a",
+    "crop.png": "fe5fac73b23e9b58858a7dae93330140c56d20d183d84bfeeb11b304a1123823",
+    "export.jpg": "e822183890f4554bd4bf4dd63edde37512fff9fd3d94f957edaa4c90b84b3bd1"
+  },
+  "device": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.7390.37 Safari/537.36",
+    "threads": 18,
+    "flags": [
+      "--disable-gpu-watchdog",
+      "--single-process",
+      "--no-zygote"
+    ],
+    "browser": "141.0.7390.37",
+    "platform": "darwin arm64",
+    "node": "v26.15.1",
+    "processor": "Apple M5 Max",
+    "processors": 18,
+    "memoryBytes": 38654705664
+  },
+  "errors": []
+}

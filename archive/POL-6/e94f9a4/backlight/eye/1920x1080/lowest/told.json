@@ -1,0 +1,119 @@
+{
+  "commit": "e94f9a4",
+  "scene": "backlight",
+  "view": "eye",
+  "reach": "On foot, with eyes 0.55 units above the ground.",
+  "quality": "lowest",
+  "window": [
+    1920,
+    1080
+  ],
+  "drawn": [
+    1265,
+    712
+  ],
+  "pixelRatio": 1,
+  "crop": [
+    377,
+    57,
+    512,
+    512
+  ],
+  "inFrame": true,
+  "camera": {
+    "position": [
+      -67.6,
+      1.9624395370483412,
+      8
+    ],
+    "quaternion": [
+      -0.09123327928503376,
+      -0.7011964694369894,
+      -0.09123327928503375,
+      0.7011964694369895
+    ],
+    "fieldDegrees": 52.00000000000001,
+    "aspect": 1.776685393258427,
+    "near": 0.05,
+    "far": 1600,
+    "zoom": 1,
+    "unitsAboveGround": 0.55
+  },
+  "state": {
+    "time": 225.5,
+    "hour": 6.6,
+    "day": 0,
+    "season": 1,
+    "flowing": false,
+    "you": {
+      "x": -67.6,
+      "z": 8,
+      "turn": -1.5707963267948966,
+      "pitch": -0.2587680503571021,
+      "aboard": false
+    }
+  },
+  "year": {
+    "season": 1,
+    "ice": 0
+  },
+  "settings": {
+    "step": 4,
+    "sharp": 0.6,
+    "grass": 0.35,
+    "density": 0.35,
+    "mirror": 260,
+    "shade": true
+  },
+  "cost": {
+    "blades": 204850,
+    "thingTriangles": 954646,
+    "triangles": 5285052,
+    "calls": 714,
+    "geometries": 377,
+    "textures": 15
+  },
+  "pending": {
+    "orders": 0,
+    "arrivals": 0,
+    "rounds": 3
+  },
+  "frameMs": [
+    6434.6,
+    2945.7,
+    2935.2,
+    2898.5,
+    2984.2
+  ],
+  "frameMsMiddle": 2945.7,
+  "frameMsWorst": 6434.6,
+  "export": {
+    "size": [
+      2560,
+      1440
+    ],
+    "from": "the game's own shutter, at this quality setting"
+  },
+  "sha256": {
+    "frame.png": "f47f68e7dd62a12a6f7cb055ffd383341b56939484548e28ff52899e143327f6",
+    "crop.png": "d83c3f9658bf8a5a6ce7d6eabbcd3780bd557e150ab14720b7b432913d760d01",
+    "export.jpg": "461d19849a7503fb17e046e081f340157bde9fbf6350df8ad2d9d53d8a0e3f71"
+  },
+  "device": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.7390.37 Safari/537.36",
+    "threads": 18,
+    "flags": [
+      "--disable-gpu-watchdog",
+      "--single-process",
+      "--no-zygote"
+    ],
+    "browser": "141.0.7390.37",
+    "platform": "darwin arm64",
+    "node": "v26.15.1",
+    "processor": "Apple M5 Max",
+    "processors": 18,
+    "memoryBytes": 38654705664
+  },
+  "errors": []
+}

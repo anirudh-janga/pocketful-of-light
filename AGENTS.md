@@ -212,6 +212,7 @@ src/main.ts     puts them together
 legacy/         sketches: simpler drawings in JavaScript, for the catalogue only, until each is drawn in detail
 maps/           the seven places of the first game, kept as numbers. Nothing reads them yet
 references/     photographs to draw from. Shown in the catalogue, never in the game
+archive/        pictures of older versions, to compare with. Never changed, never in the game
 test/           checks that need no browser; standards.ts holds real sizes, with their sources
 check/          checks in a real browser, and the kept pictures of the art style
 style.html      the art style on one small scene; catalogue.html is the catalogue, index.html the game

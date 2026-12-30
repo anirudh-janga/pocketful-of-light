@@ -1,0 +1,119 @@
+{
+  "commit": "e94f9a4",
+  "scene": "winter",
+  "view": "ground",
+  "reach": "A study only: no player can put their eyes 0.1 units above the ground.",
+  "quality": "lowest",
+  "window": [
+    1440,
+    900
+  ],
+  "drawn": [
+    1200,
+    750
+  ],
+  "pixelRatio": 1,
+  "crop": [
+    344,
+    104,
+    512,
+    512
+  ],
+  "inFrame": true,
+  "camera": {
+    "position": [
+      -66.9,
+      1.581713361740112,
+      8
+    ],
+    "quaternion": [
+      0.015427879737631444,
+      -0.7069384559682697,
+      0.015427879737631444,
+      0.7069384559682697
+    ],
+    "fieldDegrees": 52.00000000000001,
+    "aspect": 1.6,
+    "near": 0.05,
+    "far": 1600,
+    "zoom": 1,
+    "unitsAboveGround": 0.10000000000000009
+  },
+  "state": {
+    "time": 225.5,
+    "hour": 12,
+    "day": 0,
+    "season": 3,
+    "flowing": false,
+    "you": {
+      "x": -70,
+      "z": 8,
+      "turn": -1.5707963267948966,
+      "pitch": -0.032433802421866095,
+      "aboard": false
+    }
+  },
+  "year": {
+    "season": 3,
+    "ice": 1
+  },
+  "settings": {
+    "step": 4,
+    "sharp": 0.6,
+    "grass": 0.35,
+    "density": 0.35,
+    "mirror": 260,
+    "shade": true
+  },
+  "cost": {
+    "blades": 0,
+    "thingTriangles": 998478,
+    "triangles": 4244866,
+    "calls": 836,
+    "geometries": 493,
+    "textures": 15
+  },
+  "pending": {
+    "orders": 0,
+    "arrivals": 0,
+    "rounds": 3
+  },
+  "frameMs": [
+    2099.4,
+    813.9,
+    807.9,
+    805,
+    820.3
+  ],
+  "frameMsMiddle": 813.9,
+  "frameMsWorst": 2099.4,
+  "export": {
+    "size": [
+      2560,
+      1600
+    ],
+    "from": "the game's own shutter, at this quality setting"
+  },
+  "sha256": {
+    "frame.png": "25ada62de50aa1622acf047bd3df99e4332f19cb0d156266d0fcf99a7a6001f7",
+    "crop.png": "d9d4fb46536883dddedfe63cc0f39c870067f52202bc0057e7f43d051d4462ea",
+    "export.jpg": "14321ca8e3b475db47bb6b764a5bdb8c493c7002b747d2fae05ed26e8521a8a4"
+  },
+  "device": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.7390.37 Safari/537.36",
+    "threads": 18,
+    "flags": [
+      "--disable-gpu-watchdog",
+      "--single-process",
+      "--no-zygote"
+    ],
+    "browser": "141.0.7390.37",
+    "platform": "darwin arm64",
+    "node": "v26.15.1",
+    "processor": "Apple M5 Max",
+    "processors": 18,
+    "memoryBytes": 38654705664
+  },
+  "errors": []
+}
