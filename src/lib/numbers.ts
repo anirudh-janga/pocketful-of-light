@@ -16,14 +16,31 @@ export function hash(x: number, y: number): number {
   return s - Math.floor(s);
 }
 
+// Neighbouring spots ask for the same corners over and over, so the last answers are kept.
+const KEPT = 1 << 14;
+const keptX = new Float64Array(KEPT).fill(NaN); // no corner is NaN, so nothing is found until it is put there
+const keptY = new Float64Array(KEPT);
+const kept = new Float64Array(KEPT);
+function corner(i: number, j: number): number {
+  const at = (Math.imul(i, 73856093) ^ Math.imul(j, 19349663)) & (KEPT - 1);
+  if (keptX[at] !== i || keptY[at] !== j) {
+    keptX[at] = i;
+    keptY[at] = j;
+    kept[at] = hash(i, j);
+  }
+  return kept[at];
+}
+
 /** Smooth random hills, 0 to 1, about one to a unit. */
 export function noise(x: number, y: number): number {
   const i = Math.floor(x);
   const j = Math.floor(y);
-  const u = smooth(0, 1, x - i);
-  const v = smooth(0, 1, y - j);
-  const near = mix(hash(i, j), hash(i + 1, j), u);
-  const far = mix(hash(i, j + 1), hash(i + 1, j + 1), u);
+  const s = x - i;
+  const t = y - j;
+  const u = s * s * (3 - 2 * s);
+  const v = t * t * (3 - 2 * t);
+  const near = mix(corner(i, j), corner(i + 1, j), u);
+  const far = mix(corner(i, j + 1), corner(i + 1, j + 1), u);
   return mix(near, far, v);
 }
 

@@ -73,9 +73,13 @@ export class Land {
   near(x: number, z: number, reach: number, f: (k: number, gap: number) => void): void {
     const cell = (v: number, up: boolean): number =>
       clamp((up ? Math.floor : Math.ceil)((v - this.start) / CELL), 0, this.count - 1);
-    for (let j = cell(z - reach, false); j <= cell(z + reach, true); j++) {
-      for (let i = cell(x - reach, false); i <= cell(x + reach, true); i++) {
-        const gap = Math.hypot(this.start + i * CELL - x, this.start + j * CELL - z);
+    const [first, last] = [cell(x - reach, false), cell(x + reach, true)];
+    const bottom = cell(z + reach, true);
+    for (let j = cell(z - reach, false); j <= bottom; j++) {
+      const dz = this.start + j * CELL - z;
+      for (let i = first; i <= last; i++) {
+        const dx = this.start + i * CELL - x;
+        const gap = Math.sqrt(dx * dx + dz * dz); // many times quicker than hypot, and this runs millions of times
         if (gap <= reach) f(j * this.count + i, gap);
       }
     }
