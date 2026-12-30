@@ -263,8 +263,8 @@ style.html      the art style on one small scene; catalogue.html is the catalogu
 `catalogue.html` shows whatever can be seen, alone. It is for us: players are not shown a way to it, and the link is in the README.
 
 - The address names what you see, such as `#cow/0/night/winter/graze`. The key D holds the detail at a level.
-- What walks can be tried on a slope, on uneven ground and by a shore, with the key G or in the address: `#fox/0/slope/walk`. Do that
-  before it goes into the world. The ground is in `src/catalogue/ground.ts`.
+- What walks can be tried on a slope, on uneven ground and by a shore, with the key G or in the address: `#fox/0/slope/walk`.
+  `npm run watch` measures it there. Do both before it goes into the world. The ground is in `src/catalogue/ground.ts`.
 - Photographs of the real thing stand beside ours, to find what is missing: name them in `src/catalogue/likeness.ts`. The key C puts them away, and the search finds every thing that has some under `photo`.
 - Things appear by themselves. Land, sky and effects get an entry in `lands.ts`, `skies.ts` or `workings.ts` in `src/catalogue/`. A new effect, blend or trick needs one too.
 - **See something odd? Write it in `src/catalogue/oddities.ts` first:** what is seen, why, what stops it, where. Give it an entry in `workings.ts` that shows it, then mend it.
@@ -303,6 +303,7 @@ style.html      the art style on one small scene; catalogue.html is the catalogu
 | `npm run build` | Builds the site into `dist/` | seconds |
 | `npm run check` | Plays the built game in a browser, opens the whole catalogue, and compares the art style with its kept pictures. Add `-- demo`, `-- catalogue` or `-- style` for one part | about 90 seconds |
 | `npm run dev` | Serves the game while you work | |
+| `npm run watch -- fox` | After a build: follows one thing in the catalogue over flat, sloping and uneven ground and a shore, saves strips of pictures in `visual-review/watch-fox/`, and measures feet that slide, float or sink, and sudden moves. `-- fox sit 12` asks for another act and time. `--world` does it in the open world, `--prove` shows that each fault is found | 10 seconds |
 | `npm run inventory` | Writes the list of the catalogue again, and says what is still to be filled in | seconds |
 | `npm run archive -- COMMIT FOLDER` | Takes fixed pictures of the meadow in another version, with what each one costs. Tried on `e94f9a4` and `2eefc4f`; others may need a change to `check/archive/shoot.cjs`. Needs Podman. The places are in `check/archive/route.json` | over an hour |
 

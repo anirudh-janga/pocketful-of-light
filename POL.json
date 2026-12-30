@@ -370,12 +370,12 @@
             "title": "Watch things live in the world",
             "goal": "See an odd thing before Anirudh does.",
             "details": "A tool that lets one thing into the built game, follows it for a while from fixed places and saves a strip of pictures with what was measured: height off the ground, sliding feet, passing through others, sudden changes. Every object story uses it. Faults of an object are recorded when its turn comes, not all at the start.",
-            "status": "todo",
+            "status": "done",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "",
-            "started_at": null,
-            "completed_at": null,
+            "summary": "npm run watch. It follows a thing in the catalogue, or in the world with --world, and says what slides, floats, sinks or jumps.",
+            "started_at": 1798598167510,
+            "completed_at": 1798598167510,
             "code": "POL-903",
             "worked_by": [],
             "tasks": [],
@@ -386,10 +386,10 @@
                 "kind": "acceptance",
                 "position": 1,
                 "text": "One command gives a strip of pictures and a short list of what was measured for one thing.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "npm run watch -- fox: a line of measures and a strip of eight pictures for each ground, in visual-review/watch-fox/.",
+                "checked_by": "claude",
+                "checked_at": 1798598167510
               },
               {
                 "id": 93939,
@@ -397,10 +397,10 @@
                 "kind": "acceptance",
                 "position": 2,
                 "text": "A thing made to float, slide or jump on purpose is reported. A good one is not.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "npm run watch -- --prove: a still post is not reported; made to float or sink by 9 cm, to slide 15 cm a second or to jump 60 cm, each is found.",
+                "checked_by": "claude",
+                "checked_at": 1798598167510
               },
               {
                 "id": 93940,
@@ -408,10 +408,10 @@
                 "kind": "acceptance",
                 "position": 3,
                 "text": "It runs in about a minute.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "8 to 10 seconds in the catalogue on a cloud machine with 4 cores.",
+                "checked_by": "claude",
+                "checked_at": 1798598167510
               }
             ],
             "absorbs": [
@@ -426,12 +426,12 @@
             "title": "A place to try things out",
             "goal": "Everything is tuned in the catalogue before the world sees it.",
             "details": "Asked for by Anirudh: tune objects, animals and physics by simulating them in the catalogue, perfect them, then bring them into the world. Today a thing in the catalogue acts on a flat, still floor. Give it a slope, a side slope, uneven ground, a shore and a gust of wind, and someone who comes near. The same measures are taken there as in the world: feet that slide, float or sink, and sudden moves.",
-            "status": "in_progress",
+            "status": "done",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "The catalogue has a slope, uneven ground and a shore. Next: npm run watch, which measures there.",
+            "summary": "The catalogue has a slope, uneven ground and a shore, and npm run watch measures there. The first look found real faults, see POL-934.",
             "started_at": 1798597805904,
-            "completed_at": null,
+            "completed_at": 1798598167510,
             "code": "POL-931",
             "worked_by": [],
             "tasks": [],
@@ -464,10 +464,10 @@
                 "kind": "acceptance",
                 "position": 3,
                 "text": "npm run watch tries a thing in the catalogue first, and in the world when asked. A thing made to float, slide or jump on purpose is found in both.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "npm run watch goes to the catalogue first, and to the world with --world. The faults are made in one place that both use, and are tried in the catalogue.",
+                "checked_by": "claude",
+                "checked_at": 1798598167510
               },
               {
                 "id": 95143,
@@ -475,10 +475,10 @@
                 "kind": "acceptance",
                 "position": 4,
                 "text": "Flat ground looks as it did before.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "Pull request 115: the cow and the fox on the flat floor look as before. The flat floor is still the old one.",
+                "checked_by": "claude",
+                "checked_at": 1798598167510
               }
             ],
             "added": {
@@ -487,9 +487,76 @@
             }
           },
           {
-            "id": 94100,
+            "id": 94102,
             "wave_id": 1001,
             "position": 6,
+            "title": "Feet that stay where they are put",
+            "goal": "Every animal walks on the ground, not through it.",
+            "details": "Found by npm run watch on 30 December 2026. Legs are worked out from the body, which tilts with the slope and turns, so feet are dragged along and pushed into the ground. The cow, which is in the world, sinks up to 13 cm and drags a foot on slopes; the fox up to 3 cm; the hare up to 5 cm. An ability in src/abilities/ that keeps each foot where it was set down in the world until it is lifted, at the height of the ground there, for the cow, fox and hare. The look of the animals belongs to the thread \"Pet animals and use objects\".",
+            "status": "todo",
+            "assignee": "",
+            "blocked_reason": "",
+            "summary": "",
+            "started_at": null,
+            "completed_at": null,
+            "code": "POL-934",
+            "worked_by": [],
+            "tasks": [],
+            "added": {
+              "date": "2026-12-30",
+              "by": "claude"
+            },
+            "checks": [
+              {
+                "id": 96420,
+                "story_id": 94102,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "npm run watch finds nothing wrong with the cow, the fox and the hare on any of its four grounds.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              },
+              {
+                "id": 96421,
+                "story_id": 94102,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "In a turn on the spot the feet step round, and none is dragged.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              },
+              {
+                "id": 96422,
+                "story_id": 94102,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "When an animal stops, no foot is left in the air.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              },
+              {
+                "id": 96423,
+                "story_id": 94102,
+                "kind": "acceptance",
+                "position": 4,
+                "text": "It costs no more than 0.02 ms for each animal awake, measured in Node.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              }
+            ]
+          },
+          {
+            "id": 94100,
+            "wave_id": 1001,
+            "position": 7,
             "title": "Blender as our workshop",
             "goal": "Soft, round shapes that are hard to write by hand.",
             "details": "Anirudh: use Blender where it makes sense. Blender runs as a Python package (bpy) and only makes shapes. A small script for each thing is kept in blender/, and writes a small file of points, colours and our own surface names, in the four levels. A normal recipe reads it, so our pencil lines, light, snow, wind and shared drawing all still work. A .glb with materials of its own, as on the branch claude/blender-engine-test, would lose those. Python is allowed in blender/ only.",
@@ -567,7 +634,7 @@
           {
             "id": 94101,
             "wave_id": 1001,
-            "position": 7,
+            "position": 8,
             "title": "Code that is easy to change",
             "goal": "Every pull request makes the next one easier.",
             "details": "Anirudh: organize the code, keep an eye on quality, make development smoother and faster with every iteration. Look for files with more than one reason to change, things named in the engine, and slow or hand-made steps. Small pull requests that change nothing else. Known now: src/player/explorer.ts knows one train by name; src/core/shape.ts, src/things/train.ts and src/things/barn.ts are long.",
@@ -634,7 +701,7 @@
           {
             "id": 90002,
             "wave_id": 1001,
-            "position": 8,
+            "position": 9,
             "title": "Give every machine a budget, and hold to it",
             "goal": "No reload, no heat, no stutter.",
             "details": "Measured in a test browser at 8c8b1e1: about 300 MB of graphics memory on an iPhone and iPad, and 3 to 7 million triangles a frame. On a Mac about 515 MB, and 5 to 10 million. Bring phones and tablets well under that. Do not aim for native 4K.",
@@ -697,7 +764,7 @@
           {
             "id": 199,
             "wave_id": 1001,
-            "position": 9,
+            "position": 10,
             "title": "Bound shape memory and prevent stale results",
             "goal": "A forced 4-before-2 completion cannot downgrade the shape. Failed orders retry or resolve explicitly without hanging settled().",
             "details": "Land the shared memory ledger, generation tokens and visible resource lifetime before POL-23. Test with a synthetic intake client here. POL-23 integrates the live upload scheduler.\n\nENGINE 4, src/detail/store.ts and draw/crowd.ts. Current workers can finish the same key out of order. Read the corresponding source stories and preserve their full criteria. The renderer can afford close work without degrading the live view.\n\nUse POS ENGINE §4 (983) and POL-793. Agree a byte ledger and pin lifetime with POL-23 before either changes intake. First test request ordering, then disposal, then stress the combined path. Keep active scene resources available during movement.",
@@ -804,7 +871,7 @@
           {
             "id": 200,
             "wave_id": 1001,
-            "position": 10,
+            "position": 11,
             "title": "Schedule large uploads by measured time",
             "goal": "Per-frame upload work stays within about 2 ms on the named target machine during a cold sprint and sudden zoom. Report p95, maximum and exceptions.",
             "details": "Agree on the contract early and merge after POL-22. Rerun the POL-22 memory and lifetime tests with the real upload queue.\n\nENGINE 4. Replace the fixed three-shape intake in draw/crowd.ts. Read the corresponding source stories and preserve their full criteria. The renderer can afford close work without degrading the live view.\n\nUse POS ENGINE §4 (983), the POL-793 recorder and POL-22’s lifetime contract. Separate queue selection from measured intake. Preserve visible detail during uploads.",
@@ -922,7 +989,7 @@
           {
             "id": 95040,
             "wave_id": 1001,
-            "position": 11,
+            "position": 12,
             "title": "Arrive sooner",
             "goal": "The curtain goes up in about half the time, and the valley is the same to the last dot.",
             "details": "Asked for by Anirudh: a smaller, quicker game from GitHub Pages. The download is small; the wait was arithmetic. Half of it was one function, asked for the same corners over and over, and the shape makers were only fetched once the land was done.",
@@ -966,6 +1033,51 @@
                 "text": "The first picture comes quickly on a real iPhone.",
                 "status": "pending",
                 "evidence": "Needs a real iPhone. Only slowed-down cloud machines were timed.",
+                "checked_by": "",
+                "checked_at": null
+              }
+            ],
+            "added": {
+              "date": "2026-12-30",
+              "by": "Anirudh"
+            }
+          },
+          {
+            "id": 95041,
+            "wave_id": 1001,
+            "position": 12,
+            "title": "Hear only what is near",
+            "goal": "Each recording is fetched when it is first about to be heard.",
+            "details": "Asked for by Anirudh: load things a little at a time. All seven recordings, 2.5 MB, were fetched at the first touch, and stayed open in memory at about 14 MB each.",
+            "status": "done",
+            "assignee": "thread \"Speed up game loading\"",
+            "blocked_reason": "",
+            "summary": "The loudest that belongs to the place and hour is fetched first, one at a time, and fades in. The thrush is fetched ten seconds before it sings.",
+            "started_at": 1798598157718,
+            "completed_at": 1798598157718,
+            "code": "POL-941",
+            "worked_by": [],
+            "tasks": [],
+            "checks": [
+              {
+                "id": 97410,
+                "story_id": 95041,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "At the start only what can be heard there and then is fetched.",
+                "status": "passed",
+                "evidence": "test/world.ts: at midday away from water, the birds, then the wind, then nothing. In the built game the marsh came on reaching the lake, and the frogs when night fell.",
+                "checked_by": "claude",
+                "checked_at": 1798598157718
+              },
+              {
+                "id": 97411,
+                "story_id": 95041,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "No recording starts suddenly.",
+                "status": "pending",
+                "evidence": "Each fades in over about two seconds, as before. Needs a listener on a real device.",
                 "checked_by": "",
                 "checked_at": null
               }
