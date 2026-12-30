@@ -1462,7 +1462,7 @@
             "status": "in_progress",
             "assignee": "thread \"Bring in Sunday Garden flowers\"",
             "blocked_reason": "",
-            "summary": "Foxglove, lupin, cornflower, cowslip and red clover are in the catalogue. Next: the world, then gentian, edelweiss, crocus and forget-me-not.",
+            "summary": "Foxglove, lupin, cornflower, cowslip and red clover grow in the valley. Next: gentian, edelweiss, crocus and forget-me-not.",
             "started_at": 1798597349335,
             "completed_at": null,
             "code": "POL-930",
@@ -1476,7 +1476,7 @@
                 "position": 1,
                 "text": "Each flower brought over is in the catalogue, in all four seasons.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "The first five are there. Four more to come.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -1487,7 +1487,7 @@
                 "position": 2,
                 "text": "They are let into the world where they would really grow, or in gardens.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "The first five are let in: foxgloves by the wood and on banks, lupins by streams and the railway, cornflowers by lanes and homes, cowslips in open meadow in spring, clover in the grass. Four more to come.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -1498,7 +1498,7 @@
                 "position": 3,
                 "text": "The frame time stays in budget.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "Before and after at three places, same view: 0.6 to 1.4% more triangles and 4 or 5 more draws at the lightest quality, 1.8% and 5 at the quality a Mac begins with. Memory and a real device are still to be measured (POL-785).",
                 "checked_by": "",
                 "checked_at": null
               }
@@ -20997,7 +20997,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "Drawn in the catalogue from the Sunday Garden study. Not yet in the world.",
+            "summary": "Drawn from the Sunday Garden study and growing in the valley. Still open: more photographs and film, its workings with a source, and a real device.",
             "started_at": 1798597349335,
             "completed_at": null,
             "code": "POL-73",
@@ -21110,7 +21110,7 @@
                 "position": 5,
                 "text": "It is let into the world and watched there: on a slope, in wind, by day and night, in every season it is out, and as the player walks up to it. Nothing floats, slides, sinks, passes through or changes suddenly.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "Seen in its place in the world in the season it is out, among the grass, by day; npm test holds it clear of water, lanes, rails and homes. Watched walking up to a drift of lupins, and by night. Still to watch: every season and hour for each kind.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -21121,7 +21121,7 @@
                 "position": 6,
                 "text": "The frame check before and after shows no longer frames and no more memory than the budget allows.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "Before and after at three places, same view: 0.6 to 1.4% more triangles and 4 or 5 more draws at the lightest quality, 1.8% and 5 at the quality a Mac begins with. Memory and a real device are still to be measured (POL-785).",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -21131,10 +21131,10 @@
                 "kind": "acceptance",
                 "position": 7,
                 "text": "If the real thing can be heard from there, a natural recording is heard from where it stands, softer with distance. If not, the story says it is silent.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "It is silent.",
+                "checked_by": "claude",
+                "checked_at": 1798614828400
               }
             ],
             "absorbs": [
@@ -21151,7 +21151,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "Drawn in the catalogue from the Sunday Garden study. Not yet in the world.",
+            "summary": "Drawn from the Sunday Garden study and growing in the valley. Still open: more photographs and film, its workings with a source, and a real device.",
             "started_at": 1798597349335,
             "completed_at": null,
             "code": "POL-74",
@@ -21264,7 +21264,7 @@
                 "position": 5,
                 "text": "It is let into the world and watched there: on a slope, in wind, by day and night, in every season it is out, and as the player walks up to it. Nothing floats, slides, sinks, passes through or changes suddenly.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "Seen in its place in the world in the season it is out, among the grass, by day; npm test holds it clear of water, lanes, rails and homes. Watched walking up to a drift of lupins, and by night. Still to watch: every season and hour for each kind.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -21275,7 +21275,7 @@
                 "position": 6,
                 "text": "The frame check before and after shows no longer frames and no more memory than the budget allows.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "Before and after at three places, same view: 0.6 to 1.4% more triangles and 4 or 5 more draws at the lightest quality, 1.8% and 5 at the quality a Mac begins with. Memory and a real device are still to be measured (POL-785).",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -21285,10 +21285,10 @@
                 "kind": "acceptance",
                 "position": 7,
                 "text": "If the real thing can be heard from there, a natural recording is heard from where it stands, softer with distance. If not, the story says it is silent.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "It is silent.",
+                "checked_by": "claude",
+                "checked_at": 1798614828400
               }
             ],
             "absorbs": [
@@ -21305,7 +21305,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "Drawn in the catalogue from the Sunday Garden study. Not yet in the world.",
+            "summary": "Drawn from the Sunday Garden study and growing in the valley. Still open: more photographs and film, its workings with a source, and a real device.",
             "started_at": 1798597349335,
             "completed_at": null,
             "code": "POL-75",
@@ -21418,7 +21418,7 @@
                 "position": 5,
                 "text": "It is let into the world and watched there: on a slope, in wind, by day and night, in every season it is out, and as the player walks up to it. Nothing floats, slides, sinks, passes through or changes suddenly.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "Seen in its place in the world in the season it is out, among the grass, by day; npm test holds it clear of water, lanes, rails and homes. Watched walking up to a drift of lupins, and by night. Still to watch: every season and hour for each kind.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -21429,7 +21429,7 @@
                 "position": 6,
                 "text": "The frame check before and after shows no longer frames and no more memory than the budget allows.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "Before and after at three places, same view: 0.6 to 1.4% more triangles and 4 or 5 more draws at the lightest quality, 1.8% and 5 at the quality a Mac begins with. Memory and a real device are still to be measured (POL-785).",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -21439,10 +21439,10 @@
                 "kind": "acceptance",
                 "position": 7,
                 "text": "If the real thing can be heard from there, a natural recording is heard from where it stands, softer with distance. If not, the story says it is silent.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "It is silent.",
+                "checked_by": "claude",
+                "checked_at": 1798614828400
               }
             ],
             "absorbs": [
@@ -21459,7 +21459,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "Drawn in the catalogue from the Sunday Garden study. Not yet in the world.",
+            "summary": "Drawn from the Sunday Garden study and growing in the valley. Still open: more photographs and film, its workings with a source, and a real device.",
             "started_at": 1798597349335,
             "completed_at": null,
             "code": "POL-76",
@@ -21572,7 +21572,7 @@
                 "position": 5,
                 "text": "It is let into the world and watched there: on a slope, in wind, by day and night, in every season it is out, and as the player walks up to it. Nothing floats, slides, sinks, passes through or changes suddenly.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "Seen in its place in the world in the season it is out, among the grass, by day; npm test holds it clear of water, lanes, rails and homes. Watched walking up to a drift of lupins, and by night. Still to watch: every season and hour for each kind.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -21583,7 +21583,7 @@
                 "position": 6,
                 "text": "The frame check before and after shows no longer frames and no more memory than the budget allows.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "Before and after at three places, same view: 0.6 to 1.4% more triangles and 4 or 5 more draws at the lightest quality, 1.8% and 5 at the quality a Mac begins with. Memory and a real device are still to be measured (POL-785).",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -21593,10 +21593,10 @@
                 "kind": "acceptance",
                 "position": 7,
                 "text": "If the real thing can be heard from there, a natural recording is heard from where it stands, softer with distance. If not, the story says it is silent.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "It is silent.",
+                "checked_by": "claude",
+                "checked_at": 1798614828400
               }
             ],
             "absorbs": [
@@ -21613,7 +21613,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "Drawn in the catalogue from the Sunday Garden study. Not yet in the world.",
+            "summary": "Drawn from the Sunday Garden study and growing in the valley. Still open: more photographs and film, its workings with a source, and a real device.",
             "started_at": 1798597349335,
             "completed_at": null,
             "code": "POL-77",
@@ -21726,7 +21726,7 @@
                 "position": 5,
                 "text": "It is let into the world and watched there: on a slope, in wind, by day and night, in every season it is out, and as the player walks up to it. Nothing floats, slides, sinks, passes through or changes suddenly.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "Seen in its place in the world in the season it is out, among the grass, by day; npm test holds it clear of water, lanes, rails and homes. Watched walking up to a drift of lupins, and by night. Still to watch: every season and hour for each kind.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -21737,7 +21737,7 @@
                 "position": 6,
                 "text": "The frame check before and after shows no longer frames and no more memory than the budget allows.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "Before and after at three places, same view: 0.6 to 1.4% more triangles and 4 or 5 more draws at the lightest quality, 1.8% and 5 at the quality a Mac begins with. Memory and a real device are still to be measured (POL-785).",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -21747,10 +21747,10 @@
                 "kind": "acceptance",
                 "position": 7,
                 "text": "If the real thing can be heard from there, a natural recording is heard from where it stands, softer with distance. If not, the story says it is silent.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "It is silent.",
+                "checked_by": "claude",
+                "checked_at": 1798614828400
               }
             ],
             "absorbs": [
