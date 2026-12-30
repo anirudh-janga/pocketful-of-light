@@ -4,7 +4,7 @@ import type { V3 } from '../lib/matrix.ts';
 import { adapt, light } from './light.ts';
 import type { Change } from './light.ts';
 import { leafSheet } from './leaves.ts';
-import { FINE, GUST } from './shaders/wind.ts';
+import { FINE, GUST, PARTED } from './shaders/wind.ts';
 // The two materials every new thing is drawn with: one for solid shapes, whose marks are
 // chosen by what they are made of, and one for leaves. Both grow finer detail out of its
 // root by how near you are, so nothing is ever swapped.
@@ -13,6 +13,7 @@ import { FINE, GUST } from './shaders/wind.ts';
 const GROW = `attribute vec4 grow; attribute vec2 aNow; uniform float uFall;
   float grown(float level){ return level<1.5?1.:smoothstep(level-1.,level,aNow.x); }`;
 const is = (kind: keyof typeof KIND): string => `abs(kind-${KIND[kind]}.)<.5`;
+const STEM = `(${is('stem')}||${is('flower')})`;
 
 const SOLID_PLACE = `vec3 transformed=mix(grow.xyz,position,grown(grow.w)*(${is('leafy')}?1.-smoothstep(.05,.5,uFall):1.));
   vLocal=position; vKind=kind; vSnowy=aNow.y;
@@ -21,7 +22,17 @@ const SOLID_PLACE = `vec3 transformed=mix(grow.xyz,position,grown(grow.w)*(${is(
   wp=instanceMatrix*wp; wn=instanceMatrix*wn;
   #endif
   vWorld=(modelMatrix*wp).xyz; vWn=normalize((modelMatrix*wn).xyz); vLn=normal;
-  if(${is('stem')}||${is('leafy')}){ float up=min(max(transformed.y,0.),.3); transformed.xz+=(gust(vWorld.xz)*.5+sin(uTime*2.1+vWorld.x*3.)*.08)*up*up*1.6; }`;
+  if(${STEM}||${is('leafy')}){ float up=min(max(transformed.y,0.),.3); transformed.xz+=(gust(vWorld.xz)*.5+sin(uTime*2.1+vWorld.x*3.)*.08)*up*up*1.6;
+    if(${is('flower')}){ // what grows from the ground leans out of your way from its own root, pressed down a little
+    vec4 root=vec4(grow.xyz,1.);
+    #ifdef USE_INSTANCING
+    root=instanceMatrix*root;
+    #endif
+    root=modelMatrix*root; if(distance(root.xz,uFeet[0].xy)<3.){ vec3 o=parted(root.xz);
+    #ifdef USE_INSTANCING
+    o.xy=vec2(dot(o.xy,instanceMatrix[0].xz),dot(o.xy,instanceMatrix[2].xz))/dot(instanceMatrix[0].xyz,instanceMatrix[0].xyz);
+    #endif
+    transformed.xz+=o.xy*up*.55; transformed.y-=o.z*up*.14; } } }`;
 
 // marks are laid in the thing's own space, so they travel with it
 const MARKS = `
@@ -50,7 +61,7 @@ const MARKS = `
       base*=.9+.2*gn(q*1.7); }
   else if(${is('fur')}||${is('pied')}){ vec2 g=vec2(atan(q3.x,q3.y-.1)*.12,q3.z); float n=gn(g*vec2(420.,90.)); base*=1.+(n-.5)*.24*fine(g*vec2(420.,90.));
     base*=.9+.16*smoothstep(-.6,.6,Ln.y); }
-  else if(${is('stem')}){ base*=.82+.36*smoothstep(0.,.2,q3.y); }
+  else if(${STEM}){ base*=.82+.36*smoothstep(0.,.2,q3.y); }
   else if(${is('leafy')}){ base=mix(base*1.18,vec3(.42,.2,.05),uAutumn); }
   float snow=uSnow*vSnowy*smoothstep(.3,.62,Nw.y+(gn(vWorld.xz*2.3)-.5)*.3); if(${is('lamp')}||${is('glass')}) snow=0.;
   if(all(greaterThan(vLocal,uRoomLow))&&all(lessThan(vLocal,uRoomHigh))) snow=0.; // none falls indoors
@@ -74,14 +85,14 @@ const FINISH = `{ vec3 own=diffuseColor.rgb, V=normalize(vViewPosition), Vw=inve
   vec3 low=step(uRoomLow,vLocal), high=step(vLocal,uRoomHigh); float inside=low.x*low.y*low.z*high.x*high.y*high.z;
   outgoingLight+=own*inside*mix(uSky*.24,vec3(1.,.72,.42)*(.42+.3*smoothstep(uRoomLow.y,uRoomHigh.y,vLocal.y)),smoothstep(.2,1.4,uLamp)); }
   #include <opaque_fragment>
-  if(abs(vKind-${KIND.stem}.)<.5||abs(vKind-${KIND.leafy}.)<.5) gl_FragColor.a=0.; // no pencil line on thin stems`;
+  if(abs(vKind-${KIND.stem}.)<.5||abs(vKind-${KIND.leafy}.)<.5||abs(vKind-${KIND.flower}.)<.5) gl_FragColor.a=0.; // no pencil line on thin stems`;
 
 const VARY = 'varying vec3 vLocal,vWorld,vWn,vLn; varying float vKind,vSnowy;';
 const solidChanges: readonly Change[] = [
-  ['vertexShader', '#include <common>', `#include <common>\n${GUST}\n${GROW}\nattribute float kind; ${VARY}`],
+  ['vertexShader', '#include <common>', `#include <common>\n${GUST}\n${PARTED}\n${GROW}\nattribute float kind; ${VARY}`],
   ['vertexShader', '#include <begin_vertex>', SOLID_PLACE],
 ];
-const shared = { uTime: light.uTime, uSnow: light.uSnow, uAutumn: light.uAutumn, uSpring: light.uSpring, uFall: light.uFall };
+const shared = { uTime: light.uTime, uSnow: light.uSnow, uAutumn: light.uAutumn, uSpring: light.uSpring, uFall: light.uFall, uFeet: light.uFeet };
 
 /** For solid shapes. `room` is a space inside it that has lamps of its own. */
 export function solidMaterial(room?: readonly [V3, V3]): THREE.MeshLambertMaterial {
