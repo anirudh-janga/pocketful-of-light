@@ -20,9 +20,9 @@ On an iPad, *Share → Add to Home Screen* runs it full-screen.
 | **Walk** | WASD, with Shift to hurry | The left stick. Slide past its rim to hurry |
 | **Look** | Click and drag, or the left and right arrows | The right stick, or drag anywhere else |
 | **Come closer** | Scroll, or + and - | Pinch |
-| **Get on or off the train** | You begin on board. E, while it waits at the station | The button that appears |
+| **Get on or off the train** | You begin on board. While it waits at the station, click the train or the label beside it, or press E | Tap the train or its label |
 | **Pet a cow** | Click her, or E when you are beside her. A click from further off calls her over | Tap her, or the button that appears |
-| **See the train from outside** | V, on board | The button |
+| **See the train from outside** | Click the view, scroll back, or press V. The same brings you in again | Tap the view, or pinch |
 | **Change the hour, the season** | T, Y | The buttons at the top |
 | **Sound** | M | The button at the top |
 
