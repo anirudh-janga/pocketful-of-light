@@ -19,7 +19,9 @@ Use Agenda for live assignments, dependencies, status and evidence. Read `POL.js
 delegated review rules and wave checks. It is a working copy of the export and can have stale
 statuses. Match stories by code and wave checks by ID. Apply these rules to older requests for
 owner approval in Agenda as well. If an older brief conflicts with the game rules below, follow
-the game rules. Record the conflict in Agenda and leave incompatible checks open.
+the game rules. Skip the story codes in `POL.json` under `out_of_scope` and ignore player photography
+requirements in older briefs. Use the exploration checks in the working copy instead. Record any
+other conflict in Agenda and leave incompatible checks open.
 
 - Choose and implement the option that best meets the story's acceptance criteria and post-success
   checks. Preserve the settled game rules. For equally good results prefer the simpler reversible
@@ -29,8 +31,17 @@ the game rules. Record the conflict in Agenda and leave incompatible checks open
   Run each wave's `agent_checks` against the assembled build. Link the results in Agenda.
 - Verify, open the PR and merge passing work without waiting for the owner. Continue with the next
   eligible story in wave order. If evidence or access is missing, keep that check open, record how
-  to resume, block only dependent work and move on. Never invent results or bypass an Agenda gate.
+  to resume, block only dependent work and move on. Any qualified tester may provide device or
+  listening evidence. Never invent results.
   If nothing is eligible, wait for a change instead of repeatedly claiming the same blocked work.
+
+If Agenda cannot offer the next story solely because it expects an owner verdict or a retired
+story, continue in the repository. Check the preceding wave on merged main, including each
+applicable agent review. Use the working copy in wave order. Check for existing claims, branches
+and PRs first. Coordinate with one shared branch name per story, such as `pol/POL-17`, and move on to another eligible story
+if another agent already owns the work. Link the prerequisite evidence and record the verdict
+and results in the PR. Use merged PRs to identify completed work. Reconcile Agenda when it allows
+updates. Leave human-only fields untouched. Never treat a missing technical result as an approval.
 
 Some POL stories were written when the repository still held its plans. Read them like this:
 
@@ -51,11 +62,11 @@ Some POL stories were written when the repository still held its plans. Read the
 3. **Keep evidence before redrawing.** Record each known fault in POL-789 with a failing picture
    or measurement. In the matching Correct story, repeat the check, show the fix and keep the test.
 4. **Get approval before admission.** Before changing `src/world/admitted.ts` to `'world'`, link the
-   agent's review in the pull request and include a picture taken in the game. Use `?gate`
+   agent's review in the pull request and include a screenshot of the game. Use `?gate`
    (`src/main.ts`) to try the drawing in its place first.
 5. **Label every close view.** Say whether the player can take it. On foot, eyes are 0.55 units
    above ground (`src/player/walk.ts`). A low catalogue camera can show a root. To show the player
-   can get that view too, take it in the game.
+   can get that view too, record a screenshot from the game.
 6. **Take turns on grass.** Build changes to Meadow (`src/style/grass.ts`), its shaders or the wind
    on POL-791. Merge one at a time and start each comparison from the latest merged work.
 7. **Name the machine.** Speed and memory figures stay provisional until measured on a named
@@ -87,7 +98,7 @@ fails. Measure the visible result at equal times across frame rates. Leave still
 These are the owner's decisions. Keep them fixed when choosing among proposals.
 
 - **An open world.** The player decides where to go and what to look at. Never fence off, order or unlock places, unless the ground itself is in the way. The aim is one island you can walk right across; add nothing that makes that harder.
-- **First person.** Ride any train or boat, get down at any station, walk anywhere dry, come close to anything. There is no camera, shutter or album: exploring is the game. The views of trains and boats from outside stay; in a tunnel, the view goes indoors. You never see your own body: grass and flowers move as you pass instead.
+- **First person.** Ride any train or boat, get down at any station, walk anywhere dry, come close to anything. Exploring is the game. There is no player camera, photo album or journal. The views of trains and boats from outside stay; in a tunnel, the view goes indoors. You never see your own body: grass and flowers move as you pass instead.
 - **No timers, scores or failing.** Offer, do not instruct: when something can be done, a button appears saying what. No tutorials, markers or lists of chores.
 - **Never any people**, not even far away. Life is shown by animals, washing, smoke and lit windows. Animals are small, cute and rounded, with correct markings.
 - **The look is a hand-drawn 1970s Alpine animation:** clear colour, fine pencil outlines, detail you can lean in to. Not brush strokes, not photographs. Only the island map is 8-bit. Never name or copy a studio, film or character.
