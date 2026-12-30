@@ -15,7 +15,8 @@ const which = () => {
 const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
 exports.play = async (port, page, ready, tests) => {
   const vite = require.resolve('vite').replace(/node_modules\/vite\/.*/, 'node_modules/vite/bin/vite.js');
-  const server = spawn(process.execPath, [vite, 'preview', '--port', String(port), '--strictPort'], { stdio: 'ignore' });
+  // the checks run side by side, each with a server of its own, which Vite would otherwise refuse
+  const server = spawn(process.execPath, [vite, 'preview', '--port', String(port), '--strictPort', '--bypass-lock'], { stdio: 'ignore' });
   const bad = [];
   let many = 0;
   const must = (what, ok, more = '') => {
