@@ -284,6 +284,8 @@ style.html      the art style on one small scene; catalogue.html is the catalogu
 | `npm run inventory` | Writes the list of the catalogue again, and says what is still to be filled in | seconds |
 | `npm run archive -- COMMIT FOLDER` | Takes fixed pictures of the meadow in another version, with what each one costs. Tried on `e94f9a4` and `2eefc4f`; others may need a change to `check/archive/shoot.cjs`. Needs Podman. The places are in `check/archive/route.json` | over an hour |
 
+If Playwright's own browser is not there, name another: `CHROMIUM=/path/to/chrome-headless-shell npm run check`.
+
 - Test against the **real world**, not only against the code: gradients, curves, heights and widths come from cited sources.
 - A bug gets a check that fails first, then the fix. If a computer could have found it, teach `test/map.ts` or `test/shapes.ts` to.
 - Never weaken or skip a check to get it to pass.

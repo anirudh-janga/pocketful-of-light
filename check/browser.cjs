@@ -19,7 +19,7 @@ exports.play = async (port, page, ready, tests) => {
     const desktop = process.env.DESKTOP_CHROMIUM === '1';
     // The software renderer needs time for large frames.
     if (desktop) args.push('--disable-gpu-watchdog');
-    browser = await chromium.launch({ args, headless: !desktop });
+    browser = await chromium.launch({ args, headless: !desktop, executablePath: process.env.CHROMIUM || undefined });
     const p = await browser.newPage({ viewport: { width: 960, height: 600 } });
     if (process.env.SAY) {
       const renderer = await p.evaluate(() => {

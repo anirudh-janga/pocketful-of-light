@@ -6,6 +6,7 @@ play(4311, '?still', READY, async (p, must) => {
   await p.evaluate(tools);
   const see = (f, arg) => p.evaluate(f, arg);
   must('everything is there when the curtain goes up', await see(() => demo.view.crowd.waiting === 0));
+  must('it begins with the grass this machine can draw, and no more', await see(() => demo.view.meadow.density === demo.view.meadow.goal));
   must('there is no way to the catalogue on the screen', await see(() => !/catalogue/i.test(document.body.innerText)));
   must('the gate is only shown when asked for', !(await p.locator('#gate').isVisible()));
 

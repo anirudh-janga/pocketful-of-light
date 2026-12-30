@@ -29,12 +29,12 @@
             "title": "Start light on phones and tablets",
             "goal": "The first minute is as smooth as the rest.",
             "details": "src/style/grass.ts begins with all its grass and thins it a little each frame, so a phone draws the most just as you arrive. src/draw/pace.ts looks for \"Apple M\" names that Safari may not give. Begin at the quality the machine can hold, and climb if it can.",
-            "status": "todo",
+            "status": "done",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "",
-            "started_at": null,
-            "completed_at": null,
+            "summary": "Grass begins at the amount the machine's step asks for. A Mac that hides its chip starts in the middle and can climb to the top. An iPad with a keyboard starts as an iPad. Speed was not measured on a real device.",
+            "started_at": 1798595829762,
+            "completed_at": 1798595829762,
             "code": "POL-901",
             "worked_by": [],
             "tasks": [],
@@ -45,10 +45,10 @@
                 "kind": "acceptance",
                 "position": 1,
                 "text": "A phone begins with the grass its quality step asks for, and a test fails if it begins with more.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "check/demo.cjs: 'it begins with the grass this machine can draw, and no more' compares the density at the start with what the step asks. Before, it began at 1 and lost 0.002 a frame: 225 frames to reach a phone's 0.55. test/world.ts: a phone starts at step 3.",
+                "checked_by": "claude",
+                "checked_at": 1798595829762
               },
               {
                 "id": 93932,
@@ -56,10 +56,10 @@
                 "kind": "acceptance",
                 "position": 2,
                 "text": "A Mac whose chip name is hidden still begins at a fair step and climbs to what it can hold.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "test/world.ts: 'Apple GPU' with no touch starts at step 2 and climbs to 0 while frames take 1/60 s. It stops for good the first time a step was too much. Tried with made-up frame times, not on a Mac.",
+                "checked_by": "claude",
+                "checked_at": 1798595829762
               },
               {
                 "id": 93933,
@@ -68,7 +68,7 @@
                 "position": 3,
                 "text": "No step up or down is seen as a jump.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "Grass moves by 0.002 a frame, as before. The number of dots drawn changes at once with a step, so sharpness may be seen to change. Needs eyes on a real phone and Mac.",
                 "checked_by": "",
                 "checked_at": null
               }

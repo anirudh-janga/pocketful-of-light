@@ -37,6 +37,7 @@ export class Meadow {
   private readonly box = new THREE.Box3();
   private density = 1;
   private goal = 1;
+  private begun = false;
 
   constructor(parent: THREE.Object3D, field: Field, pictures: FieldPictures) {
     this.parent = parent;
@@ -58,9 +59,15 @@ export class Meadow {
     this.materials = SIZES.map((size) => bladeMaterial(size, field, pictures));
   }
 
-  /** How full it is, 0 to 1. It gets there over a few seconds, so it is not seen. */
+  /** How full it is, 0 to 1. It gets there over a few seconds, so it is not seen; before the first picture, at once. */
   ease(goal: number): void {
     this.goal = goal;
+    if (!this.begun) this.fill(goal);
+  }
+  private fill(density: number): void {
+    this.density = density;
+    light.uThick.value = density;
+    light.uWide.value = 1 / Math.sqrt(density); // fewer blades, each a little wider
   }
 
   private square(k: number, lod: number): THREE.Mesh {
@@ -86,11 +93,10 @@ export class Meadow {
   }
 
   update(cam: THREE.PerspectiveCamera): void {
+    this.begun = true;
     if (this.density !== this.goal) {
       const step = this.goal - this.density;
-      this.density += Math.sign(step) * Math.min(Math.abs(step), 0.002);
-      light.uThick.value = this.density;
-      light.uWide.value = 1 / Math.sqrt(this.density); // fewer blades, each a little wider
+      this.fill(this.density + Math.sign(step) * Math.min(Math.abs(step), 0.002));
     }
     for (const m of this.pool) m.visible = false;
     this.blades = 0;
