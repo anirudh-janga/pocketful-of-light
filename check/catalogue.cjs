@@ -71,18 +71,6 @@ play(4311 + part, 'catalogue.html?still', 'globalThis.catalogue', async (p, must
       return out;
     }, id).catch((e) => [e.message.slice(0, 200)]);
     must(id, !wrong.length, wrong.join());
-    if (selected.has(id)) {
-      await p.evaluate(async (id) => {
-        const { stage, choose } = catalogue;
-        choose(id);
-        stage.step(1);
-        stage.draw();
-        await stage.made.ready?.();
-        await Promise.all([...document.querySelectorAll("#photos img")].map((image) => image.decode()));
-        stage.draw();
-      }, id);
-      await screenshot(p, 'catalogue-' + id);
-    }
   }
   for (const [from, to] of [['old-animal-hen', 'animal-hen'], ['animal-hen', 'animal-hen'], ['old-animal-fox', 'fox'], ['old-platform', 'platforms']]) {
     must(`the old link ${from} still works`, await p.evaluate(async ([a, b]) => {
@@ -90,5 +78,20 @@ play(4311 + part, 'catalogue.html?still', 'globalThis.catalogue', async (p, must
       await new Promise((ok) => setTimeout(ok, 100));
       return catalogue.now.entry.id === b;
     }, [from, to]));
+  }
+  const requested = ids.filter((id, k) => selected.has(id) && k % parts === part - 1);
+  if (requested.length) await p.setViewportSize({ width: 1440, height: 900 });
+  for (const id of requested) {
+    await p.evaluate(async (id) => {
+      const { stage, choose } = catalogue;
+      choose(id);
+      stage.resize();
+      stage.home();
+      stage.step(1);
+      stage.draw();
+      await stage.made.ready?.();
+      stage.draw();
+    }, id);
+    await screenshot(p, 'catalogue-' + id);
   }
 });

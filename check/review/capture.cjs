@@ -9,5 +9,9 @@ exports.save = (file, bytes) => {
 };
 
 exports.screenshot = async (page, name) => {
-  if (output) exports.save(name + '.png', await page.screenshot());
+  if (!output) return;
+  // The paused game does not refresh its buttons. Catalogue panels can cover the drawing.
+  const style = '#right, #middle, #low, #title, #controls { visibility: hidden !important }';
+  const image = await page.locator('#view').screenshot({ style });
+  exports.save(name + '.png', image);
 };
