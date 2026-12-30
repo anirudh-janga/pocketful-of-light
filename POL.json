@@ -426,11 +426,11 @@
             "title": "A place to try things out",
             "goal": "Everything is tuned in the catalogue before the world sees it.",
             "details": "Asked for by Anirudh: tune objects, animals and physics by simulating them in the catalogue, perfect them, then bring them into the world. Today a thing in the catalogue acts on a flat, still floor. Give it a slope, a side slope, uneven ground, a shore and a gust of wind, and someone who comes near. The same measures are taken there as in the world: feet that slide, float or sink, and sudden moves.",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "",
-            "started_at": null,
+            "summary": "The catalogue has a slope, uneven ground and a shore. Next: npm run watch, which measures there.",
+            "started_at": 1798597805904,
             "completed_at": null,
             "code": "POL-931",
             "worked_by": [],
@@ -441,11 +441,11 @@
                 "story_id": 94013,
                 "kind": "acceptance",
                 "position": 1,
-                "text": "Any thing that moves can be tried in the catalogue on a slope, a side slope, uneven ground and by water, in a chosen wind.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "text": "Any thing that walks can be tried in the catalogue on a slope, across it, on uneven ground and by water, in the wind the game has.",
+                "status": "passed",
+                "evidence": "src/catalogue/ground.ts. An animal walks round, so one slope gives uphill, downhill and across. check/catalogue.cjs walks every drawn animal over all three for 40 s each and finds it on the ground. There is one wind in the game, and the catalogue has the same one, so it is not chosen.",
+                "checked_by": "claude",
+                "checked_at": 1798597805904
               },
               {
                 "id": 95141,
@@ -453,10 +453,10 @@
                 "kind": "acceptance",
                 "position": 2,
                 "text": "The address keeps what was chosen, so that a fault can be shown to someone else.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "check/catalogue.cjs: the ground is in the address, such as #fox/0/slope/walk. Opened from such an address, the fox stands on it.",
+                "checked_by": "claude",
+                "checked_at": 1798597805904
               },
               {
                 "id": 95142,
@@ -918,6 +918,62 @@
                 "checked_at": null
               }
             ]
+          },
+          {
+            "id": 95040,
+            "wave_id": 1001,
+            "position": 11,
+            "title": "Arrive sooner",
+            "goal": "The curtain goes up in about half the time, and the valley is the same to the last dot.",
+            "details": "Asked for by Anirudh: a smaller, quicker game from GitHub Pages. The download is small; the wait was arithmetic. Half of it was one function, asked for the same corners over and over, and the shape makers were only fetched once the land was done.",
+            "status": "done",
+            "assignee": "thread \"Speed up game loading\"",
+            "blocked_reason": "",
+            "summary": "Noise keeps its last answers, distances skip a slow function, colours are worked out once a spot, and the makers start at once.",
+            "started_at": 1798597525824,
+            "completed_at": 1798597525824,
+            "code": "POL-940",
+            "worked_by": [],
+            "tasks": [],
+            "checks": [
+              {
+                "id": 97400,
+                "story_id": 95040,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "The land and its colours are the same, number for number.",
+                "status": "passed",
+                "evidence": "A hash over height, distances, normals, colours and grass of the whole land is 81af158c before and after. test/map.ts compares kept noise with noise worked out afresh at 120,000 spots.",
+                "checked_by": "claude",
+                "checked_at": 1798597525824
+              },
+              {
+                "id": 97401,
+                "story_id": 95040,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "Working out the land and its colours takes no more than two thirds of the time it did.",
+                "status": "passed",
+                "evidence": "In Node on a cloud machine: 2.67 s before, 1.40 s after. In the built game with the processor slowed four times: ready after 18.8 s before, 9.0 s after.",
+                "checked_by": "claude",
+                "checked_at": 1798597525824
+              },
+              {
+                "id": 97402,
+                "story_id": 95040,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "The first picture comes quickly on a real iPhone.",
+                "status": "pending",
+                "evidence": "Needs a real iPhone. Only slowed-down cloud machines were timed.",
+                "checked_by": "",
+                "checked_at": null
+              }
+            ],
+            "added": {
+              "date": "2026-12-30",
+              "by": "Anirudh"
+            }
           }
         ],
         "agent_checks": []

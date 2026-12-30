@@ -1,4 +1,6 @@
 import type { Object3D, PerspectiveCamera, Scene, WebGLRenderer } from 'three';
+import type { Pose, Thing } from '../core/thing.ts';
+import type { Mat4 } from '../lib/matrix.ts';
 // One line in the catalogue: anything at all that can be looked at by itself.
 export type Act = readonly [id: string, name: string];
 export type Numbers = readonly [x: number, y: number, z: number];
@@ -21,6 +23,10 @@ export interface Made {
   floor?(x: number, z: number): number;
   /** how much detail to draw, 1 to 4, or null to go by how large it looks */
   detail?(level: number | null): void;
+  /** puts it on another ground, for things that walk: one of GROUNDS */
+  stand?(ground: string): void;
+  /** where it really is, and what is under it, though the stage holds it in the middle */
+  being?(): { thing: Thing; at: Mat4; pose: Pose | null; height(x: number, z: number): number };
   /** when every shape it needs has been made */
   ready?(): Promise<void>;
   forget?(): void;

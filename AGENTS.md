@@ -261,6 +261,8 @@ style.html      the art style on one small scene; catalogue.html is the catalogu
 `catalogue.html` shows whatever can be seen, alone. It is for us: players are not shown a way to it, and the link is in the README.
 
 - The address names what you see, such as `#cow/0/night/winter/graze`. The key D holds the detail at a level.
+- What walks can be tried on a slope, on uneven ground and by a shore, with the key G or in the address: `#fox/0/slope/walk`. Do that
+  before it goes into the world. The ground is in `src/catalogue/ground.ts`.
 - Photographs of the real thing stand beside ours, to find what is missing: name them in `src/catalogue/likeness.ts`. The key C puts them away, and the search finds every thing that has some under `photo`.
 - Things appear by themselves. Land, sky and effects get an entry in `lands.ts`, `skies.ts` or `workings.ts` in `src/catalogue/`. A new effect, blend or trick needs one too.
 - **See something odd? Write it in `src/catalogue/oddities.ts` first:** what is seen, why, what stops it, where. Give it an entry in `workings.ts` that shows it, then mend it.

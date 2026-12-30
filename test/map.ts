@@ -2,6 +2,7 @@ import { METRES } from '../src/core/thing.ts';
 import { firnmere } from '../src/map/firnmere.ts';
 import { Land } from '../src/map/land.ts';
 import { along } from '../src/map/railway.ts';
+import { hash, mix, noise, smooth } from '../src/lib/numbers.ts';
 import { must } from './say.ts';
 import { RAIL } from './standards.ts';
 // The land, the water and the railway, measured against each other and the real world.
@@ -35,3 +36,16 @@ must('the line curves no tighter than a real one', tightest >= RAIL.tightest, `$
 for (let x = -60; x <= 60; x += 2) {
   for (let z = -60; z <= 60; z += 2) if (firnmere.lake(x, z) < -1.5) must(`there is water at ${x}, ${z}`, land.at(x, z) < -0.05);
 }
+
+// ---- noise keeps the answers it has given: they must be the ones it would have worked out afresh
+const afresh = (x: number, y: number): number => {
+  const [i, j] = [Math.floor(x), Math.floor(y)];
+  const u = smooth(0, 1, x - i);
+  return mix(mix(hash(i, j), hash(i + 1, j), u), mix(hash(i, j + 1), hash(i + 1, j + 1), u), smooth(0, 1, y - j));
+};
+let odd = 0;
+for (let k = 0; k < 60000; k++) { // more corners than it keeps, near nought and far off, and some twice
+  const [x, y] = [(k % 311) * 7.3 - 1100, Math.floor(k / 97) * 5.7 - 1700];
+  if (noise(x, y) !== afresh(x, y) || noise(-y, x) !== afresh(-y, x)) odd++;
+}
+must('kept noise is the same as noise worked out afresh', odd === 0, `${odd}`);

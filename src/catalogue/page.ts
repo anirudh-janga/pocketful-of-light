@@ -1,6 +1,8 @@
 import { SEASONS } from '../world/state.ts';
 import { ENTRIES, GROUPS } from './entries.ts';
 import type { Act, Entry } from './entry.ts';
+import { shapes } from './crowded.ts';
+import { GROUNDS } from './ground.ts';
 import { handle } from './hands.ts';
 import { LIKENESS, likenessOf } from './likeness.ts';
 import { showPhotos } from './photos.ts';
@@ -19,8 +21,8 @@ const low = (s: string): string => s.toLowerCase();
 
 const stage = new Stage($<HTMLCanvasElement>('view'));
 stage.sky.onLamp = lightOldLamps;
-const now: { entry: Entry; look: number; light: number | null; season: number; act: string; detail: number; photos: boolean } = {
-  entry: ENTRIES[0], look: 0, light: null, season: 1, act: '', detail: 0, photos: true,
+const now: { entry: Entry; look: number; light: number | null; season: number; act: string; detail: number; photos: boolean; ground: string } = {
+  entry: ENTRIES[0], look: 0, light: null, season: 1, act: '', detail: 0, photos: true, ground: '',
 };
 const rows = new Map<string, { row: HTMLButtonElement; box: HTMLDetailsElement; words: string }>();
 
@@ -93,6 +95,7 @@ function wear(look: number): void {
   compare();
   stage.show(now.entry, look, now.act);
   refine();
+  tread(now.ground);
   if (!acts().some(([a]) => a === now.act)) perform(acts()[0]?.[0] ?? '');
   $('acts').replaceChildren(...acts().map(([a, name]) => button(name, () => perform(a))));
   mark();
@@ -134,6 +137,14 @@ function refine(detail = 0): void {
   press('detail', detail);
 }
 
+/** Tries it on other ground. Only for what walks; the choice is kept for the next one that does. */
+function tread(ground: string): void {
+  now.ground = ground;
+  $('grounds').hidden = !stage.made?.stand;
+  if (stage.made?.stand) stage.stand(ground);
+  press('grounds', GROUNDS.findIndex(([id]) => id === ground));
+}
+
 /** Puts the photographs beside it, or puts them away. */
 function compare(on = now.photos): void {
   now.photos = on;
@@ -150,14 +161,15 @@ function putAway(): void {
 
 function remember(): void {
   const parts = [now.entry.id, now.look, now.light !== null && low(HOURS[now.light][0]),
-    now.season !== 1 && low(SEASONS[now.season]), !now.photos && 'alone', now.act];
-  history.replaceState(null, '', `#${parts.filter((p) => p !== false && p !== '').join('/')}`);
+    now.season !== 1 && low(SEASONS[now.season]), !now.photos && 'alone', stage.made?.stand && now.ground, now.act];
+  history.replaceState(null, '', `#${parts.filter((p) => p || p === 0).join('/')}`);
 }
 function recall(): void {
   const [id, look, ...more] = decodeURIComponent(location.hash.slice(1)).split('/');
   const k = HOURS.findIndex(([name]) => more.includes(low(name)));
   const s = SEASONS.findIndex((name) => more.includes(low(name)));
   now.photos = !more.includes('alone');
+  now.ground = GROUNDS.find(([g]) => g && more.includes(g))?.[0] ?? '';
   choose(id, Number(look) || 0, k < 0 ? null : k, more.at(-1));
   if (s >= 0) turnTo(s);
 }
@@ -182,6 +194,10 @@ const KEYS: Record<string, () => void> = {
     if (all.length) perform(all[(all.findIndex(([a]) => a === now.act) + 1) % all.length][0]);
   },
   y: () => turnTo((now.season + 1) % 4), d: () => refine((now.detail + 1) % DETAIL.length),
+  g: () => {
+    tread(GROUNDS[(GROUNDS.findIndex(([id]) => id === now.ground) + 1) % GROUNDS.length][0]);
+    remember();
+  },
   r: () => stage.home(), c: putAway, p: () => play(), '[': () => beside(-1), ']': () => beside(1), l: list,
   1: () => shine(0), 2: () => shine(1), 3: () => shine(2), 4: () => shine(3),
 };
@@ -199,6 +215,10 @@ $('list').append(...GROUPS.map(shelve));
 $('hours').append(...HOURS.map(([name], k) => button(name, () => shine(k), { title: `Key ${k + 1}` })));
 $('seasons').append(...SEASONS.map((name, k) => button(name, () => turnTo(k), { title: 'Key Y for the next one' })));
 $('detail').append(...DETAIL.map((name, k) => button(name, () => refine(k), { title: 'Key D for the next one' })));
+$('grounds').append(...GROUNDS.map(([id, name]) => button(name, () => {
+  tread(id);
+  remember();
+}, { title: 'Key G for the next one' })));
 $('total').textContent = `${ENTRIES.length} things`;
 $('search').addEventListener('input', search);
 const clicks: Record<string, () => void> = {
@@ -222,5 +242,5 @@ const frame = (t: number): void => {
   if (!document.hidden) stage.draw();
   if (!hold) requestAnimationFrame(frame);
 };
-Object.assign(globalThis, { catalogue: { stage, ENTRIES, LIKENESS, moved, choose, shine, perform, turnTo, refine, now, frame } });
+Object.assign(globalThis, { catalogue: { stage, ENTRIES, LIKENESS, moved, choose, shine, perform, turnTo, refine, tread, shapes, now, frame } });
 requestAnimationFrame(frame);

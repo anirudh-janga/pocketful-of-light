@@ -9,6 +9,7 @@ import { light } from '../style/index.ts';
 import { ADMITTED } from '../world/admitted.ts';
 import { SPEED } from '../world/timetable.ts';
 import type { Entry, Made } from './entry.ts';
+import { Patch, dryOn, heightOf } from './ground.ts';
 // Shows things by the very same path as the open world: made by the same makers, blended
 // by the same crowd. If it looks right here, it looks right there.
 let store: Store | null = null;
@@ -28,12 +29,12 @@ export function crowdOf(list: (t: number) => Iterable<Drawn>): Made & { crowd: C
   };
 }
 
-/** What a thing senses on an empty stage: level ground, and rails that run on for ever. */
-function stageSenses(t: number, act: string, room: number): Senses {
+/** What a thing senses on an empty stage: the ground that was chosen, and rails that run on for ever. */
+function stageSenses(t: number, act: string, room: number, ground = ''): Senses {
   const running = act !== 'station';
   return {
-    time: t, hour: 11, visitor: act === 'watch' ? [0, room * 2] : null, act, ground: () => 0,
-    dry: (x, z) => Math.hypot(x, z) < room,
+    time: t, hour: 11, visitor: act === 'watch' ? [0, room * 2] : null, act, ground: heightOf(ground),
+    dry: (x, z) => Math.hypot(x, z) < room && dryOn(ground, x, z),
     rail: () => ({ x: 0, y: 0, z: 0, turn: 0, climb: 0, gone: running ? t * SPEED : 0, speed: running ? SPEED : 0 }),
   };
 }
@@ -53,34 +54,53 @@ export function showThing(thing: Thing, look: number, seed = 7): Made {
   const room = Math.max(long, 0.6) / METRES * 2;
   let state = thing.start?.(7, STILL, 1);
   let act = '';
+  let ground = '';
+  let patch: Patch | null = null;
+  let real: Mat4 = STILL;
   const walked = !!thing.acts?.some(([id]) => id === 'walk') && !thing.step;
   const one: { -readonly [K in keyof Drawn]: Drawn[K] } = { thing, look, seed, at: STILL, pose: null };
   const place = (t: number): void => {
-    const s = stageSenses(t, act, room);
+    const s = stageSenses(t, act, room, ground);
     if (!roams) return void (one.pose = thing.pose?.(state, s) ?? null);
-    const at = [...thing.where!(state, s)];
+    real = thing.where!(state, s);
+    const at = [...real];
+    at[13] -= heightOf(ground)(real[12], real[14]);
     [at[12], at[14]] = [0, 0]; // held over one spot, so that you can stay close
+    patch?.lay(ground, real[12], real[14]);
     one.at = at;
     one.pose = thing.pose?.(state, s) ?? null;
   };
   place(0);
   const body = [across / METRES, high / METRES, across / METRES] as const;
   const made = crowdOf(() => [one]);
+  const walks = roams && feels(thing, state, stageSenses(0, '', room));
   return {
     ...made, told: [long, wide, high],
     size: body,
     act: (id) => { act = id; },
+    stand: walks ? (id) => {
+      ground = id;
+      if (!patch) made.object.add((patch = new Patch(Math.max(1, across / METRES * 2.2))).group);
+      patch.lay(ground, real[12], real[14]);
+    } : undefined,
+    being: () => ({ thing, at: real, pose: one.pose, height: heightOf(ground) }),
+    floor: walks ? (x, z) => heightOf(ground)(real[12] + x, real[14] + z) - heightOf(ground)(real[12], real[14]) - (ground ? 0 : 99) : undefined,
     update: (t, dt) => {
-      if (thing.step) state = thing.step(state, stageSenses(t, act, room), dt);
+      if (thing.step) state = thing.step(state, stageSenses(t, act, room, ground), dt);
       place(t);
       if (walked) tread(t, act === 'walk');
     },
     forget: () => {
       if (walked) tread(0, false);
+      patch?.forget();
       made.crowd.forget();
     },
   };
 }
+
+/** Does it stand on the ground? Boats and trains go by something else. */
+const feels = (thing: Thing, state: unknown, senses: Senses): boolean =>
+  thing.where!(state, senses)[13] !== thing.where!(state, { ...senses, ground: () => 1 })[13];
 
 export const entryOf = (thing: Thing): Entry => ({
   id: thing.id, name: thing.name, group: thing.group, shelf: thing.place, stands: ADMITTED[thing.id] ?? 'drawing',
