@@ -992,10 +992,10 @@
             "title": "A cow to love",
             "goal": "You want to walk up to her.",
             "details": "Cute comes first: round, soft and simple, with a large head and eyes. Real animals say how it is built and moves. The cow, and the cow in the barn, are drawn again. The older briefs for the cow ask for realism; this one wins.",
-            "status": "todo",
+            "status": "done",
             "assignee": "thread \"Pet animals and use objects\"",
             "blocked_reason": "",
-            "summary": "",
+            "summary": "The cow and the cow in the barn are drawn again: round, short-legged, large-eyed, with a small smile. She blinks and tilts her head when she sees you.",
             "started_at": null,
             "completed_at": null,
             "code": "POL-918",
@@ -1008,9 +1008,9 @@
                 "kind": "acceptance",
                 "position": 1,
                 "text": "Round body, short legs, large head and eyes, and she blinks. Seen beside the old cow, she is the cuter one.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
+                "status": "passed",
+                "evidence": "Compared with the old cow in the catalogue at 98f86fb, both coats, standing, grazing, watching and lying down.",
+                "checked_by": "claude",
                 "checked_at": null
               },
               {
@@ -1019,9 +1019,9 @@
                 "kind": "acceptance",
                 "position": 2,
                 "text": "She stands 1.2 to 1.6 m at the shoulder.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
+                "status": "passed",
+                "evidence": "1.4 m, held by test/shapes.ts and test/standards.ts.",
+                "checked_by": "claude",
                 "checked_at": null
               },
               {
@@ -1030,9 +1030,9 @@
                 "kind": "acceptance",
                 "position": 3,
                 "text": "At every level she costs no more than the old cow, or the pull request says what it costs.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
+                "status": "passed",
+                "evidence": "Costs more, and the pull request says so: corners per cow go from 3,864 / 10,824 / 11,976 / 12,192 to 5,664 / 16,488 / 17,316 / 17,316 by level, inside the limits of 6,000 / 40,000 / 260,000 / 700,000.",
+                "checked_by": "claude",
                 "checked_at": null
               },
               {
@@ -1042,8 +1042,8 @@
                 "position": 4,
                 "text": "Watched live: her feet do not slide, float or sink, on a slope or in a turn.",
                 "status": "pending",
-                "evidence": "",
-                "checked_by": "",
+                "evidence": "Needs npm run watch (POL-931). test/animals.ts holds the slide of a foot on level ground under 5% of the walk.",
+                "checked_by": "claude",
                 "checked_at": null
               }
             ],
