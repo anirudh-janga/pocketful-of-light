@@ -4,7 +4,7 @@ import type { V3 } from '../lib/matrix.ts';
 import { adapt, light } from './light.ts';
 import type { Change } from './light.ts';
 import { leafSheet } from './leaves.ts';
-import { FINE, GUST } from './shaders/wind.ts';
+import { FINE, GUST, PARTED } from './shaders/wind.ts';
 // The two materials every new thing is drawn with: one for solid shapes, whose marks are
 // chosen by what they are made of, and one for leaves. Both grow finer detail out of its
 // root by how near you are, so nothing is ever swapped.
@@ -21,7 +21,17 @@ const SOLID_PLACE = `vec3 transformed=mix(grow.xyz,position,grown(grow.w)*(${is(
   wp=instanceMatrix*wp; wn=instanceMatrix*wn;
   #endif
   vWorld=(modelMatrix*wp).xyz; vWn=normalize((modelMatrix*wn).xyz); vLn=normal;
-  if(${is('stem')}||${is('leafy')}){ float up=min(max(transformed.y,0.),.3); transformed.xz+=(gust(vWorld.xz)*.5+sin(uTime*2.1+vWorld.x*3.)*.08)*up*up*1.6; }`;
+  if(${is('stem')}||${is('leafy')}){ float up=min(max(transformed.y,0.),.3); transformed.xz+=(gust(vWorld.xz)*.5+sin(uTime*2.1+vWorld.x*3.)*.08)*up*up*1.6;
+    if(${is('stem')}&&grow.y<.1){ // what grows from the ground leans out of your way from its own root, pressed down a little
+    vec4 root=vec4(grow.xyz,1.);
+    #ifdef USE_INSTANCING
+    root=instanceMatrix*root;
+    #endif
+    root=modelMatrix*root; if(distance(root.xz,uFeet[0].xy)<3.){ vec3 o=parted(root.xz);
+    #ifdef USE_INSTANCING
+    o.xy=vec2(dot(o.xy,instanceMatrix[0].xz),dot(o.xy,instanceMatrix[2].xz))/dot(instanceMatrix[0].xyz,instanceMatrix[0].xyz);
+    #endif
+    transformed.xz+=o.xy*up*.55; transformed.y-=o.z*up*.14; } } }`;
 
 // marks are laid in the thing's own space, so they travel with it
 const MARKS = `
@@ -78,10 +88,10 @@ const FINISH = `{ vec3 own=diffuseColor.rgb, V=normalize(vViewPosition), Vw=inve
 
 const VARY = 'varying vec3 vLocal,vWorld,vWn,vLn; varying float vKind,vSnowy;';
 const solidChanges: readonly Change[] = [
-  ['vertexShader', '#include <common>', `#include <common>\n${GUST}\n${GROW}\nattribute float kind; ${VARY}`],
+  ['vertexShader', '#include <common>', `#include <common>\n${GUST}\n${PARTED}\n${GROW}\nattribute float kind; ${VARY}`],
   ['vertexShader', '#include <begin_vertex>', SOLID_PLACE],
 ];
-const shared = { uTime: light.uTime, uSnow: light.uSnow, uAutumn: light.uAutumn, uSpring: light.uSpring, uFall: light.uFall };
+const shared = { uTime: light.uTime, uSnow: light.uSnow, uAutumn: light.uAutumn, uSpring: light.uSpring, uFall: light.uFall, uFeet: light.uFeet };
 
 /** For solid shapes. `room` is a space inside it that has lamps of its own. */
 export function solidMaterial(room?: readonly [V3, V3]): THREE.MeshLambertMaterial {

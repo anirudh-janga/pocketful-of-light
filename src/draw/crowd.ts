@@ -81,6 +81,11 @@ class Family {
   /** how far its finer levels have come in, so that one made late still grows gently */
   grown = 1;
   parts = new Map<string, (Batch | null)[][]>();
+  /** it throws a shadow and shows in the water. Flowers are too small and too many */
+  readonly tall: boolean;
+  constructor(tall: boolean) {
+    this.tall = tall;
+  }
 }
 
 const attributes = (s: Solid | Leaves): THREE.BufferGeometry => {
@@ -137,10 +142,10 @@ export class Crowd {
     this.store.hush(this.hear);
   }
 
-  private family(key: string): Family {
+  private family(key: string, tall: boolean): Family {
     let f = this.families.get(key);
     if (!f) {
-      this.families.set(key, (f = new Family()));
+      this.families.set(key, (f = new Family(tall)));
       const made = this.store.made(key);
       if (made) this.arrived.push(made);
     }
@@ -155,7 +160,8 @@ export class Crowd {
   /** Takes in shapes that have been made: a few at a time while you watch, or all when nobody does. */
   welcome(most = Infinity): void {
     for (const made of this.arrived.splice(0, most)) {
-      const f = this.family(made.key);
+      const f = this.families.get(made.key);
+      if (!f) continue;
       if (made.level <= f.level) continue;
       if (f.level === 0) f.grown = made.level; // the first time there is nothing to grow from
       f.level = made.level;
@@ -168,7 +174,7 @@ export class Crowd {
           const all = attributes(s);
           const material = kind === 'leaves' ? this.leaf : (this.rooms.get(thing) ?? this.solid);
           return Array.from({ length: made.level }, (_, l) => (s.upTo[l]
-            ? new Batch(upTo(all, s.upTo[l]), material, this.shadows[kind], thing !== 'flowers', this.group) : null));
+            ? new Batch(upTo(all, s.upTo[l]), material, this.shadows[kind], f.tall, this.group) : null));
         }));
       }
     }
@@ -222,7 +228,7 @@ export class Crowd {
     if (there < 1) at = times(at, stand(0, 0, 0, 0, Math.max(0.02, there)));
     const want = this.fixed ?? detailOf(dots, this.sharp);
     const key = this.store.ask(thing.id, d.look, d.seed, levelFor(want, this.fixed === null ? 0.5 : 0), gap);
-    const f = this.family(key);
+    const f = this.family(key, !blooms);
     if (!f.level) return;
     const detail = Math.min(want, f.grown);
     const l = Math.min(levelFor(detail), f.level) as Level;
