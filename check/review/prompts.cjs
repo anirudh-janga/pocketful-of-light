@@ -1,11 +1,13 @@
 const { readdirSync } = require('node:fs');
 const { rows } = require('../../test/catalogue-inventory.json');
 
+const closed = (s) => s.status === 'cancelled' || s.status === 'wont_do';
+
 function storyChecks(code) {
   if (!code) return [];
   const { plan } = require('../../POL.json');
-  const story = plan.waves.flatMap((w) => w.stories).find((s) => (s.code === code && s.status !== 'cancelled') || s.absorbs?.includes(code));
-  if (!story || story.status === 'cancelled') throw Error('No active story in POL.json for ' + code);
+  const story = plan.waves.flatMap((w) => w.stories).find((s) => (s.code === code && !closed(s)) || s.absorbs?.includes(code));
+  if (!story || closed(story)) throw Error('No active story in POL.json for ' + code);
   return [
     '## ' + code + ' — ' + story.title,
     'Use these as test requirements. For each, report expected and observed results or missing evidence.',
@@ -14,7 +16,9 @@ function storyChecks(code) {
   ];
 }
 
-function views(ids) {
+/** What to look at: the game, some of the catalogue, and those kept pictures of the art style that are new.
+ * The style check compares the others by itself. */
+function views(ids, changed = []) {
   const scenes = [
     ['train', 'From the starting seat, check the window opening, carriage edges and view outside.'],
     ['valley', 'From the first walking viewpoint, inspect grass depth, roof edges and the distant slopes.'],
@@ -32,7 +36,7 @@ function views(ids) {
   }
   const kept = readdirSync('check/style').filter((file) => file.endsWith('.png')).sort();
   if (!kept.length) throw Error('No style references');
-  for (const file of kept) {
+  for (const file of kept.filter((name) => changed.includes('check/style/' + name))) {
     scenes.push({
       image: 'style-' + file,
       reference: 'check/style/' + file,

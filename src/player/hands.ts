@@ -65,7 +65,7 @@ export class Hands {
     canvas.addEventListener('pointermove', (e) => this.move(e));
     canvas.addEventListener('pointerup', (e) => this.lift(e, true));
     canvas.addEventListener('pointercancel', (e) => this.lift(e, false));
-    this.touching(matchMedia('(pointer: coarse)').matches);
+    this.touching(matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 1); // an iPad with a keyboard too
   }
 
   /** The two sticks are there for whoever uses their fingers, and gone once a mouse is used. */

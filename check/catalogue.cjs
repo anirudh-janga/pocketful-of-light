@@ -2,10 +2,10 @@ const { play, tools } = require('./browser.cjs');
 const { screenshot, selected } = require('./review/capture.cjs');
 const { rows } = require('../test/catalogue-inventory.json');
 // Opens every entry in the catalogue, in turn, and asks each new thing for all it can do.
-// PART=1/2 does half of them, so that two can run side by side.
-// Every check has a port of its own: demo 4311, these 4312 and 4313, style 4314. The last takes no other.
+// PART=1/4 does a quarter of them, so that four can run side by side. SAY=1 names the slowest.
+// Every check has a port of its own: demo 4311, style 4314, watch 4315, these from 4321.
 const [part, parts] = (process.env.PART || '1/1').split('/').map(Number);
-play(4311 + part, 'catalogue.html?still', 'globalThis.catalogue', async (p, must) => {
+play(4320 + part, 'catalogue.html?still', 'globalThis.catalogue', async (p, must) => {
   await p.evaluate(tools);
   const ids = await p.evaluate(() => catalogue.ENTRIES.map((e) => e.id));
   must('everything is listed', ids.length > 200, `${ids.length}`);
@@ -31,7 +31,10 @@ play(4311 + part, 'catalogue.html?still', 'globalThis.catalogue', async (p, must
     document.querySelector('#compare').click();
     return pictures.length > 1 && !pane.hidden && away;
   }));
+  await p.setViewportSize({ width: 640, height: 400 }); // large enough to see each thing, and quicker
+  const long = [];
   for (const id of ids.filter((_, k) => k % parts === part - 1)) {
+    const from = Date.now();
     const wrong = await p.evaluate(async (id) => {
       const { stage, choose, perform, now } = catalogue;
       const out = [];
@@ -71,7 +74,9 @@ play(4311 + part, 'catalogue.html?still', 'globalThis.catalogue', async (p, must
       return out;
     }, id).catch((e) => [e.message.slice(0, 200)]);
     must(id, !wrong.length, wrong.join());
+    long.push([Date.now() - from, id]);
   }
+  if (process.env.SAY) console.log('longest:', long.sort((a, b) => b[0] - a[0]).slice(0, 12).map(([ms, id]) => `${id} ${(ms / 1000).toFixed(1)} s`).join(', '));
   for (const [from, to] of [['old-animal-hen', 'animal-hen'], ['animal-hen', 'animal-hen'], ['old-animal-fox', 'fox'], ['old-platform', 'platforms']]) {
     must(`the old link ${from} still works`, await p.evaluate(async ([a, b]) => {
       location.hash = `#${a}/0`;

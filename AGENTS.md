@@ -15,10 +15,12 @@ This file says how the game is built and the rules for working on it. Keep it tr
 Read `plan.context` in it first. It holds the direction Anirudh set, which wins over any older brief:
 
 - **Learn from real things.** Pictures, film, and how they work: the rods of an engine, the flow of a river.
-- **One object at a time.** Study it, write down how it works, draw it in the catalogue, let it into the world, watch it live there with
-  the land, wind and water, check the frame time, publish. The story ends in the game.
+- **One object at a time, and the catalogue first.** Study it, write down how it works, draw it, and try its movement and physics in the
+  catalogue until they are right. Only then let it into the world, as a step of its own, and watch it there with the land, wind and
+  water. Check the frame time, publish. The story ends in the game.
 - **Smooth, always.** No choppiness and no jank, on an iPhone, an iPad and a Mac. If a thing is too heavy, make it lighter or leave it out.
-- **Cozy and comfortable,** with finely tuned natural sound.
+- **Cute and cozy, not realistic.** Real things say how it is built and moves; charm decides how it looks.
+- **Comfortable,** with finely tuned natural sound.
 - **Agents decide.** Anirudh looks in from time to time and says what looks odd. That goes ahead of the next story: first a check that
   shows it, then the mend, then word that it is live.
 
@@ -32,7 +34,10 @@ Read `plan.context` in it first. It holds the direction Anirudh set, which wins 
   what is missing. A story can be `done` with such a check open if nothing else depends on it. Never invent a result.
 - One branch for each story, such as `pol/POL-203`. Look for an open branch or pull request first, so that no two agents do the same.
 - A second agent looks over what everything shares: grass, light, water, movement, sound and loading. One object needs only its own review.
-- A new idea starts as a story in `POL.json`, numbered on from the highest `POL-9xx`.
+- A new idea starts as a story in `POL.json`, numbered on from the highest `POL-9xx`, with `added` saying whose it is.
+- **Never delete a story.** One that will not be done gets `status` `wont_do` and a `decision` with the date and why, and moves to the last
+  wave. Choices about the plan as a whole go in `plan.decisions`, so that we can remember why.
+- A story whose `assignee` names a thread is being done there. Leave it to that thread.
 
 Words in older stories mean this now:
 
@@ -88,7 +93,7 @@ These are the owner's decisions. Keep them fixed when choosing among proposals.
 - **An open world.** The player decides where to go and what to look at. Never fence off, order or unlock places, unless the ground itself is in the way. The aim is one island you can walk right across; add nothing that makes that harder.
 - **First person.** Ride any train or boat, get down at any station, walk anywhere dry, come close to anything. Exploring is the game. There is no player camera, photo album or journal. The views of trains and boats from outside stay; in a tunnel, the view goes indoors. You never see your own body: grass and flowers move as you pass instead.
 - **No timers, scores or failing.** Offer, do not instruct: when something can be done, a button appears saying what. No tutorials, markers or lists of chores.
-- **Never any people**, not even far away. Life is shown by animals, washing, smoke and lit windows. Animals are small, cute and rounded, with correct markings.
+- **Never any people**, not even far away. Life is shown by animals, washing, smoke and lit windows. Animals are cute before all else: rounded, with large heads and kind eyes, and their real markings.
 - **The look is a hand-drawn 1970s Alpine animation:** clear colour, fine pencil outlines, detail you can lean in to. Not brush strokes, not photographs. Only the island map is 8-bit. Never name or copy a studio, film or character.
 - **Grass and cozy homes matter most.** Small things matter, because you see them from close by.
 - **Five trains**, each with its own body, interior and moving parts, and a room in every carriage. They travel between towns on different routes. Make one better before suggesting a sixth, and add nothing that only works on a loop, or for one train.
@@ -265,6 +270,15 @@ style.html      the art style on one small scene; catalogue.html is the catalogu
 - Never write `if (id === 'cow')` in the engine. Add a field to `Thing`, with a default that leaves the others alone.
 - `legacy/` is only to be looked at. Never import it outside `src/catalogue/sketches.ts`, copy its style, or tidy it.
 
+### Keep it easy to change
+
+- **Leave each file a little better.** When a file is hard to read or passes about 250 lines, split it by reason to change, in a pull
+  request of its own that changes nothing else.
+- **Patterns we use:** a pure function that decides, and a thin shell that acts. Data that describes a thing (`Thing`, `Entry`, `MapPlan`),
+  and one engine that reads it. Small abilities put together. If a new thing needs a change in the engine, the description lacks a field.
+- **The third time, build a tool.** If a step is slow or done by hand again and again, make it quick or make it a command.
+- Take out what nothing uses.
+
 ### Style
 
 - TypeScript, checked strictly. No Python in the project.
@@ -277,12 +291,14 @@ style.html      the art style on one small scene; catalogue.html is the catalogu
 
 | Command | What it does | Time |
 |---|---|---|
-| `npm test` | Lint, types, the map, every shape, the world walked on foot, and the rules of the project | half a minute |
+| `npm test` | Lint, types, the map, every shape, the world walked on foot, and the rules of the project | 20 seconds |
 | `npm run build` | Builds the site into `dist/` | seconds |
-| `npm run check` | Plays the built game in a browser, opens the whole catalogue, and compares the art style with its kept pictures. Add `-- demo`, `-- catalogue` or `-- style` for one part | 2 to 4 minutes |
+| `npm run check` | Plays the built game in a browser, opens the whole catalogue, and compares the art style with its kept pictures. Add `-- demo`, `-- catalogue` or `-- style` for one part | about 90 seconds |
 | `npm run dev` | Serves the game while you work | |
 | `npm run inventory` | Writes the list of the catalogue again, and says what is still to be filled in | seconds |
 | `npm run archive -- COMMIT FOLDER` | Takes fixed pictures of the meadow in another version, with what each one costs. Tried on `e94f9a4` and `2eefc4f`; others may need a change to `check/archive/shoot.cjs`. Needs Podman. The places are in `check/archive/route.json` | over an hour |
+
+The checks find Playwright's own browser, or the one a cloud machine keeps. To use another: `CHROMIUM=/path/to/chrome-headless-shell npm run check`.
 
 - Test against the **real world**, not only against the code: gradients, curves, heights and widths come from cited sources.
 - A bug gets a check that fails first, then the fix. If a computer could have found it, teach `test/map.ts` or `test/shapes.ts` to.
@@ -293,7 +309,8 @@ style.html      the art style on one small scene; catalogue.html is the catalogu
 
 ### Agent visual review
 
-Commit the changes first. Full verification keeps the rendered images in a fresh local folder
+Commit the changes first. Look at five pictures or so: three of the game, and the catalogue entries that matter. The style check
+compares the kept pictures by itself, so those are listed only if the pull request changes them. Full verification keeps the rendered images in a fresh local folder
 under `visual-review/`. Include changed catalogue entries with `REVIEW_IDS=cow,grass` and, for a story
 in the working copy, add `REVIEW_STORY=POL-204` to put the relevant checks in the prompt. An absorbed
 code finds the story that absorbed it.
@@ -328,10 +345,15 @@ merging. Never refresh pictures just to pass or defer approval to a later review
 
 - Run `npm run verify` locally before opening each pull request and again after any changes.
   On Apple silicon, use `npm run verify:podman` for the same checks in Linux browsers.
-  Include the results in the pull request. This runs all three checks below in order.
+  Include the results in the pull request. If only `POL.json` or a guide changed, it runs the tests alone, and no review is needed.
 - Do not add or trigger CI workflows for pull request checks. Run them locally so work can
   continue without waiting for a CI runner. Keep the existing deployment workflow for `main`.
-- One story, one pull request, from a branch. A new idea starts as a story in `POL.json`, with criteria that can be checked, before any code.
+- **Keep it small.** One thing that can be looked over in ten minutes: aim for under 300 changed lines, without data and pictures. A large
+  story is several pull requests, each of which leaves the game better and playable. Move or tidy code in one, change what it does in another.
+- **Merge it the same day.** Open it when it passes, read the whole diff once as a stranger would, mend, merge, and check that the site was
+  published. An open pull request goes before new work.
+- **Say so before you move a shared file**, to any thread that uses it.
+- One story at a time, from a branch. A new idea starts as a story in `POL.json`, with criteria that can be checked, before any code.
 - Merge only when `npm test`, `npm run build`, `npm run check` and `npm run review` all pass. Merging to `main` publishes the site, so leave nothing finished on another branch.
 - Change `README.md` if the player can do something new. Keep it short, and keep its "work in progress" banner until the owner says to take it down.
 - Write for a reader who is not a programmer: short, plain, what changed for the player first.

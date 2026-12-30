@@ -105,7 +105,7 @@ async function begin(): Promise<void> {
   tick(performance.now());
   document.body.classList.add('ready');
   canvas.focus();
-  if (matchMedia('(pointer: fine)').matches) say('Drag to look round.');
+  if (!document.body.classList.contains('touch')) say('Drag to look round.');
 }
 
 export const clock = (hour: number): string => {
