@@ -1142,6 +1142,51 @@
               "date": "2026-12-30",
               "by": "Anirudh"
             }
+          },
+          {
+            "id": 95043,
+            "wave_id": 1001,
+            "position": 14,
+            "title": "Take out what nothing uses",
+            "goal": "Less to read, and hints that can be trusted next time.",
+            "details": "Asked for by Anirudh: remove dead code. The other threads were asked first. legacy/, maps/, references/ and archive/ wait for their stories, and stay.",
+            "status": "done",
+            "assignee": "thread \"Speed up game loading\"",
+            "blocked_reason": "",
+            "summary": "Four unused helpers, two unused constants and four re-exports are gone, and fourteen names are private to their file. knip.json tells the tool where the pages and checks begin.",
+            "started_at": 1798615297800,
+            "completed_at": 1798615297800,
+            "code": "POL-943",
+            "worked_by": [],
+            "tasks": [],
+            "checks": [
+              {
+                "id": 97430,
+                "story_id": 95043,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "The search for unused code finds nothing in src, test or check.",
+                "status": "passed",
+                "evidence": "npx knip@6 with the new knip.json: no findings. Before: 33 names.",
+                "checked_by": "claude",
+                "checked_at": 1798615297800
+              },
+              {
+                "id": 97431,
+                "story_id": 95043,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "The game and its pictures are unchanged.",
+                "status": "passed",
+                "evidence": "npm run verify: 0 wrong; the kept style pictures match.",
+                "checked_by": "claude",
+                "checked_at": 1798615297800
+              }
+            ],
+            "added": {
+              "date": "2026-12-30",
+              "by": "Anirudh"
+            }
           }
         ],
         "agent_checks": []

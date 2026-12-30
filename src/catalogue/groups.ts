@@ -3,7 +3,7 @@ export const GROUP_ORDER = [
   'Trains', 'Inside the trains', 'Railway', 'Landmarks', 'Homes and buildings', 'Round the houses', 'Boats', 'By the water',
   'Animals', 'Butterflies, bees and fireflies', 'Trees and bushes', 'Flowers', 'Grass', 'Land', 'Lights', 'Smoke, steam and weather',
 ] as const;
-export const EVERYWHERE = 'All over the island';
+const EVERYWHERE = 'All over the island';
 /** Shelves within a group. Any that is not named here comes after, in the order it is met. */
 const SHELVES = [
   'Whole trains', 'Firnmere railway', 'Lakeside Express', 'Meadow Local', 'Mountain Goods', 'Tea Garden Railcar', 'Moonlight Sleeper',

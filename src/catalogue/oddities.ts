@@ -173,8 +173,3 @@ export const ODDITIES: readonly Oddity[] = [
     where: ['src/style/shaders/grass.ts'], check: null,
   },
 ];
-export const oddity = (id: string): Oddity => {
-  const o = ODDITIES.find((q) => q.id === id);
-  if (!o) throw new Error(`there is no oddity called ${id}`);
-  return o;
-};

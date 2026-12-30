@@ -10,7 +10,7 @@ import { tint } from './joinery.ts';
 // from the top of the rail.
 export const ENGINE = 2.9;
 export const COACH = 4.1;
-export const COACHES = 3;
+const COACHES = 3;
 const GREEN: Paint = { color: '#356b4e', kind: 'metal' };
 const BLACK: Paint = { color: '#33363b', kind: 'metal' };
 const RED: Paint = { color: '#b0382f', kind: 'metal' };

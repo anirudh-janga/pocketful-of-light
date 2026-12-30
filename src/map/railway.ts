@@ -3,8 +3,8 @@ import type { Point } from '../lib/numbers.ts';
 import type { Stream } from './streams.ts';
 // The railway: a closed line whose height is worked out from the land it crosses, never
 // steeper than a real one, and high enough over every stream for a bridge.
-export const STEP = 0.5;
-export const STEEPEST = 0.025; // see test/standards.ts
+const STEP = 0.5;
+const STEEPEST = 0.025; // see test/standards.ts
 const CLEAR = 1.9; // rail above water at a bridge
 
 export interface Crossing { at: number; from: number; to: number; stream: string; water: number }

@@ -8,7 +8,7 @@ import { whites } from './skies.ts';
 // keeps it from happening. If one comes back, this is where to see it.
 
 /** 1 up to 4 and back again, with a rest at both ends. */
-export const thereAndBack = (t: number, seconds = 14): number => {
+const thereAndBack = (t: number, seconds = 14): number => {
   const s = (t % seconds) / seconds;
   const up = s < 0.5 ? s * 2 : 2 - s * 2;
   return 1 + 3 * Math.min(1, Math.max(0, up * 1.2 - 0.1));
