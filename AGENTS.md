@@ -219,7 +219,7 @@ src/world/      the world being built and lived in; the state; the timetable; th
 src/detail/     sizer, store, and the makers that work in the background
 src/style/      the art style by itself: light, sky, pencil, surfaces, grass, water. Needs only Three.js and lib
 src/draw/       draws our world in that style: crowd, land, water, and how much this machine can draw
-src/player/     hands, looking with the mouse, walking, what your eyes see
+src/player/     hands, the sticks for fingers, walking, what your eyes see
 src/sound/      what you hear
 src/page/       the sheets that open over the world
 src/catalogue/  every thing, one at a time, and the oddities
@@ -311,7 +311,9 @@ code finds the story that absorbed it.
 ## Screens, input and speed
 
 - Design at 1440 x 900 and 1920 x 1080, then see that it still works at tablet and phone size.
-- Every action has a key and a button. Never depend on hovering, or on a touch gesture, alone. The mouse looks round without a button being held.
+- Every action has a key and a button. Never depend on hovering, or on a touch gesture, alone. On a Mac you
+  click and drag to look; on a touch screen there is one stick to walk and one to look, and dragging looks too. A press that
+  neither moves nor lasts is a tap, and never also a look.
 - Buttons are at least 44 px for touch, and stay clear of rounded corners.
 - `src/draw/pace.ts` starts from what the machine says it is, and lowers quality step by step if frames are slow.
 - No random grain fixed to the screen, and no pattern finer than a dot of it: both crawl as you move. In ground colours, fade fine marks with `fine()`.

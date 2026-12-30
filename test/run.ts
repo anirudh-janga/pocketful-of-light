@@ -10,7 +10,7 @@ for (const [what, how] of [['lint', 'npx eslint src legacy test'], ['types', 'np
     bad.push(`${what} found mistakes`);
   }
 }
-for (const part of ['map', 'shapes', 'animals', 'world', 'year', 'ride', 'style', 'catalogue', 'project']) {
+for (const part of ['map', 'shapes', 'animals', 'world', 'year', 'ride', 'stick', 'style', 'catalogue', 'project']) {
   const before = [count(), bad.length];
   await import(`./${part}.ts`);
   console.log(`${part}: ${count() - before[0]} checks${bad.length > before[1] ? `, ${bad.length - before[1]} wrong` : ''}`);
