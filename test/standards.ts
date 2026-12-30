@@ -12,6 +12,16 @@ export const STANDARDS: Readonly<Record<string, Standard>> = {
   hare: { long: [0.45, 0.65], source: 'Mountain hare, 45 to 65 cm. https://en.wikipedia.org/wiki/Mountain_hare' },
   duck: { long: [0.5, 0.65], source: 'Mallard, 50 to 65 cm. https://en.wikipedia.org/wiki/Mallard' },
 };
+/** How tall wild flowers stand, in metres. Ours may be up to twice the tallest, so that they show over our grass. */
+export const FLOWERS: Readonly<Record<string, { tallest: number; months: readonly [first: number, last: number]; source: string }>> = {
+  'flower-foxglove': { tallest: 2, months: [6, 8], source: 'Digitalis purpurea, 1 to 2 m, summer. https://www.rhs.org.uk/plants/5862/digitalis-purpurea/details' },
+  'flower-lupin': { tallest: 1.5, months: [5, 8], source: 'Lupinus polyphyllus, 1 to 1.5 m. https://www.rhs.org.uk/plants/10573/wd/details; '
+    + 'in flower for six months from early spring in New Zealand. https://www.nzpcn.org.nz/flora/species/lupinus-polyphyllus/' },
+  'flower-cornflower': { tallest: 0.8, months: [6, 8], source: 'Centaurea cyanus, to 80 cm, June to August. https://www.wildlifetrusts.org/node/326' },
+  'flower-cowslip': { tallest: 0.5, months: [4, 5], source: 'Primula veris, 10 to 50 cm. https://www.rhs.org.uk/plants/13892/primula-veris/details; '
+    + 'April to May. https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/cowslip/' },
+  'flower-clover': { tallest: 0.4, months: [5, 10], source: 'Trifolium pratense, to 40 cm, May to October. https://www.wildlifetrusts.org/node/399' },
+};
 export const RAIL = {
   steepest: 0.025, tightest: 50,
   source: 'Metre-gauge lines worked by small tank engines keep near 2.5%; the Rhaetian Railway curves down to 45 to 70 m. https://en.wikipedia.org/wiki/Rhaetian_Railway',
