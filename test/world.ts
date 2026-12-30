@@ -9,7 +9,7 @@ import { MOST, grown, thick } from '../src/style/shaders/grass.ts';
 import { apply, bent } from '../src/lib/matrix.ts';
 import { along } from '../src/map/railway.ts';
 import { curveOf } from '../src/things/bridges.ts';
-import { firstStep } from '../src/draw/pace.ts';
+import { firstStep, highest, stepAfter } from '../src/draw/pace.ts';
 import { Paths } from '../src/player/walk.ts';
 import { mixOf } from '../src/sound/mix.ts';
 import { things } from '../src/things/index.ts';
@@ -175,3 +175,14 @@ const heardAt = { hour: 23, stars: 1, toLake: 99, toStream: 99, high: 3, time: 0
 must('no birds by night', mixOf(heardAt).day === 0 && mixOf(heardAt).dawn === 0);
 must('a strong machine starts with all the detail', firstStep('ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max)', 16, false) === 0);
 must('a phone starts with less', firstStep('Apple GPU', 6, true) === 3);
+must('an iPad with a keyboard starts as an iPad', firstStep('Apple GPU', 8, false, 5) === 3);
+must('a Mac that will not name its chip starts in the middle', firstStep('Apple GPU', 8, false) === 2);
+const climb = (first: number, seconds: number): number => {
+  let step = first;
+  for (let k = 0; k < 9; k++) step = stepAfter(step, seconds, highest(first), false);
+  return step;
+};
+must('that Mac climbs to all the detail when its frames are quick', climb(2, 1 / 60) === 0);
+must('a phone climbs one step at most', climb(3, 1 / 60) === 2);
+must('slow frames bring any machine down', climb(0, 1 / 30) === 4);
+must('what was once too much is not tried again', stepAfter(2, 1 / 60, 0, true) === 2);

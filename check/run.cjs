@@ -1,7 +1,7 @@
 const { spawn } = require('child_process');
 // npm run check: plays the built site in a browser. `-- demo`, `-- catalogue` or `-- style` for one part.
 const only = process.argv[2];
-const jobs = [['demo', {}], ['style', {}], ['catalogue', { PART: '1/2' }], ['catalogue', { PART: '2/2' }]].filter(([name]) => !only || name === only);
+const jobs = [['demo', {}], ['style', {}], ...[1, 2, 3, 4].map((n) => ['catalogue', { PART: `${n}/4` }])].filter(([name]) => !only || name === only);
 let bad = 0;
 let left = jobs.length;
 for (const [name, env] of jobs) {
