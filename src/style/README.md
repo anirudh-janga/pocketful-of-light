@@ -55,4 +55,4 @@ One unit is about 3 metres, and marks such as bricks are sized for that.
 
 - `npm test` (`test/style.ts`): the folder needs nothing from the game, nobody outside it makes a look of their own, no colour is black or harsh, and shade is blue at every hour.
 - `npm run check -- style` (after `npm run build`): draws the scene in 11 ways and compares each with the picture kept in `check/style/`. If one is refused, what was drawn is put in `check/style/now/`.
-- **To change the style on purpose:** run `npm run style:keep`, look at every picture, and show the owner before and after. Never do it only to get a check to pass.
+- **To change the style on purpose:** run `npm run style:keep`, look at every picture, and link before and after pictures for agent review in the PR. Never do it only to get a check to pass.
