@@ -11,7 +11,6 @@ import type { Leaf, Paint } from '../style/paint.ts';
 // Every corner carries the LEVEL of detail it belongs to and the spot it GROWS from.
 // Coming closer lets it rise out of that spot, so finer detail is added and never swapped.
 
-export { KIND, hue } from '../style/paint.ts';
 export type { Kind, Leaf, Paint } from '../style/paint.ts';
 export type Level = 1 | 2 | 3 | 4;
 export const LEVELS: readonly Level[] = [1, 2, 3, 4];
@@ -297,20 +296,4 @@ function leavesOf(cards: Card[]): Leaves {
     }
   }
   return l;
-}
-
-/** How large a shape is, in units, with all its detail grown. */
-export function extent(shapes: readonly Shape[]): { low: V3; high: V3 } {
-  const low = [Infinity, Infinity, Infinity];
-  const high = [-Infinity, -Infinity, -Infinity];
-  for (const { solid, leaves } of shapes) {
-    for (const p of [solid?.position, leaves?.position]) {
-      if (!p) continue;
-      for (let i = 0; i < p.length; i++) {
-        low[i % 3] = Math.min(low[i % 3], p[i]);
-        high[i % 3] = Math.max(high[i % 3], p[i]);
-      }
-    }
-  }
-  return { low: low as unknown as V3, high: high as unknown as V3 };
 }

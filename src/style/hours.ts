@@ -74,7 +74,7 @@ const SET = 19.1;
 export const TILT: readonly number[] = [0.12, 0.4, -0.12, -0.4]; // about 12 April, 1 July, 12 October, 1 January
 
 /** Hours from noon to sunset. */
-export const halfDay = (tilt: number): number =>
+const halfDay = (tilt: number): number =>
   (Math.acos(clamp(-Math.tan(LATITUDE) * Math.tan(tilt), -1, 1)) * 12) / Math.PI;
 
 /** What the clock says, as an hour in the table: long days in summer, short ones in winter. */

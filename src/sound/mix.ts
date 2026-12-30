@@ -1,7 +1,7 @@
 import { mix, smooth } from '../lib/numbers.ts';
 // How much of each recording belongs to a place and an hour. Numbers only.
 export type Bed = 'dawn' | 'day' | 'marsh' | 'night' | 'stream' | 'pines';
-export const BEDS: readonly Bed[] = ['day', 'pines', 'stream', 'dawn', 'night', 'marsh'];
+const BEDS: readonly Bed[] = ['day', 'pines', 'stream', 'dawn', 'night', 'marsh'];
 export interface Heard { hour: number; stars: number; toLake: number; toStream: number; high: number; time: number; inside: boolean
   /** 1 in winter, and how much of the lake is ice */
   winter: number; ice: number }

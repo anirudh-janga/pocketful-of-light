@@ -1,0 +1,5 @@
+{
+  "exclude": ["types"],
+  "entry": ["src/main.ts", "src/catalogue/page.ts", "src/style/page.ts", "src/style/index.ts", "src/detail/maker.ts", "test/*.ts", "check/**/*.cjs"],
+  "project": ["src/**/*.ts", "test/**/*.ts", "check/**/*.cjs"]
+}

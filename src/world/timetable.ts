@@ -1,7 +1,6 @@
 import { along } from '../map/railway.ts';
 import type { Railway } from '../map/railway.ts';
 import type { RailSpot } from '../core/thing.ts';
-import { smooth } from '../lib/numbers.ts';
 // Where the train is at any moment. It is worked out from the time alone, so nothing
 // about it has to be saved, and it can never drift.
 export const SPEED = 2.6; // units a second: about 28 km/h, a slow mountain train
@@ -17,7 +16,7 @@ export function roundTrip(length: number): number {
 export const opening = (length: number): number => roundTrip(length) - 30;
 
 /** How far it has gone since it last stood at the station. */
-export function gone(length: number, time: number): { distance: number; speed: number } {
+function gone(length: number, time: number): { distance: number; speed: number } {
   const whole = roundTrip(length);
   const t = ((time % whole) + whole) % whole;
   if (t < WAIT) return { distance: 0, speed: 0 };
@@ -38,5 +37,3 @@ export function trainAt(r: Railway, time: number, back: number): RailSpot {
 }
 
 export const standing = (r: Railway, time: number): boolean => gone(r.length, time).speed < 0.02;
-/** How near the train has to be before anybody waiting would look up. */
-export const isNear = (gap: number): number => smooth(24, 8, gap);
