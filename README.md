@@ -40,8 +40,10 @@ npm run build      # the site, into dist/
 npm run check      # after a build: plays the game in Chromium
 ```
 
-Before opening a pull request, run `npm run verify` locally. It runs the tests, builds the site
+Before opening a pull request, commit your changes and run `npm run verify` locally. It runs the tests, builds the site
 and checks it in Chromium. Repeat after any changes and include the results in the pull request.
+Follow the printed prompt to review the saved pictures with a vision-capable agent.
+Fill in the local report and run `npm run review`. See [the review steps](AGENTS.md#agent-visual-review).
 On a fresh Linux machine, add `--with-deps` to the browser install command.
 Use `SAY=1 npm run verify` to see the renderer and the differences for each picture.
 

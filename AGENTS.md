@@ -307,6 +307,23 @@ style.html      the art style on one small scene; catalogue.html is the catalogu
 - **Look at pictures.** Checks do not see ugliness. Judge by day and by night, at desktop size first, then tablet and phone, from the train and from half a metre away on foot.
 - Say plainly what was not checked. The browser used has no graphics chip, so sound by ear, real speed, Safari and the feel of the controls need a real computer.
 
+### Agent visual review
+
+Commit the changes first. Full verification keeps the rendered images in a fresh local folder
+under `visual-review/`. Include changed catalogue entries with `REVIEW_IDS=cow,grass` and, for a story
+in the working copy, add `REVIEW_STORY=POL-204` to put the relevant checks in the prompt. For a newer
+story, read its checks in Agenda alongside the prompt.
+
+1. Open the printed `prompt.md` and use a vision-capable agent to inspect each image and reference.
+   The agent reading this can do that unless the story requires an independent or blind review.
+   For a blind comparison keep the key and labelled files away from the judge until the verdict.
+2. Fill in the adjacent `report.json`. Record a specific observation and verdict per image. Use
+   `pending` for anything you cannot inspect. Reproduce defects, test repairs and rerun verification.
+   Keep the additional story views, motion tests and device checks. A still cannot prove them.
+3. Run `npm run review` before opening or merging the PR. Include the result and findings in it.
+   This checks the latest report against the revision and images. The agent judges the pictures.
+   Never use a green automated run alone as visual approval.
+
 ## Screens, input and speed
 
 - Design at 1440 x 900 and 1920 x 1080, then see that it still works at tablet and phone size.
@@ -329,6 +346,6 @@ merging. Never refresh pictures just to pass or defer approval to a later review
 - Do not add or trigger CI workflows for pull request checks. Run them locally so work can
   continue without waiting for a CI runner. Keep the existing deployment workflow for `main`.
 - One story, one pull request, from a branch. A new idea starts as a story in agenda, with criteria that can be checked, before any code.
-- Merge only when `npm test`, `npm run build` and `npm run check` all pass. Merging to `main` publishes the site, so leave nothing finished on another branch.
+- Merge only when `npm test`, `npm run build`, `npm run check` and `npm run review` all pass. Merging to `main` publishes the site, so leave nothing finished on another branch.
 - Change `README.md` if the player can do something new. Keep it short, and keep its "work in progress" banner until the owner says to take it down.
 - Write for a reader who is not a programmer: short, plain, what changed for the player first.

@@ -1,4 +1,5 @@
 const { play, tools } = require('./browser.cjs');
+const { screenshot } = require('./review/capture.cjs');
 // Plays the built valley: look, walk, ride, and let a thing in.
 const READY = 'globalThis.demo && document.body.classList.contains("ready")';
 play(4311, '?still', READY, async (p, must) => {
@@ -20,6 +21,7 @@ play(4311, '?still', READY, async (p, must) => {
     const near = Math.min(...world.beings.filter((b) => b.thing.id === 'coach').map((b) => Math.hypot(b.at[12] - at.x, b.at[14] - at.z)));
     return world.state.you.aboard && you.way === 'eyes' && near < 1.5;
   }));
+  await screenshot(p, 'train');
   await see(() => { // and now on foot, by the first view
     const { you, land } = { you: demo.world.state.you, land: demo.world.land };
     const { at, look } = land.map.views[0];
@@ -35,6 +37,8 @@ play(4311, '?still', READY, async (p, must) => {
   must('there is a picture', first.shades > 6, `${first.shades}`);
   must('there is grass', first.blades > 1000, `${first.blades}`);
   must('there are homes in sight', first.seen.includes('farmhouse'), first.seen.join());
+
+  await screenshot(p, 'valley');
 
   // The mouse looks round by itself after one click, and Esc gives it back.
   const facing = () => see(() => [demo.world.state.you.turn, demo.world.state.you.pitch]);
@@ -156,6 +160,7 @@ play(4311, '?still', READY, async (p, must) => {
       return unlike(a, dots(demo.view.renderer)) > 1;
     }, season));
   }
+  await screenshot(p, 'winter');
   const cold = await see(() => { // it is winter now
     const { view, world } = demo;
     const drawn = [...view.crowd.families].filter(([key, f]) => /^(cow|flowers)\|/.test(key)

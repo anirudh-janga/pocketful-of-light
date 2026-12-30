@@ -1,4 +1,5 @@
 const { play, tools } = require('./browser.cjs');
+const { screenshot, selected } = require('./review/capture.cjs');
 const { rows } = require('../test/catalogue-inventory.json');
 // Opens every entry in the catalogue, in turn, and asks each new thing for all it can do.
 // PART=1/2 does half of them, so that two can run side by side.
@@ -77,5 +78,20 @@ play(4311 + part, 'catalogue.html?still', 'globalThis.catalogue', async (p, must
       await new Promise((ok) => setTimeout(ok, 100));
       return catalogue.now.entry.id === b;
     }, [from, to]));
+  }
+  const requested = ids.filter((id, k) => selected.has(id) && k % parts === part - 1);
+  if (requested.length) await p.setViewportSize({ width: 1440, height: 900 });
+  for (const id of requested) {
+    await p.evaluate(async (id) => {
+      const { stage, choose } = catalogue;
+      choose(id);
+      stage.resize();
+      stage.home();
+      stage.step(1);
+      stage.draw();
+      await stage.made.ready?.();
+      stage.draw();
+    }, id);
+    await screenshot(p, 'catalogue-' + id);
   }
 });

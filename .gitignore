@@ -3,3 +3,5 @@ dist
 .DS_Store
 dist-studio
 check/style/now
+
+/visual-review/
