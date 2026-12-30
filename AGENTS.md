@@ -37,6 +37,9 @@ Read `plan.context` in it first. It holds the direction Anirudh set, which wins 
 - A new idea starts as a story in `POL.json`, numbered on from the highest `POL-9xx`, with `added` saying whose it is.
 - **Never delete a story.** One that will not be done gets `status` `wont_do` and a `decision` with the date and why, and moves to the last
   wave. Choices about the plan as a whole go in `plan.decisions`, so that we can remember why.
+- **The end of a wave.** The pull request that closes a wave's last open story gives the wave `finished`, with the date. Maintenance follows,
+  outside the building work, and gives it `maintenance`. Waves with `record` are only kept to look back on.
+- While a pull request called "Maintenance: …" is open and was changed in the last day, leave the files it touches alone.
 - A story whose `assignee` names a thread is being done there. Leave it to that thread.
 
 Words in older stories mean this now:
