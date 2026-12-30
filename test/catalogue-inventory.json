@@ -1,6 +1,6 @@
 {
  "about": "Every entry of the catalogue, one row each. npm run inventory writes it again from the catalogue; stories, defects and changes are written by hand. study, drawing, check and the story of a defect are in agenda.",
- "revision": "95e6d5e",
+ "revision": "1374462",
  "since": "e29820d",
  "changes": [
   {"id":"odd-sundial","how":"added","pull":"#81","why":"A new oddity"},
@@ -153,7 +153,7 @@
   {"id":"piece-saltwhistle-starfish","name":"Starfish","group":"By the water","kind":"sketch","stands":"sketch","looks":["Coral","Orange","Red"],"acts":[],"links":["old-piece-saltwhistle-starfish"],"study":"POL-633","drawing":"POL-649","defects":[{"story":"POL-657","what":"Oval arms"}]},
   {"id":"piece-saltwhistle-shell","name":"Shell","group":"By the water","kind":"sketch","stands":"sketch","looks":["Cream","Pink","Sand"],"acts":[],"links":["old-piece-saltwhistle-shell"],"study":"POL-634","drawing":"POL-650","defects":[{"story":"POL-656","what":"Shells like pebbles"}]},
   {"id":"piece-saltwhistle-driftwood","name":"Driftwood","group":"By the water","kind":"sketch","stands":"sketch","looks":[],"acts":[],"links":["old-piece-saltwhistle-driftwood"],"study":"POL-635","drawing":"POL-651","defects":[{"story":"POL-658","what":"Driftwood like poles"}]},
-  {"id":"cow","name":"Alpine cow","group":"Animals","kind":"thing","stands":"world","looks":["Brown","Red and white"],"acts":["","walk","graze","look","watch"],"links":["old-animal-cow","animal-cow"],"study":"POL-182","drawing":"POL-204"},
+  {"id":"cow","name":"Alpine cow","group":"Animals","kind":"thing","stands":"world","looks":["Brown","Red and white"],"acts":["","walk","graze","look","watch","pet"],"links":["old-animal-cow","animal-cow"],"study":"POL-182","drawing":"POL-204"},
   {"id":"fox","name":"Fox","group":"Animals","kind":"thing","stands":"drawing","looks":[],"acts":["","walk","sit","look","watch"],"links":["old-animal-fox","animal-fox"],"study":"POL-181","drawing":"POL-203","defects":[{"story":"POL-225","what":"A wedge-shaped sitting fox"}]},
   {"id":"duck","name":"Mallard","group":"Animals","kind":"thing","stands":"drawing","looks":["Drake","Duck"],"acts":[""],"links":["old-animal-duck","animal-duck"],"study":"POL-183","drawing":"POL-205"},
   {"id":"hare","name":"Mountain hare","group":"Animals","kind":"thing","stands":"world","looks":[],"acts":["","walk","graze","sit","look","watch"],"links":[],"study":"POL-804","drawing":"POL-806"},
@@ -169,7 +169,7 @@
   {"id":"animal-swan","name":"Swan","group":"Animals","kind":"sketch","stands":"sketch","looks":["On its own","The smallest","Together","Another group"],"acts":["","swim","dip"],"links":["old-animal-swan"],"study":"POL-193","drawing":"POL-215"},
   {"id":"animal-bird","name":"Songbird","group":"Animals","kind":"sketch","stands":"sketch","looks":["On its own","Together","Another group"],"acts":["","fly"],"links":["old-animal-bird"],"study":"POL-194","drawing":"POL-216"},
   {"id":"animal-eagle","name":"Eagle","group":"Animals","kind":"sketch","stands":"sketch","looks":[],"acts":["","soar","beat"],"links":["old-animal-eagle"],"study":"POL-195","drawing":"POL-217","defects":[{"story":"POL-235","what":"Leaf-shaped wings"}]},
-  {"id":"stalled","name":"Cow in the barn","group":"Animals","kind":"thing","stands":"world","looks":["Brown","Red and white"],"acts":["","graze","sit"],"links":[],"study":"POL-805","drawing":"POL-807"},
+  {"id":"stalled","name":"Cow in the barn","group":"Animals","kind":"thing","stands":"world","looks":["Brown","Red and white"],"acts":["","graze","sit","pet"],"links":[],"study":"POL-805","drawing":"POL-807"},
   {"id":"animal-dolphin","name":"Dolphins","group":"Animals","kind":"sketch","stands":"sketch","looks":["On its own","The smallest","Together","Another group"],"acts":["","swim","leap"],"links":["old-animal-dolphin"],"study":"POL-494","drawing":"POL-509"},
   {"id":"animal-stork","name":"Storks","group":"Animals","kind":"sketch","stands":"sketch","looks":["On its own","Together","Another group"],"acts":["","graze","look","watch"],"links":["old-animal-stork"],"study":"POL-528","drawing":"POL-542"},
   {"id":"animal-beaver","name":"Beavers","group":"Animals","kind":"sketch","stands":"sketch","looks":["On its own","The smallest","Together","Another group"],"acts":["","graze","look","watch"],"links":["old-animal-beaver"],"study":"POL-558","drawing":"POL-570"},

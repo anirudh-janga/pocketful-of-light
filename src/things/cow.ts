@@ -6,7 +6,7 @@ import type { V3 } from '../lib/matrix.ts';
 import { TAU, mix, smooth } from '../lib/numbers.ts';
 import { fold, fourLegs, hinge } from '../abilities/legs.ts';
 import type { Leg } from '../abilities/legs.ts';
-import { onGround, roam, settle } from '../abilities/roam.ts';
+import { called, onGround, petted, roam, settle } from '../abilities/roam.ts';
 import type { Habits, Roaming } from '../abilities/roam.ts';
 import { about } from '../abilities/year.ts';
 // The Alpine cow, 140 cm at the shoulder. Her markings, bell and ears held out wide come from the photographs
@@ -82,27 +82,31 @@ const EYES = { x: 0.073, y: 0.026, z: 0.047, turn: 0.95, r: 0.031 } as const;
 export const LOW = 0.135;
 
 /** How a cow holds herself. `low` is how far she has sunk down, with her legs folded under her. */
-export function cowPose(t: number, s: Pick<Roaming, 'gone' | 'going' | 'down' | 'alert'>, low = 0): Pose {
+export function cowPose(t: number, s: Pick<Roaming, 'gone' | 'going' | 'down' | 'alert'> & Partial<Pick<Roaming, 'joy' | 'facing'>>, low = 0): Pose {
   const legs = low ? fold(COW_LEGS, low) : fourLegs(COW_LEGS, s.gone, s.going, 0.3, 0.03);
   const still = 1 - s.going;
+  const { joy = 0, facing = 0 } = s;
+  const [own, sway] = [1 - Math.max(s.alert, joy), Math.sin(t * 2.1) * joy];
   const chew = Math.sin(t * 5) * 0.02 * still;
   const nod = Math.sin((s.gone / 0.3) * TAU * 2) * 0.03 * s.going;
   const bob = Math.abs(Math.sin((s.gone / 0.3) * TAU)) * 0.006 * s.going;
   const breath = Math.sin(t * 1.4) * 0.0015 * still;
   const up = bob + breath - low;
-  const raise = mix(-0.42, 0.95, s.down) + nod - s.alert * 0.16;
-  const neck = hinge(0, 0.395 + up - s.down * 0.055, 0.165, raise, Math.sin(t * 0.3) * 0.3 * (1 - s.down) * still * (1 - s.alert));
-  const tilt = Math.sin(t * 0.43) * 0.1 * (1 - s.down) * still + s.alert * 0.14; // her head to one side, when she sees you
-  const head = times(neck, hinge(0, 0.022, 0.115, mix(0.42, 0.28, s.down) + chew, 0, tilt));
-  const shut = blink(t);
+  const raise = mix(-0.42, 0.95, s.down) + nod - s.alert * 0.16 + joy * 0.12;
+  const neck = hinge(0, 0.395 + up - s.down * 0.055, 0.165, raise, Math.sin(t * 0.3) * 0.3 * (1 - s.down) * still * own + facing * 0.6);
+  const tilt = Math.sin(t * 0.43) * 0.1 * (1 - s.down) * still * (1 - joy) + s.alert * 0.14 + sway * 0.16; // her head to one side, when she sees you
+  const head = times(neck, hinge(0, 0.022, 0.115, mix(0.42, 0.28, s.down) + chew * (1 - joy) - joy * 0.16, facing * 0.4 + sway * 0.08, tilt));
+  const idle = Math.sin(t * 1.9) * 0.3 * smooth(0.2, 0.8, Math.sin(t * 0.7));
+  const swish = mix(idle, Math.sin(t * 4.2) * 0.45, joy);
+  const shut = Math.max(blink(t), smooth(0.35, 0.8, joy)); // she shuts her eyes for as long as she likes it
   const flick = Math.max(0, Math.sin(t * 0.9) - 0.93) * 9;
   return {
     body: [stand(0, up, 0)], neck: [neck], head: [head], strap: [neck],
     bell: [times(neck, stand(0, -0.088, 0.088, 0, 1, -raise))],
     lid: [-1, 1].map((m) => times(head, hinge(m * EYES.x, EYES.y, EYES.z, mix(-2.95, 0, shut), m * EYES.turn))),
     ear: [-1, 1].map((m) => times(head, hinge(m * 0.074, 0.052, -0.022, 0.1, 0,
-      -m * (1.72 - s.alert * 0.3 + Math.sin(t * 1.1 + m) * 0.05 - (m > 0 ? flick : 0) * Math.sin(t * 22) * 0.2)))),
-    tail: [hinge(0, 0.43 + up, -0.272, 0.22 - low * 2, 0, Math.sin(t * 1.9) * 0.3 * smooth(0.2, 0.8, Math.sin(t * 0.7)))], ...legs,
+      -m * (1.72 - s.alert * 0.3 + joy * 0.35 + Math.sin(t * 1.1 + m) * 0.05 - (m > 0 ? flick : 0) * Math.sin(t * 22) * 0.2)))),
+    tail: [hinge(0, 0.43 + up, -0.272, 0.22 - low * 2, 0, swish)], ...legs,
   };
 }
 
@@ -119,7 +123,7 @@ export const cow: Thing<Roaming> = {
   id: 'cow', name: 'Alpine cow', group: 'Animals', looks: COWS.map((c) => c.name), variants: 2, solid: 0.35,
   size: { long: 2.1, high: 1.4 },
   about: (_look, year) => about(year, 0, 2), // cattle spend the winter in the warm of the barn
-  acts: [['', 'A day in the meadow'], ['walk', 'Walk'], ['graze', 'Graze'], ['look', 'Chew and look about'], ['watch', 'Notice you']],
+  acts: [['', 'A day in the meadow'], ['walk', 'Walk'], ['graze', 'Graze'], ['look', 'Chew and look about'], ['watch', 'Notice you'], ['pet', 'Being petted']],
   recipe(look, seed, level) {
     const c = COWS[look];
     const pied = (mark: (at: V3) => number): Paint => (c.patch ? { color: c.patch, kind: 'pied', mark } : fur(c.coat));
@@ -231,6 +235,7 @@ export const cow: Thing<Roaming> = {
   step: (s, senses, dt) => roam(s, COW, senses, dt),
   where: (s, senses) => onGround(s, COW, senses, 0.28),
   pose: (s, senses) => cowPose(senses.time + s.seed, s),
+  use: { text: () => 'Pet the cow', act: petted, call: called, near: 1.6, middle: [0, 0.4, 0.12], round: 0.34 },
   joins: {
     animals(site) {
       const d = site.dice('herds');

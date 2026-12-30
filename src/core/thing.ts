@@ -29,6 +29,23 @@ export interface Senses {
 }
 export interface RailSpot { x: number; y: number; z: number; turn: number; climb: number; gone: number; speed: number }
 
+/** Something you can do to a thing when you are close to it, by a tap or with E. */
+export interface Use<State = unknown> {
+  /** what the button says, or null if there is nothing to do just now */
+  text(state: State): string | null;
+  /** pure: how it is afterwards */
+  act(state: State): State;
+  /** pure: how it is after a tap from too far away to touch it. Without this, nothing happens */
+  call?(state: State): State;
+  /** how near you have to be to its middle, in units */
+  near: number;
+  /** its middle, from where it stands, and how large it is to tap */
+  middle: V3;
+  round: number;
+  /** only from the side it faces, as with a cow in her stall */
+  front?: boolean;
+}
+
 export interface Placement {
   thing: string;
   look: number;
@@ -60,6 +77,9 @@ export interface Thing<State = unknown> {
   where?(state: State, senses: Senses): Mat4;
   /** where its moving parts are. Things without it hold still */
   pose?(state: State, senses: Senses): Pose;
+
+  /** what you can do with it */
+  use?: Use<State>;
 
   /** how much of it there is at this time of year, from 0 to 1. Things without it are always there */
   about?(look: number, year: Year): number;

@@ -21,6 +21,7 @@ On an iPad, *Share → Add to Home Screen* runs it full-screen.
 | **Look** | Click and drag, or the left and right arrows | The right stick, or drag anywhere else |
 | **Come closer** | Scroll, or + and - | Pinch |
 | **Get on or off the train** | You begin on board. E, while it waits at the station | The button that appears |
+| **Pet a cow** | Click her, or E when you are beside her. A click from further off calls her over | Tap her, or the button that appears |
 | **See the train from outside** | V, on board | The button |
 | **Change the hour, the season** | T, Y | The buttons at the top |
 | **Sound** | M | The button at the top |

@@ -5,7 +5,7 @@ import type { Mat4 } from '../lib/matrix.ts';
 import type { Senses } from '../core/thing.ts';
 // Going about on land, for anything with legs. A small state machine: it is always in
 // one mood, and each mood ends by choosing the next. Pure: it only reads what it senses.
-export type Mood = 'walk' | 'graze' | 'look' | 'sit' | 'watch';
+export type Mood = 'walk' | 'graze' | 'look' | 'sit' | 'watch' | 'pet' | 'follow';
 
 export interface Roaming {
   mood: Mood;
@@ -26,6 +26,10 @@ export interface Roaming {
   down: number;
   seated: number;
   alert: number;
+  /** how much it is enjoying being petted, 0 to 1 */
+  joy: number;
+  /** how far its head is turned towards you, in radians; to its left is more */
+  facing: number;
   rolls: number;
   seed: number;
 }
@@ -49,7 +53,7 @@ export function settle(seed: number, at: Mat4, first: Mood): Roaming {
   const [x, z] = [at[12], at[14]];
   return {
     mood: first, left: d.between(1, 9), x, z, turn, toX: x, toZ: z, homeX: x, homeZ: z, gone: d.next() * 5, going: 0,
-    down: first === 'graze' ? 1 : 0, seated: first === 'sit' ? 1 : 0, alert: 0, rolls: 0, seed,
+    down: first === 'graze' ? 1 : 0, seated: first === 'sit' ? 1 : 0, alert: 0, joy: 0, facing: 0, rolls: 0, seed,
   };
 }
 
@@ -72,6 +76,24 @@ function choose(s: Roaming, h: Habits, senses: Senses): Roaming {
   return { ...next, mood: h.pastimes[0][0], left: 4 };
 }
 
+const PETTED = 5; // seconds it enjoys one stroke
+const FOND = 24; // seconds it stays by you afterwards
+const [NEAR, OFF] = [1.25, 1.9]; // it stops this near to you, and sets off again when you are this far
+const NECK = 1; // radians it can turn its head to either side
+
+/** You stroke it. Again while it still enjoys it, and it goes on for longer. */
+export const petted = (s: Roaming): Roaming => ({ ...s, mood: 'pet', left: PETTED });
+/** You call it over from a little way off. */
+export const called = (s: Roaming): Roaming => (s.mood === 'pet' ? s : { ...s, mood: 'follow', left: FOND });
+
+/** Coming along with you: it goes to you, and stops while there is still room between you. */
+function along(s: Roaming, senses: Senses, away: number): boolean {
+  const { visitor } = senses;
+  if (s.mood !== 'follow' || !visitor || away < (s.going > 0.3 ? NEAR : OFF)) return false;
+  const turn = Math.atan2(visitor[0] - s.x, visitor[1] - s.z);
+  return senses.dry(s.x + Math.sin(turn) * 0.5, s.z + Math.cos(turn) * 0.5);
+}
+
 export function roam(s: Roaming, h: Habits, senses: Senses, dt: number): Roaming {
   let n: Roaming = { ...s, left: s.left - dt };
   const you = senses.visitor ? Math.hypot(senses.visitor[0] - s.x, senses.visitor[1] - s.z) : Infinity;
@@ -82,22 +104,37 @@ export function roam(s: Roaming, h: Habits, senses: Senses, dt: number): Roaming
       const a = Math.atan2(n.x - n.homeX, n.z - n.homeZ) + 0.7;
       n = { ...n, toX: n.homeX + Math.sin(a) * h.range * 0.4, toZ: n.homeZ + Math.cos(a) * h.range * 0.4 };
     }
+  } else if (n.mood === 'pet') {
+    if (n.left <= 0) n = { ...n, mood: 'follow', left: FOND }; // it has taken to you
+  } else if (n.mood === 'follow') {
+    if (n.left <= 0 || !senses.visitor) n = choose(n, h, senses);
   } else if (you < h.shy && n.mood !== 'watch') n = { ...n, mood: 'watch', left: 3 };
   else if (n.mood === 'watch' && you < h.shy * 1.3) n = { ...n, left: Math.max(n.left, 1) };
   else if (n.left <= 0) n = choose(n, h, senses);
 
-  const walking = n.mood === 'walk';
+  const coming = along(n, senses, you);
+  if (coming) [n.toX, n.toZ] = senses.visitor!;
+  const walking = n.mood === 'walk' || coming;
+  const heeding = senses.visitor && (n.mood === 'watch' || n.mood === 'pet' || n.mood === 'follow');
+  const toYou = heeding ? veer(n.turn, Math.atan2(senses.visitor![0] - n.x, senses.visitor![1] - n.z)) : 0;
+  n.facing = ease(n.facing, clamp(toYou, -NECK, NECK), 3, dt);
+  n.joy = ease(n.joy, n.mood === 'pet' ? 1 : 0, 2.6, dt);
   n.going = ease(n.going, walking ? 1 : 0, 3, dt);
   n.down = ease(n.down, n.mood === 'graze' ? 1 : 0, 2, dt);
   n.seated = ease(n.seated, n.mood === 'sit' ? 1 : 0, 2.4, dt);
-  n.alert = ease(n.alert, n.mood === 'watch' ? 1 : 0, 4, dt);
+  n.alert = ease(n.alert, n.mood === 'watch' ? 1 : n.mood === 'follow' ? 0.5 : 0, 4, dt);
   const [dx, dz] = [n.toX - n.x, n.toZ - n.z];
   if (walking) {
     n.turn += clamp(veer(n.turn, Math.atan2(dx, dz)), -1.6 * dt, 1.6 * dt);
-    if (!asked && Math.hypot(dx, dz) < 0.25) n.left = 0;
+    if (n.mood === 'walk' && !asked && Math.hypot(dx, dz) < 0.25) n.left = 0;
+  } else if (n.mood === 'pet' && Math.abs(toYou) > NECK) { // you are behind it, so it steps round to see you
+    const by = Math.sign(toYou) * 0.7 * dt;
+    n.turn += by;
+    n.gone += Math.abs(by) * 0.15;
+    n.going = ease(n.going, 0.5, 6, dt);
   }
   const facing = walking ? smooth(1.6, 0.4, Math.abs(veer(n.turn, Math.atan2(dx, dz)))) : 1;
-  const step = h.pace * n.going * facing * (1 - n.seated) * dt;
+  const step = h.pace * (coming ? 1.7 : 1) * n.going * facing * (1 - n.seated) * dt;
   n.x += Math.sin(n.turn) * step;
   n.z += Math.cos(n.turn) * step;
   n.gone += step;
