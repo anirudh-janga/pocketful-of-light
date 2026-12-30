@@ -1,4 +1,4 @@
-const { execFileSync, spawnSync } = require('node:child_process');
+const { execFileSync, spawn, spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const path = require('node:path');
 const { views, prompt, storyChecks } = require('./prompts.cjs');
@@ -21,13 +21,19 @@ function execute(program, ...args) {
   return result.status === 0;
 }
 
-const npm = (...args) => execute(process.execPath, process.env.npm_execpath, ...args);
-if (!npm('test') || !npm('run', 'build')) process.exit(1);
-run.passed = execute(process.execPath, podman ? 'check/podman.cjs' : 'check/run.cjs');
-console.log('Visual review:', folder + '/prompt.md');
-fs.writeFileSync(folder + '/prompt.md', prompt(run, folder));
-run.evidence = evidence(folder, run.views);
-fs.writeFileSync(folder + '/run.json', JSON.stringify(run, null, 2));
-fs.writeFileSync(folder + '/report.json', JSON.stringify(template(run), null, 2));
-if (!run.passed) process.exitCode = 1;
-else console.log('Agent review pending. Inspect the images, fill in report.json and run npm run review.');
+const npm = (...args) => new Promise((done) => {
+  spawn(process.execPath, [process.env.npm_execpath, ...args], { stdio: 'inherit', env }).on('error', () => done(false)).on('exit', (code) => done(code === 0));
+});
+
+async function verify() {
+  if ((await Promise.all([npm('test'), npm('run', 'build', '--', '--logLevel', 'warn')])).includes(false)) process.exit(1);
+  run.passed = execute(process.execPath, podman ? 'check/podman.cjs' : 'check/run.cjs');
+  console.log('Visual review:', folder + '/prompt.md');
+  fs.writeFileSync(folder + '/prompt.md', prompt(run, folder));
+  run.evidence = evidence(folder, run.views);
+  fs.writeFileSync(folder + '/run.json', JSON.stringify(run, null, 2));
+  fs.writeFileSync(folder + '/report.json', JSON.stringify(template(run), null, 2));
+  if (!run.passed) process.exitCode = 1;
+  else console.log('Agent review pending. Inspect the images, fill in report.json and run npm run review.');
+}
+verify();

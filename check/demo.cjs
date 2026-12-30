@@ -55,15 +55,26 @@ play(4311, '?still', READY, async (p, must) => {
   must('dragging still turns you, the way the picture is pulled', dragged[0] > before[0] && !(await see(() => !!document.pointerLockElement)));
   await p.mouse.click(480, 300);
   must('one click lets the mouse look', await locked(true));
-  await p.mouse.move(560, 300, { steps: 4 });
-  const right = await facing();
-  must('moving right looks right', right[0] < dragged[0] - 0.05, `${dragged} ${right}`);
-  await p.mouse.move(560, 360, { steps: 4 });
-  must('moving down looks down', (await facing())[1] < right[1] - 0.05);
+  // While the mouse is held, a browser without a screen sends moves of its own between ours. So these
+  // moves are made and measured in one go, before any other can come.
+  const moved = (x, y) => see(([movementX, movementY]) => {
+    const { you } = demo.world.state;
+    const from = [you.turn, you.pitch];
+    for (let k = 0; k < 4; k++) document.dispatchEvent(new MouseEvent('mousemove', { movementX, movementY }));
+    return [you.turn - from[0], you.pitch - from[1]];
+  }, [x, y]);
+  const right = await moved(20, 0);
+  must('moving right looks right', right[0] < -0.05 && right[1] === 0, String(right));
+  const down = await moved(0, 15);
+  must('moving down looks down', down[1] < -0.05 && Math.abs(down[0]) < 1e-9, String(down));
   must('buttons say their keys', await see(() => getComputedStyle(document.querySelector('#hour'), '::after').content.includes('T')));
-  const looking = await facing();
-  await p.mouse.click(560, 360);
-  must('a click while looking changes nothing', await see(() => document.body.classList.contains('looking')) && String(await facing()) === String(looking));
+  must('a click while looking changes nothing', await see(() => {
+    const { you } = demo.world.state;
+    const from = String([you.turn, you.pitch]);
+    const at = { bubbles: true, pointerType: 'mouse', clientX: 480, clientY: 300 };
+    for (const what of ['pointerdown', 'pointerup']) demo.view.renderer.domElement.dispatchEvent(new PointerEvent(what, at));
+    return document.body.classList.contains('looking') && String([you.turn, you.pitch]) === from;
+  }));
   must('there is no camera, shutter or album', await see(() => !document.querySelector('#shutter, #album, #flash') && !/album|photo|picture/i.test(document.body.innerText)));
   await see(() => document.exitPointerLock());
   must('the mouse can be given back', await locked(false));

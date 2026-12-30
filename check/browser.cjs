@@ -1,6 +1,16 @@
 // What both checks share: a server for the built site, a browser, and a way to count.
 const { spawn } = require('child_process');
+const fs = require('node:fs');
+const path = require('node:path');
 const { chromium } = require('playwright');
+
+/** Playwright's own browser, or else the one this machine keeps for it, as machines in the cloud do. */
+const which = () => {
+  if (process.env.CHROMIUM) return process.env.CHROMIUM;
+  if (process.env.DESKTOP_CHROMIUM === '1') return undefined;
+  const kept = path.join(process.env.PLAYWRIGHT_BROWSERS_PATH || '', 'chromium_headless_shell');
+  return process.env.PLAYWRIGHT_BROWSERS_PATH && !fs.existsSync(chromium.executablePath()) && fs.existsSync(kept) ? kept : undefined;
+};
 
 const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
 exports.play = async (port, page, ready, tests) => {
@@ -19,7 +29,7 @@ exports.play = async (port, page, ready, tests) => {
     const desktop = process.env.DESKTOP_CHROMIUM === '1';
     // The software renderer needs time for large frames.
     if (desktop) args.push('--disable-gpu-watchdog');
-    browser = await chromium.launch({ args, headless: !desktop, executablePath: process.env.CHROMIUM || undefined });
+    browser = await chromium.launch({ args, headless: !desktop, executablePath: which() });
     const p = await browser.newPage({ viewport: { width: 960, height: 600 } });
     if (process.env.SAY) {
       const renderer = await p.evaluate(() => {
