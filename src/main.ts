@@ -20,13 +20,13 @@ const HOURS = [5.6, 9.2, 13, 18.9, 22.5];
 const asked = new URLSearchParams(location.search);
 
 async function begin(): Promise<void> {
+  const store = new Store(); // the makers get ready on threads of their own while the land is worked out here
   await new Promise((r) => setTimeout(r, 30)); // let the words be seen first
   const land = new Land(firnmere);
   const { at, look } = firnmere.views[0];
   const keeper = localStorage;
   const state = restore(fresh(at[0], at[1], Math.atan2(at[0] - look[0], at[1] - look[1])), keeper);
   const world = new World(land, things(), new Gate(ADMITTED), state).build();
-  const store = new Store();
   const canvas = $<HTMLCanvasElement>('view');
   const view = new View(canvas, world, store);
   const you = new Explorer(world);
