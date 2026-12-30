@@ -9,6 +9,7 @@
     "test": "node --experimental-strip-types --no-warnings test/run.ts && node --test check/review/report.test.cjs",
     "verify:podman": "node check/review/verify.cjs --podman",
     "check": "node check/run.cjs",
+    "watch": "node check/watch.cjs",
     "inventory": "node --experimental-strip-types --no-warnings test/list-catalogue.ts",
     "archive": "node check/archive/run.cjs",
     "verify": "node check/review/verify.cjs",
