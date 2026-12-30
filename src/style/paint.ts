@@ -9,6 +9,8 @@ export const KIND = {
   leafy: 11,
   /** fur with markings: a pale coat, and patches of the paint's own colour where its `mark` says */
   pied: 12,
+  /** a stem that grows from the ground, and all it carries: it also leans out of the way of your feet */
+  flower: 13,
 } as const;
 export type Kind = keyof typeof KIND;
 export interface Paint {

@@ -26,6 +26,8 @@ export const LIKENESS: Readonly<Record<string, readonly string[]>> = {
   'flowers/4': ['plants/campion-1', 'plants/campion-2'],
   'flower-daisy': ['plants/daisy-1', 'plants/daisy-2'], 'flower-poppy': ['plants/poppy-1', 'plants/poppy-2'],
   'flower-buttercup': ['plants/buttercup-2', 'plants/buttercup-1'],
+  'flower-foxglove': ['plants/foxglove'], 'flower-lupin': ['plants/lupin'], 'flower-cornflower': ['plants/cornflower'],
+  'flower-cowslip': ['plants/cowslip'], 'flower-clover': ['plants/clover'],
   grass: ['plants/grass-1', 'plants/grass-2', 'plants/grass-3', 'plants/grass-4', 'plants/grass-5'],
   meadow: ['plants/meadow-1', 'plants/meadow-2', 'plants/meadow-3', 'plants/meadow-4', 'plants/meadow-5'],
   'land-lane': ['plants/lane-1', 'plants/lane-2', 'plants/valley-8', 'plants/valley-7'],

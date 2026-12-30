@@ -7,7 +7,7 @@ import { mixOf } from '../src/sound/mix.ts';
 import { fresh, turnTo } from '../src/world/state.ts';
 import { iceOn, towards, warmth } from '../src/world/weather.ts';
 import { between, must } from './say.ts';
-import { JANUARY } from './standards.ts';
+import { FLOWERS, JANUARY } from './standards.ts';
 // The year goes round as it does outside: leaves fall, snow buries, cattle go in, ice comes and goes.
 const all = things();
 const amount = (id: string, look: number, season: number, ice = 0): number => all.get(id).about?.(look, { season, ice }) ?? 1;
@@ -36,6 +36,11 @@ const blooms = all.get('flowers').looks!.map((_, k) => k);
 must('no wild flower is out in winter', blooms.every((k) => amount('flowers', k, 3) === 0));
 must('all of them are out in summer', blooms.every((k) => amount('flowers', k, 1) === 1));
 must('some, not all, are out in spring', new Set(blooms.map((k) => amount('flowers', k, 0))).size === 2);
+for (const [id, { tallest, months: [first, last] }] of Object.entries(FLOWERS)) {
+  between(`${id} stands as high as we may draw it, for its real height`, all.get(id).size.high! / tallest, 0.5, 2);
+  const out = [0, 1, 2, 3].filter((season) => amount(id, 1, season) === 1); // spring is March to May, and so on round
+  must(`${id} flowers in its own months`, out.length > 0 && out.every((s) => s * 3 + 3 <= last && s * 3 + 5 >= first), out.join());
+}
 must('cattle are out from spring to autumn', [0, 1, 2].every((s) => amount('cow', 0, s) === 1));
 must('and in the warm all winter', amount('cow', 0, 3) === 0);
 must('the white hare is out only in winter', [0, 1, 2, 3].every((s) => amount('hare', 0, s) === (s === 3 ? 1 : 0)));
