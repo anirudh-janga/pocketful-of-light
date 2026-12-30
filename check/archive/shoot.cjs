@@ -61,9 +61,11 @@ async function take({ patch, time, day, view, scene, step, size: [w, h], timed }
     return cam;
   };
   const draw = (dt) => drawing.draw(place(), dt, dots);
+  // Versions with a camera could make ready without drawing. In later ones, drawing a frame is how it is done.
+  const ready = (dt) => (drawing.prepare ? drawing.prepare(place(), dt, dots.h) : draw(dt));
   let rounds = 0;
   do {
-    drawing.prepare(place(), 4, dots.h); // asks for shapes, and gives new parts time to grow in
+    ready(4); // asks for shapes, and gives new parts time to grow in
     await store.settled();
     drawing.crowd.welcome();
     rounds++;
