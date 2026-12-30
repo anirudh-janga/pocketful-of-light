@@ -22,6 +22,10 @@ export interface Senses {
   ground(x: number, z: number): number;
   /** may it stand here? */
   dry(x: number, z: number): boolean;
+  /** how far it is to the lake's shore; below 0 is water */
+  lake(x: number, z: number): number;
+  /** where everybody else who moves about is, and itself among them, so that nobody walks through another */
+  others: readonly Mat4[];
   /** a spot along the railway, `back` units behind the front of the train */
   rail(back: number): RailSpot;
   /** what the owner has asked to see in the catalogue, or '' */

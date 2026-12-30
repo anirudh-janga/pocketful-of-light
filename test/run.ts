@@ -7,7 +7,7 @@ const reading = [['lint', 'npx eslint src legacy test'], ['types', 'npx tsc -p .
   const said = await promisify(exec)(how).then(() => '', (e: { stdout: string; message: string }) => e.stdout || e.message);
   return [what, said];
 });
-for (const part of ['map', 'shapes', 'animals', 'reach', 'world', 'year', 'ride', 'stick', 'style', 'catalogue', 'plan', 'project']) {
+for (const part of ['map', 'shapes', 'animals', 'swim', 'reach', 'world', 'year', 'ride', 'stick', 'style', 'catalogue', 'plan', 'project']) {
   const before = [count(), bad.length];
   await import(`./${part}.ts`);
   console.log(`${part}: ${count() - before[0]} checks${bad.length > before[1] ? `, ${bad.length - before[1]} wrong` : ''}`);

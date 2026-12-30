@@ -24,7 +24,7 @@ between('a foot on the ground slides, as a share of the walk', slid, 0, 0.05);
 const habits = { pace: 0.3, range: 6, shy: 2, pastimes: [['graze', 5], ['look', 3]] as const };
 const senses = {
   time: 0, hour: 11, visitor: null, act: '', ground: () => 0, dry: (x: number) => x > -1.5,
-  rail: () => ({ x: 0, y: 0, z: 0, turn: 0, climb: 0, gone: 0, speed: 0 }),
+  lake: () => -9, others: [], rail: () => ({ x: 0, y: 0, z: 0, turn: 0, climb: 0, gone: 0, speed: 0 }),
 };
 let s = settle(5, STILL, 'graze');
 let furthest = 0;

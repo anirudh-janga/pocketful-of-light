@@ -165,7 +165,7 @@ Every object, from a lantern to a train, is described in the same way: a `Thing`
 - `about` says how much of it there is at a time of year, 0 to 1. Without it, a thing is always there.
 - `joins` says where it belongs in the world. It reads the land only through the `site` it is given.
 - `recipe`, `step`, `where` and `pose` are **pure**: same in, same out. All that a thing can notice comes in as `senses`.
-- Abilities are shared functions in `src/abilities/` (`roam`, `legs`, `float`), not parent classes.
+- Abilities are shared functions in `src/abilities/` (`roam`, `legs`, `swim`), not parent classes.
 
 ### The lifecycle and the gate
 
@@ -224,7 +224,7 @@ finer shapes made in the background, and the crowd (`src/draw/crowd.ts`) draws a
 src/lib/        numbers, dice, matrices. Knows nothing of the game
 src/core/       what a shape and a thing are; the lifecycle; the registry and the gate
 src/map/        the plan of the land: terrain, streams, railway, colours. Numbers only
-src/abilities/  roam, legs, float, year: shared by things
+src/abilities/  roam, legs, swim, year: shared by things
 src/things/     one description for each object; index.ts lists them all
 src/world/      the world being built and lived in; the state; the timetable; the weather; who is let in
 src/detail/     sizer, store, and the makers that work in the background
