@@ -4,7 +4,7 @@ const { rows } = require('../../test/catalogue-inventory.json');
 function storyChecks(code) {
   if (!code) return [];
   const { plan } = require('../../POL.json');
-  const story = plan.waves.flatMap((w) => w.stories).find((s) => s.code === code);
+  const story = plan.waves.flatMap((w) => w.stories).find((s) => (s.code === code && s.status !== 'cancelled') || s.absorbs?.includes(code));
   if (!story || story.status === 'cancelled') throw Error('No active story in POL.json for ' + code);
   return [
     '## ' + code + ' — ' + story.title,
