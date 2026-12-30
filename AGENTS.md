@@ -270,6 +270,15 @@ style.html      the art style on one small scene; catalogue.html is the catalogu
 - Never write `if (id === 'cow')` in the engine. Add a field to `Thing`, with a default that leaves the others alone.
 - `legacy/` is only to be looked at. Never import it outside `src/catalogue/sketches.ts`, copy its style, or tidy it.
 
+### Keep it easy to change
+
+- **Leave each file a little better.** When a file is hard to read or passes about 250 lines, split it by reason to change, in a pull
+  request of its own that changes nothing else.
+- **Patterns we use:** a pure function that decides, and a thin shell that acts. Data that describes a thing (`Thing`, `Entry`, `MapPlan`),
+  and one engine that reads it. Small abilities put together. If a new thing needs a change in the engine, the description lacks a field.
+- **The third time, build a tool.** If a step is slow or done by hand again and again, make it quick or make it a command.
+- Take out what nothing uses.
+
 ### Style
 
 - TypeScript, checked strictly. No Python in the project.
@@ -284,7 +293,7 @@ style.html      the art style on one small scene; catalogue.html is the catalogu
 |---|---|---|
 | `npm test` | Lint, types, the map, every shape, the world walked on foot, and the rules of the project | 20 seconds |
 | `npm run build` | Builds the site into `dist/` | seconds |
-| `npm run check` | Plays the built game in a browser, opens the whole catalogue, and compares the art style with its kept pictures. Add `-- demo`, `-- catalogue` or `-- style` for one part | under 2 minutes |
+| `npm run check` | Plays the built game in a browser, opens the whole catalogue, and compares the art style with its kept pictures. Add `-- demo`, `-- catalogue` or `-- style` for one part | about 90 seconds |
 | `npm run dev` | Serves the game while you work | |
 | `npm run inventory` | Writes the list of the catalogue again, and says what is still to be filled in | seconds |
 | `npm run archive -- COMMIT FOLDER` | Takes fixed pictures of the meadow in another version, with what each one costs. Tried on `e94f9a4` and `2eefc4f`; others may need a change to `check/archive/shoot.cjs`. Needs Podman. The places are in `check/archive/route.json` | over an hour |
@@ -300,7 +309,8 @@ The checks find Playwright's own browser, or the one a cloud machine keeps. To u
 
 ### Agent visual review
 
-Commit the changes first. Full verification keeps the rendered images in a fresh local folder
+Commit the changes first. Look at five pictures or so: three of the game, and the catalogue entries that matter. The style check
+compares the kept pictures by itself, so those are listed only if the pull request changes them. Full verification keeps the rendered images in a fresh local folder
 under `visual-review/`. Include changed catalogue entries with `REVIEW_IDS=cow,grass` and, for a story
 in the working copy, add `REVIEW_STORY=POL-204` to put the relevant checks in the prompt. An absorbed
 code finds the story that absorbed it.
@@ -333,10 +343,15 @@ merging. Never refresh pictures just to pass or defer approval to a later review
 
 - Run `npm run verify` locally before opening each pull request and again after any changes.
   On Apple silicon, use `npm run verify:podman` for the same checks in Linux browsers.
-  Include the results in the pull request. This runs all three checks below in order.
+  Include the results in the pull request. If only `POL.json` or a guide changed, it runs the tests alone, and no review is needed.
 - Do not add or trigger CI workflows for pull request checks. Run them locally so work can
   continue without waiting for a CI runner. Keep the existing deployment workflow for `main`.
-- One story, one pull request, from a branch. A new idea starts as a story in `POL.json`, with criteria that can be checked, before any code.
+- **Keep it small.** One thing that can be looked over in ten minutes: aim for under 300 changed lines, without data and pictures. A large
+  story is several pull requests, each of which leaves the game better and playable. Move or tidy code in one, change what it does in another.
+- **Merge it the same day.** Open it when it passes, read the whole diff once as a stranger would, mend, merge, and check that the site was
+  published. An open pull request goes before new work.
+- **Say so before you move a shared file**, to any thread that uses it.
+- One story at a time, from a branch. A new idea starts as a story in `POL.json`, with criteria that can be checked, before any code.
 - Merge only when `npm test`, `npm run build`, `npm run check` and `npm run review` all pass. Merging to `main` publishes the site, so leave nothing finished on another branch.
 - Change `README.md` if the player can do something new. Keep it short, and keep its "work in progress" banner until the owner says to take it down.
 - Write for a reader who is not a programmer: short, plain, what changed for the player first.
