@@ -12,6 +12,26 @@ This file says how the game is built and the rules for working on it. Keep it tr
 ## The work
 
 **What to build next is in agenda**, in the plan **Pocketful of Light** (`POL`), not in this repository. Do not add plans here.
+
+### Working autonomously
+
+Use Agenda for live assignments, dependencies, status and evidence. Read `POL.json` for the
+delegated review rules and wave checks. It is a working copy of the export and can have stale
+statuses. Match stories by code and wave checks by ID. Apply these rules to older requests for
+owner approval in Agenda as well. If an older brief conflicts with the game rules below, follow
+the game rules. Record the conflict in Agenda and leave incompatible checks open.
+
+- Choose and implement the option that best meets the story's acceptance criteria and post-success
+  checks. Preserve the settled game rules. For equally good results prefer the simpler reversible
+  change. Record the choice, alternatives, check IDs and evidence in Agenda and link them in the PR.
+- Agents can approve designs, admissions, baseline changes and replacements. When a check requires
+  a second or blind review, have a different agent repeat it. Record who reviewed it and the verdict.
+  Run each wave's `agent_checks` against the assembled build. Link the results in Agenda.
+- Verify, open the PR and merge passing work without waiting for the owner. Continue with the next
+  eligible story in wave order. If evidence or access is missing, keep that check open, record how
+  to resume, block only dependent work and move on. Never invent results or bypass an Agenda gate.
+  If nothing is eligible, wait for a change instead of repeatedly claiming the same blocked work.
+
 Some POL stories were written when the repository still held its plans. Read them like this:
 
 - **"DETAILS 1/2", "ISLAND 5" and the like** name an old plan and its stories. The text is in agenda, in the plan *Pocketful of Light: source plans* (`POS`), which is only for reading. Never claim from it. Where the two disagree, the POL story wins.
@@ -31,7 +51,7 @@ Some POL stories were written when the repository still held its plans. Read the
 3. **Keep evidence before redrawing.** Record each known fault in POL-789 with a failing picture
    or measurement. In the matching Correct story, repeat the check, show the fix and keep the test.
 4. **Get approval before admission.** Before changing `src/world/admitted.ts` to `'world'`, link the
-   owner's review in the pull request and include a picture taken in the game. Use `?gate`
+   agent's review in the pull request and include a picture taken in the game. Use `?gate`
    (`src/main.ts`) to try the drawing in its place first.
 5. **Label every close view.** Say whether the player can take it. On foot, eyes are 0.55 units
    above ground (`src/player/walk.ts`). A low catalogue camera can show a root. To show the player
@@ -42,7 +62,7 @@ Some POL stories were written when the repository still held its plans. Read the
    machine. A software renderer can show that the game works. Check playing speed on hardware
    in POL-785.
 8. **Check within the wave.** If a check needs a later wave, explain what is missing in Agenda
-   and use `block_story`. Leave the check open. When an owner decision replaces a check, record
+   and use `block_story`. Leave the check open. When a prior owner decision replaces a check, record
    both check IDs and the decision.
 9. **Give variety a reason.** Follow POL-132 and the design for each town. Explain why a plant
    grows there or a window opens that way. A count alone cannot tell you where either belongs.
@@ -64,7 +84,7 @@ fails. Measure the visible result at equal times across frame rates. Leave still
 
 ## The game, in rules that do not change
 
-These are the owner's decisions. Do not undo one without asking.
+These are the owner's decisions. Keep them fixed when choosing among proposals.
 
 - **An open world.** The player decides where to go and what to look at. Never fence off, order or unlock places, unless the ground itself is in the way. The aim is one island you can walk right across; add nothing that makes that harder.
 - **First person.** Ride any train or boat, get down at any station, walk anywhere dry, come close to anything. There is no camera, shutter or album: exploring is the game. The views of trains and boats from outside stay; in a tunnel, the view goes indoors. You never see your own body: grass and flowers move as you pass instead.
@@ -225,7 +245,7 @@ style.html      the art style on one small scene; catalogue.html is the catalogu
 3. **Look** at it in the catalogue: every level, look and act, by day and night, in all four seasons. If it takes the place of a sketch, name the two in `DONE` in `src/catalogue/sketches.ts`.
 4. **Let it in** after the catalogue review, passing tests and [approval](#ten-rules-for-each-story).
    Change its word to `'world'`, then look at it in its place.
-5. **Delete** the sketch from `legacy/` when the owner likes the new one better.
+5. **Delete** the sketch from `legacy/` once an agent links evidence that the replacement is better and old links work.
 
 ### The catalogue
 
@@ -282,7 +302,7 @@ style.html      the art style on one small scene; catalogue.html is the catalogu
 Attach the revision, exact replay command, inputs, expected and actual results for each check.
 When two changes touch the same kept picture, record their common starting commit and merge one
 at a time. Compare the second against updated `main`. Show its effect alone and both changes together.
-Get the owner's approval for any intentional change to a kept picture in that pull request before
+Get a reviewing agent's approval for any intentional change to a kept picture in that pull request before
 merging. Never refresh pictures just to pass or defer approval to a later review.
 
 - Run `npm run verify` locally before opening each pull request and again after any changes.
