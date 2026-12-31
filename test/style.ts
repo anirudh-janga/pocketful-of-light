@@ -5,6 +5,7 @@ import { daylight, sunAt, tableHour, TILT } from '../src/style/hours.ts';
 import { CLOSE, WIDE, shadesNear } from '../src/style/sky.ts';
 import { light } from '../src/style/light.ts';
 import { steady } from '../src/style/steady.ts';
+import { lawnDots } from '../src/style/clippings.ts';
 import { cross, dot, unit } from '../src/lib/matrix.ts';
 import type { V3 } from '../src/lib/matrix.ts';
 import { between, must } from './say.ts';
@@ -113,3 +114,17 @@ light.uMiddle.value.set(100, 2, 50);
 must('a thing beside you is in the fine picture', shadesNear(103, 2, 50, 1));
 must('so is a tall tree far off towards the sun, whose shadow falls by you', shadesNear(130, 32, 50, 1));
 must('one as far off to the side is not', !shadesNear(100, 2, 80, 1));
+
+// ---- a mown lawn: its blades lie every way, and from far off it is no lighter or darker than the land under it
+{
+  const dots = lawnDots();
+  const side = Math.sqrt(dots.length);
+  between('how light a lawn is, taken together', dots.reduce((sum, v) => sum + v, 0) / dots.length, 0.49, 0.51);
+  const change = (by: number): number => dots.reduce((sum, v, i) => sum + (v - dots[(i + by) % dots.length]) ** 2, 0) / dots.length;
+  between('blades lie as much one way as the other', change(1) / change(side), 0.85, 1.18);
+  between('and slantwise', change(side + 1) / change(side - 1), 0.85, 1.18);
+  // no rows: beyond the width of a blade, no spot is like the spot a fixed way off
+  const spread = dots.reduce((sum, v) => sum + (v - 0.5) ** 2, 0) / dots.length;
+  const alike = [32, 40, 48, 64, 80, 100, 128].flatMap((k) => [change(k), change(k * side)]).map((c) => 1 - c / (2 * spread));
+  must('nothing in it comes back at even steps', Math.max(...alike.map(Math.abs)) < 0.12, alike.map((a) => a.toFixed(2)).join());
+}

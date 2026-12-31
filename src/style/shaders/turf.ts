@@ -10,12 +10,12 @@ export const LAWN = 0.36;
 /** Grass kept shorter than this was mown, and is clipped: what animals graze is left longer (world/site.ts). */
 export const CLIPPED = 0.22;
 export const MOWED = `smoothstep(${CLIPPED},${CLIPPED - 0.04},kept)`;
-/** How many of the clumps a lawn needs, of 1: its pile hides the ground already. */
+/** How many of the clumps a lawn needs, of 1: the ground under it is painted as grass already. */
 export const SPARSE = 0.65;
 /** So near you, blades are bent; further off they are straight. */
 export const TURF_BENT = 1.2;
-/** The pile drawn into the ground: how many blades to a unit, side by side, and how deep it is. */
-const [CROWD, DEEP] = [105, 0.036];
+/** How many units of ground one side of the picture of a lawn covers (clippings.ts). */
+const COVERS = 0.55;
 /** The most clumps there can be to a square unit. */
 export const TURF_MOST = 1100;
 /** How many clumps to a square unit, so far off. The shader below must say the same. */
@@ -47,7 +47,7 @@ export const turfBlade = (length: string, tint: string, fallen: string): string 
   vec2 to=(xz-cameraPosition.xz)/max(R,.01);
   vec3 sd=normalize(vec3(-to.y,0.,to.x)*smoothstep(.1,1.4,R)+vec3(-dir.y,0.,dir.x)*.6);
   P=vec3(xz.x-modelMatrix[3].x,ground(xz)-.006,xz.y-modelMatrix[3].z)+vec3(bd.x*along,1.-.2*dot(bd,bd)*along,bd.y*along)*t*h+sd*position.x*w;
-  vG=vec4(position.x,cut?.45+.27*t:.42+.4*t,G*.1,aP.w);
+  vG=vec4(position.x,cut?.52+.3*t:.42+.4*t,G*.1,aP.w);
   if(cut) v=mix(.5,v,.4); // a lawn is all of one kind
   ${tint}
   float leaves=(1.-own.a)*uAutumn;
@@ -57,24 +57,14 @@ export const turfBlade = (length: string, tint: string, fallen: string): string 
   vTint=mix(vTint,vec3(.9,.92,.95),uSnow*.55);
   objectNormal=vec3(0.,1.,0.);`;
 
-/** The pile of a lawn, drawn into the ground: thousands of cropped blades that cost no triangles. It looks down between
- *  them from the top, a layer at a time, until it meets one. The higher up that is, the more light it has. */
-export const PILE = `
-  float close=turf*${MOWED}*(1.-smoothstep(.3,.75,fwidth(vW.x*${CROWD}.)+fwidth(vW.z*${CROWD}.)));
-  if(close>0.){
-  vec3 up=cameraPosition-vW;
-  vec2 slope=up.xz/max(up.y,.05);
-  slope*=min(1.,1.5/max(length(slope),.01));
-  vec2 lie=vec2(vW.x*.8+vW.z*.6,vW.z*.8-vW.x*.6)+vec2(gn(vW.xz*5.),gn(vW.zx*5.+9.))*.045; // or they would stand in rows
-  slope=vec2(slope.x*.8+slope.y*.6,slope.y*.8-slope.x*.6);
-  float soft=.72+.4*gn(vW.xz*11.), met=0., tone=.5;
-  for(int k=0;k<8;k++){
-    float high=1.-float(k)/8.;
-    vec2 q=(lie+slope*high*${DEEP})*${CROWD}., cell=floor(q);
-    float own=gh(cell), other=gh(cell+31.);
-    vec2 off=fract(q)-.5-(vec2(own,other)-.5)*(.35+.4*high); // each leans a little, its own way
-    off*=vec2(1.25-.5*own,.75+.5*own);
-    if(high<soft*(.7+.42*other)&&dot(off,off)<.17){ met=high; tone=own; break; }
-  }
-  diffuseColor.rgb*=mix(1.,mix(.72,1.62,met)*mix(.88,1.1,tone),close);
+/** A lawn close by, drawn into the ground from the picture in clippings.ts. It is read twice, turned and sized
+ *  differently, and which of the two shows wanders, so that nobody sees it come round again. */
+export const CLIPPINGS = `
+  float mowed=turf*${MOWED};
+  vec2 way=vW.xz/${COVERS.toFixed(2)}, wx=dFdx(way), wy=dFdy(way); // how fast it changes has to be asked outside the if
+  if(mowed>0.){
+  mat2 a=mat2(.8,-.6,.6,.8), b=mat2(.3,.8,-.8,.3);
+  float one=textureGrad(tLawn,a*way,a*wx,a*wy).r, two=textureGrad(tLawn,b*way+.37,b*wx,b*wy).r;
+  float lies=smoothstep(-.12,.12,(gn(vW.xz*1.7)-.5)*3.+two-one); // where they meet, the lighter blade lies on top
+  diffuseColor.rgb*=1.+mowed*(mix(one,two,lies)-.5)*1.7;
   }`;

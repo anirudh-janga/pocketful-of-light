@@ -216,4 +216,11 @@ export const ODDITIES: readonly Oddity[] = [
     cure: 'A box is open, with soil in it, and its plants are leaves and blossom all through. In winter only the soil is left.',
     where: ['src/things/window-box.ts'], check: 'test/shapes.ts',
   },
+  {
+    id: 'pegs', name: 'A lawn like a board of pegs', mended: true,
+    seen: 'Look down at a mown lawn on a phone: round pegs stand in rows where soft grass should be.',
+    why: 'The thickness of a lawn was worked out as one upright blade to each square of a grid. On a phone too few real blades stood over it to hide that.',
+    cure: 'The ground under a lawn is painted as cropped blades that lie every way, one over another, as in a photograph of one.',
+    where: ['src/style/clippings.ts', 'src/style/shaders/turf.ts'], check: 'check/demo.cjs',
+  },
 ];

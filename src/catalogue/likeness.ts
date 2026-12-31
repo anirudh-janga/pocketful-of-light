@@ -38,6 +38,7 @@ export const LIKENESS: Readonly<Record<string, readonly string[]>> = {
   'odd-foam': ['water/shore-stones', 'water/lake-evening'],
   grass: ['plants/grass-1', 'plants/grass-2', 'plants/grass-3', 'plants/grass-4', 'plants/grass-5'],
   meadow: ['plants/meadow-1', 'plants/meadow-2', 'plants/meadow-3', 'plants/meadow-4', 'plants/meadow-5'],
+  'land-lawn': ['plants/lawn-1', 'plants/lawn-2', 'plants/meadow-5'], 'odd-pegs': ['plants/lawn-1', 'plants/lawn-2'],
   'land-lane': ['plants/lane-1', 'plants/lane-2', 'plants/valley-8', 'plants/valley-7'],
   'land-meadow': ['plants/valley-1', 'plants/valley-2', 'plants/valley-3', 'plants/valley-4', 'plants/valley-5', 'plants/valley-6',
     'plants/valley-7', 'plants/valley-8', 'plants/valley-9', 'plants/grass-1', 'plants/grass-2', 'plants/grass-3', 'plants/grass-4', 'plants/grass-5'],
