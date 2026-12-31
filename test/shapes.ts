@@ -35,7 +35,7 @@ function measure(thing: Thing, look: number, carving?: Carving): readonly [numbe
   const parts = thing.recipe(look, 7, 2, carving);
   const senses = {
     time: 0, hour: 11, visitor: null, act: '', ground: () => 0, dry: () => true,
-    rail: () => ({ x: 0, y: 0, z: 0, turn: 0, climb: 0, gone: 0, speed: 0 }),
+    lake: () => -9, others: [], rail: () => ({ x: 0, y: 0, z: 0, turn: 0, climb: 0, gone: 0, speed: 0 }),
   };
   const pose = thing.pose?.(thing.start?.(7, STILL, 0), senses);
   const [low, high] = [[Infinity, Infinity, Infinity], [-Infinity, -Infinity, -Infinity]];

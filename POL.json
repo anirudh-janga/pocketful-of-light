@@ -1616,10 +1616,10 @@
             "title": "A duck family on the lake",
             "goal": "Ducklings hurry after their mother.",
             "details": "Asked for by Anirudh. A mother, a drake and a line of ducklings that follow, spread, catch up and tuck in to rest by the shore.",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "thread \"Pet animals and use objects\"",
             "blocked_reason": "",
-            "summary": "",
+            "summary": "The mother, the drake and the ducklings are drawn and swim together on a pond in the catalogue. Letting them onto the lake comes next.",
             "started_at": null,
             "completed_at": null,
             "code": "POL-921",
@@ -1633,8 +1633,8 @@
                 "position": 1,
                 "text": "The ducklings follow the path their mother took, each a little late, and none swims through another.",
                 "status": "pending",
-                "evidence": "",
-                "checked_by": "",
+                "evidence": "On the catalogue pond, test/swim.ts holds them to a line behind their mother and apart from one another. Not yet tried on the lake.",
+                "checked_by": "claude",
                 "checked_at": null
               },
               {
@@ -1666,8 +1666,8 @@
                 "position": 4,
                 "text": "A real recording of mallards is heard softly from where they are, or the check stays open and says what is missing.",
                 "status": "pending",
-                "evidence": "",
-                "checked_by": "",
+                "evidence": "No mallard recording yet: the free sound libraries cannot be reached from the machine this was built on.",
+                "checked_by": "claude",
                 "checked_at": null
               }
             ],

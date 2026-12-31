@@ -2,14 +2,11 @@ import type { Pose, Thing } from '../core/thing.ts';
 import { Shaper } from '../core/shape.ts';
 import type { Level, Paint, Ring, Shape } from '../core/shape.ts';
 import { apply, stand, times } from '../lib/matrix.ts';
-import type { Mat4 } from '../lib/matrix.ts';
-import { TAU, hills, mix, smooth } from '../lib/numbers.ts';
+import { TAU, hills, mix } from '../lib/numbers.ts';
 import { bend, fourLegs, hinge } from '../abilities/legs.ts';
 import type { Leg } from '../abilities/legs.ts';
 import { onGround, roam, settle } from '../abilities/roam.ts';
 import type { Habits, Roaming } from '../abilities/roam.ts';
-import { afloat, drift } from '../abilities/float.ts';
-import type { Floating } from '../abilities/float.ts';
 // The wild animals. Each has a skin over a row of ovals, legs of two parts that step, and
 // habits. What they can do is shared, in abilities/; only what is their own is here.
 const make = (seed: number, level: Level, draw: (s: Shaper) => void): Shape => {
@@ -145,55 +142,3 @@ function tufts(s: Shaper, many: number, r: number, y: number, color: string): vo
     }
   });
 }
-
-// ---- mallard: 58 cm long
-const DUCKS = [
-  { name: 'Drake', body: '#c9c3b8', breast: '#7a4a38', head: '#2f6b4c', bill: '#d9b13c', wing: '#a89f92' },
-  { name: 'Duck', body: '#b08a60', breast: '#a07a52', head: '#a88560', bill: '#c78a3f', wing: '#8f6d4a' },
-] as const;
-export const duck: Thing<Floating> = {
-  id: 'duck', name: 'Mallard', group: 'Animals', looks: DUCKS.map((d) => d.name), variants: 1, size: { long: 0.58, high: 0.36 },
-  about: (_look, year) => smooth(0.5, 0.25, year.ice), // when the lake freezes they fly to open water
-  acts: [['', 'Paddle and dip']],
-  recipe(look, seed, level) {
-    const c = DUCKS[look];
-    return {
-      body: make(seed, level, (s) => {
-        s.skin([ring(-0.092, 0.036, 0.004, 0.004), ring(-0.07, 0.026, 0.017, 0.013), ring(-0.03, 0.017, 0.032, 0.026), ring(0.015, 0.014,
-          0.034, 0.03), ring(0.048, 0.016, 0.025, 0.026), ring(0.064, 0.02, 0.01, 0.012)],
-          (t) => fur(t > 0.7 ? c.breast : t < 0.2 ? '#3a3533' : c.body), 14);
-        s.level(2, () => { for (const m of [-1, 1]) s.ball([m * 0.028, 0.027, -0.012], [0.009, 0.015, 0.046], fur(c.wing), 9, 6); });
-        s.level(3, () => { for (const m of [-1, 1]) s.box([m * 0.036, 0.026, -0.028], [0.003, 0.007, 0.018], { color: '#4358a8', kind: 'metal' }); });
-      }),
-      head: make(seed, level, (s) => {
-        s.tube([0, -0.012, 0], [0, 0.026, 0.006], 0.0125, 0.0105, fur(c.head), 10);
-        s.level(2, () => { if (look === 0) s.tube([0, -0.002, 0.001], [0, 0.003, 0.002], 0.0132, 0.013, { color: '#f4efe2' }, 10); });
-        s.ball([0, 0.036, 0.01], [0.0145, 0.015, 0.018], fur(c.head), 12, 8);
-        s.ball([0, 0.032, 0.036], [0.0075, 0.0034, 0.016], { color: c.bill }, 10, 6);
-        eyes(s, 0.0128, 0.04, 0.015, 0.0025);
-      }),
-    };
-  },
-  start: (seed, at) => afloat(seed, at, 2.6),
-  step: (s) => s,
-  where: (s, senses) => drift(s, senses.time).at,
-  pose(s, senses): Pose {
-    const { dip } = drift(s, senses.time);
-    const body: Mat4 = hinge(0, 0, 0, dip * 1.15);
-    return { body: [body], head: [times(body, hinge(0, 0.034, 0.05, dip * 1.2, Math.sin(senses.time * 0.6 + s.seed) * 0.4 * (1 - dip)))] };
-  },
-  joins: {
-    animals(site) {
-      const d = site.dice('ducks');
-      const { map } = site.land;
-      for (let k = 0, got = 0; k < 500 && got < 14; k++) {
-        const [x, z] = [d.between(-44, 52), d.between(-30, 30)];
-        const e = map.lake(x, z);
-        if (e > -4 || e < -9 || !site.free(x, z, 1.5)) continue;
-        for (let j = 0; j < 2; j++) site.put({ x: x + j * 0.35, z: z + j * 0.2, y: 0.0, look: j, index: got, seed: k * 2 + 1 });
-        site.take(x, z, 2);
-        got += 2;
-      }
-    },
-  },
-};

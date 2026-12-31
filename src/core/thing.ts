@@ -23,6 +23,10 @@ export interface Senses {
   ground(x: number, z: number): number;
   /** may it stand here? */
   dry(x: number, z: number): boolean;
+  /** how far it is to the lake's shore; below 0 is water */
+  lake(x: number, z: number): number;
+  /** where everybody else who moves about is, and itself among them, so that nobody walks through another */
+  others: readonly Mat4[];
   /** a spot along the railway, `back` units behind the front of the train */
   rail(back: number): RailSpot;
   /** what the owner has asked to see in the catalogue, or '' */
@@ -81,6 +85,8 @@ export interface Thing<State = unknown> {
   /** where its moving parts are. Things without it hold still */
   pose?(state: State, senses: Senses): Pose;
 
+  /** true if it lives on the water: the catalogue shows it on a small pool */
+  floats?: boolean;
   /** what you can do with it */
   use?: Use<State>;
 
