@@ -1,6 +1,5 @@
 import type { Pose, Thing } from '../core/thing.ts';
-import { Shaper } from '../core/shape.ts';
-import type { Level, Paint, Ring, Shape } from '../core/shape.ts';
+import type { Paint, Shaper } from '../core/shape.ts';
 import { stand, times } from '../lib/matrix.ts';
 import type { V3 } from '../lib/matrix.ts';
 import { TAU, mix, smooth } from '../lib/numbers.ts';
@@ -11,17 +10,10 @@ import type { Habits, Roaming } from '../abilities/roam.ts';
 import { holds, sag, square, tread } from '../abilities/steps.ts';
 import type { Gait, Walking } from '../abilities/steps.ts';
 import { about } from '../abilities/year.ts';
+import { blink, eyes, flow, fur, lid, lids, make, ring } from './creature.ts';
+import type { Eyes } from './creature.ts';
 // The Alpine cow, 140 cm at the shoulder. Her markings, bell and ears held out wide come from the photographs
 // in references/wildlife. The rest is drawn to be loved: a round body on short legs, a large head and large dark eyes.
-const make = (seed: number, level: Level, draw: (s: Shaper) => void): Shape => {
-  const s = new Shaper(seed, level);
-  draw(s);
-  return s.done();
-};
-const ring = (z: number, y: number, wide: number, high: number): Ring => ({ at: [0, y, z], wide, high });
-const fur = (color: string): Paint => ({ color, kind: 'fur' });
-const EYE: Paint = { color: '#2a1d1a', kind: 'metal' };
-const SHINE: Paint = { color: '#ffffff', kind: 'lamp' };
 const GOLD: Paint = { color: '#e0b04a', kind: 'metal' };
 const NOSE: { at: V3; size: V3 } = { at: [0, -0.034, 0.118], size: [0.069, 0.046, 0.044] };
 
@@ -31,19 +23,6 @@ function tuft(s: Shaper, paint: Paint): void {
     [0, 0.09, 0.028, 0.024], [-0.021, 0.095, 0.012, 0.022], [0.022, 0.096, 0.01, 0.021], [0.007, 0.104, -0.012, 0.024], [0.004, 0.074, 0.056, 0.016],
   ];
   for (const [x, y, z, r] of curls) s.ball([x, y, z], [r, r * 0.8, r * 1.15], paint, 9, 6);
-}
-
-/** More ovals between the ones given, along a smooth line, so that a body has no corners. */
-function flow(rings: readonly Ring[], more = 2): Ring[] {
-  const at = (i: number): Ring => rings[Math.max(0, Math.min(rings.length - 1, i))];
-  const soft = (i: number, t: number, of: (r: Ring) => number): number => {
-    const [a, b, c, d] = [of(at(i - 1)), of(at(i)), of(at(i + 1)), of(at(i + 2))];
-    return b + 0.5 * t * (c - a + t * (2 * a - 5 * b + 4 * c - d + t * (3 * (b - c) + d - a)));
-  };
-  return Array.from({ length: (rings.length - 1) * more + 1 }, (_, k) => {
-    const [i, t] = [Math.floor(k / more), (k % more) / more];
-    return ring(soft(i, t, (r) => r.at[2]), soft(i, t, (r) => r.at[1]), soft(i, t, (r) => r.wide), soft(i, t, (r) => r.high));
-  });
 }
 
 const [UPPER, LOWER, HOOF, HIP] = [0.1, 0.078, 0.034, 0.206];
@@ -83,7 +62,7 @@ function patches(s: Shaper): (at: V3) => number {
   };
 }
 
-const EYES = { x: 0.073, y: 0.026, z: 0.047, turn: 0.95, r: 0.031 } as const;
+const EYES: Eyes = { x: 0.073, y: 0.026, z: 0.047, turn: 0.95, r: 0.031 };
 /** How far she sinks when she lies down. */
 export const LOW = 0.142;
 
@@ -111,17 +90,11 @@ export function cowPose(
   return {
     body: [stand(0, up, 0)], neck: [neck], head: [head], strap: [neck],
     bell: [times(neck, stand(0, -0.088, 0.088, 0, 1, -raise))],
-    lid: [-1, 1].map((m) => times(head, hinge(m * EYES.x, EYES.y, EYES.z, mix(-2.95, 0, shut), m * EYES.turn))),
+    lid: lids(head, EYES, shut),
     ear: [-1, 1].map((m) => times(head, hinge(m * 0.074, 0.052, -0.022, 0.1, 0,
       -m * (1.72 - s.alert * 0.3 + joy * 0.35 + Math.sin(t * 1.1 + m) * 0.05 - (m > 0 ? flick : 0) * Math.sin(t * 22) * 0.2)))),
     tail: [hinge(0, 0.43 + up, -0.272, 0.22 - low * 2, 0, swish)], ...legs,
   };
-}
-
-/** Her eyes shut for a moment every few seconds: 0 open, 1 shut. */
-function blink(t: number): number {
-  const into = t % 4.7;
-  return into < 0.26 ? Math.sin((into / 0.26) * Math.PI) : 0;
 }
 
 /** Where the herds graze. Each has its barn close by. */
@@ -166,13 +139,9 @@ export const cow: Thing<Walking> = {
             s.ball([0, 0.03, 0], [0.0125, 0.016, 0.0125], { color: '#d3bd98' }, 10, 7);
           });
         } });
+        eyes(s, EYES);
         s.level(2, () => {
           for (const m of [-1, 1]) {
-            s.frame(stand(m * EYES.x, EYES.y, EYES.z, m * EYES.turn), () => {
-              s.ball([0, 0, 0], [0.028, EYES.r, EYES.r], EYE, 14, 9);
-              s.ball([-m * 0.007, 0.014, 0.0216], [0.0088, 0.0095, 0.005], SHINE, 10, 6); // the light in her eye
-              s.ball([m * 0.009, -0.011, 0.0255], [0.0042, 0.0045, 0.003], SHINE, 8, 5);
-            });
             s.ball([m * 0.075, -0.02, 0.064], [0.018, 0.016, 0.018], fur(c.patch ? '#cf8468' : '#cc8d6a'), 12, 7); // cheeks
             s.ball([m * 0.03, -0.018, NOSE.at[2] + 0.0335], [0.0105, 0.0075, 0.006], { color: '#a8685c' }, 9, 6);
           }
@@ -188,23 +157,7 @@ export const cow: Thing<Walking> = {
           for (let k = -4; k < 4; k++) s.tube(on(k), on(k + 1), 0.0021, 0.0021, { color: '#9b5f54' }, 4, false);
         });
       }),
-      lid: make(seed, level, (s) => s.level(2, () => {
-        const r = EYES.r + 0.0045;
-        const at = (a: number, b: number): V3 => [Math.sin(a) * Math.cos(b) * r * 0.93, Math.sin(b) * r, Math.cos(a) * Math.cos(b) * r];
-        const lash = (k: number): V3 => {
-          const [x, y, z] = at((k / 8) * 1.1, -0.42 + (k / 8) ** 2 * 0.42);
-          return [x * 1.02, y * 1.02, z * 1.02];
-        };
-        const skin = fur(c.patch ?? c.coat);
-        const [M, N] = [10, 6];
-        const [i, j] = [(k: number) => -Math.PI / 2 + (k / M) * Math.PI, (k: number) => -Math.PI / 2 + (k / N) * Math.PI];
-        for (let k = 0; k < M; k++) for (let l = 0; l < N; l++) {
-          const four = [at(i(k), j(l)), at(i(k + 1), j(l)), at(i(k + 1), j(l + 1)), at(i(k), j(l + 1))];
-          const use = l === 0 ? [four[0], four[2], four[3]] : l === N - 1 ? four.slice(0, 3) : four;
-          s.face(use, skin, [0, 0, 0], use);
-        }
-        s.level(3, () => { for (let k = -8; k < 8; k += 2) s.tube(lash(k), lash(k + 2), 0.0024, 0.0024, { color: '#4a332b' }, 4, false); });
-      })),
+      lid: make(seed, level, (s) => lid(s, EYES, fur(c.patch ?? c.coat))),
       ear: make(seed, level, (s) => {
         s.ball([0, 0.052, 0], [0.034, 0.062, 0.014], fur(c.ear), 10, 7);
         s.level(2, () => s.ball([0, 0.052, 0.006], [0.023, 0.048, 0.0115], fur(c.inner), 12, 8));

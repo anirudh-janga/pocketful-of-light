@@ -25,14 +25,12 @@ interface Warren { seed: number; x: number; z: number; holes: { x: number; z: nu
 function warrens({ land }: Site): Warren[] {
   const d = dice(1977).part(land.map.id).part('warrens');
   const out: Warren[] = [];
-  const clear = (x: number, z: number, by: number): boolean =>
-    land.inside(x, z) && [land.toWater, land.toRail, land.toLane, land.toHome].every((list) => land.gap(list, x, z) > by) && land.slope(x, z) < 0.3;
   const [sx, sz] = land.map.station;
   for (let k = 0; k < 6000 && out.length < WARRENS; k++) {
     const [x, z] = [d.between(-105, 105), d.between(-95, 95)];
     const edge = hills(x / 30 + 60, z / 30, 3); // where the wood begins, as for the fox
     if (out.length ? edge < 0.4 || edge > 0.55 : Math.hypot(x - sx, z - sz) > 26) continue;
-    if (!clear(x, z, 3.2) || out.some((o) => Math.hypot(o.x - x, o.z - z) < 26)) continue;
+    if (!land.quiet(x, z, 3.2) || out.some((o) => Math.hypot(o.x - x, o.z - z) < 26)) continue;
     const first = d.next() * TAU;
     const holes = Array.from({ length: HOLES }, (_, j) => {
       const a = first + ((j + d.between(-0.2, 0.2)) / HOLES) * TAU;

@@ -1,12 +1,12 @@
 import type { Parts, Pose, Senses } from '../core/thing.ts';
 import type { Level } from '../core/shape.ts';
-import { apply, cross, minus, times, unit } from '../lib/matrix.ts';
+import { apply, times } from '../lib/matrix.ts';
 import type { Mat4, V3 } from '../lib/matrix.ts';
-import { clamp, mix, smooth } from '../lib/numbers.ts';
+import { clamp, smooth } from '../lib/numbers.ts';
 import { footfall, sitting, stride } from '../abilities/hop.ts';
 import type { Hopping, Ways } from '../abilities/hop.ts';
 import { hinge } from '../abilities/legs.ts';
-import { blink, eyes, flow, fur, lid, lids, make, ring } from './creature.ts';
+import { blink, eyes, flow, fur, lerp, lid, lids, limb, make, ring } from './creature.ts';
 import type { Eyes } from './creature.ts';
 // How a rabbit and a hare are drawn, and how they hold themselves: round and soft, with a large
 // head, tall ears and a tail like a ball of wool. What sets one apart from the other is its build.
@@ -60,15 +60,6 @@ export function hopperOf({ back, pale, ear, tip }: Coat, build: Build, seed: num
     foot: make(seed, level, (s) => s.ball([0, 0.0068, 0.009], [0.0102, 0.007, 0.0235], fur(pale), 9, 6)),
   };
 }
-
-/** Lays a limb that is drawn hanging down from one point to another, and makes it reach. */
-function limb(a: V3, b: V3, long: number): Mat4 {
-  const y = minus(a, b);
-  const x = unit(cross(y, [0, 0, 1]));
-  const z = unit(cross(x, y));
-  return [...x, 0, y[0] / long, y[1] / long, y[2] / long, 0, ...z, 0, ...a, 1];
-}
-const lerp = (a: V3, b: V3, t: number): V3 => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
 
 export function hopperPose(s: Hopping, senses: Senses, ways: Ways, { tall: stands }: Build): Pose {
   if (s.inside === 1) return {}; // down its hole

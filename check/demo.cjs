@@ -89,10 +89,14 @@ play(4311, '?still', READY, async (p, must) => {
   }));
   must('the sticks are large enough and clear of the corners', boxes.every((b) => b.wide >= 100 && b.free), JSON.stringify(boxes));
   const [w, g] = boxes;
+  await see(() => { // kept to explain a failure: this has gone wrong once, and nobody could say why
+    globalThis.felt = [];
+    for (const kind of ['pointerdown', 'pointermove', 'pointercancel']) addEventListener(kind, (e) => felt.push(`${kind} ${e.pointerId} ${e.clientX | 0} ${e.target.id}`), true);
+  });
   await touch('touchStart', [w.x, w.y], [g.x, g.y]);
   await touch('touchMove', [w.x, w.y - 50], [g.x + 50, g.y]);
   const both = await go(10);
-  must('one thumb walks while the other looks', both.far > 0.3 && both.turn < -0.5, JSON.stringify(both));
+  must('one thumb walks while the other looks', both.far > 0.3 && both.turn < -0.5, JSON.stringify({ ...both, felt: await see(() => felt) }));
   await see(() => dispatchEvent(new Event('resize')));
   await go(10);
   const turned = await go(5);
