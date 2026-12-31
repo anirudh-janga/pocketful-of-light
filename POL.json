@@ -1345,7 +1345,7 @@
                 "position": 3,
                 "text": "Only the map keeps a button of its own on the screen.",
                 "status": "passed",
-                "evidence": "PR NN. The play check finds no button but the map's, and the one that floats beside what can be used.",
+                "evidence": "PR 147. The play check finds no button but the map's, and the one that floats beside what can be used.",
                 "checked_by": "claude",
                 "checked_at": "2026-12-31"
               }
@@ -16947,7 +16947,7 @@
             "status": "in_progress",
             "assignee": "thread \"Simplify player controls\"",
             "blocked_reason": "",
-            "summary": "PR NN: the valley of Firnmere, which is all of the island there is so far. Zoom, panning and the other nine places are left.",
+            "summary": "PR 147: the valley of Firnmere, which is all of the island there is so far. Zoom, panning and the other nine places are left.",
             "started_at": null,
             "completed_at": null,
             "code": "POL-412",
