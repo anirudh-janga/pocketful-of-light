@@ -4,6 +4,7 @@ import type { Level, Shape } from '../src/core/shape.ts';
 import { CALM, METRES } from '../src/core/thing.ts';
 import type { Thing } from '../src/core/thing.ts';
 import { STILL, apply } from '../src/lib/matrix.ts';
+import { KIND } from '../src/style/paint.ts';
 import { things } from '../src/things/index.ts';
 import { between, must } from './say.ts';
 import { STANDARDS } from './standards.ts';
@@ -29,6 +30,16 @@ export function holds(fine: Shape, rough: Shape, level: Level): boolean {
       return true;
     });
   });
+}
+
+/** Leaves are filled out from behind by something soft. A flat side of it, square to the axes, is a green box. */
+function blocky({ solid }: Shape): boolean {
+  if (!solid) return false;
+  const flat = (k: number, axis: number): boolean => [0, 1, 2].every((c) => Math.abs(solid.normal[(k + c) * 3 + axis]) > 0.9999);
+  for (let k = 0; k < solid.upTo[3]; k += 3) {
+    if (solid.kind[k] === KIND.leafy && [0, 1, 2].some((axis) => flat(k, axis))) return true;
+  }
+  return false;
 }
 
 function measure(thing: Thing, look: number, carving?: Carving): readonly [number, number, number] {
@@ -64,6 +75,10 @@ for (const thing of things().all()) {
       }
       const ok = [shape.solid, shape.leaves].every((s) => Object.values(lists(s)).every((l) => l.every(Number.isFinite)));
       must(`${who} ${name} is made of real numbers`, ok);
+    }
+    for (let seed = 1; seed <= (thing.variants ?? 1); seed++) {
+      const block = Object.values(thing.recipe(look, seed, 4, carving)).some(blocky);
+      must(`${who}, number ${seed}: what fills its greenery is round, and never a plain block`, !block);
     }
     for (const l of LEVELS) {
       const corners = Object.values(all[3]).reduce((n, s) => n + (s.solid?.upTo[l - 1] ?? 0) + (s.leaves?.upTo[l - 1] ?? 0), 0);
