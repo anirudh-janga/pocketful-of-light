@@ -13032,7 +13032,7 @@
                 "position": 5,
                 "text": "No orange spots on summer lawns.",
                 "status": "passed",
-                "evidence": "They match the marks of fallen leaves: forced on in a test build, they look the same beside the same lamp. No leaves fall there, so the phone's chip got a comparison wrong; it could not be made to happen here. The marks are now worked out only where leaves have come down, and a test holds that.",
+                "evidence": "They match the marks of fallen leaves: forced on in a test build, they look the same beside the same lamp. No leaves fall there, so the phone's chip most likely got a comparison wrong; it could not be made to happen here. The marks are now worked out only where leaves have come down, and a test reads that in the code. Still to be seen on a phone.",
                 "checked_by": "claude",
                 "checked_at": null
               },
