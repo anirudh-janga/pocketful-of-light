@@ -119,7 +119,8 @@ function cornflower(p: Plant): void {
   const scale = { long: 0.0095, wide: 0.0075, open: 0.3, curl: -0.1, tip: 'point', plain: true, colors: ['#93a063', '#66643f'] } as const;
   close(p, m, () => {
     for (let row = 0; row < 3; row++) { // scales, overlapping like tiles
-      s.frame(facing([0, row * 0.006 - 0.009, 0], [0, 1, 0]), () => ring(s, 7, row * 0.45, { ...scale, open: row ? 0.3 : 0.7, out: [0.005, 0.0082, 0.0092][row] }));
+      s.frame(facing([0, row * 0.006 - 0.009, 0], [0, 1, 0]), () =>
+        ring(s, 7, row * 0.45, { ...scale, open: row ? 0.3 : 0.7, out: [0.005, 0.0082, 0.0092][row] }));
     }
     for (let q = 0; q < 8; q++) s.tube(round(q * GOLDEN, 0.005, 0.02), round(q * GOLDEN, 0.009, 0.037), 0.0008, 0.0011, plant('#43277a'), 3, false);
   });
