@@ -12,7 +12,9 @@ async function feet({ id, act }) {
   tread('');
   perform(act);
   const { thing } = stage.made.being();
-  const { position } = thing.recipe(now.look, 7, 2).lower.solid;
+  const parts = thing.recipe(now.look, 7, 2);
+  const last = parts.foot ? 'foot' : 'lower'; // some legs end in a foot of its own, and others in the shin
+  const { position } = parts[last].solid;
   const height = (m, i) => m[1] * position[i] + m[5] * position[i + 1] + m[9] * position[i + 2] + m[13];
   const lowest = (m) => {
     let low = Infinity;
@@ -20,13 +22,13 @@ async function feet({ id, act }) {
     return low;
   };
   const named = (m) => `${m[12] > 0 ? 'left' : 'right'} ${m[14] > 0 ? 'front' : 'hind'}`; // it looks along z, so its left is at x above 0
-  const seen = new Map(stage.made.being().pose.lower.map((m) => [named(m), { landed: [], down: 0, on: true }]));
+  const seen = new Map(stage.made.being().pose[last].map((m) => [named(m), { landed: [], down: 0, on: true }]));
   const names = [...seen.keys()];
   const STEPS = 12 / DT;
   for (let k = 0; k < STEPS; k++) {
     stage.step(DT);
     if (k < 2 / DT) continue; // it gets into its stride
-    stage.made.being().pose.lower.forEach((m, n) => {
+    stage.made.being().pose[last].forEach((m, n) => {
       const foot = seen.get(names[n]);
       const on = lowest(m) < TOUCH;
       if (on && !foot.on) foot.landed.push(k * DT);
@@ -39,8 +41,8 @@ async function feet({ id, act }) {
   const middling = (list) => list.sort((a, b) => a - b)[list.length >> 1];
   const lands = {};
   for (const [name, { landed }] of seen) {
-    const parts = first.slice(0, -1).map((t) => (landed.find((l) => l >= t - 1e-6) - t) / stride);
-    lands[name] = middling(parts);
+    const each = first.slice(0, -1).map((t) => (landed.find((l) => l >= t - 1e-6) - t) / stride);
+    lands[name] = middling(each);
   }
   const down = [...seen.values()].reduce((n, f) => n + f.down, 0) / seen.size / (STEPS - 2 / DT);
   return { stride, lands, down, start: first[1] + DT };

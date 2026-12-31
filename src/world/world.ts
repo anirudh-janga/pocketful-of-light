@@ -1,5 +1,6 @@
 import { BUILDING, Lifecycle } from '../core/lifecycle.ts';
 import type { Gate, Registry } from '../core/registry.ts';
+import { METRES } from '../core/thing.ts';
 import type { Placement, Pose, Senses, Thing, Wish } from '../core/thing.ts';
 import type { Mat4 } from '../lib/matrix.ts';
 import type { Land } from '../map/land.ts';
@@ -76,6 +77,14 @@ export class World {
     this.site.clear(id);
     this.beings = this.beings.filter((b) => b.thing.id !== id);
     this.life.tell('removed', { world: this, id });
+  }
+
+  /** Where a bird can sit: near the top of every tree that is let in. */
+  treetops(): { x: number; y: number; z: number }[] {
+    return this.beings.filter((b) => b.thing.group === 'Trees and bushes').map(({ at, thing }) => {
+      const tall = ((thing.size.high ?? 0) / METRES) * Math.hypot(at[4], at[5], at[6]);
+      return { x: at[12], y: at[13] + tall * 0.85, z: at[14] };
+    });
   }
 
   senses(): Senses {

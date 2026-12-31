@@ -14,6 +14,15 @@ export const STANDARDS: Readonly<Record<string, Standard>> = {
   duck: { long: [0.5, 0.65], source: 'Mallard, 50 to 65 cm. https://en.wikipedia.org/wiki/Mallard' },
   rabbit: { long: [0.38, 0.5], source: 'European rabbit, 38 to 50 cm. https://animaldiversity.org/accounts/Oryctolagus_cuniculus/' },
 };
+/** Months in which each is heard, and the warmth, in degrees Celsius, below which it calls less. */
+export const CALLS = {
+  thrush: { months: [4, 8], source: 'Hermit thrush, sings from April to late August, mostly at dawn and dusk. '
+    + 'https://www.massaudubon.org/our-work/birds-wildlife/bird-conservation-research/breeding-bird-atlases/find-a-bird-bba1?id=132; '
+    + 'still near the top of a small tree, for a long time. https://www.nps.gov/parkhistory/online_books/grinnell/birds198.htm' },
+  frogs: { months: [3, 8], cold: 5, source: 'Boreal chorus frog, from late March until late August in the mountains. '
+    + 'https://mynpn.usanpn.org/npnapps/species/Pseudacris/maculata; calls less below 5 degrees. '
+    + 'https://cranetrust.org/file_download/56f82fa5-2b52-47d9-9aae-bf9d1683159e' },
+} as const;
 /** How tall wild flowers stand, in metres. Ours may be up to twice the tallest, so that they show over our grass. */
 export const FLOWERS: Readonly<Record<string, { tallest: number; on?: number; months: readonly [first: number, last: number]; source: string }>> = {
   'flower-foxglove': { tallest: 2, months: [6, 8], source: 'Digitalis purpurea, 1 to 2 m, summer. https://www.rhs.org.uk/plants/5862/digitalis-purpurea/details' },

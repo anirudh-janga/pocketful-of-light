@@ -2,22 +2,26 @@ import { desk, loop, LOUD, place, round } from './desk.ts';
 import type { Place } from './desk.ts';
 import { mixOf, nextBed } from './mix.ts';
 import type { Bed, Heard } from './mix.ts';
+import { reach } from './perch.ts';
+import type { Spot } from './perch.ts';
+import { Thrush } from './thrush.ts';
+import type { Listener, Moment } from './thrush.ts';
 import { lakeAt, side, voices, waterAt } from './water.ts';
 import type { Voice } from './water.ts';
+import { settle, yearOf } from './year.ts';
+import type { Year } from './year.ts';
 // Plays the world outside and nothing else: real birds, water and wind, recorded in
 // national parks (see public/sound/CREDITS.md). No sound here is made by the game.
 // Each is fetched when it is first about to be heard: they are large, and larger still once opened.
 const KEY = 'valley-sound';
 const OFTEN = 0.1; // seconds between one look round and the next: ears are slower than eyes
-const THRUSH = 10; // seconds before it sings, that it is fetched
 
 type Lake = (x: number, z: number) => number;
-/** Where your ears are, and which way you look. */
-export interface Ears { x: number; z: number; high: number; ahead: readonly [x: number, z: number] }
+type Now = Omit<Heard, 'toLake' | 'stream' | 'high'> & Omit<Moment, 'thrush'>;
 
 export class Speaker {
   /** for the check that listens: what the sound of the valley is made with */
-  readonly parts = { desk, loop, place, round, mixOf, LOUD };
+  readonly parts = { desk, loop, place, round, mixOf, yearOf, reach, LOUD };
   on = true;
   private c: AudioContext | null = null;
   private out: GainNode | null = null;
@@ -25,15 +29,18 @@ export class Speaker {
   private readonly asked = new Set<Bed>();
   /** one at a time, so that opening them never holds up the picture */
   private fetching = false;
-  private thrush: Promise<AudioBuffer | null> | null = null;
-  private due = 14;
+  private thrush: Thrush | null = null;
+  private readonly tops: () => readonly Spot[];
+  /** the year as it is heard: it follows the real one slowly */
+  private year: Year | null = null;
   private since = OFTEN;
   /** what has a place of its own: all else is all around you */
   private readonly places: Partial<Record<Bed, Place>> = {};
   private readonly lake: Lake;
   private readonly water: readonly Voice[];
 
-  constructor(streams: Parameters<typeof voices>[0], lake: Lake) {
+  constructor(streams: Parameters<typeof voices>[0], lake: Lake, tops: () => readonly Spot[]) {
+    this.tops = tops;
     this.lake = lake;
     this.water = voices(streams, lake);
     try {
@@ -50,11 +57,13 @@ export class Speaker {
     if (!this.on || !globalThis.AudioContext) return;
     const c = (this.c = new AudioContext());
     this.out = desk(c);
-    for (const name of ['stream', 'marsh'] as const) this.places[name] = place(c, this.out);
+    for (const name of ['stream', 'marsh', 'night'] as const) this.places[name] = place(c, this.out);
+    this.thrush = new Thrush(c, this.out, this.tops, () => this.open('thrush'));
     this.level();
   }
   toggle(): boolean {
     this.on = !this.on;
+    this.year = null; // the year went on while you heard nothing
     try {
       localStorage.setItem(KEY, this.on ? 'on' : 'off');
     } catch { /* kept until the page closes */ }
@@ -85,32 +94,22 @@ export class Speaker {
     this.fetching = false;
   }
 
-  update(ears: Ears, now: Omit<Heard, 'toLake' | 'stream' | 'high'>, dt: number): void {
+  update(ears: Listener, now: Now, dt: number): void {
     if (this.c?.state !== 'running' || !this.on) return;
     this.since += dt;
     if (this.since < OFTEN) return;
     const { x, z, high, ahead } = ears;
     const stream = waterAt(this.water, x, high, z);
-    for (const [name, from] of [['stream', stream], ['marsh', lakeAt(this.lake, x, z)]] as const) {
+    const lake = lakeAt(this.lake, x, z);
+    for (const [name, from] of [['stream', stream], ['marsh', lake], ['night', lake]] as const) {
       const { right, behind } = side(from, ahead);
       this.places[name]!.turn(right, behind);
     }
-    const mix = mixOf({ ...now, high, toLake: Math.max(0, this.lake(x, z)), stream: stream.loud });
+    const year = (this.year = settle(this.year ?? now.year, now.year, this.since));
+    const mix = mixOf({ ...now, year, high, toLake: Math.max(0, this.lake(x, z)), stream: stream.loud });
     for (const [name, g] of this.beds) g.gain.setTargetAtTime(mix[name], this.c.currentTime, 1.6);
     void this.fetchNext(mix);
-    this.due -= this.since; // now and then a thrush sings by itself in the woods
+    this.thrush?.update(ears, { ...now, thrush: year.thrush }, this.since);
     this.since = 0;
-    if (this.due < THRUSH && now.stars <= 0.25) this.thrush ??= this.open('thrush');
-    if (this.due > 0) return;
-    this.due = 38 + Math.random() * 50;
-    if (now.stars <= 0.25) void this.thrush?.then((b) => this.sing(b));
-  }
-  private sing(b: AudioBuffer | null): void {
-    if (!b || !this.c) return;
-    const [s, g] = [this.c.createBufferSource(), this.c.createGain()];
-    s.buffer = b;
-    g.gain.value = 0.35 + Math.random() * 0.25;
-    s.connect(g).connect(this.out!);
-    s.start();
   }
 }

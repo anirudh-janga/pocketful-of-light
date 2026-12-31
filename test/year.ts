@@ -4,6 +4,7 @@ import { things } from '../src/things/index.ts';
 import { hare, hop } from '../src/things/hare.ts';
 import { STILL, apply } from '../src/lib/matrix.ts';
 import { mixOf } from '../src/sound/mix.ts';
+import { yearOf } from '../src/sound/year.ts';
 import { fresh, turnTo } from '../src/world/state.ts';
 import { iceOn, towards, warmth } from '../src/world/weather.ts';
 import { between, must } from './say.ts';
@@ -75,8 +76,8 @@ turnTo(s, 5);
 must('after night comes the next day', s.day === 1);
 
 // ---- what you hear
-const heard = { hour: 23, stars: 1, toLake: 0, stream: 0, high: 3, time: 0, inside: false, winter: 1, ice: 1 };
-must('frogs sleep through the winter', mixOf(heard).night === 0 && mixOf({ ...heard, winter: 0, ice: 0 }).night > 0.3);
+const heard = { hour: 23, stars: 1, toLake: 0, stream: 0, high: 3, time: 0, inside: false, year: yearOf(3, -5, 1) };
+must('frogs sleep through the winter', mixOf(heard).night === 0 && mixOf({ ...heard, year: yearOf(0, 10, 0) }).night > 0.3);
 must('no dawn chorus in winter', mixOf({ ...heard, hour: 6.5, stars: 0 }).dawn === 0);
 
 // ---- the hare leaves the ground, and comes down again
