@@ -9,6 +9,10 @@ type Pass = 'shade' | 'even' | 'base' | 'pencil' | 'copy';
 export class Painter {
   /** soft shade in corners; the first thing to go on a slow machine */
   shade = true;
+  /** edges smoothed while they are drawn, or after. An iPhone's chip slows down badly when it has to do the first with many triangles */
+  whole = true;
+  /** nothing is done to the picture after it is drawn: to find out what that costs */
+  bare = false;
   /** true for things smaller than a table */
   small = false;
   readonly clouds = { value: 1 };
@@ -19,6 +23,7 @@ export class Painter {
   private readonly u;
   private readonly pass: Record<Pass, THREE.ShaderMaterial>;
   private to: Record<'src' | 'base' | 'out' | 'dim' | 'dim2', THREE.WebGLRenderTarget> | null = null;
+  private samples = 4;
   private w = 0;
   private h = 0;
 
@@ -30,7 +35,7 @@ export class Painter {
     this.u = {
       tSrc: none(), tDepth: none(), tBase: none(), tInk: none(), tAO: none(), uAO: { value: 1 }, uR: { value: 1 },
       uPx: { value: new THREE.Vector2() }, uNF: { value: new THREE.Vector2(0.1, 1500) }, uTan: { value: new THREE.Vector2() },
-      uOff: { value: new THREE.Vector2() }, uDark: { value: 0 }, uDay: { value: 0 }, uExp: { value: 1 },
+      uOff: { value: new THREE.Vector2() }, uSmooth: { value: 0 }, uDark: { value: 0 }, uDay: { value: 0 }, uExp: { value: 1 },
       uInv: { value: new THREE.Matrix4() }, uEye: { value: new THREE.Vector3() }, uMistC: { value: new THREE.Color() },
       uMist: light.uMist, uTime: light.uTime, uClouds: this.clouds,
     };
@@ -44,14 +49,15 @@ export class Painter {
   }
 
   private size(w: number, h: number): NonNullable<typeof this.to> {
-    if (this.to && this.w === w && this.h === h) return this.to;
-    [this.w, this.h] = [w, h];
+    const samples = this.whole ? 4 : 0;
+    if (this.to && this.w === w && this.h === h && this.samples === samples) return this.to;
+    [this.w, this.h, this.samples] = [w, h, samples];
     for (const t of Object.values(this.to ?? {})) t.dispose();
     const type = THREE.HalfFloatType;
     const plain = (o = {}): THREE.WebGLRenderTarget => new THREE.WebGLRenderTarget(w, h, { depthBuffer: false, ...o });
     const half = (): THREE.WebGLRenderTarget => new THREE.WebGLRenderTarget(Math.ceil(w / 2), Math.ceil(h / 2), { depthBuffer: false, type });
     this.to = {
-      src: plain({ type, depthBuffer: true, samples: 4, depthTexture: new THREE.DepthTexture(w, h, THREE.UnsignedIntType) }),
+      src: plain({ type, depthBuffer: true, samples, depthTexture: new THREE.DepthTexture(w, h, THREE.UnsignedIntType) }),
       base: plain({ type, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }), out: plain(), dim: half(), dim2: half(),
     };
     this.u.uPx.value.set(1 / w, 1 / h);
@@ -81,6 +87,12 @@ export class Painter {
     r.render(scene, cam);
     u.tSrc.value = t.src.texture;
     u.tDepth.value = t.src.depthTexture;
+    u.uSmooth.value = this.whole ? 0 : 1;
+    if (this.bare) {
+      u.tInk.value = t.src.texture;
+      this.run('copy', null);
+      return;
+    }
     u.uAO.value = this.shade ? 0.9 : 0;
     if (this.shade) {
       const e = cam.projectionMatrixInverse.elements;

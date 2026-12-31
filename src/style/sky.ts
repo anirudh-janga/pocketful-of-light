@@ -104,9 +104,10 @@ export class Sky {
     this.onLamp(d.lamp);
   }
 
-  /** Lets the wide picture of the shadows be, for one frame. It still lies right on the land. */
-  rest(resting: boolean): void {
-    this.sun.shadow.autoUpdate = !resting;
+  /** Which pictures of the shadows are drawn in this frame. One that is not still lies right on the land. */
+  due(wide: boolean, close: boolean): void {
+    this.shades[0].light.shadow.autoUpdate = wide;
+    this.shades[1].light.shadow.autoUpdate = close;
   }
 
   /** Shadows stay with you, moving in whole steps so that their edges hold still (steady.ts). They
