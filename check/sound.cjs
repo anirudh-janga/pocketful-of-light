@@ -161,13 +161,24 @@ play(4319, '?still', 'globalThis.demo && document.body.classList.contains("ready
     Object.assign(you, { aboard: false, x, z, turn: 0 });
     speaker.thrush.due = 5;
     frame(0.1); // its song is fetched before it is wanted
-    await speaker.thrush.song;
+    for (let k = 0; k < 50 && !speaker.thrush.song; k++) await new Promise((ok) => setTimeout(ok, 100));
+    const ear = speaker.c.createAnalyser();
+    speaker.thrush.carries.connect(ear);
+    const wave = new Float32Array(ear.fftSize);
+    let peak = 0;
     speaker.thrush.due = 0;
     frame(0.1);
     const { at, due } = speaker.thrush;
-    await new Promise((ok) => setTimeout(ok, 1500));
-    return { far: at && Math.hypot(at.x - x, at.z - z), tree: world.treetops().some((t) => at && t.x === at.x && t.z === at.z), due,
+    for (let k = 0; k < 100 && peak < 0.01; k++) { // it begins softly, after two seconds of wood
+      await new Promise((ok) => setTimeout(ok, 40));
+      ear.getFloatTimeDomainData(wave);
+      peak = wave.reduce((most, v) => Math.max(most, Math.abs(v)), peak);
+    }
+    for (let k = 0; k < 300; k++) speaker.thrush.update({ x, z, high: 1, ahead: [0, -1] }, { hour: 13, stars: 0, inside: false, thrush: 0 }, 1);
+    const waits = speaker.thrush.due; // after a winter of silence
+    return { far: at && Math.hypot(at.x - x, at.z - z), tree: world.treetops().some((t) => at && t.x === at.x && t.z === at.z), due, peak, waits,
       loud: speaker.thrush.carries.gain.value };
   });
-  must('the thrush sings from a tree near you', sung.tree && sung.far > 8 && sung.far < 28 && sung.loud > 0.1, JSON.stringify(sung));
+  must('the thrush sings from a tree near you', sung.tree && sung.far > 8 && sung.far < 28 && sung.loud > 0.1 && sung.peak >= 0.01, JSON.stringify(sung));
+  must('and it is soon back after the winter', sung.waits <= 10, `${sung.waits} s`);
 });

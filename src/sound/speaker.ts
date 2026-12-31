@@ -63,6 +63,7 @@ export class Speaker {
   }
   toggle(): boolean {
     this.on = !this.on;
+    this.year = null; // the year went on while you heard nothing
     try {
       localStorage.setItem(KEY, this.on ? 'on' : 'off');
     } catch { /* kept until the page closes */ }
