@@ -11,7 +11,7 @@ const [id = 'post', act = 'walk', seconds = 8] = process.argv.slice(2).filter((w
 const world = flags.includes('--world');
 const prove = flags.includes('--prove');
 if (id === 'post' && !prove) throw Error('Say what to watch: npm run watch -- fox');
-// In metres: how far a foot may slide while it is down, how far everything may be off the ground, how deep
+// In metres: how far a foot may slide while it is down, how far everything may stay off the ground for two thirds of a second, how deep
 // a part may go into it, and how far anything may move in a sixtieth of a second.
 const MOST = { slid: 0.02, up: 0.03, under: 0.03, jump: 0.2 };
 const FAULTS = { float: 'up', slide: 'slid', sink: 'under', jump: 'jump' };

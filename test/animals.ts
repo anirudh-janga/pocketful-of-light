@@ -1,27 +1,51 @@
-import { fourLegs } from '../src/abilities/legs.ts';
-import type { Leg } from '../src/abilities/legs.ts';
+import type { Thing } from '../src/core/thing.ts';
+import type { Walking } from '../src/abilities/steps.ts';
+import { fox } from '../src/things/animals.ts';
+import { hare } from '../src/things/hare.ts';
 import { called, petted, roam, settle } from '../src/abilities/roam.ts';
-import { cowPose } from '../src/things/cow.ts';
-import { STILL, apply } from '../src/lib/matrix.ts';
+import { cow, cowPose } from '../src/things/cow.ts';
+import { STILL, apply, times } from '../src/lib/matrix.ts';
 import { between, must } from './say.ts';
-// A foot that is down stays where it is, and nobody wanders into the water.
-const legs: Leg[] = [0, 0.25, 0.5, 0.75].map((beat, k) => (
-  { x: 0, hip: 0.27, z: k < 2 ? 0.2 : -0.2, upper: 0.14, lower: 0.14, hind: k > 1, beat }));
-const STEP = 0.002;
-const foot = (gone: number, k: number) => {
-  const [, y, z] = apply(fourLegs(legs, gone, 1, 0.36, 0.035).lower[k], [0, -0.14, 0]);
-  return { y, z: z + gone };
-};
-let slid = 0;
-for (let gone = 0; gone < 2; gone += STEP) {
-  for (let k = 0; k < 4; k++) {
-    const [a, b] = [foot(gone, k), foot(gone + STEP, k)];
-    if (a.y < 0.0005 && b.y < 0.0005) slid = Math.max(slid, Math.abs(b.z - a.z) / STEP);
+// A foot that is down stays where it is, whatever the ground, and nobody wanders into the water.
+const LANDS = { flat: () => 0, slope: (x: number) => x * 0.3, uneven: (x: number, z: number) => 0.06 * Math.sin(x * 2.1) * Math.cos(z * 1.7) };
+const anywhere = { time: 0, hour: 11, lake: () => 9, others: [], dry: () => true, rail: () => ({ x: 0, y: 0, z: 0, turn: 0, climb: 0, gone: 0, speed: 0 }) };
+for (const animal of [cow, fox, hare] as readonly Thing<Walking>[]) {
+  for (const [land, ground] of Object.entries(LANDS)) {
+    let n = animal.start!(7, STILL, 1);
+    let [slid, off, steps] = [0, 0, 0];
+    const go = (seconds: number, act: string, visitor: readonly [number, number] | null = null): void => {
+      for (let k = 0; k < seconds * 60; k++) {
+        const before = n.feet;
+        n = animal.step!(n, { ...anywhere, act, visitor, ground }, 1 / 60);
+        n.feet.forEach((f, i) => {
+          if (f.air > 0 || before[i].air > 0) return void (steps += Number(f.air === 0));
+          slid = Math.max(slid, Number.isNaN(before[i].y) ? 0 : Math.hypot(f.x - before[i].x, f.z - before[i].z));
+          off = Math.max(off, Math.abs(f.y - ground(f.x, f.z)));
+        });
+      }
+    };
+    go(20, 'walk');
+    const who = `${animal.id}, ${land}`;
+    must(`${who}: a foot that is down does not move`, slid === 0, `${slid}`);
+    must(`${who}: it is down on the ground`, off < 1e-9, `${off}`);
+    must(`${who}: it walks with all its feet`, steps > 40, `${steps}`);
+    go(8, 'look');
+    must(`${who}: when it stops, no foot is left in the air`, n.feet.every((f) => f.air === 0));
+    const legs = animal.pose!(n, { ...anywhere, act: 'look', visitor: null, ground });
+    const where = animal.where!(n, { ...anywhere, act: 'look', visitor: null, ground });
+    if (legs.foot?.length === 4) {
+      const far = legs.foot.map((m, i) => apply(times(where, m), [0, 0, 0]).map((v, k) => v - [n.feet[i].x, n.feet[i].y, n.feet[i].z][k]));
+      between(`${who}: its hooves are drawn where its feet are, up to the ankle`, Math.max(...far.map((v) => Math.hypot(...v))), 0.03, 0.036);
+    }
+    steps = 0;
+    const [turn, behind] = [n.turn, [n.x - Math.sin(n.turn), n.z - Math.cos(n.turn)] as const];
+    n = petted(n);
+    go(4, '', behind);
+    must(`${who}: turning on the spot, it steps round`, Math.abs(n.turn - turn) > 1 && steps >= 4 && slid === 0, `${n.turn - turn}, ${steps}, ${slid}`);
   }
 }
-between('a foot on the ground slides, as a share of the walk', slid, 0, 0.05);
 
-const habits = { pace: 0.3, range: 6, shy: 2, pastimes: [['graze', 5], ['look', 3]] as const };
+const habits = { nimble: 1.6, round: 0.15, pace: 0.3, range: 6, shy: 2, pastimes: [['graze', 5], ['look', 3]] as const };
 const senses = {
   time: 0, hour: 11, visitor: null, act: '', ground: () => 0, dry: (x: number) => x > -1.5,
   lake: () => -9, others: [], rail: () => ({ x: 0, y: 0, z: 0, turn: 0, climb: 0, gone: 0, speed: 0 }),

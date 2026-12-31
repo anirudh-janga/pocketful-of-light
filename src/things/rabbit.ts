@@ -2,7 +2,7 @@ import type { Parts, Pose, Senses, Thing } from '../core/thing.ts';
 import type { Level } from '../core/shape.ts';
 import { apply, cross, minus, times, unit } from '../lib/matrix.ts';
 import type { Mat4, V3 } from '../lib/matrix.ts';
-import { mix, smooth } from '../lib/numbers.ts';
+import { clamp, mix, smooth } from '../lib/numbers.ts';
 import { called, footfall, hop, hopper, petted, sitting, stride } from '../abilities/hop.ts';
 import type { Hopping } from '../abilities/hop.ts';
 import { hinge } from '../abilities/legs.ts';
@@ -67,43 +67,44 @@ const lerp = (a: V3, b: V3, t: number): V3 => [mix(a[0], b[0], t), mix(a[1], b[1
 function pose(s: Hopping, senses: Senses): Pose {
   const t = senses.time + s.seed * 1.7;
   const go = stride(s);
+  const loaf = s.loaf * (s.t < 1 ? smooth(0.15, 0, s.t) : 1); // it gets up before it leaves the ground
   const at = sitting(s, senses);
   const rise = Math.max(s.up * 0.95, s.wash * 0.72);
-  const high = go.lift * (s.glad ? 0.13 : 0.02);
+  const high = go.lift * (s.glad ? 0.13 : 0.027);
   const long = s.glad ? 0 : (go.fore - go.hind) * 0.5; // it stretches out in a hop, and gathers itself again
   const nose = s.glad ? -go.lift * 0.35 : Math.sin(s.t * Math.PI * 2) * -0.17;
-  const twist = s.glad ? Math.sin(s.t * Math.PI * 2) * 0.55 : 0;
-  const breath = Math.sin(t * 2.6) * 0.006 * (1 + s.loaf);
-  const [wide, tall] = [1 + breath + s.loaf * 0.05, (1 - long * 0.18) * (1 + breath) * (1 - s.loaf * 0.07)];
+  const twist = s.glad ? Math.sin(clamp((s.t - 0.2) / 0.6) * Math.PI * 2) * 0.55 : 0; // only while it is in the air
+  const breath = Math.sin(t * 2.6) * 0.006 * (1 + loaf);
+  const [wide, tall] = [1 + breath + loaf * 0.05, (1 - long * 0.18) * (1 + breath) * (1 - loaf * 0.07)];
   const sway: Mat4 = [wide, 0, 0, 0, 0, tall, 0, 0, 0, 0, 1 + long * 0.42, 0, 0, 0, 0, 1];
-  const body = times(times(hinge(0, 0.03 + high - s.loaf * 0.007, -0.034, nose - rise + s.down * 0.1, twist, twist * 0.5), sway), hinge(0, -0.03, 0.034, 0));
+  const body = times(times(hinge(0, 0.03 + high - loaf * 0.007, -0.034, nose - rise + s.down * 0.1, twist, twist * 0.5), sway), hinge(0, -0.03, 0.034, 0));
   const munch = Math.sin(t * 14) * 0.035 * s.down + Math.sin(t * 19) * 0.008; // and its nose is never still
   const idle = Math.sin(t * 0.6) * 0.5 * (1 - Math.max(s.down, s.alert, s.joy, s.wash)) * smooth(0, 0.2, Math.abs(s.t - 0.5) - 0.3);
-  const neck = lerp(lerp([0, 0.079, 0.04], [0, 0.044, 0.056], s.down), [0, 0.07, 0.043], s.loaf);
+  const neck = lerp(lerp([0, 0.079, 0.04], [0, 0.044, 0.056], s.down), [0, 0.07, 0.043], loaf);
   const set = apply(body, neck);
   const rub = Math.sin(t * 7);
   const head = times(hinge(...set, 0, 0), hinge(0, 0, 0, s.down * 0.42 - s.joy * 0.2 + munch + s.wash * (0.28 + rub * 0.08) + nose * 0.4,
     idle + s.facing + twist, s.wash * rub * 0.16 + s.joy * Math.sin(t * 2.2) * 0.13));
-  const flop = 0.16 + s.joy * 1.05 + s.loaf * 0.4 + go.lift * 0.55 + s.down * 0.25 - s.alert * 0.2;
+  const flop = 0.16 + s.joy * 1.05 + loaf * 0.4 + go.lift * 0.55 + s.down * 0.25 - s.alert * 0.2;
   const flick = (m: number): number => Math.max(0, Math.sin(t * 0.37 + m * 2) - 0.93) * 4; // now and then one ear turns to listen
   const ears = [-1, 1].map((m) =>
     times(head, hinge(m * 0.0115, 0.034, -0.006, -flop + Math.sin(t * 0.8 + m) * 0.07, 0, -m * (0.13 + s.joy * 0.2 + flick(m)))));
   const lifted = Math.max(s.up, s.wash);
   const paws = [-1, 1].map((m): V3 => {
-    const down = footfall(s, senses, at, go.fore, [m * 0.0145, go.foreUp * (s.glad ? 0.115 : 0.022), mix(0.036, 0.029, s.loaf)]);
+    const down = footfall(s, senses, at, go.fore, [m * 0.0145, go.foreUp * (s.glad ? 0.115 : 0.028), mix(0.036, 0.029, loaf)]);
     const held = lerp(apply(body, [m * 0.012, 0.036, 0.058]), apply(head, [m * 0.0145, -0.006 + rub * m * 0.009, 0.041]), s.wash);
     return lerp(down, held, lifted);
   });
-  const feet = [-1, 1].map((m) => footfall(s, senses, at, go.hind, [m * 0.0275, go.hindUp * (s.glad ? 0.11 : 0.02), -0.03]));
-  const haunches = [-1, 1].map((m) => apply(body, [m * 0.0285, 0.032, -0.033]));
-  const kick = s.glad ? go.lift * 1.1 : go.hindUp * 0.7;
+  const feet = [-1, 1].map((m) => footfall(s, senses, at, go.hind, [m * 0.0275, go.hindUp * (s.glad ? 0.11 : 0.03), -0.03]));
+  const haunches = [-1, 1].map((m) => apply(body, [m * 0.0285, 0.0345, -0.033]));
+  const kick = s.glad ? go.lift * 1.1 : go.hindUp * 0.16;
   return {
     body: [body], head: [head], ear: ears, lid: lids(head, EYES, Math.max(blink(t), smooth(0.35, 0.8, s.joy), s.wash * 0.85)),
     haunch: haunches.map((h) => hinge(...h, nose - rise * 0.5)),
     shin: haunches.map((h, k) => limb([h[0], h[1] - 0.006, h[2]], [feet[k][0], feet[k][1] + 0.006, feet[k][2]], SHIN)),
     foot: feet.map((f) => hinge(...f, kick)),
     arm: paws.map((p, k) => limb(apply(body, [(k ? 1 : -1) * 0.0165, 0.044, 0.028]), [p[0], p[1] + 0.006, p[2]], ARM)),
-    paw: paws.map((p) => hinge(...p, go.foreUp * 0.5 - s.wash * 1.1)),
+    paw: paws.map((p) => hinge(...p, go.foreUp * 0.25 - s.wash * 1.1)),
   };
 }
 

@@ -145,15 +145,18 @@ export function hop(s: Hopping, senses: Senses, dt: number): Hopping {
 export const petted = (s: Hopping): Hopping => ({ ...s, mood: 'pet', left: PETTED });
 export const called = (s: Hopping): Hopping => (s.mood === 'pet' ? s : { ...s, mood: 'follow', left: FOND });
 
+/** How high a foot is on its way: it comes up smartly, clear of the ground before it goes far. */
+const clear = (on: number): number => Math.sqrt(Math.sin(on * Math.PI));
+
 /** How far the forefeet, the hind feet and the body are from the first print to the second, and how high in the air. */
 export function stride({ t, glad }: Hopping): { fore: number; hind: number; body: number; lift: number; foreUp: number; hindUp: number } {
   const lift = Math.sin(t * Math.PI);
   if (glad) {
-    const [air, on] = [Math.sin(clamp((t - 0.15) / 0.7) * Math.PI), smooth(0.2, 0.8, t)];
+    const [air, on] = [Math.sin(clamp((t - 0.15) / 0.7) * Math.PI), smooth(0.25, 0.75, t)];
     return { fore: on, hind: on, body: on, lift: air, foreUp: air, hindUp: air };
   }
   const [fore, hind] = [smooth(0.05, 0.58, t), smooth(0.32, 0.92, t)];
-  return { fore, hind, body: (fore + hind) / 2, lift, foreUp: Math.sin(fore * Math.PI), hindUp: Math.sin(hind * Math.PI) };
+  return { fore, hind, body: (fore + hind) / 2, lift, foreUp: clear(fore), hindUp: clear(hind) };
 }
 export const between = ({ from, to }: Hopping, on: number): Print => ({
   x: mix(from.x, to.x, on), z: mix(from.z, to.z, on), turn: mix(from.turn, to.turn, on),

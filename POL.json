@@ -493,12 +493,12 @@
             "title": "Feet that stay where they are put",
             "goal": "Every animal walks on the ground, not through it.",
             "details": "Found by npm run watch on 30 December 2026. Legs are worked out from the body, which tilts with the slope and turns, so feet are dragged along and pushed into the ground. The cow, which is in the world, sinks up to 13 cm and drags a foot on slopes; the fox up to 3 cm; the hare up to 5 cm. An ability in src/abilities/ that keeps each foot where it was set down in the world until it is lifted, at the height of the ground there, for the cow, fox and hare. The look of the animals belongs to the thread \"Pet animals and use objects\".",
-            "status": "todo",
+            "status": "done",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "",
-            "started_at": null,
-            "completed_at": null,
+            "summary": "Each foot keeps its own spot in the world until it is lifted (src/abilities/steps.ts), and lies flat on the ground there. The body sinks a little so that every leg reaches. The steps of the cow follow film of a bison calf.",
+            "started_at": 1798689057876,
+            "completed_at": 1798691757876,
             "code": "POL-934",
             "worked_by": [],
             "tasks": [],
@@ -513,10 +513,10 @@
                 "kind": "acceptance",
                 "position": 1,
                 "text": "npm run watch finds nothing wrong with the cow, the fox and the hare on any of its four grounds.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "npm run watch walks each of them for 8 s over flat, sloping and uneven ground and a shore: 0 wrong. Before, the cow slid up to 397 cm on the slope and sank 12 cm; now at most 1.4 cm and 1.5 cm on any of them. In the open world the cow and fox pass too; the rump of the hare brushed the ground once in 8 s, its feet did not slide.",
+                "checked_by": "claude",
+                "checked_at": 1798691757876
               },
               {
                 "id": 96421,
@@ -524,10 +524,10 @@
                 "kind": "acceptance",
                 "position": 2,
                 "text": "In a turn on the spot the feet step round, and none is dragged.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "test/animals.ts pets each one from behind on three kinds of ground: it turns more than 1 radian with at least 4 steps, and no foot that is down moves.",
+                "checked_by": "claude",
+                "checked_at": 1798691757876
               },
               {
                 "id": 96422,
@@ -535,10 +535,10 @@
                 "kind": "acceptance",
                 "position": 3,
                 "text": "When an animal stops, no foot is left in the air.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "test/animals.ts: 8 s after it is told to stop, every foot is down. It also brings its feet under it, one after another.",
+                "checked_by": "claude",
+                "checked_at": 1798691757876
               },
               {
                 "id": 96423,
@@ -546,10 +546,10 @@
                 "kind": "acceptance",
                 "position": 4,
                 "text": "It costs no more than 0.02 ms for each animal awake, measured in Node.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "0.012 ms for the cow, 0.012 for the hare and 0.014 for the fox: one step, its place and its pose, mean of 60,000 in Node 22 on the cloud machine.",
+                "checked_by": "claude",
+                "checked_at": 1798691757876
               }
             ]
           },
@@ -1563,7 +1563,7 @@
             "status": "in_progress",
             "assignee": "thread \"Bring in Sunday Garden flowers\"",
             "blocked_reason": "",
-            "summary": "Foxglove, lupin, cornflower, cowslip and red clover grow in the valley. Gentian, edelweiss, crocus and forget-me-not are in the catalogue, and go into the world next.",
+            "summary": "All nine flowers grow in the valley. Still to do: frame time and memory on a real device.",
             "started_at": 1798597349335,
             "completed_at": null,
             "code": "POL-930",
@@ -1587,10 +1587,10 @@
                 "kind": "acceptance",
                 "position": 2,
                 "text": "They are let into the world where they would really grow, or in gardens.",
-                "status": "pending",
-                "evidence": "The first five are let in: foxgloves by the wood and on banks, lupins by streams and the railway, cornflowers by lanes and homes, cowslips in open meadow in spring, clover in the grass. Four more to come.",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "Foxgloves by the wood and on banks, lupins by streams and the railway, cornflowers by lanes and homes, cowslips in open meadow in spring, clover in the grass, gentian and edelweiss on stones high up, crocuses on humps in the pastures, forget-me-nots by the streams. npm test holds each kind to more than 100 bunches, growing together, clear of water, lanes, rails and homes.",
+                "checked_by": "claude",
+                "checked_at": 1798691890995
               },
               {
                 "id": 95132,
@@ -1599,7 +1599,7 @@
                 "position": 3,
                 "text": "The frame time stays in budget.",
                 "status": "pending",
-                "evidence": "Before and after at three places, same view: 0.6 to 1.4% more triangles and 4 or 5 more draws at the lightest quality, 1.8% and 5 at the quality a Mac begins with. Memory and a real device are still to be measured (POL-785).",
+                "evidence": "Before and after at three places, same view: 0.6 to 1.4% more triangles and 4 or 5 more draws at the lightest quality, 1.8% and 5 at the quality a Mac begins with. Memory and a real device are still to be measured (POL-785). The second four, the same way: 0.1 to 0.6% more triangles and 2 to 4 more draws at the lightest quality, 0.5% and 5 at a Mac's.",
                 "checked_by": "",
                 "checked_at": null
               }
@@ -1722,7 +1722,7 @@
                 "position": 3,
                 "text": "Watched live, no foot slides, floats or sinks.",
                 "status": "pending",
-                "evidence": "On a sloping test ground no foot slides or leaves the ground (test/hop.ts). Still to be watched live.",
+                "evidence": "npm run watch -- rabbit hop, in the catalogue: on flat, sloping and uneven ground and by a shore, nothing slides more than 0.7 cm, floats, or sinks more than 0.8 cm. Still to be watched in the open world.",
                 "checked_by": "claude",
                 "checked_at": null
               }
@@ -22022,7 +22022,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "Drawn in the catalogue from the Sunday Garden study. Not yet in the world.",
+            "summary": "Drawn in the catalogue from the Sunday Garden study, and growing in the valley. In drifts on its mossy stones, in open ground high above the valley floor, in spring and summer.",
             "started_at": 1798690017797,
             "completed_at": null,
             "code": "POL-79",
@@ -22135,7 +22135,7 @@
                 "position": 5,
                 "text": "It is let into the world and watched there: on a slope, in wind, by day and night, in every season it is out, and as the player walks up to it. Nothing floats, slides, sinks, passes through or changes suddenly.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "In drifts on its mossy stones, in open ground high above the valley floor, in spring and summer. Looked at in its place in still pictures. Still to do: walk up to it in the game, in wind.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -22146,7 +22146,7 @@
                 "position": 6,
                 "text": "The frame check before and after shows no longer frames and no more memory than the budget allows.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "See POL-930 for the cost of all four together. A real device is still to be measured (POL-785).",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -22176,7 +22176,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "Drawn in the catalogue from the Sunday Garden study. Not yet in the world.",
+            "summary": "Drawn in the catalogue from the Sunday Garden study, and growing in the valley. In drifts on its mossy stones, on the highest open slopes we can walk to, in summer.",
             "started_at": 1798690017797,
             "completed_at": null,
             "code": "POL-80",
@@ -22289,7 +22289,7 @@
                 "position": 5,
                 "text": "It is let into the world and watched there: on a slope, in wind, by day and night, in every season it is out, and as the player walks up to it. Nothing floats, slides, sinks, passes through or changes suddenly.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "In drifts on its mossy stones, on the highest open slopes we can walk to, in summer. Looked at in its place in still pictures. Still to do: walk up to it in the game, in wind.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -22300,7 +22300,7 @@
                 "position": 6,
                 "text": "The frame check before and after shows no longer frames and no more memory than the budget allows.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "See POL-930 for the cost of all four together. A real device is still to be measured (POL-785).",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -25497,7 +25497,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "Drawn in the catalogue from the Sunday Garden study. Not yet in the world.",
+            "summary": "Drawn in the catalogue from the Sunday Garden study, and growing in the valley. In drifts on low humps of turf, in open meadow near lanes and homes, in spring. In plain grass it could not be seen.",
             "started_at": 1798690017797,
             "completed_at": null,
             "code": "POL-950",
@@ -25610,7 +25610,7 @@
                 "position": 5,
                 "text": "It is let into the world and watched there: on a slope, in wind, by day and night, in every season it is out, and as the player walks up to it. Nothing floats, slides, sinks, passes through or changes suddenly.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "In drifts on low humps of turf, in open meadow near lanes and homes, in spring. In plain grass it could not be seen. Looked at in its place in still pictures. Still to do: walk up to it in the game, in wind.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -25621,7 +25621,7 @@
                 "position": 6,
                 "text": "The frame check before and after shows no longer frames and no more memory than the budget allows.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "See POL-930 for the cost of all four together. A real device is still to be measured (POL-785).",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -25652,7 +25652,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "Drawn in the catalogue from the Sunday Garden study. Not yet in the world.",
+            "summary": "Drawn in the catalogue from the Sunday Garden study, and growing in the valley. In drifts on open ground by the streams, in spring and summer.",
             "started_at": 1798690017797,
             "completed_at": null,
             "code": "POL-951",
@@ -25765,7 +25765,7 @@
                 "position": 5,
                 "text": "It is let into the world and watched there: on a slope, in wind, by day and night, in every season it is out, and as the player walks up to it. Nothing floats, slides, sinks, passes through or changes suddenly.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "In drifts on open ground by the streams, in spring and summer. Looked at in its place in still pictures. Still to do: walk up to it in the game, in wind.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -25776,7 +25776,7 @@
                 "position": 6,
                 "text": "The frame check before and after shows no longer frames and no more memory than the budget allows.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "See POL-930 for the cost of all four together. A real device is still to be measured (POL-785).",
                 "checked_by": "",
                 "checked_at": null
               },
