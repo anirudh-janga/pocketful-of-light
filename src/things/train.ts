@@ -11,6 +11,10 @@ import { tint } from './joinery.ts';
 export const ENGINE = 2.9;
 export const COACH = 4.1;
 const COACHES = 3;
+const BOGIES = [1.3, 0.94, -0.94, -1.3] as const; // the axles of a carriage, from its middle
+/** How far the middle of each carriage is behind the front of the engine, and each of its axles. */
+export const MIDDLES: readonly number[] = Array.from({ length: COACHES }, (_, k) => ENGINE + 0.12 + COACH * (k + 0.5));
+export const AXLES: readonly (readonly number[])[] = MIDDLES.map((back) => BOGIES.map((z) => back - z));
 const GREEN: Paint = { color: '#356b4e', kind: 'metal' };
 const BLACK: Paint = { color: '#33363b', kind: 'metal' };
 const RED: Paint = { color: '#b0382f', kind: 'metal' };
@@ -46,6 +50,8 @@ function wheels(seed: number, level: 1 | 2 | 3 | 4, r: number, paint: Paint, spo
 const DRIVERS = [0.62, 0.17, -0.28] as const;
 const R = 0.15;
 const CRANK = 0.07;
+/** How far she goes for one puff: two cylinders, each pushed from both ends, make four in a turn of the wheels. */
+export const PUFF = (TAU * R) / 4;
 
 export const engine: Thing<Rolling> = {
   id: 'engine', name: 'Green tank engine', group: 'Trains', place: 'Firnmere railway', size: { long: 8.7, wide: 2.5, high: 3.5 },
@@ -201,9 +207,9 @@ export const coach: Thing<Rolling> = {
   recipe(look, seed, level) {
     return { body: coachBody(PAINTS[look], seed, level), wheel: wheels(seed, level, 0.115, { color: '#4a4643', kind: 'metal' }, 8) };
   },
-  start: (_seed, _at, index) => ({ back: ENGINE + 0.12 + COACH * (index + 0.5) }),
+  start: (_seed, _at, index) => ({ back: MIDDLES[index] }),
   where: onRails,
-  pose: (s, senses): Pose => ({ body: [stand(0, 0, 0)], wheel: spin(senses.rail(s.back).gone, 0.115, [1.3, 0.94, -0.94, -1.3]) }),
+  pose: (s, senses): Pose => ({ body: [stand(0, 0, 0)], wheel: spin(senses.rail(s.back).gone, 0.115, BOGIES) }),
   joins: {
     railway(site) {
       for (let k = 0; k < COACHES; k++) site.put({ x: 0, z: 0, seed: 1, index: k, look: k === 1 ? 1 : 0 });

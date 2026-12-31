@@ -6,6 +6,7 @@ import type { Place } from './desk.ts';
 import { mixOf, nextBed } from './mix.ts';
 import type { Bed, Heard } from './mix.ts';
 import { Ring } from './ring.ts';
+import { Rails } from './rails.ts';
 import { reach } from './perch.ts';
 import type { Spot } from './perch.ts';
 import { Thrush } from './thrush.ts';
@@ -14,17 +15,17 @@ import { lakeAt, side, voices, waterAt } from './water.ts';
 import type { Voice } from './water.ts';
 import { settle, yearOf } from './year.ts';
 import type { Year } from './year.ts';
-// Plays the world outside and nothing else: real birds, water and wind, recorded in
-// national parks (see public/sound/CREDITS.md). No sound here is made by the game.
+import type { Train } from './wheels.ts';
+// Plays the world outside, and softly the train: real birds, water, wind and wheels (see public/sound/CREDITS.md). No sound here is made by the game.
 // Each is fetched when it is first about to be heard: they are large, and larger still once opened.
 const OFTEN = 0.1; // seconds between one look round and the next: ears are slower than eyes
 
 type Lake = (x: number, z: number) => number;
-type Now = Omit<Heard, 'toLake' | 'stream' | 'high'> & Omit<Moment, 'thrush'>;
+type Now = Omit<Heard, 'toLake' | 'stream' | 'high'> & Omit<Moment, 'thrush'> & { train?: Train };
 
 export class Speaker {
   /** for the check that listens: what the sound of the valley is made with */
-  readonly parts = { desk, loop, place, round, mixOf, yearOf, reach, carries, tolls, LOUD };
+  readonly parts = { desk, loop, place, round, mixOf, yearOf, Rails, reach, carries, tolls, LOUD };
   on = true;
   private c: AudioContext | null = null;
   private out: GainNode | null = null;
@@ -35,6 +36,7 @@ export class Speaker {
   private thrush: Thrush | null = null;
   private calls: Calls | null = null;
   private ring: Ring | null = null;
+  private rails: Rails | null = null;
   private readonly tops: () => readonly Spot[];
   private readonly callers: () => readonly Caller[];
   /** the year as it is heard: it follows the real one slowly */
@@ -65,6 +67,7 @@ export class Speaker {
     this.thrush = new Thrush(c, this.out, this.tops, () => this.open('thrush'));
     this.calls = new Calls(c, this.out, this.callers, (name) => this.open(name));
     this.ring = new Ring(c, this.out, this.callers, (name) => this.open(name));
+    this.rails = new Rails(c, this.out, (name) => this.open(name));
     this.level();
   }
   listen(on: boolean): void {
@@ -104,7 +107,10 @@ export class Speaker {
   }
 
   update(ears: Listener, now: Now, dt: number): void {
-    if (this.c?.state !== 'running' || !this.on) return;
+    if (this.c?.state !== 'running' || !this.on) {
+      this.rails?.unheard();
+      return;
+    }
     this.since += dt;
     if (this.since < OFTEN) return;
     const { x, z, high, ahead } = ears;
@@ -121,6 +127,7 @@ export class Speaker {
     this.thrush?.update(ears, { ...now, thrush: year.thrush }, this.since);
     this.calls?.update(ears, { ...now, thrush: year.thrush }, this.since);
     this.ring?.update(ears, now.inside, this.since);
+    if (now.train) this.rails?.update(ears, now.train, mix.day + mix.dawn, this.since);
     this.since = 0;
   }
 }

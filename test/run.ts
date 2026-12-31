@@ -28,6 +28,7 @@ const PARTS = [
   'world',
   'year',
   'sound',
+  'wheels',
   'ride',
   'stick',
   'style',
