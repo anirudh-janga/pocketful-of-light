@@ -99,10 +99,10 @@ function pose(s: Walking, feet: ReturnType<typeof holds>, time: number): Pose {
   // the brush streams out behind it, or lies on the ground round its flank
   const wag = Math.sin((s.gone / GAIT.stride) * TAU) * 0.13 * going + Math.sin(t * 0.9) * 0.09 * still * (1 - sit * 0.7) + Math.sin(t * 8) * 0.13 * joy;
   const [tx, ty, tz] = apply(body, [0, 0.105, -0.088]);
-  const tail = hinge(tx, ty, tz, mix(-0.5, 0.02, sit), wag * (1 - sit) - sit * 1.15);
+  const tail = hinge(tx, ty, tz, mix(-0.32, 0.02, sit), wag * (1 - sit) - sit * 1.15);
   const [bx, by, bz] = apply(tail, [0, 0, -ROOT]);
   const high = mix(by, 0.0265 + joy * 0.012, smooth(0.4, 1, sit)) + Math.sin(sit * Math.PI) * 0.022; // lifted as it sweeps round
-  const brush = hinge(bx, high, bz, mix(-0.12, 0, sit), wag * mix(2.2, 0.9, sit) - sit * 2.55);
+  const brush = hinge(bx, high, bz, mix(-0.06, 0, sit), wag * mix(2.2, 0.9, sit) - sit * 2.55);
   return {
     body: [body], head: [head], ear: ears, lid: lids(head, EYES, Math.max(blink(t), smooth(0.35, 0.8, joy))), tail: [tail], brush: [brush],
     haunch: [2, 3].map((k) => hinge(hips[k][0] + Math.sign(LEGS[k].x) * 0.006, hips[k][1] + mix(0.006, 0.012, sit), hips[k][2] + sit * 0.014, -sit * 0.5)),
@@ -122,11 +122,14 @@ export const fox: Thing<Walking> = {
     animals(site) {
       const d = site.dice('dens');
       const { land } = site;
-      for (let k = 0, got = 0; k < 900 && got < 7; k++) {
+      const [sx, sz] = land.map.station;
+      for (let k = 0, got = 0; k < 4000 && got < 7; k++) {
         const [x, z] = [d.between(-110, 110), d.between(-100, 100)];
-        const edge = hills(x / 30 + 60, z / 30, 3);
-        if (edge < 0.45 || edge > 0.56 || !site.open(x, z, 3) || land.slope(x, z) > 0.4 || !site.free(x, z, 0.8)) continue;
+        const edge = hills(x / 30 + 60, z / 30, 3); // where the wood begins
+        const right = got ? edge > 0.45 && edge < 0.56 : Math.hypot(x - sx, z - sz) < 40; // the first is a walk from the station
+        if (!right || !site.open(x, z, 3) || land.slope(x, z) > 0.4 || !site.free(x, z, 0.8)) continue;
         site.take(x, z, 6);
+        site.graze(x, z, 2.2); // trodden short, where it sits
         site.put({ x, z, index: got, seed: k + 1 });
         got++;
       }

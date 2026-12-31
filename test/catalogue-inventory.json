@@ -27,8 +27,10 @@
   {"id":"animal-rabbit","how":"renamed","to":"rabbit","pull":"#138","why":"The sketch was drawn again"},
   {"id":"burrow","how":"added","pull":"#139","why":"Where the rabbits live"},
   {"id":"weather-house","how":"added","pull":"#141","why":"The season is changed at a weather house on the platform"},
+  {"id":"odd-hanging","how":"added","pull":"#146","why":"A new oddity"},
   {"id":"land-lawn","how":"added","pull":"#142","why":"Grass is mown, grazed or left to grow"},
-  {"id":"odd-boxes","how":"added","pull":"#143","why":"A new oddity"}
+  {"id":"odd-boxes","how":"added","pull":"#143","why":"A new oddity"},
+  {"id":"nest-box","how":"added","pull":"#144","why":"Sound is hushed at a nest box on the station house"}
  ],
  "rows": [
   {"id":"train-express","name":"Lakeside Express","group":"Trains","kind":"sketch","stands":"sketch","looks":[],"acts":["","slow","stand"],"links":["old-train-express"],"study":"POL-457","drawing":"POL-463"},
@@ -73,6 +75,7 @@
   {"id":"station","name":"Station house","group":"Railway","kind":"thing","stands":"world","looks":[],"acts":[],"links":[],"study":"POL-137","drawing":"POL-142"},
   {"id":"clock","name":"Platform clock","group":"Railway","kind":"thing","stands":"world","looks":[],"acts":["","turn"],"links":[],"study":"POL-929","drawing":"POL-929"},
   {"id":"weather-house","name":"Weather house","group":"Railway","kind":"thing","stands":"world","looks":[],"acts":["","turn"],"links":[],"study":"POL-929","drawing":"POL-929"},
+  {"id":"nest-box","name":"Nest box","group":"Railway","kind":"thing","stands":"world","looks":[],"acts":["","hush"],"links":[],"study":"POL-929","drawing":"POL-929"},
   {"id":"track-bank","name":"Track on a gravel bank","group":"Railway","kind":"sketch","stands":"sketch","looks":[],"acts":[],"links":["old-track-bank"],"study":"POL-293","drawing":"POL-306"},
   {"id":"arch","name":"One arch of a bridge","group":"Railway","kind":"sketch","stands":"sketch","looks":["Edelbrook","Port Marigold","Snowbell","Windmere","Lavender End","Saltwhistle","Coppermill"],"acts":[],"links":["old-arch"],"study":"POL-294","drawing":"POL-307"},
   {"id":"tunnel-mouth","name":"Tunnel mouth","group":"Railway","kind":"sketch","stands":"sketch","looks":[],"acts":[],"links":["old-tunnel-mouth"],"study":"POL-295","drawing":"POL-308"},
@@ -166,7 +169,7 @@
   {"id":"piece-saltwhistle-shell","name":"Shell","group":"By the water","kind":"sketch","stands":"sketch","looks":["Cream","Pink","Sand"],"acts":[],"links":["old-piece-saltwhistle-shell"],"study":"POL-634","drawing":"POL-650","defects":[{"story":"POL-656","what":"Shells like pebbles"}]},
   {"id":"piece-saltwhistle-driftwood","name":"Driftwood","group":"By the water","kind":"sketch","stands":"sketch","looks":[],"acts":[],"links":["old-piece-saltwhistle-driftwood"],"study":"POL-635","drawing":"POL-651","defects":[{"story":"POL-658","what":"Driftwood like poles"}]},
   {"id":"cow","name":"Alpine cow","group":"Animals","kind":"thing","stands":"world","looks":["Brown","Red and white"],"acts":["","walk","graze","look","watch","pet"],"links":["old-animal-cow","animal-cow"],"study":"POL-182","drawing":"POL-204"},
-  {"id":"fox","name":"Fox","group":"Animals","kind":"thing","stands":"drawing","looks":[],"acts":["","walk","sit","look","watch","pet"],"links":["old-animal-fox","animal-fox"],"study":"POL-181","drawing":"POL-203","defects":[{"story":"POL-225","what":"A wedge-shaped sitting fox"}]},
+  {"id":"fox","name":"Fox","group":"Animals","kind":"thing","stands":"world","looks":[],"acts":["","walk","sit","look","watch","pet"],"links":["old-animal-fox","animal-fox"],"study":"POL-181","drawing":"POL-203","defects":[{"story":"POL-225","what":"A wedge-shaped sitting fox"}]},
   {"id":"duck","name":"Mallard","group":"Animals","kind":"thing","stands":"world","looks":["Drake","Duck"],"acts":["","watch","pet","dabble"],"links":["old-animal-duck","animal-duck"],"study":"POL-183","drawing":"POL-205"},
   {"id":"duckling","name":"Duckling","group":"Animals","kind":"thing","stands":"world","looks":[],"acts":["","watch","pet"],"links":[],"study":"POL-921","drawing":"POL-921"},
   {"id":"rabbit","name":"Rabbit","group":"Animals","kind":"thing","stands":"world","looks":["Fawn","Grey","Cream"],"acts":["","hop","nibble","up","wash","loaf","watch","pet","glad"],"links":["old-animal-rabbit","animal-rabbit"],"study":"POL-187","drawing":"POL-209"},
@@ -288,6 +291,7 @@
   {"id":"odd-bare","name":"Bare green between the blades","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-813"},
   {"id":"odd-sprouting","name":"Grass grows as you walk","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-814"},
   {"id":"odd-crossing","name":"Blades cut through each other","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-815"},
+  {"id":"odd-hanging","name":"Pieces that hang in the air","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["Engine","Carriage"],"acts":[],"links":[],"check":"POL-960"},
   {"id":"odd-boxes","name":"Green boxes among the flowers","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["On the platform","Under a window"],"acts":[],"links":[],"check":"POL-953"}
  ]
 }

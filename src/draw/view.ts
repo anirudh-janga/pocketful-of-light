@@ -8,6 +8,7 @@ import { fieldOf, groundMesh, mountainMesh } from './ground.ts';
 import { Meadow, Mirror, Painter, Sky, fieldPictures, light, plainRenderer, setSeason } from '../style/index.ts';
 import type { FieldPictures } from '../style/index.ts';
 import { iceOn, towards } from '../world/weather.ts';
+import { CALM } from '../core/thing.ts';
 import type { Year } from '../core/thing.ts';
 import { waterOf } from './water.ts';
 // Draws the world. It reads the world and never changes it.
@@ -103,8 +104,5 @@ function* drawn(beings: World['beings'], year: Year): Generator<Drawn> {
 /** How a sleeping animal is held: as it would be on waking. */
 function restPose(b: World['beings'][0]): World['beings'][0]['pose'] {
   const p = b.placement;
-  const rail = { x: 0, y: 0, z: 0, turn: 0, climb: 0, gone: 0, speed: 0 };
-  const senses = { time: 0, hour: 12, season: 1, visitor: null, act: '', ground: () => 0,
-    dry: () => true, free: () => true, lake: () => 99, others: [], rail: () => rail };
-  return b.thing.pose!(b.thing.start?.(p.seed, p.at, p.index), senses);
+  return b.thing.pose!(b.thing.start?.(p.seed, p.at, p.index), CALM);
 }

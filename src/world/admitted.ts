@@ -3,9 +3,11 @@ import type { Standing } from '../core/registry.ts';
 // catalogue only. When it looks right there and passes `npm test`, change its word to
 // 'world' and it appears wherever it asks to be.
 export const ADMITTED: Readonly<Record<string, Standing>> = {
-  track: 'world', bridge: 'world', platform: 'world', station: 'world', clock: 'world', 'weather-house': 'world', engine: 'world', coach: 'world',
+  track: 'world', bridge: 'world', platform: 'world', station: 'world', engine: 'world', coach: 'world',
+  clock: 'world', 'weather-house': 'world', 'nest-box': 'world',
   farmhouse: 'world', barn: 'world', stalled: 'world', footbridge: 'world', lamp: 'world',
   spruce: 'world', maple: 'world', flowers: 'world', cow: 'world', hare: 'world', duck: 'world', duckling: 'world', rabbit: 'world', burrow: 'world',
+  fox: 'world',
   'flower-foxglove': 'world', 'flower-lupin': 'world', 'flower-cornflower': 'world', 'flower-cowslip': 'world', 'flower-clover': 'world',
   'flower-gentian': 'world', 'flower-edelweiss': 'world', 'flower-crocus': 'world', 'flower-forget-me-not': 'world',
   // drawn and not let in yet, one to a line, so that two changes at once do not get in each other's way
@@ -13,5 +15,4 @@ export const ADMITTED: Readonly<Record<string, Standing>> = {
   larch: 'drawing',
   birch: 'drawing',
   boulder: 'drawing',
-  fox: 'drawing',
 };
