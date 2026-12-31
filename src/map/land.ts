@@ -212,4 +212,9 @@ export class Land {
     const most = this.map.wide / 2 - edge;
     return Math.abs(x) < most && Math.abs(z) < most;
   }
+
+  /** Good ground for animals to live on: nearly level, and further than `by` from water, rails, lanes and houses. */
+  quiet(x: number, z: number, by: number): boolean {
+    return this.inside(x, z) && [this.toWater, this.toRail, this.toLane, this.toHome].every((list) => this.gap(list, x, z) > by) && this.slope(x, z) < 0.3;
+  }
 }

@@ -180,13 +180,11 @@ interface Flock { x: number; z: number; seed: number; ewes: readonly { x: number
 function flocks({ land }: Site): Flock[] {
   const d = dice(1890).part(land.map.id).part('flocks');
   const out: Flock[] = [];
-  const clear = (x: number, z: number, by: number): boolean =>
-    land.inside(x, z) && [land.toWater, land.toRail, land.toLane, land.toHome].every((list) => land.gap(list, x, z) > by) && land.slope(x, z) < 0.3;
   const [sx, sz] = land.map.station;
   for (let k = 0; k < 6000 && out.length < FLOCKS; k++) {
     const [x, z] = [d.between(-95, 95), d.between(-85, 85)];
     if (!out.length && Math.hypot(x - sx, z - sz) > 38) continue;
-    if (!clear(x, z, 4.5) || [...PASTURES, ...out.map((f) => [f.x, f.z])].some(([px, pz]) => Math.hypot(px - x, pz - z) < 18)) continue;
+    if (!land.quiet(x, z, 4.5) || [...PASTURES, ...out.map((f) => [f.x, f.z])].some(([px, pz]) => Math.hypot(px - x, pz - z) < 18)) continue;
     const first = d.next() * TAU;
     const ewes = Array.from({ length: EWES }, (_, j) => {
       const [a, by] = [first + ((j + d.between(-0.2, 0.2)) / EWES) * TAU, d.between(1.3, 2.6)];
