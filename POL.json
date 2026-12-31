@@ -1306,7 +1306,7 @@
             "title": "Controls that need no thinking",
             "goal": "Drag to look on a Mac, two thumbs on an iPhone or iPad.",
             "details": "Asked for by Anirudh. WASD stays. Click and drag to look round. Touch controls to walk and to look. Everything else moves into the game, but for opening the map.",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "thread \"Simplify player controls\"",
             "blocked_reason": "",
             "summary": "",
@@ -1322,10 +1322,10 @@
                 "kind": "acceptance",
                 "position": 1,
                 "text": "On a Mac, dragging looks round and the pointer is never taken away.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "PR 111. The demo check drags and clicks, and finds the pointer free and the view turned.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               },
               {
                 "id": 95121,
@@ -1333,10 +1333,10 @@
                 "kind": "acceptance",
                 "position": 2,
                 "text": "On a touch screen, one thumb walks and the other looks, at the same time.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "PR 111. The demo check walks with one touch and turns with another in the same second. Not tried on a real device.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               },
               {
                 "id": 95122,
@@ -1345,7 +1345,7 @@
                 "position": 3,
                 "text": "Only the map keeps a button of its own on the screen.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "Open. The train (PR 125) and the hour are done; the season, sound and the map are left.",
                 "checked_by": "",
                 "checked_at": null
               }

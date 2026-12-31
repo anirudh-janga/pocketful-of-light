@@ -34,6 +34,9 @@ export interface Senses {
 }
 export interface RailSpot { x: number; y: number; z: number; turn: number; climb: number; gone: number; speed: number }
 
+/** What a thing can ask of the world when it is used. */
+export type Wish = 'hour';
+
 /** Something you can do to a thing when you are close to it, by a tap or with E. */
 export interface Use<State = unknown> {
   /** what the button says, or null if there is nothing to do just now */
@@ -47,6 +50,8 @@ export interface Use<State = unknown> {
   /** its middle, from where it stands, and how large it is to tap */
   middle: V3;
   round: number;
+  /** what using it asks of the whole world, as a clock does of the hour */
+  wish?: Wish;
   /** only from the side it faces, as with a cow in her stall */
   front?: boolean;
 }
