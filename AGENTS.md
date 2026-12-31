@@ -120,7 +120,8 @@ The island and its names are made up. What is in it is inspired by real things.
 Pictures and sounds from outside must be public domain, CC0 or clearly licensed, and are credited: sounds and anything else the game
 uses in `public/`, photographs in `references/`, by the rules in [its README](references/README.md). Only the catalogue may show them; the game never
 imports from `references/`. Respect a site's robots.txt and rate limits; if it refuses, use another source rather than a way round.
-iNaturalist's public API has CC0 photographs of animals and plants. Never send anything about the owner to another site.
+iNaturalist's public API has CC0 photographs of animals and plants. The sound libraries of the United States national parks are in the public
+domain. Freesound's robots.txt turns Claude away, so do not use it. Never send anything about the owner to another site.
 
 ## How it is built
 
@@ -321,11 +322,12 @@ materials of its own would lose our pencil lines, snow and wind.
 |---|---|---|
 | `npm test` | Lint, types, the map, every shape, the world walked on foot, and the rules of the project | 20 seconds |
 | `npm run build` | Builds the site into `dist/` | seconds |
-| `npm run check` | Plays the built game in a browser, opens the whole catalogue, and compares the art style with its kept pictures. Measures what a first visit loads, and starts the game again with no connection. Add `-- demo`, `-- load`, `-- catalogue` or `-- style` for one part | about 90 seconds |
+| `npm run check` | Plays the built game in a browser, opens the whole catalogue, listens to every sound, and compares the art style with its kept pictures. Measures what a first visit loads, and starts the game again with no connection. Add `-- demo`, `-- load`, `-- sound`, `-- catalogue` or `-- style` for one part | about 90 seconds |
 | `npm run dev` | Serves the game while you work | |
 | `npm run watch -- fox` | After a build: follows one thing in the catalogue over flat, sloping and uneven ground and a shore, saves strips of pictures in `visual-review/watch-fox/`, and measures feet that slide, float or sink, and sudden moves. `-- fox sit 12` asks for another act and time. `--world` does it in the open world, `--prove` shows that each fault is found | 10 seconds |
 | `npm run film -- cow` | After a build: lays frames of a real film above ours, at the same part of a stride or of a second, in `visual-review/films/`, and says in what order the feet land in each. `-- stream` is the other one. The films and what they taught us are in `references/films.json`. Needs `ffmpeg` | 15 seconds, and a minute the first time |
 | `npm run shapes -- boulder` | Makes a shape again from its script in Blender | 5 seconds, and minutes the first time |
+| `npm run sounds -- day` | Cuts a recording again from the original, by its recipe in `check/cut-sounds.cjs`. Needs ffmpeg | seconds |
 | `npm run inventory` | Writes the list of the catalogue again, and says what is still to be filled in | seconds |
 | `npm run archive -- COMMIT FOLDER` | Takes fixed pictures of the meadow in another version, with what each one costs. Tried on `e94f9a4` and `2eefc4f`; others may need a change to `check/archive/shoot.cjs`. Needs Podman. The places are in `check/archive/route.json` | over an hour |
 

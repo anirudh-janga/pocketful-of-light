@@ -2323,11 +2323,11 @@
             "title": "Tune the sounds of the valley",
             "goal": "Close your eyes and you are there.",
             "details": "Natural recordings only. Birds, water, wind and leaves, night insects, snow hush. Each heard from its own place, quieter with distance and behind you as in life. No seam, no click, nothing louder than the rest, and quiet moments too.",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "",
-            "started_at": null,
+            "summary": "New dawn and day birds, a check that listens to every recording, and a desk that no longer crackles. Left: sound from its own side and softer behind you, slow changes with season and weather, the thrush, the train, and ears.",
+            "started_at": 1798690105683,
             "completed_at": null,
             "code": "POL-907",
             "worked_by": [],
@@ -2340,7 +2340,7 @@
                 "position": 1,
                 "text": "A test finds no click or gap at the seam of any loop, and no sound that jumps in loudness.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "check/sound.cjs opens every recording in the browser. All six loops join without a click or gap and rise by at most 17 dB in 0.4 s; the old day rose by 32 dB and the old dawn by 31, and both fail. The thrush that sings by itself still rises from silence, and is next.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -2350,10 +2350,10 @@
                 "kind": "acceptance",
                 "position": 2,
                 "text": "All recordings sit at an even, gentle loudness, and the sum never crackles.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "check/sound.cjs: the loudest moments of the six loops lie within 7 dB of each other. With everything playing where the stream meets the lake, the sum peaked at 1.05 at 13:00 before, which crackles, and at 0.78 now; the most at any of four hours is 0.81. Played offline in Chromium, not on Safari.",
+                "checked_by": "claude",
+                "checked_at": 1798690105683
               },
               {
                 "id": 93955,

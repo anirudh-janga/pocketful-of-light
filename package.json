@@ -12,6 +12,7 @@
     "watch": "node check/watch.cjs",
     "film": "node check/film.cjs",
     "shapes": "node blender/make.cjs",
+    "sounds": "node check/cut-sounds.cjs",
     "inventory": "node --experimental-strip-types --no-warnings test/list-catalogue.ts",
     "archive": "node check/archive/run.cjs",
     "verify": "node check/review/verify.cjs",
