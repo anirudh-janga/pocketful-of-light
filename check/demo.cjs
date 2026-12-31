@@ -108,7 +108,7 @@ play(4311, '?still', READY, async (p, must) => {
   for (const [who, how] of [['a phone', [5, 581, 1032]], ['a Mac', [0, 1200, 1000]]]) {
     const seen = await lawn(how);
     if (process.env.SAY) console.log('lawn', who, JSON.stringify(seen));
-    must(`a mown lawn is grass on ${who}, and no board of pegs`, seen.ratio < 1.5 && seen.fine > 3, JSON.stringify(seen));
+    must(`a mown lawn is grass on ${who}, and no board of pegs`, seen.ratio < 1.5 && seen.fine > 18, JSON.stringify(seen));
   }
 
   // A house that gains detail once came to the graphics chip all at once, 6.6 MB of it, and held up the picture on a phone.
