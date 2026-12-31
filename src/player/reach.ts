@@ -21,6 +21,7 @@ export interface Spot {
 interface Found { at: V3; over?: number; round: number; near: number; text: string; act: () => void; call?: () => void }
 
 const AHEAD = 0.72; // it is offered while it is within about 44 degrees of where you look
+const BY = 0.73; // what you all but touch is offered too, but gives way to what you look at more closely
 const EASY = 0.12; // a tap may miss by this much, and still counts
 const CALL = 14; // units: a tap on an animal nearer than this calls it over
 
@@ -45,7 +46,7 @@ export class Reach {
     for (const f of this.found(0)) {
       const to = minus(f.at, sight.from);
       const far = Math.hypot(...to) || 1;
-      const ahead = far < f.round ? 1 : dot(to, sight.way) / far;
+      const ahead = Math.max(dot(to, sight.way) / far, far < f.round ? BY : 0);
       if (ahead > most) [best, most] = [{ text: f.text, act: f.act, at: [f.at[0], f.at[1] + (f.over ?? 0), f.at[2]] }, ahead];
     }
     return best;

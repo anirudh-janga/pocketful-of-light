@@ -6,7 +6,7 @@ import { between, must } from './say.ts';
 const DT = 1 / 60;
 const ground = (x: number, z: number): number => x * 0.2 + Math.sin(z) * 0.1;
 const senses = {
-  hour: 9, act: '', others: [], ground, dry: () => true, free: () => true, lake: () => 99, visitor: null as readonly [number, number] | null,
+  hour: 9, season: 1, act: '', others: [], ground, dry: () => true, free: () => true, lake: () => 99, visitor: null as readonly [number, number] | null,
   rail: () => ({ x: 0, y: 0, z: 0, turn: 0, climb: 0, gone: 0, speed: 0 }),
 };
 let [slid, off, far, fastest, hops, bold] = [0, 0, 0, 0, 0, 0];

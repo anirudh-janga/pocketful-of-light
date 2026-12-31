@@ -9,7 +9,7 @@ import { trainAt } from './timetable.ts';
 import { DAY, turnTo } from './state.ts';
 import { turning, turnOn } from './turning.ts';
 import type { Turning } from './turning.ts';
-import type { WorldState } from './state.ts';
+import type { Season, WorldState } from './state.ts';
 // The open world: it tells every admitted thing as the world is built, and then gives a
 // life to whatever is near you. It knows nothing about how anything looks.
 export interface Being {
@@ -91,7 +91,7 @@ export class World {
     const { land, state } = this;
     const { you } = state;
     return {
-      time: state.time, hour: state.hour, visitor: you.aboard ? null : [you.x, you.z], act: '',
+      time: state.time, hour: state.hour, season: state.season, visitor: you.aboard ? null : [you.x, you.z], act: '',
       ground: (x, z) => land.at(x, z),
       dry: (x, z) => land.inside(x, z) && this.site.open(x, z, 0.9),
       free: (x, z) => this.site.free(x, z, 0.05), lake: land.map.lake, others: this.movers,
@@ -133,7 +133,9 @@ export class World {
   }
   /** Does what was asked of the world as a whole. */
   grant(wish: Wish): void {
-    if (wish === 'hour') this.turning = turning(this.state.hour, this.turning);
+    const { state } = this;
+    if (wish === 'hour') this.turning = turning(state.hour, this.turning);
+    else state.season = ((state.season + 1) % 4) as Season;
   }
 
   private wake(b: Being): void {

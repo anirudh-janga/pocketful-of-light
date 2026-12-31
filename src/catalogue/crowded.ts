@@ -34,7 +34,7 @@ export function crowdOf(list: (t: number) => Iterable<Drawn>): Made & { crowd: C
 function stageSenses(t: number, act: string, room: number, ground = ''): Senses {
   const running = act !== 'station';
   return {
-    time: t, hour: 9, visitor: act === 'watch' || act === 'pet' ? [0, room * 2] : null, act, ground: heightOf(ground),
+    time: t, hour: 9, season: 1, visitor: act === 'watch' || act === 'pet' ? [0, room * 2] : null, act, ground: heightOf(ground),
     dry: (x, z) => Math.hypot(x, z) < room && dryOn(ground, x, z),
     free: () => true, lake: () => -9, others: [],
     rail: () => ({ x: 0, y: 0, z: 0, turn: 0, climb: 0, gone: running ? t * SPEED : 0, speed: running ? SPEED : 0 }),
