@@ -132,10 +132,10 @@ export const nestBox: Thing<Bird | null> = {
     act: (state) => state, wish: 'sound', near: 1.7, middle: [0, 0.09, 0.08], round: 0.14, over: 0.12,
   },
   joins: {
-    town(site) { // on the front of the station house, over the bench by the weather house
+    town(site) { // on the front of the station house, over a bench, where no post of the canopy hides it
       const house = site.placed.find((p) => p.thing === 'station');
       if (!house) return;
-      const [x, y, z] = apply(house.at, [-0.53, 0.66, 1.15]);
+      const [x, y, z] = apply(house.at, [-0.67, 0.66, 1.15]);
       site.put({ x, y, z, turn: Math.atan2(house.at[8], house.at[10]), seed: 1 });
     },
   },
