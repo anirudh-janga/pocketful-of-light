@@ -86,7 +86,7 @@ export const BLADE = `
   vTint=own.rgb*mix(.72,1.2,v)*mix(.88,1.08,cl)*vec3(1.+(v-.5)*.12,1.,1.)*mix(vec3(1.),vec3(1.5,1.,.62),
     uAutumn*.8*(.6+.6*v))*(1.+vec3(1.9,1.05,.35)*uLamp*pow(smoothstep(3.4,0.,hm),2.));
   }
-  if(len>=.06&&leaves>0.){ // fallen leaves, caught in the grass under the trees they came from
+  if(len>=.05&&leaves>0.){ // fallen leaves, caught in the grass under the trees they came from
   vec2 lc=floor(xz/.055);
   float pick=hs(lc+3.);
   if(hs(lc)<leaves*.5) vTint=mix(vTint,mix(vec3(.72,.4,.07),vec3(.6,.17,.05),step(.6,pick))*(.75+.6*pick),smoothstep(.3,.62,t));
