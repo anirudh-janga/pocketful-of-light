@@ -1,7 +1,7 @@
 import { BUILDING, Lifecycle } from '../core/lifecycle.ts';
 import type { Gate, Registry } from '../core/registry.ts';
 import { METRES } from '../core/thing.ts';
-import type { Placement, Pose, Senses, Thing, Wish } from '../core/thing.ts';
+import type { Placement, Pose, Senses, Thing, Voice, Wish, Year } from '../core/thing.ts';
 import type { Mat4 } from '../lib/matrix.ts';
 import type { Land } from '../map/land.ts';
 import { Site } from './site.ts';
@@ -21,6 +21,11 @@ export interface Being {
   state: unknown;
   awake: boolean;
 }
+
+/** An animal, as it is heard. */
+export interface Caller { id: string; voice: Voice | null; x: number; y: number; z: number }
+export const callerOf = ({ thing, placement, at }: Being): Caller =>
+  ({ id: thing.id, voice: thing.voice?.(placement.look) ?? null, x: at[12], y: at[13], z: at[14] });
 
 const WAKE = 75; // units: nearer than this it has a life of its own
 const SLEEP = 90;
@@ -87,6 +92,11 @@ export class World {
     });
   }
 
+  /** Everybody with a voice who is awake and out at this time of year. */
+  callers(year: Year): Caller[] {
+    return this.beings.filter((b) => b.awake && b.thing.voice && (b.thing.about?.(b.placement.look, year) ?? 1) > 0.5).map(callerOf);
+  }
+
   senses(): Senses {
     const { land, state } = this;
     const { you } = state;
@@ -130,6 +140,7 @@ export class World {
     const next = from === 'near' ? use.act(b.state) : use.call?.(b.state);
     if (next !== undefined) b.state = next;
     if (use.wish && from === 'near') this.grant(use.wish);
+    if (from === 'near') this.life.tell('used', { world: this, being: b });
   }
   /** Does what was asked of the world as a whole. */
   grant(wish: Wish): void {

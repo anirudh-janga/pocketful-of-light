@@ -182,6 +182,7 @@ export const duck: Thing<Swimming> = {
     },
   },
   use: { text: () => 'Pet the duck', act: patted, call: hailed, near: 1.7, middle: [0, 0.07, 0.01], round: 0.12, over: 0.11 },
+  voice: (look) => (look ? { calls: 'duck', loud: 0.9, answers: ['duckling', 'duck'] } : null), // only the mother quacks: a drake has no more than a soft rasp
 };
 
 export const duckling: Thing<Swimming> = {

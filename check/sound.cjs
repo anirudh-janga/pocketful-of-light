@@ -4,6 +4,7 @@ const { play } = require('./browser.cjs');
 // It finds clicks, gaps, sudden noises and crackle. It cannot tell whether the valley sounds lovely: that needs ears.
 const LOOPS = ['dawn', 'day', 'marsh', 'night', 'pines', 'stream'];
 // Our own choice, with the recordings that led to it: a chipping call that ticked every four seconds rose by 32 dB in no time.
+const CALLS = { sheep: 4, lamb: 3, duck: 3 }; // single calls, two seconds for each
 const SUDDEN = 20; // dB, the most that anything may rise in four tenths of a second
 const EVEN = 7; // dB, how far apart the loudest moments of two recordings may be
 const files = fs.readdirSync(`${__dirname}/../public/sound`).filter((f) => f.endsWith('.mp3')).map((f) => f.slice(0, -4));
@@ -91,6 +92,47 @@ const begins = async (near) => {
   return Math.max(...loud.slice(4).map((v, k) => v - loud[k]));
 };
 
+/** Runs in the page: each call from `far` units away on a quiet day: how much louder it gets, and how far the call stands
+ * above the birds and the wind in its own range of pitch, in dB. */
+const animals = async ([name, many, loud, far]) => {
+  const { desk, loop, carries, LOUD } = demo.speaker.parts;
+  const b = globalThis.heard[name];
+  const d = b.getChannelData(0);
+  const [slot, long] = [2 * b.sampleRate, 17640];
+  const level = (w) => 10 * Math.log10(w.reduce((sum, v) => sum + v * v, 0) / w.length + 1e-12);
+  const hear = async (k, valley, call, only) => {
+    const c = new OfflineAudioContext(1, 44100 * 4, 44100);
+    const out = only ? c.createBiquadFilter() : desk(c);
+    if (only) {
+      Object.assign(out, { type: 'bandpass' });
+      out.frequency.value = 1000;
+      out.Q.value = 0.5;
+      out.connect(c.destination);
+    } else out.gain.value = LOUD;
+    if (valley) for (const [bed, much] of [['day', 0.9], ['pines', 0.2]]) loop(c, globalThis.heard[bed], out, 0).gain.value = much;
+    if (call) {
+      const [s, g] = [c.createBufferSource(), c.createGain()];
+      s.buffer = b;
+      g.gain.value = carries({ x: far, y: 0, z: 0, voice: { loud } }, { x: 0, y: 0, z: 0 });
+      s.connect(g).connect(out);
+      s.start(1.5, k * 2, 2);
+    }
+    const all = (await c.startRendering()).getChannelData(0);
+    const steps = [];
+    for (let at = 44100; at + long <= all.length; at += long / 4) steps.push(level(all.subarray(at, at + long)));
+    return { steps, most: Math.max(...steps), usual: level(all.subarray(44100)), peak: all.reduce((m, v) => Math.max(m, Math.abs(v)), 0) };
+  };
+  const quiet = (await hear(0, true, false, true)).usual;
+  const say = [];
+  for (let k = 0; k < many; k++) {
+    const own = d.subarray(k * slot, (k + 1) * slot);
+    const { steps, peak } = await hear(k, true, true, false);
+    say.push({ edge: Math.max(level(own.subarray(0, 2205)), level(own.subarray(own.length - 2205))), peak,
+      rise: Math.max(...steps.slice(4).map((v, j) => v - steps[j])), over: (await hear(k, false, true, true)).most - quiet });
+  }
+  return { seconds: b.duration, say };
+};
+
 /** Runs in the page: how loud the stream is in each ear, in dB, and how much of that is bright, when it lies there. */
 const ears = async ([right, behind]) => {
   const { loop, place } = demo.speaker.parts;
@@ -130,6 +172,17 @@ play(4319, '?still', 'globalThis.demo && document.body.classList.contains("ready
   const up = await p.evaluate(begins, near);
   if (process.env.SAY) console.log(`the thrush begins: up ${up.toFixed(1)} dB`);
   must('the thrush does not make you jump, even from the nearest tree', up < SUDDEN, `up ${up.toFixed(1)} dB`);
+
+  for (const [name, many] of Object.entries(CALLS)) {
+    const loud = await p.evaluate((id) => demo.world.registry.get(id).voice(1).loud, name);
+    const [close, away] = [await p.evaluate(animals, [name, many, loud, 1]), await p.evaluate(animals, [name, many, loud, 20])];
+    if (process.env.SAY) console.log(name, JSON.stringify([close, away], (k, v) => (typeof v === 'number' ? +v.toFixed(2) : v)));
+    must(`${name} has ${many} calls`, Math.round(close.seconds / 2) === many, `${close.seconds} s`);
+    must(`each call of ${name} has silence round it`, close.say.every((s) => s.edge < -60), JSON.stringify(close.say));
+    must(`no call of ${name} makes you jump, even beside you`, close.say.every((s) => s.rise < SUDDEN && s.peak < 0.92), JSON.stringify(close.say));
+    must(`each call of ${name} is heard beside you`, close.say.every((s) => s.over > 3 && s.over < 18), JSON.stringify(close.say));
+    must(`and softly from 60 metres`, away.say.every((s) => s.over > -12 && s.over < 6), JSON.stringify(away.say));
+  }
 
   const [front, east, back] = [await p.evaluate(ears, [0, 0]), await p.evaluate(ears, [1, 0]), await p.evaluate(ears, [0, 1])];
   if (process.env.SAY) console.log(JSON.stringify({ front, east, back }));
@@ -181,4 +234,42 @@ play(4319, '?still', 'globalThis.demo && document.body.classList.contains("ready
   });
   must('the thrush sings from a tree near you', sung.tree && sung.far > 8 && sung.far < 28 && sung.loud > 0.1 && sung.peak >= 0.01, JSON.stringify(sung));
   must('and it is soon back after the winter', sung.waits <= 10, `${sung.waits} s`);
+
+  // the animals: a ewe near you calls, and answers when she is petted
+  const flock = await p.evaluate(async () => {
+    const { speaker, world, live } = demo;
+    const { you } = world.state;
+    const ewe = world.beings.find((b) => b.thing.id === 'sheep');
+    Object.assign(world.state, { hour: 11, flowing: false });
+    Object.assign(you, { aboard: false, x: ewe.at[12] + 1.5, z: ewe.at[14] });
+    you.y = you.seen = world.land.at(you.x, you.z);
+    const now = { hour: 11, stars: 0, time: 0, inside: false, year: speaker.parts.yearOf(0, 12, 0) };
+    const go = (dt) => { // the valley goes on, with nothing drawn
+      live(dt);
+      speaker.update({ x: you.x, z: you.z, high: you.y + 0.55, ahead: [0, -1] }, now, dt);
+    };
+    go(0.1);
+    const { calls } = speaker;
+    const until = async (many) => {
+      for (let k = 0; k < 80 && calls.told.length < many; k++) {
+        go(0.1);
+        await new Promise((ok) => setTimeout(ok, 50));
+      }
+    };
+    calls.due = 0;
+    await until(1);
+    const first = calls.told.length;
+    calls.due = 60;
+    for (let k = 0; k < 60; k++) { // whoever answers has done so
+      go(0.1);
+      await new Promise((ok) => setTimeout(ok, 50));
+    }
+    const before = calls.told.length;
+    calls.due = 60;
+    world.use(ewe);
+    await until(before + 1);
+    return { first, told: calls.told, petted: calls.told.length - before };
+  });
+  must('an animal near you calls', flock.first === 1 && flock.told.every((t) => t.far < 26 && t.loud > 0), JSON.stringify(flock));
+  must('and one that you pet has something to say', flock.petted === 1 && flock.told.at(-1).id === 'sheep', JSON.stringify(flock));
 });

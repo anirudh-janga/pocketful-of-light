@@ -1,8 +1,12 @@
 # Where the sounds come from
 
-Every recording here comes from the sound libraries of two United States
-national parks. Both libraries state that their recordings are in the public
-domain, may be used without limitation, and ask for this credit:
+Every recording here is in the public domain.
+
+## The valley, and the mallards
+
+These come from the sound libraries of two United States national parks. Both
+libraries state that their recordings are in the public domain, may be used
+without limitation, and ask for this credit:
 
 **Sound recordings: National Park Service.**
 
@@ -14,10 +18,21 @@ domain, may be used without limitation, and ask for this credit:
 | stream.mp3 | Stream, Black Canyon Trail, Rocky Mountain, 2016 | J. Job |
 | thrush.mp3 | Hermit thrush, Fern Lake Trail, Rocky Mountain, 2015 | J. Job |
 | pines.mp3 | Wind in trees, Lower Geyser Basin, Yellowstone | NPS/Peter Comley |
+| duck.mp3 | Mallard, Bierstadt Lake, Rocky Mountain, 2017 | J. Job |
 | night.mp3 | Boreal chorus frogs, Yellowstone | NPS/Neal Herbert |
 
 - https://www.nps.gov/romo/learn/photosmultimedia/soundlibrary.htm
 - https://www.nps.gov/yell/learn/photosmultimedia/soundlibrary.htm
 
-They were shortened, filtered, levelled and joined into loops for this game. How dawn and day were cut is in `check/cut-sounds.cjs`.
+## The sheep
+
+| File | Recording | Recorded by |
+|---|---|---|
+| sheep.mp3, lamb.mp3 | Ewes and lambs, Muckle Roe, Shetland, 2024 | Felicity Ford |
+
+Published on radio aporee with the Public Domain Mark 1.0: https://archive.org/details/aporee_65114_75208
+
+## What was done with them
+
+They were shortened, filtered, levelled and joined into loops for this game. How dawn, day and the animals were cut is in `check/cut-sounds.cjs`.
 No sound in the game is generated.

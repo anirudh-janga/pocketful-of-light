@@ -22,6 +22,8 @@ export interface Living {
   hour: { world: World; hour: number };
   /** the world did what a thing, or a key, asked of it */
   granted: { world: World; wish: Wish };
+  /** you did something with it from close by */
+  used: { world: World; being: Being };
   /** a thing was let in or taken out while you watched */
   admitted: { world: World; id: string };
   removed: { world: World; id: string };

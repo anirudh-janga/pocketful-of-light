@@ -33,7 +33,7 @@ export function loop(c: BaseAudioContext, b: AudioBuffer, out: AudioNode, start:
 }
 
 /** A spot in the world that a sound comes from: to one side of you, and duller and softer when it is behind you. */
-export interface Place { into: AudioNode; turn(right: number, behind: number): void }
+export interface Place { into: AudioNode; turn(right: number, behind: number): void; /** lets go of it, when the sound is over */ away(): void }
 const ASIDE = 0.6; // even water right beside you is heard in the other ear too
 const ONE_EAR = 0.25; // the share taken off then, as both sides of the recording meet in one ear
 const FRONT = 16000; // Hz: all there is in the recordings
@@ -54,5 +54,6 @@ export function place(c: BaseAudioContext, out: AudioNode): Place {
       soft.gain.setTargetAtTime((1 - SOFTER * behind) * (1 - ONE_EAR * Math.abs(right)), c.currentTime, TURNING);
       aside.pan.setTargetAtTime(right * ASIDE, c.currentTime, TURNING);
     },
+    away: () => aside.disconnect(),
   };
 }

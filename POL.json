@@ -1489,9 +1489,9 @@
             "goal": "Every animal of the valley has charm, and things can be used.",
             "details": "Cute comes first: round, soft and simple, with a large head and eyes. Real animals say how it is built and moves. Found by watching the fox live on 2026-12-30: its feet slide when it turns, sink about 4 cm on slopes, and its tail goes 12 cm into the ground when it sits. Its hips do not fold when it sits. After the animals, things in the world that a hand would reach for.",
             "status": "in_progress",
-            "assignee": "thread \"Pet animals and use objects\"",
+            "assignee": "thread \"Give sheep and ducks natural sounds\"",
             "blocked_reason": "",
-            "summary": "The hare and the fox are drawn again, live in the valley and can be petted. The lamps beside the lanes can be lit and put out with a small chain, one by one, and a moth visits them on mild nights. Benches to sit on are POL-925.",
+            "summary": "The hare and the fox are drawn again, live in the valley and can be petted. The lamps beside the lanes can be lit and put out with a small chain, one by one, and a moth visits them on mild nights. Benches to sit on are POL-925. Left: a chapel bell to ring by hand, once the chapel is let in.",
             "started_at": null,
             "completed_at": null,
             "code": "POL-920",
@@ -1617,9 +1617,9 @@
             "goal": "Ducklings hurry after their mother.",
             "details": "Asked for by Anirudh. A mother, a drake and a line of ducklings that follow, spread, catch up and tuck in to rest by the shore.",
             "status": "in_progress",
-            "assignee": "thread \"Pet animals and use objects\"",
+            "assignee": "",
             "blocked_reason": "",
-            "summary": "Three families live on the lake, one of them by the town. They swim, come to the shore when you do, and can be petted. Only a mallard recording is missing.",
+            "summary": "Three families live on the lake, one of them by the town. They swim, come to the shore when you do, can be petted, and the mother quacks now and then. Left: they rise and fall by the clock, not by the waves that are drawn.",
             "started_at": null,
             "completed_at": null,
             "code": "POL-921",
@@ -1665,10 +1665,10 @@
                 "kind": "acceptance",
                 "position": 4,
                 "text": "A real recording of mallards is heard softly from where they are, or the check stays open and says what is missing.",
-                "status": "pending",
-                "evidence": "No mallard recording yet: the free sound libraries cannot be reached from the machine this was built on.",
+                "status": "passed",
+                "evidence": "A female at Bierstadt Lake, Rocky Mountain National Park, public domain. Only the mother quacks, from where she swims, now and then and when you pet her or her young. check/sound.cjs: each call stands 7 to 11 dB over the birds beside you and 1 to 5 dB under them from 60 metres. Not listened to by ear.",
                 "checked_by": "claude",
-                "checked_at": null
+                "checked_at": "2026-12-31"
               }
             ],
             "added": {
@@ -17799,7 +17799,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "A Valais Blacknose, a white sheep and their lambs live in the valley in three small flocks, and can be petted. Still to do: matched photographs and a recording.",
+            "summary": "A Valais Blacknose, a white sheep and their lambs live in the valley in three small flocks, can be petted, and call to each other. Still to do: matched photographs.",
             "started_at": null,
             "completed_at": null,
             "code": "POL-206",
@@ -17944,10 +17944,10 @@
                 "kind": "acceptance",
                 "position": 8,
                 "text": "If the real thing can be heard from there, a natural recording is heard from where it stands, softer with distance. If not, the story says it is silent.",
-                "status": "pending",
-                "evidence": "No recording yet; this session cannot reach the sound libraries",
+                "status": "passed",
+                "evidence": "Ewes and lambs on Muckle Roe, Shetland, recorded by Felicity Ford, Public Domain Mark. One near you calls every 14 to 40 seconds by day, from where it stands and half as loud from twice as far, and often a ewe and a lamb answer each other. test/sound.ts and check/sound.cjs. Not listened to by ear.",
                 "checked_by": "claude",
-                "checked_at": null
+                "checked_at": "2026-12-31"
               }
             ],
             "absorbs": [
