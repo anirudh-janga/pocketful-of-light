@@ -24,7 +24,7 @@ export const shore = [
     const { rr, rnd, pick } = dice(43);
     return still((S) => {
       const water = look === 1 ? '#3d5f78' : '#4f8fa8';
-      S.put(BOX, water, M(0, -0.03, 0, 0, 2.2, 0.04, 2.2));
+      S.put(BOX, water, M(0, -0.002, 0, 0, 2.2, 0.04, 2.2));
       for (let k = 0; k < 9; k++) {
         const a = k * 2.4, r = 0.28 * Math.sqrt(k), x = Math.cos(a) * r, z = Math.sin(a) * r;
         lilyPad(S, x, 0.025, z, rr(0.12, 0.24), rnd() * 6, pick);
