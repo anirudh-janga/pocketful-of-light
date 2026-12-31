@@ -361,8 +361,33 @@ play(4311, '?still', READY, async (p, must) => {
 
   await p.keyboard.press('m');
   await p.waitForSelector('#map[open]');
-  await p.click('#map button');
+  await p.click('#map .shut');
   must('M opens it, and so does Close put it away', await see(() => !document.querySelector('#map').open));
+
+  // Choose a stop on the map, ride there, and get off.
+  await see(() => { demo.world.state.time = 5; demo.you.board(); demo.frame(0.01); });
+  await p.click('#open');
+  await p.waitForSelector('#map[open]');
+  const stops = await p.locator('#map .stop').evaluateAll((all) => all.map((b) => ({ name: b.ariaLabel, wide: b.offsetWidth, high: b.offsetHeight })));
+  must('every stop can be pressed, with a finger too', stops.length === 3 && stops.every((s) => s.wide >= 44 && s.high >= 44), JSON.stringify(stops));
+  await p.locator('#map .stop').nth(2).focus();
+  await p.keyboard.press('Enter');
+  await see(() => demo.frame(0.01));
+  const planned = await p.textContent('#told');
+  must('the map says when you will be there', /^You will be at .+ in \d minutes\.$/.test(planned), planned);
+  await p.click('#map .shut');
+  const arrived = await see(() => {
+    const { world, you } = demo;
+    const to = world.land.railway.stops[2];
+    for (let k = 0; k < 700 && you.offer()?.text !== `Get off at ${to.name}`; k++) world.step(0.5, [0, 0]);
+    const { text } = you.offer() ?? {};
+    you.offer()?.act();
+    const { x, z } = world.state.you;
+    const near = Math.min(...world.beings.filter((b) => b.thing.id === 'platform').map((b) => Math.hypot(b.at[12] - x, b.at[14] - z)));
+    return { text, near, aboard: world.state.you.aboard, bound: world.state.bound };
+  });
+  must('the train takes you there, and you get off on the platform',
+    /^Get off at /.test(arrived.text) && arrived.near < 1.5 && !arrived.aboard && arrived.bound === null, JSON.stringify(arrived));
 
   must('a thing can be let in', await see(() => {
     demo.world.admit('larch');
@@ -387,7 +412,10 @@ play(4311, '?still', READY, async (p, must) => {
   }
   await see(async () => { // the larches were only just let in
     await demo.store.settled();
-    do demo.frame(0.01); while (demo.view.crowd.waiting); // a few shapes are taken in with every picture
+    do {
+      demo.frame(0.01); // a few shapes are taken in with every picture
+      dots(demo.view.renderer); // reads it back, or slow pictures pile up and the next step waits for them all
+    } while (demo.view.crowd.waiting);
   });
   await screenshot(p, 'winter');
   const cold = await see(() => { // it is winter now

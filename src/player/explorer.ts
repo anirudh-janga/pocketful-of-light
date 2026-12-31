@@ -4,6 +4,7 @@ import { apply } from '../lib/matrix.ts';
 import type { V3 } from '../lib/matrix.ts';
 import { light } from '../style/index.ts';
 import { COACH, ENGINE, SEAT } from '../things/train.ts';
+import { chosen, here } from '../world/journey.ts';
 import { standing } from '../world/timetable.ts';
 import type { Being, World } from '../world/world.ts';
 import { boarding } from './boarding.ts';
@@ -164,6 +165,7 @@ export class Explorer {
   private leave(): void {
     const { state, land } = this.world;
     const p = this.world.senses().rail(ENGINE + COACH * 1.5);
+    if (here(this.world) === chosen(this.world)) state.bound = null; // you are there
     const facing = Math.atan2(this.forward().x, this.forward().z);
     Object.assign(state.you, { aboard: false, x: p.x + Math.cos(p.turn) * 1.3, z: p.z - Math.sin(p.turn) * 1.3, turn: facing + Math.PI });
     this.way = 'eyes';

@@ -29,6 +29,7 @@ On an iPad, *Share → Add to Home Screen* runs it full-screen.
 | **Sit on a bench** | Click it from in front, or press E. Walk to get up again | Tap it, and push the left stick to get up |
 | **Light a lamp, or put it out** | Click one beside the lane when you stand by it, or press E. It goes by the hour again from the next evening or morning | Tap the lamp |
 | **Ring the chapel bell** | Click the rope beside the chapel door when you stand by it, or press E | Tap the rope |
+| **Ride to a stop** | Open the map and click a stop. It says when the train comes, and the train says when you are there | Open the map and tap a stop |
 | **Open the map** | The board on the station platform, the Map button, or M | Tap the board, or the Map button |
 
 Time goes by as it does in real life, so an hour in the valley takes an hour. The clock on the station platform takes you on to another part of the day whenever you like. The valley keeps the hour you left it at. In winter the grass lies under snow, the cattle are indoors, white hares are out, and the lake freezes if the days are cold enough.

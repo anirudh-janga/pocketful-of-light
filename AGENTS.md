@@ -150,7 +150,8 @@ It is built in layers, each reading only the ones before: **mountains → water 
 `WorldState` in `src/world/state.ts` holds the time, hour, season and you. It is saved with a version number; a save that no longer
 fits is set aside. Things that move keep a state each beside it, which is not saved.
 
-- **Worked out, not stored, where we can.** Trains follow a timetable (`src/world/timetable.ts`), so the time alone says where each one is. Wind and waves are the same.
+- **Worked out, not stored, where we can.** Trains follow a timetable (`src/world/timetable.ts`), so the time alone says where each one is. The stop
+  chosen on the map is `bound` in the state, and `src/world/journey.ts` says what follows from it. Wind and waves are the same.
 - **The year is lived, not painted on.** Leaves fall in autumn and trees that shed are bare in winter. Snow buries the grass. A thing with `about`
   is there for only a part of the year: wild flowers have their months, cattle go in to the warm, and what lives in the snow comes out.
 - **Every day has its own weather,** worked out from which day it is (`src/world/weather.ts`). After some cold days the lake freezes, from the shore inwards; in a thaw it opens.
