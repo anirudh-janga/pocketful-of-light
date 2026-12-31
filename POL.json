@@ -2564,13 +2564,13 @@
             "position": 17,
             "title": "Nothing hangs in the air",
             "goal": "Every piece of everything in the catalogue touches the rest of it, or the ground.",
-            "details": "Anirudh saw many floating pieces, such as parts of the train. A check in test/floating.ts takes every thing apart into its pieces and finds those that nothing holds. What is still to be mended is on the list in that file, and comes off it as it is mended. Sketches count too.",
-            "status": "in_progress",
+            "details": "Anirudh saw many floating pieces, such as parts of the train. test/floating.ts (things) and test/floating-sketches.ts (sketches) take everything apart into its pieces and find those that nothing holds.",
+            "status": "done",
             "assignee": "Fix floating pieces across the catalog",
             "blocked_reason": "",
-            "summary": "",
+            "summary": "Every thing and every sketch in the catalogue is held together, and npm test fails when a new piece hangs in the air.",
             "started_at": 1798703752732,
-            "completed_at": null,
+            "completed_at": 1798710312514,
             "code": "POL-960",
             "tasks": [
               {
@@ -2612,7 +2612,7 @@
                 "position": 4,
                 "title": "Mend the sketches",
                 "details": "",
-                "status": "todo",
+                "status": "done",
                 "note": "",
                 "updated_by": "",
                 "updated_at": null
@@ -2647,10 +2647,10 @@
                 "kind": "acceptance",
                 "position": 3,
                 "text": "No sketch has a loose piece, and npm test says so.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "test/floating-sketches.ts takes all 174 sketches apart in every look, and it has no waiting list any more.",
+                "checked_by": "claude",
+                "checked_at": 1798710312514
               }
             ],
             "added": {
@@ -2743,13 +2743,13 @@
             "position": 19,
             "title": "Hold our shadows against Blender's",
             "goal": "For every asset we know how much of its true shadow we draw.",
-            "details": "Blender follows each ray of light, so its shadow is the true one. A first try on 31 December 2026, at three in the afternoon in summer, counted the dots of floor in shadow in both pictures and how far they agree (shared dots over all dots, seen from almost above, without what the thing itself hides). Farmhouse 95%, carriage 95%, station 94%, cow 73%, street lamp 26%, rabbit 3%, hare 1%, foxglove 0%. Large things are right. Small ones lose their shadow, because one dot of our picture of the shadows is 10 cm wide, and flowers were left out on purpose. Make that try a command.",
-            "status": "todo",
-            "assignee": "",
+            "details": "Blender follows each ray of light, so its shadow is the true one. A first try on 31 December 2026, at three in the afternoon in summer, counted the dots of floor in shadow in both pictures and how far they agree (shared dots over all dots, seen from almost above, without what the thing itself hides). Farmhouse 95%, carriage 95%, station 94%, cow 73%, street lamp 26%, rabbit 3%, hare 1%, foxglove 0%. Large things are right. Small ones lose their shadow, because one dot of our picture of the shadows is 10 cm wide, and flowers were left out on purpose. Make that try a command. The first whole list, 31 December 2026: houses, large landmarks and the express are at 95% to 99%; carriages, large animals and boulders 65% to 90%; footbridge, clock, washing line, hen and cat 33% to 61%; lamp 25%, fox 19%, hare 4%; rabbit, burrow, shells and all flowers 0%. It also found that a shape that is open on one side, such as the boughs inside a spruce, throws no shadow, because only the faces turned from the sun are drawn into the picture of the shadows.",
+            "status": "done",
+            "assignee": "Correct shadows and outlines on every asset",
             "blocked_reason": "",
-            "summary": "",
-            "started_at": null,
-            "completed_at": null,
+            "summary": "npm run shadows compares any entry, or all 190 with a floor, and lists the worst first. The first list is in the details.",
+            "started_at": 1798713000000,
+            "completed_at": 1798713000000,
             "code": "POL-971",
             "worked_by": [],
             "tasks": [
@@ -2759,7 +2759,7 @@
                 "position": 1,
                 "title": "Give the shapes, sun and camera of a catalogue entry to Blender",
                 "details": "",
-                "status": "todo",
+                "status": "done",
                 "note": "",
                 "updated_by": "",
                 "updated_at": null
@@ -2770,7 +2770,7 @@
                 "position": 2,
                 "title": "Draw the true shadow and compare",
                 "details": "",
-                "status": "todo",
+                "status": "done",
                 "note": "",
                 "updated_by": "",
                 "updated_at": null
@@ -2781,7 +2781,7 @@
                 "position": 3,
                 "title": "List every asset, worst first",
                 "details": "",
-                "status": "todo",
+                "status": "done",
                 "note": "",
                 "updated_by": "",
                 "updated_at": null
@@ -2794,10 +2794,10 @@
                 "kind": "acceptance",
                 "position": 1,
                 "text": "One command compares any catalogue entry with Blender and saves both shadows, one over the other. Without a name it does all of them and lists the worst first.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "check/shadows.cjs and blender/shadow.py. The pictures are kept in visual-review/shadows/, and the whole list takes about 4 minutes.",
+                "checked_by": "claude",
+                "checked_at": 1798713000000
               },
               {
                 "id": 98111,
@@ -2805,10 +2805,10 @@
                 "kind": "acceptance",
                 "position": 2,
                 "text": "It is shown to work: a sun turned by 10 degrees, and a shadow left out, are both found.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "npm run shadows -- --prove: the farmhouse agrees at 95%, at 73% with the sun turned by 10 degrees, and at 0% without our shadow.",
+                "checked_by": "claude",
+                "checked_at": 1798713000000
               },
               {
                 "id": 98112,
@@ -2816,10 +2816,10 @@
                 "kind": "acceptance",
                 "position": 3,
                 "text": "Leaves, which are cut out of cards, are compared too, or the list says that they are not.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "The list says 'without its leaves' beside each such entry. The old sketches of trees are nothing but leaves, so they are not compared.",
+                "checked_by": "claude",
+                "checked_at": 1798713000000
               }
             ],
             "added": {
@@ -2833,12 +2833,12 @@
             "position": 20,
             "title": "Small things cast their whole shadow",
             "goal": "A hare, a lamp post and the ears of a cow throw the shadow they should.",
-            "details": "Measured in POL-971: one dot of the picture of the shadows covers 10 cm (src/style/sky.ts: 100 units over 3072 dots), and the soft edge in src/style/light.ts then rubs out what is only a dot or two wide. Try a second, finer picture for the ground close to you, about 1 to 2 cm to a dot, blended into the wide one with no seam. Compare with other ways, such as a smaller reach. It must stay steady as you walk (POL-47) and as the sun moves (POL-816), and smooth on a phone.",
-            "status": "todo",
-            "assignee": "",
+            "details": "Measured in POL-971: one dot of the picture of the shadows covers 10 cm (src/style/sky.ts: 100 units over 3072 dots), and the soft edge in src/style/light.ts then rubs out what is only a dot or two wide. Try a second, finer picture for the ground close to you, about 1 to 2 cm to a dot, blended into the wide one with no seam. Compare with other ways, such as a smaller reach. It must stay steady as you walk (POL-47) and as the sun moves (POL-816), and smooth on a phone. Also mend what POL-971 found: a shape that is open on one side throws no shadow (the solid part of a spruce agrees at only 10%). Drawing both sides, or the side towards the sun, brings it back; choose by which gives no specks on lit walls.",
+            "status": "in_progress",
+            "assignee": "Correct shadows and outlines on every asset",
             "blocked_reason": "",
             "summary": "",
-            "started_at": null,
+            "started_at": 1798713000000,
             "completed_at": null,
             "code": "POL-972",
             "worked_by": [],
@@ -2925,7 +2925,7 @@
             "goal": "Each flower near you has a soft shade at its foot and a shadow, so that it does not look pasted on.",
             "details": "Flowers cast no shadow at all: src/draw/crowd.ts leaves them out to save work. Once POL-972 gives fine shadows close by, let the nearest flowers into it, and the plants in window boxes and pots. Further off, darken the grass a little at the foot instead.",
             "status": "todo",
-            "assignee": "",
+            "assignee": "Correct shadows and outlines on every asset",
             "blocked_reason": "",
             "summary": "",
             "started_at": null,
@@ -3015,7 +3015,7 @@
             "goal": "Every asset has been looked at once for shadows, shading and outline, and what is wrong is mended or on a list.",
             "details": "After POL-971 to POL-973. Go through the catalogue group by group, at noon, near sunset, at night and in winter. Look for faces with no shading, light coming through walls, shadows that hang loose, dark rims, and lines that are too heavy for small things. Known already: the rims of foxglove bells have a dotted pale edge.",
             "status": "todo",
-            "assignee": "",
+            "assignee": "Correct shadows and outlines on every asset",
             "blocked_reason": "",
             "summary": "",
             "started_at": null,

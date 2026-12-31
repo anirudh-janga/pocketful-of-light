@@ -11,7 +11,7 @@ const LOOKS = 4;
 function raise(draw, look, moving) {
   smokes.length = ivy.length = 0;
   again(29 + look * 1013); // the same look every time you come back to it
-  const home = { x: 0, y: 0, z: 0, ry: 0, r: 2 };
+  const home = { x: 0, y: -0.02, z: 0, ry: 0, r: 2 }; // a House is built 2 cm up, for uneven ground
   const object = group(solid((S) => draw(S, home, look)));
   const smoke = smokes.length ? chimneySmoke([...smokes]) : null;
   if (smoke) {
