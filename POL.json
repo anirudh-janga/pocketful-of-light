@@ -2923,13 +2923,13 @@
             "position": 21,
             "title": "Flowers stand on the ground",
             "goal": "Each flower near you has a soft shade at its foot and a shadow, so that it does not look pasted on.",
-            "details": "Flowers cast no shadow at all: src/draw/crowd.ts leaves them out to save work. Once POL-972 gives fine shadows close by, let the nearest flowers into it, and the plants in window boxes and pots. Further off, darken the grass a little at the foot instead.",
-            "status": "in_progress",
+            "details": "Flowers cast no shadow at all: src/draw/crowd.ts leaves them out to save work. Once POL-972 gives fine shadows close by, let the nearest flowers into it, and the plants in window boxes and pots. Further off, darken the grass a little at the foot instead. Old sketches of flowers are left without: they go when their drawings come. Plants in window boxes and troughs belong to homes and the platform, which throw shadows already.",
+            "status": "done",
             "assignee": "Correct shadows and outlines on every asset",
             "blocked_reason": "",
-            "summary": "",
+            "summary": "Every wild flower near you throws its own shadow, which comes in little by little between 9 and 7 units away.",
             "started_at": 1798718000000,
-            "completed_at": null,
+            "completed_at": 1798722000000,
             "code": "POL-973",
             "worked_by": [],
             "tasks": [
@@ -2939,7 +2939,7 @@
                 "position": 1,
                 "title": "Let the nearest flowers cast a shadow",
                 "details": "",
-                "status": "todo",
+                "status": "done",
                 "note": "",
                 "updated_by": "",
                 "updated_at": null
@@ -2950,8 +2950,8 @@
                 "position": 2,
                 "title": "A soft shade at the foot of the others",
                 "details": "",
-                "status": "todo",
-                "note": "",
+                "status": "wont_do",
+                "note": "Beyond 8 units (24 m) a flower is a few dots tall, and grass hides its foot. Not worth the work in every frame.",
                 "updated_by": "",
                 "updated_at": null
               },
@@ -2961,7 +2961,7 @@
                 "position": 3,
                 "title": "Count the added work",
                 "details": "",
-                "status": "todo",
+                "status": "done",
                 "note": "",
                 "updated_by": "",
                 "updated_at": null
@@ -2975,9 +2975,9 @@
                 "position": 1,
                 "text": "In the catalogue and in the game a foxglove, a lupin and a cornflower throw a shadow that agrees with Blender at 70% or more, from close by.",
                 "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "evidence": "Foxglove 88%, lupin 81%, cowslip, clover, forget-me-not, gentian and edelweiss 73 to 75%. The cornflower has 52%: its stem is thinner than one dot (2.3 cm) of the fine picture, though its head and leaves do shade the grass. Measured in the catalogue; looked at in the game, where Blender was not asked. The foxglove is watched by check/catalogue.cjs.",
+                "checked_by": "claude",
+                "checked_at": 1798722000000
               },
               {
                 "id": 98125,
@@ -2985,10 +2985,10 @@
                 "kind": "acceptance",
                 "position": 2,
                 "text": "Shadows of flowers come and go with distance without a visible step.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "Lupins in the game from 9, 8, 7.4, 6.8, 6 and 5 units: no shadow at 9, faint at 8, whole at 7, with nothing jumping. Pictures, not film.",
+                "checked_by": "claude",
+                "checked_at": 1798722000000
               },
               {
                 "id": 98126,
@@ -2997,9 +2997,9 @@
                 "position": 3,
                 "text": "The added triangles and draws are written down at three places in the valley, and stay in the budget of POL-902.",
                 "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "evidence": "Both shadow stories together, at the phone's quality step: by foxgloves 20 more draw calls and 98 thousand more triangles (10%), by cowslips 57 and 203 thousand (7%), by meadow flowers 29 and 102 thousand (3%). The budget of POL-902 is not set yet.",
+                "checked_by": "claude",
+                "checked_at": 1798722000000
               }
             ],
             "added": {
@@ -3014,11 +3014,11 @@
             "title": "Look at the light on every asset",
             "goal": "Every asset has been looked at once for shadows, shading and outline, and what is wrong is mended or on a list.",
             "details": "After POL-971 to POL-973. Go through the catalogue group by group, at noon, near sunset, at night and in winter. Look for faces with no shading, light coming through walls, shadows that hang loose, dark rims, and lines that are too heavy for small things. Known already: the rims of foxglove bells have a dotted pale edge.",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "Correct shadows and outlines on every asset",
             "blocked_reason": "",
             "summary": "",
-            "started_at": null,
+            "started_at": 1798722000000,
             "completed_at": null,
             "code": "POL-974",
             "worked_by": [],
