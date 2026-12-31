@@ -12896,6 +12896,112 @@
               "what": "No Blender shape for the clump.",
               "why": "A clump is nine blades of one or two joints. Written as numbers it is a few lines, and it can be bent, thinned and coloured by the land, which a finished shape could not."
             }
+          },
+          {
+            "id": 97950,
+            "wave_id": 1005,
+            "position": 23,
+            "title": "Lawns clipped soft",
+            "goal": "A lawn that is cozy and relaxing to walk on.",
+            "details": "Asked for by Anirudh: a clipped look for mown grass, blunt instead of sharp and pointy, denser and smaller. It was more like thorns. Only mown lawns: the variation elsewhere is natural and cozy. Also orange spots on the grass, and little cones on bare sand. Catalogue: #land-lawn.",
+            "status": "in_progress",
+            "assignee": "",
+            "blocked_reason": "",
+            "summary": "Cropped blades are drawn into the ground of a lawn with depth, and a light scatter of small blunt blades stands on it.",
+            "started_at": null,
+            "completed_at": null,
+            "code": "POL-985",
+            "worked_by": [],
+            "tasks": [],
+            "checks": [
+              {
+                "id": 97951,
+                "story_id": 97950,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "A lawn looks mown: level, blunt ends and no points, thick underfoot from every side.",
+                "status": "passed",
+                "evidence": "Looked at from standing height at a lawn, at the lightest step a phone draws and at the most, in the morning, the evening, autumn and snow.",
+                "checked_by": "claude",
+                "checked_at": null
+              },
+              {
+                "id": 97952,
+                "story_id": 97950,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "Only what is mown is clipped. Pastures, rabbit lawns and meadows keep their tips and their uneven heights.",
+                "status": "passed",
+                "evidence": "A test asks it of every rabbit, fox, sheep and cow. Ground grazed by sheep, a pasture and the lake shore compared with pictures from before. A second agent found that a first try had made grazed grass spiky; its shape and length were put back.",
+                "checked_by": "claude",
+                "checked_at": null
+              },
+              {
+                "id": 97953,
+                "story_id": 97950,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "It costs a phone fewer triangles than the lawn before it.",
+                "status": "passed",
+                "evidence": "Before a farmhouse at the lightest step: 189 thousand triangles of short grass, where it was 219 thousand; at your feet 108, where it was 145. Nothing more on grazed ground. The pile is worked out dot by dot in the ground, which costs a phone something else: see the last check.",
+                "checked_by": "claude",
+                "checked_at": null
+              },
+              {
+                "id": 97954,
+                "story_id": 97950,
+                "kind": "acceptance",
+                "position": 4,
+                "text": "It is as steady as before, in the wind and as you walk.",
+                "status": "passed",
+                "evidence": "Pictures of the lawn at your feet: in the wind they differ by at most 0.33 of 255 (0.46 before), and for a step of 1 cm by 9.2 (12.0 before).",
+                "checked_by": "claude",
+                "checked_at": null
+              },
+              {
+                "id": 97955,
+                "story_id": 97950,
+                "kind": "acceptance",
+                "position": 5,
+                "text": "No orange spots on summer lawns.",
+                "status": "passed",
+                "evidence": "They match the marks of fallen leaves: forced on in a test build, they look the same beside the same lamp. No leaves fall there, so the phone's chip got a comparison wrong; it could not be made to happen here. The marks are now worked out only where leaves have come down, and a test holds that.",
+                "checked_by": "claude",
+                "checked_at": null
+              },
+              {
+                "id": 97956,
+                "story_id": 97950,
+                "kind": "acceptance",
+                "position": 6,
+                "text": "No stubs of grass on bare sand.",
+                "status": "passed",
+                "evidence": "At the lake shore below the town, before and after: the cones on the sand are gone.",
+                "checked_by": "claude",
+                "checked_at": null
+              },
+              {
+                "id": 97957,
+                "story_id": 97950,
+                "kind": "acceptance",
+                "position": 7,
+                "text": "Frame time on a real iPhone, and no orange spots there.",
+                "status": "pending",
+                "evidence": "Needs a real device (POL-785).",
+                "checked_by": "",
+                "checked_at": null
+              }
+            ],
+            "added": {
+              "date": "2026-12-31",
+              "by": "Anirudh"
+            },
+            "decision": {
+              "date": "2026-12-31",
+              "by": "claude",
+              "what": "The thickness of a lawn is drawn in the ground, not with more blades.",
+              "why": "Fewer, wider blades on a phone looked like thorns, strips of several blades like scraps of paper, and blades enough to hide the ground cost too many triangles."
+            }
           }
         ],
         "agent_checks": [

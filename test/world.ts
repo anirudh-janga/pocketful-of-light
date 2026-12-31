@@ -6,7 +6,8 @@ import { firnmere } from '../src/map/firnmere.ts';
 import { coverOf } from '../src/map/colours.ts';
 import { Land } from '../src/map/land.ts';
 import { MOST, grown, thick } from '../src/style/shaders/grass.ts';
-import { TURF_ENDS, TURF_MOST, turfThick } from '../src/style/shaders/turf.ts';
+import { NEAR_MARKS } from '../src/style/shaders/land.ts';
+import { CLIPPED, SPARSE, TURF_ENDS, TURF_MOST, turfThick } from '../src/style/shaders/turf.ts';
 import { apply, bent } from '../src/lib/matrix.ts';
 import { along } from '../src/map/railway.ts';
 import { curveOf } from '../src/things/bridges.ts';
@@ -197,8 +198,12 @@ must('the lawn by their holes is short', holes.every((h) => w.land.cropped(h.at[
   must('the meadow is not all one height', spread > 40, `${spread}`);
   must('a lawn at your feet is as thick as it can be', turfThick(0) === TURF_MOST && turfThick(1) === TURF_MOST);
   const BLADES = 9; // to a clump, in src/style/turf.ts
-  for (let far = 0; far < 3; far += 0.5) must(`blades are packed closer on a lawn than in the meadow, ${far} away`, turfThick(far) * BLADES > thick(far, 0) * 1.5);
+  for (let far = 0; far < 3; far += 0.5) must(`blades are packed closer on a lawn than in the meadow, ${far} away`, turfThick(far) * BLADES * SPARSE > thick(far, 0) * 1.5);
   must('and the meadow has enough where it takes over', thick(TURF_ENDS[0], 0) > 300, `${thick(TURF_ENDS[0], 0)}`);
+  const cut = (x: number, z: number): boolean => at(x, z) < CLIPPED;
+  must('only what is mown is clipped', w.beings.every((b) => !['rabbit', 'fox', 'sheep', 'cow'].includes(b.thing.id) || !cut(b.at[12], b.at[14])
+    || houses.some((h) => Math.hypot(h.at[12] - b.at[12], h.at[14] - b.at[14]) < 6)));
+  must('the marks of fallen leaves are skipped where none have come down', /if\(under>\.01\)\{[^}]*floor\(X\*9/.test(NEAR_MARKS));
   must('and most of the land is still meadow', w.land.kept.filter((k) => k === 1).length > w.land.kept.length * 0.85);
 }
 let nearest = Infinity;
