@@ -23,7 +23,7 @@ const BEHIND = ['#e9b3bf', '#8fc3dc', '#dc9a4b', '#b9cfe2'] as const;
 /** Drawn a chalet's size, with its floor at 0 and the middle of the stage over the post. */
 function house(seed: number, level: 1 | 2 | 3 | 4): Shape {
   const s = new Shaper(seed, level);
-  s.box([0, FLOOR / 2 - 0.05, 0], [0.05, FLOOR + 0.02, 0.05], DARK);
+  s.box([0, FLOOR / 2 - 0.04, 0], [0.05, FLOOR + 0.05, 0.05], DARK);
   s.level(2, () => {
     for (const k of [0, 1, 2, 3]) { // four braces under the floor
       s.frame(stand(0, 0, 0, (k / 4) * TAU), () => s.tube([0, FLOOR - 0.13, 0.02], [0, FLOOR - 0.02, 0.1], 0.011, 0.011, DARK, 6));
@@ -53,7 +53,7 @@ function walls(s: Shaper): void {
 function gable(s: Shaper): void {
   const [lean, long] = [Math.atan2(0.84, 1.21), 1.86];
   for (const m of [-1, 1]) {
-    s.frame(stand(0, 2.2, 0, 0, 1, 0, -m * lean), () => {
+    s.frame(stand(0, 2.18, 0, 0, 1, 0, -m * lean), () => {
       s.box([m * (long / 2), 0, 0.06], [long, 0.08, 2.66], { color: '#a8573f', kind: 'shingle' });
       s.level(3, () => {
         const roll = s.dice(`shingles${m}`);
@@ -100,7 +100,7 @@ function heart(s: Shaper, y: number, z: number): void {
 function stage(seed: number, level: 1 | 2 | 3 | 4): Shape {
   const s = new Shaper(seed, level);
   s.frame(stand(0, FLOOR, 0, 0, SMALL), () => {
-    s.tube([0, 0.005, 0], [0, 0.06, 0], STAGE, STAGE, { color: '#c89a68', kind: 'boards' }, 28);
+    s.tube([0, -0.012, 0], [0, 0.06, 0], STAGE, STAGE, { color: '#c89a68', kind: 'boards' }, 28);
     TOYS.forEach((toy, season) => {
       s.frame(stand(0, 0, 0, (season / 4) * TAU), () => {
         for (const m of [-1, 1]) { // the two screens it stands between, each painted for its own side

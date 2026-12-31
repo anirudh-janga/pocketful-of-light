@@ -119,7 +119,8 @@ function cornflower(p: Plant): void {
   const scale = { long: 0.0095, wide: 0.0075, open: 0.3, curl: -0.1, tip: 'point', plain: true, colors: ['#93a063', '#66643f'] } as const;
   close(p, m, () => {
     for (let row = 0; row < 3; row++) { // scales, overlapping like tiles
-      s.frame(facing([0, row * 0.006 - 0.009, 0], [0, 1, 0]), () => ring(s, 7, row * 0.45, { ...scale, out: row === 1 ? 0.011 : 0.0096 }));
+      s.frame(facing([0, row * 0.006 - 0.009, 0], [0, 1, 0]), () =>
+        ring(s, 7, row * 0.45, { ...scale, open: row ? 0.3 : 0.7, out: [0.005, 0.0082, 0.0092][row] }));
     }
     for (let q = 0; q < 8; q++) s.tube(round(q * GOLDEN, 0.005, 0.02), round(q * GOLDEN, 0.009, 0.037), 0.0008, 0.0011, plant('#43277a'), 3, false);
   });
@@ -197,7 +198,7 @@ function trefoil(p: Plant, at: V3, turn: number, long: number, open: number): vo
   close(p, m, () => { // the pale mark across each, a hair above the leaf
     for (let q = 0; q < 3; q++) {
       const spot = onPetal(turn + (q / 3) * TAU, blade);
-      const over = (t: number, across: number): V3 => add(spot(t, 0.9, across), [0, long * 0.05, 0]);
+      const over = (t: number, across: number): V3 => add(spot(t, 0.9, across), [0, long * 0.022, 0]);
       sheet(s, [[over(0.44, -0.72), over(0.6, 0), over(0.44, 0.72)], [over(0.54, -0.72), over(0.74, 0), over(0.54, 0.72)]], ['#c4d9a0']);
     }
   });
@@ -256,7 +257,7 @@ const KINDS: readonly Kind[] = [
 
 const BUNCH = 1;
 /** A mossy stone whose top is where the plants stand, at nought, so that they bend from there and it does not. */
-function rock(s: Shaper, high: number, wide: number): void {
+function rock(s: Shaper, high: number, wide: number, feet: readonly V3[]): void {
   const d = s.dice('stone');
   const color = d.pick(['#b2a99b', '#a59d93', '#bdb5a6']);
   s.ball([0, -high * 0.78, 0], [wide * 1.8, high * 0.78, wide * 1.6], { color, kind: 'rock' }, 12, 7, 0.16);
@@ -265,6 +266,9 @@ function rock(s: Shaper, high: number, wide: number): void {
   for (let k = 0; k < 6; k++) { // cushions, each a little higher or lower than the next
     const [a, out, r] = [k * GOLDEN, k ? wide * 0.45 : 0, wide * d.between(0.42, 0.56)];
     s.ball(round(a, out, -0.019 - (k % 3) * 0.003), [r, 0.021, r], moss, 9, 4, 0.1);
+  }
+  for (const foot of feet) { // and one under each plant that stands where the stone has begun to fall away
+    if (Math.hypot(foot[0], foot[2]) > wide * 0.6) s.ball(add(foot, [0, -0.019, 0]), [0.034, 0.021, 0.034], moss, 9, 4, 0.1);
   }
 }
 /** A low hump of short turf, as in the hump meadows of the Alps. */
@@ -287,15 +291,17 @@ const thingOf = (kind: Kind): Thing => ({
     const many = look === BUNCH ? kind.many : 1;
     const room = s.dice('bunch');
     const { on } = kind;
-    if (on) s.level(2, () => (on.turf ? hump : rock)(s, on.high / METRES, look === BUNCH ? kind.spread : kind.spread * 0.75));
-    for (let k = 0; k < many; k++) {
+    const feet = Array.from({ length: many }, (_, k): V3 => {
       // spread as seeds in a sunflower are, then nudged, so that none stand in one another
       const [a, r] = [k * GOLDEN + room.between(-0.4, 0.4), Math.sqrt(k / many) * kind.spread * room.between(0.85, 1.15)];
-      const at: V3 = many > 1 ? round(a, r) : [0, 0, 0];
+      return many > 1 ? round(a, r) : [0, 0, 0];
+    });
+    if (on) s.level(2, () => (on.turf ? hump : rock)(s, on.high / METRES, look === BUNCH ? kind.spread : kind.spread * 0.75, feet));
+    feet.forEach((at, k) => {
       const d = s.dice(`plant ${k}`);
       const tall = (kind.high / METRES) * 0.94 * (k ? d.between(0.72, 1) : 1);
       s.growFrom(at, () => s.level(2, () => kind.draw({ s, d, at, tall, k, lone: many === 1 })));
-    }
+    });
     return { plant: s.done() };
   },
   joins: sow(kind, BUNCH, (kind.on?.high ?? 0) / METRES),

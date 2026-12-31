@@ -45,7 +45,7 @@ export function roof(s: Shaper, r: Roof): void {
       for (let k = 0; k <= n; k++) {
         const z = mix(back + 0.06, front - 0.06, k / n);
         const x = m * (r.wide / 2 + r.side * 0.5);
-        s.frame(stand(x, r.eaves - slope * r.side * 0.5 - 0.035, z, 0, 1, 0, -m * Math.atan(slope)), () =>
+        s.frame(stand(x, r.eaves - slope * r.side * 0.5 - 0.022, z, 0, 1, 0, -m * Math.atan(slope)), () =>
           s.box([0, 0, 0], [r.side * 1.1, 0.05, 0.04], r.wood));
       }
     }
@@ -93,7 +93,7 @@ export function window(s: Shaper, at: V3, wide: number, high: number, look: Wind
     for (const m of [-1, 1]) {
       s.box([x + (m * (wide + 0.03)) / 2, y, z + 0.01], [0.035, high + 0.06, 0.045], look.frame);
       s.box([x, y + (m * (high + 0.03)) / 2, z + 0.01], [wide + 0.06, 0.035, 0.045], look.frame);
-      if (look.shutters) s.box([x + m * (wide / 2 + wide * 0.27 + 0.03), y, z + 0.012], [wide * 0.5, high + 0.02, 0.022], look.shutters);
+      if (look.shutters) s.box([x + m * (wide / 2 + wide * 0.27 + 0.03), y, z + 0.006], [wide * 0.5, high + 0.02, 0.034], look.shutters);
     }
   });
   s.level(3, () => {
@@ -109,7 +109,7 @@ export function window(s: Shaper, at: V3, wide: number, high: number, look: Wind
         { color: '#3a3536', kind: 'metal' }));
     }
   });
-  if (look.flowers) flowerBox(s, [x, y - high / 2 - 0.05, z + 0.122], wide * 1.1, look.flowers);
+  if (look.flowers) flowerBox(s, [x, y - high / 2 - 0.05, z + 0.122], wide * 1.1, look.flowers, 0.132);
 }
 
 /** A boarded door with a step, facing +z, its foot at `at`. */
@@ -123,7 +123,7 @@ export function door(s: Shaper, [x, y, z]: V3, wide: number, high: number, paint
   s.level(3, () => {
     const dark: Paint = { ...paint, color: tint(paint.color, -0.25) };
     for (const t of [0.2, 0.8]) s.box([x, y + high * t, z + 0.018], [wide * 0.9, 0.04, 0.016], dark);
-    s.ball([x + wide * 0.36, y + high * 0.47, z + 0.04], [0.014, 0.014, 0.014], { color: '#c9a050', kind: 'metal' }, 8, 5);
+    s.ball([x + wide * 0.36, y + high * 0.47, z + 0.027], [0.014, 0.014, 0.014], { color: '#c9a050', kind: 'metal' }, 8, 5);
     s.box([x, y + high * 0.8, z + 0.014], [wide * 0.4, high * 0.18, 0.012], GLASS);
   });
   s.level(4, () => {

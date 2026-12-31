@@ -48,6 +48,8 @@ export interface Cover {
   map: Uint8Array;
   /** how far to a lane and to a built floor, on a finer net */
   edge: Uint8Array;
+  /** how long the grass is left by whoever mows or grazes it */
+  kept: Uint8Array;
 }
 const FAR = 8;
 const screen = (v: number): number => (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055) * 255;
@@ -84,6 +86,7 @@ export function coverOf(land: Land): Cover {
   const c: Cover = {
     normal: new Float32Array(total * 3), ground: new Float32Array(total * 3),
     grass: new Uint8Array(total * 4), map: new Uint8Array(total * 4), edge: edgesOf(land),
+    kept: Uint8Array.from(land.kept, (v) => v * 255),
   };
   const h = land.height;
   for (let j = 0; j < n; j++) {

@@ -6,6 +6,7 @@ import { firnmere } from '../src/map/firnmere.ts';
 import { coverOf } from '../src/map/colours.ts';
 import { Land } from '../src/map/land.ts';
 import { MOST, grown, thick } from '../src/style/shaders/grass.ts';
+import { TURF_ENDS, TURF_MOST, turfThick } from '../src/style/shaders/turf.ts';
 import { apply, bent } from '../src/lib/matrix.ts';
 import { along } from '../src/map/railway.ts';
 import { curveOf } from '../src/things/bridges.ts';
@@ -192,6 +193,10 @@ must('the lawn by their holes is short', holes.every((h) => w.land.cropped(h.at[
   const open = Array.from(w.land.kept, (k, i) => (k === 1 && w.land.shade[i] === 0 && w.land.toWater[i] > 1 ? long[i * 4 + 3] : 0)).filter((v) => v > 170);
   const spread = Math.max(...open.slice(0, 50000)) - Math.min(...open.slice(0, 50000));
   must('the meadow is not all one height', spread > 40, `${spread}`);
+  must('a lawn at your feet is as thick as it can be', turfThick(0) === TURF_MOST && turfThick(1) === TURF_MOST);
+  const BLADES = 9; // to a clump, in src/style/turf.ts
+  for (let far = 0; far < 3; far += 0.5) must(`blades are packed closer on a lawn than in the meadow, ${far} away`, turfThick(far) * BLADES > thick(far, 0) * 1.5);
+  must('and the meadow has enough where it takes over', thick(TURF_ENDS[0], 0) > 300, `${thick(TURF_ENDS[0], 0)}`);
   must('and most of the land is still meadow', w.land.kept.filter((k) => k === 1).length > w.land.kept.length * 0.85);
 }
 let nearest = Infinity;
