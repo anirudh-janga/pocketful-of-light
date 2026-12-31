@@ -8,6 +8,7 @@ import { Explorer } from './player/explorer.ts';
 import { Hands } from './player/hands.ts';
 import { keepForNextTime } from './page/keep.ts';
 import { showGate } from './page/sheets.ts';
+import { Tag } from './page/tag.ts';
 import { Speaker } from './sound/speaker.ts';
 import { things } from './things/index.ts';
 import { ADMITTED } from './world/admitted.ts';
@@ -51,7 +52,7 @@ async function begin(): Promise<void> {
     sound: () => { $('sound').textContent = speaker.toggle() ? 'Sound on' : 'Sound off'; },
   };
   const hands = new Hands(canvas, { walk: $('walk'), gaze: $('gaze') }, orders);
-  for (const id of ['hour', 'season', 'sound', 'act', 'way'] as const) $(id).onclick = orders[id];
+  for (const id of ['hour', 'season', 'sound', 'act'] as const) $(id).onclick = orders[id];
   // for whoever is working on the game: ?gate in the address shows what is let in to the world
   $('gate').hidden = !asked.has('gate');
   $('gate').onclick = () => showGate(world);
@@ -64,29 +65,31 @@ async function begin(): Promise<void> {
   addEventListener('pagehide', () => save(state, keeper));
   setInterval(() => save(state, keeper), 10000);
 
+  const tag = new Tag($('act'));
   const words = (): void => {
-    const offer = you.offer();
-    $('act').hidden = !offer;
-    if (offer) $('act').textContent = `${offer.text} (E)`;
     document.body.classList.toggle('afoot', !state.you.aboard);
-    $('way').hidden = !state.you.aboard && you.way === 'eyes';
     $('hour').textContent = clock(state.hour);
     $('season').textContent = SEASONS[state.season];
+  };
+  /** You and the world go on, with nothing drawn. */
+  const live = (dt: number): void => {
+    you.step(dt, hands.wishes(dt));
+    world.step(dt, [state.you.x, state.you.z]);
   };
   const frame = (dt: number): void => {
     const size = pace.size();
     if (canvas.width !== size.w || canvas.height !== size.h) view.renderer.setSize(size.w, size.h, false);
-    you.step(dt, hands.wishes(dt));
-    world.step(dt, [state.you.x, state.you.z]);
+    live(dt);
     const cam = you.aim(size.w / size.h);
     view.draw(cam, dt, size);
+    tag.show(you.offer(), (spot) => you.onPicture(spot));
     const { x, y, z } = cam.position;
     speaker.update({
       hour: state.hour, stars: view.sky.now.star, toLake: Math.max(0, firnmere.lake(x, z)), toStream: land.gap(land.toWater, x, z),
       high: y, time: state.time, winter: state.season === 3 ? 1 : 0, ice: view.year.ice, inside: state.you.aboard && you.way === 'eyes',
     }, dt);
   };
-  Object.assign(globalThis, { demo: { world, view, you, store, frame, pace, orders } });
+  Object.assign(globalThis, { demo: { world, view, you, store, live, frame, pace, orders } });
   let last = performance.now();
   let shown = 0;
   const still = asked.has('still');
