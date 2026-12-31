@@ -3,6 +3,10 @@ import type { Carving } from '../src/core/carved.ts';
 import { must } from './say.ts';
 // The shapes that Blender made: small, whole, and each with the script that makes it again.
 const folder = 'src/things/shapes/';
+const drawn = fs.readdirSync('src/things').filter((f) => f.endsWith('.ts'));
+for (const f of drawn) {
+  must(`${f} fetches shapes only when they are needed`, !/^import .*\.\/shapes\//m.test(fs.readFileSync(`src/things/${f}`, 'utf8')));
+}
 const MOST = 60; // KB, for all levels and variants of one thing
 for (const file of fs.readdirSync(folder)) {
   const text = fs.readFileSync(folder + file, 'utf8');

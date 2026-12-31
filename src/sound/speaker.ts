@@ -1,4 +1,4 @@
-import { desk, loop, LOUD } from './desk.ts';
+import { desk, loop, LOUD, round } from './desk.ts';
 import { mixOf, nextBed } from './mix.ts';
 import type { Bed, Heard } from './mix.ts';
 // Plays the world outside and nothing else: real birds, water and wind, recorded in
@@ -8,6 +8,8 @@ const KEY = 'valley-sound';
 const THRUSH = 10; // seconds before it sings, that it is fetched
 
 export class Speaker {
+  /** for the check that listens: what the sound of the valley is made with */
+  readonly parts = { desk, loop, round, mixOf, LOUD };
   on = true;
   private c: AudioContext | null = null;
   private out: GainNode | null = null;

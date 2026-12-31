@@ -22,7 +22,7 @@ const listen = async (names) => {
       for (const d of sides) for (let k = at; k < at + long; k++) sum += (d[k] ** 2) / sides.length;
       return db(sum / long);
     };
-    const { from, to } = demo.sound.round(b.duration);
+    const { from, to } = demo.speaker.parts.round(b.duration);
     const [first, last] = [from, to].map((s) => Math.round(s * b.sampleRate));
     const long = Math.round(0.4 * b.sampleRate);
     const loud = [];
@@ -49,7 +49,7 @@ const listen = async (names) => {
 
 /** Runs in the page: the loudest dot of sound the whole desk gives for one place and hour, over a full round of the loops. */
 const together = async ([where, names]) => {
-  const { desk, loop, mixOf, LOUD } = demo.sound;
+  const { desk, loop, mixOf, LOUD } = demo.speaker.parts;
   const mix = mixOf(where);
   const c = new OfflineAudioContext(2, 44100 * 45, 44100);
   const out = desk(c);
