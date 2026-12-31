@@ -9,14 +9,16 @@ export interface Spot { y: number; slope: number; water: number; lane: number; h
 export interface Drift {
   /** how many drifts there are in the valley, how many bunches in each, and how far one reaches, in units */
   drifts: number; bunches: number; reach: number;
+  /** how far the middle of a drift keeps from trees and all else, in units */
+  clear?: number;
   /** how glad the flower is of a spot, 0 to 1 */
   likes(spot: Spot): number;
 }
 const APART = 0.3;
-const TRIES = 60; // for each drift: what grows on few spots needs many
+const TRIES = 240; // for each drift: what grows on few spots needs many
 
 /** Plants one kind. `look` is the bunch to put down, and `rise` how far its own middle is above the ground. */
-export const sow = ({ drifts, bunches, reach, likes }: Drift, look: number, rise = 0): Hooks => ({
+export const sow = ({ drifts, bunches, reach, likes, clear = 0 }: Drift, look: number, rise = 0): Hooks => ({
   plants(site) {
     const { land } = site;
     const glad = (x: number, z: number): number => {
@@ -28,10 +30,13 @@ export const sow = ({ drifts, bunches, reach, likes }: Drift, look: number, rise
         y, slope, water: gap(land.toWater), lane: gap(land.toLane), home: gap(land.toHome), rail: gap(land.toRail), shade: gap(land.shade),
       }));
     };
+    // what is wide stands on the lowest ground under it, or a slope would show beneath
+    const foot = (x: number, z: number): number => (rise
+      ? Math.min(...[[0.2, 0], [-0.2, 0], [0, 0.2], [0, -0.2]].map(([u, w]) => land.at(x + u, z + w))) : land.at(x, z));
     const d = site.dice('drifts');
     for (let tries = drifts * TRIES, left = drifts; tries > 0 && left > 0; tries--) {
       const [cx, cz, luck] = [d.between(-150, 150), d.between(-150, 150), d.next()];
-      if (luck >= glad(cx, cz)) continue;
+      if (luck >= glad(cx, cz) || (clear && !site.free(cx, cz, clear))) continue;
       left--;
       const each = site.dice(`drift ${left}`);
       const [long, way, room] = [each.between(1, 1.5), each.next() * TAU, reach * each.between(0.75, 1.2)]; // longer one way than the other
@@ -42,7 +47,7 @@ export const sow = ({ drifts, bunches, reach, likes }: Drift, look: number, rise
         const [x, z] = [cx + u * Math.cos(way) + w * Math.sin(way), cz - u * Math.sin(way) + w * Math.cos(way)];
         if (glad(x, z) < 0.15 || !site.free(x, z, APART)) continue;
         site.take(x, z, APART);
-        site.put({ x, z, y: land.at(x, z) + rise * size, turn, size, look, seed: (k % 3) + 1 });
+        site.put({ x, z, y: foot(x, z) + rise * size, turn, size, look, seed: (k % 3) + 1 });
       }
     }
   },

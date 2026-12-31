@@ -24,8 +24,8 @@ interface Kind extends Drift {
   /** the first and last season it flowers in */
   from: number; to: number;
   draw(p: Plant): void;
-  /** in metres, how high a stone it grows on, for small plants of the mountains */
-  stone?: number;
+  /** in metres, how high a stone or a grassy hump it grows on, for plants lower than our grass */
+  on?: { high: number; turf?: boolean };
 }
 
 const LEAVES = [DEEP, GREEN] as const;
@@ -233,19 +233,19 @@ const KINDS: readonly Kind[] = [
     likes: (p) => (open(p) ? (0.45 + 0.55 * smooth(8, 3, Math.min(p.lane, p.home))) * smooth(20, 14, p.y) : 0),
   },
   { // high pasture, on stones that lift it into the sun
-    id: 'flower-gentian', name: 'Gentian', high: 0.2, stone: 0.42, many: 5, spread: 0.11, from: 0, to: 1, draw: gentian,
-    drifts: 18, bunches: 7, reach: 1.7,
+    id: 'flower-gentian', name: 'Gentian', high: 0.2, on: { high: 0.42 }, many: 5, spread: 0.11, from: 0, to: 1, draw: gentian,
+    drifts: 24, bunches: 7, reach: 1.7, clear: 3.5,
     likes: (p) => (open(p, 1) ? smooth(12, 18, p.y) * smooth(40, 34, p.y) : 0),
   },
   { // higher still, among the rocks
-    id: 'flower-edelweiss', name: 'Edelweiss', high: 0.34, stone: 0.42, many: 5, spread: 0.11, from: 1, to: 1, draw: edelweiss,
-    drifts: 16, bunches: 7, reach: 1.7,
+    id: 'flower-edelweiss', name: 'Edelweiss', high: 0.34, on: { high: 0.42 }, many: 5, spread: 0.11, from: 1, to: 1, draw: edelweiss,
+    drifts: 24, bunches: 7, reach: 1.7, clear: 2.5,
     likes: (p) => (open(p, 1) ? smooth(16, 23, p.y) * smooth(42, 36, p.y) : 0),
   },
-  { // short grass round homes, as soon as the snow has gone
-    id: 'flower-crocus', name: 'Crocus', high: 0.3, many: 7, spread: 0.13, from: 0, to: 0, draw: crocus,
-    drifts: 30, bunches: 12, reach: 1.1,
-    likes: (p) => (open(p, 0.35) ? smooth(1.9, 1.1, p.home) : 0),
+  { // humps in the pastures nearest the lanes and homes, as soon as the snow has gone
+    id: 'flower-crocus', name: 'Crocus', high: 0.3, on: { high: 0.4, turf: true }, many: 7, spread: 0.14, from: 0, to: 0, draw: crocus,
+    drifts: 26, bunches: 9, reach: 1.7, clear: 2.5,
+    likes: (p) => (open(p, 0.9) ? smooth(12, 4, Math.min(p.home, p.lane)) * smooth(26, 20, p.y) * smooth(0.45, 0.3, p.slope) : 0),
   },
   { // damp ground beside streams
     id: 'flower-forget-me-not', name: 'Forget-me-not', high: 0.7, many: 4, spread: 0.17, from: 0, to: 1, draw: forgetMeNot,
@@ -259,16 +259,26 @@ const BUNCH = 1;
 function rock(s: Shaper, high: number, wide: number): void {
   const d = s.dice('stone');
   const color = d.pick(['#b2a99b', '#a59d93', '#bdb5a6']);
-  s.ball([0, -high * 0.6, 0], [wide * 1.6, high * 0.6, wide * 1.4], { color, kind: 'rock' }, 12, 7, 0.16);
-  s.ball([wide * 1.5, -high * 0.95, wide * 0.8], [wide * 0.6, high * 0.32, wide * 0.55], { color, kind: 'rock' }, 9, 5, 0.18);
+  s.ball([0, -high * 0.78, 0], [wide * 1.8, high * 0.78, wide * 1.6], { color, kind: 'rock' }, 12, 7, 0.16);
+  s.ball([wide * 1.6, -high, wide * 0.8], [wide * 0.6, high * 0.42, wide * 0.55], { color, kind: 'rock' }, 9, 5, 0.18);
   const moss = plant(d.pick(['#6f8f42', '#7d9a4a']));
   for (let k = 0; k < 6; k++) { // cushions, each a little higher or lower than the next
-    const [a, out, r] = [k * GOLDEN, k ? wide * 0.55 : 0, wide * d.between(0.5, 0.68)];
-    s.ball(round(a, out, -0.017 - (k % 3) * 0.003), [r, 0.021, r], moss, 9, 4, 0.1);
+    const [a, out, r] = [k * GOLDEN, k ? wide * 0.45 : 0, wide * d.between(0.42, 0.56)];
+    s.ball(round(a, out, -0.019 - (k % 3) * 0.003), [r, 0.021, r], moss, 9, 4, 0.1);
+  }
+}
+/** A low hump of short turf, as in the hump meadows of the Alps. */
+function hump(s: Shaper, high: number, wide: number): void {
+  const d = s.dice('hump');
+  s.ball([0, -high * 0.7, 0], [wide * 1.7, high * 0.7, wide * 1.5], plant(d.pick(['#a6c654', '#9fc050'])), 14, 6, 0.1);
+  for (let k = 0; k < 16; k++) { // blades on it, so that it is a piece of the meadow
+    const [a, out] = [k * GOLDEN, wide * mix(0.5, 1.4, k / 15)];
+    leaf(s, round(a, out, -high * 0.7 * (1 - Math.sqrt(1 - (out / (wide * 1.75)) ** 2)) - 0.004), a, d.between(0.9, 1.3), d.between(0.04, 0.07), 0.009,
+      pick(['#a9cb52', '#8fb746'], k), { tip: 'strap', plain: true });
   }
 }
 const thingOf = (kind: Kind): Thing => ({
-  id: kind.id, name: kind.name, group: 'Flowers', variants: 3, size: { high: kind.high + (kind.stone ?? 0) },
+  id: kind.id, name: kind.name, group: 'Flowers', variants: 3, size: { high: kind.high + (kind.on?.high ?? 0) },
   looks: ['One', 'A bunch, in all its colours'],
   acts: [['', 'In the breeze'], ['walk', 'Somebody walks through']],
   about: (_look, year) => about(year, kind.from, kind.to),
@@ -276,7 +286,8 @@ const thingOf = (kind: Kind): Thing => ({
     const s = new Shaper(seed, level);
     const many = look === BUNCH ? kind.many : 1;
     const room = s.dice('bunch');
-    if (kind.stone) s.level(2, () => rock(s, kind.stone! / METRES, look === BUNCH ? kind.spread : kind.spread * 0.75));
+    const { on } = kind;
+    if (on) s.level(2, () => (on.turf ? hump : rock)(s, on.high / METRES, look === BUNCH ? kind.spread : kind.spread * 0.75));
     for (let k = 0; k < many; k++) {
       // spread as seeds in a sunflower are, then nudged, so that none stand in one another
       const [a, r] = [k * GOLDEN + room.between(-0.4, 0.4), Math.sqrt(k / many) * kind.spread * room.between(0.85, 1.15)];
@@ -287,6 +298,6 @@ const thingOf = (kind: Kind): Thing => ({
     }
     return { plant: s.done() };
   },
-  joins: sow(kind, BUNCH, (kind.stone ?? 0) / METRES),
+  joins: sow(kind, BUNCH, (kind.on?.high ?? 0) / METRES),
 });
 export const wild: readonly Thing[] = KINDS.map(thingOf);

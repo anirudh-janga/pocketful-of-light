@@ -1563,7 +1563,7 @@
             "status": "in_progress",
             "assignee": "thread \"Bring in Sunday Garden flowers\"",
             "blocked_reason": "",
-            "summary": "Foxglove, lupin, cornflower, cowslip and red clover grow in the valley. Gentian, edelweiss, crocus and forget-me-not are in the catalogue, and go into the world next.",
+            "summary": "All nine flowers grow in the valley. Still to do: frame time and memory on a real device.",
             "started_at": 1798597349335,
             "completed_at": null,
             "code": "POL-930",
@@ -1587,10 +1587,10 @@
                 "kind": "acceptance",
                 "position": 2,
                 "text": "They are let into the world where they would really grow, or in gardens.",
-                "status": "pending",
-                "evidence": "The first five are let in: foxgloves by the wood and on banks, lupins by streams and the railway, cornflowers by lanes and homes, cowslips in open meadow in spring, clover in the grass. Four more to come.",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "Foxgloves by the wood and on banks, lupins by streams and the railway, cornflowers by lanes and homes, cowslips in open meadow in spring, clover in the grass, gentian and edelweiss on stones high up, crocuses on humps in the pastures, forget-me-nots by the streams. npm test holds each kind to more than 100 bunches, growing together, clear of water, lanes, rails and homes.",
+                "checked_by": "claude",
+                "checked_at": 1798691890995
               },
               {
                 "id": 95132,
@@ -1599,7 +1599,7 @@
                 "position": 3,
                 "text": "The frame time stays in budget.",
                 "status": "pending",
-                "evidence": "Before and after at three places, same view: 0.6 to 1.4% more triangles and 4 or 5 more draws at the lightest quality, 1.8% and 5 at the quality a Mac begins with. Memory and a real device are still to be measured (POL-785).",
+                "evidence": "Before and after at three places, same view: 0.6 to 1.4% more triangles and 4 or 5 more draws at the lightest quality, 1.8% and 5 at the quality a Mac begins with. Memory and a real device are still to be measured (POL-785). The second four, the same way: 0.1 to 0.6% more triangles and 2 to 4 more draws at the lightest quality, 0.5% and 5 at a Mac's.",
                 "checked_by": "",
                 "checked_at": null
               }
@@ -22022,7 +22022,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "Drawn in the catalogue from the Sunday Garden study. Not yet in the world.",
+            "summary": "Drawn in the catalogue from the Sunday Garden study, and growing in the valley. In drifts on its mossy stones, in open ground high above the valley floor, in spring and summer.",
             "started_at": 1798690017797,
             "completed_at": null,
             "code": "POL-79",
@@ -22135,7 +22135,7 @@
                 "position": 5,
                 "text": "It is let into the world and watched there: on a slope, in wind, by day and night, in every season it is out, and as the player walks up to it. Nothing floats, slides, sinks, passes through or changes suddenly.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "In drifts on its mossy stones, in open ground high above the valley floor, in spring and summer. Looked at in its place in still pictures. Still to do: walk up to it in the game, in wind.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -22146,7 +22146,7 @@
                 "position": 6,
                 "text": "The frame check before and after shows no longer frames and no more memory than the budget allows.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "See POL-930 for the cost of all four together. A real device is still to be measured (POL-785).",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -22176,7 +22176,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "Drawn in the catalogue from the Sunday Garden study. Not yet in the world.",
+            "summary": "Drawn in the catalogue from the Sunday Garden study, and growing in the valley. In drifts on its mossy stones, on the highest open slopes we can walk to, in summer.",
             "started_at": 1798690017797,
             "completed_at": null,
             "code": "POL-80",
@@ -22289,7 +22289,7 @@
                 "position": 5,
                 "text": "It is let into the world and watched there: on a slope, in wind, by day and night, in every season it is out, and as the player walks up to it. Nothing floats, slides, sinks, passes through or changes suddenly.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "In drifts on its mossy stones, on the highest open slopes we can walk to, in summer. Looked at in its place in still pictures. Still to do: walk up to it in the game, in wind.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -22300,7 +22300,7 @@
                 "position": 6,
                 "text": "The frame check before and after shows no longer frames and no more memory than the budget allows.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "See POL-930 for the cost of all four together. A real device is still to be measured (POL-785).",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -25497,7 +25497,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "Drawn in the catalogue from the Sunday Garden study. Not yet in the world.",
+            "summary": "Drawn in the catalogue from the Sunday Garden study, and growing in the valley. In drifts on low humps of turf, in open meadow near lanes and homes, in spring. In plain grass it could not be seen.",
             "started_at": 1798690017797,
             "completed_at": null,
             "code": "POL-950",
@@ -25610,7 +25610,7 @@
                 "position": 5,
                 "text": "It is let into the world and watched there: on a slope, in wind, by day and night, in every season it is out, and as the player walks up to it. Nothing floats, slides, sinks, passes through or changes suddenly.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "In drifts on low humps of turf, in open meadow near lanes and homes, in spring. In plain grass it could not be seen. Looked at in its place in still pictures. Still to do: walk up to it in the game, in wind.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -25621,7 +25621,7 @@
                 "position": 6,
                 "text": "The frame check before and after shows no longer frames and no more memory than the budget allows.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "See POL-930 for the cost of all four together. A real device is still to be measured (POL-785).",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -25652,7 +25652,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "Drawn in the catalogue from the Sunday Garden study. Not yet in the world.",
+            "summary": "Drawn in the catalogue from the Sunday Garden study, and growing in the valley. In drifts on open ground by the streams, in spring and summer.",
             "started_at": 1798690017797,
             "completed_at": null,
             "code": "POL-951",
@@ -25765,7 +25765,7 @@
                 "position": 5,
                 "text": "It is let into the world and watched there: on a slope, in wind, by day and night, in every season it is out, and as the player walks up to it. Nothing floats, slides, sinks, passes through or changes suddenly.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "In drifts on open ground by the streams, in spring and summer. Looked at in its place in still pictures. Still to do: walk up to it in the game, in wind.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -25776,7 +25776,7 @@
                 "position": 6,
                 "text": "The frame check before and after shows no longer frames and no more memory than the budget allows.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "See POL-930 for the cost of all four together. A real device is still to be measured (POL-785).",
                 "checked_by": "",
                 "checked_at": null
               },

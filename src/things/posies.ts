@@ -110,8 +110,9 @@ export function forgetMeNot(p: Plant): void {
     for (let q = 0; q < many; q++) {
       const out: V3 = round(q * GOLDEN, Math.sqrt((q + 0.3) / many), 0);
       const bud = q >= many - 1;
-      const spot = add(top, [out[0] * 0.028, 0.016 - (out[0] ** 2 + out[2] ** 2) * 0.024, out[2] * 0.028]);
-      s.tube(top, spot, 0.0011, 0.0011, plant(GREEN), 3, false);
+      const far = bud ? 0.02 : 0.028;
+      const spot = add(top, [out[0] * far, 0.016 - (out[0] ** 2 + out[2] ** 2) * (bud ? 0.016 : 0.024), out[2] * far]);
+      s.tube(top, spot, bud ? 0.002 : 0.0011, bud ? 0.002 : 0.0011, plant(GREEN), 3, false);
       if (bud) {
         for (let b = 0; b < 3; b++) s.ball(add(spot, round(b * 2, 0.004, b * 0.002)), [0.0034, 0.0044, 0.0034], plant('#e58fc2'), 5, 3);
         continue;
