@@ -156,4 +156,23 @@ export const PENCIL = `
   c+=mix(vec3(.012,.008,.02),vec3(.012,.008,-.008),smoothstep(.2,.8,lum(c)));
   gl_FragColor=vec4(clamp(c,0.,1.),ln); // how strong the line is goes along, for check/lines.cjs to read
   }`;
-export const COPY = 'void main(){ gl_FragColor=vec4(texture2D(tInk,vUv).rgb,1.); }';
+/** Onto the screen. Where edges were not smoothed while drawing, each is softened along the way it runs. */
+export const COPY = `
+  uniform float uSmooth;
+  void main(){
+  vec3 m=texture2D(tInk,vUv).rgb;
+  if(uSmooth>.5){
+  float a=lum(texture2D(tInk,vUv+uPx*vec2(-.75,.75)).rgb), b=lum(texture2D(tInk,vUv+uPx*vec2(.75,.75)).rgb),
+    c=lum(texture2D(tInk,vUv+uPx*vec2(-.75,-.75)).rgb), d=lum(texture2D(tInk,vUv+uPx*vec2(.75,-.75)).rgb), l=lum(m);
+  float low=min(l,min(min(a,b),min(c,d))), high=max(l,max(max(a,b),max(c,d)));
+  if(high-low>max(.04,high*.1)){
+  vec2 along=vec2(a+b-c-d,a+c-b-d); // across the slope of light and dark
+  along=clamp(along/(min(abs(along.x),abs(along.y))+max((a+b+c+d)*.03,.008)),-6.,6.)*uPx;
+  vec3 two=.5*(texture2D(tInk,vUv-along/6.).rgb+texture2D(tInk,vUv+along/6.).rgb);
+  vec3 four=two*.5+.25*(texture2D(tInk,vUv-along*.5).rgb+texture2D(tInk,vUv+along*.5).rgb);
+  float k=lum(four);
+  m=k<low||k>high?two:four;
+  }
+  }
+  gl_FragColor=vec4(m,1.);
+  }`;

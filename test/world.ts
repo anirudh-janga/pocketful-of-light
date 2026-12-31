@@ -288,5 +288,5 @@ const turned = { ...seen, way: [Math.sin(0.5), 0, Math.cos(0.5)] };
 must('shadows last while you turn, and the reflection does not', !shadeOld(seen, turned) && waterOld(seen, turned));
 must('neither lasts when you are carried off', shadeOld(seen, { ...seen, at: [3, 0, 0] }) && waterOld(seen, { ...seen, at: [3, 0, 0] }));
 must('a step at walking pace lets both last', !shadeOld(seen, { ...seen, at: [0.05, 0, 0] }) && !waterOld(seen, { ...seen, at: [0.05, 0, 0] }));
-must('slow frames bring any machine down', climb(0, 1 / 30) === 4);
+must('slow frames bring any machine down', climb(0, 1 / 30) === 5);
 must('what was once too much is not tried again', stepAfter(2, 1 / 60, 0, true) === 2);

@@ -41,7 +41,7 @@ play(4311, '?still', READY, async (p, must) => {
 
   await screenshot(p, 'valley');
 
-  // What a phone has to draw here, counted over two frames, as it draws some things by turns. How fast cannot be told without one.
+  // What a phone has to draw here, counted over three frames, as it draws some things by turns. How fast cannot be told without one.
   const cost = await see(async () => {
     const { view, you, pace, store } = demo;
     const [before, size] = [pace.step, { w: 780, h: 1688 }];
@@ -59,15 +59,14 @@ play(4311, '?still', READY, async (p, must) => {
     draw();
     info.autoReset = false;
     info.reset();
-    draw();
-    draw();
+    for (let k = 0; k < 3; k++) draw();
     const { triangles, calls } = info.render;
     info.autoReset = true;
     use(before);
-    return { triangles: triangles / 2, calls: calls / 2 };
+    return { triangles: triangles / 3, calls: calls / 3 };
   });
   console.log(`a phone: ${(cost.triangles / 1e6).toFixed(1)} million triangles and ${cost.calls.toFixed(0)} calls to a frame`);
-  must('a phone is not given too much to draw', cost.triangles < 3.4e6 && cost.calls < 900, JSON.stringify(cost));
+  must('a phone is not given too much to draw', cost.triangles < 2.7e6 && cost.calls < 700, JSON.stringify(cost));
 
   // Drag to look, tap to touch, and never both. The mouse is never taken away.
   const facing = () => see(() => [demo.world.state.you.turn, demo.world.state.you.pitch]);

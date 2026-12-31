@@ -18,6 +18,8 @@ export interface Drawn { thing: Thing; look: number; seed: number; at: Mat4; pos
   about?: number }
 
 const SHADOW = 46; // things this near may throw a shadow into view, wherever you look
+const SMALL = 0.25; // units. On a phone, smaller things only throw a shadow close by
+const FINE = 32; // steps between two levels of detail, so that not every step you take changes everything
 const LEAST = 1.6; // smaller than this many dots, it is not drawn
 const RISE = [7, 17] as const; // dots
 const NOTICED = 60; // dots
@@ -70,7 +72,7 @@ class Batch {
   private readonly corners: number;
   /** `upTo`: how many of its corners belong to the first so many levels. `rough` says whether fewer than all will do. */
   constructor(geometry: THREE.BufferGeometry, material: THREE.Material, shadow: THREE.Material, tall: boolean, scene: THREE.Object3D,
-    upTo: readonly number[], rough: () => boolean) {
+    upTo: readonly number[], small: boolean, rough: () => boolean) {
     this.corners = geometry.drawRange.count;
     this.mesh = new THREE.InstancedMesh(geometry, material, this.room);
     const { mesh, rows } = this;
@@ -84,7 +86,7 @@ class Batch {
       geometry.drawRange.count = finest < 4 && rough() ? Math.min(upTo[Math.min(finest, upTo.length) - 1], this.corners) : this.corners;
     };
     const whole = (): void => show(this.count);
-    mesh.onBeforeShadow = (_r, _o, _c, from) => (closeBy(from) ? show(rows.near.many, 3) : show(tall ? this.count : 0, 2));
+    mesh.onBeforeShadow = (_r, _o, _c, from) => (closeBy(from) ? show(rows.near.many, 3) : show(!tall || (small && rough()) ? 0 : this.count, 2));
     mesh.onAfterShadow = whole;
     mesh.onBeforeRender = (_r, _s, from) => (underWater(from) ? show(this.count, 2) : show(rows.near.many + rows.seen.many));
     mesh.onAfterRender = whole;
@@ -151,8 +153,9 @@ class Family {
   parts = new Map<string, (Batch | null)[][]>();
   /** it throws a shadow from afar and shows in the water. Flowers are too small and too many: theirs are only drawn near you */
   readonly tall: boolean;
-  constructor(tall: boolean) {
-    this.tall = tall;
+  readonly small: boolean;
+  constructor(tall: boolean, small: boolean) {
+    [this.tall, this.small] = [tall, small];
   }
 }
 
@@ -191,6 +194,7 @@ export class Crowd {
   private readonly leaf = leafMaterial();
   private readonly shadows = { solid: solidShadow(), leaves: leafShadow() };
   private readonly rooms = new Map<string, THREE.Material>();
+  private readonly nowhere = new THREE.WebGLRenderTarget(1, 1, { depthBuffer: false });
   private readonly ball = new THREE.Sphere();
   private readonly view = new THREE.Frustum();
   private readonly m = new THREE.Matrix4();
@@ -212,10 +216,10 @@ export class Crowd {
     this.store.hush(this.hear);
   }
 
-  private family(key: string, tall: boolean): Family {
+  private family(key: string, tall: boolean, small: boolean): Family {
     let f = this.families.get(key);
     if (!f) {
-      this.families.set(key, (f = new Family(tall)));
+      this.families.set(key, (f = new Family(tall, small)));
       const made = this.store.made(key);
       if (made) this.arrived.push(made);
     }
@@ -245,7 +249,7 @@ export class Crowd {
           const material = kind === 'leaves' ? this.leaf : (this.rooms.get(thing) ?? this.solid);
           return Array.from({ length: made.level }, (_, l) => (s.upTo[l]
             ? new Batch(upTo(all, s.upTo[l]), material, this.shadows[kind], f.tall, this.group,
-              s.upTo, () => this.rough) : null));
+              s.upTo, f.small, () => this.rough) : null));
         }));
       }
     }
@@ -276,6 +280,19 @@ export class Crowd {
     }
   }
 
+  /**
+   * Sends what has changed to the graphics chip, before anything is drawn. Three would send each list as it comes to
+   * the thing, in the middle of a picture, which Safari then has to put away and take up again.
+   */
+  send(renderer: THREE.WebGLRenderer, cam: THREE.Camera): void {
+    const materials = [this.solid, this.leaf, ...this.rooms.values()];
+    for (const m of materials) m.visible = false; // nothing is drawn, but every list is looked at
+    renderer.setRenderTarget(this.nowhere);
+    renderer.render(this.group, cam);
+    renderer.setRenderTarget(null);
+    for (const m of materials) m.visible = true;
+  }
+
   private one(d: Drawn, eye: THREE.Vector3, lens: number): void {
     const { thing } = d;
     let { at } = d;
@@ -300,9 +317,9 @@ export class Crowd {
     if (there < 1) at = times(at, stand(0, 0, 0, 0, Math.max(0.02, there)));
     const want = this.fixed ?? detailOf(dots, this.sharp);
     const key = this.store.ask(thing.id, d.look, d.seed, levelFor(want, this.fixed === null ? 0.5 : 0), gap);
-    const f = this.family(key, !blooms);
+    const f = this.family(key, !blooms, size < SMALL);
     if (!f.level) return;
-    const detail = Math.min(want, f.grown);
+    const detail = Math.round(Math.min(want, f.grown) * FINE) / FINE;
     const l = Math.min(levelFor(detail), f.level) as Level;
     const place = near ? 'near' : inView ? 'seen' : 'round';
     const snow = thing.where ? 0 : 1; // what moves about shakes it off

@@ -22,7 +22,7 @@ canvas:focus-visible { outline: none; }
 [hidden] { display: none !important; }
 #wait { position: fixed; inset: 0; margin: 0; display: grid; place-items: center; font-size: 22px; background: #a9cfe0; transition: opacity .8s; z-index: 3; }
 .ready #wait { opacity: 0; pointer-events: none; }
-#pace { position: fixed; top: calc(var(--t) + 52px); left: var(--l); padding: 6px 10px; border-radius: 10px; background: #fbf4e4; font-size: 13px; }
+#pace { white-space: pre-line; position: fixed; top: calc(var(--t) + 52px); left: var(--l); padding: 6px 10px; border-radius: 10px; background: #fbf4e4; font-size: 13px; }
 #left { position: fixed; top: var(--t); left: var(--l); display: flex; gap: 8px; flex-wrap: wrap; }
 #open { position: fixed; top: var(--t); right: var(--r); }
 #middle { position: fixed; left: 50%; bottom: calc(var(--b) + 96px); transform: translateX(-50%); display: grid; justify-items: center; gap: 10px; pointer-events: none; width: max-content; max-width: 92vw; }
