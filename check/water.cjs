@@ -13,6 +13,8 @@ play(4316, '?still', READY, async (p, must) => {
   must('ripples move what is mirrored', near.upright > 0.5 && near.aside > 0.2, `${said('upright')}; ${said('aside')}`);
   must('far off they draw it out upright, and hardly move it aside', far.aside < far.upright * 0.15, `${said('upright')}; ${said('aside')}`);
   must('far water does not sparkle as you move', far.sparkle < 0.03, said('sparkle'));
+  const foam = await p.evaluate(() => foamy());
+  must('foam lies along the shore in thin broken lines, not in sheets', foam > 0.005 && foam < 0.2, `${foam.toFixed(3)} of the shallows is white`);
 });
 
 /** Runs in the page. */
@@ -93,5 +95,37 @@ function tools() {
       shine, aside: spread(edges.beside), upright: spread(edges.above),
       sparkle: mean(still.map((v, k) => Math.abs(v - moved[k]))) / 255 / shine,
     };
+  };
+
+  /** How much of the first half metre of depth is white, over a few waves, from as near as you can stand. */
+  globalThis.foamy = () => {
+    const [w, h] = [640, 400];
+    view.renderer.setSize(w, h, false);
+    const cam = you.aim(w / h);
+    cam.position.set(22, 1.2, 25.6);
+    cam.lookAt(22, 0, 24);
+    cam.updateMatrixWorld();
+    const dots = [];
+    for (let x = 20.8; x < 23.2; x += 0.02) {
+      for (let z = 23; z < 25.6; z += 0.02) {
+        const deep = -world.land.at(x, z);
+        if (deep < 0.005 || deep > 0.16) continue;
+        const at = cam.position.clone().set(x, 0, z).project(cam);
+        const [px, py] = [Math.round((at.x + 1) * w / 2), Math.round((1 - at.y) * h / 2)];
+        if (px >= 0 && px < w && py >= 0 && py < h) dots.push((py * w + px) * 4);
+      }
+    }
+    const { time } = world.state;
+    const white = Array.from({ length: 5 }, (_, k) => {
+      world.state.time = time + k * 2.3;
+      view.draw(cam, 0, { w, h });
+      const g = Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d');
+      g.drawImage(view.renderer.domElement, 0, 0);
+      const { data } = g.getImageData(0, 0, w, h);
+      return dots.filter((d) => Math.min(data[d], data[d + 1], data[d + 2]) > 215).length / dots.length;
+    });
+    world.state.time = time;
+    if (globalThis.sayFoam) console.log(white.join(' '), dots.length);
+    return mean(white);
   };
 }

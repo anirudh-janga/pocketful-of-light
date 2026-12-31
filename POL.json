@@ -3439,6 +3439,62 @@
               }
             ],
             "added": "2026-12-31, asked for by Anirudh"
+          },
+          {
+            "id": 982113,
+            "wave_id": 1002,
+            "position": 28,
+            "title": "Clear shallows and thin foam along the lake shore",
+            "goal": "Standing by the lake you see the bed through clear water, and small waves lap in thin broken lines.",
+            "details": "Follows POL-984. All water less than half a metre deep was drawn as foam, in flat white pieces up to two metres wide, and long white lines floated off the shore. Held against references/water/shore-stones.jpg.",
+            "status": "done",
+            "assignee": "Correct water reflections with distance",
+            "blocked_reason": "",
+            "summary": "The bed shows through shallow water: sand, and round stones in grey, rust and green. Foam is a thin broken line at the edge, and now and then a small wave comes in.",
+            "started_at": 1798752814305,
+            "completed_at": 1798754014305,
+            "code": "POL-987",
+            "worked_by": [],
+            "tasks": [],
+            "checks": [
+              {
+                "id": 982114,
+                "story_id": 982113,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "Less than a fifth of the shallows is white, and never none.",
+                "status": "passed",
+                "evidence": "npm run check -- water. The shore before this fails it.",
+                "checked_by": "claude",
+                "checked_at": 1798754014305
+              },
+              {
+                "id": 982115,
+                "story_id": 982113,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "It looks right from close by, middle and far, by day, at sunset, at night and on ice.",
+                "status": "passed",
+                "evidence": "Views side by side, before and after.",
+                "checked_by": "claude",
+                "checked_at": 1798754014305
+              },
+              {
+                "id": 982116,
+                "story_id": 982113,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "It runs smoothly by the shore on Anirudh's iPhone.",
+                "status": "pending",
+                "evidence": "Needs the phone. No shapes, calls or passes were added.",
+                "checked_by": "",
+                "checked_at": null
+              }
+            ],
+            "added": {
+              "date": "2026-12-31",
+              "by": "agent"
+            }
           }
         ],
         "agent_checks": []
