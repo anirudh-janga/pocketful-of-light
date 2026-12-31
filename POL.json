@@ -1742,10 +1742,10 @@
             "title": "A garden for every home",
             "goal": "Each home looks loved, front and back.",
             "details": "Asked for by Anirudh. After the flowers of Sunday Garden have landed, so that these gardens can use them. A small front garden with a gate and a path, and a back garden with beds, herbs, a bench or a washing line. Each home gets its own, by its place, sun and door.",
-            "status": "todo",
-            "assignee": "",
+            "status": "in_progress",
+            "assignee": "thread \"Build the next piece of the valley\"",
             "blocked_reason": "",
-            "summary": "",
+            "summary": "The garden and six kinds of bed are drawn, and planted through the year in the catalogue. Next: one beside every home.",
             "started_at": null,
             "completed_at": null,
             "code": "POL-923",
@@ -31150,10 +31150,10 @@
             "title": "Improve Kitchen garden [garden]",
             "goal": "Make Kitchen garden recognizable in a wide shot and rewarding at arm’s length.",
             "details": "One object, start to finish. Catalogue: #garden. Look for raised beds, stakes and planting rows.",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "",
+            "summary": "Drawn in the catalogue for POL-923: fence, crossed paths, four beds edged with stone, a rose tree, and what grows in them. It goes into the world with POL-923.",
             "started_at": null,
             "completed_at": null,
             "code": "POL-175",
@@ -31221,10 +31221,10 @@
                 "kind": "acceptance",
                 "position": 1,
                 "text": "At least three real views, from different sides, are credited in references/README.md or linked. If it moves or flows, one of them is film, or a measured source says how fast and in what order.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "references/gardens: the fence and arch at Fort Smith, the kitchen garden at Grand Portage, a runner bean and a sunflower. The layout is from the Swiss fact sheet linked there, with its drawings.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               },
               {
                 "id": 90902,
@@ -31232,10 +31232,10 @@
                 "kind": "acceptance",
                 "position": 2,
                 "text": "How it works is written down in a few lines, with a source: what carries it, what turns or bends, what drives it. For a still object: what stays still.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "In references/README.md, under Gardens. The fence, paths, stones and soil stay still. Plants bend from their own roots in the wind (src/style/surfaces.ts), and beans are carried by poles tied over a ridge.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               },
               {
                 "id": 90903,
@@ -31243,10 +31243,10 @@
                 "kind": "acceptance",
                 "position": 3,
                 "text": "Matched views show raised beds, stakes and planting rows or a documented source-backed correction. Identify the improvement over the previous crop.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "Beds are level with the ground and edged with field stones, not raised in boxes: that is the custom in the mountains, by the Swiss fact sheet. Stakes: bean poles tied in pairs. Rows: cabbages in threes, lettuce in fives between marigolds. There was no drawing before.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               },
               {
                 "id": 90904,

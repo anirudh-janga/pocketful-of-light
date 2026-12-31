@@ -2,13 +2,13 @@ import fs from 'node:fs';
 import type { Entry } from '../src/catalogue/entry.ts';
 // What the list of the catalogue must hold, worked out from the catalogue itself. Pure: it is
 // handed the entries and the list, so that it can be tried on broken copies too.
-export type Kind = 'thing' | 'sketch' | 'land' | 'sky' | 'oddity' | 'family';
+export type Kind = 'thing' | 'sketch' | 'land' | 'sky' | 'oddity' | 'family' | 'planted';
 export interface Row {
   id: string;
   name: string;
   group: string;
   kind: Kind;
-  /** let in, drawn but not let in, or a sketch. Land, sky, families and oddities are never let in or kept out */
+  /** let in, drawn but not let in, or a sketch. Land, sky, families, a planted garden and oddities are never let in or kept out */
   stands: 'world' | 'drawing' | 'sketch' | null;
   looks: readonly string[];
   acts: readonly string[];
@@ -34,12 +34,14 @@ export const read = <T>(file: string): T => JSON.parse(fs.readFileSync(file, 'ut
 const STORY = /^POL-\d+$/;
 const SOURCE: Readonly<Partial<Record<Kind, string>>> = {
   land: 'src/catalogue/lands.ts', sky: 'src/catalogue/skies.ts', family: 'src/catalogue/pond.ts',
+  planted: 'src/catalogue/gardens.ts',
 };
 
 export function kindOf(e: Entry): Kind {
   if (e.stands) return e.stands === 'sketch' ? 'sketch' : 'thing';
   if (e.id.startsWith('odd-')) return 'oddity';
   if (e.id.endsWith('-family')) return 'family';
+  if (e.id.endsWith('-planted')) return 'planted';
   return e.id.startsWith('land-') ? 'land' : 'sky';
 }
 /** All of a row that the catalogue itself can say. */

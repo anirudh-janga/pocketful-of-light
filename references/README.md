@@ -35,6 +35,17 @@ These pictures were made smaller, and cropped, marked or set side by side where 
 | [viaduct-deck.jpg](track/viaduct-deck.jpg) | Track on a viaduct with guard rails between the running rails | Nicholas_T | CC BY 2.0 | [page](https://www.flickr.com/photos/nicholas_t/6158266022/) |
 | [stone-viaduct.jpg](track/stone-viaduct.jpg) | A stone viaduct on the Wengernalp railway, about 1895: round arches between thick piers, pale cut stone, a low wall along the top | Library of Congress | No known restrictions | [page](https://www.loc.gov/item/2001701274/) |
 
+## Gardens
+
+How a farmhouse garden is laid out, from the Swiss Federal Office for Civil Protection, [Gardens III: farm gardens](https://www.babs.admin.ch/dam/de/sd-web/GTqMrX7aTsNY/gaerten3_merkblatt-de.pdf) (read, not kept): always fenced, often with pickets; a plain cross of paths in the foothills of the Alps, with four beds of vegetables, narrow enough to reach across; a round bed or a small rose tree in the middle; arches of lath; beds edged with box, and in the mountains with the stones found there.
+
+| Picture | What to look at | By | Licence | Source |
+|---|---|---|---|---|
+| [fence-and-arch.jpg](gardens/fence-and-arch.jpg) | The officers' garden at Fort Smith (cropped): white pickets with gaps as wide as themselves, nailed to two rails; an arch of lath over the way in, taller than a door; beds edged with stone, plants that spill over it | US National Park Service | Public domain | [page](https://www.nps.gov/fosm/learn/photosmultimedia/g_vt_13.htm) |
+| [kitchen-garden.jpg](gardens/kitchen-garden.jpg) | The kitchen garden at Grand Portage: cabbages like open roses with wavy edges, one kind to a row, sticks for what climbs, a watering can left out | US National Park Service, GM Spoto | Public domain | [page](https://www.nps.gov/places/historic-garden-at-grand-portage.htm) |
+| [runner-bean.jpg](gardens/runner-bean.jpg) | Runner bean climbing a pole (cropped): broad leaves in threes that hide it from top to bottom, short spikes of scarlet flowers held out beyond them. *Phaseolus coccineus* | Daniel Atha | CC0 | [page](https://www.inaturalist.org/observations/306481034) |
+| [sunflower.jpg](gardens/sunflower.jpg) | Two rows of pointed petals, each as long as half the face; seeds in spirals, paler in the middle; heart-shaped leaves on stalks with a pale rib. *Helianthus annuus* | Ingolf Askevold | CC0 | [page](https://www.inaturalist.org/observations/229775695) |
+
 ## Wildlife
 
 | Picture | What to look at | By | Licence | Source |
