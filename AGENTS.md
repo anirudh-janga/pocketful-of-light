@@ -11,7 +11,7 @@ This file says how the game is built and the rules for working on it. Keep it tr
 
 ## The work
 
-**What to build next is in `POL.json`**: the first open story, in order. It is the plan of record since 30 December 2026.
+**What to build next is in `POL.json`**: the first open story, in order. Read the last of `plan.decisions` first: since 31 December 2026 the map does not grow until Anirudh says so. It is the plan of record since 30 December 2026.
 Read `plan.context` in it first. It holds the direction Anirudh set, which wins over any older brief:
 
 - **Learn from real things.** Pictures, film, and how they work: the rods of an engine, the flow of a river.
