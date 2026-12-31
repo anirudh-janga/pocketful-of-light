@@ -70,11 +70,15 @@ async function begin(): Promise<void> {
     $('hour').textContent = clock(state.hour);
     $('season').textContent = SEASONS[state.season];
   };
+  /** You and the world go on, with nothing drawn. */
+  const live = (dt: number): void => {
+    you.step(dt, hands.wishes(dt));
+    world.step(dt, [state.you.x, state.you.z]);
+  };
   const frame = (dt: number): void => {
     const size = pace.size();
     if (canvas.width !== size.w || canvas.height !== size.h) view.renderer.setSize(size.w, size.h, false);
-    you.step(dt, hands.wishes(dt));
-    world.step(dt, [state.you.x, state.you.z]);
+    live(dt);
     const cam = you.aim(size.w / size.h);
     view.draw(cam, dt, size);
     tag.show(you.offer(), (spot) => you.onPicture(spot));
@@ -84,7 +88,7 @@ async function begin(): Promise<void> {
       high: y, time: state.time, winter: state.season === 3 ? 1 : 0, ice: view.year.ice, inside: state.you.aboard && you.way === 'eyes',
     }, dt);
   };
-  Object.assign(globalThis, { demo: { world, view, you, store, frame, pace, orders } });
+  Object.assign(globalThis, { demo: { world, view, you, store, live, frame, pace, orders } });
   let last = performance.now();
   let shown = 0;
   const still = asked.has('still');
