@@ -56,10 +56,10 @@ for (const t of things().all()) {
 }
 for (const id of Object.keys(ADMITTED)) must(`${id} exists`, things().all().some((t) => t.id === id));
 const before = JSON.stringify(w.beings.map((b) => b.at));
-w.admit('fox');
-must('a thing can be let in while you watch', has('fox'));
-w.remove('fox');
-must('and taken out, leaving all else alone', !has('fox') && JSON.stringify(w.beings.map((b) => b.at)) === before);
+w.admit('larch');
+must('a thing can be let in while you watch', has('larch'));
+w.remove('larch');
+must('and taken out, leaving all else alone', !has('larch') && JSON.stringify(w.beings.map((b) => b.at)) === before);
 must('the same map gives the same world', JSON.stringify(world().beings.map((b) => b.at)) === before);
 const without = world(new Gate({ ...ADMITTED, cow: 'drawing' })).beings.filter((b) => b.thing.id === 'farmhouse');
 must('leaving one thing out moves no house', JSON.stringify(without.map((b) => b.at))

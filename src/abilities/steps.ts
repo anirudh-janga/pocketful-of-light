@@ -36,6 +36,8 @@ export interface Gait {
   readonly reach: number;
   /** the slowest a foot is carried, in steps a second: one that has been lifted is always put down */
   readonly quick: number;
+  /** how much further forward each foot belongs when the animal sits */
+  readonly sat?: readonly number[];
 }
 
 const spot = (s: Roaming, leg: Leg, on = 0, round = 0): readonly [number, number] => {
@@ -54,13 +56,15 @@ export const square = (s: Roaming, { legs }: Gait): Walking =>
 
 /** Its feet follow, once its body has moved from `was` to `now`. */
 export function tread(was: Walking, now: Roaming, gait: Gait, { ground }: Senses, dt: number): Walking {
-  const { legs, stride, down } = gait;
+  const { stride, down, sat } = gait;
+  const legs = sat && now.seated > 0 ? gait.legs.map((leg, k) => ({ ...leg, z: leg.z + sat[k] * Math.min(1, now.seated * 3) })) : gait.legs;
   const gone = now.gone - was.gone;
   const even = 1 - Math.exp(-10 * dt);
   const share = (much: number): number => (gone > 1e-6 ? much / gone : 0);
   const onward = was.onward + (share(Math.hypot(now.x - was.x, now.z - was.z)) - was.onward) * even;
   const round = was.round + (share(now.turn - was.turn) - was.round) * even;
-  const calm = gone < 0.01 * dt && was.feet.every((f) => f.air === 0);
+  const calm = gone < 0.03 * dt && was.feet.every((f) => f.air === 0);
+  const keen = Math.min(1, now.going * 4);
   let [worst, most] = [-1, stride * 0.12];
   const feet = was.feet.map((f, k): Foot => {
     const leg = legs[k];
@@ -76,9 +80,9 @@ export function tread(was: Walking, now: Roaming, gait: Gait, { ground }: Senses
       }
     }
     const air = f.air + Math.max(gone / stride / (1 - down), gait.quick * dt);
-    // it lands ahead of the hip by half of what the body will go while it lies there
+    // it lands ahead of the hip by half of what the body will go while it lies there: less when it is about to stop
     const half = (stride * down) / 2;
-    const ahead = half + stride * Math.max(0, 1 - air) * (1 - down);
+    const ahead = keen * (half + stride * Math.max(0, 1 - air) * (1 - down));
     const [thereX, thereZ] = spot(now, leg, onward * ahead, round * ahead);
     const near = Math.min(1, ahead / Math.hypot(thereX - hereX, thereZ - hereZ, 1e-9)); // in a turn, no further than in a walk
     const [toX, toZ] = [hereX + (thereX - hereX) * near, hereZ + (thereZ - hereZ) * near];

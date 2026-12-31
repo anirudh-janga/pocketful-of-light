@@ -1491,7 +1491,7 @@
             "status": "in_progress",
             "assignee": "thread \"Pet animals and use objects\"",
             "blocked_reason": "",
-            "summary": "The hare is drawn again and can be petted. It shares its body and its hops with the rabbit. Next is the fox, then other objects.",
+            "summary": "The hare and the fox are drawn again, live in the valley and can be petted. The fox sits on its rump with its brush round its flank. Next are other objects that can be used.",
             "started_at": null,
             "completed_at": null,
             "code": "POL-920",
@@ -1504,9 +1504,9 @@
                 "kind": "acceptance",
                 "position": 1,
                 "text": "Hare, fox and duck are each cuter than before, seen side by side.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
+                "status": "passed",
+                "evidence": "Hare, fox and duck looked at beside their older drawings in the catalogue: rounder, with large eyes and heads",
+                "checked_by": "claude",
                 "checked_at": null
               },
               {
@@ -1515,9 +1515,9 @@
                 "kind": "acceptance",
                 "position": 2,
                 "text": "The fox sits with its hips down, hocks folded and tail round its flank, and rises without a jump.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
+                "status": "passed",
+                "evidence": "Hips on the ground, knees folded, brush round the flank. test/animals.ts measures that nothing jumps as it sits and gets up",
+                "checked_by": "claude",
                 "checked_at": null
               },
               {
@@ -1526,9 +1526,9 @@
                 "kind": "acceptance",
                 "position": 3,
                 "text": "Watched live on a slope and in a turn, no foot slides, floats or sinks more than npm run watch allows.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
+                "status": "passed",
+                "evidence": "npm run watch on fox (walk, sit, pet) and hare (hop, glad, pet, loaf) on flat, sloping, uneven ground and in the world: at most 1.2 cm of slide and 0.6 cm of sinking for the fox, 1.1 cm and 2.9 cm for the hare",
+                "checked_by": "claude",
                 "checked_at": null
               },
               {
@@ -1537,9 +1537,9 @@
                 "kind": "acceptance",
                 "position": 4,
                 "text": "Real sizes in test/standards.ts still hold.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
+                "status": "passed",
+                "evidence": "npm test, test/standards.ts",
+                "checked_by": "claude",
                 "checked_at": null
               }
             ],

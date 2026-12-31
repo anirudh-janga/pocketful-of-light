@@ -1,7 +1,7 @@
 import { CALM } from '../src/core/thing.ts';
 import type { Thing } from '../src/core/thing.ts';
 import type { Walking } from '../src/abilities/steps.ts';
-import { fox } from '../src/things/animals.ts';
+import { fox } from '../src/things/fox.ts';
 import { called, petted, roam, settle } from '../src/abilities/roam.ts';
 import { cow, cowPose } from '../src/things/cow.ts';
 import { STILL, apply, times } from '../src/lib/matrix.ts';
@@ -43,6 +43,28 @@ for (const animal of [cow, fox] as readonly Thing<Walking>[]) {
     go(4, '', behind);
     must(`${who}: turning on the spot, it steps round`, Math.abs(n.turn - turn) > 1 && steps >= 4 && slid === 0, `${n.turn - turn}, ${steps}, ${slid}`);
   }
+}
+
+// ---- the fox steps its feet together, sits down on its rump, and gets up again, and nothing jumps
+{
+  const you = { ...anywhere, ground: () => 0, visitor: [0, 1] as const, act: '' };
+  let n = { ...fox.start!(7, STILL, 0), turn: 2.6 };
+  n = petted(fox.step!({ ...n, seated: 0, mood: 'look', left: 9 }, { ...you, visitor: null }, 1 / 60));
+  let [quickest, deepest, rump, last] = [0, 0, 1, null as readonly number[] | null];
+  for (let k = 0; k < 14 * 60; k++) {
+    const now = { ...you, time: k / 60, act: k < 9 * 60 ? 'pet' : 'walk' };
+    n = fox.step!(n, now, 1 / 60);
+    const p = fox.pose!(n, now);
+    const tip = apply(p.brush[0], [0, 0, -0.12]);
+    if (last) quickest = Math.max(quickest, Math.hypot(...tip.map((v, i) => v - last![i])) * 60);
+    last = tip;
+    deepest = Math.min(deepest, ...p.lower.map((m) => m[13]));
+    if (k === 9 * 60 - 1) rump = apply(p.body[0], [0, 0.08, -0.062])[1];
+  }
+  must('a fox that is petted turns to you and sits', rump < 0.034, `${rump}`);
+  between('its brush sweeps round without a jump, in units a second', quickest, 0.1, 2.4);
+  must('its knees stay over the ground', deepest >= 0, `${deepest}`);
+  must('and it gets up to walk', n.seated < 0.15 && n.going > 0.5, `${n.seated}, ${n.going}`);
 }
 
 const habits = { nimble: 1.6, round: 0.15, pace: 0.3, range: 6, shy: 2, pastimes: [['graze', 5], ['look', 3]] as const };
