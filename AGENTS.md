@@ -192,6 +192,13 @@ Know these limits, and do not build further on them:
 - The shape store keeps all it has made. It needs a total.
 - `src/player/explorer.ts` knows today's one train by name. A new train should be one new file.
 
+### Loading
+
+- The scripts are small; the wait is the work done on arrival. `npm run check -- load` says how much of each, and fails if the scripts grow past their limit.
+- The first view waits only for what it shows. Anything large, such as a recording or a shape made elsewhere, is fetched when it is about
+  to be needed, one at a time, by an address that is relative. Files in `assets/` are named after their contents.
+- `public/sw.js` keeps the game on the device. It asks for the page afresh each time, so a new version shows at the next visit.
+
 ### Choices already made
 
 - **Three.js, with our own small engine on top.** No Unity, Godot, Babylon.js or physics engine. WebGPU perhaps later.
@@ -233,7 +240,7 @@ src/style/      the art style by itself: light, sky, pencil, surfaces, grass, wa
 src/draw/       draws our world in that style: crowd, land, water, and how much this machine can draw
 src/player/     hands, the sticks for fingers, walking, what your eyes see
 src/sound/      what you hear
-src/page/       the sheets that open over the world
+src/page/       the sheets that open over the world, and keeping the game on the device for the next visit
 src/catalogue/  every thing, one at a time, and the oddities
 src/main.ts     puts them together
 blender/        scripts that make soft shapes in Blender, for src/things/shapes/. The game, the tests and the build do not need it
@@ -313,7 +320,11 @@ materials of its own would lose our pencil lines, snow and wind.
 |---|---|---|
 | `npm test` | Lint, types, the map, every shape, the world walked on foot, and the rules of the project | 20 seconds |
 | `npm run build` | Builds the site into `dist/` | seconds |
+<<<<<<< HEAD
 | `npm run check` | Plays the built game in a browser, opens the whole catalogue, listens to every sound, and compares the art style with its kept pictures. Add `-- demo`, `-- catalogue`, `-- sound` or `-- style` for one part | about 90 seconds |
+=======
+| `npm run check` | Plays the built game in a browser, opens the whole catalogue, and compares the art style with its kept pictures. Measures what a first visit loads, and starts the game again with no connection. Add `-- demo`, `-- load`, `-- catalogue` or `-- style` for one part | about 90 seconds |
+>>>>>>> origin/main
 | `npm run dev` | Serves the game while you work | |
 | `npm run watch -- fox` | After a build: follows one thing in the catalogue over flat, sloping and uneven ground and a shore, saves strips of pictures in `visual-review/watch-fox/`, and measures feet that slide, float or sink, and sudden moves. `-- fox sit 12` asks for another act and time. `--world` does it in the open world, `--prove` shows that each fault is found | 10 seconds |
 | `npm run shapes -- boulder` | Makes a shape again from its script in Blender | 5 seconds, and minutes the first time |
