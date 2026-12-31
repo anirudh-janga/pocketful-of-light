@@ -2564,13 +2564,13 @@
             "position": 17,
             "title": "Nothing hangs in the air",
             "goal": "Every piece of everything in the catalogue touches the rest of it, or the ground.",
-            "details": "Anirudh saw many floating pieces, such as parts of the train. A check in test/floating.ts takes every thing apart into its pieces and finds those that nothing holds. What is still to be mended is on the list in that file, and comes off it as it is mended. Sketches count too.",
-            "status": "in_progress",
+            "details": "Anirudh saw many floating pieces, such as parts of the train. test/floating.ts (things) and test/floating-sketches.ts (sketches) take everything apart into its pieces and find those that nothing holds.",
+            "status": "done",
             "assignee": "Fix floating pieces across the catalog",
             "blocked_reason": "",
-            "summary": "",
+            "summary": "Every thing and every sketch in the catalogue is held together, and npm test fails when a new piece hangs in the air.",
             "started_at": 1798703752732,
-            "completed_at": null,
+            "completed_at": 1798710312514,
             "code": "POL-960",
             "tasks": [
               {
@@ -2612,7 +2612,7 @@
                 "position": 4,
                 "title": "Mend the sketches",
                 "details": "",
-                "status": "todo",
+                "status": "done",
                 "note": "",
                 "updated_by": "",
                 "updated_at": null
@@ -2647,10 +2647,10 @@
                 "kind": "acceptance",
                 "position": 3,
                 "text": "No sketch has a loose piece, and npm test says so.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "test/floating-sketches.ts takes all 174 sketches apart in every look, and it has no waiting list any more.",
+                "checked_by": "claude",
+                "checked_at": 1798710312514
               }
             ],
             "added": {
