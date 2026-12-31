@@ -1,5 +1,6 @@
 const { play, tools } = require('./browser.cjs');
 const { lines } = require('./lines.cjs');
+const { edges } = require('./shadows/edges.cjs');
 const { ours, shaded, REACH } = require('./shadows/page.cjs');
 const { screenshot, selected } = require('./review/capture.cjs');
 const { rows } = require('../test/catalogue-inventory.json');
@@ -127,6 +128,15 @@ play(4320 + part, 'catalogue.html?still', 'globalThis.catalogue', async (p, must
       const { picture, bare } = await p.evaluate(ours, { id, hour, reach: REACH });
       const found = await p.evaluate(shaded, [picture, bare]);
       must(`the ${id} throws its whole shadow at ${hour}:00`, found > least, `${Math.round(found)}, not ${least}`);
+    }
+    // Anirudh saw jagged, jerky shadows on an iPhone. In dots of the shadow picture; an edge used to stray by 0.27, and was 0.45 wide.
+    for (const [far, where] of [[0, 'close by'], [24, 'far off']]) {
+      const { strays, wide, slips, leaps } = await p.evaluate(edges, { far });
+      const told = (v) => `${v.toFixed(2)} dots`;
+      must(`the edge of a shadow is straight ${where}, without ledges`, strays < 0.12, told(strays));
+      must(`and soft ${where}, but not a blur`, wide > 1.5 && wide < 3.5, told(wide));
+      must(`it holds still ${where} as you walk`, slips < 0.12, told(slips));
+      must(`it glides ${where} as the sun goes round`, leaps < (far ? 0.5 : 0.2), told(leaps));
     }
   }
   const requested = ids.filter((id, k) => selected.has(id) && k % parts === part - 1);

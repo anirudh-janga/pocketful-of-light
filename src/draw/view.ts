@@ -12,6 +12,7 @@ import { CALM } from '../core/thing.ts';
 import type { Year } from '../core/thing.ts';
 import { Turns } from './turns.ts';
 import { waterOf } from './water.ts';
+const PASSING = 25; // units
 // Draws the world. It reads the world and never changes it.
 export class View {
   readonly renderer: THREE.WebGLRenderer;
@@ -86,6 +87,13 @@ export class View {
     setSeason(year.season, year.ice);
   }
 
+  /** Whether a train goes by so near that you see its shadow run. On board it lies beside you, in the fine picture. */
+  private rolling(cam: THREE.PerspectiveCamera): boolean {
+    const { state } = this.world;
+    const { x, z, speed } = this.world.senses().rail(0);
+    return speed > 0 && !state.you.aboard && Math.hypot(x - cam.position.x, z - cam.position.z) < PASSING;
+  }
+
   draw(cam: THREE.PerspectiveCamera, dt: number, size: { w: number; h: number }): void {
     const { year, world: { state, beings } } = this;
     light.uTime.value = state.time;
@@ -98,7 +106,7 @@ export class View {
     if (without.has('grass')) this.meadow.hide();
     this.crowd.group.visible = !without.has('things');
     if (this.turns.on && this.crowd.group.visible) this.crowd.send(this.renderer, cam);
-    const due = this.turns.next(cam, light.uSun.value);
+    const due = this.turns.next(cam, light.uSun.value, this.rolling(cam));
     this.sky.due(due.shade && !without.has('shadows'), !without.has('shadows'));
     if (!without.has('water')) this.mirror.update(this.scene, cam, !due.water);
     this.painter.render(this.scene, cam, { ...size, lamp: this.sky.now.lamp });
