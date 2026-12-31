@@ -84,8 +84,8 @@ function clock(s: Shaper, [x, y, z]: readonly [number, number, number]): void {
   const gold: Paint = { color: '#c99b3f', kind: 'metal' };
   s.level(2, () => {
     s.tube([x, y, z - 0.02], [x, y, z + 0.03], 0.36, 0.36, { color: '#33507a' }, 24);
-    s.box([x + 0.05, y + 0.07, z + 0.04], [0.03, 0.2, 0.012], gold);
-    s.box([x - 0.1, y, z + 0.045], [0.26, 0.026, 0.012], gold);
+    s.box([x + 0.05, y + 0.07, z + 0.036], [0.03, 0.2, 0.02], gold);
+    s.box([x - 0.1, y, z + 0.038], [0.26, 0.026, 0.026], gold);
   });
   s.level(3, () => {
     for (let k = 0; k < 12; k++) {
@@ -101,7 +101,7 @@ function spire(s: Shaper, top: number, z: number, wide: number, tiles: Paint): v
     const a = ((k + 0.5) / 8) * TAU;
     return [Math.sin(a) * r, y, z + Math.cos(a) * r];
   });
-  const rings = [ring(top + 0.02, wide * 0.72), ring(top + 0.5, wide * 0.46), ring(top + 3.6, 0.03)];
+  const rings = [ring(top - 0.01, wide * 0.72), ring(top + 0.5, wide * 0.46), ring(top + 3.6, 0.03)];
   for (let j = 0; j < 2; j++) {
     for (let k = 0; k < 8; k++) {
       const n = (k + 1) % 8;

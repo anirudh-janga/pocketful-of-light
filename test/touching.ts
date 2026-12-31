@@ -10,7 +10,11 @@ type Six = [number, number, number, number, number, number];
 
 /** A small drawn card that turns to face you: it is held by what is within its own reach. */
 export interface Card { at: V3; size: number }
-export interface Loose { middle: V3; size: V3; pieces: number; gap: number; what: 'solid' | 'card' }
+export interface Loose { middle: V3; size: V3; pieces: number; what: 'solid' | 'card' }
+
+/** The first few of a list, for people. */
+export const told = (list: readonly Loose[]): string => list.length && `${list.length} loose: ${list.slice(0, 3).map(({ what, middle, size }) =>
+  `${what} at ${middle.map((v) => v.toFixed(2)).join(' ')}, ${Math.round(Math.max(...size) * 3000)} mm`).join('; ')}` || '';
 
 export class Heap {
   /** nine numbers for each triangle */
@@ -53,21 +57,9 @@ export class Heap {
     for (const [id, list] of groups) {
       if (safe.has(id)) continue;
       if (list.every((k) => firm.some((f) => within(boxes[k], boxes[f]) && inside(this.triangles, lists[k][0], lists[f])))) continue;
-      out.push({ ...about(list.map((k) => boxes[k])), pieces: list.length, what: 'solid', gap: out.length < 3 ? this.gap(list, firm, boxes, lists) : NaN });
+      out.push({ ...about(list.map((k) => boxes[k])), pieces: list.length, what: 'solid' });
     }
     return [...out, ...this.looseCards(boxes, lists)];
-  }
-
-  /** How far it is from what is held up. */
-  private gap(list: readonly number[], firm: readonly number[], boxes: readonly Six[], lists: readonly number[][]): number {
-    let best = Infinity;
-    for (const a of list.slice(0, 40)) {
-      for (const b of firm) {
-        if (apart(boxes[a], boxes[b]) >= best) continue;
-        for (const s of lists[a]) for (const t of lists[b]) best = Math.min(best, distance(this.triangles, s, t, best));
-      }
-    }
-    return best;
   }
 
   private looseCards(boxes: readonly Six[], lists: readonly number[][]): Loose[] {
@@ -104,7 +96,7 @@ export class Heap {
         }
       }
     }
-    return cards.flatMap((c, n) => (held[n] ? [] : [{ middle: c.at, size: [c.size, c.size, c.size] as V3, pieces: 1, what: 'card' as const, gap: NaN }]));
+    return cards.flatMap((c, n) => (held[n] ? [] : [{ middle: c.at, size: [c.size, c.size, c.size] as V3, pieces: 1, what: 'card' as const }]));
   }
 }
 
@@ -186,6 +178,7 @@ function meet(t: readonly number[], a: readonly number[], b: readonly number[], 
 function distance(t: readonly number[], a: number, b: number, most: number): number {
   if (apart(around(t, [a]), around(t, [b])) >= most) return most;
   const [p, q] = [corners(t, a), corners(t, b)];
+  if (beside(p, q, most) || beside(q, p, most)) return most;
   let best = most;
   for (const [one, two] of [[p, q], [q, p]]) {
     for (let k = 0; k < 3; k++) {
@@ -195,6 +188,13 @@ function distance(t: readonly number[], a: number, b: number, most: number): num
   }
   for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) best = Math.min(best, between(p[i], p[(i + 1) % 3], q[j], q[(j + 1) % 3]));
   return best;
+}
+/** Is all of one triangle to one side of the other's plane, and further off than `most`? */
+function beside([a, b, c]: readonly [V3, V3, V3], other: readonly V3[], most: number): boolean {
+  const n = cross(minus(b, a), minus(c, a));
+  const reach = most * Math.hypot(...n);
+  const high = other.map((p) => dot(minus(p, a), n));
+  return high.every((h) => h > reach) || high.every((h) => h < -reach);
 }
 /** Where the line from p to q goes through the triangle, as a part of its length, or null. */
 function through(p: V3, way: V3, [a, b, c]: readonly [V3, V3, V3]): number | null {
