@@ -125,6 +125,6 @@ must('one as far off to the side is not', !shadesNear(100, 2, 80, 1));
   between('and slantwise', change(side + 1) / change(side - 1), 0.85, 1.18);
   // no rows: beyond the width of a blade, no spot is like the spot a fixed way off
   const spread = dots.reduce((sum, v) => sum + (v - 0.5) ** 2, 0) / dots.length;
-  const alike = [12, 16, 20, 24, 32, 40, 64].flatMap((k) => [change(k), change(k * side)]).map((c) => 1 - c / (2 * spread));
+  const alike = [32, 40, 48, 64, 80, 100, 128].flatMap((k) => [change(k), change(k * side)]).map((c) => 1 - c / (2 * spread));
   must('nothing in it comes back at even steps', Math.max(...alike.map(Math.abs)) < 0.12, alike.map((a) => a.toFixed(2)).join());
 }

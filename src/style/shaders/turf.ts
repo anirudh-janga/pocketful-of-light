@@ -47,7 +47,7 @@ export const turfBlade = (length: string, tint: string, fallen: string): string 
   vec2 to=(xz-cameraPosition.xz)/max(R,.01);
   vec3 sd=normalize(vec3(-to.y,0.,to.x)*smoothstep(.1,1.4,R)+vec3(-dir.y,0.,dir.x)*.6);
   P=vec3(xz.x-modelMatrix[3].x,ground(xz)-.006,xz.y-modelMatrix[3].z)+vec3(bd.x*along,1.-.2*dot(bd,bd)*along,bd.y*along)*t*h+sd*position.x*w;
-  vG=vec4(position.x,cut?.45+.27*t:.42+.4*t,G*.1,aP.w);
+  vG=vec4(position.x,cut?.52+.3*t:.42+.4*t,G*.1,aP.w);
   if(cut) v=mix(.5,v,.4); // a lawn is all of one kind
   ${tint}
   float leaves=(1.-own.a)*uAutumn;
@@ -65,6 +65,6 @@ export const CLIPPINGS = `
   if(mowed>0.){
   mat2 a=mat2(.8,-.6,.6,.8), b=mat2(.3,.8,-.8,.3);
   float one=textureGrad(tLawn,a*way,a*wx,a*wy).r, two=textureGrad(tLawn,b*way+.37,b*wx,b*wy).r;
-  float lies=step(0.,(gn(vW.xz*1.7)-.5)*3.+two-one); // where they meet, the lighter blade lies on top
+  float lies=smoothstep(-.12,.12,(gn(vW.xz*1.7)-.5)*3.+two-one); // where they meet, the lighter blade lies on top
   diffuseColor.rgb*=1.+mowed*(mix(one,two,lies)-.5)*1.7;
   }`;
