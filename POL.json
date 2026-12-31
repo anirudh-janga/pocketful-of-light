@@ -1599,7 +1599,7 @@
                 "position": 3,
                 "text": "The frame time stays in budget.",
                 "status": "pending",
-                "evidence": "Before and after at three places, same view: 0.6 to 1.4% more triangles and 4 or 5 more draws at the lightest quality, 1.8% and 5 at the quality a Mac begins with. Memory and a real device are still to be measured (POL-785). The second four, the same way: 0.2 to 0.6% more triangles and 2 to 4 more draws at the lightest quality, 0.5% and 5 at a Mac's.",
+                "evidence": "Before and after at three places, same view: 0.6 to 1.4% more triangles and 4 or 5 more draws at the lightest quality, 1.8% and 5 at the quality a Mac begins with. Memory and a real device are still to be measured (POL-785). The second four, the same way: 0.1 to 0.6% more triangles and 2 to 4 more draws at the lightest quality, 0.5% and 5 at a Mac's.",
                 "checked_by": "",
                 "checked_at": null
               }
