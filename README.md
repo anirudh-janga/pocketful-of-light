@@ -21,7 +21,7 @@ On an iPad, *Share → Add to Home Screen* runs it full-screen.
 | **Look** | Click and drag, or the left and right arrows | The right stick, or drag anywhere else |
 | **Come closer** | Scroll, or + and - | Pinch |
 | **Get on or off the train** | You begin on board. While it waits at the station, click the train or the label beside it, or press E | Tap the train or its label |
-| **Pet a cow, a duck or a rabbit** | Click it, or E when you are beside it. A click from further off calls it over | Tap it, or the button that appears |
+| **Pet a cow, a duck, a rabbit or, in winter, a hare** | Click it, or E when you are beside it. A click from further off calls it over | Tap it, or the button that appears |
 | **See the train from outside** | Click the view, scroll back, or press V. The same brings you in again | Tap the view, or pinch |
 | **Change the hour** | Turn on the clock on the station platform, or press T | Tap the clock |
 | **Change the season** | Bring in the next one at the weather house, on the platform too, or press Y | Tap the weather house |

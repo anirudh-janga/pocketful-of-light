@@ -3,7 +3,7 @@ import { dice } from '../lib/dice.ts';
 import { stand } from '../lib/matrix.ts';
 import type { Mat4, V3 } from '../lib/matrix.ts';
 import { TAU, clamp, mix, smooth } from '../lib/numbers.ts';
-// Going about in hops, for rabbits. Every hop goes from one footprint to the next, and a foot is
+// Going about in hops, for rabbits and hares. Every hop goes from one footprint to the next, and a foot is
 // either on the first, on the second, or in the air between them, so that it cannot slide. The
 // hind feet push off and move together: https://peerj.com/articles/13611. Pure, as `roam` is.
 export type Mood = 'nibble' | 'up' | 'wash' | 'loaf' | 'go' | 'still' | 'pet' | 'follow';
@@ -41,11 +41,21 @@ export interface Hopping {
   seed: number;
 }
 
+/** What sets one kind apart from another. */
+export interface Ways {
+  /** how large it is drawn */
+  size: number;
+  /** units to a hop, units it strays from home, and how close you may come before it holds still */
+  long: number;
+  range: number;
+  shy: number;
+  /** true if it goes under the ground at midday and at night */
+  hole: boolean;
+}
+
 const [TAKES, LEAPS] = [0.44, 0.62]; // seconds to a hop, and to a leap for joy
-const LONG = 0.135; // units to a hop, 40 cm
 const MOST = 0.75; // radians it turns in one hop
-const RANGE = 2.6; // units from home
-const [SHY, PETTED, FOND] = [2.6, 4.5, 22]; // units, seconds, seconds
+const [PETTED, FOND] = [4.5, 22]; // seconds
 const CALM = 6; // seconds
 const [NEAR, OFF] = [0.8, 1.3]; // it stops this near to you, and comes on when you are this far
 const PASTIMES: readonly (readonly [Mood, number])[] = [['nibble', 9], ['nibble', 7], ['up', 3.5], ['wash', 6], ['loaf', 9]];
@@ -65,12 +75,12 @@ const ease = (now: number, goal: number, rate: number, dt: number): number => no
 const veer = (from: number, to: number): number => ((((to - from + Math.PI) % TAU) + TAU) % TAU) - Math.PI;
 const gap = (p: Print, [x, z]: readonly [number, number]): number => Math.hypot(x - p.x, z - p.z);
 
-function choose(s: Hopping, senses: Senses): Hopping {
+function choose(s: Hopping, senses: Senses, ways: Ways): Hopping {
   const d = dice(s.seed).part(s.rolls + 1);
   const n = { ...s, rolls: s.rolls + 1 };
   if (s.mood !== 'go' && d.chance(0.6)) {
     for (let k = 0; k < 8; k++) {
-      const [a, r] = [d.next() * TAU, d.between(0.3, 1) * RANGE * (1 - k / 10)];
+      const [a, r] = [d.next() * TAU, d.between(0.3, 1) * ways.range * (1 - k / 10)];
       const goal = [s.home[0] + Math.sin(a) * r, s.home[1] + Math.cos(a) * r] as const;
       if (senses.dry(...goal) && senses.free(...goal)) return { ...n, mood: 'go', goal, left: 20 };
     }
@@ -82,33 +92,33 @@ function choose(s: Hopping, senses: Senses): Hopping {
 const ROUND = [0, 0.7, -0.7, 1.3, -1.3]; // radians it tries to either side when something is in the way
 
 /** The next footprint on the way to its goal, or null if there is no going on. */
-function next(s: Hopping, senses: Senses): Print | null {
+function next(s: Hopping, senses: Senses, ways: Ways): Print | null {
   const { to } = s;
   const d = dice(s.seed).part(`hop ${s.hops}`);
   const off = veer(to.turn, Math.atan2(s.goal[0] - to.x, s.goal[1] - to.z));
-  const far = LONG * (s.mood === 'follow' ? 1.35 : 1) * d.between(0.75, 1.1);
+  const far = ways.long * (s.mood === 'follow' ? 1.35 : 1) * d.between(0.75, 1.1);
   for (const aside of ROUND) {
     const turn = to.turn + clamp(off + aside, -MOST, MOST);
     const long = Math.min(gap(to, s.goal), far) * smooth(2.4, 0.7, Math.abs(off));
     const print = { x: to.x + Math.sin(turn) * long, z: to.z + Math.cos(turn) * long, turn };
-    if (senses.act || gap(print, s.home) < 0.06 || clear(print, to, senses)) return print;
+    if (senses.act || gap(print, s.home) < 0.06 || clear(print, to, ways.size, senses)) return print;
   }
   return null;
 }
-function clear(print: Print, from: Print, { dry, free, others }: Senses): boolean {
+function clear(print: Print, from: Print, size: number, { dry, free, others }: Senses): boolean {
   if (!dry(print.x, print.z) || !free(print.x, print.z)) return false;
-  return !others.some((o) => { // somebody sits there, and it is not the rabbit itself
+  return !others.some((o) => { // somebody sits there, and it is not itself
     const [now, then] = [from, print].map((p) => gap(p, [o[12], o[14]]));
-    return then < 0.16 && now > 0.02 && then < now;
+    return then < 0.16 * size && now > 0.02 && then < now;
   });
 }
 
-export function hop(s: Hopping, senses: Senses, dt: number): Hopping {
+export function hop(s: Hopping, senses: Senses, dt: number, ways: Ways): Hopping {
   let n: Hopping = { ...s, left: s.left - dt, pause: s.pause - dt };
   const { visitor, act } = senses;
   const you = visitor ? gap(n.to, visitor) : Infinity;
-  n.used = you < SHY ? Math.min(CALM + 20, n.used + dt) : Math.max(0, n.used - dt * 0.5);
-  const late = !act && !about(senses.hour) && n.mood !== 'follow' && n.mood !== 'pet';
+  n.used = you < ways.shy ? Math.min(CALM + 20, n.used + dt) : Math.max(0, n.used - dt * 0.5);
+  const late = ways.hole && !act && !about(senses.hour) && n.mood !== 'follow' && n.mood !== 'pet';
   if (act) {
     const mood = act === 'hop' ? 'go' : act === 'watch' ? 'still' : act === 'glad' ? 'loaf' : act as Mood;
     if (n.mood !== mood) n = { ...n, mood, left: 9 };
@@ -119,12 +129,12 @@ export function hop(s: Hopping, senses: Senses, dt: number): Hopping {
   } else if (n.mood === 'pet') {
     if (n.left <= 0) n = { ...n, mood: 'follow', left: FOND, glad: true };
   } else if (n.mood === 'follow') {
-    if (n.left <= 0 || !visitor) n = choose(n, senses);
+    if (n.left <= 0 || !visitor) n = choose(n, senses, ways);
   } else if (late) {
     n = { ...n, mood: 'go', goal: n.home, left: 20 };
-  } else if (you < SHY && n.used < CALM && n.inside < 0.5) { // it holds quite still, and hopes
+  } else if (you < ways.shy && n.used < CALM && n.inside < 0.5) { // it holds quite still, and hopes
     n = { ...n, mood: 'still', left: Math.max(n.mood === 'still' ? n.left : 3, 1) };
-  } else if (n.left <= 0) n = choose(n, senses);
+  } else if (n.left <= 0) n = choose(n, senses, ways);
 
   const coming = n.mood === 'follow' && !!visitor && you > (n.t < 1 || n.pause > -0.3 ? NEAR : OFF);
   if (coming) n.goal = visitor!;
@@ -134,10 +144,10 @@ export function hop(s: Hopping, senses: Senses, dt: number): Hopping {
   } else if (n.pause <= 0 && n.inside < 0.05) {
     if (n.glad || act === 'glad') n = { ...n, glad: true, from: n.to, to: { ...n.to, turn: n.to.turn + 0.6 }, t: 0, pause: act ? 0 : n.pause };
     else if ((n.mood === 'go' && gap(n.to, n.goal) > 0.05) || coming) {
-      const to = next(n, senses);
+      const to = next(n, senses, ways);
       if (to) n = { ...n, from: n.to, to, t: 0 };
       else if (coming) n.pause = 0.5;
-      else n = choose({ ...n, goal: [n.to.x, n.to.z] }, senses);
+      else n = choose({ ...n, goal: [n.to.x, n.to.z] }, senses, ways);
     } else if (n.mood === 'go') n.left = Math.min(n.left, 0);
   }
   const heeding = visitor && (n.mood === 'still' || n.mood === 'pet' || n.mood === 'follow');
@@ -176,16 +186,18 @@ export const between = ({ from, to }: Hopping, on: number): Print => ({
 });
 
 /** On the ground, leaning with the slope, and smaller as it goes down its hole. */
-export function sitting(s: Hopping, senses: Senses): Mat4 {
+export function sitting(s: Hopping, senses: Senses, { size }: Ways): Mat4 {
   const { x, z, turn } = between(s, stride(s).body);
-  const [dx, dz] = [Math.sin(turn) * 0.045, Math.cos(turn) * 0.045];
+  const half = 0.045 * size;
+  const [dx, dz] = [Math.sin(turn) * half, Math.cos(turn) * half];
   const [front, back] = [senses.ground(x + dx, z + dz), senses.ground(x - dx, z - dz)];
-  return stand(x, (front + back) / 2 - s.inside * 0.05, z, turn, 1 - s.inside * 0.98, -Math.atan2(front - back, 0.09));
+  return stand(x, (front + back) / 2 - s.inside * 0.05, z, turn, size * (1 - s.inside * 0.98), -Math.atan2(front - back, half * 2));
 }
 
 /** A foot, given where it is beside the middle of its print, as seen from the body that `at` puts down. */
-export function footfall(s: Hopping, senses: Senses, at: Mat4, on: number, [side, up, along]: V3): V3 {
+export function footfall(s: Hopping, senses: Senses, at: Mat4, { size: by }: Ways, on: number, print: V3): V3 {
   const { x, z, turn } = between(s, on);
+  const [side, up, along] = print.map((v) => v * by);
   const [wx, wz] = [x + Math.cos(turn) * side + Math.sin(turn) * along, z - Math.sin(turn) * side + Math.cos(turn) * along];
   const v = [wx - at[12], senses.ground(wx, wz) + up - at[13], wz - at[14]];
   const size = at[0] ** 2 + at[1] ** 2 + at[2] ** 2;
