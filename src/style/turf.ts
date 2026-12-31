@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { dice } from '../lib/dice.ts';
 import { TAU } from '../lib/numbers.ts';
-import { TURF_BENT, TURF_ENDS, TURF_MOST, turfThick } from './shaders/turf.ts';
+import { CLIPPED, SPARSE, TURF_BENT, TURF_ENDS, TURF_MOST, turfThick } from './shaders/turf.ts';
 import type { Field } from './field.ts';
 // Lawns and pastures, close by. It works as the meadow does (grass.ts): squares of ground round you
 // draw the same clumps, which look up their own height and colour from the land. A square where
@@ -58,6 +58,12 @@ export class Turf {
     }
   }
 
+  /** Whether all of it was mown. */
+  private lawn(x: number, z: number, size: number): boolean {
+    for (let a = 0; a <= size; a++) for (let b = 0; b <= size; b++) if (this.field.kept!(x + a, z + b) > CLIPPED - 0.04) return false;
+    return true;
+  }
+
   private short(x: number, z: number, size: number): boolean {
     for (let a = 0; a <= size; a++) for (let b = 0; b <= size; b++) if (this.field.kept!(x + a, z + b) < LONGEST) return true;
     return false;
@@ -76,7 +82,7 @@ export class Turf {
       return;
     }
     const large = size > TURF_CELL;
-    const many = Math.ceil(turfThick(away) * density * TURF_CELL * TURF_CELL) * (large ? SHARE * SHARE : 1);
+    const many = Math.ceil(turfThick(away) * density * (this.lawn(x, z, size) ? SPARSE : 1) * TURF_CELL * TURF_CELL) * (large ? SHARE * SHARE : 1);
     const m = this.square(large ? 2 : away < TURF_BENT ? 0 : 1);
     m.position.set(x, 0, z);
     m.updateMatrixWorld();
@@ -102,7 +108,8 @@ export class Turf {
   }
 }
 
-/** A few blades close together, each with `joints` pairs of corners and a tip. `clumps` says where each one stands. */
+/** A few blades close together, each with `joints` pairs of corners and a tip. `clumps` says where each one stands.
+ *  On a lawn they are drawn standing on their tips, so that the wide end is the cut one. */
 function clump(joints: number, clumps: Float32Array, cells: number): THREE.InstancedBufferGeometry {
   const d = dice(5);
   const [corner, own, index]: number[][] = [[], [], []];
