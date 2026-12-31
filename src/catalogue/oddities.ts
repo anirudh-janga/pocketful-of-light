@@ -93,6 +93,13 @@ export const ODDITIES: readonly Oddity[] = [
     where: ['src/style/shaders/finish.ts'], check: 'check/catalogue.cjs',
   },
   {
+    id: 'thin', name: 'Small things have no shadow', mended: true,
+    seen: 'A lamp stands without the shadow of its post, a cow without that of its ears, and a hare with none at all.',
+    why: 'The picture of the shadows had 10 cm to a dot, and its soft edge rubbed out whatever is only a dot or two wide.',
+    cure: 'A second, finer picture holds the ground near you, 2 cm to a dot. It goes over into the wide one little by little.',
+    where: ['src/style/sky.ts', 'src/style/light.ts', 'src/draw/crowd.ts'], check: 'check/catalogue.cjs',
+  },
+  {
     id: 'curtain', name: 'The village is missing when the game begins', mended: true,
     seen: 'The first view is empty meadow, and a moment later all the houses are there.',
     why: 'Shapes are taken in three to a frame, so that nothing stutters. The game waited for them to be made, but not to be taken in.',

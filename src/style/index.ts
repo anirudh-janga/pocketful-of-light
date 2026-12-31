@@ -1,5 +1,5 @@
 // The art style of the game, for any project that uses Three.js. README.md here says how.
-export { Sky } from './sky.ts';
+export { Sky, closeBy, shadesNear } from './sky.ts';
 export { Painter } from './painter.ts';
 export type { Finish } from './painter.ts';
 export { plainRenderer } from './renderer.ts';
