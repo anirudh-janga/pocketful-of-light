@@ -298,6 +298,11 @@ play(4311, '?still', READY, async (p, must) => {
   must('H lets it sing again', await see(() => demo.world.state.sound && demo.speaker.on));
   must('only the map keeps a button of its own', (await p.locator('button:visible:not(#act)').allTextContents()).join() === 'Map');
 
+  must('beside the board on the platform, the map is offered', await beside('map-board') === 'Look at the map');
+  await p.keyboard.press('e');
+  await p.waitForSelector('#map[open]');
+  await p.keyboard.press('m');
+
   await p.click('#open');
   await p.waitForSelector('#map[open]');
   const inks = () => see(() => {

@@ -149,7 +149,7 @@ export class World {
     const { state } = this;
     if (wish === 'hour') this.turning = turning(state.hour, this.turning);
     else if (wish === 'season') state.season = ((state.season + 1) % 4) as Season;
-    else state.sound = !state.sound;
+    else if (wish === 'sound') state.sound = !state.sound;
     this.life.tell('granted', { world: this, wish });
   }
 
