@@ -47,6 +47,7 @@ export const station: Thing = {
       const [x, z] = [p.x + Math.cos(p.turn) * 3.05, p.z - Math.sin(p.turn) * 3.05];
       const y = site.land.level(x, z, 2.1, p.y - 0.15);
       site.take(x, z, 2.8);
+      site.mow(x, z, 7);
       site.put({ x, z, y, turn: p.turn - Math.PI / 2, seed: 1 });
     },
   },

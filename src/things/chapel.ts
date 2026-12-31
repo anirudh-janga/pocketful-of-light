@@ -53,6 +53,7 @@ export const chapel: Thing = {
       const [x, z] = site.land.map.landmark;
       const y = site.land.level(x, z, 3.1) - 0.02;
       site.take(x, z, 3.4);
+      site.mow(x, z, 7);
       site.put({ x, z, y, turn: Math.atan2(6 - x, -z), seed: 1 });
     },
   },
