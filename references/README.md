@@ -183,6 +183,12 @@ removed. Licences checked 29 December 2026. See also valley-7 to valley-9 above.
 | [wagons-lits.jpg](trains/wagons-lits.jpg) | Moonlight Sleeper (Wagons-Lits cars) | airlines470 | CC BY-SA 4.0 | [page](https://www.flickr.com/photos/airlines470/55432541946/) |
 | [wengernalp.jpg](trains/wengernalp.jpg) | A small mountain train from the end, about 1895: boxy black cab with two windows, a plain buffer beam low over the rails, red carriages with open upper sides (cropped, so not sharp) | Library of Congress | No known restrictions | [page](https://www.loc.gov/item/2001701273/) |
 
+## Films
+
+Films stay out of the repository. [films.json](films.json) says for each what it shows, who made it, its licence, its page, the times
+used and what we learned from it. `npm run film -- cow` fetches one and lays eight of its frames above ours, at the same moments.
+Add a film only if its licence is one of those above.
+
 ## Used, but linked only
 
 These were studied for the trains and rooms, but their owners keep the rights or
