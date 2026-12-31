@@ -4,7 +4,7 @@ import type { Standing } from '../core/registry.ts';
 // 'world' and it appears wherever it asks to be.
 export const ADMITTED: Readonly<Record<string, Standing>> = {
   track: 'world', bridge: 'world', platform: 'world', station: 'world', engine: 'world', coach: 'world',
-  clock: 'world', 'weather-house': 'world', 'nest-box': 'world', 'map-board': 'world',
+  clock: 'world', 'weather-house': 'world', 'nest-box': 'world', 'map-board': 'world', halt: 'world',
   farmhouse: 'world', barn: 'world', stalled: 'world', footbridge: 'world', lamp: 'world', bench: 'world', chapel: 'world',
   spruce: 'world', maple: 'world', flowers: 'world', cow: 'world', hare: 'world', duck: 'world', duckling: 'world', rabbit: 'world', burrow: 'world',
   fox: 'world', sheep: 'world', lamb: 'world',

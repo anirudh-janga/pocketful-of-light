@@ -141,7 +141,8 @@ A map is a value, a `MapPlan` (`src/map/types.ts`), handed to whoever needs it. 
 It is built in layers, each reading only the ones before: **mountains → water → railway → lanes → towns → plants → animals.**
 
 - `Land` works it out once, at the start, as a grid with a spot every 0.625 units. After that anybody can ask `land.at(x, z)`.
-- The lake, streams, lanes, station and views are placed by hand. Rules fill the space between, and every join (meadow to forest, rock to snow) has a rule.
+- The lake, streams, lanes, station, halts and views are placed by hand. A stop named in `halts` gets level track, a platform, a shelter
+  and a map board, and every train calls there. Rules fill the space between, and every join (meadow to forest, rock to snow) has a rule.
 - `npm test` measures the result: water runs downhill, the line is no steeper or tighter than a real one, and every home and view can be reached on foot from the station.
 
 ### The state

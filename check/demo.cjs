@@ -13,7 +13,7 @@ play(4311, '?still', READY, async (p, must) => {
   must('the first ride comes in to the station soon', await see(() => {
     const { world } = demo;
     const { x, turn } = world.senses().rail(0);
-    return Number.isFinite(x + turn) && world.state.time > 200 && world.state.time < 215;
+    return Number.isFinite(x + turn) && world.state.time > 250 && world.senses().rail(0).speed > 0 && !demo.you.offer()?.text.startsWith('Get off');
   }));
   must('you begin in the train, by a window', await see(() => {
     const { world, you, frame } = demo;

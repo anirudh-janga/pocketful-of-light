@@ -18,13 +18,14 @@ const at = (x: number, z: number): string => {
 };
 must('the lake is painted where the lake is', at(6, 1) === 'water' && at(-20, 5) === 'water');
 must('the glacier is in the north', at(-20, -172) === 'ice' && !inks.slice(inks.length / 2).includes('ice'));
-must('the line passes the station', at(land.railway.x[land.railway.station], land.railway.z[land.railway.station]) === 'line');
+must('the line passes the station', at(firnmere.station[0], firnmere.station[1]) === 'line');
 
 const state = fresh(0, 0, 0);
 const world = new World(land, things(), new Gate({ platform: 'world', 'map-board': 'world' }), state).build();
 const boards = world.beings.filter((b) => b.thing.id === 'map-board');
 const [it] = boards;
-must('there is one, on the platform', boards.length === 1 && land.gap(land.toRail, it.at[12], it.at[14]) < 2.6);
+must('there is one on the platform of every stop', boards.length === land.railway.stops.length
+  && boards.every((b, k) => b.placement.look === k && land.gap(land.toRail, b.at[12], b.at[14]) < 2.6));
 const asked: string[] = [];
 world.life.register('listener', { granted: ({ wish }) => void asked.push(wish) });
 const reach = new Reach(world);

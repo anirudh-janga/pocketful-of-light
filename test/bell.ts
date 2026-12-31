@@ -8,6 +8,7 @@ import { Reach } from '../src/player/reach.ts';
 import { REST, STRIKES, SWING, drawn, lean } from '../src/things/bell.ts';
 import { chapel } from '../src/things/chapel.ts';
 import type { Belfry } from '../src/things/chapel.ts';
+import { minuteAt } from '../src/things/tower-clock.ts';
 import { things } from '../src/things/index.ts';
 import { fresh } from '../src/world/state.ts';
 import { World, callerOf } from '../src/world/world.ts';
@@ -56,4 +57,14 @@ const behind = apply(it.at, [0, 0, -3.4]);
 must('not from behind the chapel', reach.offer({ from: [behind[0], from[1], behind[2]], way: unit(minus(rope, behind)) }) === null);
 
 const { hours, minutes } = it.pose!;
-must('its clock has two hands on each of four sides', hours.length === 4 && minutes.length === 4);
+must('it has one clock, with two hands', hours.length === 1 && minutes.length === 1);
+/** Which way a hand points on the dial, in twelfths of a turn: up is 0. */
+const points = (hour: number, which: 'hours' | 'minutes'): number => {
+  const [m] = chapel.pose!({ pulled: REST }, { ...world.senses(), hour })[which];
+  return ((Math.atan2(m[4], m[5]) / (Math.PI * 2)) * 12 + 12) % 12;
+};
+between('at a quarter past three the short hand is a little past III', points(3.25 + 0.5 / 60, 'hours'), 3.24, 3.27);
+between('and the long hand on it', points(3.25 + 0.5 / 60, 'minutes'), 2.999, 3.001);
+between('the long hand waits for the whole minute', points(3.25 + 0.98 / 60, 'minutes'), 2.999, 3.001);
+must('and never jolts by more than a minute and a half', Array.from({ length: 600 }, (_, k) => 9 + k / 3600)
+  .every((h) => Math.abs(minuteAt(h + 1 / 216000) - minuteAt(h)) <= 1.5));

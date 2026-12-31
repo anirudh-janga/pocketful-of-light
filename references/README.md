@@ -13,7 +13,7 @@ details, then draw your own.
 - Make it about 1100 pixels on the long side, and leave out the camera data, which can hold a location.
 - Say in the story which details to take from it.
 
-These pictures were made smaller, and cropped, marked or set side by side where it says so; nothing else was changed. Licences were read from each source on 27 and 28 December 2026. The catalogue reads the tables below, so keep their five columns.
+These pictures were made smaller, and cropped, marked or set side by side where it says so; nothing else was changed. Licences were read from each source from 27 to 31 December 2026. The catalogue reads the tables below, so keep their five columns.
 
 ## Track
 
@@ -77,6 +77,10 @@ These pictures were made smaller, and cropped, marked or set side by side where 
 | [cow-3.jpg](wildlife/cow-3.jpg) | Grazing, from the side: straight back, deep belly, dewlap, thin tail with a tuft, knees and hocks, split hooves | Jolesh | CC0 | [page](https://www.inaturalist.org/observations/46712998) |
 | [hare-1.jpg](wildlife/hare-1.jpg) | Mountain hare in its winter coat, sitting low: feet hidden under it, ears laid back, grey shading on the face, dark ear tips. *Lepus timidus* | Simon Tonge | CC0 | [page](https://www.inaturalist.org/observations/203933864) |
 | [hare-2.jpg](wildlife/hare-2.jpg) | Mountain hare in winter, among rocks: ears up, short for a hare | AJ Beavan | CC0 | [page](https://www.inaturalist.org/observations/339595034) |
+| [sheep-1.jpg](wildlife/sheep-1.jpg) | Valais Blacknose, from the front: a round black face of short curls, a mop of long ringlets down to the eyes, ribbed horns that turn out to the sides and lift at the tips, black ears under them, a bell. *Ovis aries* | keepps | CC BY-NC-SA 2.0 | [page](https://www.flickr.com/photos/isg-online/54029586706/) |
+| [sheep-2.jpg](wildlife/sheep-2.jpg) | Horned sheep grazing, from the side (another long-haired breed): the fleece hangs in strands to below the belly, thin black legs, head right down | brunopy | CC BY 4.0 | [page](https://www.inaturalist.org/observations/255112507) |
+| [sheep-3.jpg](wildlife/sheep-3.jpg) | White sheep at La Punt: long bare face, pink nose, ears held out level and pink inside, a bell on a collar | phiro | CC0 | [page](https://www.inaturalist.org/observations/86435914) |
+| [lamb-1.jpg](wildlife/lamb-1.jpg) | Young sheep at Beckenried: short tight wool, long legs, large ears out to the sides, all in one close bunch | codrin_bucur | CC BY 4.0 | [page](https://www.inaturalist.org/observations/100322998) |
 | [duck-1.jpg](wildlife/duck-1.jpg) | Drake: green head with a sheen, thin white collar, chestnut breast, pale grey sides, black curled tail feathers, how deep it sits in the water. *Anas platyrhynchos* | Ben | CC0 | [page](https://www.inaturalist.org/observations/409758570) |
 | [duck-2.jpg](wildlife/duck-2.jpg) | Duck: every feather brown with a pale edge, dark line through the eye, blue patch edged with white on the wing, orange legs and webbed feet | Sean B | CC0 | [page](https://www.inaturalist.org/observations/77299726) |
 
@@ -161,6 +165,10 @@ removed. Licences checked 29 December 2026. See also valley-7 to valley-9 above.
 | [chalet-1.jpg](buildings/chalet-1.jpg) | House in the Bernese Oberland, about 1895: very wide roof with a clipped gable, boarded arch under it, rows of small windows, a vine up the front, a trough before the door | Library of Congress | No known restrictions | [page](https://www.loc.gov/item/2001702419/) |
 | [chalet-2.jpg](buildings/chalet-2.jpg) | Chalet at Grindelwald, about 1895: low roof of boards held down by stones, dark timber on a pale stone foot | Library of Congress | No known restrictions | [page](https://www.loc.gov/item/2001701303/) |
 | [chalet-3.jpg](buildings/chalet-3.jpg) | Farmhouse near Davos in snow: a thick rounded layer on the roof, open log gable, sheds close by (cropped) | Library of Congress | No known restrictions | [page](https://www.loc.gov/item/2017651758/) |
+| [chapel-1.jpg](buildings/chapel-1.jpg) | Church at Saas-Fee, about 1895: a long white nave under a steep red-brown shingle roof, tall narrow windows with pointed heads set deep in the wall, a lower choir at the end, a dry stone terrace under it all | Library of Congress | No known restrictions | [page](https://www.loc.gov/pictures/item/2001703314/) |
+| [chapel-2.jpg](buildings/chapel-2.jpg) | Church at Frutigen, about 1895: a plain square tower with stains running down the plaster, a dark wooden gallery for the bells, and a shingled spire that flares out wide over it before it narrows to a needle | Library of Congress | No known restrictions | [page](https://www.loc.gov/pictures/item/2001701146/) |
+| [clock-1.jpg](buildings/clock-1.jpg) | Old tower clock: a stone ring with moss at its foot, iron numerals that reach from ring to ring, IIII and not IV, white glass between them, an hour hand with curls, a plain blade for the minutes | Gerald England | CC BY-SA 2.0 | [page](https://www.geograph.org.uk/photo/4295886) |
+| [clock-2.jpg](buildings/clock-2.jpg) | Church clock in pale blue and gold: thin gilded numerals, a dot for each minute, pierced gold hands, stains on the stone below it | Bob Harvey | CC BY-SA 2.0 | [page](https://www.geograph.org.uk/photo/6271335) |
 | [station-1.jpg](buildings/station-1.jpg) | Brünig station, about 1895: long low house with a turret, red roof, deep canopy over the platform, curving track | Library of Congress | No known restrictions | [page](https://www.loc.gov/item/2001701129/) |
 | [station-2.jpg](buildings/station-2.jpg) | Wengernalp station, about 1895: small engine and red carriages, oil lamp on the wall, a gravel platform with no edge, luggage, people waiting | Library of Congress | No known restrictions | [page](https://www.loc.gov/item/2001701273/) |
 

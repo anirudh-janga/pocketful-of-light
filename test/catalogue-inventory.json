@@ -1,6 +1,6 @@
 {
  "about": "Every entry of the catalogue, one row each. npm run inventory writes it again from the catalogue; stories, defects and changes are written by hand. study, drawing, check and the story of a defect are in agenda.",
- "revision": "5ae2920",
+ "revision": "31a8aa4",
  "since": "e29820d",
  "changes": [
   {"id":"odd-sundial","how":"added","pull":"#81","why":"A new oddity"},
@@ -36,7 +36,8 @@
   {"id":"odd-boxes","how":"added","pull":"#143","why":"A new oddity"},
   {"id":"nest-box","how":"added","pull":"#144","why":"Sound is hushed at a nest box on the station house"},
   {"id":"odd-thin","how":"added","pull":"#156","why":"A new oddity"},
-  {"id":"map-board","how":"added","pull":"#163","why":"The map stands on the platform, and opens from there"}
+  {"id":"map-board","how":"added","pull":"#163","why":"The map stands on the platform, and opens from there"},
+  {"id":"halt","how":"added","pull":"#164","why":"Two smaller stops on the line, each with a shelter"}
  ],
  "rows": [
   {"id":"train-express","name":"Lakeside Express","group":"Trains","kind":"sketch","stands":"sketch","looks":[],"acts":["","slow","stand"],"links":["old-train-express"],"study":"POL-457","drawing":"POL-463"},
@@ -77,12 +78,13 @@
   {"id":"room-sleeper","name":"Sleeping compartment","group":"Inside the trains","kind":"sketch","stands":"sketch","looks":[],"acts":["","tunnel"],"links":["old-room-sleeper"],"study":"POL-769","drawing":"POL-774"},
   {"id":"track","name":"Track","group":"Railway","kind":"thing","stands":"world","looks":[],"acts":[],"links":["old-track"],"study":"POL-290","drawing":"POL-303","defects":[{"story":"POL-318","what":"Round, scattered ballast"},{"story":"POL-319","what":"A sharp edge between grass and stones"},{"story":"POL-320","what":"Flat grey rail sides"},{"story":"POL-321","what":"No rail joints"}]},
   {"id":"bridge","name":"Stone railway bridge","group":"Railway","kind":"thing","stands":"world","looks":["Wide","Narrow","Wide, curving left","Narrow, curving left","Wide, curving right","Narrow, curving right"],"acts":[],"links":[],"study":"POL-291","drawing":"POL-304","defects":[{"story":"POL-322","what":"A bare deck"}]},
-  {"id":"platform","name":"Platform","group":"Railway","kind":"thing","stands":"world","looks":[],"acts":[],"links":[],"study":"POL-292","drawing":"POL-305","defects":[{"story":"POL-323","what":"Black boards under a lamp"}]},
+  {"id":"platform","name":"Platform","group":"Railway","kind":"thing","stands":"world","looks":["Stone","Timber"],"acts":[],"links":[],"study":"POL-292","drawing":"POL-305","defects":[{"story":"POL-323","what":"Black boards under a lamp"}]},
   {"id":"station","name":"Station house","group":"Railway","kind":"thing","stands":"world","looks":[],"acts":[],"links":[],"study":"POL-137","drawing":"POL-142"},
+  {"id":"halt","name":"Shelter at a halt","group":"Railway","kind":"thing","stands":"world","looks":["On the east shore","Below the glacier"],"acts":[],"links":[],"study":"POL-975","drawing":"POL-975"},
   {"id":"clock","name":"Platform clock","group":"Railway","kind":"thing","stands":"world","looks":[],"acts":["","turn"],"links":[],"study":"POL-929","drawing":"POL-929"},
   {"id":"weather-house","name":"Weather house","group":"Railway","kind":"thing","stands":"world","looks":[],"acts":["","turn"],"links":[],"study":"POL-929","drawing":"POL-929"},
   {"id":"nest-box","name":"Nest box","group":"Railway","kind":"thing","stands":"world","looks":[],"acts":["","hush"],"links":[],"study":"POL-929","drawing":"POL-929"},
-  {"id":"map-board","name":"Map at the station","group":"Railway","kind":"thing","stands":"world","looks":[],"acts":[],"links":[],"study":"POL-975","drawing":"POL-975"},
+  {"id":"map-board","name":"Map at the station","group":"Railway","kind":"thing","stands":"world","looks":["Firnmere","East Shore Halt","Glacier Halt"],"acts":[],"links":[],"study":"POL-975","drawing":"POL-975"},
   {"id":"track-bank","name":"Track on a gravel bank","group":"Railway","kind":"sketch","stands":"sketch","looks":[],"acts":[],"links":["old-track-bank"],"study":"POL-293","drawing":"POL-306"},
   {"id":"arch","name":"One arch of a bridge","group":"Railway","kind":"sketch","stands":"sketch","looks":["Edelbrook","Port Marigold","Snowbell","Windmere","Lavender End","Saltwhistle","Coppermill"],"acts":[],"links":["old-arch"],"study":"POL-294","drawing":"POL-307"},
   {"id":"tunnel-mouth","name":"Tunnel mouth","group":"Railway","kind":"sketch","stands":"sketch","looks":[],"acts":[],"links":["old-tunnel-mouth"],"study":"POL-295","drawing":"POL-308"},
