@@ -10,11 +10,13 @@ import { keepForNextTime } from './page/keep.ts';
 import { showGate } from './page/sheets.ts';
 import { Tag } from './page/tag.ts';
 import { Speaker } from './sound/speaker.ts';
+import { yearOf } from './sound/year.ts';
 import { things } from './things/index.ts';
 import { ADMITTED } from './world/admitted.ts';
 import { fresh, restore, save, SEASONS } from './world/state.ts';
 import type { Season } from './world/state.ts';
 import { opening } from './world/timetable.ts';
+import { warmth } from './world/weather.ts';
 import { World } from './world/world.ts';
 // Puts the parts together and runs the clock. Nothing is decided here.
 const $ = <T extends HTMLElement>(id: string): T => document.querySelector<T>(`#${id}`)!;
@@ -33,7 +35,7 @@ async function begin(): Promise<void> {
   const you = new Explorer(world);
   state.time = opening(land.railway.length);
   you.board(); // every visit begins by the window
-  const speaker = new Speaker(land.streams, firnmere.lake);
+  const speaker = new Speaker(land.streams, firnmere.lake, () => world.treetops());
   const pace = new Pace(view);
 
   let hush = 0;
@@ -84,7 +86,8 @@ async function begin(): Promise<void> {
     const { x, y: high, z } = cam.position;
     const way = cam.matrixWorld.elements;
     speaker.update({ x, z, high, ahead: [-way[8], -way[10]] }, {
-      hour: state.hour, stars: view.sky.now.star, time: state.time, winter: state.season === 3 ? 1 : 0, ice: view.year.ice,
+      hour: state.hour, stars: view.sky.now.star, time: state.time,
+      year: yearOf(state.season, warmth(state.season, state.day + state.hour / 24), view.year.ice),
       inside: state.you.aboard && you.way === 'eyes',
     }, dt);
   };

@@ -2326,7 +2326,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "New dawn and day birds, a check that listens to every recording, a desk that no longer crackles, and running water heard from the side it is on. Left: slow changes with season and weather, the thrush from a place of its own, the train, and ears.",
+            "summary": "New dawn and day birds, a check that listens to every recording, a desk that no longer crackles, and running water heard from the side it is on. The thrush sings from a tree near you, and birds and frogs follow the season and the warmth over a minute. Left: wind that follows the gusts in the grass (POL-905), the train, and ears.",
             "started_at": 1798690105683,
             "completed_at": null,
             "code": "POL-907",
@@ -2339,10 +2339,10 @@
                 "kind": "acceptance",
                 "position": 1,
                 "text": "A test finds no click or gap at the seam of any loop, and no sound that jumps in loudness.",
-                "status": "pending",
-                "evidence": "check/sound.cjs opens every recording in the browser. All six loops join without a click or gap and rise by at most 17 dB in 0.4 s; the old day rose by 32 dB and the old dawn by 31, and both fail. The thrush that sings by itself still rises from silence, and is next.",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "check/sound.cjs opens every recording in the browser. All six loops join without a click or gap and rise by at most 17 dB in 0.4 s; the old day rose by 32 dB and the old dawn by 31, and both fail. The thrush now comes in over a second from its own tree. From the nearest one, on a quiet day, it is up by 13.9 dB in 0.4 s; the limit is 20.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               },
               {
                 "id": 93954,
@@ -2362,7 +2362,7 @@
                 "position": 3,
                 "text": "Water, wind and birds change slowly with place, hour, season and weather. None starts or stops at once.",
                 "status": "pending",
-                "evidence": "Place: src/sound/water.ts adds up every bit of stream. test/sound.ts walks every lane in the real valley, and water never swells by more than 0.03 in 15 cm. Before, the stream was heard everywhere, as the kept distances stop at 8 units. Still open: the seasons change the birds within seconds, and weather does nothing yet.",
+                "evidence": "Place: src/sound/water.ts adds up every bit of stream. test/sound.ts walks every lane in the real valley, and water never swells by more than 0.03 in 15 cm. Before, the stream was heard everywhere, as the kept distances stop at 8 units. Season and warmth: src/sound/year.ts moves birds, frogs and ice over a minute, however fast the season is turned; no sound changes by more than 0.03 in a second (test/sound.ts). Frogs fall quiet below 5 degrees and by September. Still open: the wind you hear does not follow the gusts in the grass yet. That needs the one wind of POL-905.",
                 "checked_by": "",
                 "checked_at": null
               },
