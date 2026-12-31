@@ -181,7 +181,7 @@ export const duck: Thing<Swimming> = {
       for (const { x, z, seed } of homes(site)) for (const index of [0, 1]) site.put({ x, z, y: 0, seed, index, look: 1 - index });
     },
   },
-  use: { text: () => 'Pet the duck', act: patted, call: hailed, near: 1.7, middle: [0, 0.07, 0.01], round: 0.12 },
+  use: { text: () => 'Pet the duck', act: patted, call: hailed, near: 1.7, middle: [0, 0.07, 0.01], round: 0.12, over: 0.11 },
 };
 
 export const duckling: Thing<Swimming> = {
@@ -194,5 +194,5 @@ export const duckling: Thing<Swimming> = {
       for (const { x, z, seed, young } of homes(site)) for (let k = 0; k < young; k++) site.put({ x, z, y: 0, seed, index: k + 2 });
     },
   },
-  use: { text: () => 'Pet the duckling', act: patted, call: hailed, near: 1.7, middle: [0, 0.03, 0.005], round: 0.07 },
+  use: { text: () => 'Pet the duckling', act: patted, call: hailed, near: 1.7, middle: [0, 0.03, 0.005], round: 0.07, over: 0.06 },
 };
