@@ -273,7 +273,8 @@ materials of its own would lose our pencil lines, snow and wind.
 
 - Write `blender/ID.py` with the helpers in `blender/workshop.py`, then `npm run shapes -- ID`. It writes a file into `src/things/shapes/`,
   at most 60 KB. `-- ID --same` says whether the script still gives that file, byte for byte. The first run fetches Blender, about 430 MB.
-- The recipe draws it with `carve` (`src/core/carved.ts`), gives each named paint its colour and surface, and adds small detail
+- Name the file in the thing's `carving`, as an `import()`, never at the top of the file. Then nobody downloads it before one is about to be drawn.
+- The recipe is handed it, draws it with `carve` (`src/core/carved.ts`), gives each named paint its colour and surface, and adds small detail
   itself, on the `spots` the script has marked. `boulder` in `src/things/ground.ts` is the example.
 
 ### The catalogue

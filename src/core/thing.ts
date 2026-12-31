@@ -1,3 +1,4 @@
+import type { Carving } from './carved.ts';
 import type { Mat4, V3 } from '../lib/matrix.ts';
 import type { Point } from '../lib/numbers.ts';
 import type { Dice } from '../lib/dice.ts';
@@ -67,7 +68,9 @@ export interface Thing<State = unknown> {
   /** how many different ones there are of each look; the rest share their shapes */
   variants?: number;
   /** pure: the same look, seed and level always give the same shape */
-  recipe(look: number, seed: number, level: Level): Parts;
+  recipe(look: number, seed: number, level: Level, carving?: Carving): Parts;
+  /** fetches the shape made in Blender that the recipe is handed, if it has one: only when the first is about to be drawn */
+  carving?(): Promise<Carving>;
 
   acts?: readonly (readonly [id: string, name: string])[];
   start?(seed: number, at: Mat4, index: number): State;
@@ -95,3 +98,7 @@ export interface Thing<State = unknown> {
 /** A house's own dice from where it stands. */
 export const seedAt = (x: number, z: number): number => Math.abs(Math.round(x * 97 + z * 7919)) + 1;
 export type { Dice };
+
+/** The shape of a thing, with whatever its recipe needs fetched first. */
+export const shaped = async (thing: Thing, look: number, seed: number, level: Level): Promise<Parts> =>
+  thing.recipe(look, seed, level, await thing.carving?.());
