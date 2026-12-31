@@ -327,6 +327,7 @@ materials of its own would lose our pencil lines, snow and wind.
 | `npm run dev` | Serves the game while you work | |
 | `npm run watch -- fox` | After a build: follows one thing in the catalogue over flat, sloping and uneven ground and a shore, saves strips of pictures in `visual-review/watch-fox/`, and measures feet that slide, float or sink, and sudden moves. `-- fox sit 12` asks for another act and time. `--world` does it in the open world, `--prove` shows that each fault is found | 10 seconds |
 | `npm run film -- cow` | After a build: lays frames of a real film above ours, at the same part of a stride or of a second, in `visual-review/films/`, and says in what order the feet land in each. `-- stream` is the other one. The films and what they taught us are in `references/films.json`. Needs `ffmpeg` | 15 seconds, and a minute the first time |
+| `npm run shadows -- cow` | After a build: holds our shadow against the true one, which Blender finds, and says how far they agree. White in the picture is right, blue is missing, red is ours alone. No name: every entry, worst first. `-- --prove` shows that it sees a fault | 10 seconds, 4 minutes for all, and minutes the first time |
 | `npm run shapes -- boulder` | Makes a shape again from its script in Blender | 5 seconds, and minutes the first time |
 | `npm run sounds -- day` | Cuts a recording again from the original, by its recipe in `check/cut-sounds.cjs`. Needs ffmpeg | seconds |
 | `npm run inventory` | Writes the list of the catalogue again, and says what is still to be filled in | seconds |
