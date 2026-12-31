@@ -102,14 +102,15 @@ must('leaving one thing out moves no house', JSON.stringify(without.map((b) => b
 }
 
 // ---- time
-const trip = roundTrip(land.railway.length);
-let stood = 0;
+const trip = roundTrip(land.railway);
+const stood = new Map(land.railway.stops.map(({ name }) => [name, 0]));
 for (let t = 0; t < trip; t += 0.5) {
   const [a, b] = [trainAt(land.railway, t, 0), trainAt(land.railway, t + 0.5, 0)];
-  if (standing(land.railway, t)) stood += 0.5;
+  const stop = standing(land.railway, t);
+  if (stop) stood.set(stop.name, stood.get(stop.name)! + 0.5);
   must(`the train goes smoothly at ${t}`, Math.hypot(b.x - a.x, b.z - a.z) < 2);
 }
-between('seconds the train waits for you', stood, 15, 40);
+for (const [name, long] of stood) between(`seconds the train waits for you at ${name}`, long, 15, 40);
 for (let k = 0; k < 600; k++) w.step(0.1, [start[0], start[1]]);
 must('nobody is lost', w.beings.every((b) => b.at.every(Number.isFinite)));
 
@@ -214,7 +215,11 @@ let nearest = Infinity;
 }
 between('in five minutes no rabbit sits in a mound: units from the middle of one', nearest, 0.11, 0.2);
 must('you cannot walk on the lake', !reached(0, 0, 1));
-must('you can walk to the train', reached(trainAt(land.railway, 0, 8).x, trainAt(land.railway, 0, 8).z, 2.4));
+for (const { name, at } of land.railway.stops) {
+  const p = along(land.railway, at - 8);
+  must(`you can walk to the platform of ${name}`, reached(p.x + Math.cos(p.turn) * 1.4, p.z - Math.sin(p.turn) * 1.4, 0.4));
+  for (let back = 0; back < 13; back++) between(`the line is level at ${name}`, along(land.railway, at - back).climb, -0.012, 0.012);
+}
 
 // ---- a bridge follows the line it carries, all the way across
 for (const b of w.beings.filter((q) => q.thing.id === 'bridge')) {

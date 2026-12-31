@@ -77,7 +77,7 @@ export const clock: Thing<object> = {
   joins: {
     railway(site) { // by the end of the station house, two steps from where you get off the train
       const r = site.land.railway;
-      const p = along(r, (r.station / r.x.length) * r.length - 8.4);
+      const p = along(r, r.stops[0].at - 8.4);
       const [x, z] = [p.x + Math.cos(p.turn) * 2.08, p.z - Math.sin(p.turn) * 2.08];
       site.take(x, z, 0.25);
       site.put({ x, z, y: p.y - 0.06, turn: p.turn - Math.PI * 0.75, seed: 1 });

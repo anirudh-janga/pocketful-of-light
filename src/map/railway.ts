@@ -1,13 +1,17 @@
 import { curve } from '../lib/numbers.ts';
 import type { Point } from '../lib/numbers.ts';
 import type { Stream } from './streams.ts';
+import type { HaltPlan } from './types.ts';
 // The railway: a closed line whose height is worked out from the land it crosses, never
 // steeper than a real one, and high enough over every stream for a bridge.
 const STEP = 0.5;
 const STEEPEST = 0.025; // see test/standards.ts
 const CLEAR = 1.9; // rail above water at a bridge
+const LEVEL = [-15, 5] as const; // units behind and before the front of a train at a halt: the line is flat there
 
 export interface Crossing { at: number; from: number; to: number; stream: string; water: number }
+/** Where trains stop: `at` is how far along the line the front of the engine comes to rest. */
+export interface Stop { name: string; at: number }
 export interface Railway {
   length: number;
   /** one spot every half unit or so */
@@ -15,7 +19,8 @@ export interface Railway {
   y: number[];
   z: number[];
   crossings: Crossing[];
-  station: number;
+  /** the station first, and then the others as the train comes to them */
+  stops: Stop[];
 }
 
 const around = (i: number, n: number): number => ((i % n) + n) % n;
@@ -41,7 +46,7 @@ function gentle(list: number[], most: number): number[] {
 }
 
 export function layRailway(
-  course: readonly Point[], station: Point, streams: readonly Stream[], ground: (x: number, z: number) => number,
+  course: readonly Point[], [station, ...halts]: readonly HaltPlan[], streams: readonly Stream[], ground: (x: number, z: number) => number,
 ): Railway {
   const line = curve(course, STEP, true);
   const n = line.length;
@@ -50,11 +55,19 @@ export function layRailway(
   for (const c of crossings) {
     for (let i = c.from; i <= c.to; i++) land[around(i, n)] = Math.max(land[around(i, n)], c.water + CLEAR);
   }
-  // easing the corners off lowers a crest a little, so start slightly gentler and lift the whole
-  const y = evened(gentle(land, STEEPEST * STEP * 0.92), 14);
-  const near = line.reduce((best, [x, z], i) =>
-    (Math.hypot(x - station[0], z - station[1]) < Math.hypot(line[best][0] - station[0], line[best][1] - station[1]) ? i : best), 0);
-  return { length: n * STEP, x: line.map((p) => p[0]), y, z: line.map((p) => p[1]), crossings, station: near };
+  const nearest = ([a, b]: Point): number => line.reduce((best, [x, z], i) =>
+    (Math.hypot(x - a, z - b) < Math.hypot(line[best][0] - a, line[best][1] - b) ? i : best), 0);
+  const most = STEEPEST * STEP * 0.92; // easing the corners off lowers a crest a little, so start slightly gentler
+  let high = gentle(land, most);
+  for (const { at } of halts) {
+    const spots = Array.from({ length: (LEVEL[1] - LEVEL[0]) / STEP }, (_, k) => around(nearest(at) + LEVEL[0] / STEP + k, n));
+    const even = Math.max(...spots.map((i) => high[i]));
+    for (const i of spots) high[i] = even;
+    high = gentle(high, most);
+  }
+  const y = evened(high, 14);
+  const stops = [station, ...halts].map(({ name, at }) => ({ name, at: nearest(at) * STEP }));
+  return { length: n * STEP, x: line.map((p) => p[0]), y, z: line.map((p) => p[1]), crossings, stops };
 }
 
 function findCrossings(line: readonly Point[], streams: readonly Stream[]): Crossing[] {

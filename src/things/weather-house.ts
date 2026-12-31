@@ -139,7 +139,7 @@ export const weatherHouse: Thing<Turned | null> = {
   joins: {
     railway(site) { // at the other end of the station house from the clock
       const r = site.land.railway;
-      const p = along(r, (r.station / r.x.length) * r.length - 3.75);
+      const p = along(r, r.stops[0].at - 3.75);
       const [x, z] = [p.x + Math.cos(p.turn) * 2.08, p.z - Math.sin(p.turn) * 2.08];
       site.take(x, z, 0.25);
       site.put({ x, z, y: p.y - 0.06, turn: p.turn - Math.PI * 0.6, seed: 1 });

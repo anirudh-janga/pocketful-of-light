@@ -1,6 +1,6 @@
 import type { Thing } from '../core/thing.ts';
 import { Shaper } from '../core/shape.ts';
-import type { Paint } from '../core/shape.ts';
+import type { Paint, Shape } from '../core/shape.ts';
 import { stand } from '../lib/matrix.ts';
 import { along } from '../map/railway.ts';
 import { door, roof, window } from './joinery.ts';
@@ -44,7 +44,7 @@ export const station: Thing = {
   joins: {
     town(site) {
       const r = site.land.railway;
-      const p = along(r, (r.station / r.x.length) * r.length - 6);
+      const p = along(r, r.stops[0].at - 6);
       const [x, z] = [p.x + Math.cos(p.turn) * 3.05, p.z - Math.sin(p.turn) * 3.05];
       const y = site.land.level(x, z, 2.1, p.y - 0.15);
       site.take(x, z, 2.8);
@@ -76,9 +76,10 @@ function bench(s: Shaper, x: number, z: number, wood: Paint): void {
 }
 
 export const platform: Thing = {
-  id: 'platform', name: 'Platform', group: 'Railway', variants: 3, size: { long: 6, wide: 5 },
-  recipe(_look, seed, level) {
+  id: 'platform', name: 'Platform', group: 'Railway', looks: ['Stone', 'Timber'], variants: 3, size: { long: 6, wide: 5 },
+  recipe(look, seed, level) {
     const s = new Shaper(seed, level);
+    if (look) return { platform: timber(s, seed) };
     const stone: Paint = { color: '#b8ae9f', kind: 'stone' };
     s.box([0, -0.3, 0], [1.7, 0.6, 2.02], stone);
     s.level(2, () => s.box([-0.8, -0.02, 0], [0.16, 0.07, 2.02], { color: '#d3cabb', kind: 'rock' }));
@@ -97,15 +98,34 @@ export const platform: Thing = {
   joins: {
     railway(site) {
       const r = site.land.railway;
-      const from = (r.station / r.x.length) * r.length;
-      const spots = Array.from({ length: 9 }, (_, k) => along(r, from + 2 - BACK + k * 1.95));
-      spots.forEach((p, k) => {
+      const spots = r.stops.flatMap(({ at }, stop) => Array.from({ length: 9 }, (_, k) => ({ ...along(r, at + 2 - BACK + k * 1.95), k, stop })));
+      spots.forEach(({ k, stop, ...p }) => {
         const [x, z] = [p.x + Math.cos(p.turn) * 1.42, p.z - Math.sin(p.turn) * 1.42];
         site.take(x, z, 1.3);
-        site.put({ x, z, at: stand(x, p.y - 0.06, z, p.turn), seed: (k % 3) + 1 });
+        site.put({ x, z, at: stand(x, p.y - 0.06, z, p.turn), look: Math.min(stop, 1), seed: (k % 3) + 1 });
         const [dx, dz] = [Math.sin(p.turn), Math.cos(p.turn)];
         site.deck({ a: [x - dx, p.y - 0.06, z - dz], b: [x + dx, p.y - 0.06, z + dz], half: 0.85 }, true);
       });
     },
   },
 };
+
+/** The platform of a halt: planks across two beams, on short piles. */
+function timber(s: Shaper, seed: number): Shape {
+  const [plank, beam]: Paint[] = [{ color: '#a98a68', kind: 'boards' }, { color: '#6f543d', kind: 'boards' }];
+  s.box([0, -0.03, 0], [1.68, 0.05, 2.02], plank);
+  for (const x of [-0.72, 0.72]) s.box([x, -0.12, 0], [0.12, 0.14, 2.02], beam);
+  s.level(2, () => {
+    for (const x of [-0.72, 0.72]) for (const z of [-0.7, 0.3]) s.tube([x, -0.9, z], [x, -0.06, z], 0.07, 0.065, beam, 9);
+    s.box([-0.8, 0, 0], [0.09, 0.022, 2.02], { color: '#e9dfc8' }); // a pale edge, so that you see where it ends
+  });
+  s.level(3, () => { // no two planks are quite the same
+    const roll = s.dice('planks');
+    for (let k = 0; k < 14; k++) {
+      s.box([0.02 + roll.between(-0.01, 0.01), 0, -0.94 + k * 0.1446], [1.62, 0.014 + roll.between(0, 0.003), 0.142],
+        { ...plank, color: roll.pick(['#a98a68', '#b3956f', '#9e7f5f', '#ad8f70']) });
+    }
+  });
+  if (seed === 2) planter(s, [0.62, 0.007, 0], 0.7, ['#f2b632', '#f5f0e2', '#8a6fc0', '#ef7d92']);
+  return s.done();
+}

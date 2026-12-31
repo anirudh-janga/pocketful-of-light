@@ -33,7 +33,7 @@ async function begin(): Promise<void> {
   const canvas = $<HTMLCanvasElement>('view');
   const view = new View(canvas, world, store);
   const you = new Explorer(world);
-  state.time = opening(land.railway.length);
+  state.time = opening(land.railway);
   you.board(); // every visit begins by the window
   const speaker = new Speaker(land.streams, firnmere.lake, () => world.treetops(), () => world.callers(view.year));
   world.life.register('page-voices', { used: ({ being }) => speaker.used(callerOf(being)) });

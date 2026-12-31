@@ -70,6 +70,7 @@ export const firnmere: MapPlan = {
     [54, -58], [22, -68], [-14, -70], [-46, -66], [-74, -48], [-88, -16],
   ],
   station: [-82, 37],
+  halts: [{ name: 'East Shore Halt', at: [89.5, -15.5] }, { name: 'Glacier Halt', at: [-41, -67] }],
   landmark: [-52, 19],
   names: { lake: [13, 1], ice: [-33, -166] },
   lanes: [
@@ -79,6 +80,8 @@ export const firnmere: MapPlan = {
     { name: 'South Lane', homes: 4, course: [[-58, 24], [-54, 34], [-46, 43], [-34, 49], [-20, 51], [-8, 50]] },
     { name: 'East Shore', homes: 2, course: [[-2, 35], [12, 38], [26, 35], [40, 30], [52, 20], [58, 8], [60, -4], [58, -20], [44, -34], [26,
       -38], [8, -36], [-8, -40], [-26, -34], [-40, -28], [-47, -20]] },
+    { name: 'Halt Path', homes: 0, course: [[58, -6], [66, -10], [75, -8], [82, -11], [87, -10]] },
+    { name: 'Glacier Path', homes: 0, course: [[-28, -33], [-31, -42], [-28, -52], [-32, -60], [-35, -65]] },
   ],
   views: [
     { id: 'arrive', name: 'The station', at: [-70, 25], look: [-10, -30] },
