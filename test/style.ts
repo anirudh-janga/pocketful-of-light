@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { shaped } from '../src/core/thing.ts';
 import { things } from '../src/things/index.ts';
 import { daylight, sunAt, tableHour, TILT } from '../src/style/hours.ts';
 import { GAP } from '../src/style/sky.ts';
@@ -35,7 +36,7 @@ for (const f of files('src')) {
 for (const t of things().all()) {
   let [dark, harsh] = [1, 0];
   for (let look = 0; look < (t.looks?.length ?? 1); look++) {
-    for (const shape of Object.values(t.recipe(look, 1, 4))) {
+    for (const shape of Object.values(await shaped(t, look, 1, 4))) {
       for (const part of [shape.solid, shape.leaves]) {
         for (let i = 0; part && i < part.color.length; i += 3) {
           const c = [0, 1, 2].map((k) => part.color[i + k] ** (1 / 2.2));

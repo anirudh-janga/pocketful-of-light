@@ -61,7 +61,7 @@ Then see that the site was published.
 | | 30 December 2026, before | after the first round |
 |---|---|---|
 | Scripts of a first visit | 301 KB | 300 KB, of which 191 KB seldom change |
-| Sounds fetched at the first touch | 2.5 MB | about 1.6 MB, one at a time; the rest where they are heard |
+| Sounds fetched at the first touch | 2.5 MB | 1.5 MB, one at a time; the rest where they are heard |
 | Ready, on a cloud machine | 5.8 to 6.3 s | 3.9 to 4.3 s |
 | Ready, slowed four times | 18.8 s | 9.0 s |
 | Scripts fetched by a second visit | all, once ten minutes had passed | none |
