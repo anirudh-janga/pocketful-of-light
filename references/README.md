@@ -35,6 +35,16 @@ These pictures were made smaller, and cropped, marked or set side by side where 
 | [viaduct-deck.jpg](track/viaduct-deck.jpg) | Track on a viaduct with guard rails between the running rails | Nicholas_T | CC BY 2.0 | [page](https://www.flickr.com/photos/nicholas_t/6158266022/) |
 | [stone-viaduct.jpg](track/stone-viaduct.jpg) | A stone viaduct on the Wengernalp railway, about 1895: round arches between thick piers, pale cut stone, a low wall along the top | Library of Congress | No known restrictions | [page](https://www.loc.gov/item/2001701274/) |
 
+## Water
+
+How a lake mirrors, near and far. The light turns by twice the lean of a ripple, so what is mirrored is drawn out up and down, and hardly aside where the water is seen flat ([rippled reflection](https://physicslabs.colorado.edu/demos/optics/geometrical-optics/reflection-from-flat-surfaces/rippled-reflection/), [glitter on water](https://www.montana.edu/jshaw/documents/Glitter_patterns_OPN1999.pdf); read, not kept).
+
+| Picture | What to look at | By | Licence | Source |
+|---|---|---|---|---|
+| [lake-mirror.jpg](water/lake-mirror.jpg) | Jenny Lake: the far shore is mirrored in soft upright streaks, with a clean line at its foot; no specks, and darker than the land itself | US National Park Service, J. Bonney | Public domain | [page](https://www.nps.gov/grte/planyourvisit/jennylakeplan.htm) |
+| [lake-evening.jpg](water/lake-evening.jpg) | Lake Lucerne in the evening, about 1895 (cropped): the dark of the trees hangs down in fringes, the pink of the sky lies on the far water, and near you the water shows its own blue-green | Library of Congress | No known restrictions | [page](https://www.loc.gov/pictures/collection/pgz/item/2002696079/) |
+| [lake-from-above.jpg](water/lake-from-above.jpg) | Lake Lucerne from above Vitznau, about 1895 (cropped): far water is smooth, with broad pale and dark patches where a breeze lies on it | Library of Congress | No known restrictions | [page](https://www.loc.gov/pictures/collection/pgz/item/2001703111/) |
+
 ## Gardens
 
 How a farmhouse garden is laid out, from the Swiss Federal Office for Civil Protection, [Gardens III: farm gardens](https://www.babs.admin.ch/dam/de/sd-web/GTqMrX7aTsNY/gaerten3_merkblatt-de.pdf) (read, not kept): always fenced, often with pickets; a plain cross of paths in the foothills of the Alps, with four beds of vegetables, narrow enough to reach across; a round bed or a small rose tree in the middle; arches of lath; beds edged with box, and in the mountains with the stones found there.

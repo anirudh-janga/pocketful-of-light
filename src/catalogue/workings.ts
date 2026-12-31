@@ -137,6 +137,13 @@ export function workings(things: Registry): Entry[] {
     bridge: { looks: things.get('bridge').looks, from: [0.4, 0.8], make: (k) => shown('bridge', k) },
     hanging: { looks: ['Engine', 'Carriage'], from: [2.4, 0.3], make: (k) => shown(k ? 'coach' : 'engine') },
     water: { ground: false, sky: true, from: [0.3, 0.7], make: () => piece(0, 0, 130, 10) },
+    mirror: { // from the water at your feet to the far shore
+      ground: false, sky: true, acts: [['pass', 'Look from near to far'], ['', 'Look round by yourself']],
+      make: () => driven(piece(6, 0, 60, 4), (t) => {
+        const far = 3 + 11 * thereAndBack(t + 9, 18);
+        return { at: [22, 2, 22], to: [22 - far * 0.55, 0, 22 - far * 0.835] };
+      }),
+    },
   };
   return ODDITIES.map((o) => ({
     ...all[o.id], id: `odd-${o.id}`, name: o.name, group: 'Oddities, and what stops them',

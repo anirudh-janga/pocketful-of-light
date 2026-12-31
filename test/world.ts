@@ -92,6 +92,14 @@ must('leaving one thing out moves no house', JSON.stringify(without.map((b) => b
     const nearest = Math.min(...[toWater, toLane, toRail, toHome].map((list) => Math.min(...spots.map(([x, z]) => w.land.gap(list, x, z)))));
     must(`${id} keep out of water, lanes, rails and homes`, nearest > 0.5, nearest.toFixed(2));
   }
+  // what is lower than the grass stands on a stone, or where the grass is short: never on a mound of its own
+  for (const id of Object.keys(FLOWERS)) {
+    const { size: { high = 0 } } = things().get(id);
+    if (high > 0.5) continue; // metres. The short blades of a meadow are about 0.25
+    const low = flowers.filter((b) => b.thing.id === id);
+    const hidden = low.filter(({ at }) => w.land.cropped(at[12], at[14]) > 0.6 || Math.abs(at[13] - w.land.at(at[12], at[14])) > 0.001);
+    must(`${id} stand on the ground, in short grass`, low.length > 0 && !hidden.length, `${hidden.length} of ${low.length} do not`);
+  }
   must('no flower stands on a built floor', flowers.every((b) => w.land.toFloor(b.at[12], b.at[14]) > 0.5));
   between('blades beside you at the edge of a lane, for each there can be', thick(0, 1) / MOST, 0.99, 1.001);
   // as you walk a step, no blade that is wide enough to see grows much taller

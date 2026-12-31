@@ -1,6 +1,6 @@
 {
  "about": "Every entry of the catalogue, one row each. npm run inventory writes it again from the catalogue; stories, defects and changes are written by hand. study, drawing, check and the story of a defect are in agenda.",
- "revision": "c69be0a",
+ "revision": "2d330f9",
  "since": "e29820d",
  "changes": [
   {"id":"odd-sundial","how":"added","pull":"#81","why":"A new oddity"},
@@ -40,7 +40,8 @@
   {"id":"halt","how":"added","pull":"#164","why":"Two smaller stops on the line, each with a shelter"},
   {"id":"garden","how":"added","pull":"#169","why":"A garden for every home: the fence, the paths and the beds"},
   {"id":"garden-bed","how":"added","pull":"#169","why":"What grows in it"},
-  {"id":"garden-planted","how":"added","pull":"#169","why":"The two together, through the year"}
+  {"id":"garden-planted","how":"added","pull":"#169","why":"The two together, through the year"},
+  {"id":"odd-mirror","how":"added","pull":"#173","why":"A new oddity"}
  ],
  "rows": [
   {"id":"train-express","name":"Lakeside Express","group":"Trains","kind":"sketch","stands":"sketch","looks":[],"acts":["","slow","stand"],"links":["old-train-express"],"study":"POL-457","drawing":"POL-463"},
@@ -305,6 +306,7 @@
   {"id":"odd-ride","name":"The train ride jerks","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-316"},
   {"id":"odd-bridge","name":"A straight bridge under a curved line","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["Wide","Narrow","Wide, curving left","Narrow, curving left","Wide, curving right","Narrow, curving right"],"acts":[],"links":[],"check":"POL-317"},
   {"id":"odd-water","name":"Water in the wrong place","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":[],"links":[],"check":"POL-287"},
+  {"id":"odd-mirror","name":"The lake breaks into specks far off","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-984"},
   {"id":"odd-blades","name":"Black grass at your feet","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-812"},
   {"id":"odd-paving","name":"Grass through the platform","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":[],"links":[],"check":"POL-821"},
   {"id":"odd-bare","name":"Bare green between the blades","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-813"},

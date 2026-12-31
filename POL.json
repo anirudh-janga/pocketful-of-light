@@ -1588,7 +1588,7 @@
                 "position": 2,
                 "text": "They are let into the world where they would really grow, or in gardens.",
                 "status": "passed",
-                "evidence": "Foxgloves by the wood and on banks, lupins by streams and the railway, cornflowers by lanes and homes, cowslips in open meadow in spring, clover in the grass, gentian and edelweiss on stones high up, crocuses on humps in the pastures, forget-me-nots by the streams. npm test holds each kind to more than 100 bunches, growing together, clear of water, lanes, rails and homes.",
+                "evidence": "Foxgloves by the wood and on banks, lupins by streams and the railway, cornflowers by lanes and homes, cowslips in open meadow in spring, clover in the grass, gentian and edelweiss on stones high up, crocuses in the short grass of the cows' pastures, forget-me-nots by the streams. npm test holds each kind to more than 100 bunches, growing together, clear of water, lanes, rails and homes.",
                 "checked_by": "claude",
                 "checked_at": 1798691890995
               },
@@ -3243,16 +3243,83 @@
             }
           },
           {
-            "id": 98300,
+            "id": 982108,
             "wave_id": 1002,
             "position": 25,
+            "title": "Correct how the lake mirrors, near and far",
+            "goal": "The lake mirrors as a real one does: clear water at your feet, soft upright streaks far off, and no specks.",
+            "details": "Asked for by Anirudh on 2026-12-31: \"The reflections on water needs work, behavior with distance needs to be studied and corrected\". Found: far ripples are smaller than a dot of the screen, so each dot picked one by chance and the far shore broke into specks; ripples moved things aside as much far off as near; and the water at your feet mirrored about ten times too strongly. Held against three photographs in references/water.",
+            "status": "done",
+            "assignee": "Correct water reflections with distance",
+            "blocked_reason": "",
+            "summary": "A ripple turns the light by twice its lean, at any distance: near water wobbles, far water only streaks up and down. Ripples too small to draw blur the streak. The far shore keeps a clean foot. Breezes ruffle the lake in broad patches. Unused sums for boats and, by day, for the moon are left out.",
+            "started_at": 1798749309700,
+            "completed_at": 1798752909700,
+            "code": "POL-984",
+            "worked_by": [],
+            "tasks": [],
+            "checks": [
+              {
+                "id": 982109,
+                "story_id": 982108,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "Water at your feet mirrors less than a quarter as much as far water, and it grows with distance.",
+                "status": "passed",
+                "evidence": "npm run check -- water",
+                "checked_by": "claude",
+                "checked_at": 1798752909700
+              },
+              {
+                "id": 982110,
+                "story_id": 982108,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "30 units off, ripples move what is mirrored aside by less than 15% of what they move it up and down, and a small step makes no sparkle.",
+                "status": "passed",
+                "evidence": "npm run check -- water. The water before this fails both.",
+                "checked_by": "claude",
+                "checked_at": 1798752909700
+              },
+              {
+                "id": 982111,
+                "story_id": 982108,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "It looks right by day, at sunset, at night, on ice and at phone size.",
+                "status": "passed",
+                "evidence": "Seven views side by side, before and after.",
+                "checked_by": "claude",
+                "checked_at": 1798752909700
+              },
+              {
+                "id": 982112,
+                "story_id": 982108,
+                "kind": "acceptance",
+                "position": 4,
+                "text": "It looks calm and costs no more time on Anirudh's iPhone.",
+                "status": "pending",
+                "evidence": "Needs the phone. No shapes, calls or passes were added; the picture mirrored now has smaller copies of itself.",
+                "checked_by": "",
+                "checked_at": null
+              }
+            ],
+            "added": {
+              "date": "2026-12-31",
+              "by": "Anirudh"
+            }
+          },
+          {
+            "id": 98300,
+            "wave_id": 1002,
+            "position": 26,
             "title": "Shadows with smooth edges, that glide",
             "goal": "No ledges along the edge of a shadow, and none that jumps as you, the train or the sun moves.",
             "details": "Anirudh saw jagged, jerky shadows on an iPhone on 2026-12-31. Each edge was drawn sharp again after it was softened, so that the dots of the shadow picture showed as ledges. On phones the far shadows are drawn every second frame, and the shadow of a passing train jerked along behind it. The frames themselves came 22 a second then (POL-980).",
             "status": "done",
             "assignee": "Correct shadows and outlines on every asset",
             "blocked_reason": "",
-            "summary": "Each spot reads five by five dots with nine looks (twelve before) and keeps the soft edge. The fine picture reaches 6 units, not 8, so its dots are finer. While a train rolls near you, or you watch your own from outside, its shadow is drawn in every frame.",
+            "summary": "Each spot reads five by five dots with nine looks (twelve before) and keeps the soft edge. Shadows are thrown by the side towards the sun: thrown by the far side, light leaked in at the foot of a thing. The fine picture reaches 6 units, not 8, so its dots are finer. While a train rolls near you, or you watch your own from outside, its shadow is drawn in every frame.",
             "started_at": 1798750721907,
             "completed_at": 1798753121907,
             "code": "POL-985",
@@ -3266,7 +3333,7 @@
                 "position": 1,
                 "text": "The edge of a straight shadow strays from its line by less than 0.12 of a dot, close by and far off, and a check fails if it does not.",
                 "status": "passed",
-                "evidence": "0.05 and 0.04 of a dot; 0.27 before. check/catalogue.cjs with check/shadows/edges.cjs, which also measures softness, walking and the sun going round.",
+                "evidence": "0.05 and 0.04 of a dot; 0.27 before. No light leaks in at a thing's foot (84% before). check/catalogue.cjs with check/shadows/edges.cjs, which also measures softness, walking and the sun going round.",
                 "checked_by": "claude",
                 "checked_at": 1798753121907
               },
@@ -26399,7 +26466,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "Drawn in the catalogue from the Sunday Garden study, and growing in the valley. In drifts on low humps of turf, in open meadow near lanes and homes, in spring. In plain grass it could not be seen.",
+            "summary": "Drawn in the catalogue from the Sunday Garden study, and growing in the valley. In drifts in the cows' pastures, where the grass is short, in spring.",
             "started_at": 1798690017797,
             "completed_at": null,
             "code": "POL-950",
@@ -26512,7 +26579,7 @@
                 "position": 5,
                 "text": "It is let into the world and watched there: on a slope, in wind, by day and night, in every season it is out, and as the player walks up to it. Nothing floats, slides, sinks, passes through or changes suddenly.",
                 "status": "pending",
-                "evidence": "In drifts on low humps of turf, in open meadow near lanes and homes, in spring. In plain grass it could not be seen. Looked at in its place in still pictures. Still to do: walk up to it in the game, in wind.",
+                "evidence": "In drifts in the cows' pastures, where the grass is short, in spring. Until 31 December they stood on low mounds of plain green, which Anirudh rightly asked about; npm test now fails if a flower stands on one. Looked at in its place in still pictures, by day, at dusk and in autumn. Still to do: walk up to it in the game, in wind.",
                 "checked_by": "",
                 "checked_at": null
               },

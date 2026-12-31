@@ -154,6 +154,13 @@ export const ODDITIES: readonly Oddity[] = [
     check: 'test/map.ts',
   },
   {
+    id: 'mirror', name: 'The lake breaks into specks far off', mended: true,
+    seen: 'What the lake mirrors is torn into dark and pale specks at the far shore, and lies as thickly on the water at your feet.',
+    why: 'Far ripples are smaller than a dot of the screen, and each dot picked one of them by chance. They moved things aside as much as up and down.',
+    cure: 'Ripples too small to draw make soft upright streaks instead. You see into near water, and far water mirrors more.',
+    where: ['src/style/shaders/water.ts'], check: 'check/water.cjs',
+  },
+  {
     id: 'blades', name: 'Black grass at your feet', mended: true,
     seen: 'Look down, and some of the blades around your feet are black.',
     why: 'Blades turn to face you, but not those right below you. The backs of those were lit as if they faced into the ground.',
