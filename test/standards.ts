@@ -9,6 +9,7 @@ export const STANDARDS: Readonly<Record<string, Standard>> = {
   birch: { high: [8, 25], source: 'Silver birch, 15 to 25 m. https://en.wikipedia.org/wiki/Betula_pendula' },
   clock: { high: [2.6, 4], source: 'Dials on platforms are 50 to 80 cm across, https://www.mobatime.com/product/metroline; the height is our choice: over your head, and in reach of your eye' },
   'weather-house': { high: [1.8, 2.4], source: 'The real ones are about 20 cm high and hang indoors, https://en.wikipedia.org/wiki/Weather_house; ours stands out of doors with its stage a little under your eyes, which is our choice' },
+  'nest-box': { high: [0.25, 0.6], source: 'A box for tits is about 25 cm high; ours is twice that, so that the bird in it can be seen. https://en.wikipedia.org/wiki/Nest_box' },
   cow: { high: [1.2, 1.6], long: [2, 2.7], source: 'Alpine dairy cattle, about 1.4 m at the withers. https://en.wikipedia.org/wiki/Simmental_cattle' },
   fox: { high: [0.35, 0.5], long: [0.8, 1.45], source: 'Red fox: 35 to 50 cm at the shoulder. https://en.wikipedia.org/wiki/Red_fox' },
   hare: { long: [0.45, 0.65], source: 'Mountain hare, 45 to 65 cm. https://en.wikipedia.org/wiki/Mountain_hare' },

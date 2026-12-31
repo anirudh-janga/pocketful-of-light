@@ -25,7 +25,7 @@ On an iPad, *Share → Add to Home Screen* runs it full-screen.
 | **See the train from outside** | Click the view, scroll back, or press V. The same brings you in again | Tap the view, or pinch |
 | **Change the hour** | Turn on the clock on the station platform, or press T | Tap the clock |
 | **Change the season** | Bring in the next one at the weather house, on the platform too, or press Y | Tap the weather house |
-| **Sound** | M | The button at the top |
+| **Hush the valley** | Click the nest box on the front of the station house, or press M. The same lets it sing again | Tap the nest box |
 
 Time goes by as it does in real life, so an hour in the valley takes an hour. The clock on the station platform takes you on to another part of the day whenever you like. The valley keeps the hour you left it at. In winter the grass lies under snow, the cattle are indoors, white hares are out, and the lake freezes if the days are cold enough.
 

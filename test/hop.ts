@@ -1,3 +1,4 @@
+import { CALM } from '../src/core/thing.ts';
 import { about, footfall, hop, hopper, petted, sitting, stride } from '../src/abilities/hop.ts';
 import { apply, stand } from '../src/lib/matrix.ts';
 import type { V3 } from '../src/lib/matrix.ts';
@@ -5,10 +6,7 @@ import { between, must } from './say.ts';
 // Rabbits on a slope: their feet stay where they were put, and they mind the time and you.
 const DT = 1 / 60;
 const ground = (x: number, z: number): number => x * 0.2 + Math.sin(z) * 0.1;
-const senses = {
-  hour: 9, season: 1, act: '', others: [], ground, dry: () => true, free: () => true, lake: () => 99, visitor: null as readonly [number, number] | null,
-  rail: () => ({ x: 0, y: 0, z: 0, turn: 0, climb: 0, gone: 0, speed: 0 }),
-};
+const senses = { ...CALM, hour: 9, ground, visitor: null as readonly [number, number] | null };
 let [slid, off, far, fastest, hops, bold] = [0, 0, 0, 0, 0, 0];
 const moods = new Set<string>();
 for (const seed of [1, 5, 9]) {

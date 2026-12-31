@@ -20,6 +20,8 @@ export interface Senses {
   hour: number;
   /** 0 spring, 1 summer, 2 autumn, 3 winter */
   season: number;
+  /** is the valley heard, or is it hushed? */
+  sound: boolean;
   /** where you are, if you are near enough to matter */
   visitor: Point | null;
   ground(x: number, z: number): number;
@@ -37,9 +39,14 @@ export interface Senses {
   act: string;
 }
 export interface RailSpot { x: number; y: number; z: number; turn: number; climb: number; gone: number; speed: number }
+/** A summer morning on flat, dry ground with nobody about: what is noticed where there is no world. */
+export const CALM: Senses = {
+  time: 0, hour: 11, season: 1, sound: true, visitor: null, act: '', ground: () => 0, dry: () => true, free: () => true,
+  lake: () => 99, others: [], rail: () => ({ x: 0, y: 0, z: 0, turn: 0, climb: 0, gone: 0, speed: 0 }),
+};
 
 /** What a thing can ask of the world when it is used. */
-export type Wish = 'hour' | 'season';
+export type Wish = 'hour' | 'season' | 'sound';
 
 /** Something you can do to a thing when you are close to it, by a tap or with E. */
 export interface Use<State = unknown> {
