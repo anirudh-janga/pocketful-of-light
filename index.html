@@ -21,6 +21,7 @@
 <nav id="left">
   <button id="gate" hidden>What is here</button>
 </nav>
+<button id="open" title="Map (M)">Map</button>
 <button id="act" hidden></button>
 <div id="middle">
   <p id="say" role="status"></p>
@@ -28,6 +29,10 @@
 <dialog id="sheet" aria-labelledby="sheetName">
   <header><h1 id="sheetName"></h1><button id="shut">Close</button></header>
   <div id="sheetPage"></div>
+</dialog>
+<dialog id="map" aria-label="Map">
+  <canvas role="img" aria-label="The valley from above, with you on it"></canvas>
+  <button>Close</button>
 </dialog>
 <script type="module" src="./src/main.ts"></script>
 </body>
