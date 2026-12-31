@@ -26,10 +26,14 @@ canvas:focus-visible { outline: none; }
 #left { left: var(--l); }
 #right { right: var(--r); justify-content: flex-end; font-variant-numeric: tabular-nums; }
 #middle { position: fixed; left: 50%; bottom: calc(var(--b) + 96px); transform: translateX(-50%); display: grid; justify-items: center; gap: 10px; pointer-events: none; width: max-content; max-width: 92vw; }
-#act { background: #8c2f2b; color: #fff8ea; font-weight: 700; min-height: 50px; padding: 0 22px; pointer-events: auto; }
+#act {
+  position: fixed; left: 0; top: 0; font-weight: 700; background: #fbf4e4f2; border-radius: 14px; will-change: transform;
+  animation: appear .3s ease-out;
+}
+#act::after { content: ""; position: absolute; left: 50%; bottom: -5px; width: 12px; height: 12px; margin-left: -6px; background: inherit; rotate: 45deg; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+@keyframes appear { from { opacity: 0; } }
 #say { margin: 0; padding: 8px 16px; border-radius: 10px; background: #fbf4e4; text-align: center; transition: opacity .5s; }
 #say:empty { display: none; }
-#low { position: fixed; right: var(--r); bottom: var(--b); display: flex; align-items: center; gap: 12px; }
 dialog { border: 0; border-radius: 14px; padding: 0; background: #f4ead4; color: inherit; width: min(1100px, 94vw); height: min(820px, 90vh); }
 dialog::backdrop { background: #1b2a3a80; }
 dialog[open] { display: flex; flex-direction: column; }
@@ -63,4 +67,4 @@ dialog h2 { font-size: 17px; margin: 18px 0 6px; }
 #walk { left: calc(var(--l) + 14px); --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1l4 5H8zM12 23l-4-5h8zM1 12l5-4v8zM23 12l-5 4V8z'/%3E%3C/svg%3E"); }
 #gaze { right: calc(var(--r) + 14px); --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7zm0 11a4 4 0 110-8 4 4 0 010 8z'/%3E%3C/svg%3E"); }
 .touch #gaze, .touch.afoot #walk { display: block; }
-.touch #middle, .touch #low { bottom: calc(var(--b) + 140px); }
+.touch #middle { bottom: calc(var(--b) + 140px); }

@@ -96,7 +96,7 @@ These are the owner's decisions. Keep them fixed when choosing among proposals.
 
 - **An open world.** The player decides where to go and what to look at. Never fence off, order or unlock places, unless the ground itself is in the way. The aim is one island you can walk right across; add nothing that makes that harder.
 - **First person.** Ride any train or boat, get down at any station, walk anywhere dry, come close to anything. Exploring is the game. There is no player camera, photo album or journal. The views of trains and boats from outside stay; in a tunnel, the view goes indoors. You never see your own body: grass and flowers move as you pass instead.
-- **No timers, scores or failing.** Offer, do not instruct: when something can be done, a button appears saying what. No tutorials, markers or lists of chores.
+- **No timers, scores or failing.** Offer, do not instruct: when something can be done, a small label appears beside it saying what. No tutorials, markers or lists of chores.
 - **Never any people**, not even far away. Life is shown by animals, washing, smoke and lit windows. Animals are cute before all else: rounded, with large heads and kind eyes, and their real markings.
 - **The look is a hand-drawn 1970s Alpine animation:** clear colour, fine pencil outlines, detail you can lean in to. Not brush strokes, not photographs. Only the island map is 8-bit. Never name or copy a studio, film or character.
 - **Grass and cozy homes matter most.** Small things matter, because you see them from close by.
@@ -191,6 +191,13 @@ Know these limits, and do not build further on them:
 - The shape store keeps all it has made. It needs a total.
 - `src/player/explorer.ts` knows today's one train by name. A new train should be one new file.
 
+### Loading
+
+- The scripts are small; the wait is the work done on arrival. `npm run check -- load` says how much of each, and fails if the scripts grow past their limit.
+- The first view waits only for what it shows. Anything large, such as a recording or a shape made elsewhere, is fetched when it is about
+  to be needed, one at a time, by an address that is relative. Files in `assets/` are named after their contents.
+- `public/sw.js` keeps the game on the device. It asks for the page afresh each time, so a new version shows at the next visit.
+
 ### Choices already made
 
 - **Three.js, with our own small engine on top.** No Unity, Godot, Babylon.js or physics engine. WebGPU perhaps later.
@@ -232,7 +239,7 @@ src/style/      the art style by itself: light, sky, pencil, surfaces, grass, wa
 src/draw/       draws our world in that style: crowd, land, water, and how much this machine can draw
 src/player/     hands, the sticks for fingers, walking, what your eyes see
 src/sound/      what you hear
-src/page/       the sheets that open over the world
+src/page/       the sheets that open over the world, and keeping the game on the device for the next visit
 src/catalogue/  every thing, one at a time, and the oddities
 src/main.ts     puts them together
 blender/        scripts that make soft shapes in Blender, for src/things/shapes/. The game, the tests and the build do not need it
@@ -266,7 +273,8 @@ materials of its own would lose our pencil lines, snow and wind.
 
 - Write `blender/ID.py` with the helpers in `blender/workshop.py`, then `npm run shapes -- ID`. It writes a file into `src/things/shapes/`,
   at most 60 KB. `-- ID --same` says whether the script still gives that file, byte for byte. The first run fetches Blender, about 430 MB.
-- The recipe draws it with `carve` (`src/core/carved.ts`), gives each named paint its colour and surface, and adds small detail
+- Name the file in the thing's `carving`, as an `import()`, never at the top of the file. Then nobody downloads it before one is about to be drawn.
+- The recipe is handed it, draws it with `carve` (`src/core/carved.ts`), gives each named paint its colour and surface, and adds small detail
   itself, on the `spots` the script has marked. `boulder` in `src/things/ground.ts` is the example.
 
 ### The catalogue
@@ -312,7 +320,7 @@ materials of its own would lose our pencil lines, snow and wind.
 |---|---|---|
 | `npm test` | Lint, types, the map, every shape, the world walked on foot, and the rules of the project | 20 seconds |
 | `npm run build` | Builds the site into `dist/` | seconds |
-| `npm run check` | Plays the built game in a browser, opens the whole catalogue, and compares the art style with its kept pictures. Add `-- demo`, `-- catalogue` or `-- style` for one part | about 90 seconds |
+| `npm run check` | Plays the built game in a browser, opens the whole catalogue, and compares the art style with its kept pictures. Measures what a first visit loads, and starts the game again with no connection. Add `-- demo`, `-- load`, `-- catalogue` or `-- style` for one part | about 90 seconds |
 | `npm run dev` | Serves the game while you work | |
 | `npm run watch -- fox` | After a build: follows one thing in the catalogue over flat, sloping and uneven ground and a shore, saves strips of pictures in `visual-review/watch-fox/`, and measures feet that slide, float or sink, and sudden moves. `-- fox sit 12` asks for another act and time. `--world` does it in the open world, `--prove` shows that each fault is found | 10 seconds |
 | `npm run shapes -- boulder` | Makes a shape again from its script in Blender | 5 seconds, and minutes the first time |
@@ -349,7 +357,8 @@ code finds the story that absorbed it.
 ## Screens, input and speed
 
 - Design at 1440 x 900 and 1920 x 1080, then see that it still works at tablet and phone size.
-- Every action has a key and a button. Never depend on hovering, or on a touch gesture, alone. On a Mac you
+- Controls belong to things in the world, with a label beside the thing (`src/page/tag.ts`) and a key. Only the map has a button of its
+  own on the screen; the hour, the season and sound still have theirs until each has its thing. Never depend on hovering, or on a touch gesture, alone. On a Mac you
   click and drag to look; on a touch screen there is one stick to walk and one to look, and dragging looks too. A press that
   neither moves nor lasts is a tap, and never also a look.
 - Buttons are at least 44 px for touch, and stay clear of rounded corners.

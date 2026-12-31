@@ -1,3 +1,4 @@
+import type { Carving } from '../src/core/carved.ts';
 import { LEVELS } from '../src/core/shape.ts';
 import type { Level, Shape } from '../src/core/shape.ts';
 import { METRES } from '../src/core/thing.ts';
@@ -30,8 +31,8 @@ export function holds(fine: Shape, rough: Shape, level: Level): boolean {
   });
 }
 
-function measure(thing: Thing, look: number): readonly [number, number, number] {
-  const parts = thing.recipe(look, 7, 2);
+function measure(thing: Thing, look: number, carving?: Carving): readonly [number, number, number] {
+  const parts = thing.recipe(look, 7, 2, carving);
   const senses = {
     time: 0, hour: 11, visitor: null, act: '', ground: () => 0, dry: () => true,
     lake: () => -9, others: [], rail: () => ({ x: 0, y: 0, z: 0, turn: 0, climb: 0, gone: 0, speed: 0 }),
@@ -54,10 +55,11 @@ function measure(thing: Thing, look: number): readonly [number, number, number] 
 }
 
 for (const thing of things().all()) {
+  const carving = await thing.carving?.();
   for (let look = 0; look < (thing.looks?.length ?? 1); look++) {
     const who = `${thing.id}/${look}`;
-    const all = LEVELS.map((l) => thing.recipe(look, 7, l));
-    const again = thing.recipe(look, 7, 4);
+    const all = LEVELS.map((l) => thing.recipe(look, 7, l, carving));
+    const again = thing.recipe(look, 7, 4, carving);
     for (const [name, shape] of Object.entries(all[3])) {
       must(`${who} ${name} is the same every time`, holds(again[name], shape, 4));
       for (const l of [1, 2, 3] as const) {
@@ -71,7 +73,7 @@ for (const thing of things().all()) {
       const corners = Object.values(all[3]).reduce((n, s) => n + (s.solid?.upTo[l - 1] ?? 0) + (s.leaves?.upTo[l - 1] ?? 0), 0);
       must(`${who} is light enough at level ${l}`, corners <= HEAVY[l - 1], `${corners} corners`);
     }
-    const [across, tall, deep] = measure(thing, look);
+    const [across, tall, deep] = measure(thing, look, carving);
     const { long, wide, high } = thing.size;
     // animals are told to the shoulder, and hold their heads above it
     if (high) between(`${who}: metres high`, tall / high, 0.75, thing.step ? 1.9 : 1.45);

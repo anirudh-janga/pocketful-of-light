@@ -6,6 +6,7 @@ import { light } from '../style/index.ts';
 import { COACH, ENGINE, SEAT } from '../things/train.ts';
 import { standing } from '../world/timetable.ts';
 import type { World } from '../world/world.ts';
+import { boarding } from './boarding.ts';
 import { Reach } from './reach.ts';
 import type { Offer, Sight } from './reach.ts';
 import { EYE, PACE, Paths } from './walk.ts';
@@ -16,7 +17,9 @@ export type Way = 'eyes' | 'beside' | 'above';
 export const WAYS: readonly Way[] = ['eyes', 'beside', 'above'];
 
 const FIELD = 52; // degrees from top to bottom, before any zoom
-const REACH = 3.4; // how near a carriage has to be to step in
+const SHOWN = 8; // seconds that another view of the train is offered, after the last change
+const PULL = 1.35; // zooming on by this much, where there is no more zoom, goes to the next view
+const PAUSE = 0.7; // seconds between two such steps, so that one long scroll is one step
 
 export class Explorer {
   readonly camera = new THREE.PerspectiveCamera(FIELD, 1.6, 0.05, 1600);
@@ -24,6 +27,8 @@ export class Explorer {
   readonly reach: Reach;
   way: Way = 'eyes';
   zoom = 1;
+  private pull = 1;
+  private since = 0; // seconds since you sat down or looked from somewhere else
   private readonly world: World;
   private y: number;
   private seen: number; // your eyes follow your feet a little behind, so that steps are not felt
@@ -36,6 +41,7 @@ export class Explorer {
     this.world = world;
     this.paths = new Paths(world.site).learn(world);
     this.reach = new Reach(world);
+    this.reach.add(boarding(world, () => this.board()));
     const { you } = world.state;
     this.y = this.paths.floor(you.x, you.z, 1e3) ?? world.land.at(you.x, you.z);
     this.seen = this.y;
@@ -50,24 +56,37 @@ export class Explorer {
       you.pitch = clamp(you.pitch - dy * by, -1.35, 1.35);
     } else this.round = { turn: this.round.turn - dx, high: clamp(this.round.high + dy, 0.02, 1.2) };
   }
+  /** Comes closer or goes back. On the train it goes on past the window: out to see the train, and in again. */
   zoomBy(times: number): void {
-    this.zoom = clamp(this.zoom * times, 1, 7);
+    const { aboard } = this.world.state.you;
+    const k = WAYS.indexOf(this.way);
+    const most = aboard && k > 0 ? 2.5 : 7;
+    const wanted = this.zoom * times;
+    this.zoom = clamp(wanted, 1, most);
+    if (!aboard || this.zoom === wanted || this.since < PAUSE) {
+      this.pull = 1;
+      return;
+    }
+    this.pull *= times;
+    const next = WAYS[k + (this.pull < 1 ? 1 : -1)];
+    if (next && (this.pull < 1 / PULL || this.pull > PULL)) this.see(next);
   }
 
   /** What there is to do here, if anything. */
   offer(): Offer | null {
     const { state, land } = this.world;
-    const stands = standing(land.railway, state.time);
-    if (state.you.aboard) return stands ? { text: 'Get off here', act: () => this.leave(), at: this.coachMiddle() } : null;
-    if (this.way !== 'eyes') return null;
-    const near = this.reach.offer(this.sight());
-    if (near || !stands || this.coachGap() > REACH) return near;
-    return { text: 'Get on the train', act: () => this.board(), at: this.coachMiddle() };
+    if (!state.you.aboard) return this.reach.offer(this.sight());
+    const at = (x: number, y: number, z: number): V3 => apply(this.middle().elements, [x, y, z]);
+    if (standing(land.railway, state.time)) return { text: 'Get off here', act: () => this.leave(), at: at(0, 0.8, 1.6) };
+    if (this.since > SHOWN) return null;
+    return this.way === 'eyes'
+      ? { text: 'Look from outside', act: () => this.see('beside'), at: at(0.41, 0.77, SEAT.z) }
+      : { text: 'Back to your seat', act: () => this.see('eyes'), at: at(0, 1.3, 0) };
   }
-  /** A tap or a click on the picture, from -1 to 1 across and up. */
+  /** A tap or a click on the picture, from -1 to 1 across and up. On the train it leans out, or sits down again. */
   tap(x: number, y: number): void {
-    if (this.world.state.you.aboard || this.way !== 'eyes') return;
-    this.reach.tap(this.sight(x, y));
+    if (this.world.state.you.aboard) this.see(this.way === 'eyes' ? 'beside' : 'eyes');
+    else this.reach.tap(this.sight(x, y));
   }
   /** Where you look from, and which way: straight on, or through a spot on the picture. */
   private sight(x = 0, y = 0): Sight {
@@ -75,17 +94,18 @@ export class Explorer {
     const way = new THREE.Vector3(x, y, 0.5).unproject(this.camera).sub(position).normalize();
     return { from: [position.x, position.y, position.z], way: [way.x, way.y, way.z] };
   }
-  private coachMiddle(): V3 {
-    return apply(this.middle().elements, [0, 0.8, 0]);
+  /** Where a point in the world is on the picture. */
+  onPicture(at: V3): { x: number; y: number; ahead: boolean } {
+    const p = new THREE.Vector3(...at).applyMatrix4(this.camera.matrixWorldInverse);
+    const ahead = p.z < -this.camera.near;
+    if (!ahead) return { x: p.x > 0 ? 1 : 0, y: 0.5, ahead };
+    p.applyMatrix4(this.camera.projectionMatrix);
+    return { x: (p.x + 1) / 2, y: (1 - p.y) / 2, ahead };
   }
 
   private middle(): THREE.Matrix4 {
     const coach = this.world.beings.filter((b) => b.thing.id === 'coach')[1] ?? this.world.beings.find((b) => b.thing.id === 'coach');
     return new THREE.Matrix4().fromArray(coach?.at ?? new THREE.Matrix4().elements);
-  }
-  private coachGap(): number {
-    const { you } = this.world.state;
-    return Math.min(...this.world.beings.filter((b) => b.thing.id === 'coach').map((b) => Math.hypot(b.at[12] - you.x, b.at[14] - you.z)), Infinity);
   }
   /** Takes your seat by the window. A visit begins there, and so does every ride. */
   board(): void {
@@ -93,7 +113,7 @@ export class Explorer {
     you.aboard = true;
     you.turn = -Math.PI / 2; // out of the window, over the lake
     you.pitch = -0.05;
-    this.zoom = 1;
+    this.see('eyes');
   }
   private leave(): void {
     const { state, land } = this.world;
@@ -105,8 +125,13 @@ export class Explorer {
     this.seen = this.y;
   }
   nextWay(): void {
-    if (this.world.state.you.aboard || this.way !== 'eyes') this.way = WAYS[(WAYS.indexOf(this.way) + 1) % WAYS.length];
+    if (this.world.state.you.aboard) this.see(WAYS[(WAYS.indexOf(this.way) + 1) % WAYS.length]);
+  }
+  private see(way: Way): void {
+    this.way = way;
     this.zoom = 1;
+    this.pull = 1;
+    this.since = 0;
   }
 
   private forward(): THREE.Vector3 {
@@ -115,6 +140,7 @@ export class Explorer {
 
   /** Moves you on, and leaves footprints for the grass to part round. */
   step(dt: number, w: Wishes): void {
+    this.since += dt;
     const { you } = this.world.state;
     const wanted = you.aboard ? 0 : Math.min(1, Math.hypot(w.ahead, w.aside)) * PACE * (w.hurry ? 2.4 : 1);
     this.speed += (wanted - this.speed) * (1 - Math.exp(-dt * 8));
