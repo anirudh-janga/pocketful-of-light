@@ -255,6 +255,25 @@ play(4311, '?still', READY, async (p, must) => {
     return !demo.world.state.you.aboard && demo.you.way === 'eyes';
   }));
 
+  must('beside the clock, the clock is offered and not the train', await see(() => {
+    const { world, you, live } = demo;
+    const [c, y] = [world.beings.find((b) => b.thing.id === 'clock').at, world.state.you];
+    Object.assign(y, { x: c[12] + c[8] * 1.1, z: c[14] + c[10] * 1.1, turn: Math.atan2(c[8], c[10]), pitch: 0 });
+    you.y = you.seen = c[13];
+    live(0.01);
+    you.aim(1.6);
+    return you.offer()?.text === 'Turn the clock on';
+  }));
+  await p.keyboard.press('e');
+  must('it takes the day on to the next hour, a little at a time', await see(() => {
+    const { state } = demo.world;
+    const from = state.hour;
+    demo.live(0.1);
+    const soon = state.hour - from;
+    for (let k = 0; k < 40; k++) demo.live(0.1);
+    return from < 12 && soon < 0.1 && Math.abs(state.hour - 13) < 0.05;
+  }), await see(() => `${demo.world.state.hour}`));
+
   must('a thing can be let in', await see(() => {
     demo.world.admit('chapel');
     demo.frame(0.1);
