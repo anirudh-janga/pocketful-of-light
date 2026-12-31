@@ -12,6 +12,8 @@ export interface Deck { a: readonly [number, number, number]; b: readonly [numbe
 export interface Plot { x: number; z: number; turn: number; lane: string }
 
 const SQUARE = 8;
+/** How long grass is left, of 1: by a scythe, and by teeth. */
+const [MOWN, GRAZED] = [0.32, 0.24];
 
 export class Site {
   readonly land: Land;
@@ -52,9 +54,19 @@ export class Site {
     if (low) this.land.floors.push({ ax: d.a[0], az: d.a[2], bx: d.b[0], bz: d.b[2], half: d.half });
   }
 
-  /** Grass that is kept short, by whoever lives there and eats it. */
-  graze(x: number, z: number, r: number): void {
-    this.land.lawns.push({ x, z, r });
+  /** Grass that is kept short by whoever lives there and eats it: shortest in the middle, longer little by little. */
+  graze(x: number, z: number, r: number, long: number = GRAZED): void {
+    this.land.shorten(x, z, r, long, r * 0.45);
+  }
+
+  /** A lawn, cut by hand, with an edge where the meadow begins. */
+  mow(x: number, z: number, r: number): void {
+    this.land.shorten(x, z, r, MOWN, 1);
+  }
+
+  /** On a lawn, where wild flowers would have been cut with the grass. */
+  mown(x: number, z: number): boolean {
+    return this.land.cropped(x, z) < MOWN + 0.12;
   }
 
   /** Keeps others from being put here. */

@@ -12061,6 +12061,73 @@
                 "checked_at": null
               }
             ]
+          },
+          {
+            "id": 97840,
+            "wave_id": 1005,
+            "position": 21,
+            "title": "Mown lawns, grazed pastures and long meadows",
+            "goal": "You can tell from the grass who lives there.",
+            "details": "Asked for by Anirudh: varied length of grass, mown in towns and villages, regular in the meadows. Catalogue: #land-lawn. Real lawns are cut to a few centimetres and grazed swards kept near 7 to 12 cm (https://ahdb.org.uk/news/beef-lamb-focus-managing-your-autumn-grazing, https://defrafarming.blog.gov.uk/manage-grazing-on-improved-grassland). Ours are all taller than life, in the same order, so that single blades still show.",
+            "status": "in_progress",
+            "assignee": "",
+            "blocked_reason": "",
+            "summary": "A mown lawn round every farmhouse and the station, pastures kept half length by the herds, and meadows that stand higher here and lower there. Lawns end in a line that wanders. No wild flowers on lawns.",
+            "started_at": null,
+            "completed_at": null,
+            "code": "POL-952",
+            "worked_by": [],
+            "tasks": [],
+            "checks": [
+              {
+                "id": 97841,
+                "story_id": 97840,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "Every farmhouse and the station have a lawn, every herd a grazed pasture, and most of the land is meadow of uneven height.",
+                "status": "passed",
+                "evidence": "test/world.ts measures each.",
+                "checked_by": "claude",
+                "checked_at": null
+              },
+              {
+                "id": 97842,
+                "story_id": 97840,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "A lawn does not look bare or painted, at your feet or from a few steps away.",
+                "status": "passed",
+                "evidence": "Looked at in the game from eye height, before and after: the ground under short grass is marked with fine blades, and the blades are finer and lie over.",
+                "checked_by": "claude",
+                "checked_at": null
+              },
+              {
+                "id": 97843,
+                "story_id": 97840,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "It costs no more to draw.",
+                "status": "passed",
+                "evidence": "The same number of blades in the six places compared. A little more is worked out for each dot of ground under short grass nearby.",
+                "checked_by": "claude",
+                "checked_at": null
+              },
+              {
+                "id": 97844,
+                "story_id": 97840,
+                "kind": "acceptance",
+                "position": 4,
+                "text": "Frame time on a real iPhone, iPad and Mac.",
+                "status": "pending",
+                "evidence": "Needs a real device (POL-785).",
+                "checked_by": "",
+                "checked_at": null
+              }
+            ],
+            "added": {
+              "date": "2026-12-31",
+              "by": "Anirudh"
+            }
           }
         ],
         "agent_checks": [
