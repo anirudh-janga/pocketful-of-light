@@ -30,7 +30,7 @@ export const BLADE = `
   len*=1.-smoothstep(.1,.8,uSnow); // snow buries it, and what is buried does not wave
   float t=position.y, leaves=0.;
   vec3 P;
-  if(rank>want||len<.06){
+  if(rank>want||len<.05){
   P=vec3(0.,-999.,0.);
   vG=vec4(0.);
   vTint=vec3(0.);
@@ -47,11 +47,12 @@ export const BLADE = `
   float come=smoothstep(0.,.8,(want-rank)/want), tall=mix(${NEW},1.,come); // as in grown()
   float h=.6*(.19+.17*gn(xz*.34)*.95+.1*c2)*mix(.62,1.25,aQ.x*.6+v*.4)*mix(.9,1.,smoothstep(.4,2.4,R))*len*
     mix(1.,.85,far)*tall;
-  if(low) h=(.062+.022*mid+.022*v)*mix(.55,1.,smoothstep(.05,.7,len))*tall;
+  if(low) h=(.062+.022*mid+.022*v)*mix(.42,1.,smoothstep(.05,.7,len))*tall;
   // neighbours lie the same way and sway as one, so that they pass beside each other and not through
   float turn=gn(xz*.9+vec2(7.,0.))-.5, lie=turn*7.+(aQ.y-.5)*.7, ph=xz.x*5.+xz.y*3.7,
     lean=(.6+.17*sin(turn*14.))*(1.+(aQ.z-.5)*.35);
   vec2 dir=vec2(cos(lie),sin(lie));
+  float brief=smoothstep(.06,.24,len)*(1.-smoothstep(.25,.6,len)); // a lawn: finer blades that lie over more, so that they still hide the ground
   if(rim>.05){ // the last ones before a lane hang out over it
     vec2 off=vec2(edges(xz+vec2(.12,0.)).x,edges(xz+vec2(0.,.12)).x)-ed.x;
     dir=normalize(dir*.75-off/max(length(off),.01)*rim*1.5);
@@ -62,15 +63,16 @@ export const BLADE = `
   float wave=1.4*(.14*sin(uTime*2.1+lag)+.08*sin(uTime*3.7+lag*1.7+1.))*(.45+G);
   vec2 bd=dir*lean+WIND*(G*.8+.08+wave)+vec2(-WIND.y,WIND.x)*wave*.45;
   bd*=h/.2; // one curve for all: a short blade is the lower part of a long one
+  bd+=dir*(.5+.7*v)*brief;
   // narrow at the root, so that no cut end shows
   float w=mix(.008,.0475,far)*come*(.75+.5*aQ.x)*uWide*(low?(1.-pow(t,5.))*mix(.88,1.,far):(1.-pow(t,3.))*(.8+.3*t))*
-    mix(.4,1.,smoothstep(0.,.4,t));
+    mix(.4,1.,smoothstep(0.,.4,t))*mix(1.,.62,brief);
   if(R<12.){
   vec3 ft=parted(xz);
   bd=bd*(1.-.7*ft.z)+ft.xy*(low?.1:.3);
   h*=1.-.22*ft.z;
   bd+=dir*.75*(1.-smoothstep(.2,1.1,R)); // right below you they would be seen end on, and hide nothing
-  w*=1.+.5*(1.-smoothstep(.2,.9,R));
+  w*=1.+.5*(1.-smoothstep(.2,.9,R))*(1.-brief);
   }
   float bb=dot(bd,bd);
   vec2 to=(xz-cameraPosition.xz)/max(R,.01);
@@ -84,7 +86,7 @@ export const BLADE = `
   vTint=own.rgb*mix(.72,1.2,v)*mix(.88,1.08,cl)*vec3(1.+(v-.5)*.12,1.,1.)*mix(vec3(1.),vec3(1.5,1.,.62),
     uAutumn*.8*(.6+.6*v))*(1.+vec3(1.9,1.05,.35)*uLamp*pow(smoothstep(3.4,0.,hm),2.));
   }
-  if(len>=.06&&leaves>0.){ // fallen leaves, caught in the grass under the trees they came from
+  if(len>=.05&&leaves>0.){ // fallen leaves, caught in the grass under the trees they came from
   vec2 lc=floor(xz/.055);
   float pick=hs(lc+3.);
   if(hs(lc)<leaves*.5) vTint=mix(vTint,mix(vec3(.72,.4,.07),vec3(.6,.17,.05),step(.6,pick))*(.75+.6*pick),smoothstep(.3,.62,t));

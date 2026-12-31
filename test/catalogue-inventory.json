@@ -27,6 +27,7 @@
   {"id":"animal-rabbit","how":"renamed","to":"rabbit","pull":"#138","why":"The sketch was drawn again"},
   {"id":"burrow","how":"added","pull":"#139","why":"Where the rabbits live"},
   {"id":"weather-house","how":"added","pull":"#141","why":"The season is changed at a weather house on the platform"},
+  {"id":"land-lawn","how":"added","pull":"#142","why":"Grass is mown, grazed or left to grow"},
   {"id":"nest-box","how":"added","pull":"#143","why":"Sound is hushed at a nest box on the station house"}
  ],
  "rows": [
@@ -238,6 +239,7 @@
   {"id":"meadow","name":"Meadow with wild flowers","group":"Grass","kind":"sketch","stands":"sketch","looks":["Edelbrook","Port Marigold","Windmere","Lavender End","Saltwhistle","Coppermill"],"acts":["","walk"],"links":["old-meadow"],"study":"POL-2","drawing":"POL-10"},
   {"id":"boulder","name":"Boulder","group":"Land","kind":"thing","stands":"drawing","looks":[],"acts":[],"links":[],"study":"POL-267","drawing":"POL-277"},
   {"id":"land-meadow","name":"Grass","group":"Land","kind":"land","stands":null,"looks":[],"acts":["","parts"],"links":[],"inPlace":"src/catalogue/lands.ts","study":"POL-3","drawing":"POL-11","defects":[{"story":"POL-789","what":"The tone at the root of a blade depends on how far away you are (POL-3)"},{"story":"POL-789","what":"Footprints fade by steps, not by time (POL-3)"}]},
+  {"id":"land-lawn","name":"Lawn, pasture and meadow","group":"Land","kind":"land","stands":null,"looks":[],"acts":[],"links":[],"inPlace":"src/catalogue/lands.ts","study":"POL-952","drawing":"POL-952"},
   {"id":"land-lane","name":"Lane through a meadow","group":"Land","kind":"land","stands":null,"looks":[],"acts":[],"links":[],"inPlace":"src/catalogue/lands.ts","study":"POL-4","drawing":"POL-12"},
   {"id":"land-shore","name":"Lake shore","group":"Land","kind":"land","stands":null,"looks":[],"acts":[],"links":[],"inPlace":"src/catalogue/lands.ts","study":"POL-268","drawing":"POL-278"},
   {"id":"land-stream","name":"Mountain stream","group":"Land","kind":"land","stands":null,"looks":[],"acts":[],"links":[],"inPlace":"src/catalogue/lands.ts","study":"POL-269","drawing":"POL-279"},

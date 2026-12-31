@@ -1,4 +1,4 @@
-import { clamp, curve, mix, smooth } from '../lib/numbers.ts';
+import { clamp, curve, mix, noise, smooth } from '../lib/numbers.ts';
 import type { Point } from '../lib/numbers.ts';
 import type { MapPlan } from './types.ts';
 import { bank, runStream } from './streams.ts';
@@ -11,6 +11,7 @@ import type { Railway } from './railway.ts';
 
 export const CELL = 0.625;
 const FAR = 8; // distances are kept up to this many units
+const WANDER = 0.5; // how far the edge of short grass strays, in units
 /** A built floor on the ground, from a to b and so far to each side: nothing grows through it. */
 export interface Floor { ax: number; az: number; bx: number; bz: number; half: number }
 /** How far a spot is from a line between two others. */
@@ -40,8 +41,8 @@ export class Land {
   readonly lanes: Lane[];
   readonly fords: Ford[] = [];
   readonly floors: Floor[] = [];
-  /** lawns that animals keep short */
-  readonly lawns: { readonly x: number; readonly z: number; readonly r: number }[] = [];
+  /** how long the grass is left by whoever mows or grazes there, 0 to 1 */
+  readonly kept: Float32Array;
 
   constructor(map: MapPlan) {
     this.map = map;
@@ -53,6 +54,7 @@ export class Land {
     [this.toWater, this.toRail, this.toLane, this.toHome] = [gaps(), gaps(), gaps(), gaps()];
     this.shade = new Float32Array(n);
     this.litter = new Float32Array(n);
+    this.kept = new Float32Array(n).fill(1);
     this.each((k, x, z) => {
       this.height[k] = map.terrain(x, z);
       this.toWater[k] = clamp(map.lake(x, z), -FAR, FAR);
@@ -186,9 +188,19 @@ export class Land {
     return this.floors.reduce((m, f) => Math.min(m, Math.max(0, offLine(x, z, f.ax, f.az, f.bx, f.bz) - f.half)), FAR);
   }
 
-  /** How long the grass is left by whoever grazes there, 0 to 1. */
+  /** Keeps the grass short round a spot: `long` in the middle, and as it was from `r` on. It changes over the last
+   *  `edge` units, along a line that wanders as one cut by hand does. */
+  shorten(x: number, z: number, r: number, long: number, edge: number): void {
+    this.near(x, z, r + WANDER, (k, gap) => {
+      const [px, pz] = [this.start + (k % this.count) * CELL, this.start + Math.floor(k / this.count) * CELL];
+      const d = gap + (noise(px * 0.4 + 9, pz * 0.4) - 0.5) * 2 * WANDER;
+      this.kept[k] = Math.min(this.kept[k], mix(long, 1, smooth(r - edge, r, d)));
+    });
+  }
+
+  /** How long the grass is left there, 0 to 1. */
   cropped(x: number, z: number): number {
-    return this.lawns.reduce((m, l) => Math.min(m, mix(0.24, 1, smooth(l.r * 0.55, l.r, Math.hypot(x - l.x, z - l.z)))), 1);
+    return this.gap(this.kept, x, z);
   }
 
   slope(x: number, z: number): number {
