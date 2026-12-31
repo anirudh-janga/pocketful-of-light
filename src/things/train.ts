@@ -56,7 +56,7 @@ export const engine: Thing<Rolling> = {
       for (const m of [-1, 1]) {
         const x = m * 0.225;
         rods.box([x, 0, (DRIVERS[0] + DRIVERS[2]) / 2], [0.016, 0.034, DRIVERS[0] - DRIVERS[2] + 0.05], STEEL);
-        for (const z of DRIVERS) rods.tube([x - 0.02, 0, z], [x + 0.02, 0, z], 0.028, 0.028, BRASS, 10);
+        for (const z of DRIVERS) rods.tube([x - m * 0.043, 0, z], [x + m * 0.02, 0, z], 0.028, 0.028, BRASS, 10); // from inside the wheel
       }
     });
     return {
@@ -94,7 +94,7 @@ function engineBody(seed: number, level: 1 | 2 | 3 | 4): Shape {
         s.tube([m * 0.26, 0.28, z + Math.sign(z) * 0.09], [m * 0.26, 0.28, z + Math.sign(z) * 0.105], 0.05, 0.05, BLACK, 14);
         lantern(s, m * 0.27, 0.41, z);
       }
-      lantern(s, 0, z > 0 ? 0.86 : 1.2, z > 0 ? 1.08 : -1.24);
+      lantern(s, 0, z > 0 ? 0.86 : 0.81, z > 0 ? 1.08 : -1.26);
     });
   }
   s.level(2, () => {
@@ -104,14 +104,18 @@ function engineBody(seed: number, level: 1 | 2 | 3 | 4): Shape {
     s.tube([0, 0.76, 0.1], [0, 0.84, 0.1], 0.08, 0.08, BRASS, 14); // steam dome
     s.ball([0, 0.84, 0.1], [0.08, 0.07, 0.08], BRASS, 14, 8);
     s.tube([0, 0.58, 1.12], [0, 0.58, 1.14], 0.2, 0.18, BLACK, 20);
-    s.ball([0, 0.92, -0.2], [0.045, 0.055, 0.045], BRASS, 12, 8); // bell
+    s.ball([0, 0.89, -0.2], [0.045, 0.055, 0.045], BRASS, 12, 8); // the bell, hung between two posts
+    s.tube([-0.065, 0.94, -0.2], [0.065, 0.94, -0.2], 0.009, 0.009, BLACK, 6);
+    for (const x of [-0.06, 0.06]) s.tube([x, 0.76, -0.2], [x, 0.945, -0.2], 0.01, 0.008, BLACK, 6);
     for (const z of [0.36, 0.72, -0.1]) s.tube([0, 0.58, z], [0, 0.58, z + 0.02], 0.215, 0.215, BRASS, 20);
     for (const m of [-1, 1]) {
       for (const y of [0.33, 0.67]) s.box([m * 0.362, y, 0.12], [0.006, 0.01, 1.1], lining);
       for (const z of [-0.43, 0.67]) s.box([m * 0.362, 0.5, z], [0.006, 0.34, 0.01], lining);
       s.box([m * 0.28, 0.2, 0.98], [0.15, 0.17, 0.3], BLACK); // cylinders
       s.tube([m * 0.21, 0.71, -0.3], [m * 0.21, 0.71, 1.0], 0.008, 0.008, BRASS, 6); // handrail
-      s.box([m * 0.33, 0.15, -0.9], [0.1, 0.012, 0.16], BLACK); // steps
+      for (const z of [0.95, 0.55, 0.15, -0.25]) s.tube([m * 0.195, 0.69, z], [m * 0.215, 0.71, z], 0.006, 0.006, BRASS, 5);
+      s.box([m * 0.33, 0.15, -0.9], [0.1, 0.012, 0.16], BLACK); // a step, on two straps
+      for (const z of [-0.835, -0.965]) s.box([m * 0.33, 0.203, z], [0.014, 0.118, 0.012], BLACK);
     }
   });
   s.level(3, () => {
@@ -119,12 +123,11 @@ function engineBody(seed: number, level: 1 | 2 | 3 | 4): Shape {
       const a = (k / 10) * TAU;
       s.ball([Math.sin(a) * 0.185, 0.58 + Math.cos(a) * 0.185, 1.14], [0.009, 0.009, 0.006], STEEL, 6, 4);
     }
-    s.tube([0, 0.58, 1.14], [0, 0.58, 1.17], 0.022, 0.022, STEEL, 10);
+    s.tube([0, 0.58, 1.14], [0, 0.58, 1.178], 0.022, 0.022, STEEL, 10);
     s.box([0, 0.58, 1.18], [0.1, 0.012, 0.01], STEEL);
     s.box([-0.09, 0.58, 1.15], [0.2, 0.02, 0.012], BLACK);
     for (const m of [-1, 1]) {
       s.box([m * 0.365, 0.5, 0.12], [0.008, 0.075, 0.3], BRASS);
-      for (const z of [0.95, 0.55, 0.15, -0.25]) s.tube([m * 0.195, 0.69, z], [m * 0.215, 0.71, z], 0.006, 0.006, BRASS, 5);
       s.tube([m * 0.17, 0.77, 0.45], [m * 0.17, 0.7, 0.45], 0.05, 0.05, BRASS, 10); // tank fillers
     }
     for (const z of [1.235, -1.335]) s.box([0, 0.24, z + Math.sign(z) * 0.03], [0.05, 0.08, 0.06], STEEL);
@@ -159,18 +162,22 @@ function cab(s: Shaper, lining: Paint): void {
     s.box([m * 0.36, 1.05, -0.71], [0.025, 0.12, 0.58], GREEN);
     s.level(2, () => s.box([m * 0.365, 0.7, -0.71], [0.04, 0.02, 0.44], lining));
     s.level(3, () => {
-      for (const z of [-0.47, -0.95]) s.tube([m * 0.385, 0.34, z], [m * 0.385, 0.98, z], 0.007, 0.007, BRASS, 6);
+      for (const z of [-0.47, -0.95]) {
+        s.tube([m * 0.385, 0.34, z], [m * 0.385, 1.02, z], 0.007, 0.007, BRASS, 6);
+        for (const y of [0.36, 1.0]) s.tube([m * 0.36, y, z], [m * 0.385, y, z], 0.007, 0.007, BRASS, 6); // what holds the rail
+      }
     });
   }
   s.box([0, 0.31, -0.71], [0.7, 0.03, 0.56], wood);
   const arc = Array.from({ length: 9 }, (_, k): [number, number] => [0.43 - (k / 8) * 0.86, 1.1 + Math.sin((k / 8) * Math.PI) * 0.09]);
   s.slab([...arc, [-0.43, 1.08], [0.43, 1.08]], -1.12, -0.32, BLACK);
   s.level(3, () => { // the footplate: fire door, levers and gauges
-    s.box([0, 0.55, -0.45], [0.3, 0.36, 0.03], BLACK);
-    s.box([0, 0.5, -0.475], [0.12, 0.1, 0.015], { color: '#e08a3c', kind: 'lamp' });
-    for (const x of [-0.1, 0, 0.1]) s.tube([x, 0.8, -0.44], [x, 0.8, -0.46], 0.035, 0.035, { color: '#f3ecdc' }, 12);
-    s.tube([-0.08, 0.68, -0.48], [0.14, 0.72, -0.48], 0.008, 0.008, RED, 6);
+    s.box([0, 0.55, -0.445], [0.3, 0.36, 0.03], BLACK);
+    s.box([0, 0.5, -0.465], [0.12, 0.1, 0.015], { color: '#e08a3c', kind: 'lamp' });
+    for (const x of [-0.1, 0, 0.1]) s.tube([x, 0.8, -0.43], [x, 0.8, -0.455], 0.035, 0.035, { color: '#f3ecdc' }, 12);
+    s.tube([-0.08, 0.68, -0.465], [0.14, 0.72, -0.465], 0.008, 0.008, RED, 6);
     s.box([0.24, 0.45, -0.85], [0.16, 0.03, 0.16], wood);
+    s.box([0.24, 0.38, -0.85], [0.03, 0.13, 0.03], wood);
   });
 }
 
@@ -178,6 +185,7 @@ function lantern(s: Shaper, x: number, y: number, z: number): void {
   const out = Math.sign(z);
   s.tube([x, y, z - out * 0.02], [x, y, z + out * 0.045], 0.045, 0.045, BLACK, 12);
   s.tube([x, y, z + out * 0.045], [x, y, z + out * 0.052], 0.036, 0.036, { color: '#f6e6b8', kind: 'lamp' }, 12);
+  s.tube([x, y - 0.075, z], [x, y - 0.035, z], 0.022, 0.014, BLACK, 8); // the foot it stands on
   s.level(3, () => s.tube([x, y + 0.045, z], [x, y + 0.07, z], 0.018, 0.012, BLACK, 8));
 }
 
@@ -230,8 +238,8 @@ function coachBody(paint: (typeof PAINTS)[number], seed: number, level: 1 | 2 | 
       for (let k = 0; k < BAYS; k++) {
         const z = -half + (k + 0.5) * bay;
         const cloth: Paint = { color: k % 2 ? '#c9b48a' : '#d1bd94' };
-        for (const n of [-1, 1]) { // curtains, tied back
-          for (let j = 0; j < 3; j++) s.box([m * (side - 0.025), 0.85, z + n * (bay / 2 - 0.05 - j * 0.018)], [0.012 + (j % 2) * 0.006, 0.22, 0.016], cloth);
+        for (const n of [-1, 1]) { // curtains, hung from the wall over the window and tied back
+          for (let j = 0; j < 3; j++) s.box([m * (side - 0.02), 0.857, z + n * (bay / 2 - 0.05 - j * 0.018)], [0.012 + (j % 2) * 0.006, 0.234, 0.016], cloth);
         }
         s.box([m * (side + 0.017), 0.45, z], [0.006, 0.2, bay - 0.1], tinted(low, 0.07));
       }
@@ -244,7 +252,10 @@ function coachBody(paint: (typeof PAINTS)[number], seed: number, level: 1 | 2 | 
   s.box([0, 1.045, 0], [0.78, 0.012, half * 2], { color: '#efe6d2', kind: 'boards' });
   s.level(2, () => {
     for (const z of [-1.1, 0, 1.1]) s.box([0, 1.18, z], [0.14, 0.05, 0.2], { color: '#7f8381', kind: 'metal' });
-    for (const n of [-1, 1]) s.box([0, 0.16, n * 1.12], [0.32, 0.09, 0.62], BLACK); // bogies
+    for (const n of [-1, 1]) {
+      s.box([0, 0.16, n * 1.12], [0.32, 0.09, 0.62], BLACK); // a bogie, and the pin it turns on
+      s.tube([0, 0.2, n * 1.12], [0, 0.25, n * 1.12], 0.07, 0.07, BLACK, 10);
+    }
   });
   s.level(2, () => inside(s, half, bay, wood));
   return s.done();
@@ -262,7 +273,8 @@ function coachEnd(s: Shaper, n: number, half: number, side: number, top: number,
     for (const m of [-1, 1]) {
       for (const at of [1.95, 1.6]) s.tube([m * 0.38, 0.3, n * at], [m * 0.38, top, n * at], 0.011, 0.011, BLACK, 6);
       s.box([m * 0.26, 0.6, n * 1.95], [0.25, 0.018, 0.018], BLACK);
-      s.box([m * 0.4, 0.15, n * 1.78], [0.1, 0.012, 0.2], BLACK);
+      s.box([m * 0.4, 0.15, n * 1.78], [0.1, 0.012, 0.2], BLACK); // a step, on two straps
+      for (const at of [1.7, 1.86]) s.box([m * 0.385, 0.21, n * at], [0.014, 0.13, 0.012], BLACK);
     }
     for (const x of [-0.26, 0.26]) s.tube([x, 0.27, n * 1.97], [x, 0.27, n * 2.05], 0.035, 0.035, BLACK, 12);
   });
@@ -282,7 +294,7 @@ function inside(s: Shaper, half: number, bay: number, wood: Paint): void {
       for (const [n, at] of [[1, z + 0.12], [-1, z + bay * 2 * 0.94 - 0.12]] as const) {
         s.box([m * 0.25, 0.47, at], [0.28, 0.02, 0.17], wood);
         s.box([m * 0.25, 0.63, at - n * 0.095], [0.28, 0.32, 0.018], wood);
-        s.box([m * 0.25, 0.4, at], [0.24, 0.13, 0.03], tinted(wood, -0.2));
+        s.box([m * 0.25, 0.395, at], [0.24, 0.14, 0.03], tinted(wood, -0.2));
         s.level(3, () => {
           for (let j = 0; j < 5; j++) s.box([m * 0.25, 0.51 + j * 0.055, at - n * 0.082], [0.27, 0.035, 0.01], tinted(wood, 0.12));
           for (let j = 0; j < 4; j++) s.box([m * 0.25, 0.483, at - 0.063 + j * 0.042], [0.27, 0.008, 0.032], tinted(wood, 0.12));
@@ -296,8 +308,8 @@ function inside(s: Shaper, half: number, bay: number, wood: Paint): void {
   }
   s.level(3, () => {
     for (const m of [-1, 1]) {
-      s.tube([m * 0.27, 0.96, -half + 0.06], [m * 0.27, 0.96, half - 0.06], 0.006, 0.006, BRASS, 6); // luggage rack
-      s.tube([m * 0.37, 0.95, -half + 0.06], [m * 0.37, 0.95, half - 0.06], 0.006, 0.006, BRASS, 6);
+      s.tube([m * 0.27, 0.96, -half], [m * 0.27, 0.96, half], 0.006, 0.006, BRASS, 6); // luggage rack
+      s.tube([m * 0.37, 0.95, -half], [m * 0.37, 0.95, half], 0.006, 0.006, BRASS, 6);
     }
     s.box([0.32, 0.99, -0.8], [0.13, 0.07, 0.2], { color: '#8c5636', kind: 'boards' }); // somebody's case
     s.box([-0.32, 0.985, 0.55], [0.12, 0.06, 0.16], { color: '#5b7a6a', kind: 'boards' });

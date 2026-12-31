@@ -85,7 +85,7 @@ function patches(s: Shaper): (at: V3) => number {
 
 const EYES = { x: 0.073, y: 0.026, z: 0.047, turn: 0.95, r: 0.031 } as const;
 /** How far she sinks when she lies down. */
-export const LOW = 0.135;
+export const LOW = 0.142;
 
 /** How a cow holds herself. `low` is how far she has sunk down, with her legs folded under her. */
 export function cowPose(
