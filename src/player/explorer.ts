@@ -80,7 +80,7 @@ export class Explorer {
     if (standing(land.railway, state.time)) return { text: 'Get off here', act: () => this.leave(), at: at(0, 0.8, 1.6) };
     if (this.since > SHOWN) return null;
     return this.way === 'eyes'
-      ? { text: 'Look from outside', act: () => this.see('beside'), at: at(0.45, 0.62, SEAT.z) }
+      ? { text: 'Look from outside', act: () => this.see('beside'), at: at(0.41, 0.77, SEAT.z) }
       : { text: 'Back to your seat', act: () => this.see('eyes'), at: at(0, 1.3, 0) };
   }
   /** A tap or a click on the picture, from -1 to 1 across and up. On the train it leans out, or sits down again. */
