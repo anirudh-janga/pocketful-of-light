@@ -160,6 +160,13 @@ export const ODDITIES: readonly Oddity[] = [
     where: ['src/style/shaders/water.ts'], check: 'check/water.cjs',
   },
   {
+    id: 'foam', name: 'White sheets along the shore', mended: true,
+    seen: 'Stand by the lake, and flat white shapes as wide as a door lie on the edge of the water. A few more float off it, like planks.',
+    why: 'All water less than half a metre deep was foam, cut out in large round pieces.',
+    cure: 'Shallow water is clear, with the sand and the stones of the bed under it. Foam is a thin broken line where small waves lap.',
+    where: ['src/style/shaders/water.ts'], check: 'check/water.cjs',
+  },
+  {
     id: 'blades', name: 'Black grass at your feet', mended: true,
     seen: 'Look down, and some of the blades around your feet are black.',
     why: 'Blades turn to face you, but not those right below you. The backs of those were lit as if they faced into the ground.',

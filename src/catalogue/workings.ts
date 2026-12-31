@@ -137,6 +137,10 @@ export function workings(things: Registry): Entry[] {
     bridge: { looks: things.get('bridge').looks, from: [0.4, 0.8], make: (k) => shown('bridge', k) },
     hanging: { looks: ['Engine', 'Carriage'], from: [2.4, 0.3], make: (k) => shown(k ? 'coach' : 'engine') },
     water: { ground: false, sky: true, from: [0.3, 0.7], make: () => piece(0, 0, 130, 10) },
+    foam: { // as you see it standing there
+      ground: false, sky: true, acts: [['pass', 'Stand by the water'], ['', 'Look round by yourself']],
+      make: () => driven(piece(22, 24, 6, 1), (t) => ({ at: [22 + Math.sin(t * 0.1), 0.65, 25.5], to: [21.4 + Math.sin(t * 0.1), 0, 23.6] })),
+    },
     mirror: { // from the water at your feet to the far shore
       ground: false, sky: true, acts: [['pass', 'Look from near to far'], ['', 'Look round by yourself']],
       make: () => driven(piece(6, 0, 60, 4), (t) => {

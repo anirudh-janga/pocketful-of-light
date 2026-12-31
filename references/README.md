@@ -44,6 +44,7 @@ How a lake mirrors, near and far. The light turns by twice the lean of a ripple,
 | [lake-mirror.jpg](water/lake-mirror.jpg) | Jenny Lake: the far shore is mirrored in soft upright streaks, with a clean line at its foot; no specks, and darker than the land itself | US National Park Service, J. Bonney | Public domain | [page](https://www.nps.gov/grte/planyourvisit/jennylakeplan.htm) |
 | [lake-evening.jpg](water/lake-evening.jpg) | Lake Lucerne in the evening, about 1895 (cropped): the dark of the trees hangs down in fringes, the pink of the sky lies on the far water, and near you the water shows its own blue-green | Library of Congress | No known restrictions | [page](https://www.loc.gov/pictures/collection/pgz/item/2002696079/) |
 | [lake-from-above.jpg](water/lake-from-above.jpg) | Lake Lucerne from above Vitznau, about 1895 (cropped): far water is smooth, with broad pale and dark patches where a breeze lies on it | Library of Congress | No known restrictions | [page](https://www.loc.gov/pictures/collection/pgz/item/2001703111/) |
+| [shore-stones.jpg](water/shore-stones.jpg) | A lake shore in Glacier National Park: the water is so clear that only the bed is seen, round stones in grey, rust and green, large among small; no foam at all | US National Park Service, Tim Rains | Public domain | [page](https://www.nps.gov/glac/learn/nature/waterquality.htm) |
 
 ## Gardens
 
