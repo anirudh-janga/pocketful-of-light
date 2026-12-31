@@ -107,7 +107,10 @@ export class Speaker {
   }
 
   update(ears: Listener, now: Now, dt: number): void {
-    if (this.c?.state !== 'running' || !this.on) return;
+    if (this.c?.state !== 'running' || !this.on) {
+      this.rails?.unheard();
+      return;
+    }
     this.since += dt;
     if (this.since < OFTEN) return;
     const { x, z, high, ahead } = ears;

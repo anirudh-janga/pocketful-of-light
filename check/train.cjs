@@ -158,10 +158,18 @@ play(4325, '?still', 'globalThis.demo && document.body.classList.contains("ready
     seen.push(count());
     await go(38);
     seen.push(count());
-    return { seen, hums: [...speaker.rails.hums.keys()] };
+    // hushed while she stands, and let sing again a little after she has set off
+    world.state.time = 22;
+    await go(3);
+    world.grant('sound');
+    await go(55);
+    const puffs = speaker.rails.told.puff;
+    world.grant('sound');
+    await go(1);
+    return { seen, bunched: speaker.rails.told.puff - puffs, hums: [...speaker.rails.hums.keys()] };
   });
   const [begin, rode, hush, back, on] = hushed.seen;
   must('in the game the wheels knock as you ride', rode > begin && hushed.hums.length === 2, JSON.stringify(hushed));
   must('not one knock is heard while the valley is hushed', hush === rode, JSON.stringify(hushed));
-  must('they do not all come at once when it sings again', back - hush < 6 && on > back, JSON.stringify(hushed));
+  must('they do not all come at once when it sings again', back - hush < 6 && on > back && hushed.bunched < 3, JSON.stringify(hushed));
 });

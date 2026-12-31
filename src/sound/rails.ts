@@ -16,6 +16,7 @@ const NAMES = ['rolling', 'knock', 'resting', 'puff'] as const; // in the order 
 const FOLLOW = 0.25; // seconds
 const CALM = 2; // seconds: the valley grows quiet slowly, and she with it
 const AGAIN = 60; // seconds until what could not be fetched is asked for once more
+const SOON = 5; // and until the next one is tried
 const UNEVEN = [0.8, 1.1] as const; // no two are quite as loud
 const BESIDE = 2; // units: nearer than this it is all round you, rather than to one side
 
@@ -33,6 +34,7 @@ export class Rails {
   private before: { gone: number; speed: number } | null = null;
   private fetching = false;
   private wait = 0;
+  private missing: readonly (Hum | Single)[] = NAMES;
 
   constructor(c: BaseAudioContext, out: AudioNode, open: (name: string) => Promise<AudioBuffer | null>) {
     [this.c, this.open] = [c, open];
@@ -56,6 +58,11 @@ export class Rails {
       this.play('puff', this.engine, puffs(train, this.before, you), dt);
     }
     this.before = { gone: train.gone, speed: train.speed };
+  }
+
+  /** She goes on while nothing is heard, and what she passes meanwhile is not made up for. */
+  unheard(): void {
+    this.before = null;
   }
 
   private turn(it: Place, from: Spot, you: Spot, ahead: Listener['ahead']): void {
@@ -83,11 +90,12 @@ export class Rails {
 
   /** Fetches what is still missing, one at a time. */
   private async fetchNext(): Promise<void> {
-    const name = NAMES.find((n) => !this.hums.has(n as Hum) && !this.singles.has(n as Single));
+    const [name, ...others] = this.missing;
     if (!name) return;
     this.fetching = true;
     const b = await this.open(name);
-    if (!b) this.wait = AGAIN;
+    this.missing = b ? others : [...others, name]; // the others need not wait for one that failed
+    if (!b) this.wait = others.length ? SOON : AGAIN;
     else if (name === 'rolling' || name === 'resting') {
       const from = name === 'rolling' ? this.coach : this.engine;
       this.hums.set(name, loop(this.c, b, from.into, Math.random()));
