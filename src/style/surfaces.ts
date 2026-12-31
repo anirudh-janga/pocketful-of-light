@@ -10,12 +10,13 @@ import { FINE, GUST, PARTED } from './shaders/wind.ts';
 // root by how near you are, so nothing is ever swapped.
 //
 // aNow, for each one drawn: how much detail, whether snow settles on it, which leaves fall.
-const GROW = `attribute vec4 grow; attribute vec2 aNow; uniform float uFall;
+const GROW = `attribute vec4 grow; attribute vec2 aNow; uniform float uFall,uSnow;
   float grown(float level){ return level<1.5?1.:smoothstep(level-1.,level,aNow.x); }`;
 const is = (kind: keyof typeof KIND): string => `abs(kind-${KIND[kind]}.)<.5`;
 const STEM = `(${is('stem')}||${is('flower')})`;
 
-const SOLID_PLACE = `vec3 transformed=mix(grow.xyz,position,grown(grow.w)*(${is('leafy')}?1.-smoothstep(.05,.5,uFall):1.));
+const SOLID_PLACE = `vec3 transformed=mix(grow.xyz,position,grown(grow.w)*(${is('leafy')}?1.-smoothstep(.05,.5,uFall):1.)
+    *(${is('boards')}&&kind>${KIND.boards}.2?1.-smoothstep(.6,.95,uSnow*aNow.y):1.)); // shingles are buried once the roof is white
   vLocal=position; vKind=kind; vSnowy=aNow.y;
   vec4 wp=vec4(transformed,1.), wn=vec4(normal,0.);
   #ifdef USE_INSTANCING
