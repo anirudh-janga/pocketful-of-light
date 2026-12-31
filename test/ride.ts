@@ -24,7 +24,7 @@ for (const way of WAYS) {
   state.you.aboard = true;
   let worst = { turn: 0, move: 0, at: [0, 0] };
   const past: { p: number[]; f: number[] }[] = [];
-  for (let t = 0; t < roundTrip(land.railway.length); t += DT) {
+  for (let t = 0; t < roundTrip(land.railway); t += DT) {
     you.step(DT, { ahead: 0, aside: 0, hurry: false });
     world.step(DT, [0, 0]);
     const cam = you.aim(1.6);

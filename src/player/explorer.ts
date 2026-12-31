@@ -83,7 +83,8 @@ export class Explorer {
     if (this.rest) return this.rest.down === 1 && this.since < SHOWN ? { text: 'Get up', act: () => this.getUp(), at: this.lap() } : null;
     if (!state.you.aboard) return this.reach.offer(this.sight());
     const at = (x: number, y: number, z: number): V3 => apply(this.middle().elements, [x, y, z]);
-    if (standing(land.railway, state.time)) return { text: 'Get off here', act: () => this.leave(), at: at(0, 0.8, 1.6) };
+    const stop = standing(land.railway, state.time);
+    if (stop) return { text: `Get off at ${stop.name}`, act: () => this.leave(), at: at(0, 0.8, 1.6) };
     if (this.since > SHOWN) return null;
     return this.way === 'eyes'
       ? { text: 'Look from outside', act: () => this.see('beside'), at: at(0.41, 0.77, SEAT.z) }

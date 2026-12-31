@@ -61,7 +61,7 @@ export class Land {
     });
     this.streams = map.streams.map((s) => runStream(map, s));
     for (const s of this.streams) this.cutStream(s);
-    this.railway = layRailway(map.railway, map.station, this.streams, (x, z) => this.at(x, z));
+    this.railway = layRailway(map.railway, [{ name: map.name, at: map.station }, ...map.halts], this.streams, (x, z) => this.at(x, z));
     this.gradeRailway();
     this.lanes = map.lanes.map((l) => ({ name: l.name, homes: l.homes, line: curve(l.course, 0.6) }));
     for (const l of this.lanes) this.layLane(l);
@@ -163,6 +163,13 @@ export class Land {
       this.toHome[k] = Math.min(this.toHome[k], Math.max(0, d - radius));
     });
     return y;
+  }
+
+  /** Raises the ground to a height near a spot, and leaves the grass on it. What is higher already stays. */
+  bank(x: number, z: number, radius: number, y: number): void {
+    this.near(x, z, radius + 3, (k, d) => {
+      if (this.toRail[k] > 1.35) this.height[k] = Math.max(this.height[k], mix(y, this.height[k], smooth(radius, radius + 3, d)));
+    });
   }
 
   /** The height of the ground, just as it is drawn. */

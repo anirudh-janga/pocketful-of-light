@@ -10,6 +10,8 @@ export interface StreamPlan {
   leaves?: boolean;
 }
 export interface LanePlan { name: string; course: readonly Point[]; homes: number }
+/** Somewhere on the line that every train stops. `at` is where the front of the engine comes to rest. */
+export interface HaltPlan { name: string; at: Point }
 export interface View { id: string; name: string; at: Point; look: Point }
 
 export interface MapPlan {
@@ -27,6 +29,8 @@ export interface MapPlan {
   /** the loop of railway, seen from above. Its height is worked out */
   railway: readonly Point[];
   station: Point;
+  /** the smaller stops, in the order the train comes to them after the station */
+  halts: readonly HaltPlan[];
   landmark: Point;
   /** where the names are written on the map you open */
   names: { lake: Point; ice: Point };

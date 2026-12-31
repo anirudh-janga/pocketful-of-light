@@ -12,6 +12,8 @@ import { flowerBox } from './window-box.ts';
 // Alps. The map is painted on in squares, like the one that opens when you look at it, and it is
 // worked out from the plan of the land, so it is always a true one.
 const PLACES: readonly MapPlan[] = [firnmere];
+/** One board for each stop: they differ in where the pin is. */
+const BOARDS = PLACES.flatMap((plan) => [{ name: plan.name, at: plan.station }, ...plan.halts].map((stop) => ({ plan, stop })));
 const ACROSS = 40; // squares from one side of the map to the other
 const WIDE = 0.52; // 1.56 m
 const MIDDLE = 0.57; // the middle of the map is as high as your eyes
@@ -46,7 +48,7 @@ export function painted(map: MapPlan, across = ACROSS): Ink[] {
   return land;
 }
 
-function map(s: Shaper, plan: MapPlan): void {
+function map(s: Shaper, { plan, stop }: (typeof BOARDS)[number]): void {
   s.box([0, MIDDLE, FACE - 0.01], [WIDE, WIDE, 0.02], { color: INKS.grass });
   s.level(2, () => {
     const inks = painted(plan);
@@ -63,8 +65,12 @@ function map(s: Shaper, plan: MapPlan): void {
         s.face([[left, low, z], [right, low, z], [right, top, z], [left, top, z]], { color: INKS[ink] }, [(left + right) / 2, (low + top) / 2, z]);
       }
     }
-    // a red pin where you are
-    const [x, y] = plan.station.map((v) => (v / plan.wide) * WIDE);
+    for (const at of [plan.station, ...plan.halts.map((h) => h.at)]) { // a white stud for every stop
+      const [x, y] = at.map((v) => (v / plan.wide) * WIDE);
+      s.ball([x, MIDDLE - y, FACE + 0.002], [0.011, 0.011, 0.006], { color: '#fbf8ee' }, 10, 6);
+    }
+    // and a red pin where you are
+    const [x, y] = stop.at.map((v) => (v / plan.wide) * WIDE);
     s.tube([x, MIDDLE - y, FACE], [x, MIDDLE - y, FACE + 0.022], 0.004, 0.004, { color: '#8e8a84', kind: 'metal' }, 6);
     s.ball([x, MIDDLE - y, FACE + 0.026], [0.014, 0.014, 0.012], { color: '#d63b35' }, 10, 7);
   });
@@ -88,10 +94,11 @@ function frame(s: Shaper): void {
 
 export const mapBoard: Thing<object> = {
   id: 'map-board', name: 'Map at the station', group: 'Railway', solid: 0.24, size: { wide: 1.9, high: 3 },
+  looks: BOARDS.map(({ stop }) => stop.name),
   recipe(look, seed, level) {
     const s = new Shaper(seed, level);
     frame(s);
-    map(s, PLACES[look]);
+    map(s, BOARDS[look]);
     return { board: s.done() };
   },
   start: () => ({}),
@@ -100,12 +107,15 @@ export const mapBoard: Thing<object> = {
     text: () => 'Look at the map', act: (state) => state, wish: 'map', near: 1.7, middle: [0, MIDDLE, 0], round: 0.34, over: 0.44, front: true,
   },
   joins: {
-    railway(site) { // beyond the clock, facing whoever gets off the train
-      const r = site.land.railway;
-      const p = along(r, (r.station / r.x.length) * r.length - 10.4);
-      const [x, z] = [p.x + Math.cos(p.turn) * 2.02, p.z - Math.sin(p.turn) * 2.02];
-      site.take(x, z, 0.4);
-      site.put({ x, z, y: p.y - 0.06, turn: p.turn - Math.PI * 0.42, look: Math.max(0, PLACES.indexOf(site.land.map)), seed: 1 });
+    railway(site) { // at the end of every platform, facing whoever gets off the train
+      const { map: plan, railway } = site.land;
+      for (const { name, at } of railway.stops) {
+        const p = along(railway, at - 10.4);
+        const [x, z] = [p.x + Math.cos(p.turn) * 2.02, p.z - Math.sin(p.turn) * 2.02];
+        const look = BOARDS.findIndex((b) => b.plan === plan && b.stop.name === name);
+        site.take(x, z, 0.4);
+        site.put({ x, z, y: p.y - 0.06, turn: p.turn - Math.PI * 0.42, look: Math.max(0, look), seed: 1 });
+      }
     },
   },
 };
