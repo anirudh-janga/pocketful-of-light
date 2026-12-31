@@ -1,6 +1,6 @@
 {
  "about": "Every entry of the catalogue, one row each. npm run inventory writes it again from the catalogue; stories, defects and changes are written by hand. study, drawing, check and the story of a defect are in agenda.",
- "revision": "7d87c5a",
+ "revision": "c650850",
  "since": "e29820d",
  "changes": [
   {"id":"odd-sundial","how":"added","pull":"#81","why":"A new oddity"},
@@ -19,8 +19,8 @@
   {"id":"odd-bare","how":"added","pull":"#93","why":"A new oddity"},
   {"id":"odd-sprouting","how":"added","pull":"#98","why":"A new oddity"},
   {"id":"odd-crossing","how":"added","pull":"#98","why":"A new oddity"},
-  {"id":"duckling","how":"added","pull":"#126","why":"The young of the mallard"},
-  {"id":"duck-family","how":"added","pull":"#126","why":"A pond to watch them swim together"}
+  {"id":"duckling","how":"added","pull":"#129","why":"The young of the mallard"},
+  {"id":"duck-family","how":"added","pull":"#129","why":"A pond to watch them swim together"}
  ],
  "rows": [
   {"id":"train-express","name":"Lakeside Express","group":"Trains","kind":"sketch","stands":"sketch","looks":[],"acts":["","slow","stand"],"links":["old-train-express"],"study":"POL-457","drawing":"POL-463"},
