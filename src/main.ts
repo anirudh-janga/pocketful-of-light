@@ -122,18 +122,21 @@ async function begin(): Promise<void> {
   Object.assign(globalThis, { demo: { world, view, you, store, live, frame, pace, orders, speaker, riding } });
   let last = performance.now();
   let shown = 0;
+  let worked = 0;
   const still = asked.has('still');
   const tick = (now: number): void => {
     const gone = (now - last) / 1000;
     last = now;
     const from = performance.now();
+    if (!document.hidden && !map?.open && !trial) pace.learn(gone, worked); // how the frame before this one went
     frame(Math.min(0.1, gone));
-    trial?.learn(gone, (performance.now() - from) / 1000);
-    if (!document.hidden && !map?.open && !trial) pace.learn(gone);
+    worked = (performance.now() - from) / 1000;
+    trial?.learn(gone, worked);
     if (now - shown > 200) {
       shown = now;
       words();
-      if (asked.has('pace')) $('pace').textContent = pace.say();
+      const told = asked.has('pace') ? pace.say() : '';
+      if (told && told !== $('pace').textContent) $('pace').textContent = told; // or writing it would itself hold up the picture
     }
     if (!still) requestAnimationFrame(tick);
   };

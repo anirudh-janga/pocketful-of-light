@@ -24,6 +24,8 @@ export class View {
   readonly mirror: Mirror;
   /** whether the wide shadows and the reflection are drawn by turns */
   readonly turns = new Turns();
+  /** what the last frame had to draw beside the view itself: for `?pace` */
+  extra: 'shadows' | 'lake' | 'both' | 'a new shape' | 'nothing' = 'nothing';
   /** whether you look out of the train from within */
   inside = false;
   /** parts left out, to find out what each costs (trial.ts) */
@@ -101,6 +103,7 @@ export class View {
     this.turnYear(dt);
     this.sky.set(state.hour, year.season);
     this.sky.follow(cam.position);
+    this.crowd.lake = this.mirror.level(cam);
     this.crowd.draw(drawn(beings, year), cam, size.h, dt);
     this.meadow.update(cam);
     const { without } = this;
@@ -108,6 +111,8 @@ export class View {
     this.crowd.group.visible = !without.has('things');
     if (this.turns.on && this.crowd.group.visible) this.crowd.send(this.renderer, cam);
     const due = this.turns.next(cam, light.uSun.value, this.rolling(cam));
+    const lake = due.water && this.crowd.lake !== null;
+    this.extra = this.crowd.busy ? 'a new shape' : due.shade ? (lake ? 'both' : 'shadows') : lake ? 'lake' : 'nothing';
     this.sky.due(due.shade && !without.has('shadows'), !without.has('shadows'));
     if (!without.has('water')) this.mirror.update(this.scene, cam, !due.water);
     this.painter.render(this.scene, cam, { ...size, lamp: this.sky.now.lamp });

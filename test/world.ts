@@ -308,6 +308,8 @@ must('a step at walking pace lets both last', !shadeOld(seen, { ...seen, at: [0.
   turns.on = true;
   const drawn = (rolling: boolean): number => Array.from({ length: 10 }, () => turns.next(eye, noon, rolling)).filter((d) => d.shade).length;
   must('far shadows rest every second frame, but not while a train goes by', drawn(false) === 5 && drawn(true) === 10);
+  const lake = Array.from({ length: 12 }, () => turns.next(eye, noon, true)).filter((d) => d.water).length;
+  must('and then the lake waits longer, so that both seldom come together', lake === 4, `${lake}`);
 }
 must('slow frames bring any machine down', climb(0, 1 / 30) === 5);
 must('what was once too much is not tried again', stepAfter(2, 1 / 60, 0, true) === 2);

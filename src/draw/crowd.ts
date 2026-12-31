@@ -22,6 +22,8 @@ const FINE = 32; // steps between two levels of detail, so that not every step y
 const LEAST = 1.6; // smaller than this many dots, it is not drawn
 const RISE = [7, 17] as const; // dots
 const NOTICED = 60; // dots
+const SPECK = 9; // dots: smaller things are not worth drawing in a phone's small picture of the lake
+const LOAD = 0.8e6; // bytes of a new shape sent in one frame, on a machine to be spared
 const BLOOMS = 'Flowers';
 
 /** Some of one shape that are drawn: where each stands, and its detail and snow. */
@@ -59,14 +61,16 @@ class Row {
 }
 
 /** Who is drawn, in the order they are kept: each picture draws the first so many, and no more than it shows.
- * near: whoever throws a shadow into the fine picture. seen: the others in view. round: only for the wide shadows and the water. */
-type Place = 'near' | 'seen' | 'round';
+ * near: whoever throws a shadow into the fine picture. seen: the others in view. wet: only the lake shows them. round: only for the wide shadows. */
+type Place = 'near' | 'seen' | 'wet' | 'round';
 
 class Batch {
   readonly mesh: THREE.InstancedMesh;
   private now: THREE.InstancedBufferAttribute;
   private room = 16;
-  private readonly rows: Record<Place, Row> = { near: new Row(), seen: new Row(), round: new Row() };
+  private readonly rows: Record<Place, Row> = { near: new Row(), seen: new Row(), wet: new Row(), round: new Row() };
+  /** how large the largest of them looks, in dots */
+  private large = 0;
   /** all its corners */
   private readonly corners: number;
   /** `upTo`: how many of its corners belong to the first so many levels. `rough` says whether fewer than all will do. */
@@ -76,6 +80,7 @@ class Batch {
     this.mesh = new THREE.InstancedMesh(geometry, material, this.room);
     const { mesh, rows } = this;
     mesh.frustumCulled = false;
+    mesh.boundingSphere = new THREE.Sphere(); // or three goes over every corner to find it, all in one frame
     mesh.matrixAutoUpdate = false; // it stands where the world begins, and never moves
     mesh.castShadow = true;
     mesh.receiveShadow = true;
@@ -87,7 +92,8 @@ class Batch {
     const whole = (): void => show(this.count);
     mesh.onBeforeShadow = (_r, _o, _c, from) => (closeBy(from) ? show(rows.near.many, 3) : show(tall ? this.count : 0, 2));
     mesh.onAfterShadow = whole;
-    mesh.onBeforeRender = (_r, _s, from) => (underWater(from) ? show(this.count, 2) : show(rows.near.many + rows.seen.many));
+    mesh.onBeforeRender = (_r, _s, from) => (underWater(from) ? show(this.large < SPECK && rough() ? 0 : rows.near.many + rows.seen.many + rows.wet.many, 2)
+      : show(rows.near.many + rows.seen.many));
     mesh.onAfterRender = whole;
     if (tall) mesh.layers.enable(1); // it is reflected in water
     this.now = new THREE.InstancedBufferAttribute(new Float32Array(this.room * 2), 2);
@@ -95,17 +101,18 @@ class Batch {
     scene.add(mesh);
   }
   get count(): number {
-    return this.rows.near.many + this.rows.seen.many + this.rows.round.many;
+    return this.rows.near.many + this.rows.seen.many + this.rows.wet.many + this.rows.round.many;
   }
   /** How many corners the view itself has of it. */
   get drawn(): number {
     return (this.rows.near.many + this.rows.seen.many) * this.corners;
   }
   clear(): void {
-    this.rows.near.many = this.rows.seen.many = this.rows.round.many = 0;
+    this.rows.near.many = this.rows.seen.many = this.rows.wet.many = this.rows.round.many = this.large = 0;
   }
-  add(m: Mat4, detail: number, snow: number, place: Place): void {
+  add(m: Mat4, detail: number, snow: number, place: Place, dots: number): void {
     this.rows[place].add(m, detail, snow);
+    this.large = Math.max(this.large, dots);
   }
   private grow(): void {
     while (this.room < this.count) this.room *= 2;
@@ -124,7 +131,7 @@ class Batch {
     if (!count) return;
     if (count > this.room) this.grow();
     let [from, moved, grew] = [0, false, false];
-    for (const row of [rows.near, rows.seen, rows.round]) {
+    for (const row of [rows.near, rows.seen, rows.wet, rows.round]) {
       const changed = row.write(mesh.instanceMatrix.array as Float32Array, this.now.array as Float32Array, from);
       moved ||= changed.moved;
       grew ||= changed.grew;
@@ -166,6 +173,10 @@ const attributes = (s: Solid | Leaves): THREE.BufferGeometry => {
   }
   return g;
 };
+/** The lists of corners of a shape that has been made, for each of its parts. */
+type Ready = Map<Solid | Leaves, THREE.BufferGeometry>;
+const readied = (made: Made): Ready => new Map(Object.values(made.parts)
+  .flatMap(({ solid, leaves }) => [solid, leaves].filter((s) => !!s).map((s) => [s, attributes(s)] as const)));
 /** The same lists of corners, drawn only as far as one level. */
 function upTo(all: THREE.BufferGeometry, count: number): THREE.BufferGeometry {
   const g = new THREE.BufferGeometry();
@@ -197,6 +208,13 @@ export class Crowd {
   private readonly view = new THREE.Frustum();
   private readonly m = new THREE.Matrix4();
   private readonly arrived: Made[] = [];
+  /** a shape on its way to the graphics chip, a few lists at a time, before anything is drawn with it */
+  private loading: { made: Made; ready: Ready; lists: [string, THREE.BufferAttribute][] } | null = null;
+  private readonly parcel = new THREE.Mesh(new THREE.BufferGeometry(), this.solid);
+  /** how high the lake lies, while it is in sight */
+  lake: number | null = null;
+  /** whether something large was sent in the last frame */
+  busy = false;
   private readonly hear = (made: Made): void => {
     if (this.families.has(made.key)) this.arrived.push(made); // not what others asked for
   };
@@ -204,6 +222,8 @@ export class Crowd {
   constructor(store: Store) {
     this.store = store;
     store.onMade(this.hear);
+    this.parcel.frustumCulled = this.parcel.visible = false;
+    this.group.add(this.parcel);
   }
 
   /** Lets go of all it holds. */
@@ -226,36 +246,67 @@ export class Crowd {
 
   /** Shapes that have been made and are not yet taken in. */
   get waiting(): number {
-    return this.arrived.length;
+    return this.arrived.length + (this.loading ? 1 : 0);
   }
 
   /** Takes in shapes that have been made: a few at a time while you watch, or all when nobody does. */
   welcome(most = Infinity): void {
-    for (const made of this.arrived.splice(0, most)) {
-      const f = this.families.get(made.key);
-      if (!f) continue;
-      if (made.level <= f.level) continue;
-      if (f.level === 0) f.grown = made.level; // the first time there is nothing to grow from
-      f.level = made.level;
-      const thing = made.key.slice(0, made.key.indexOf('|'));
-      for (const [name, shape] of Object.entries(made.parts)) {
-        for (const old of f.parts.get(name)?.flat() ?? []) old?.drop();
-        f.parts.set(name, (['solid', 'leaves'] as const).map((kind) => {
-          const s = shape[kind];
-          if (!s) return [];
-          const all = attributes(s);
-          const material = kind === 'leaves' ? this.leaf : (this.rooms.get(thing) ?? this.solid);
-          return Array.from({ length: made.level }, (_, l) => (s.upTo[l]
-            ? new Batch(upTo(all, s.upTo[l]), material, this.shadows[kind], f.tall, this.group,
-              s.upTo, () => this.rough) : null));
-        }));
-      }
+    if (this.loading) this.arrived.unshift(this.loading.made);
+    this.loading = null;
+    for (const made of this.arrived.splice(0, most)) this.take(made, readied(made));
+  }
+
+  /** The same for a phone, where sending a whole house at once would hold up the picture: a parcel a frame. */
+  private load(): void {
+    this.parcel.visible = this.busy = false;
+    if (!this.loading) {
+      const made = this.arrived.shift();
+      if (!made || made.level <= (this.families.get(made.key)?.level ?? 4)) return;
+      const ready = readied(made);
+      this.loading = { made, ready, lists: [...ready.values()].flatMap((g) => Object.entries(g.attributes) as [string, THREE.BufferAttribute][]) };
+    }
+    const { made, ready, lists } = this.loading;
+    if (!lists.length) {
+      this.loading = null;
+      this.take(made, ready);
+      return;
+    }
+    const g = new THREE.BufferGeometry(); // never disposed of: that would take the lists away again
+    g.boundingSphere = new THREE.Sphere();
+    for (let sent = 0; lists.length && (!sent || sent + lists[0][1].array.byteLength <= LOAD);) {
+      const [name, list] = lists.shift()!;
+      sent += list.array.byteLength;
+      g.setAttribute(`${name}${lists.length}`, list);
+      this.busy ||= sent > LOAD / 4;
+    }
+    this.parcel.geometry = g;
+    this.parcel.visible = true;
+  }
+
+  private take(made: Made, ready: Ready): void {
+    const f = this.families.get(made.key);
+    if (!f || made.level <= f.level) return;
+    if (f.level === 0) f.grown = made.level; // the first time there is nothing to grow from
+    f.level = made.level;
+    const thing = made.key.slice(0, made.key.indexOf('|'));
+    for (const [name, shape] of Object.entries(made.parts)) {
+      for (const old of f.parts.get(name)?.flat() ?? []) old?.drop();
+      f.parts.set(name, (['solid', 'leaves'] as const).map((kind) => {
+        const s = shape[kind];
+        if (!s) return [];
+        const all = ready.get(s)!;
+        const material = kind === 'leaves' ? this.leaf : (this.rooms.get(thing) ?? this.solid);
+        return Array.from({ length: made.level }, (_, l) => (s.upTo[l]
+          ? new Batch(upTo(all, s.upTo[l]), material, this.shadows[kind], f.tall, this.group,
+            s.upTo, () => this.rough) : null));
+      }));
     }
   }
 
   /** `screen`: how many dots from top to bottom. */
   draw(list: Iterable<Drawn>, cam: THREE.PerspectiveCamera, screen: number, dt: number): void {
-    this.welcome(this.fixed === null ? 1 : 99);
+    if (this.rough && this.fixed === null) this.load();
+    else this.welcome(this.fixed === null ? 1 : 99);
     for (const f of this.families.values()) {
       f.grown = Math.min(f.level, f.grown + dt * 1.4);
       for (const kinds of f.parts.values()) for (const l of kinds) for (const b of l) b?.clear();
@@ -289,6 +340,15 @@ export class Crowd {
     renderer.render(this.group, cam);
     renderer.setRenderTarget(null);
     for (const m of materials) m.visible = true;
+    this.parcel.visible = false; // it was only to be sent
+  }
+
+  /** Whether the thing last looked at shows in the lake: what is mirrored there looks as if it stood on its head below it. */
+  private mirrored(): boolean {
+    if (this.lake === null) return false;
+    const { center } = this.ball;
+    center.y = 2 * this.lake - center.y;
+    return this.view.intersectsSphere(this.ball);
   }
 
   private one(d: Drawn, eye: THREE.Vector3, lens: number): void {
@@ -319,15 +379,15 @@ export class Crowd {
     if (!f.level) return;
     const detail = Math.round(Math.min(want, f.grown) * FINE) / FINE;
     const l = Math.min(levelFor(detail), f.level) as Level;
-    const place = near ? 'near' : inView ? 'seen' : 'round';
+    const place = near ? 'near' : inView ? 'seen' : this.mirrored() ? 'wet' : 'round';
     const snow = thing.where ? 0 : 1; // what moves about shakes it off
     for (const [name, kinds] of f.parts) {
       const spots = d.pose?.[name];
       for (const batches of kinds) {
         const b = batches[l - 1];
         if (!b) continue;
-        if (!d.pose) b.add(at, detail, snow, place);
-        else for (const p of spots ?? []) b.add(times(at, p), detail, snow, place);
+        if (!d.pose) b.add(at, detail, snow, place, dots);
+        else for (const p of spots ?? []) b.add(times(at, p), detail, snow, place, dots);
       }
     }
   }
