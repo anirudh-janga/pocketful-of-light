@@ -1,12 +1,10 @@
+import { CALM } from '../src/core/thing.ts';
 import { afloat, swim, swimmer, trail } from '../src/abilities/swim.ts';
 import { stand } from '../src/lib/matrix.ts';
 import { between, must } from './say.ts';
 // A duck family on a pond 6 units across: they keep in line, keep to the water, and come when you do.
 const lake = (x: number, z: number): number => Math.hypot(x, z) - 6;
-const senses = {
-  hour: 11, season: 1, act: '', others: [], ground: () => 0, dry: () => false, free: () => true, lake,
-  rail: () => ({ x: 0, y: 0, z: 0, turn: 0, climb: 0, gone: 0, speed: 0 }),
-};
+const senses = { ...CALM, dry: () => false, lake };
 const DT = 1 / 30;
 let [close, shallow, late, quick, turned, apart] = [Infinity, -Infinity, 0, 0, 0, 0];
 let [met, left] = [0, Infinity];

@@ -22,9 +22,7 @@ canvas:focus-visible { outline: none; }
 [hidden] { display: none !important; }
 #wait { position: fixed; inset: 0; margin: 0; display: grid; place-items: center; font-size: 22px; background: #a9cfe0; transition: opacity .8s; z-index: 3; }
 .ready #wait { opacity: 0; pointer-events: none; }
-#left, #right { position: fixed; top: var(--t); display: flex; gap: 8px; flex-wrap: wrap; }
-#left { left: var(--l); }
-#right { right: var(--r); justify-content: flex-end; font-variant-numeric: tabular-nums; }
+#left { position: fixed; top: var(--t); left: var(--l); display: flex; gap: 8px; flex-wrap: wrap; }
 #middle { position: fixed; left: 50%; bottom: calc(var(--b) + 96px); transform: translateX(-50%); display: grid; justify-items: center; gap: 10px; pointer-events: none; width: max-content; max-width: 92vw; }
 #act {
   position: fixed; left: 0; top: 0; font-weight: 700; background: #fbf4e4f2; border-radius: 14px; will-change: transform;
@@ -47,7 +45,6 @@ dialog h2 { font-size: 17px; margin: 18px 0 6px; }
 @media (max-width: 620px) {
   button, nav a { padding: 0 10px; font-size: 15px; }
   #left { max-width: 50vw; }
-  #right { max-width: 46vw; }
 }
 
 /* the two sticks, for fingers: walk on the left, look on the right. The canvas hears the fingers */
