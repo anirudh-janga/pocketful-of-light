@@ -24,6 +24,8 @@ export class View {
   readonly mirror: Mirror;
   /** whether the wide shadows and the reflection are drawn by turns */
   readonly turns = new Turns();
+  /** whether you look out of the train from within */
+  inside = false;
   /** parts left out, to find out what each costs (trial.ts) */
   readonly without = new Set<'grass' | 'things' | 'shadows' | 'water'>();
   private readonly world: World;
@@ -87,11 +89,10 @@ export class View {
     setSeason(year.season, year.ice);
   }
 
-  /** Whether a train goes by so near that you see its shadow run. On board it lies beside you, in the fine picture. */
+  /** Whether a train goes by so near that you see its shadow run. From a seat inside, it lies beside you, in the fine picture. */
   private rolling(cam: THREE.PerspectiveCamera): boolean {
-    const { state } = this.world;
     const { x, z, speed } = this.world.senses().rail(0);
-    return speed > 0 && !state.you.aboard && Math.hypot(x - cam.position.x, z - cam.position.z) < PASSING;
+    return speed > 0 && !this.inside && Math.hypot(x - cam.position.x, z - cam.position.z) < PASSING;
   }
 
   draw(cam: THREE.PerspectiveCamera, dt: number, size: { w: number; h: number }): void {

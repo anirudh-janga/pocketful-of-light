@@ -131,13 +131,24 @@ play(4320 + part, 'catalogue.html?still', 'globalThis.catalogue', async (p, must
     }
     // Anirudh saw jagged, jerky shadows on an iPhone. In dots of the shadow picture; an edge used to stray by 0.27, and was 0.45 wide.
     for (const [far, where] of [[0, 'close by'], [24, 'far off']]) {
-      const { strays, wide, slips, leaps } = await p.evaluate(edges, { far });
+      const { strays, wide, slips, leaps, leaks } = await p.evaluate(edges, { far });
       const told = (v) => `${v.toFixed(2)} dots`;
       must(`the edge of a shadow is straight ${where}, without ledges`, strays < 0.12, told(strays));
       must(`and soft ${where}, but not a blur`, wide > 1.5 && wide < 3.5, told(wide));
       must(`it holds still ${where} as you walk`, slips < 0.12, told(slips));
       must(`it glides ${where} as the sun goes round`, leaps < (far ? 0.5 : 0.2), told(leaps));
+      must(`no light leaks in where a thing stands on the ground ${where}`, leaks < 0.15, `${Math.round(leaks * 100)}%`);
     }
+    const wrong = await p.evaluate(async () => {
+      catalogue.choose('farmhouse');
+      await catalogue.stage.made.ready?.();
+      const found = [];
+      catalogue.stage.scene.traverse((o) => {
+        if (o.isMesh && o.castShadow && o.material.side === 0 && o.material.shadowSide !== 0) found.push(o.material.type);
+      });
+      return found;
+    });
+    must('what stands in the valley throws its shadow from the side towards the sun', !wrong.length, wrong.join(', '));
   }
   const requested = ids.filter((id, k) => selected.has(id) && k % parts === part - 1);
   if (requested.length) await p.setViewportSize({ width: 1440, height: 900 });

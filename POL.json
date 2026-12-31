@@ -3252,7 +3252,7 @@
             "status": "done",
             "assignee": "Correct shadows and outlines on every asset",
             "blocked_reason": "",
-            "summary": "Each spot reads five by five dots with nine looks (twelve before) and keeps the soft edge. The fine picture reaches 6 units, not 8, so its dots are finer. While a train goes by near you on foot, its shadow is drawn in every frame.",
+            "summary": "Each spot reads five by five dots with nine looks (twelve before) and keeps the soft edge. The fine picture reaches 6 units, not 8, so its dots are finer. While a train rolls near you, or you watch your own from outside, its shadow is drawn in every frame.",
             "started_at": 1798750721907,
             "completed_at": 1798753121907,
             "code": "POL-985",
@@ -3277,7 +3277,7 @@
                 "position": 2,
                 "text": "A phone draws no more than before.",
                 "status": "passed",
-                "evidence": "First view at the lightest step: 1.57 to 1.53 million triangles and 704 to 671 calls. More only while a train goes by within 25 units of you on foot: then the wide picture is drawn in every frame.",
+                "evidence": "First view at the lightest step: 1.57 to 1.53 million triangles and 704 to 671 calls. More only while a train rolls within 25 units of you, unless you sit in it: then the wide picture is drawn in every frame.",
                 "checked_by": "claude",
                 "checked_at": 1798753121907
               },

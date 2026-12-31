@@ -33,10 +33,12 @@ exports.edges = ({ far }) => {
     stage.draw();
     gl.readPixels(0, 0, HIGH, HIGH, gl.RGBA, gl.UNSIGNED_BYTE, ink);
     const rows = [];
+    [rows.dark, rows.light] = [255, 0];
     for (let y = 60; y < HIGH - 60; y += 2) {
       const row = Array.from({ length: HIGH }, (_, x) => ink[(y * HIGH + x) * 4 + 1]);
       if (row[0] > row[HIGH - 1]) row.reverse();
       const [dark, light] = [row[0], row[HIGH - 1]];
+      [rows.dark, rows.light] = [Math.min(rows.dark, dark), Math.max(rows.light, light)];
       const at = (part) => {
         const level = dark + (light - dark) * part;
         const x = row.findIndex((v) => v >= level);
@@ -70,7 +72,16 @@ exports.edges = ({ far }) => {
     return Math.max(...moves);
   }));
   const went = middle(first.map((_, row) => Math.abs(path[STEPS][row].at - path[0][row].at)));
+  // at the foot of the box, on its dark side, all is in shadow: how much of a full step from dark to light leaks in
+  hour = START;
+  stage.target.set(-Math.sign(sun.x) * (0.45 + shown.dot * 5), 0, 0);
+  stage.draw();
+  const [dark, light] = [first.dark, first.light];
+  gl.readPixels(0, 0, HIGH, HIGH, gl.RGBA, gl.UNSIGNED_BYTE, ink);
+  let brightest = 0;
+  for (let k = 1; k < ink.length; k += 4) brightest = Math.max(brightest, ink[k]);
+  const leaks = (brightest - dark) / (light - dark);
   delete sky.follow;
   painter.shade = true;
-  return { strays, wide: middle(first.map((r) => r.wide)), slips, leaps, went };
+  return { strays, wide: middle(first.map((r) => r.wide)), slips, leaps, went, leaks };
 };

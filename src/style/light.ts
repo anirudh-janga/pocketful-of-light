@@ -43,7 +43,7 @@ THREE.ShaderChunk.shadowmap_pars_fragment += `
 vec2 tiltOf( vec3 at ) {
   vec3 x = dFdx( at ), y = dFdy( at );
   float all = x.x * y.y - x.y * y.x;
-  if ( abs( all ) < 1e-14 ) return vec2( 0.0 );
+  if ( abs( all ) < 1e-13 ) return vec2( 0.0 );
   vec2 by = vec2( y.y * x.z - x.y * y.z, x.x * y.z - y.x * x.z ) / all;
   return clamp( by, -2.0, 2.0 );
 }
