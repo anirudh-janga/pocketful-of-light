@@ -19,8 +19,8 @@
   {"id":"odd-bare","how":"added","pull":"#93","why":"A new oddity"},
   {"id":"odd-sprouting","how":"added","pull":"#98","why":"A new oddity"},
   {"id":"odd-crossing","how":"added","pull":"#98","why":"A new oddity"},
-  {"id":"flower-crocus","how":"added","pull":"#125","why":"A flower from Sunday Garden"},
-  {"id":"flower-forget-me-not","how":"added","pull":"#125","why":"A flower from Sunday Garden"}
+  {"id":"flower-crocus","how":"added","pull":"#126","why":"A flower from Sunday Garden"},
+  {"id":"flower-forget-me-not","how":"added","pull":"#126","why":"A flower from Sunday Garden"}
  ],
  "rows": [
   {"id":"train-express","name":"Lakeside Express","group":"Trains","kind":"sketch","stands":"sketch","looks":[],"acts":["","slow","stand"],"links":["old-train-express"],"study":"POL-457","drawing":"POL-463"},

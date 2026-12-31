@@ -96,7 +96,7 @@ These are the owner's decisions. Keep them fixed when choosing among proposals.
 
 - **An open world.** The player decides where to go and what to look at. Never fence off, order or unlock places, unless the ground itself is in the way. The aim is one island you can walk right across; add nothing that makes that harder.
 - **First person.** Ride any train or boat, get down at any station, walk anywhere dry, come close to anything. Exploring is the game. There is no player camera, photo album or journal. The views of trains and boats from outside stay; in a tunnel, the view goes indoors. You never see your own body: grass and flowers move as you pass instead.
-- **No timers, scores or failing.** Offer, do not instruct: when something can be done, a button appears saying what. No tutorials, markers or lists of chores.
+- **No timers, scores or failing.** Offer, do not instruct: when something can be done, a small label appears beside it saying what. No tutorials, markers or lists of chores.
 - **Never any people**, not even far away. Life is shown by animals, washing, smoke and lit windows. Animals are cute before all else: rounded, with large heads and kind eyes, and their real markings.
 - **The look is a hand-drawn 1970s Alpine animation:** clear colour, fine pencil outlines, detail you can lean in to. Not brush strokes, not photographs. Only the island map is 8-bit. Never name or copy a studio, film or character.
 - **Grass and cozy homes matter most.** Small things matter, because you see them from close by.
@@ -357,7 +357,8 @@ code finds the story that absorbed it.
 ## Screens, input and speed
 
 - Design at 1440 x 900 and 1920 x 1080, then see that it still works at tablet and phone size.
-- Every action has a key and a button. Never depend on hovering, or on a touch gesture, alone. On a Mac you
+- Controls belong to things in the world, with a label beside the thing (`src/page/tag.ts`) and a key. Only the map has a button of its
+  own on the screen; the hour, the season and sound still have theirs until each has its thing. Never depend on hovering, or on a touch gesture, alone. On a Mac you
   click and drag to look; on a touch screen there is one stick to walk and one to look, and dragging looks too. A press that
   neither moves nor lasts is a tap, and never also a look.
 - Buttons are at least 44 px for touch, and stay clear of rounded corners.
