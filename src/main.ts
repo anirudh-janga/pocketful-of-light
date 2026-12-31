@@ -4,6 +4,7 @@ import { View } from './draw/view.ts';
 import { Gate } from './core/registry.ts';
 import { firnmere } from './map/firnmere.ts';
 import { Land } from './map/land.ts';
+import type { MapPage } from './atlas/page.ts';
 import { Explorer } from './player/explorer.ts';
 import { Hands } from './player/hands.ts';
 import { keepForNextTime } from './page/keep.ts';
@@ -37,6 +38,13 @@ async function begin(): Promise<void> {
   const speaker = new Speaker(land.streams, firnmere.lake, () => world.treetops());
   const pace = new Pace(view);
 
+  let map: MapPage | null = null;
+  const openMap = async (): Promise<void> => {
+    const { MapPage } = await import('./atlas/page.ts'); // fetched when it is first wanted
+    map ??= new MapPage($<HTMLDialogElement>('map'), world);
+    if (!map.open) map.show();
+  };
+
   let hush = 0;
   const say = (text: string): void => {
     $('say').textContent = text;
@@ -50,9 +58,12 @@ async function begin(): Promise<void> {
     hour: () => world.grant('hour'),
     season: () => world.grant('season'),
     sound: () => world.grant('sound'),
+    map: () => void openMap(),
   };
   const hands = new Hands(canvas, { walk: $('walk'), gaze: $('gaze') }, orders);
   $('act').onclick = orders.act;
+  $('open').onclick = orders.map;
+  $<HTMLDialogElement>('map').onclose = () => canvas.focus();
   // for whoever is working on the game: ?gate in the address shows what is let in to the world
   $('gate').hidden = !asked.has('gate');
   $('gate').onclick = () => showGate(world);
@@ -84,7 +95,8 @@ async function begin(): Promise<void> {
     if (canvas.width !== size.w || canvas.height !== size.h) view.renderer.setSize(size.w, size.h, false);
     live(dt);
     const cam = you.aim(size.w / size.h);
-    view.draw(cam, dt, size);
+    if (map?.open) map.draw(performance.now()); // it covers the valley, which rests its picture meanwhile
+    else view.draw(cam, dt, size);
     tag.show(you.offer(), (spot) => you.onPicture(spot));
     const { x, y: high, z } = cam.position;
     const way = cam.matrixWorld.elements;
@@ -102,7 +114,7 @@ async function begin(): Promise<void> {
     const gone = (now - last) / 1000;
     last = now;
     frame(Math.min(0.1, gone));
-    if (!document.hidden) pace.learn(gone);
+    if (!document.hidden && !map?.open) pace.learn(gone);
     if (now - shown > 200) {
       shown = now;
       words();

@@ -11,6 +11,7 @@ export interface Orders {
   hour(): void;
   season(): void;
   sound(): void;
+  map(): void;
 }
 const HELD: Record<string, readonly [number, number]> = {
   w: [1, 0], arrowup: [1, 0], s: [-1, 0], arrowdown: [-1, 0], a: [0, -1], d: [0, 1],
@@ -41,7 +42,7 @@ export class Hands {
     this.walk = new Stick(sticks.walk);
     this.gaze = new Stick(sticks.gaze);
     const press: Record<string, () => void> = {
-      e: orders.act, v: orders.way, t: orders.hour, y: orders.season, m: orders.sound,
+      e: orders.act, v: orders.way, t: orders.hour, y: orders.season, h: orders.sound, m: orders.map,
       '+': () => orders.zoom(1.2), '=': () => orders.zoom(1.2), '-': () => orders.zoom(1 / 1.2),
     };
     addEventListener('keydown', (e) => {
