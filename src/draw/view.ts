@@ -104,6 +104,7 @@ function* drawn(beings: World['beings'], year: Year): Generator<Drawn> {
 function restPose(b: World['beings'][0]): World['beings'][0]['pose'] {
   const p = b.placement;
   const rail = { x: 0, y: 0, z: 0, turn: 0, climb: 0, gone: 0, speed: 0 };
-  const senses = { time: 0, hour: 12, visitor: null, act: '', ground: () => 0, dry: () => true, lake: () => 99, others: [], rail: () => rail };
+  const senses = { time: 0, hour: 12, visitor: null, act: '', ground: () => 0,
+    dry: () => true, free: () => true, lake: () => 99, others: [], rail: () => rail };
   return b.thing.pose!(b.thing.start?.(p.seed, p.at, p.index), senses);
 }

@@ -10,6 +10,7 @@ import { apply, bent } from '../src/lib/matrix.ts';
 import { along } from '../src/map/railway.ts';
 import { curveOf } from '../src/things/bridges.ts';
 import { firstStep, highest, stepAfter } from '../src/draw/pace.ts';
+import type { Hopping } from '../src/abilities/hop.ts';
 import { swimmer, trail } from '../src/abilities/swim.ts';
 import { Paths } from '../src/player/walk.ts';
 import { perch } from '../src/sound/perch.ts';
@@ -166,6 +167,28 @@ for (const { placement: p } of ducks) {
   const spots = Array.from({ length: 60 }, (_, k) => [x + Math.sin(k / 9.5) * 7.5, z + Math.cos(k / 9.5) * 7.5] as const);
   must('and you can walk to where they see you', spots.some(([a, b]) => lake(a, b) > 0.3 && lake(a, b) < 2 && reached(a, b, 0.6)));
 }
+// ---- the rabbits
+const rabbits = w.beings.filter((b) => b.thing.id === 'rabbit');
+const holes = w.beings.filter((b) => b.thing.id === 'burrow');
+must('every rabbit has a hole of its own', rabbits.length > 12 && rabbits.length === holes.length, `${rabbits.length}, ${holes.length}`);
+must('and lives at its mouth', rabbits.every((r, k) => Math.hypot(r.placement.at[12] - holes[k].at[12], r.placement.at[14] - holes[k].at[14]) < 0.15));
+must('there are rabbits a short walk from the station',
+  rabbits.some((r) => Math.hypot(r.at[12] - firnmere.station[0], r.at[14] - firnmere.station[1]) < 28 && reached(r.at[12], r.at[14], 1)));
+must('the lawn by their holes is short', holes.every((h) => w.land.cropped(h.at[12], h.at[14]) < 0.5) && w.land.cropped(0, -60) === 1);
+let nearest = Infinity;
+{
+  const live = world();
+  live.state.flowing = false;
+  live.state.hour = 9;
+  const [first] = live.beings.filter((b) => b.thing.id === 'rabbit');
+  const all = live.beings.filter((b) => b.thing.id === 'rabbit').slice(0, 3);
+  const mounds = live.beings.filter((b) => b.thing.id === 'burrow').slice(0, 3);
+  for (let k = 0; k < 6000; k++) {
+    live.step(0.05, [first.placement.at[12], first.placement.at[14]]);
+    for (const { state } of all) for (const m of mounds) nearest = Math.min(nearest, Math.hypot((state as Hopping).to.x - m.at[12], (state as Hopping).to.z - m.at[14]));
+  }
+}
+between('in five minutes no rabbit sits in a mound: units from the middle of one', nearest, 0.11, 0.2);
 must('you cannot walk on the lake', !reached(0, 0, 1));
 must('you can walk to the train', reached(trainAt(land.railway, 0, 8).x, trainAt(land.railway, 0, 8).z, 2.4));
 

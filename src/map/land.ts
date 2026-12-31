@@ -40,6 +40,8 @@ export class Land {
   readonly lanes: Lane[];
   readonly fords: Ford[] = [];
   readonly floors: Floor[] = [];
+  /** lawns that animals keep short */
+  readonly lawns: { readonly x: number; readonly z: number; readonly r: number }[] = [];
 
   constructor(map: MapPlan) {
     this.map = map;
@@ -182,6 +184,11 @@ export class Land {
   /** How far to the nearest built floor; 0 on it. */
   toFloor(x: number, z: number): number {
     return this.floors.reduce((m, f) => Math.min(m, Math.max(0, offLine(x, z, f.ax, f.az, f.bx, f.bz) - f.half)), FAR);
+  }
+
+  /** How long the grass is left by whoever grazes there, 0 to 1. */
+  cropped(x: number, z: number): number {
+    return this.lawns.reduce((m, l) => Math.min(m, mix(0.24, 1, smooth(l.r * 0.55, l.r, Math.hypot(x - l.x, z - l.z)))), 1);
   }
 
   slope(x: number, z: number): number {

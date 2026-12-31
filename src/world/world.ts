@@ -94,7 +94,7 @@ export class World {
       time: state.time, hour: state.hour, visitor: you.aboard ? null : [you.x, you.z], act: '',
       ground: (x, z) => land.at(x, z),
       dry: (x, z) => land.inside(x, z) && this.site.open(x, z, 0.9),
-      lake: land.map.lake, others: this.movers,
+      free: (x, z) => this.site.free(x, z, 0.05), lake: land.map.lake, others: this.movers,
       rail: (back) => trainAt(land.railway, state.time, back),
     };
   }

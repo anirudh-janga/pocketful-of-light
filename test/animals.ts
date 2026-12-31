@@ -8,7 +8,7 @@ import { STILL, apply, times } from '../src/lib/matrix.ts';
 import { between, must } from './say.ts';
 // A foot that is down stays where it is, whatever the ground, and nobody wanders into the water.
 const LANDS = { flat: () => 0, slope: (x: number) => x * 0.3, uneven: (x: number, z: number) => 0.06 * Math.sin(x * 2.1) * Math.cos(z * 1.7) };
-const anywhere = { time: 0, hour: 11, lake: () => 9, others: [], dry: () => true, rail: () => ({ x: 0, y: 0, z: 0, turn: 0, climb: 0, gone: 0, speed: 0 }) };
+const anywhere = { time: 0, hour: 11, lake: () => 9, others: [], dry: () => true, free: () => true, rail: () => ({ x: 0, y: 0, z: 0, turn: 0, climb: 0, gone: 0, speed: 0 }) };
 for (const animal of [cow, fox, hare] as readonly Thing<Walking>[]) {
   for (const [land, ground] of Object.entries(LANDS)) {
     let n = animal.start!(7, STILL, 1);
@@ -48,7 +48,7 @@ for (const animal of [cow, fox, hare] as readonly Thing<Walking>[]) {
 const habits = { nimble: 1.6, round: 0.15, pace: 0.3, range: 6, shy: 2, pastimes: [['graze', 5], ['look', 3]] as const };
 const senses = {
   time: 0, hour: 11, visitor: null, act: '', ground: () => 0, dry: (x: number) => x > -1.5,
-  lake: () => -9, others: [], rail: () => ({ x: 0, y: 0, z: 0, turn: 0, climb: 0, gone: 0, speed: 0 }),
+  free: () => true, lake: () => -9, others: [], rail: () => ({ x: 0, y: 0, z: 0, turn: 0, climb: 0, gone: 0, speed: 0 }),
 };
 let s = settle(5, STILL, 'graze');
 let furthest = 0;

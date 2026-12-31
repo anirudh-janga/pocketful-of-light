@@ -83,7 +83,7 @@ must('no dawn chorus in winter', mixOf({ ...heard, hour: 6.5, stars: 0 }).dawn =
 // ---- the hare leaves the ground, and comes down again
 const ups = Array.from({ length: 100 }, (_, k) => hop(k * 0.006, 1).up);
 // its feet are joined on, and those it stands on are on the ground, whatever it does
-const senses = { time: 0, hour: 11, visitor: null, act: '', ground: () => 0, dry: () => true,
+const senses = { time: 0, hour: 11, visitor: null, act: '', ground: () => 0, dry: () => true, free: () => true,
   lake: () => -9, others: [], rail: () => ({ x: 0, y: 0, z: 0, turn: 0, climb: 0, gone: 0, speed: 0 }) };
 const state = hare.start!(7, STILL, 0);
 let [loose, high] = [0, 0];

@@ -30,6 +30,8 @@ export interface Hopping {
   loaf: number;
   alert: number;
   joy: number;
+  /** seconds you have been near: after a while it is used to you, and goes on with its day */
+  used: number;
   /** how far its head is turned to you */
   facing: number;
   /** how far it has gone in under the ground, 0 to 1 */
@@ -44,6 +46,7 @@ const LONG = 0.135; // units to a hop, 40 cm
 const MOST = 0.75; // radians it turns in one hop
 const RANGE = 2.6; // units from home
 const [SHY, PETTED, FOND] = [2.6, 4.5, 22]; // units, seconds, seconds
+const CALM = 6; // seconds
 const [NEAR, OFF] = [0.8, 1.3]; // it stops this near to you, and comes on when you are this far
 const PASTIMES: readonly (readonly [Mood, number])[] = [['nibble', 9], ['nibble', 7], ['up', 3.5], ['wash', 6], ['loaf', 9]];
 /** Out in the morning and in the evening, and under the ground for the rest. */
@@ -54,7 +57,7 @@ export function hopper(seed: number, at: Mat4): Hopping {
   const print = { x: at[12], z: at[14], turn: d.next() * TAU };
   return {
     mood: 'nibble', left: d.between(1, 8), from: print, to: print, t: 1, pause: 0, glad: false, goal: [print.x, print.z], home: [print.x, print.z],
-    down: 1, up: 0, wash: 0, loaf: 0, alert: 0, joy: 0, facing: 0, inside: 0, hops: 0, rolls: 0, seed,
+    down: 1, up: 0, wash: 0, loaf: 0, alert: 0, joy: 0, used: 0, facing: 0, inside: 0, hops: 0, rolls: 0, seed,
   };
 }
 
@@ -69,32 +72,42 @@ function choose(s: Hopping, senses: Senses): Hopping {
     for (let k = 0; k < 8; k++) {
       const [a, r] = [d.next() * TAU, d.between(0.3, 1) * RANGE * (1 - k / 10)];
       const goal = [s.home[0] + Math.sin(a) * r, s.home[1] + Math.cos(a) * r] as const;
-      if (senses.dry(...goal)) return { ...n, mood: 'go', goal, left: 20 };
+      if (senses.dry(...goal) && senses.free(...goal)) return { ...n, mood: 'go', goal, left: 20 };
     }
   }
   const [mood, long] = d.pick(PASTIMES);
   return { ...n, mood, left: long * d.between(0.7, 1.4) };
 }
 
+const ROUND = [0, 0.7, -0.7, 1.3, -1.3]; // radians it tries to either side when something is in the way
+
 /** The next footprint on the way to its goal, or null if there is no going on. */
 function next(s: Hopping, senses: Senses): Print | null {
   const { to } = s;
   const d = dice(s.seed).part(`hop ${s.hops}`);
   const off = veer(to.turn, Math.atan2(s.goal[0] - to.x, s.goal[1] - to.z));
-  const turn = to.turn + clamp(off, -MOST, MOST);
-  const long = Math.min(gap(to, s.goal), LONG * (s.mood === 'follow' ? 1.35 : 1) * d.between(0.75, 1.1)) * smooth(2.4, 0.7, Math.abs(off));
-  const print = { x: to.x + Math.sin(turn) * long, z: to.z + Math.cos(turn) * long, turn };
-  const taken = senses.others.some((o) => { // somebody sits there, and it is not the rabbit itself
-    const [now, then] = [to, print].map((p) => gap(p, [o[12], o[14]]));
+  const far = LONG * (s.mood === 'follow' ? 1.35 : 1) * d.between(0.75, 1.1);
+  for (const aside of ROUND) {
+    const turn = to.turn + clamp(off + aside, -MOST, MOST);
+    const long = Math.min(gap(to, s.goal), far) * smooth(2.4, 0.7, Math.abs(off));
+    const print = { x: to.x + Math.sin(turn) * long, z: to.z + Math.cos(turn) * long, turn };
+    if (senses.act || gap(print, s.home) < 0.06 || clear(print, to, senses)) return print;
+  }
+  return null;
+}
+function clear(print: Print, from: Print, { dry, free, others }: Senses): boolean {
+  if (!dry(print.x, print.z) || !free(print.x, print.z)) return false;
+  return !others.some((o) => { // somebody sits there, and it is not the rabbit itself
+    const [now, then] = [from, print].map((p) => gap(p, [o[12], o[14]]));
     return then < 0.16 && now > 0.02 && then < now;
   });
-  return taken || (!senses.act && !senses.dry(print.x, print.z)) ? null : print;
 }
 
 export function hop(s: Hopping, senses: Senses, dt: number): Hopping {
   let n: Hopping = { ...s, left: s.left - dt, pause: s.pause - dt };
   const { visitor, act } = senses;
   const you = visitor ? gap(n.to, visitor) : Infinity;
+  n.used = you < SHY ? Math.min(CALM + 20, n.used + dt) : Math.max(0, n.used - dt * 0.5);
   const late = !act && !about(senses.hour) && n.mood !== 'follow' && n.mood !== 'pet';
   if (act) {
     const mood = act === 'hop' ? 'go' : act === 'watch' ? 'still' : act === 'glad' ? 'loaf' : act as Mood;
@@ -109,7 +122,7 @@ export function hop(s: Hopping, senses: Senses, dt: number): Hopping {
     if (n.left <= 0 || !visitor) n = choose(n, senses);
   } else if (late) {
     n = { ...n, mood: 'go', goal: n.home, left: 20 };
-  } else if (you < SHY && n.inside < 0.5) { // it holds quite still, and hopes
+  } else if (you < SHY && n.used < CALM && n.inside < 0.5) { // it holds quite still, and hopes
     n = { ...n, mood: 'still', left: Math.max(n.mood === 'still' ? n.left : 3, 1) };
   } else if (n.left <= 0) n = choose(n, senses);
 
@@ -146,7 +159,7 @@ export const petted = (s: Hopping): Hopping => ({ ...s, mood: 'pet', left: PETTE
 export const called = (s: Hopping): Hopping => (s.mood === 'pet' ? s : { ...s, mood: 'follow', left: FOND });
 
 /** How high a foot is on its way: it comes up smartly, clear of the ground before it goes far. */
-const clear = (on: number): number => Math.sqrt(Math.sin(on * Math.PI));
+const raised = (on: number): number => Math.sqrt(Math.sin(on * Math.PI));
 
 /** How far the forefeet, the hind feet and the body are from the first print to the second, and how high in the air. */
 export function stride({ t, glad }: Hopping): { fore: number; hind: number; body: number; lift: number; foreUp: number; hindUp: number } {
@@ -156,7 +169,7 @@ export function stride({ t, glad }: Hopping): { fore: number; hind: number; body
     return { fore: on, hind: on, body: on, lift: air, foreUp: air, hindUp: air };
   }
   const [fore, hind] = [smooth(0.05, 0.58, t), smooth(0.32, 0.92, t)];
-  return { fore, hind, body: (fore + hind) / 2, lift, foreUp: clear(fore), hindUp: clear(hind) };
+  return { fore, hind, body: (fore + hind) / 2, lift, foreUp: raised(fore), hindUp: raised(hind) };
 }
 export const between = ({ from, to }: Hopping, on: number): Print => ({
   x: mix(from.x, to.x, on), z: mix(from.z, to.z, on), turn: mix(from.turn, to.turn, on),
