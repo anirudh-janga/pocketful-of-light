@@ -18,6 +18,7 @@ const PARTS = [
   'clock',
   'weather-house',
   'nest-box',
+  'lamp',
   'atlas',
   'world',
   'year',

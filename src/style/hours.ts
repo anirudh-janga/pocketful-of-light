@@ -87,12 +87,19 @@ export function tableHour(hour: number, tilt: number): number {
   return RISE + ((h - up) / (down - up)) * (SET - RISE);
 }
 
-export function daylight(hour: number, tilt: number): Daylight {
+/** The two rows of the table on either side of an hour, and how far it is from one to the other. */
+function rows(hour: number, tilt: number): [Row, Row, number] {
   const h = tableHour(hour, tilt);
   let k = 0;
   while (k < HOURS.length - 2 && HOURS[k + 1][0] <= h) k++;
   const [[h0, a], [h1, b]] = [HOURS[k], HOURS[k + 1]];
-  return mixed(a, b, clamp((h - h0) / (h1 - h0)));
+  return [a, b, clamp((h - h0) / (h1 - h0))];
+}
+export const daylight = (hour: number, tilt: number): Daylight => mixed(...rows(hour, tilt));
+/** How strongly lamps burn at an hour: 0 by day, and about 2 at night. */
+export function lamplight(hour: number, tilt: number): number {
+  const [a, b, t] = rows(hour, tilt);
+  return mix(a.lamp, b.lamp, t);
 }
 
 /** Where the sun stands: east is +x, south is +z. The real sums for this latitude. */
