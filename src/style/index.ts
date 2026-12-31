@@ -15,5 +15,5 @@ export type { Field, FieldCover, FieldPictures } from './field.ts';
 export { groundMaterial, mountainMaterial } from './ground.ts';
 export { Meadow } from './grass.ts';
 export { lakeMaterial, streamMaterial } from './water.ts';
-export { Mirror } from './mirror.ts';
+export { Mirror, underWater } from './mirror.ts';
 export { TILT, daylight, moonAt, sunAt } from './hours.ts';

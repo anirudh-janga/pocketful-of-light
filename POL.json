@@ -3185,6 +3185,62 @@
               "date": "2026-12-31",
               "by": "Anirudh"
             }
+          },
+          {
+            "id": 982104,
+            "wave_id": 1002,
+            "position": 24,
+            "title": "Make the game run smoothly on an iPhone",
+            "goal": "No choppiness on an iPhone, on foot or by train, and the picture looks as it did.",
+            "details": "Anirudh found the game janky on an iPhone on 2026-12-31. Measured at phone size: 7.0 million triangles and 1,430 calls to a frame by the first view, of which the night's work (shadows close by, turf) added about a fifth. The pace went by the middle frame, which looks quick even when every third is late, so phones climbed a step and stayed there.",
+            "status": "done",
+            "assignee": "Fix choppy gameplay on iPhone",
+            "blocked_reason": "",
+            "summary": "Grass in squares of 2 units, none where turf stands. Things out of view are left out of the view itself. On phones the wide shadows and the reflection are drawn by turns and with less detail. Only what changed is sent to the graphics chip. The pace goes by how long frames take together, and phones do not climb.",
+            "started_at": 1798729324226,
+            "completed_at": 1798732924226,
+            "code": "POL-980",
+            "worked_by": [],
+            "tasks": [],
+            "checks": [
+              {
+                "id": 982105,
+                "story_id": 982104,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "A phone has at most half as much to draw as before, by the first view and from the train.",
+                "status": "passed",
+                "evidence": "7.0 to 2.9 million triangles by the first view, 4.5 to 2.1 from the train; calls 1,432 to 796 and 960 to 560. npm run check -- demo holds the limit.",
+                "checked_by": "claude",
+                "checked_at": 1798732924226
+              },
+              {
+                "id": 982106,
+                "story_id": 982104,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "The picture looks the same at phone size.",
+                "status": "passed",
+                "evidence": "Four views side by side before and after; style pictures kept again, as the blades stand in other spots.",
+                "checked_by": "claude",
+                "checked_at": 1798732924226
+              },
+              {
+                "id": 982107,
+                "story_id": 982104,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "It holds 60 frames a second on Anirudh's iPhone.",
+                "status": "pending",
+                "evidence": "Needs the phone: open the game with ?pace in the address.",
+                "checked_by": "",
+                "checked_at": null
+              }
+            ],
+            "added": {
+              "date": "2026-12-31",
+              "by": "Anirudh"
+            }
           }
         ],
         "agent_checks": []

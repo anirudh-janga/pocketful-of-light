@@ -8,7 +8,7 @@ import { detailOf, levelFor } from '../detail/sizer.ts';
 import type { Mat4 } from '../lib/matrix.ts';
 import { smooth } from '../lib/numbers.ts';
 import { stand, times } from '../lib/matrix.ts';
-import { closeBy, leafMaterial, leafShadow, shadesNear, solidMaterial, solidShadow } from '../style/index.ts';
+import { closeBy, leafMaterial, leafShadow, shadesNear, solidMaterial, solidShadow, underWater } from '../style/index.ts';
 // Draws every thing there is, however many. All that share a shape are drawn together, in
 // up to four groups by how much detail they need just now.
 
@@ -23,62 +23,118 @@ const RISE = [7, 17] as const; // dots
 const NOTICED = 60; // dots
 const BLOOMS = 'Flowers';
 
+/** Some of one shape that are drawn: where each stands, and its detail and snow. */
+class Row {
+  private readonly at: Mat4[] = [];
+  private readonly now: number[] = [];
+  many = 0;
+  add(m: Mat4, detail: number, snow: number): void {
+    const k = this.many++;
+    this.at[k] = m;
+    this.now[k * 2] = detail;
+    this.now[k * 2 + 1] = snow;
+  }
+  /** Writes itself into the lists for the graphics chip, and says which of the two it changed. */
+  write(all: Float32Array, now: Float32Array, from: number): { moved: boolean; grew: boolean } {
+    let [moved, grew] = [false, false];
+    for (let k = 0; k < this.many; k++) {
+      const m = this.at[k];
+      const a = (from + k) * 16;
+      for (let i = 0; i < 16; i++) {
+        const v = Math.fround(m[i]);
+        if (all[a + i] === v) continue;
+        all[a + i] = v;
+        moved = true;
+      }
+      for (let i = 0; i < 2; i++) {
+        const v = Math.fround(this.now[k * 2 + i]);
+        if (now[(from + k) * 2 + i] === v) continue;
+        now[(from + k) * 2 + i] = v;
+        grew = true;
+      }
+    }
+    return { moved, grew };
+  }
+}
+
+/** Who is drawn, in the order they are kept: each picture draws the first so many, and no more than it shows.
+ * near: whoever throws a shadow into the fine picture. seen: the others in view. round: only for the wide shadows and the water. */
+type Place = 'near' | 'seen' | 'round';
+
 class Batch {
   readonly mesh: THREE.InstancedMesh;
   private now: THREE.InstancedBufferAttribute;
   private room = 16;
-  count = 0;
-  /** the first so many are near enough for the fine picture of the shadows */
-  near = 0;
-  constructor(geometry: THREE.BufferGeometry, material: THREE.Material, shadow: THREE.Material, tall: boolean, scene: THREE.Object3D) {
+  private readonly rows: Record<Place, Row> = { near: new Row(), seen: new Row(), round: new Row() };
+  /** all its corners */
+  private readonly corners: number;
+  /** `upTo`: how many of its corners belong to the first so many levels. `rough` says whether fewer than all will do. */
+  constructor(geometry: THREE.BufferGeometry, material: THREE.Material, shadow: THREE.Material, tall: boolean, scene: THREE.Object3D,
+    upTo: readonly number[], rough: () => boolean) {
+    this.corners = geometry.drawRange.count;
     this.mesh = new THREE.InstancedMesh(geometry, material, this.room);
-    this.mesh.frustumCulled = false;
-    this.mesh.castShadow = true;
-    this.mesh.receiveShadow = true;
-    this.mesh.customDepthMaterial = shadow;
-    this.mesh.onBeforeShadow = (_r, _o, _c, from) => { this.mesh.count = closeBy(from) ? this.near : tall ? this.count : 0; };
-    this.mesh.onAfterShadow = () => { this.mesh.count = this.count; };
-    if (tall) this.mesh.layers.enable(1); // it is reflected in water
+    const { mesh, rows } = this;
+    mesh.frustumCulled = false;
+    mesh.matrixAutoUpdate = false; // it stands where the world begins, and never moves
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    mesh.customDepthMaterial = shadow;
+    const show = (many: number, finest = 4): void => {
+      mesh.count = many;
+      geometry.drawRange.count = finest < 4 && rough() ? Math.min(upTo[Math.min(finest, upTo.length) - 1], this.corners) : this.corners;
+    };
+    const whole = (): void => show(this.count);
+    mesh.onBeforeShadow = (_r, _o, _c, from) => (closeBy(from) ? show(rows.near.many, 3) : show(tall ? this.count : 0, 2));
+    mesh.onAfterShadow = whole;
+    mesh.onBeforeRender = (_r, _s, from) => (underWater(from) ? show(this.count, 2) : show(rows.near.many + rows.seen.many));
+    mesh.onAfterRender = whole;
+    if (tall) mesh.layers.enable(1); // it is reflected in water
     this.now = new THREE.InstancedBufferAttribute(new Float32Array(this.room * 2), 2);
     geometry.setAttribute('aNow', this.now);
-    scene.add(this.mesh);
+    scene.add(mesh);
   }
-  add(m: Mat4, detail: number, snow: number, near: boolean): void {
-    if (this.count === this.room) this.grow();
-    const all = this.mesh.instanceMatrix.array as Float32Array;
-    const now = this.now.array as Float32Array;
-    let at = this.count++;
-    if (near) { // the first of the far ones makes room for it
-      const first = this.near++;
-      all.copyWithin(at * 16, first * 16, first * 16 + 16);
-      now.copyWithin(at * 2, first * 2, first * 2 + 2);
-      at = first;
-    }
-    all.set(m, at * 16);
-    now[at * 2] = detail;
-    now[at * 2 + 1] = snow;
+  get count(): number {
+    return this.rows.near.many + this.rows.seen.many + this.rows.round.many;
+  }
+  /** How many corners the view itself has of it. */
+  get drawn(): number {
+    return (this.rows.near.many + this.rows.seen.many) * this.corners;
+  }
+  clear(): void {
+    this.rows.near.many = this.rows.seen.many = this.rows.round.many = 0;
+  }
+  add(m: Mat4, detail: number, snow: number, place: Place): void {
+    this.rows[place].add(m, detail, snow);
   }
   private grow(): void {
-    this.room *= 2;
-    const [m, n] = [new Float32Array(this.room * 16), new Float32Array(this.room * 2)];
-    m.set(this.mesh.instanceMatrix.array);
-    n.set(this.now.array as Float32Array);
+    while (this.room < this.count) this.room *= 2;
     this.mesh.dispose();
-    this.mesh.instanceMatrix = new THREE.InstancedBufferAttribute(m, 16);
-    this.now = new THREE.InstancedBufferAttribute(n, 2);
+    this.mesh.instanceMatrix = new THREE.InstancedBufferAttribute(new Float32Array(this.room * 16), 16);
+    this.now = new THREE.InstancedBufferAttribute(new Float32Array(this.room * 2), 2);
     for (const a of [this.mesh.instanceMatrix, this.now]) a.setUsage(THREE.DynamicDrawUsage);
     this.mesh.geometry.dispose();
     this.mesh.geometry.setAttribute('aNow', this.now);
   }
+  /** When all have been added. Only what has changed is sent to the graphics chip: most things stand still. */
   done(): void {
-    this.mesh.count = this.count;
-    this.mesh.visible = this.count > 0;
-    if (!this.count) return;
-    this.mesh.instanceMatrix.clearUpdateRanges();
-    this.mesh.instanceMatrix.addUpdateRange(0, this.count * 16);
-    this.now.clearUpdateRanges();
-    this.now.addUpdateRange(0, this.count * 2);
-    this.mesh.instanceMatrix.needsUpdate = this.now.needsUpdate = true;
+    const { count, mesh, rows } = this;
+    mesh.count = count;
+    mesh.visible = count > 0;
+    if (!count) return;
+    if (count > this.room) this.grow();
+    let [from, moved, grew] = [0, false, false];
+    for (const row of [rows.near, rows.seen, rows.round]) {
+      const changed = row.write(mesh.instanceMatrix.array as Float32Array, this.now.array as Float32Array, from);
+      moved ||= changed.moved;
+      grew ||= changed.grew;
+      from += row.many;
+    }
+    for (const [a, changed] of [[mesh.instanceMatrix, moved], [this.now, grew]] as const) {
+      if (!changed) continue;
+      a.clearUpdateRanges();
+      a.addUpdateRange(0, count * a.itemSize);
+      a.needsUpdate = true;
+    }
   }
   drop(): void {
     this.mesh.removeFromParent();
@@ -121,6 +177,8 @@ export class Crowd {
   readonly group = new THREE.Group();
   /** above 1 on a strong machine: finer detail from further off */
   sharp = 1;
+  /** shadows from further off, and reflections, are drawn from the first two levels only; shadows close by from three */
+  rough = false;
   /** a fixed amount of detail, for looking at one thing in the catalogue */
   fixed: number | null = null;
   /** how many corners were drawn last time */
@@ -186,7 +244,8 @@ export class Crowd {
           const all = attributes(s);
           const material = kind === 'leaves' ? this.leaf : (this.rooms.get(thing) ?? this.solid);
           return Array.from({ length: made.level }, (_, l) => (s.upTo[l]
-            ? new Batch(upTo(all, s.upTo[l]), material, this.shadows[kind], f.tall, this.group) : null));
+            ? new Batch(upTo(all, s.upTo[l]), material, this.shadows[kind], f.tall, this.group,
+              s.upTo, () => this.rough) : null));
         }));
       }
     }
@@ -194,10 +253,10 @@ export class Crowd {
 
   /** `screen`: how many dots from top to bottom. */
   draw(list: Iterable<Drawn>, cam: THREE.PerspectiveCamera, screen: number, dt: number): void {
-    this.welcome(this.fixed === null ? 3 : 99);
+    this.welcome(this.fixed === null ? 1 : 99);
     for (const f of this.families.values()) {
       f.grown = Math.min(f.level, f.grown + dt * 1.4);
-      for (const kinds of f.parts.values()) for (const l of kinds) for (const b of l) if (b) b.count = b.near = 0;
+      for (const kinds of f.parts.values()) for (const l of kinds) for (const b of l) b?.clear();
     }
     this.view.setFromProjectionMatrix(this.m.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     const lens = (screen * cam.projectionMatrix.elements[5]) / 2;
@@ -210,7 +269,7 @@ export class Crowd {
         for (const l of kinds) {
           for (const b of l) {
             b?.done();
-            if (b) this.corners += b.count * b.mesh.geometry.drawRange.count;
+            if (b) this.corners += b.drawn;
           }
         }
       }
@@ -220,10 +279,10 @@ export class Crowd {
   private one(d: Drawn, eye: THREE.Vector3, lens: number): void {
     const { thing } = d;
     let { at } = d;
-    const scale = Math.hypot(at[0], at[1], at[2]);
+    const scale = Math.sqrt(at[0] ** 2 + at[1] ** 2 + at[2] ** 2);
     const { long = 0, wide = 0, high = 0 } = thing.size;
     const size = (Math.max(long, wide, high) / METRES) * scale;
-    const gap = Math.max(0.2, Math.hypot(at[12] - eye.x, at[13] - eye.y, at[14] - eye.z) - size * 0.45);
+    const gap = Math.max(0.2, Math.sqrt((at[12] - eye.x) ** 2 + (at[13] - eye.y) ** 2 + (at[14] - eye.z) ** 2) - size * 0.45);
     const dots = (size * lens) / gap;
     if (dots < LEAST) return;
     const blooms = thing.group === BLOOMS;
@@ -245,14 +304,15 @@ export class Crowd {
     if (!f.level) return;
     const detail = Math.min(want, f.grown);
     const l = Math.min(levelFor(detail), f.level) as Level;
+    const place = near ? 'near' : inView ? 'seen' : 'round';
     const snow = thing.where ? 0 : 1; // what moves about shakes it off
     for (const [name, kinds] of f.parts) {
       const spots = d.pose?.[name];
       for (const batches of kinds) {
         const b = batches[l - 1];
         if (!b) continue;
-        if (!d.pose) b.add(at, detail, snow, near);
-        else for (const p of spots ?? []) b.add(times(at, p), detail, snow, near);
+        if (!d.pose) b.add(at, detail, snow, place);
+        else for (const p of spots ?? []) b.add(times(at, p), detail, snow, place);
       }
     }
   }

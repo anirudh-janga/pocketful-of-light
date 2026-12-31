@@ -1,5 +1,5 @@
 import { smooth } from '../../lib/numbers.ts';
-import { TURF_ENDS } from './turf.ts';
+import { LAWN, TURF_ENDS } from './turf.ts';
 // One blade of grass: where it stands, how it bends, and its colour from root to tip. Its
 // numbers tell how near the edge of a lane it is: `rim`, the last before it, hang out over it.
 /** How many to a square unit, so far off, in numbers and on the graphics chip. The two must say the same. */
@@ -41,7 +41,7 @@ export const LEAVES = `
   if(hs(lc)<leaves*.5) vTint=mix(vTint,mix(vec3(.72,.4,.07),vec3(.6,.17,.05),step(.6,pick))*(.75+.6*pick),smoothstep(.3,.62,t));`;
 
 export const BLADE = `${LENGTH}
-  float brief=1.-smoothstep(.36,.8,kept); // a lawn: close by, the blades of shaders/turf.ts stand here instead
+  float brief=1.-smoothstep(${LAWN},.8,kept); // a lawn: close by, the blades of shaders/turf.ts stand here instead
   float beside=1.-smoothstep(1.2,2.6,ed.x), rim=1.-smoothstep(.38,.7,ed.x); // close to a lane; and the last before it
   float R=distance(xz,cameraPosition.xz), want=min(3700.,6800.*pow(max(R,1.),-1.43))*
     mix(1.+.3*rim,1.,smoothstep(1.,5.,R))*(1.-smoothstep(48.,60.,R))*uThick*(1.-brief*(1.-smoothstep(${TURF_ENDS[0]}.,${TURF_ENDS[1]}.,R))), rank=aP.z*MOST;

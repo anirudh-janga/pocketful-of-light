@@ -10,6 +10,7 @@ import type { FieldPictures } from '../style/index.ts';
 import { iceOn, towards } from '../world/weather.ts';
 import { CALM } from '../core/thing.ts';
 import type { Year } from '../core/thing.ts';
+import { Turns } from './turns.ts';
 import { waterOf } from './water.ts';
 // Draws the world. It reads the world and never changes it.
 export class View {
@@ -20,6 +21,8 @@ export class View {
   readonly painter: Painter;
   readonly meadow: Meadow;
   readonly mirror: Mirror;
+  /** whether the wide shadows and the reflection are drawn by turns */
+  readonly turns = new Turns();
   private readonly world: World;
   private readonly store: Store;
   private ground: THREE.Group;
@@ -46,6 +49,7 @@ export class View {
 
   /** After something was let in that levels the ground it stands on. */
   relay(): void {
+    this.meadow.relay();
     const cover = coverOf(this.world.land);
     const next = fieldPictures(fieldOf(this.world.land), cover);
     for (const k of ['tH', 'tCol', 'tMap', 'tEdge', 'tKept'] as const) {
@@ -56,6 +60,12 @@ export class View {
     this.ground.traverse((o) => { if (o instanceof THREE.Mesh) o.geometry.dispose(); });
     this.ground = groundMesh(this.world.land, cover, this.pictures);
     this.scene.add(this.ground);
+  }
+
+  /** Spares a machine with less to give: far shadows and reflections are drawn with less detail, and by turns. */
+  spare(on: boolean): void {
+    this.turns.on = this.crowd.rough = this.mirror.rough = this.mirror.spare = on;
+    light.uShadeFine.value = on ? 2 : 4;
   }
 
   private cold(): number {
@@ -81,7 +91,9 @@ export class View {
     this.sky.follow(cam.position);
     this.crowd.draw(drawn(beings, year), cam, size.h, dt);
     this.meadow.update(cam);
-    this.mirror.update(this.scene, cam);
+    const due = this.turns.next(cam, light.uSun.value);
+    this.sky.rest(!due.shade);
+    this.mirror.update(this.scene, cam, !due.water);
     this.painter.render(this.scene, cam, { ...size, lamp: this.sky.now.lamp });
   }
 
