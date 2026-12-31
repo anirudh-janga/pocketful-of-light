@@ -50,6 +50,8 @@ export interface Use<State = unknown> {
   /** its middle, from where it stands, and how large it is to tap */
   middle: V3;
   round: number;
+  /** how far over its middle the label stands, for what has a face to keep clear */
+  over?: number;
   /** what using it asks of the whole world, as a clock does of the hour */
   wish?: Wish;
   /** only from the side it faces, as with a cow in her stall */
