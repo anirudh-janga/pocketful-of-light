@@ -41,7 +41,7 @@ export const barn: Thing = {
       });
     }
     stalls(s, dark);
-    for (const z of [1.2, -0.5]) lantern(s, [0, EAVES - 0.05, z], 0.2);
+    for (const z of [1.2, -0.5]) lantern(s, [0, EAVES - 0.02, z], 0.23);
     s.level(2, () => s.box([-HALF + 0.42, 0.98, FRONT + 0.14], [0.03, 0.03, 0.24], dark));
     lantern(s, [-HALF + 0.42, 0.97, FRONT + 0.24], 0.06);
     yard(s);
@@ -151,8 +151,9 @@ function heap(s: Shaper, at: V3, [rx, ry, rz]: V3, name: string, stalks = 70): v
       const [a, up] = [roll.between(0, TAU), roll.between(0.05, 1)];
       const out = Math.sqrt(1 - up * up);
       const on: V3 = [at[0] + Math.sin(a) * out * rx * 0.95, at[1] + up * ry * 0.95, at[2] + Math.cos(a) * out * rz * 0.95];
+      const root: V3 = [mix(at[0], on[0], 0.7), mix(at[1], on[1], 0.7), mix(at[2], on[2], 0.7)]; // well inside the lump
       const to: V3 = [on[0] + roll.between(-0.09, 0.09), on[1] + roll.between(-0.03, 0.05), on[2] + roll.between(-0.09, 0.09)];
-      s.tube(on, to, 0.0035, 0.002, { color: roll.pick(HAY) }, 3, false);
+      s.tube(root, to, 0.0035, 0.002, { color: roll.pick(HAY) }, 3, false);
     }
   });
 }
@@ -177,8 +178,8 @@ function stalls(s: Shaper, dark: Paint): void {
     for (let k = 0; k < 700; k++) {
       const out = k % 6 === 0;
       const x = out ? roll.between(-0.3, 0.3) : (roll.chance(0.5) ? 1 : -1) * roll.between(0.53, 1.45);
-      const z = out ? roll.between(-1.6, FRONT - 0.12) : roll.between(-1.75, 1.75);
-      const [a, l, y] = [roll.between(0, Math.PI), roll.between(0.03, 0.08), out ? FLOOR + 0.006 : FLOOR + roll.between(0.03, 0.05)];
+      const z = out ? roll.between(-1.6, FRONT - 0.12) : roll.between(-1.66, 1.75);
+      const [a, l, y] = [roll.between(0, Math.PI), roll.between(0.03, 0.08), FLOOR + (out ? 0.001 : roll.between(0.026, 0.032))];
       s.tube([x - Math.cos(a) * l, y, z - Math.sin(a) * l], [x + Math.cos(a) * l, y + roll.between(0, 0.02), z + Math.sin(a) * l],
         0.004, 0.003, { color: roll.pick(HAY) }, 3, false);
     }
@@ -208,7 +209,7 @@ function yard(s: Shaper): void {
       s.tube([0, 0.15, 0], [0, 0.19, 0], 0.062, 0.036, tin, 14);
       s.tube([0, 0.19, 0], [0, 0.225, 0], 0.036, 0.042, tin, 14);
       s.level(3, () => {
-        s.tube([0, 0.226, 0], [0, 0.238, 0], 0.046, 0.042, tin, 14);
+        s.tube([0, 0.222, 0], [0, 0.238, 0], 0.046, 0.042, tin, 14);
         for (const m of [-1, 1]) s.tube([m * 0.06, 0.13, 0], [m * 0.046, 0.19, 0], 0.006, 0.006, tin, 6);
         for (const y of [0.03, 0.12]) s.tube([0, y, 0], [0, y + 0.008, 0], 0.065, 0.065, tin, 14);
       });

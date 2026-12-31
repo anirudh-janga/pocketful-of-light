@@ -27,7 +27,7 @@ export const station: Thing = {
       for (const m of [1, -1]) {
         s.frame(stand(0, 0, 0, m > 0 ? 0 : Math.PI), () => {
           for (const x of [-0.55, 0.55]) window(s, [x, 0.85, long / 2 + 0.01], 0.3, 0.42, { frame, shutters });
-          window(s, [0, 1.75, long / 2 + 0.02], 0.26, 0.28, { frame });
+          window(s, [0, 1.75, long / 2 + 0.01], 0.26, 0.28, { frame });
         });
       }
     });
@@ -58,16 +58,20 @@ function canopy(s: Shaper, front: number, wood: Paint): void {
   s.level(2, () => {
     s.frame(stand(0, 1.24, front + 0.32, 0, 1, 0.2), () => s.box([0, 0, 0], [3.2, 0.035, 0.75], { color: '#a65f45', kind: 'shingle' }));
     for (const x of [-1.45, -0.5, 0.5, 1.45]) {
-      s.box([x, 0.62, front + 0.62], [0.06, 1.05, 0.06], wood);
+      s.box([x, 0.575, front + 0.62], [0.06, 1.21, 0.06], wood); // from under the platform up into the roof
       s.level(3, () => s.frame(stand(x, 1.02, front + 0.48, 0, 1, 0.8), () => s.box([0, 0, 0], [0.04, 0.3, 0.04], wood)));
     }
   });
 }
 function bench(s: Shaper, x: number, z: number, wood: Paint): void {
   s.level(2, () => {
-    s.box([x, 0.33, z], [0.5, 0.02, 0.14], wood);
-    for (const y of [0.42, 0.49]) s.box([x, y, z - 0.07], [0.5, 0.04, 0.014], wood);
-    for (const m of [-0.2, 0.2]) s.box([x + m, 0.25, z], [0.025, 0.16, 0.12], { color: '#3b4440', kind: 'metal' });
+    const iron: Paint = { color: '#3b4440', kind: 'metal' };
+    s.box([x, 0.25, z], [0.5, 0.02, 0.14], wood);
+    for (const y of [0.34, 0.41]) s.box([x, y, z - 0.07], [0.5, 0.04, 0.014], wood);
+    for (const m of [-0.2, 0.2]) { // legs that stand on the platform, and carry on up to hold the back
+      s.box([x + m, 0.11, z + 0.01], [0.025, 0.26, 0.1], iron);
+      s.box([x + m, 0.2, z - 0.056], [0.025, 0.44, 0.018], iron);
+    }
   });
 }
 

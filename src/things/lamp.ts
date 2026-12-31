@@ -7,7 +7,7 @@ export const lamp: Thing = {
   recipe(_look, seed, level) {
     const s = new Shaper(seed, level);
     const iron: Paint = { color: '#3b4440', kind: 'metal' };
-    s.tube([0, -0.1, 0], [0, 0.86, 0], 0.022, 0.016, iron, 8);
+    s.tube([0, -0.1, 0], [0, 0.9, 0], 0.022, 0.016, iron, 8);
     s.box([0, 0.96, 0], [0.09, 0.13, 0.09], { color: '#f2dfae', kind: 'lamp' });
     s.level(2, () => {
       s.tube([0, 0, 0], [0, 0.14, 0], 0.045, 0.024, iron, 8);

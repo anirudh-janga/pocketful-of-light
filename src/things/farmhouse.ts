@@ -80,10 +80,10 @@ const quarter = (k: number): readonly number[] => {
 function chimney(s: Shaper, z: number, ridge: number): void {
   const stone: Paint = { color: '#a59b8d', kind: 'stone' };
   s.box([0.5, ridge - 0.05, z], [0.28, 0.75, 0.34], stone);
-  s.level(2, () => s.box([0.5, ridge + 0.36, z], [0.36, 0.06, 0.42], { color: '#8f877c', kind: 'rock' }));
+  s.level(2, () => s.box([0.5, ridge + 0.35, z], [0.36, 0.06, 0.42], { color: '#8f877c', kind: 'rock' }));
   s.level(3, () => {
-    for (const m of [-1, 1]) s.box([0.5 + m * 0.1, ridge + 0.43, z], [0.05, 0.1, 0.05], stone);
-    s.box([0.5, ridge + 0.5, z], [0.4, 0.035, 0.4], { color: '#7f7a75', kind: 'rock' });
+    for (const m of [-1, 1]) s.box([0.5 + m * 0.1, ridge + 0.428, z], [0.05, 0.1, 0.05], stone);
+    s.box([0.5, ridge + 0.494, z], [0.4, 0.035, 0.4], { color: '#7f7a75', kind: 'rock' });
   });
 }
 
@@ -106,7 +106,7 @@ function balcony(s: Shaper, front: number, floor: number, wide: number, wood: Pa
       s.level(4, () => s.ball([x, y + 0.22, out + 0.008], [0.012, 0.018, 0.004], { color: tint(wood.color, -0.45) }, 8, 4));
     }
   });
-  for (const x of [-0.33, 0, 0.33]) flowerBox(s, [x * span, y + 0.31, out + 0.07], span * 0.28, flowers);
+  for (const x of [-0.33, 0, 0.33]) flowerBox(s, [x * span, y + 0.31, out + 0.063], span * 0.28, flowers);
 }
 
 function beams(s: Shaper, front: number, eaves: number, floor: number, wide: number, wood: Paint): void {
@@ -132,7 +132,7 @@ function beams(s: Shaper, front: number, eaves: number, floor: number, wide: num
 
 function woodpile(s: Shaper, x: number, z: number): void {
   const roll = s.dice('woodpile');
-  s.level(2, () => s.box([x, 0.22, z], [0.2, 0.42, 1.1], { color: '#8d6a48', kind: 'boards' }));
+  s.level(2, () => s.box([x, 0.2, z], [0.2, 0.46, 1.1], { color: '#8d6a48', kind: 'boards' }));
   s.level(3, () => {
     for (let j = 0; j < 6; j++) {
       for (let k = 0; k < 14; k++) {
@@ -141,7 +141,7 @@ function woodpile(s: Shaper, x: number, z: number): void {
         s.tube([x - 0.08, y, at], [x + 0.125, y, at], r, r, { color: roll.pick(['#c79a68', '#b98a58', '#d3ab7c']) }, 7);
       }
     }
-    s.box([x + 0.02, 0.5, z], [0.34, 0.03, 1.24], { color: '#7f6a55', kind: 'boards' });
+    s.box([x + 0.02, 0.46, z], [0.34, 0.03, 1.24], { color: '#7f6a55', kind: 'boards' });
   });
 }
 

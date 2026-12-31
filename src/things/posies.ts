@@ -44,6 +44,7 @@ export function edelweiss(p: Plant): void {
   const up = stem(s, at, add(at, round(way, 0.014, tall)), round(way + 2, 0.005), 0.0042, '#b3bf98', 2);
   const m = facing(up(1), round(way, 0.35, 1), way);
   s.frame(m, () => {
+    s.ball([0, 0.002, 0], [0.0064, 0.0045, 0.0064], plant('#b3bf98'), 6, 3); // the green cup that holds it all together
     const wool = { tip: 'point', colors: ['#dfe4d2', '#fbfbf3'], cup: 0.25 } as const;
     for (let i = 0; i < 8; i++) {
       petal(s, (i / 8) * TAU + d.between(-0.1, 0.1), { ...wool, long: d.between(0.037, 0.05), wide: 0.023, open: 1.35, curl: 1.75, out: 0.004 });
@@ -114,14 +115,14 @@ export function forgetMeNot(p: Plant): void {
       const spot = add(top, [out[0] * far, 0.016 - (out[0] ** 2 + out[2] ** 2) * (bud ? 0.016 : 0.024), out[2] * far]);
       s.tube(top, spot, bud ? 0.002 : 0.0011, bud ? 0.002 : 0.0011, plant(GREEN), 3, false);
       if (bud) {
-        for (let b = 0; b < 3; b++) s.ball(add(spot, round(b * 2, 0.004, b * 0.002)), [0.0034, 0.0044, 0.0034], plant('#e58fc2'), 5, 3);
+        for (let b = 0; b < 3; b++) s.ball(add(spot, round(b * 2, 0.0028, b * 0.002)), [0.0034, 0.0044, 0.0034], plant('#e58fc2'), 5, 3);
         continue;
       }
       const m = facing(spot, [out[0] * 1.1, 1, out[2] * 1.1], q);
       s.frame(m, () => {
         const colors = q === 3 ? ['#d99ade', '#e9b8ea'] : pick(SKIES, k);
         ring(s, 5, 0, { long: 0.0148, wide: 0.0142, open: 1.3, tip: 'small', plain: true, colors, out: 0.001 });
-        s.ball([0, 0.003, 0], [0.0031, 0.0018, 0.0031], plant('#f7cf3c'), 6, 2);
+        s.ball([0, 0.0018, 0], [0.0031, 0.0018, 0.0031], plant('#f7cf3c'), 6, 2);
       });
       close(p, m, () => ring(s, 5, TAU / 10, { long: 0.0058, wide: 0.003, open: 1.2, tip: 'small', plain: true, colors: ['#fffdf2'], out: 0.0012 }));
     }
