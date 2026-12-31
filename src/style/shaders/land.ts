@@ -1,4 +1,4 @@
-import { MOWED, PILE } from './turf.ts';
+import { CLIPPINGS, MOWED } from './turf.ts';
 // Marks on the ground, dot by dot. Close by: earth, pebbles, lanes, ballast, tufts, flowers.
 export const NEAR_MARKS = `
   vec2 wp=vec2(vW.x+vW.z*.35,vW.y*1.3+vW.z*.8);
@@ -22,7 +22,7 @@ export const NEAR_MARKS = `
     1.1)*.35)-.5)*.3;
   diffuseColor.rgb*=1.+gr*pth*tf*mix(.3,1.,fd);
   // close by the ground is seen between the blades: in their shade, and darkest between the tufts
-  float below=gr*smoothstep(.38,.41,lane)*(1.-smoothstep(2.,9.,DD))*smoothstep(.1,.5,map.a)*(1.-smoothstep(.1,.8,uSnow));
+  float below=gr*smoothstep(.38,.41,lane)*(1.-smoothstep(2.,9.,DD))*smoothstep(.1,.5,map.a)*(1.-smoothstep(.1,.8,uSnow))*(1.-${MOWED});
   float hollow=mix(.5,.72,smoothstep(1.5,5.,distance(vW.xz,cameraPosition.xz))); // right at your feet a gap is deep shade
   if(below>0.) diffuseColor.rgb*=mix(1.,hollow+.1*(1.-smoothstep(0.,.16,tuft(vW.xz,MEADOW_TUFT).z)),below);
   // short grass does not hide the ground, so the ground itself is drawn as grass: fine blades, lying every way
@@ -32,7 +32,7 @@ export const NEAR_MARKS = `
   float nap=mix(gn(one),gn(two),smoothstep(.42,.58,gn(vW.xz*7.+4.)))-.5;
   diffuseColor.rgb*=1.+turf*(nap*mix(.24,.5,smoothstep(.6,1.8,DD))*mix(1.,smoothstep(3.,6.,DD),${MOWED})*fine(one)+(gn(vW.xz*9.)-.5)*.14);
   }
-  ${PILE}
+  ${CLIPPINGS}
   vec2 fc=floor(X*1.9),fp=fract(X*1.9)-.5-(vec2(gh(fc+3.),gh(fc+8.))-.5)*.5;
   float pn=gn(X*.11+20.),kind=floor(gn(X*.07+51.)*5.99);
   vec3 fl=kind<2.?vec3(.95,.93,.86):kind<3.?vec3(.95,.72,.1):kind<4.?vec3(.8,.09,.06):vec3(.16,.26,.8);

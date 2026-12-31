@@ -1,6 +1,6 @@
 {
  "about": "Every entry of the catalogue, one row each. npm run inventory writes it again from the catalogue; stories, defects and changes are written by hand. study, drawing, check and the story of a defect are in agenda.",
- "revision": "fa836c5",
+ "revision": "c60c275",
  "since": "e29820d",
  "changes": [
   {"id":"odd-sundial","how":"added","pull":"#81","why":"A new oddity"},
@@ -42,7 +42,8 @@
   {"id":"garden-bed","how":"added","pull":"#169","why":"What grows in it"},
   {"id":"garden-planted","how":"added","pull":"#169","why":"The two together, through the year"},
   {"id":"odd-mirror","how":"added","pull":"#173","why":"A new oddity"},
-  {"id":"odd-foam","how":"added","pull":"#178","why":"A new oddity"}
+  {"id":"odd-foam","how":"added","pull":"#178","why":"A new oddity"},
+  {"id":"odd-pegs","how":"added","pull":"#180","why":"A new oddity"}
  ],
  "rows": [
   {"id":"train-express","name":"Lakeside Express","group":"Trains","kind":"sketch","stands":"sketch","looks":[],"acts":["","slow","stand"],"links":["old-train-express"],"study":"POL-457","drawing":"POL-463"},
@@ -315,6 +316,7 @@
   {"id":"odd-sprouting","name":"Grass grows as you walk","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-814"},
   {"id":"odd-crossing","name":"Blades cut through each other","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-815"},
   {"id":"odd-hanging","name":"Pieces that hang in the air","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["Engine","Carriage"],"acts":[],"links":[],"check":"POL-960"},
-  {"id":"odd-boxes","name":"Green boxes among the flowers","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["On the platform","Under a window"],"acts":[],"links":[],"check":"POL-953"}
+  {"id":"odd-boxes","name":"Green boxes among the flowers","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["On the platform","Under a window"],"acts":[],"links":[],"check":"POL-953"},
+  {"id":"odd-pegs","name":"A lawn like a board of pegs","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":[],"links":[],"check":"POL-989"}
  ]
 }

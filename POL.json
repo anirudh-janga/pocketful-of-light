@@ -13256,6 +13256,90 @@
               "what": "The thickness of a lawn is drawn in the ground, not with more blades.",
               "why": "Fewer, wider blades on a phone looked like thorns, strips of several blades like scraps of paper, and blades enough to hide the ground cost too many triangles."
             }
+          },
+          {
+            "id": 983000,
+            "wave_id": 1005,
+            "position": 24,
+            "title": "No pegs on a lawn",
+            "goal": "A lawn that looks like soft clipped grass on a phone.",
+            "details": "Anirudh, with a picture from an iPhone at the lightest step: the pattern on the lawn does not look natural at all. It showed round pegs in rows. Take from the photographs (plants/lawn-1, lawn-2): short fine blades that lie every way, light over dark, no upright ends, dark only in small gaps. Catalogue: #land-lawn and #odd-pegs.",
+            "status": "in_progress",
+            "assignee": "",
+            "blocked_reason": "",
+            "summary": "The ground of a lawn is painted from a small picture of cropped blades lying every way, made when the game starts. The upright blades drawn in rows are gone.",
+            "started_at": null,
+            "completed_at": null,
+            "code": "POL-989",
+            "worked_by": [],
+            "tasks": [],
+            "checks": [
+              {
+                "id": 983001,
+                "story_id": 983000,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "No pegs and no rows, at a phone's lightest step and picture size, and at the most detail.",
+                "status": "passed",
+                "evidence": "npm run check -- demo stands on a lawn at 581 x 1032 at the lightest step and compares edges that run up the picture with those across: 3.14 on the old lawn, which fails, and 0.89 on the new; the limit is 1.5. The painted picture itself is tested for rows and for lying evenly every way.",
+                "checked_by": "claude",
+                "checked_at": null
+              },
+              {
+                "id": 983002,
+                "story_id": 983000,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "It holds up beside photographs of real lawns.",
+                "status": "passed",
+                "evidence": "Compared with plants/lawn-1 at the same size, in the morning, evening and autumn. Ours is softer and has less contrast, on purpose.",
+                "checked_by": "claude",
+                "checked_at": null
+              },
+              {
+                "id": 983003,
+                "story_id": 983000,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "It is no heavier for a phone.",
+                "status": "passed",
+                "evidence": "The same number of triangles as before (61,830 of short grass at your feet at the lightest step). For each dot, up to eight steps with two sums of noise each became two reads of one 512 x 512 picture. The picture takes about 45 ms to paint here. Not timed on a phone: see the last check.",
+                "checked_by": "claude",
+                "checked_at": null
+              },
+              {
+                "id": 983004,
+                "story_id": 983000,
+                "kind": "acceptance",
+                "position": 4,
+                "text": "Pastures and meadows are as they were.",
+                "status": "passed",
+                "evidence": "Only ground kept as short as a mown lawn is painted; nothing else in the shader changed.",
+                "checked_by": "claude",
+                "checked_at": null
+              },
+              {
+                "id": 983005,
+                "story_id": 983000,
+                "kind": "acceptance",
+                "position": 5,
+                "text": "Seen on Anirudh's iPhone.",
+                "status": "pending",
+                "evidence": "Needs a real device (POL-785).",
+                "checked_by": "",
+                "checked_at": null
+              }
+            ],
+            "added": {
+              "date": "2026-12-31",
+              "by": "Anirudh"
+            },
+            "decision": {
+              "date": "2026-12-31",
+              "by": "claude",
+              "what": "A lawn is painted from a picture made at the start, not worked out blade by blade for every dot.",
+              "why": "One upright blade to each square of a grid showed as pegs in rows on a phone. A picture can hold thousands of blades that cross each other, costs less to read, and fades evenly with distance."
+            }
           }
         ],
         "agent_checks": [

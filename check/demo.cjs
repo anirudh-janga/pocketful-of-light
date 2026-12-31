@@ -68,6 +68,47 @@ play(4311, '?still', READY, async (p, must) => {
   console.log(`a phone: ${(cost.triangles / 1e6).toFixed(1)} million triangles and ${cost.calls.toFixed(0)} calls to a frame`);
   must('a phone is not given too much to draw', cost.triangles < 2.7e6 && cost.calls < 900, JSON.stringify(cost));
 
+  // A lawn at your feet, at the lightest a phone draws. Upright pegs once stood there in rows: edges that run up the
+  // picture were then twice as strong as those across. In a photograph of a lawn (references/plants/lawn-1.jpg) they are about even.
+  const upright = await see(async () => {
+    const { world, you, view, pace, store } = demo;
+    const [me, before] = [world.state.you, pace.step];
+    const was = { ...me };
+    const home = world.beings.filter((b) => b.thing.id === 'farmhouse')[1].at;
+    const from = (x, z) => [home[0] * x + home[8] * z + home[12], home[2] * x + home[10] * z + home[14]];
+    const [[x, z], [lx, lz]] = [from(5, 9), from(9, 16)];
+    Object.assign(me, { x, z, turn: Math.atan2(x - lx, z - lz), pitch: -0.75 });
+    you.y = you.seen = world.land.at(x, z);
+    pace.step = 5;
+    pace.apply();
+    view.meadow.fill(view.meadow.goal);
+    const [w, h] = [581, 1032];
+    const draw = () => view.draw(you.aim(w / h), 0, { w, h });
+    draw();
+    await store.settled();
+    view.crowd.welcome();
+    draw();
+    const c = Object.assign(document.createElement('canvas'), { width: w, height: h });
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(view.renderer.domElement, 0, 0, w, h);
+    const d = g.getImageData(0, 0, w, h).data;
+    const light = (a, b) => { const k = (b * w + a) * 4; return 0.3 * d[k] + 0.59 * d[k + 1] + 0.11 * d[k + 2]; };
+    let [up, across] = [0, 0];
+    for (let b = Math.round(h * 0.45); b < h * 0.95; b++) for (let a = 0; a < w - 1; a++) {
+      up += (light(a + 1, b) - light(a, b)) ** 2;
+      across += (light(a, b + 1) - light(a, b)) ** 2;
+    }
+    const out = { ratio: up / across, marks: across / (w * h * 0.5), kept: view.meadow.density };
+    pace.step = before;
+    pace.apply();
+    view.meadow.fill(view.meadow.goal);
+    Object.assign(me, was);
+    you.y = you.seen = world.land.at(me.x, me.z);
+    return out;
+  });
+  if (process.env.SAY) console.log('lawn', JSON.stringify(upright));
+  must('a mown lawn is grass, and no board of pegs', upright.ratio < 1.5 && upright.marks > 3, JSON.stringify(upright));
+
   // Drag to look, tap to touch, and never both. The mouse is never taken away.
   const facing = () => see(() => [demo.world.state.you.turn, demo.world.state.you.pitch]);
   const taps = () => see(() => globalThis.taps.length);
