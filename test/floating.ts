@@ -1,7 +1,7 @@
-import type { Pose, Senses, Thing } from '../src/core/thing.ts';
+import { CALM } from '../src/core/thing.ts';
+import type { Parts, Pose, Senses, Thing } from '../src/core/thing.ts';
 import { LEVELS } from '../src/core/shape.ts';
 import type { Level } from '../src/core/shape.ts';
-import type { Parts } from '../src/core/thing.ts';
 import { STILL, apply } from '../src/lib/matrix.ts';
 import type { Mat4 } from '../src/lib/matrix.ts';
 import { things } from '../src/things/index.ts';
@@ -52,8 +52,7 @@ function heapOf(parts: Parts, pose: Pose | null, level: Level): Heap {
 }
 
 const senses = (act: string, time: number): Senses => ({
-  time, hour: 11, season: 1, visitor: null, act, ground: () => 0, dry: () => true, free: () => true, lake: () => -9, others: [],
-  rail: () => ({ x: 0, y: 0, z: 0, turn: 0, climb: 0, gone: time * 1.3, speed: act ? 0 : 1.3 }),
+  ...CALM, time, act, lake: () => -9, rail: () => ({ x: 0, y: 0, z: 0, turn: 0, climb: 0, gone: time * 1.3, speed: act ? 0 : 1.3 }),
 });
 /** How it is held a little way into an act, brought back to the middle if it has walked off. */
 function posed(thing: Thing, act: string, seconds: number): Pose | null {
