@@ -52,6 +52,8 @@ export interface Cover {
   kept: Uint8Array;
 }
 const FAR = 8;
+/** A lawn is no lower than this, of 1, or it would be gone beside a wall. */
+const SHORTEST = 0.24;
 const screen = (v: number): number => (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055) * 255;
 
 /** Where lanes and built floors end, on a finer net: how far to each, 255 being 3 units and 1.5. */
@@ -105,7 +107,7 @@ export function coverOf(land: Land): Cover {
       c.grass.set([screen(g[0]), screen(g[1]), screen(g[2]), 255 * (1 - land.litter[k])], k * 4);
       const low = smooth(44, 32, y + noise(x / 6, z / 6) * 8) * (1 - snow);
       const bare = land.map.ice(x, z) > 0 ? 0 : 1 - land.shade[k] * 0.25;
-      const long = smooth(0.4, 0.5, up) * smooth(0.25, 0.9, land.toWater[k]) * low * bare * land.kept[k] * uneven(x, z);
+      const long = smooth(0.4, 0.5, up) * smooth(0.25, 0.9, land.toWater[k]) * low * bare * Math.max(land.kept[k], SHORTEST) * uneven(x, z);
       c.map.set([...[land.toLane[k], land.toRail[k], land.toHome[k]].map((d) => (Math.max(0, d) / FAR) * 255), long * 255], k * 4);
     }
   }

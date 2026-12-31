@@ -65,7 +65,7 @@ function tiles(s: Shaper, r: Roof, m: number, out: number, low: number, slope: n
       const z = back + ((i + 0.5 + (j % 2) * 0.35) / (across + 0.4)) * (front - back);
       const shade = roll.between(-1, 1);
       const [x, y] = [m * mix(out, 0, t), mix(low, r.ridge, t) + thick];
-      const paint: Paint = { color: tint(r.tiles.color, shade * 0.16), kind: 'boards' };
+      const paint: Paint = { color: tint(r.tiles.color, shade * 0.16), kind: 'boards', mark: () => 1 };
       s.frame(stand(x, y + 0.012, z, 0, 1, roll.between(-0.03, 0.03), -m * (lean - 0.1)), () =>
         s.box([0, 0, 0], [long / rows * 1.35, 0.016, 0.098 + roll.between(-0.012, 0.004)], paint));
     }

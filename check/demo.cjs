@@ -457,14 +457,14 @@ play(4311, '?still', READY, async (p, must) => {
     const d = g.getImageData(0, 0, w, h).data;
     const light = (k) => 0.3 * d[k * 4] + 0.59 * d[k * 4 + 1] + 0.11 * d[k * 4 + 2];
     let n = 0;
-    for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+    for (let y = Math.round(h * 0.48); y < h * 0.58; y++) for (let x = Math.round(w * 0.64); x < w * 0.86; x++) { // on the nearest roof
       const k = y * w + x;
-      const round = Math.min(...[-w - 1, -w, -w + 1, -1, 1, w - 1, w, w + 1].map((by) => light(k + by)));
-      if (round > 180 && round - light(k) > 30) n++;
+      const round = [-w - 1, -w, -w + 1, -1, 1, w - 1, w, w + 1].map((by) => light(k + by));
+      if (Math.min(...round) > 180 && round.reduce((a, b) => a + b) / 8 - light(k) > 4) n++;
     }
     return { n, w, h, smoothed: demo.view.painter.whole };
   });
-  must('no specks on the snow', specks.n < 60, JSON.stringify(specks));
+  must('no specks on the snow', specks.n < 12, JSON.stringify(specks));
   if (process.env.SAY) console.log('specks', JSON.stringify(specks));
   const cold = await see(() => { // it is winter now
     const { view, world } = demo;
