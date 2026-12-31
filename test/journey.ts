@@ -10,7 +10,7 @@ import { things } from '../src/things/index.ts';
 import { ADMITTED } from '../src/world/admitted.ts';
 import { ahead, announced, chosen, choose, told } from '../src/world/journey.ts';
 import { fresh } from '../src/world/state.ts';
-import { heading, restsIn, roundTrip, standing } from '../src/world/timetable.ts';
+import { SPEED, heading, restsIn, roundTrip, standing } from '../src/world/timetable.ts';
 import { World } from '../src/world/world.ts';
 import { between, must } from './say.ts';
 // Choosing a stop on the map and riding there: from every stop, to every other.
@@ -75,6 +75,16 @@ choose(world, third.name);
 must('the same stop again lets it go', chosen(world) === null);
 state.bound = 'Nowhere';
 must('a stop that is no longer there is not chosen', chosen(world) === null && told(world) === 'Choose a stop, and ride there.');
+{ // a seat in the train turns as evenly as the line does. It once twitched, twice a second: the bends were rows of short straight bits
+  const step = 1 / 60;
+  const turns: number[] = [];
+  for (let at = 0; at < railway.length; at += SPEED * step) {
+    const by = along(railway, at + SPEED * step).turn - along(railway, at).turn;
+    turns.push(Math.atan2(Math.sin(by), Math.cos(by)) / step);
+  }
+  const jerk = Math.max(...turns.slice(1).map((t, k) => Math.abs(t - turns[k]) / step)) * (180 / Math.PI);
+  must('the train does not twitch as it takes a bend', jerk < 2.5, `${jerk} degrees a second, each second`);
+}
 must('the next stop after the station is the second', heading(railway, 60) === second);
 
 // on the map: the way there is drawn on the line, and only the way there

@@ -13,6 +13,7 @@ import type { Year } from '../core/thing.ts';
 import { Turns } from './turns.ts';
 import { waterOf } from './water.ts';
 const PASSING = 25; // units
+const SMALLEST = 1.75; // dots a thing has to have in the lake's picture
 // Draws the world. It reads the world and never changes it.
 export class View {
   readonly renderer: THREE.WebGLRenderer;
@@ -28,6 +29,9 @@ export class View {
   extra: 'shadows' | 'lake' | 'both' | 'a new shape' | 'nothing' = 'nothing';
   /** whether you look out of the train from within */
   inside = false;
+  /** whether you are on the train at all */
+  riding = false;
+  private spares = false;
   /** parts left out, to find out what each costs (trial.ts) */
   readonly without = new Set<'grass' | 'things' | 'shadows' | 'water'>();
   private readonly world: World;
@@ -71,7 +75,7 @@ export class View {
 
   /** Spares a machine with less to give: far shadows and reflections are drawn with less detail, and by turns. */
   spare(on: boolean): void {
-    this.turns.on = this.crowd.rough = this.mirror.rough = this.mirror.spare = on;
+    this.spares = this.crowd.rough = this.mirror.rough = on;
     this.painter.whole = !on;
     light.uShadeFine.value = on ? 2 : 4;
   }
@@ -103,13 +107,15 @@ export class View {
     this.turnYear(dt);
     this.sky.set(state.hour, year.season);
     this.sky.follow(cam.position);
+    this.turns.on = this.mirror.spare = this.spares || this.riding; // on a ride the whole valley goes by, which is the most there is to draw
     this.crowd.lake = this.mirror.level(cam);
+    this.crowd.speck = (SMALLEST * size.h) / this.mirror.high;
     this.crowd.draw(drawn(beings, year), cam, size.h, dt);
     this.meadow.update(cam);
     const { without } = this;
     if (without.has('grass')) this.meadow.hide();
     this.crowd.group.visible = !without.has('things');
-    if (this.turns.on && this.crowd.group.visible) this.crowd.send(this.renderer, cam);
+    if ((this.turns.on || this.crowd.sending) && this.crowd.group.visible) this.crowd.send(this.renderer, cam);
     const due = this.turns.next(cam, light.uSun.value, this.rolling(cam));
     const lake = due.water && this.crowd.lake !== null;
     this.extra = this.crowd.busy ? 'a new shape' : due.shade ? (lake ? 'both' : 'shadows') : lake ? 'lake' : 'nothing';

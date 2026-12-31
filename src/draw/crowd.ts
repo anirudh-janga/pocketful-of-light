@@ -22,8 +22,7 @@ const FINE = 32; // steps between two levels of detail, so that not every step y
 const LEAST = 1.6; // smaller than this many dots, it is not drawn
 const RISE = [7, 17] as const; // dots
 const NOTICED = 60; // dots
-const SPECK = 9; // dots: smaller things are not worth drawing in a phone's small picture of the lake
-const LOAD = 0.8e6; // bytes of a new shape sent in one frame, on a machine to be spared
+const LOAD = 0.8e6; // bytes of a new shape sent in one frame, so that no frame has to wait for all of it
 const BLOOMS = 'Flowers';
 
 /** Some of one shape that are drawn: where each stands, and its detail and snow. */
@@ -73,9 +72,9 @@ class Batch {
   private large = 0;
   /** all its corners */
   private readonly corners: number;
-  /** `upTo`: how many of its corners belong to the first so many levels. `rough` says whether fewer than all will do. */
+  /** `upTo`: how many of its corners belong to the first so many levels. `far` says how much is enough for shadows and the lake. */
   constructor(geometry: THREE.BufferGeometry, material: THREE.Material, shadow: THREE.Material, tall: boolean, scene: THREE.Object3D,
-    upTo: readonly number[], rough: () => boolean) {
+    upTo: readonly number[], far: () => { rough: boolean; speck: number }) {
     this.corners = geometry.drawRange.count;
     this.mesh = new THREE.InstancedMesh(geometry, material, this.room);
     const { mesh, rows } = this;
@@ -87,12 +86,13 @@ class Batch {
     mesh.customDepthMaterial = shadow;
     const show = (many: number, finest = 4): void => {
       mesh.count = many;
-      geometry.drawRange.count = finest < 4 && rough() ? Math.min(upTo[Math.min(finest, upTo.length) - 1], this.corners) : this.corners;
+      const most = finest + (far().rough ? 0 : 1);
+      geometry.drawRange.count = most < 4 ? Math.min(upTo[Math.min(most, upTo.length) - 1], this.corners) : this.corners;
     };
     const whole = (): void => show(this.count);
     mesh.onBeforeShadow = (_r, _o, _c, from) => (closeBy(from) ? show(rows.near.many, 3) : show(tall ? this.count : 0, 2));
     mesh.onAfterShadow = whole;
-    mesh.onBeforeRender = (_r, _s, from) => (underWater(from) ? show(this.large < SPECK && rough() ? 0 : rows.near.many + rows.seen.many + rows.wet.many, 2)
+    mesh.onBeforeRender = (_r, _s, from) => (underWater(from) ? show(this.large < far().speck ? 0 : rows.near.many + rows.seen.many + rows.wet.many, 2)
       : show(rows.near.many + rows.seen.many));
     mesh.onAfterRender = whole;
     if (tall) mesh.layers.enable(1); // it is reflected in water
@@ -189,8 +189,10 @@ export class Crowd {
   readonly group = new THREE.Group();
   /** above 1 on a strong machine: finer detail from further off */
   sharp = 1;
-  /** shadows from further off, and reflections, are drawn from the first two levels only; shadows close by from three */
+  /** shadows from further off, and reflections, are drawn from the first two levels only, and not three; shadows close by from three, and not all */
   rough = false;
+  /** things that look smaller than this, in dots, are left out of the lake's picture, which has fewer dots */
+  speck = 0;
   /** a fixed amount of detail, for looking at one thing in the catalogue */
   fixed: number | null = null;
   /** how many corners were drawn last time */
@@ -244,6 +246,11 @@ export class Crowd {
     return f;
   }
 
+  /** Whether there is a parcel to be sent in this frame. */
+  get sending(): boolean {
+    return this.parcel.visible;
+  }
+
   /** Shapes that have been made and are not yet taken in. */
   get waiting(): number {
     return this.arrived.length + (this.loading ? 1 : 0);
@@ -256,7 +263,7 @@ export class Crowd {
     for (const made of this.arrived.splice(0, most)) this.take(made, readied(made));
   }
 
-  /** The same for a phone, where sending a whole house at once would hold up the picture: a parcel a frame. */
+  /** The same while you play: sending a whole house at once would hold up the picture, so it goes in parcels, one a frame. */
   private load(): void {
     this.parcel.visible = this.busy = false;
     if (!this.loading) {
@@ -298,15 +305,15 @@ export class Crowd {
         const material = kind === 'leaves' ? this.leaf : (this.rooms.get(thing) ?? this.solid);
         return Array.from({ length: made.level }, (_, l) => (s.upTo[l]
           ? new Batch(upTo(all, s.upTo[l]), material, this.shadows[kind], f.tall, this.group,
-            s.upTo, () => this.rough) : null));
+            s.upTo, () => this) : null));
       }));
     }
   }
 
   /** `screen`: how many dots from top to bottom. */
   draw(list: Iterable<Drawn>, cam: THREE.PerspectiveCamera, screen: number, dt: number): void {
-    if (this.rough && this.fixed === null) this.load();
-    else this.welcome(this.fixed === null ? 1 : 99);
+    if (this.fixed === null) this.load();
+    else this.welcome(99);
     for (const f of this.families.values()) {
       f.grown = Math.min(f.level, f.grown + dt * 1.4);
       for (const kinds of f.parts.values()) for (const l of kinds) for (const b of l) b?.clear();
