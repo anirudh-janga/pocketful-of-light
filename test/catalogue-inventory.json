@@ -1,6 +1,6 @@
 {
  "about": "Every entry of the catalogue, one row each. npm run inventory writes it again from the catalogue; stories, defects and changes are written by hand. study, drawing, check and the story of a defect are in agenda.",
- "revision": "499d781",
+ "revision": "b76530a",
  "since": "e29820d",
  "changes": [
   {"id":"odd-sundial","how":"added","pull":"#81","why":"A new oddity"},
@@ -166,7 +166,7 @@
   {"id":"piece-saltwhistle-shell","name":"Shell","group":"By the water","kind":"sketch","stands":"sketch","looks":["Cream","Pink","Sand"],"acts":[],"links":["old-piece-saltwhistle-shell"],"study":"POL-634","drawing":"POL-650","defects":[{"story":"POL-656","what":"Shells like pebbles"}]},
   {"id":"piece-saltwhistle-driftwood","name":"Driftwood","group":"By the water","kind":"sketch","stands":"sketch","looks":[],"acts":[],"links":["old-piece-saltwhistle-driftwood"],"study":"POL-635","drawing":"POL-651","defects":[{"story":"POL-658","what":"Driftwood like poles"}]},
   {"id":"cow","name":"Alpine cow","group":"Animals","kind":"thing","stands":"world","looks":["Brown","Red and white"],"acts":["","walk","graze","look","watch","pet"],"links":["old-animal-cow","animal-cow"],"study":"POL-182","drawing":"POL-204"},
-  {"id":"fox","name":"Fox","group":"Animals","kind":"thing","stands":"drawing","looks":[],"acts":["","walk","sit","look","watch"],"links":["old-animal-fox","animal-fox"],"study":"POL-181","drawing":"POL-203","defects":[{"story":"POL-225","what":"A wedge-shaped sitting fox"}]},
+  {"id":"fox","name":"Fox","group":"Animals","kind":"thing","stands":"drawing","looks":[],"acts":["","walk","sit","look","watch","pet"],"links":["old-animal-fox","animal-fox"],"study":"POL-181","drawing":"POL-203","defects":[{"story":"POL-225","what":"A wedge-shaped sitting fox"}]},
   {"id":"duck","name":"Mallard","group":"Animals","kind":"thing","stands":"world","looks":["Drake","Duck"],"acts":["","watch","pet","dabble"],"links":["old-animal-duck","animal-duck"],"study":"POL-183","drawing":"POL-205"},
   {"id":"duckling","name":"Duckling","group":"Animals","kind":"thing","stands":"world","looks":[],"acts":["","watch","pet"],"links":[],"study":"POL-921","drawing":"POL-921"},
   {"id":"rabbit","name":"Rabbit","group":"Animals","kind":"thing","stands":"world","looks":["Fawn","Grey","Cream"],"acts":["","hop","nibble","up","wash","loaf","watch","pet","glad"],"links":["old-animal-rabbit","animal-rabbit"],"study":"POL-187","drawing":"POL-209"},
