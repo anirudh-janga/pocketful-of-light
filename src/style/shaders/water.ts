@@ -1,23 +1,52 @@
-import { GUST } from './wind.ts';
+import { FINE, GUST } from './wind.ts';
 // Still water, with its ripples, reflections and moonlight, and running water with foam.
 export const WATER_VERTEX = `attribute vec4 flow; attribute float fade; varying float vE; varying vec3 vP; varying vec4 vF;
   void main(){ vP=(modelMatrix*vec4(position,1.)).xyz; vF=flow; vE=fade;
   gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.); }`;
 const HEAD = `${GUST} uniform vec3 uSun,uSunC,uSky,uFog,uDeep,uShal,uZen,uHor; uniform float uFogD;
   varying vec3 vP; varying vec4 vF;`;
+/**
+ * How far water throws what it mirrors out of place. A ripple that leans by an angle turns the light by twice as much,
+ * however far off it is, so what is mirrored is drawn out into upright streaks. Three things change with distance:
+ * - Seen flat, ripples hardly move it sideways: near water wobbles, far water only streaks.
+ * - Ripples smaller than a dot cannot be drawn one by one. They blur the streak instead, and never sparkle.
+ * - What stands right behind the water hardly moves, so a far shore keeps a clean foot.
+ * Light never comes from under the water, so the lower end of a streak stops at the waterline.
+ */
+const MIRRORED = `
+  const float LEAN=.036; // the steepest ripple leans by half of this, in radians: a lake on a still day
+  vec3 mirrored(vec2 lean,float unseen,vec3 V,float D){
+  vec2 h=-V.xz/max(length(V.xz),1e-4);
+  vec2 o=(vP.xz-uLake.xy)/uLake.zw, d=h/uLake.zw;
+  float A=dot(d,d), B=dot(o,d);
+  float shore=max(0.,(sqrt(max(B*B-A*(dot(o,o)-1.),0.))-B)/A); // from here on to the far shore
+  float reach=D*shore/(shore+D);
+  vec4 m=uMirM*vec4(vP.x,uY,vP.z,1.)+uMirM*vec4(-h.y,0.,h.x,0.)*(2.*LEAN*lean.x*V.y*reach);
+  vec4 up=uMirM*vec4(-h.x*V.y,length(V.xz),-h.y*V.y,0.)*reach;
+  float blur=LEAN*.4*unseen, low=-.8*V.y, tall=float(textureSize(tMirror,0).y);
+  float lod=max(0.,log2(max(1.,blur*.5*abs(up.y/m.w-up.w*m.y/(m.w*m.w))*tall))-.5);
+  vec3 sum=vec3(0.);
+  for(int i=-2;i<3;i++){
+  vec4 q=m+up*max(low,2.*LEAN*lean.y+blur*.5*float(i));
+  sum+=textureLod(tMirror,clamp(q.xy/q.w,vec2(.002),vec2(.998)),lod).rgb;
+  }
+  return sum*.2;
+  }`;
 const FINISH = 'c=mix(uFog,c,exp(-pow(D*uFogD,2.))); gl_FragColor=vec4(c,1.);';
 export const lakeWater = (landGlsl: string): string => `${HEAD} ${landGlsl}
+  ${FINE}
   uniform float uY,uMir,uMirY,uCalm,uMoon,uIce,uSurf;
   uniform vec3 uMoonP;
   uniform sampler2D tMirror;
   uniform mat4 uMirM;
-  uniform vec4 uBoats[5];
+  uniform vec4 uLake;
+  ${MIRRORED}
   void main(){
   float dep=uY-ground(vP.xz);
   // ice begins along the shore, where the water is shallow, and grows out over the deep
   float frozen=smoothstep(0.,.3,uIce*5.4-.5-dep+(gn(vP.xz*.35)*.7+gn(vP.xz*1.7)*.3-.5)*.9), calm=uCalm*(1.-frozen);
-  float w=gn(vP.xz*vec2(.35,1.1)+uTime*.25*calm)*.6+gn(vP.xz*vec2(.9,2.6)-uTime*.3*calm)*.4;
-  w=mix(.5,w,calm);
+  vec2 wa=vP.xz*vec2(.35,1.1), wb=vP.xz*vec2(.9,2.6);
+  float w=.5+((gn(wa+uTime*.25*calm)-.5)*.6*fine(wa)+(gn(wb-uTime*.3*calm)-.5)*.4*fine(wb))*calm;
   vec3 V=cameraPosition-vP;
   float D=length(V);
   V/=D;
@@ -25,32 +54,22 @@ export const lakeWater = (landGlsl: string): string => `${HEAD} ${landGlsl}
   vec3 n=normalize(vec3((w-.5)*.22,1.,(gn(vP.xz*.8+9.)-.5)*.3*calm));
   vec3 r=reflect(-V,n);
   float fr=pow(1.-max(V.y,0.),3.);
-  float wake=0.;
-  for(int i=0;i<5;i++){
-  if(i<4&&uY>1.) continue;
-  vec4 b=uBoats[i];
-  vec2 q=vP.xz-b.xy;
-  float big=i==0?1.:.42, al=-dot(q,b.zw)/big, ac=abs(dot(q,vec2(-b.w,b.z)))/big;
-  float arm=smoothstep(.5,.05,abs(ac-(.75+al*.24))-.02*al)*smoothstep(-3.6,-1.5,al)*smoothstep(17.,3.,al);
-  float trail=smoothstep(.85,.2,ac)*smoothstep(1.8,3.8,al)*smoothstep(14.,4.,al);
-  float br=gn(vP.xz*3.2+uTime*.4);
-  wake=max(wake,max(arm*smoothstep(.3,.62,br+arm*.18),trail*smoothstep(.42,.66,br)));
-  n.xz+=vec2(sin(al*2.6-uTime*2.))*.05*arm;
-  }
   if(uMir>.5&&abs(uY-uMirY)<.1){
-  vec4 m=uMirM*vec4(vP.x,uY,vP.z,1.);
-  vec2 uv=m.xy/m.w+vec2((gn(vP.xz*vec2(.7,3.)+uTime*.3)-.5)*.02,(gn(vP.xz*vec2(.5,3.6)-uTime*.45)-.5)*
-    .075+(w-.5)*.03)*calm*min(1.,6./D+.15)+n.xz*.05*min(1.,8./D);
-  vec3 rf=texture2D(tMirror,clamp(uv,vec2(.002),vec2(.998))).rgb;
-  c=mix(c,rf*vec3(.9,.97,1.),clamp(mix(.5,.2,calm)+fr*.95,0.,.92)*smoothstep(mix(-.05,.02,calm),
-    mix(.1,.5,calm),dep));
+  vec2 ra=vP.xz*vec2(1.5,2.3), rb=vP.xz*vec2(2.1,1.7)+5.;
+  float fa=fine(ra), fb=fine(rb);
+  float breeze=mix(.45,1.35,smoothstep(.3,.7,gn(vP.xz*.07+uTime*.02)))*calm; // it ruffles the lake in broad patches
+  vec2 lean=vec2((gn(ra+uTime*.3)-.5)*fa,(gn(rb-uTime*.4)-.5)*fb*.7+(w-.5)*.5)*breeze;
+  vec3 rf=mirrored(lean,(1.-fb*.8)*breeze,V,D);
+  // you see into water at your feet, and hardly at all into water far off (Schlick's rule, a little stronger far off)
+  float shine=mix(.5+fr*.95,.02+1.08*pow(1.-max(V.y,0.),4.),calm);
+  c=mix(c,rf*vec3(.9,.97,1.),min(shine,mix(.92,.97,calm))*smoothstep(mix(-.05,.02,calm),mix(.1,.5,calm),dep));
   fr=0.;
   }
   c=mix(c,mix(uHor,uZen,pow(clamp(r.y,0.,1.),.55)),fr*.72);
   c*=.9+.2*w;
   c+=uSunC*pow(max(dot(r,uSun),0.),90.)*.8*step(.45,w);
   // the path the moon lays on the water, broken by the ripples
-  {
+  if(uMoon>0.){
   vec2 mp=normalize(uMoonP.xz), to=vP.xz-cameraPosition.xz;
   float al=dot(to,mp), ac=abs(dot(to,vec2(-mp.y,mp.x))), wd=.5+al*.055, br=gn(vec2(dot(vP.xz,vec2(-mp.y,
     mp.x))*.9,dot(vP.xz,mp)*4.2)-uTime*vec2(.05,.3))*.65+gn(vP.xz*vec2(2.1,5.)+uTime*.2)*.35;
@@ -59,9 +78,9 @@ export const lakeWater = (landGlsl: string): string => `${HEAD} ${landGlsl}
   c+=vec3(.62,.72,.95)*path*mix(1.5,.8,calm);
   c+=vec3(.05,.075,.15)*uMoon*(1.-calm)*(.6+.4*smoothstep(wd*7.,0.,ac));
   }
-  float sh=smoothstep(.16,.04,dep+sin(uTime*.7+vP.x*.6)*.03)*step(.38,gn(vP.xz*2.4+uTime*.2))*mix(.25,
+  float sh=smoothstep(.16,.04,dep+sin(uTime*.7+vP.x*.6)*.03)*mix(.7,step(.38,gn(vP.xz*2.4+uTime*.2)),fine(vP.xz*2.4))*mix(.25,
     1.,calm);
-  float s2=smoothstep(.035,0.,abs(dep-.42-.07*sin(uTime*.5+vP.x*.2)))*step(.55,gn(vP.xz*1.3))*step(.9,
+  float s2=smoothstep(.035,0.,abs(dep-.42-.07*sin(uTime*.5+vP.x*.2)))*smoothstep(.55,.75,gn(vP.xz*1.3))*fine(vP.xz*1.3)*step(.9,
     calm);
   if(uSurf>0.){
   // waves that run up the beach, break and draw back
@@ -70,7 +89,7 @@ export const lakeWater = (landGlsl: string): string => `${HEAD} ${landGlsl}
   sh=max(sh,cr*lace*uSurf*(uY<1.?1.:0.));
   c+=vec3(.05,.12,.1)*smoothstep(.35,.9,sin(ph+.7))*smoothstep(4.,.8,dep)*uSky;
   }
-  c=mix(c,(uSunC*.36+uSky*.6)*1.02,max(max(sh,s2*.6),wake*.95)*.85*(1.-frozen));
+  c=mix(c,(uSunC*.36+uSky*.6)*1.02,max(sh,s2*.6)*.85*(1.-frozen));
   if(frozen>0.){
   // a frozen lake: clear blue ice, white cracks, and snow blown across it
   vec2 q=vP.xz;

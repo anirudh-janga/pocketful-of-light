@@ -3243,9 +3243,76 @@
             }
           },
           {
-            "id": 982200,
+            "id": 982108,
             "wave_id": 1002,
             "position": 25,
+            "title": "Correct how the lake mirrors, near and far",
+            "goal": "The lake mirrors as a real one does: clear water at your feet, soft upright streaks far off, and no specks.",
+            "details": "Asked for by Anirudh on 2026-12-31: \"The reflections on water needs work, behavior with distance needs to be studied and corrected\". Found: far ripples are smaller than a dot of the screen, so each dot picked one by chance and the far shore broke into specks; ripples moved things aside as much far off as near; and the water at your feet mirrored about ten times too strongly. Held against three photographs in references/water.",
+            "status": "done",
+            "assignee": "Correct water reflections with distance",
+            "blocked_reason": "",
+            "summary": "A ripple turns the light by twice its lean, at any distance: near water wobbles, far water only streaks up and down. Ripples too small to draw blur the streak. The far shore keeps a clean foot. Breezes ruffle the lake in broad patches. Unused sums for boats and, by day, for the moon are left out.",
+            "started_at": 1798749309700,
+            "completed_at": 1798752909700,
+            "code": "POL-984",
+            "worked_by": [],
+            "tasks": [],
+            "checks": [
+              {
+                "id": 982109,
+                "story_id": 982108,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "Water at your feet mirrors less than a quarter as much as far water, and it grows with distance.",
+                "status": "passed",
+                "evidence": "npm run check -- water",
+                "checked_by": "claude",
+                "checked_at": 1798752909700
+              },
+              {
+                "id": 982110,
+                "story_id": 982108,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "30 units off, ripples move what is mirrored aside by less than 15% of what they move it up and down, and a small step makes no sparkle.",
+                "status": "passed",
+                "evidence": "npm run check -- water. The water before this fails both.",
+                "checked_by": "claude",
+                "checked_at": 1798752909700
+              },
+              {
+                "id": 982111,
+                "story_id": 982108,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "It looks right by day, at sunset, at night, on ice and at phone size.",
+                "status": "passed",
+                "evidence": "Seven views side by side, before and after.",
+                "checked_by": "claude",
+                "checked_at": 1798752909700
+              },
+              {
+                "id": 982112,
+                "story_id": 982108,
+                "kind": "acceptance",
+                "position": 4,
+                "text": "It looks calm and costs no more time on Anirudh's iPhone.",
+                "status": "pending",
+                "evidence": "Needs the phone. No shapes, calls or passes were added; the picture mirrored now has smaller copies of itself.",
+                "checked_by": "",
+                "checked_at": null
+              }
+            ],
+            "added": {
+              "date": "2026-12-31",
+              "by": "Anirudh"
+            }
+          },
+          {
+            "id": 982200,
+            "wave_id": 1002,
+            "position": 26,
             "title": "Give the train cozy sounds",
             "goal": "The train is a soft companion: you hear her wheels, her steam and her rest, and the birds over them.",
             "details": "Asked for by Anirudh: \"Let's also give cozy sounds to the train.\" Real recordings only, and no whistle, by the rules of the game. Our choices: a knock for each wheel at a joint of the rails, a puff for each quarter turn of the wheels while she gathers speed, wood and wheels rolling, and an engine that breathes at the platform. Softer at night and in the snow.",
