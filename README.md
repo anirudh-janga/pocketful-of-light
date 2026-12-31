@@ -27,7 +27,7 @@ On an iPad, *Share → Add to Home Screen* runs it full-screen.
 | **Change the season** | Y | The button at the top |
 | **Sound** | M | The button at the top |
 
-A day takes twelve minutes. In winter the grass lies under snow, the cattle are indoors, white hares are out, and the lake freezes if the days are cold enough.
+Time goes by as it does in real life, so an hour in the valley takes an hour. The clock on the station platform takes you on to another part of the day whenever you like. The valley keeps the hour you left it at. In winter the grass lies under snow, the cattle are indoors, white hares are out, and the lake freezes if the days are cold enough.
 
 ## Working on it
 

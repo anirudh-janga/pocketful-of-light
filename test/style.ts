@@ -72,7 +72,7 @@ const axes = (hour: number): [side: V3, up: V3, sun: V3] => {
   const side = unit(cross([0, 1, 0], sun));
   return [side, cross(sun, side), sun];
 };
-const FRAME = 24 / 720 / 60; // hours: a day is twelve minutes, and there are 60 frames in a second
+const FRAME = 24 / 720 / 60; // hours: a day of twelve minutes, far quicker than ours, so that a slip would show
 const you: V3 = [120, 4, -90]; // far from the middle of the valley
 let middle: V3 = you;
 let slip = 0;

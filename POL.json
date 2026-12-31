@@ -116824,6 +116824,12 @@
         "by": "claude",
         "what": "Blender makes shapes only. The game gets our own shape data, not .glb files.",
         "why": "Our pencil lines, light, snow and shared drawing keep working, and an iPhone holds fewer textures."
+      },
+      {
+        "date": "2026-12-31",
+        "by": "Anirudh",
+        "what": "Time goes by at the speed of real life. The clock on the platform still changes the hour.",
+        "why": "A day of twelve minutes went by too quickly. A first visit still begins in the morning and the hour you left is kept, not your own local time, so that nobody who plays after dark must begin in the dark (claude's choice)."
       }
     ]
   },
