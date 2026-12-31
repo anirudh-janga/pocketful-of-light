@@ -97,7 +97,7 @@ for (const [seated, alert, down] of [[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1],
         loose = Math.max(loose, gap(apply(p.shank[m], [0, -0.034, 0]), apply(p.foot[m], [0, 0, 0])),
           gap(knee, apply(p.haunch[m], [0, 0, 0])) - 0.034, gap(apply(p.upper[m], [0, -0.036, 0]), apply(p.lower[m], [0, 0, 0])));
         if (hop(gone, going).up > 0) continue;
-        high = Math.max(high, apply(p.lower[m], [0, -0.036, 0])[1], apply(p.shank[m], [0, -0.034, 0])[1] - 0.0115);
+        high = Math.max(high, apply(p.lower[m], [0, -0.036, 0])[1] - 0.0045, apply(p.shank[m], [0, -0.034, 0])[1] - 0.0115);
       }
     }
   }

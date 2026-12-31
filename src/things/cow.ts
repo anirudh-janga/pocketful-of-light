@@ -4,10 +4,12 @@ import type { Level, Paint, Ring, Shape } from '../core/shape.ts';
 import { stand, times } from '../lib/matrix.ts';
 import type { V3 } from '../lib/matrix.ts';
 import { TAU, mix, smooth } from '../lib/numbers.ts';
-import { fold, fourLegs, hinge } from '../abilities/legs.ts';
-import type { Leg } from '../abilities/legs.ts';
+import { fold, hinge, limbs, onFoot } from '../abilities/legs.ts';
+import type { Hold, Leg } from '../abilities/legs.ts';
 import { called, onGround, petted, roam, settle } from '../abilities/roam.ts';
 import type { Habits, Roaming } from '../abilities/roam.ts';
+import { holds, sag, square, tread } from '../abilities/steps.ts';
+import type { Gait, Walking } from '../abilities/steps.ts';
 import { about } from '../abilities/year.ts';
 // The Alpine cow, 140 cm at the shoulder. Her markings, bell and ears held out wide come from the photographs
 // in references/wildlife. The rest is drawn to be loved: a round body on short legs, a large head and large dark eyes.
@@ -44,14 +46,18 @@ function flow(rings: readonly Ring[], more = 2): Ring[] {
   });
 }
 
-const [UPPER, LOWER, HIP] = [0.1, 0.112, 0.206];
+const [UPPER, LOWER, HOOF, HIP] = [0.1, 0.078, 0.034, 0.206];
+// A fore foot lands a quarter of a stride after the hind foot on its own side, as on film of a bison calf by the US National Park
+// Service. https://archive.org/details/nps-video-grca-north-rim-bison-in-meadow---b-roll-video from 17.4 s
 const COW_LEGS: readonly Leg[] = [
-  { x: 0.088, hip: HIP, z: 0.155, upper: UPPER, lower: LOWER, hind: false, beat: 0.25 },
-  { x: -0.088, hip: HIP, z: 0.155, upper: UPPER, lower: LOWER, hind: false, beat: 0.75 },
+  { x: 0.088, hip: HIP, z: 0.155, upper: UPPER, lower: LOWER, hind: false, beat: 0.75 },
+  { x: -0.088, hip: HIP, z: 0.155, upper: UPPER, lower: LOWER, hind: false, beat: 0.25 },
   { x: 0.088, hip: HIP, z: -0.175, upper: UPPER, lower: LOWER, hind: true, beat: 0 },
   { x: -0.088, hip: HIP, z: -0.175, upper: UPPER, lower: LOWER, hind: true, beat: 0.5 },
 ];
-const COW: Habits = { pace: 0.2, range: 4.5, shy: 2.2, pastimes: [['graze', 16], ['graze', 24], ['look', 6]] };
+const COW: Habits = { nimble: 0.8, round: 0.3, pace: 0.2, range: 4.5, shy: 2.2, pastimes: [['graze', 16], ['graze', 24], ['look', 6]] };
+const GAIT: Gait = { legs: COW_LEGS, stride: 0.26, lift: 0.03, down: 0.7, reach: 0.115, quick: 1.8 };
+const SQUARE: readonly Hold[] = COW_LEGS.map((leg) => ({ at: [leg.x, 0, leg.z], up: [0, 1, 0], turn: 0, lifted: 0 }));
 interface Coat {
   name: string; coat: string; leg: string; sock: string; ear: string; inner: string; tuft: string; nose: string; round: string
   /** the colour of its patches, if it has any */
@@ -82,16 +88,18 @@ const EYES = { x: 0.073, y: 0.026, z: 0.047, turn: 0.95, r: 0.031 } as const;
 export const LOW = 0.135;
 
 /** How a cow holds herself. `low` is how far she has sunk down, with her legs folded under her. */
-export function cowPose(t: number, s: Pick<Roaming, 'gone' | 'going' | 'down' | 'alert'> & Partial<Pick<Roaming, 'joy' | 'facing'>>, low = 0): Pose {
-  const legs = low ? fold(COW_LEGS, low) : fourLegs(COW_LEGS, s.gone, s.going, 0.3, 0.03);
+export function cowPose(
+  t: number, s: Pick<Roaming, 'gone' | 'going' | 'down' | 'alert'> & Partial<Pick<Roaming, 'joy' | 'facing'>>, low = 0, feet: readonly Hold[] = SQUARE,
+): Pose {
   const still = 1 - s.going;
   const { joy = 0, facing = 0 } = s;
   const [own, sway] = [1 - Math.max(s.alert, joy), Math.sin(t * 2.1) * joy];
   const chew = Math.sin(t * 5) * 0.02 * still;
-  const nod = Math.sin((s.gone / 0.3) * TAU * 2) * 0.03 * s.going;
-  const bob = Math.abs(Math.sin((s.gone / 0.3) * TAU)) * 0.006 * s.going;
+  const nod = Math.sin((s.gone / GAIT.stride) * TAU * 2) * 0.03 * s.going;
+  const bob = Math.abs(Math.sin((s.gone / GAIT.stride) * TAU)) * 0.006 * s.going;
   const breath = Math.sin(t * 1.4) * 0.0015 * still;
-  const up = bob + breath - low;
+  const up = bob + breath - (low || sag(COW_LEGS, feet, HOOF, GAIT, s.going));
+  const legs = low ? fold(COW_LEGS, low) : limbs(COW_LEGS.map((leg, k) => onFoot(leg, [leg.x, leg.hip + up, leg.z], feet[k], HOOF, 0.35)));
   const raise = mix(-0.42, 0.95, s.down) + nod - s.alert * 0.16 + joy * 0.12;
   const neck = hinge(0, 0.395 + up - s.down * 0.055, 0.165, raise, Math.sin(t * 0.3) * 0.3 * (1 - s.down) * still * own + facing * 0.6);
   const tilt = Math.sin(t * 0.43) * 0.1 * (1 - s.down) * still * (1 - joy) + s.alert * 0.14 + sway * 0.16; // her head to one side, when she sees you
@@ -119,7 +127,7 @@ function blink(t: number): number {
 /** Where the herds graze. Each has its barn close by. */
 export const PASTURES = [[-74, 4], [-24, -52], [30, -50], [62, 40], [-12, 62]] as const;
 
-export const cow: Thing<Roaming> = {
+export const cow: Thing<Walking> = {
   id: 'cow', name: 'Alpine cow', group: 'Animals', looks: COWS.map((c) => c.name), variants: 2, solid: 0.35,
   size: { long: 2.1, high: 1.4 },
   about: (_look, year) => about(year, 0, 2), // cattle spend the winter in the warm of the barn
@@ -225,16 +233,19 @@ export const cow: Thing<Roaming> = {
         s.level(2, () => s.ball([0, -UPPER, 0], [0.0455, 0.034, 0.0455], fur(c.leg), 14, 8)); // knee
       }),
       lower: make(seed, level, (s) => {
-        s.tube([0, 0.005, 0], [0, -0.075, 0], 0.0425, 0.039, fur(c.sock), 12);
-        s.tube([0, -0.075, 0], [0, -LOWER, 0.003], 0.04, 0.046, { color: '#6d5347' }, 12);
-        s.level(3, () => s.box([0, -0.094, 0.042], [0.004, 0.032, 0.01], { color: '#4b3830' })); // hooves are split in two
+        s.tube([0, 0.005, 0], [0, -LOWER, 0], 0.0425, 0.034, fur(c.sock), 12);
+        s.level(2, () => s.ball([0, -LOWER, 0], [0.034, 0.014, 0.034], fur(c.sock), 12, 6)); // her ankle bends in here
+      }),
+      foot: make(seed, level, (s) => {
+        s.tube([0, 0.004, 0], [0, -HOOF, 0.003], 0.04, 0.046, { color: '#6d5347' }, 12);
+        s.level(3, () => s.box([0, -0.016, 0.042], [0.004, 0.032, 0.01], { color: '#4b3830' })); // hooves are split in two
       }),
     };
   },
-  start: (seed, at) => settle(seed, at, 'graze'),
-  step: (s, senses, dt) => roam(s, COW, senses, dt),
+  start: (seed, at) => square(settle(seed, at, 'graze'), GAIT),
+  step: (s, senses, dt) => tread(s, roam(s, COW, senses, dt), GAIT, senses, dt),
   where: (s, senses) => onGround(s, COW, senses, 0.28),
-  pose: (s, senses) => cowPose(senses.time + s.seed, s),
+  pose: (s, senses) => cowPose(senses.time + s.seed, s, 0, holds(onGround(s, COW, senses, 0.28), s.feet)),
   use: { text: () => 'Pet the cow', act: petted, call: called, near: 1.6, middle: [0, 0.4, 0.12], round: 0.34 },
   joins: {
     animals(site) {
