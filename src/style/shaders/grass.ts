@@ -30,7 +30,7 @@ export const BLADE = `
   len*=1.-smoothstep(.1,.8,uSnow); // snow buries it, and what is buried does not wave
   float t=position.y, leaves=0.;
   vec3 P;
-  if(rank>want||len<.06){
+  if(rank>want||len<.05){
   P=vec3(0.,-999.,0.);
   vG=vec4(0.);
   vTint=vec3(0.);
