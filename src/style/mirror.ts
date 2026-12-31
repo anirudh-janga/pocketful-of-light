@@ -4,6 +4,8 @@ import { light } from './light.ts';
 // and flowers are left out, and it rests when the lake is not in sight.
 export const reflection = {
   tMirror: { value: null as THREE.Texture | null }, uMirM: { value: new THREE.Matrix4() }, uMir: { value: 0 }, uMirY: { value: 0 },
+  /** the lake as an oval: its middle, and how far it goes each way */
+  uLake: { value: new THREE.Vector4(0, 0, 1, 1) },
 };
 
 const UNDER = 'under water';
@@ -29,6 +31,8 @@ export class Mirror {
   constructor(renderer: THREE.WebGLRenderer, lake: THREE.Box3) {
     this.r = renderer;
     this.box = lake;
+    const [middle, size] = [lake.getCenter(new THREE.Vector3()), lake.getSize(new THREE.Vector3())];
+    reflection.uLake.value.set(middle.x, middle.z, size.x / 2, size.z / 2);
     this.cam.layers.set(1);
     this.cam.name = UNDER;
   }
@@ -48,7 +52,9 @@ export class Mirror {
     const wide = Math.round(this.high * eye.aspect);
     if (!this.to || this.to.width !== wide || this.to.height !== this.high) {
       this.to?.dispose();
-      this.to = new THREE.WebGLRenderTarget(wide, this.high, { type: THREE.HalfFloatType });
+      this.to = new THREE.WebGLRenderTarget(wide, this.high, {
+        type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter,
+      });
       reflection.tMirror.value = this.to.texture;
     }
     this.look(eye, y);

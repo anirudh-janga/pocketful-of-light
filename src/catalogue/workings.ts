@@ -137,6 +137,7 @@ export function workings(things: Registry): Entry[] {
     bridge: { looks: things.get('bridge').looks, from: [0.4, 0.8], make: (k) => shown('bridge', k) },
     hanging: { looks: ['Engine', 'Carriage'], from: [2.4, 0.3], make: (k) => shown(k ? 'coach' : 'engine') },
     water: { ground: false, sky: true, from: [0.3, 0.7], make: () => piece(0, 0, 130, 10) },
+    mirror: { ground: false, sky: true, from: [0.3, 0.08], make: () => piece(0, 0, 60, 4) },
   };
   return ODDITIES.map((o) => ({
     ...all[o.id], id: `odd-${o.id}`, name: o.name, group: 'Oddities, and what stops them',
