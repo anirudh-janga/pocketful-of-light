@@ -3,11 +3,13 @@ import { Shaper } from '../core/shape.ts';
 import type { Level, Paint, Ring, Shape } from '../core/shape.ts';
 import { apply, times } from '../lib/matrix.ts';
 import type { V3 } from '../lib/matrix.ts';
-import { TAU, clamp, hills, mix } from '../lib/numbers.ts';
-import { bend, hinge } from '../abilities/legs.ts';
+import { clamp, hills, mix } from '../lib/numbers.ts';
+import { hinge, limbs, onFoot } from '../abilities/legs.ts';
 import type { Leg } from '../abilities/legs.ts';
 import { onGround, roam, settle } from '../abilities/roam.ts';
-import type { Habits, Roaming } from '../abilities/roam.ts';
+import type { Habits } from '../abilities/roam.ts';
+import { holds, sag, square, tread } from '../abilities/steps.ts';
+import type { Gait, Walking } from '../abilities/steps.ts';
 import { about } from '../abilities/year.ts';
 // The mountain hare, in its winter coat: white all over but for the tips of its ears. It is
 // the one that comes out when the cattle have gone in. 45 to 65 cm long.
@@ -22,20 +24,23 @@ const [WHITE, CREAM, SHADE, BLACK] = ['#f4f1ea', '#e6ded0', '#d9d2c6', '#2c2626'
 const EYE: Paint = { color: '#3a2417', kind: 'metal' };
 
 const FORE: readonly Leg[] = [-1, 1].map((m) => ({ x: m * 0.017, hip: 0.05, z: 0.048, upper: 0.036, lower: 0.036, hind: false, beat: 0 }));
-const HIND: readonly Leg[] = [-1, 1].map((m) => ({ x: m * 0.027, hip: 0.046, z: -0.036, upper: 0.03, lower: 0.034, hind: false, beat: 0 }));
+const HIND: readonly Leg[] = [-1, 1].map((m) => ({ x: m * 0.027, hip: 0.046, z: -0.048, upper: 0.03, lower: 0.034, hind: false, beat: 0 }));
+const PAW = 0.0045;
 const HEEL = 0.0115; // how high its ankle is when the foot lies flat
-const HARE: Habits = { pace: 0.42, range: 5, shy: 2.4, pastimes: [['look', 5], ['graze', 8], ['sit', 9]] };
+const HARE: Habits = { nimble: 1.3, round: 0.3, pace: 0.42, range: 5, shy: 2.4, pastimes: [['look', 5], ['graze', 8], ['sit', 9]] };
 const LEAP = 0.3; // units to a hop, near enough a metre
+const GAIT: Gait = { legs: [...FORE, ...HIND], stride: LEAP, lift: 0.05, down: 0.35, reach: 0.12, quick: 2 };
+const HIP = 0.012; // its hind feet stand this far behind its hips
 
 /** One hop: how high it is, how far it leans, and how far its legs are flung out. Zero when it is still. */
 export function hop(gone: number, going: number): { up: number; tip: number; reach: number } {
   const t = (((gone / LEAP) % 1) + 1) % 1;
   const air = clamp((t - 0.35) / 0.65); // it gathers itself for a third of the way, and flies the rest
   const turn = t < 0.35 ? Math.cos((t / 0.35) * Math.PI) : -Math.cos(air * Math.PI); // nose down as it lands, up as it leaves
-  return { up: Math.sin(air * Math.PI) * 0.045 * going, tip: turn * 0.16 * going, reach: Math.sin(air * Math.PI) * going };
+  return { up: Math.sin(air * Math.PI) * 0.045 * going, tip: turn * 0.1 * going, reach: Math.sin(air * Math.PI) * going };
 }
 
-export const hare: Thing<Roaming> = {
+export const hare: Thing<Walking> = {
   id: 'hare', name: 'Mountain hare', group: 'Animals', variants: 1, size: { long: 0.55, high: 0.32 },
   acts: [['', 'Out in the snow'], ['walk', 'Hop'], ['graze', 'Nibble'], ['sit', 'Sit up'], ['look', 'Look about'], ['watch', 'Notice you']],
   about: (_look, year) => about(year, 3, 3), // the rest of the year it is brown, high up and hard to see
@@ -87,10 +92,10 @@ export const hare: Thing<Roaming> = {
       upper: make(seed, level, (s) => s.ball([0, -0.015, 0], [0.0105, 0.026, 0.0125], fur(WHITE), 10, 7)),
       lower: make(seed, level, (s) => {
         s.ball([0, 0, 0], [0.0074, 0.0074, 0.0074], fur(WHITE), 8, 6);
-        s.tube([0, 0, 0], [0, -0.033, 0], 0.0072, 0.006, fur(WHITE), 8);
-        s.ball([0, -0.0325, 0.005], [0.0078, 0.0045, 0.0115], fur(CREAM), 8, 5);
+        s.tube([0, 0, 0], [0, -0.033, 0], 0.0072, 0.0052, fur(WHITE), 8);
       }),
-      haunch: make(seed, level, (s) => s.ball([0, -0.004, 0.004], [0.017, 0.031, 0.034], fur(WHITE), 12, 8)),
+      paw: make(seed, level, (s) => s.ball([0, 0, 0.005], [0.0078, 0.0045, 0.0115], fur(CREAM), 8, 5)),
+      haunch: make(seed, level, (s) => s.ball([0, -0.001, 0.004], [0.017, 0.028, 0.034], fur(WHITE), 12, 8)),
       shank: make(seed, level, (s) => {
         s.ball([0, 0, 0], [0.0105, 0.0105, 0.0105], fur(WHITE), 9, 7);
         s.tube([0, 0, 0], [0, -0.034, 0], 0.0105, 0.0065, fur(WHITE), 9);
@@ -102,32 +107,27 @@ export const hare: Thing<Roaming> = {
       }),
     };
   },
-  start: (seed, at) => settle(seed, at, 'look'),
-  step: (s, senses, dt) => roam(s, HARE, senses, dt),
+  start: (seed, at) => square(settle(seed, at, 'look'), GAIT),
+  step: (s, senses, dt) => tread(s, roam(s, HARE, senses, dt), GAIT, senses, dt),
   where: (s, senses) => onGround(s, HARE, senses, 0.06),
   pose(s, senses): Pose {
+    const to = holds(onGround(s, HARE, senses, 0.06), s.feet);
     const t = senses.time + s.seed;
     const { up, tip, reach } = hop(s.gone, s.going);
     const rise = Math.max(s.seated * 0.2, s.alert * 0.14) * (1 - s.going); // it sits up to look, as far as its forelegs reach
     // it tips about its hind feet when it sits up, and about its middle when it leaps
-    const body = times(hinge(0, 0.012 + up, -0.05, tip - rise), hinge(0, -0.012, 0.05, 0));
+    const body = times(hinge(0, 0.017 + up - sag(FORE, to, PAW, GAIT, s.going), -0.05, tip - rise), hinge(0, -0.012, 0.05, 0));
     const still = 1 - s.going;
     const nibble = Math.sin(t * 9) * 0.03 * s.down * still;
     const neck = times(body, hinge(0, mix(0.094, 0.058, s.down), mix(0.073, 0.092, s.down), 0));
     const head = times(neck, hinge(0, 0, 0, rise * 0.8 + s.down * 0.55 - tip * 0.6 + nibble, Math.sin(t * 0.5) * 0.6 * still * (1 - s.down) * (1 - s.alert)));
     const back = mix(0.35, 0.95, s.going * 0.8 + s.down * 0.4) * (1 - s.alert * 0.7);
     const ears = [-1, 1].map((m) => times(head, hinge(m * 0.0105, 0.018, -0.008, -back + Math.sin(t * 0.9 + m) * 0.08 * still, 0, -m * 0.16)));
-    // every leg begins at the body and ends where its foot is: on the snow, or tucked up in a leap
-    const from = (leg: Leg): Leg => {
-      const [x, hip, z] = apply(body, [leg.x, leg.hip, leg.z]);
-      return { ...leg, x, hip, z };
-    };
-    const fore = FORE.map((leg) => bend(from(leg), reach * 0.035 * Math.cos((s.gone / LEAP) * TAU), up * 0.9));
-    const hind = HIND.map((leg) => bend(from(leg), -0.012 - reach * 0.035, HEEL + up * 0.6));
-    const haunch = HIND.map((leg) => times(body, hinge(leg.x, leg.hip - 0.002, leg.z, reach * 0.5)));
-    const foot = HIND.map((leg, k) => hinge(...apply(hind[k].lower, [0, -leg.lower, 0]), reach * 0.9));
-    return { body: [body], head: [head], ear: ears, haunch, foot,
-      upper: fore.map((b) => b.upper), lower: fore.map((b) => b.lower), shank: hind.map((b) => b.lower) };
+    // every leg begins at the body and ends where its foot is
+    const fore = limbs(FORE.map((leg, k) => onFoot(leg, apply(body, [leg.x, leg.hip, leg.z]), to[k], PAW, 0.5)));
+    const hind = limbs(HIND.map((leg, k) => onFoot(leg, apply(body, [leg.x, leg.hip, leg.z + HIP]), to[k + 2], HEEL, 0.5)));
+    const haunch = HIND.map((leg) => times(body, hinge(leg.x, leg.hip - 0.002, leg.z + HIP, reach * 0.35)));
+    return { body: [body], head: [head], ear: ears, haunch, upper: fore.upper, lower: fore.lower, paw: fore.foot, shank: hind.lower, foot: hind.foot };
   },
   joins: {
     animals(site) {
