@@ -9,19 +9,19 @@ import type { MapPlan } from './types.ts';
 const blend = (a: V3, b: V3, t: number): V3 => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
 const dim = (a: V3, by: number): V3 => [a[0] * by, a[1] * by, a[2] * by];
 
-export function meadowColour(x: number, z: number): V3 {
+function meadowColour(x: number, z: number): V3 {
   let c = blend(GRASS[0], GRASS[1], smooth(0.35, 0.6, hills(x / 8, z / 8, 3)));
   c = blend(c, GRASS[2], smooth(0.5, 0.8, hills(x / 4 + 50, z / 4, 3)) * 0.8);
   c = blend(c, GRASS[3], noise(x * 0.6, z * 0.6) * 0.35);
   return blend(c, HAY, smooth(0.52, 0.62, hills(x / 13 + 80, z / 13, 3)) * 0.35);
 }
 
-export const snowAt = (x: number, y: number, z: number, up: number): number =>
+const snowAt = (x: number, y: number, z: number, up: number): number =>
   smooth(44, 60, y + noise(x / 7, z / 7 + y / 9) * 17)
   * smooth(0.34, 0.56, up + (noise(x / 3, z / 3) - 0.5) * 0.24 + smooth(75, 120, y) * 0.16);
 
 /** `up` is how level the ground is, 0 to 1; `water` how far off the nearest water is; `meadow` and `snow` are for the same spot. */
-export function landColour(map: MapPlan, x: number, y: number, z: number, up: number, water: number, meadow: V3, snow: number): V3 {
+function landColour(map: MapPlan, x: number, y: number, z: number, up: number, water: number, meadow: V3, snow: number): V3 {
   const wooded = smooth(14, 34, y) * 0.75 * smooth(0.3, 0.6, noise(x / 11, z / 11) + 0.15);
   let c = blend(meadow, WOOD, wooded);
   const high = smooth(30, 46, y + noise(x / 6, z / 6) * 12);

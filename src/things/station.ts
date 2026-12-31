@@ -5,7 +5,6 @@ import { stand } from '../lib/matrix.ts';
 import { along } from '../map/railway.ts';
 import { door, flowerBox, roof, window } from './joinery.ts';
 // The station: a small house of yellow plaster, and a stone platform on the town side.
-export const PLATFORM = -0.0; // level with the rails' top, as on small mountain lines
 const BACK = 13; // how much platform lies behind where the engine stops
 
 export const station: Thing = {

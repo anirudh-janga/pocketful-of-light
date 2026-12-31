@@ -19,8 +19,8 @@
   {"id":"odd-bare","how":"added","pull":"#93","why":"A new oddity"},
   {"id":"odd-sprouting","how":"added","pull":"#98","why":"A new oddity"},
   {"id":"odd-crossing","how":"added","pull":"#98","why":"A new oddity"},
-  {"id":"duckling","how":"added","pull":"#121","why":"The young of the mallard"},
-  {"id":"duck-family","how":"added","pull":"#121","why":"A pond to watch them swim together"}
+  {"id":"duckling","how":"added","pull":"#123","why":"The young of the mallard"},
+  {"id":"duck-family","how":"added","pull":"#123","why":"A pond to watch them swim together"}
  ],
  "rows": [
   {"id":"train-express","name":"Lakeside Express","group":"Trains","kind":"sketch","stands":"sketch","looks":[],"acts":["","slow","stand"],"links":["old-train-express"],"study":"POL-457","drawing":"POL-463"},
@@ -202,11 +202,11 @@
   {"id":"tree-cypress","name":"Cypress","group":"Trees and bushes","kind":"sketch","stands":"sketch","looks":["1","2","In Snowbell","In Coppermill"],"acts":[],"links":["old-tree-cypress"],"study":"POL-670","drawing":"POL-683"},
   {"id":"tree-palm","name":"Palm","group":"Trees and bushes","kind":"sketch","stands":"sketch","looks":["1","2","In Snowbell","In Coppermill"],"acts":[],"links":["old-tree-palm"],"study":"POL-495","drawing":"POL-510"},
   {"id":"tree-bamboo","name":"Bamboo","group":"Trees and bushes","kind":"sketch","stands":"sketch","looks":["1","2","In Snowbell","In Coppermill"],"acts":[],"links":["old-tree-bamboo"],"study":"POL-702","drawing":"POL-717"},
-  {"id":"flower-foxglove","name":"Foxglove","group":"Flowers","kind":"thing","stands":"drawing","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-foxglove"],"study":"POL-59","drawing":"POL-77"},
-  {"id":"flower-lupin","name":"Lupin","group":"Flowers","kind":"thing","stands":"drawing","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-lupin"],"study":"POL-58","drawing":"POL-76"},
-  {"id":"flower-cornflower","name":"Cornflower","group":"Flowers","kind":"thing","stands":"drawing","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-cornflower"],"study":"POL-55","drawing":"POL-73"},
-  {"id":"flower-cowslip","name":"Cowslip","group":"Flowers","kind":"thing","stands":"drawing","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-cowslip"],"study":"POL-57","drawing":"POL-75"},
-  {"id":"flower-clover","name":"Red clover","group":"Flowers","kind":"thing","stands":"drawing","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-clover"],"study":"POL-56","drawing":"POL-74"},
+  {"id":"flower-foxglove","name":"Foxglove","group":"Flowers","kind":"thing","stands":"world","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-foxglove"],"study":"POL-59","drawing":"POL-77"},
+  {"id":"flower-lupin","name":"Lupin","group":"Flowers","kind":"thing","stands":"world","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-lupin"],"study":"POL-58","drawing":"POL-76"},
+  {"id":"flower-cornflower","name":"Cornflower","group":"Flowers","kind":"thing","stands":"world","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-cornflower"],"study":"POL-55","drawing":"POL-73"},
+  {"id":"flower-cowslip","name":"Cowslip","group":"Flowers","kind":"thing","stands":"world","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-cowslip"],"study":"POL-57","drawing":"POL-75"},
+  {"id":"flower-clover","name":"Red clover","group":"Flowers","kind":"thing","stands":"world","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-clover"],"study":"POL-56","drawing":"POL-74"},
   {"id":"flowers","name":"Wild flowers","group":"Flowers","kind":"thing","stands":"world","looks":["Ox-eye daisies","Poppies","Bellflowers","Buttercups","Pink campion"],"acts":[],"links":[],"study":"POL-51","drawing":"POL-69","defects":[{"story":"POL-88","what":"Sparse, uniform flowers"}]},
   {"id":"flower-daisy","name":"Oxeye daisy","group":"Flowers","kind":"sketch","stands":"sketch","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-daisy"],"study":"POL-52","drawing":"POL-70"},
   {"id":"flower-buttercup","name":"Buttercup","group":"Flowers","kind":"sketch","stands":"sketch","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-buttercup"],"study":"POL-53","drawing":"POL-71"},

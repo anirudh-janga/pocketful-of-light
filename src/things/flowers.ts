@@ -1,12 +1,13 @@
-import type { Hooks } from '../core/lifecycle.ts';
 import { METRES } from '../core/thing.ts';
 import type { Thing } from '../core/thing.ts';
 import { Shaper } from '../core/shape.ts';
 import type { Dice } from '../lib/dice.ts';
 import type { Mat4, V3 } from '../lib/matrix.ts';
 import { times } from '../lib/matrix.ts';
-import { TAU, clamp, hills, mix, smooth } from '../lib/numbers.ts';
+import { TAU, mix, smooth } from '../lib/numbers.ts';
 import { about } from '../abilities/year.ts';
+import { sow } from './drifts.ts';
+import type { Drift, Spot } from './drifts.ts';
 import { GOLDEN, bell, facing, leaf, onPetal, petal, plant, ring, sheet, skyIn, stem } from './petals.ts';
 // Wild flowers brought over from Sunday Garden, each a thing of its own, so that each can be let in by
 // itself. They are true to how the real ones grow, with plumper heads on stems tall enough to stand over
@@ -14,8 +15,7 @@ import { GOLDEN, bell, facing, leaf, onPetal, petal, plant, ring, sheet, skyIn, 
 
 /** What one plant is drawn with. `k` is which one in the bunch it is. */
 interface Plant { s: Shaper; d: Dice; at: V3; tall: number; k: number; lone: boolean }
-interface Spot { y: number; slope: number; water: number; lane: number; home: number; rail: number; shade: number }
-interface Kind {
+interface Kind extends Drift {
   id: string; name: string;
   /** metres, as we draw it */
   high: number;
@@ -24,10 +24,6 @@ interface Kind {
   /** the first and last season it flowers in */
   from: number; to: number;
   draw(p: Plant): void;
-  /** how glad it is of a spot, 0 to 1 */
-  likes(spot: Spot): number;
-  /** how large its drifts are, in units, and how much of the land they take, 0 to 1 */
-  drift: number; share: number;
 }
 
 const GREEN = '#6f9a45';
@@ -219,51 +215,32 @@ const open = ({ water, lane, rail, home, shade }: Spot, clear = 0.7): boolean =>
   Math.min(water, lane, rail, home) > clear && shade < 0.45;
 const KINDS: readonly Kind[] = [
   { // the edge of the wood, and banks where the sun comes in
-    id: 'flower-foxglove', name: 'Foxglove', high: 1.5, many: 3, spread: 0.2, from: 1, to: 1, draw: foxglove, drift: 9, share: 0.5,
+    id: 'flower-foxglove', name: 'Foxglove', high: 1.5, many: 3, spread: 0.2, from: 1, to: 1, draw: foxglove,
+    drifts: 22, bunches: 14, reach: 1.9,
     likes: (p) => (open({ ...p, shade: 0 }, 1) && p.shade < 0.75
       ? Math.max(smooth(0.02, 0.2, p.shade), smooth(0.2, 0.4, p.slope) * 0.5) * smooth(30, 24, p.y) : 0),
   },
   { // gravel by streams and beside the railway, where it has run wild
-    id: 'flower-lupin', name: 'Lupin', high: 1.2, many: 3, spread: 0.24, from: 0, to: 1, draw: lupin, drift: 12, share: 0.42,
+    id: 'flower-lupin', name: 'Lupin', high: 1.2, many: 3, spread: 0.24, from: 0, to: 1, draw: lupin,
+    drifts: 22, bunches: 16, reach: 2.1,
     likes: (p) => (open(p, 1) ? Math.max(smooth(7, 3, p.water), smooth(6.5, 3.5, p.rail)) * smooth(26, 20, p.y) : 0),
   },
   { // turned earth and the edges of lanes
-    id: 'flower-cornflower', name: 'Cornflower', high: 0.95, many: 6, spread: 0.27, from: 1, to: 1, draw: cornflower, drift: 10, share: 0.45,
+    id: 'flower-cornflower', name: 'Cornflower', high: 0.95, many: 6, spread: 0.27, from: 1, to: 1, draw: cornflower,
+    drifts: 16, bunches: 14, reach: 1.7,
     likes: (p) => (open(p) ? Math.max(smooth(7, 2.5, p.lane), smooth(7, 3, p.home)) * smooth(16, 10, p.y) : 0),
   },
   { // open meadow, the first of the year
-    id: 'flower-cowslip', name: 'Cowslip', high: 0.8, many: 4, spread: 0.24, from: 0, to: 0, draw: cowslip, drift: 12, share: 0.36,
+    id: 'flower-cowslip', name: 'Cowslip', high: 0.8, many: 4, spread: 0.24, from: 0, to: 0, draw: cowslip,
+    drifts: 30, bunches: 18, reach: 2.2,
     likes: (p) => (open(p) ? smooth(0.1, 0, p.shade) * smooth(1.5, 4, p.water) * smooth(24, 18, p.y) * 0.8 : 0),
   },
   { // grazed and trodden grass
-    id: 'flower-clover', name: 'Red clover', high: 0.7, many: 6, spread: 0.25, from: 1, to: 2, draw: clover, drift: 11, share: 0.34,
+    id: 'flower-clover', name: 'Red clover', high: 0.7, many: 6, spread: 0.25, from: 1, to: 2, draw: clover,
+    drifts: 28, bunches: 14, reach: 1.9,
     likes: (p) => (open(p) ? (0.45 + 0.55 * smooth(8, 3, Math.min(p.lane, p.home))) * smooth(20, 14, p.y) : 0),
   },
 ];
-
-/** Puts a kind down in drifts, thick in the middle and thinning out, where the ground suits it. */
-function sow({ id, likes, drift, share }: Kind): Hooks {
-  return {
-    plants(site) {
-      const d = site.dice('drifts');
-      const { land } = site;
-      const [ox, oz] = [d.between(0, 400), d.between(0, 400)];
-      for (let k = 0; k < 9000; k++) {
-        const [x, z, luck, turn, size] = [d.between(-150, 150), d.between(-150, 150), d.next(), d.next() * TAU, d.between(0.95, 1.22)];
-        const thick = smooth(0.62 - share * 0.3, 0.72 - share * 0.3, hills(x / drift + ox, z / drift + oz, 3));
-        if (luck > thick) continue;
-        const y = land.at(x, z);
-        const slope = land.slope(x, z);
-        if (y > 30 || slope > 0.6 || !land.inside(x, z) || land.toFloor(x, z) < 0.6) continue;
-        const gap = (list: Float32Array): number => land.gap(list, x, z);
-        const spot = { y, slope, water: gap(land.toWater), lane: gap(land.toLane), home: gap(land.toHome), rail: gap(land.toRail), shade: gap(land.shade) };
-        if (luck > thick * clamp(likes(spot)) || !site.free(x, z, 0.3)) continue;
-        site.take(x, z, 0.3);
-        site.put({ x, z, y, turn, size, look: BUNCH, seed: (k % 3) + 1 });
-      }
-    },
-  };
-}
 
 const BUNCH = 1;
 const thingOf = (kind: Kind): Thing => ({
@@ -285,6 +262,6 @@ const thingOf = (kind: Kind): Thing => ({
     }
     return { plant: s.done() };
   },
-  joins: sow(kind),
+  joins: sow(kind, BUNCH),
 });
 export const wild: readonly Thing[] = KINDS.map(thingOf);

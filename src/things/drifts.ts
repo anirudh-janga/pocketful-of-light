@@ -1,0 +1,49 @@
+import type { Hooks } from '../core/lifecycle.ts';
+import { TAU, clamp } from '../lib/numbers.ts';
+import { GOLDEN } from './petals.ts';
+// How wild flowers are planted: in drifts, as they seed themselves, thick in the middle and
+// thinning out to a few strays, wherever the ground suits them.
+
+/** What a flower can ask about a spot. All but `slope` and `shade` are distances, in units. */
+export interface Spot { y: number; slope: number; water: number; lane: number; home: number; rail: number; shade: number }
+export interface Drift {
+  /** how many drifts there are in the valley, how many bunches in each, and how far one reaches, in units */
+  drifts: number; bunches: number; reach: number;
+  /** how glad the flower is of a spot, 0 to 1 */
+  likes(spot: Spot): number;
+}
+const APART = 0.3;
+const TRIES = 60; // for each drift: what grows on few spots needs many
+
+/** Plants one kind. `look` is the bunch to put down. */
+export const sow = ({ drifts, bunches, reach, likes }: Drift, look: number): Hooks => ({
+  plants(site) {
+    const { land } = site;
+    const glad = (x: number, z: number): number => {
+      const y = land.at(x, z);
+      const slope = land.slope(x, z);
+      if (y > 30 || slope > 0.6 || !land.inside(x, z) || land.toFloor(x, z) < 0.6) return 0;
+      const gap = (list: Float32Array): number => land.gap(list, x, z);
+      return clamp(likes({
+        y, slope, water: gap(land.toWater), lane: gap(land.toLane), home: gap(land.toHome), rail: gap(land.toRail), shade: gap(land.shade),
+      }));
+    };
+    const d = site.dice('drifts');
+    for (let tries = drifts * TRIES, left = drifts; tries > 0 && left > 0; tries--) {
+      const [cx, cz, luck] = [d.between(-150, 150), d.between(-150, 150), d.next()];
+      if (luck >= glad(cx, cz)) continue;
+      left--;
+      const each = site.dice(`drift ${left}`);
+      const [long, way, room] = [each.between(1, 1.5), each.next() * TAU, reach * each.between(0.75, 1.2)]; // longer one way than the other
+      for (let k = 0; k < bunches; k++) {
+        const [a, out] = [k * GOLDEN + each.between(-0.5, 0.5), room * ((k + 0.5) / bunches) ** 0.75 * each.between(0.85, 1.15)];
+        const [turn, size] = [each.next() * TAU, each.between(0.95, 1.22)];
+        const [u, w] = [Math.sin(a) * out * long, Math.cos(a) * out];
+        const [x, z] = [cx + u * Math.cos(way) + w * Math.sin(way), cz - u * Math.sin(way) + w * Math.cos(way)];
+        if (glad(x, z) < 0.15 || !site.free(x, z, APART)) continue;
+        site.take(x, z, APART);
+        site.put({ x, z, y: land.at(x, z), turn, size, look, seed: (k % 3) + 1 });
+      }
+    }
+  },
+});

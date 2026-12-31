@@ -21,7 +21,7 @@ import { roundTrip, standing, trainAt } from '../src/world/timetable.ts';
 import { World } from '../src/world/world.ts';
 import { land } from './map.ts';
 import { between, must } from './say.ts';
-import { NOON } from './standards.ts';
+import { FLOWERS, NOON } from './standards.ts';
 // The building of the world, the gate, and getting about in it on foot.
 const { at: start } = firnmere.views[0];
 const world = (gate = new Gate(ADMITTED), on = new Land(firnmere)): World => new World(on, things(), gate, fresh(start[0], start[1], 0)).build();
@@ -75,8 +75,16 @@ must('leaving one thing out moves no house', JSON.stringify(without.map((b) => b
       between(`units off the platform, as the grass sees it, at ${x.toFixed(1)}, ${z.toFixed(1)}`, off, 0, 0.034); // it stands from .035 on
     }
   }
-  const flowers = w.beings.filter((b) => b.thing.id === 'flowers');
-  must('there are flowers', flowers.length > 100);
+  const flowers = w.beings.filter((b) => b.thing.group === 'Flowers');
+  for (const id of new Set(flowers.map((b) => b.thing.id))) {
+    const spots = flowers.filter((b) => b.thing.id === id).map((b) => [b.at[12], b.at[14]] as const);
+    must(`there are plenty of ${id}`, spots.length > 100, `${spots.length}`);
+    const near = ([x, z]: readonly [number, number]): number => spots.filter(([u, v]) => Math.hypot(x - u, z - v) < 3).length - 1;
+    if (FLOWERS[id]) must(`${id} grow together, not one by one`, spots.filter((s) => near(s) > 1).length > spots.length * 0.8);
+    const { toWater, toLane, toRail, toHome } = w.land;
+    const nearest = Math.min(...[toWater, toLane, toRail, toHome].map((list) => Math.min(...spots.map(([x, z]) => w.land.gap(list, x, z)))));
+    must(`${id} keep out of water, lanes, rails and homes`, nearest > 0.5, nearest.toFixed(2));
+  }
   must('no flower stands on a built floor', flowers.every((b) => w.land.toFloor(b.at[12], b.at[14]) > 0.5));
   between('blades beside you at the edge of a lane, for each there can be', thick(0, 1) / MOST, 0.99, 1.001);
   // as you walk a step, no blade that is wide enough to see grows much taller

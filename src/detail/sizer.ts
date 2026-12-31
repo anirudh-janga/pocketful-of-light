@@ -3,11 +3,7 @@ import { clamp } from '../lib/numbers.ts';
 // screen, zoom included, and never on which way you look.
 
 /** How many dots tall a thing looks when each level is fully there. */
-export const DOTS = [25, 60, 320, 1200] as const;
-
-/** Dots of the screen to one unit, seen from one unit away. */
-export const lens = (screenHigh: number, fovDegrees: number): number =>
-  screenHigh / (2 * Math.tan((fovDegrees * Math.PI) / 360));
+const DOTS = [25, 60, 320, 1200] as const;
 
 /** 1 to 4, and anything between while a level is growing in. A strong machine has `sharp` above 1. */
 export function detailOf(dots: number, sharp = 1): number {
