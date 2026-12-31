@@ -75,7 +75,7 @@ play(4311, '?still', READY, async (p, must) => {
   const go = (many) => see((n) => {
     const { you } = demo.world.state;
     const from = [you.x, you.z, you.turn];
-    for (let k = 0; k < n; k++) demo.frame(0.1);
+    for (let k = 0; k < n; k++) demo.live(0.1); // nothing drawn, which a machine without a graphics chip does slowly
     return { far: Math.hypot(you.x - from[0], you.z - from[1]), turn: you.turn - from[2] };
   }, many);
   await see(() => document.body.classList.add('afoot'));
@@ -121,7 +121,7 @@ play(4311, '?still', READY, async (p, must) => {
   const walked = await see(() => {
     const { you } = demo.world.state;
     const from = [you.x, you.z];
-    for (let k = 0; k < 12; k++) demo.frame(0.1);
+    for (let k = 0; k < 12; k++) demo.live(0.1);
     return Math.hypot(you.x - from[0], you.z - from[1]);
   });
   await p.keyboard.up('w');
@@ -208,21 +208,47 @@ play(4311, '?still', READY, async (p, must) => {
     s.time = 0;
     frame(0.01);
     const coach = world.beings.find((b) => b.thing.id === 'coach').at;
-    [s.you.x, s.you.z] = [coach[12], coach[14]];
-    const on = you.offer()?.text;
+    [s.you.x, s.you.z] = [coach[12] + coach[0] * 1.4, coach[14] + coach[2] * 1.4];
+    s.you.turn = Math.atan2(coach[0], coach[2]);
+    s.you.pitch = 0;
+    you.y = you.seen = coach[13];
+    frame(0.01);
+    const on = document.querySelector('#act').textContent;
+    const b = document.querySelector('#act').getBoundingClientRect();
+    const seen = b.left >= 0 && b.right <= innerWidth && b.top >= 0 && b.bottom <= innerHeight && b.height >= 44;
     you.offer()?.act();
     s.time = 60;
     frame(0.1);
     const moving = you.offer();
     const [x, z] = [you.camera.position.x, you.camera.position.z];
-    for (let k = 0; k < 5; k++) frame(0.1);
-    return { on, aboard: s.you.aboard, moving, far: Math.hypot(you.camera.position.x - x, you.camera.position.z - z) };
+    for (let k = 0; k < 5; k++) demo.live(0.1);
+    you.aim(1.6);
+    return { on, seen, aboard: s.you.aboard, moving: moving?.text, far: Math.hypot(you.camera.position.x - x, you.camera.position.z - z) };
   });
-  must('you can get on', ride.on === 'Get on the train' && ride.aboard, JSON.stringify(ride));
-  must('you cannot get off while it runs', ride.moving === null);
+  must('you can get on', ride.on === 'Get on the train (E)' && ride.seen && ride.aboard, JSON.stringify(ride));
+  must('you cannot get off while it runs', ride.moving === 'Look from outside', `${ride.moving}`);
   must('it takes you along', ride.far > 0.8, `${ride.far}`);
   await p.keyboard.press('v');
   must('you can look from outside', await see(() => demo.you.way === 'beside'));
+  await p.mouse.click(480, 200);
+  must('a click sits you down again', await see(() => demo.you.way === 'eyes'));
+  await p.mouse.click(480, 200);
+  must('and a click by the window looks from outside', await see(() => demo.you.way === 'beside'));
+  must('going back and closer walks through the views', await see(() => {
+    const { you, orders, live } = demo;
+    const ways = [];
+    for (const by of [0.5, 0.5, 0.5, 9, 9, 9, 9]) {
+      for (let k = 0; k < 10; k++) live(0.1);
+      orders.zoom(by);
+      ways.push(you.way);
+    }
+    you.zoom = 1;
+    return ways.join() === 'above,above,above,beside,eyes,eyes,eyes';
+  }));
+  must('the offer to look from outside goes away by itself', await see(() => {
+    for (let k = 0; k < 90; k++) demo.live(0.1);
+    return demo.you.offer() === null;
+  }));
   must('you can get off again', await see(() => {
     demo.world.state.time = 5;
     demo.you.offer()?.act();
