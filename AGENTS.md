@@ -170,6 +170,8 @@ Every object, from a lantern to a train, is described in the same way: a `Thing`
   near you call now and then, from where it stands, and when you pet it. With `rung` it is a bell: heard only when used, stroke by stroke.
 - The train is heard through `src/player/riding.ts`: a knock for each wheel at a joint of the rails, a puff for each quarter turn (`src/sound/wheels.ts`).
 - `solid` says how near its middle you can come, and `walls` where its fences run, for whoever walks (`src/player/walk.ts`).
+- `lights` says which rooms of a home have a lamp lit at an hour. Mark the windows of a room with `room` in `window()`; the crowd turns each lamp
+  up or down little by little, so a thing only says on or off.
 - `about` says how much of it there is at a time of year, 0 to 1. Without it, a thing is always there.
 - `joins` says where it belongs in the world. It reads the land only through the `site` it is given.
 - `recipe`, `step`, `where` and `pose` are **pure**: same in, same out. All that a thing can notice comes in as `senses`.

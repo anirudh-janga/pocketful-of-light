@@ -52,7 +52,7 @@ export const NEAR_MARKS = `
   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.39,.36)*mix(.7,1.25,gh(pc+9.)),sd*step(.86,gh(pc+2.))*
     smoothstep(.27,.2,pr)*smoothstep(46.,18.,DD)*.8);
   diffuseColor.rgb*=mix(1.,.74,sd*smoothstep(.17,.06,vW.y)*smoothstep(-.4,-.1,vW.y));
-  diffuseColor.rgb*=1.+vec3(1.9,1.05,.35)*uLamp*pow(smoothstep(3.4,0.,map.b*8.),2.);
+  diffuseColor.rgb*=1.+vec3(1.9,1.05,.35)*uLamp*uHomes*pow(smoothstep(3.4,0.,map.b*8.),2.);
   // the year: grass goes gold in autumn, and snow lies on whatever is flat
   diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.42,.98,.66),uAutumn*gr*.75);
   // and fallen leaves lie under the trees they came from

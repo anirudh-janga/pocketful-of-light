@@ -188,12 +188,13 @@ export class Stage {
     const own = made?.light?.(this.t);
     const season = own?.season ?? this.season;
     setSeason(season, own?.ice);
-    this.sky.set(own?.hour ?? this.hour, season);
+    const hour = own?.hour ?? this.hour;
+    this.sky.set(hour, season);
     // The flat floor has no depth, so mist would lie over the shadow on it as thick as over the sky far behind.
     if (this.floor.visible) light.uMist.value = 0;
     this.sky.follow(cam.position);
     const { width: w, height: h } = this.renderer.domElement;
-    made?.view?.({ cam, high: h, dt: this.dt, t: this.t, season, scene: this.scene, renderer: this.renderer });
+    made?.view?.({ cam, high: h, dt: this.dt, t: this.t, hour, season, scene: this.scene, renderer: this.renderer });
     this.painter.small = this.radius < 0.6 || !!made?.entry.inside;
     this.painter.render(this.scene, cam, { w, h, lamp: this.sky.now.lamp });
   }

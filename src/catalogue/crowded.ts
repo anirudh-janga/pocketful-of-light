@@ -22,12 +22,18 @@ export function crowdOf(list: (t: number) => Iterable<Drawn>): Made & { crowd: C
   return {
     crowd, object: crowd.group,
     detail: (level) => { crowd.fixed = level; },
-    view: ({ cam, high, dt, t }) => crowd.draw(list(t), cam, high, dt),
+    view: ({ cam, high, dt, t, hour, season }) => crowd.draw(lampLit(list(t), hour, season), cam, high, dt),
     ready: async () => {
       await shapes().settled();
       crowd.welcome();
     },
   };
+}
+
+/** Homes light their lamps by the hour on the stage, each as its place in the row says. */
+function* lampLit(list: Iterable<Drawn>, hour: number, season: number): Generator<Drawn> {
+  let index = 0;
+  for (const d of list) yield d.thing.lights ? { ...d, lights: d.thing.lights(index++, hour, Math.round(season) % 4) } : d;
 }
 
 /** What a thing senses on an empty stage: the ground that was chosen, and rails that run on for ever. */

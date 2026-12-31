@@ -104,7 +104,8 @@ export class View {
     this.sky.set(state.hour, year.season);
     this.sky.follow(cam.position);
     this.crowd.lake = this.mirror.level(cam);
-    this.crowd.draw(drawn(beings, year), cam, size.h, dt);
+    this.crowd.draw(drawn(beings, year, state), cam, size.h, dt);
+    light.uHomes.value = this.crowd.homely;
     this.meadow.update(cam);
     const { without } = this;
     if (without.has('grass')) this.meadow.hide();
@@ -125,13 +126,13 @@ export class View {
   }
 }
 
-function* drawn(beings: World['beings'], year: Year): Generator<Drawn> {
+function* drawn(beings: World['beings'], year: Year, { hour, season }: World['state']): Generator<Drawn> {
   for (const b of beings) {
-    const { look, seed } = b.placement;
+    const { look, seed, index } = b.placement;
     const about = b.thing.about?.(look, year);
     if (about === 0) continue;
     if (b.thing.pose && !b.pose) b.pose = restPose(b);
-    yield { thing: b.thing, look, seed, at: b.at, pose: b.pose, about };
+    yield { thing: b.thing, look, seed, at: b.at, pose: b.pose, about, lights: b.thing.lights?.(index, hour, season) };
   }
 }
 /** How a sleeping animal is held: as it would be on waking. */

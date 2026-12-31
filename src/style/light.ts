@@ -11,6 +11,7 @@ export const light = {
   uSunP: u(new THREE.Vector3(0, 1, 0)), uMoonP: u(new THREE.Vector3(0, 1, 0)), uMoon: u(0),
   uMiddle: u(new THREE.Vector3()), // where you are: shadows are drawn round it
   uGlow: c('#000'), uLamp: u(0), uAurora: u(0),
+  uHomes: u(1), // how many of the homes have a lamp lit downstairs, 0 to 1: it falls on the ground round them
   uFeet: u(Array.from({ length: 6 }, () => new THREE.Vector4(0, 0, 0, 1))),
   // the year: each goes from 0 to 1
   uSpring: u(0), uAutumn: u(0), uSnow: u(0),

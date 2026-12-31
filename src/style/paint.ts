@@ -20,12 +20,20 @@ export interface Paint {
   kind?: Kind;
   /** For pied fur: how far inside a patch a spot is, from -1 well outside to 1 well inside. */
   /** For boards: 1 for a small shingle, which snow buries. */
+  /** For glass: the `pane` of a room, whose lamp somebody lights and puts out. */
   mark?: (at: V3) => number;
 }
 /** What a surface is made of and how marked it is, as one number: the kind, and up to 0.45 either way. */
 export function kindAt({ kind = 'plain', mark }: Paint, at: V3): number {
   return KIND[kind] + (mark ? Math.max(-1, Math.min(1, mark(at))) * 0.45 : 0);
 }
+
+export const ROOMS = 4; // lamps of its own that a home can have
+const STEP = 0.2;
+/** Glass with a room behind it, from 0 up. Without this mark, it lights up with the lamps outside. */
+export const pane = (room: number) => (): number => (room + 1) * STEP;
+/** How far apart two rooms are in `kindAt`, for the graphics chip. */
+export const ROOM_STEP = STEP * 0.45;
 
 /** The drawn sheet of leaves: four pictures side by side, each this many dots across, over a white strip
  * with one single leaf at its end. */

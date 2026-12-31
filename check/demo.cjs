@@ -386,6 +386,29 @@ play(4311, '?still', READY, async (p, must) => {
     for (let k = 0; k < 40; k++) demo.live(0.1);
     return from < 12 && soon < 0.1 && Math.abs(state.hour - 13) < 0.05;
   }), await see(() => `${demo.world.state.hour}`));
+  const lamps = await see(() => {
+    const { world, view, frame } = demo;
+    const { hour } = world.state;
+    const shown = () => { // how far each lamp is turned up that the graphics chip is told of
+      frame(0.01);
+      const all = [];
+      view.crowd.group.traverse((o) => {
+        const lit = o.geometry?.attributes.aLit;
+        if (lit && o.visible) all.push(...lit.array.slice(0, o.count * 4));
+      });
+      return Math.max(0, ...all);
+    };
+    const day = shown();
+    world.state.hour = 22.5;
+    const [first, second] = [shown(), shown()];
+    for (let k = 0; k < 20; k++) view.draw(demo.you.camera, 0.1, { w: 96, h: 60 });
+    const full = shown();
+    world.state.hour = hour;
+    for (let k = 0; k < 20; k++) view.draw(demo.you.camera, 0.1, { w: 96, h: 60 });
+    return { day, first, second, full, after: shown() };
+  });
+  must('lamps in the homes are turned up little by little, and down again', lamps.day === 0 && lamps.first < 0.1
+    && lamps.second > lamps.first && lamps.second < 0.1 && lamps.full === 1 && lamps.after === 0, JSON.stringify(lamps));
   must('beside the weather house, the next season is offered', await beside('weather-house') === 'Bring in autumn');
   await p.keyboard.press('e');
   must('it brings the season in, and offers the one after', await see(() => {

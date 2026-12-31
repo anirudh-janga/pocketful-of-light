@@ -3,6 +3,7 @@ import { Shaper } from '../core/shape.ts';
 import type { Paint } from '../core/shape.ts';
 import { mix } from '../lib/numbers.ts';
 import { door, roof, tint, window } from './joinery.ts';
+import { ROOM, homeLights } from './home-lights.ts';
 import { flowerBox } from './window-box.ts';
 import type { WindowLook } from './joinery.ts';
 // An Alpine farmhouse: a stone ground floor for the cold, timber above it for the
@@ -18,7 +19,7 @@ const YARD = 5.5; // units from the middle of the house to where its lawn ends
 
 export const farmhouse: Thing = {
   id: 'farmhouse', name: 'Farmhouse', group: 'Homes and buildings', place: 'Firnmere', looks: LOOKS.map((l) => l.name), variants: 2, solid: 2.2,
-  size: { wide: 11.7, long: 12, high: 9 },
+  size: { wide: 11.7, long: 12, high: 9 }, lights: homeLights,
   recipe(look, seed, level) {
     const c = LOOKS[look % LOOKS.length];
     const s = new Shaper(seed, level);
@@ -44,15 +45,16 @@ export const farmhouse: Thing = {
     const plain: WindowLook = { frame, shutters };
     const doorAt = pick.chance(0.5) ? 0.62 : -0.62;
     const face = front + 0.01;
-    door(s, [doorAt, 0.24, face], 0.33, 0.62, { color: tint(c.shutter, -0.12), kind: 'boards' }, wood);
-    window(s, [-doorAt, 0.6, face], 0.3, 0.34, dressed);
-    window(s, [doorAt > 0 ? 1.12 : -1.12, 0.6, face], 0.24, 0.3, plain);
-    for (const x of [-0.8, 0, 0.8]) window(s, [x, 1.33, front + 0.04], 0.28, 0.36, plain);
-    window(s, [0, 2.02, front + 0.04], 0.24, 0.26, plain);
-    for (const [turn, reach] of [[1, wide / 2], [2, front], [3, wide / 2]] as const) {
+    door(s, [doorAt, 0.24, face], 0.33, 0.62, { color: tint(c.shutter, -0.12), kind: 'boards' }, wood, ROOM.kitchen);
+    window(s, [-doorAt, 0.6, face], 0.3, 0.34, { ...dressed, room: ROOM.kitchen });
+    window(s, [doorAt > 0 ? 1.12 : -1.12, 0.6, face], 0.24, 0.3, { ...plain, room: ROOM.kitchen });
+    for (const x of [-0.8, 0, 0.8]) window(s, [x, 1.33, front + 0.04], 0.28, 0.36, { ...plain, room: ROOM.bedroom });
+    window(s, [0, 2.02, front + 0.04], 0.24, 0.26, { ...plain, room: ROOM.loft });
+    for (const [turn, reach, low, high] of [ // the kitchen and the bedroom have a corner each
+      [1, wide / 2, ROOM.kitchen, ROOM.bedroom], [2, front, ROOM.parlour, ROOM.loft], [3, wide / 2, ROOM.parlour, ROOM.loft]] as const) {
       s.frame(quarter(turn), () => {
-        for (const x of [-0.85, 0.05, 0.9]) window(s, [x, 0.6, reach + 0.01], 0.25, 0.3, plain);
-        for (const x of [-0.6, 0.6]) window(s, [x, 1.33, reach + 0.04], 0.25, 0.32, plain);
+        for (const x of [-0.85, 0.05, 0.9]) window(s, [x, 0.6, reach + 0.01], 0.25, 0.3, { ...plain, room: low });
+        for (const x of [-0.6, 0.6]) window(s, [x, 1.33, reach + 0.04], 0.25, 0.32, { ...plain, room: high });
       });
     }
     balcony(s, front, floor, wide, wood, c.flowers);
@@ -66,7 +68,7 @@ export const farmhouse: Thing = {
       site.plots(1.95).forEach((p, i) => {
         const y = site.land.level(p.x, p.z, 2.05) - 0.02;
         site.mow(p.x, p.z, YARD);
-        site.put({ x: p.x, z: p.z, turn: p.turn, y, look: i % LOOKS.length, seed: (i % 2) + 1 });
+        site.put({ x: p.x, z: p.z, turn: p.turn, y, look: i % LOOKS.length, seed: (i % 2) + 1, index: i });
       });
     },
   },

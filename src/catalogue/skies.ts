@@ -5,6 +5,7 @@ import type { V3 } from '../lib/matrix.ts';
 import { TAU } from '../lib/numbers.ts';
 import type { Registry } from '../core/registry.ts';
 import { SEASONS } from '../world/state.ts';
+import type { Drawn } from '../draw/crowd.ts';
 import { crowdOf, rowOf } from './crowded.ts';
 import type { Act, Entry, Made } from './entry.ts';
 // Light, sky and seasons, each by itself. They have no shape of their own, so they are
@@ -54,6 +55,18 @@ function year(things: Registry): Made {
   };
 }
 
+/** Eight homes on a slope of nothing, as evening comes and goes. */
+function street(things: Registry, season: number): Made {
+  let act = '';
+  const list = Array.from({ length: 8 }, (_, k): Drawn => (
+    { thing: things.get('farmhouse'), look: k % 4, seed: (k % 2) + 1, at: stand((k % 4) * 6 - 9, 0, k < 4 ? 0 : -8, 0.1 * (k % 3) - 0.1), pose: null }));
+  const made = crowdOf(() => list);
+  return {
+    ...made, size: [22, 3.6, 12], told: [0, 0, 0], act: (id) => { act = id; }, forget: () => made.crowd.forget(),
+    light: (t) => (act ? { season } : { season, hour: sweep(17, 26, 30)(t) % 24 }),
+  };
+}
+
 export const skies = (things: Registry): Entry[] => [
   { id: 'light-day', name: 'Light through the day', group: GROUP, looks: SEASONS, from: [0.3, 0.35], ground: false,
     about: 'One day in twenty seconds. In winter the sun stays low and the day is short.',
@@ -85,5 +98,9 @@ export const skies = (things: Registry): Entry[] => [
       const made = crowdOf(() => list);
       return { ...made, size: [7, 3.6, 5], told: [0, 0, 0], forget: () => made.crowd.forget() };
     } },
+  { id: 'light-homes', name: 'Evening comes home', group: GROUP, looks: SEASONS, from: [0.25, 0.3], hour: 19,
+    acts: [['', 'From five until two in half a minute'], ['still', 'By the hour you choose']],
+    about: 'Each home keeps its own hours: the kitchen first, then the parlour, then upstairs. Late at night one is still awake.',
+    make: (k) => street(things, k) },
   { id: 'seasons', name: 'The year', group: GROUP, from: [0.3, 0.12], acts: seasonActs, make: () => year(things) },
 ];

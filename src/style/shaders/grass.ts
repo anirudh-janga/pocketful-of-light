@@ -34,7 +34,7 @@ export const LENGTH = `
 export const TINT = `
   vec4 own=textureLod(tCol,landUv(xz),0.);
   vTint=own.rgb*mix(.72,1.2,v)*mix(.88,1.08,cl)*vec3(1.+(v-.5)*.12,1.,1.)*mix(vec3(1.),vec3(1.5,1.,.62),
-    uAutumn*.8*(.6+.6*v))*(1.+vec3(1.9,1.05,.35)*uLamp*pow(smoothstep(3.4,0.,hm),2.));`;
+    uAutumn*.8*(.6+.6*v))*(1.+vec3(1.9,1.05,.35)*uLamp*uHomes*pow(smoothstep(3.4,0.,hm),2.));`;
 
 /** Fallen leaves, caught in the grass under the trees they came from. */
 export const LEAVES = `
