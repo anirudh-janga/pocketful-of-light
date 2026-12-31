@@ -8,6 +8,7 @@ const PARTS = [
   'map',
   'shapes',
   'shapes-kept',
+  'floating',
   'animals',
   'swim',
   'hop',
