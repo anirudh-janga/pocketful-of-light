@@ -52,3 +52,18 @@ export function standing(r: Railway, time: number): Stop | null {
   const { stop, speed } = gone(r, time);
   return speed < 0.02 ? r.stops[stop] : null;
 }
+/** The stop it stands at, or else the next one it comes to. */
+export function heading(r: Railway, time: number): Stop {
+  const { stop, speed } = gone(r, time);
+  return standing(r, time) ?? r.stops[speed > 0 ? (stop + 1) % r.stops.length : stop];
+}
+/** How far along the line the front of the engine is. */
+export const frontOf = (r: Railway, time: number): number => r.stops[0].at + gone(r, time).distance;
+/** Seconds until it next comes to rest at a stop: none while it stands there. */
+export function restsIn(r: Railway, time: number, stop: Stop): number {
+  if (standing(r, time) === stop) return 0;
+  const whole = roundTrip(r);
+  const k = r.stops.indexOf(stop);
+  const begins = r.stops.slice(0, k).reduce((sum, _, i) => sum + takes(r, i), 0);
+  return (((begins - time) % whole) + whole) % whole;
+}

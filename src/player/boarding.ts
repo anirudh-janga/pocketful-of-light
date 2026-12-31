@@ -1,6 +1,7 @@
 import { apply, minus } from '../lib/matrix.ts';
 import type { V3 } from '../lib/matrix.ts';
 import { clamp } from '../lib/numbers.ts';
+import { chosen } from '../world/journey.ts';
 import { standing } from '../world/timetable.ts';
 import type { World } from '../world/world.ts';
 import type { Spot } from './reach.ts';
@@ -28,6 +29,11 @@ export function boarding(world: World, board: () => void): Spot {
   return {
     get at() { return closest(world, you.x, you.z); },
     round: 0.6, near: NEAR, act: board,
-    text: () => (!you.aboard && standing(world.land.railway, world.state.time) ? 'Get on the train' : null),
+    text: () => {
+      const stop = standing(world.land.railway, world.state.time);
+      if (you.aboard || !stop) return null;
+      const to = chosen(world);
+      return to && to !== stop ? `Ride to ${to.name}` : 'Get on the train';
+    },
   };
 }

@@ -15,6 +15,8 @@ export const STAMPS = {
   house: stamp('..k.. .krk. krrRk kcgck kkkkk', [2, 3]),
   barn: stamp('..kkkkk.. .krrrrRk. krrrrrRRk kttttttk. kttkkttk. kkkkkkkk.', [4, 4]),
   station: stamp('....k.... ...keee.. ...keee.. ...k..... .kkkkkkk. krrrrrRRk krrrrRRRk kcgcccgck kcccGccck kkkkkkkkk', [4, 8]),
+  halt: stamp('..kkk.. .krrrk. krrrrrk kcktkck kcktkck kkkkkkk', [3, 5]),
+  frame: stamp('ggg.....ggg g.........g ........... ........... ........... ........... ........... g.........g ggg.....ggg', [5, 6]),
   cow: stamp('...bk bwbbw bbwb. k..k.', [2, 3]),
   duck: stamp('.dd dd.', [1, 1]),
   coach: stamp('kkk kGk kkk', [1, 1]),

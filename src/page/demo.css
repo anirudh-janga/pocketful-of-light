@@ -72,4 +72,11 @@ dialog h2 { font-size: 17px; margin: 18px 0 6px; }
 #map { width: fit-content; height: fit-content; max-width: none; max-height: none; padding: 14px; background: #33292b; overflow: visible; outline: none; }
 #map::backdrop { background: #1b2a3ad9; }
 #map canvas { position: static; display: block; width: auto; height: auto; image-rendering: pixelated; cursor: default; }
-#map button { position: fixed; top: var(--t); right: var(--r); }
+#map > div { position: relative; width: fit-content; margin: 0 auto; }
+#map .shut { position: fixed; top: var(--t); right: var(--r); }
+#map .stop {
+  position: absolute; width: 48px; height: 48px; padding: 0; translate: -50% -50%; background: none; box-shadow: none; border-radius: 0;
+  border: 3px solid transparent;
+}
+@media (hover: hover) { #map .stop:hover { border-color: #fbf4e47a; } }
+#told { margin: 0; padding: 12px 4px 0; min-height: 34px; color: #fbf4e4; text-align: center; text-wrap: balance; width: 0; min-width: max(100%, min(340px, 88vw)); }

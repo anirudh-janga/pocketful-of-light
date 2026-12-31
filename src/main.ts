@@ -14,6 +14,7 @@ import { Speaker } from './sound/speaker.ts';
 import { yearOf } from './sound/year.ts';
 import { things } from './things/index.ts';
 import { ADMITTED } from './world/admitted.ts';
+import { announced } from './world/journey.ts';
 import { fresh, restore, save } from './world/state.ts';
 import { opening } from './world/timetable.ts';
 import { warmth } from './world/weather.ts';
@@ -85,7 +86,11 @@ async function begin(): Promise<void> {
   setInterval(() => save(state, keeper), 10000);
 
   const tag = new Tag($('act'));
+  let news = '';
   const words = (): void => {
+    const now = announced(world);
+    if (now && now !== news) say(now);
+    news = now;
     document.body.classList.toggle('afoot', !state.you.aboard);
   };
   /** You and the world go on, with nothing drawn. */

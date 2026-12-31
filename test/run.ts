@@ -23,6 +23,7 @@ const PARTS = [
   'bench',
   'bell',
   'atlas',
+  'journey',
   'world',
   'year',
   'sound',
