@@ -2373,7 +2373,7 @@
                 "position": 4,
                 "text": "The train is quieter than the nature round it.",
                 "status": "passed",
-                "evidence": "check/train.cjs plays the ride faster than life: weighed roughly as an ear does, the train lies 4 to 7 dB under the valley in your seat by day, by night and in winter, and as she sets off, also from the platform. Three times as loud, it fails.",
+                "evidence": "check/train.cjs plays the ride faster than life: weighed roughly as an ear does, the train lies 3 to 6 dB under the valley in your seat by day, by night and in winter, and as she sets off, also from the platform. Three times as loud, it fails.",
                 "checked_by": "claude",
                 "checked_at": "2026-12-31"
               },
@@ -3277,7 +3277,7 @@
                 "position": 2,
                 "text": "She is quieter than the valley, and still heard, in the seat and on the platform.",
                 "status": "passed",
-                "evidence": "check/train.cjs: 4 to 7 dB under the valley as a whole; knocks and puffs 1 to 3 dB over it in their own range of pitch.",
+                "evidence": "check/train.cjs: 3 to 6 dB under the valley as a whole; knocks and puffs 1 to 3 dB over it in their own range of pitch.",
                 "checked_by": "claude",
                 "checked_at": "2026-12-31"
               },

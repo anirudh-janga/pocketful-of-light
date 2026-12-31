@@ -9,9 +9,8 @@ const WAIT = 24; // seconds that a train stands, as in src/world/timetable.ts
 const listen = async ({ from, long, hour, season, stand, valley, train }) => {
   const { world, you, riding, live, speaker: own } = demo;
   const { state, land } = world;
-  let dice = 7; // the same birds each time
   const [random, Real] = [Math.random, globalThis.AudioContext];
-  Math.random = () => (dice = (dice * 16807) % 2147483647) / 2147483647;
+  Math.random = () => 0.3; // the same birds each time, however long it takes to fetch them
   const c = new OfflineAudioContext(2, long * 44100, 44100);
   Object.defineProperty(c, 'state', { get: () => 'running' });
   Object.assign(state, { hour, season, flowing: false, time: from });
@@ -45,6 +44,9 @@ const listen = async ({ from, long, hour, season, stand, valley, train }) => {
     await new Promise((ok) => setTimeout(ok, 25));
     quiet = s.fetching || rails.fetching || s.beds.size + rails.hums.size + rails.singles.size > had ? 0 : quiet + 1;
   }
+  let dice = 7;
+  Math.random = () => (dice = (dice * 16807) % 2147483647) / 2147483647;
+  if (s.thrush) s.thrush.due = 5;
   Object.assign(rails.told, { knock: 0, puff: 0 });
   if (!valley) {
     for (const g of s.beds.values()) g.disconnect();

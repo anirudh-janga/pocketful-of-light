@@ -12,7 +12,7 @@ const AHEAD = 0.6; // and from the engine, through the open tops of the windows
 const LEAP = 2; // units: more than this in one step is not riding, but a jump to another time
 const [SLOW, QUICK] = [3, 7]; // puffs a second: the driver shuts off the steam bit by bit as she gathers speed
 const LIGHT = 0.5; // every other puff is a lighter one, as in most old engines
-const LOUD = { rolling: 0.12, resting: 0.42, knock: 0.3, puff: 1.2 } as const;
+const LOUD = { rolling: 0.12, resting: 0.42, knock: 0.36, puff: 1.2 } as const;
 
 /** The train as it is now. `axles` are how far the wheels of each carriage are behind the front, and `puff` how far it goes for one. */
 export interface Train {
