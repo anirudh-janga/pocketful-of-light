@@ -104,6 +104,11 @@ export class Sky {
     this.onLamp(d.lamp);
   }
 
+  /** Lets the wide picture of the shadows be, for one frame. It still lies right on the land. */
+  rest(resting: boolean): void {
+    this.sun.shadow.autoUpdate = !resting;
+  }
+
   /** Shadows stay with you, moving in whole steps so that their edges hold still (steady.ts). They
    * depend on where you stand and never on where you look. */
   follow(p: THREE.Vector3): void {

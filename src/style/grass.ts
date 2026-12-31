@@ -6,7 +6,7 @@ import { fieldGlsl } from './field.ts';
 import type { Field, FieldPictures } from './field.ts';
 import { GUST, PARTED, TUFTED } from './shaders/wind.ts';
 import { BLADE, BLADE_COLOUR, LEAVES, LENGTH, MOST, TINT, thick } from './shaders/grass.ts';
-import { turfBlade } from './shaders/turf.ts';
+import { LAWN, TURF_ENDS, turfBlade } from './shaders/turf.ts';
 import { TURF_CELL, Turf } from './turf.ts';
 import { veins } from './veins.ts';
 // The meadow follows you. The ground is divided into squares; every square in view draws
@@ -16,10 +16,11 @@ import { veins } from './veins.ts';
 // Every blade belongs to a CELL of ground, and stands in the same spot whether it is drawn
 // as part of a small square or a large one. So squares can be split and joined as you
 // move and nothing is seen to change.
-const CELL = 4; // the smallest square; larger ones are made of these
-const SIZES = [4, 8, 16] as const;
+const CELL = 2; // the smallest square; larger ones are made of these
+const SIZES = [2, 4, 8, 16] as const;
 const BIG = 16;
 const REACH = 62;
+const [BENT, CURVED] = [6, 20]; // so near, a blade has five joints, then three, then two
 const LANE = 1.4; // so near a lane, grass is a little thicker
 const PER_BLADE = 8; // numbers each blade has of its own
 
@@ -35,6 +36,8 @@ export class Meadow {
   private readonly materials: THREE.Material[];
   private readonly pool: THREE.Mesh<THREE.InstancedBufferGeometry>[] = [];
   private readonly turf: Turf;
+  /** the smallest squares that are lawn all over, once asked for */
+  private readonly lawns = new Map<number, boolean>();
   private readonly frustum = new THREE.Frustum();
   private readonly m = new THREE.Matrix4();
   private readonly box = new THREE.Box3();
@@ -67,6 +70,10 @@ export class Meadow {
   ease(goal: number): void {
     this.goal = goal;
     if (!this.begun) this.fill(goal);
+  }
+  /** After the land has changed. */
+  relay(): void {
+    this.lawns.clear();
   }
   private fill(density: number): void {
     this.density = density;
@@ -113,11 +120,25 @@ export class Meadow {
     for (let j = -around; j <= around; j++) {
       for (let i = -around; i <= around; i++) {
         const [x, z] = [(i0 + i) * BIG, (j0 + j) * BIG];
-        if (Math.max(Math.abs(x + BIG / 2), Math.abs(z + BIG / 2)) < edge + BIG / 2) this.put(cam.position, x, z, 2);
+        if (Math.max(Math.abs(x + BIG / 2), Math.abs(z + BIG / 2)) < edge + BIG / 2) this.put(cam.position, x, z, SIZES.length - 1);
       }
     }
     this.turf.update(cam.position, this.frustum, this.density);
     this.blades += this.turf.blades;
+  }
+
+  /** Whether it is lawn all over, where turf.ts draws all there is close by. */
+  private lawn(x: number, z: number): boolean {
+    const { kept } = this.field;
+    if (!kept) return false;
+    const key = x * 65536 + z;
+    let all = this.lawns.get(key);
+    if (all === undefined) {
+      all = true;
+      for (let a = 0; a <= CELL; a += 0.5) for (let b = 0; b <= CELL; b += 0.5) all &&= kept(x + a, z + b) < LAWN;
+      this.lawns.set(key, all);
+    }
+    return all;
   }
 
   private put(eye: THREE.Vector3, x: number, z: number, k: number): void {
@@ -133,12 +154,13 @@ export class Meadow {
       for (const [a, b] of [[0, 0], [half, 0], [0, half], [half, half]]) this.put(eye, x + a, z + b, k - 1);
       return;
     }
+    if (!k && away + size * Math.SQRT2 < TURF_ENDS[0] && this.lawn(x, z)) return;
     const set = this.sets[k];
     const lane = this.field.lane?.(x + size / 2, z + size / 2) ?? 0;
     const rim = lane < size * 0.71 + LANE ? 1 : 0;
     const many = Math.min(set.many, Math.ceil(thick(away, rim) * CELL * CELL * this.density)) * set.cells;
     if (many < 4) return;
-    const m = this.square(k, away < 6 ? 0 : away < 20 ? 1 : 2) as THREE.Mesh<THREE.InstancedBufferGeometry>;
+    const m = this.square(k, away < BENT * this.density ** 2 ? 0 : away < CURVED * this.density ? 1 : 2) as THREE.Mesh<THREE.InstancedBufferGeometry>;
     m.position.set(x, 0, z);
     m.updateMatrixWorld();
     m.geometry.instanceCount = many;

@@ -186,7 +186,7 @@ Add `?gate` to the address of the game to let things in and out while you watch.
 ### One frame
 
 In this order, from `src/main.ts`: wishes from mouse, keys and touch; you move; the world takes one step; the camera is placed;
-drawing (sky, crowd, up to three new shapes, grass, reflections, pencil lines); sound. `src/draw/pace.ts` draws less if frames are slow.
+drawing (sky, crowd, one new shape at most, grass, reflections, pencil lines); sound. `src/draw/pace.ts` draws less if frames are slow.
 
 ### What it does not do yet
 
@@ -372,7 +372,10 @@ code finds the story that absorbed it.
   click and drag to look; on a touch screen there is one stick to walk and one to look, and dragging looks too. A press that
   neither moves nor lasts is a tap, and never also a look.
 - Buttons are at least 44 px for touch, and stay clear of rounded corners.
-- `src/draw/pace.ts` starts from what the machine says it is, and lowers quality step by step if frames are slow.
+- `src/draw/pace.ts` starts from what the machine says it is, and lowers quality step by step if frames are late.
+  On a phone the wide shadows and the reflection are drawn by turns, with less detail (`src/draw/turns.ts`). `npm run check -- demo` counts what a phone has
+  to draw and fails if it grows past its limit. For real speed, add `?pace` to the address on the device: it shows how many frames a second,
+  and how many of them are late.
 - No random grain fixed to the screen, and no pattern finer than a dot of it: both crawl as you move. In ground colours, fade fine marks with `fine()`.
 
 ## Pull requests

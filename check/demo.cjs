@@ -41,6 +41,34 @@ play(4311, '?still', READY, async (p, must) => {
 
   await screenshot(p, 'valley');
 
+  // What a phone has to draw here, counted over two frames, as it draws some things by turns. How fast cannot be told without one.
+  const cost = await see(async () => {
+    const { view, you, pace, store } = demo;
+    const [before, size] = [pace.step, { w: 780, h: 1688 }];
+    const { info } = view.renderer;
+    const draw = () => view.draw(you.aim(size.w / size.h), 0, size);
+    const use = (step) => {
+      pace.step = step;
+      pace.apply();
+      view.meadow.fill(view.meadow.goal);
+    };
+    use(3);
+    draw();
+    await store.settled();
+    view.crowd.welcome();
+    draw();
+    info.autoReset = false;
+    info.reset();
+    draw();
+    draw();
+    const { triangles, calls } = info.render;
+    info.autoReset = true;
+    use(before);
+    return { triangles: triangles / 2, calls: calls / 2 };
+  });
+  console.log(`a phone: ${(cost.triangles / 1e6).toFixed(1)} million triangles and ${cost.calls.toFixed(0)} calls to a frame`);
+  must('a phone is not given too much to draw', cost.triangles < 3.4e6 && cost.calls < 900, JSON.stringify(cost));
+
   // Drag to look, tap to touch, and never both. The mouse is never taken away.
   const facing = () => see(() => [demo.world.state.you.turn, demo.world.state.you.pitch]);
   const taps = () => see(() => globalThis.taps.length);
@@ -412,10 +440,11 @@ play(4311, '?still', READY, async (p, must) => {
   }
   await see(async () => { // the larches were only just let in
     await demo.store.settled();
-    do {
-      demo.frame(0.01); // a few shapes are taken in with every picture
-      dots(demo.view.renderer); // reads it back, or slow pictures pile up and the next step waits for them all
-    } while (demo.view.crowd.waiting);
+    demo.view.crowd.welcome(); // all at once: with one to a picture, a machine without a graphics chip falls far behind
+    demo.frame(0.01);
+    await demo.store.settled();
+    demo.view.crowd.welcome();
+    demo.frame(0.01);
   });
   await screenshot(p, 'winter');
   const cold = await see(() => { // it is winter now

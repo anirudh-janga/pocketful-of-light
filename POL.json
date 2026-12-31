@@ -3154,7 +3154,7 @@
                 "position": 3,
                 "text": "Every stop on the map can be chosen with a mouse, a finger and the keyboard, and is at least 44 dots large to touch. The map says when the next train leaves.",
                 "status": "passed",
-                "evidence": "PR 165. check/demo.cjs finds three buttons of 48 dots on the map and chooses one from the keyboard; mouse clicks were tried at desktop, phone and lying phone size. The words under the map give the minutes, and test/journey.ts holds restsIn, which they come from, against the train. Not tried on a real phone.",
+                "evidence": "PR 168. check/demo.cjs finds three buttons of 48 dots on the map and chooses one from the keyboard; mouse clicks were tried at desktop, phone and lying phone size. The words under the map give the minutes, and test/journey.ts holds restsIn, which they come from, against the train. Not tried on a real phone.",
                 "checked_by": "claude",
                 "checked_at": "2026-12-31"
               },
@@ -3165,7 +3165,7 @@
                 "position": 4,
                 "text": "When the train you ride stops where you are going, it says so and you can get off. If you ride on, the train comes round again.",
                 "status": "passed",
-                "evidence": "PR 165. test/journey.ts rides from every stop to every other: it is announced once as the next stop and once on arrival, and you get off on its platform. The same ride is played in the built game.",
+                "evidence": "PR 168. test/journey.ts rides from every stop to every other: it is announced once as the next stop and once on arrival, and you get off on its platform. The same ride is played in the built game.",
                 "checked_by": "claude",
                 "checked_at": "2026-12-31"
               },
@@ -3176,9 +3176,65 @@
                 "position": 5,
                 "text": "The stops are read from the plan of the land. No place is named in the map, the timetable or the train.",
                 "status": "passed",
-                "evidence": "PR 165. Stops come from station and halts in the plan of the land (src/map/firnmere.ts). No name of a stop is in src/atlas, src/world or src/things/train.ts.",
+                "evidence": "PR 168. Stops come from station and halts in the plan of the land (src/map/firnmere.ts). No name of a stop is in src/atlas, src/world or src/things/train.ts.",
                 "checked_by": "claude",
                 "checked_at": "2026-12-31"
+              }
+            ],
+            "added": {
+              "date": "2026-12-31",
+              "by": "Anirudh"
+            }
+          },
+          {
+            "id": 982104,
+            "wave_id": 1002,
+            "position": 24,
+            "title": "Make the game run smoothly on an iPhone",
+            "goal": "No choppiness on an iPhone, on foot or by train, and the picture looks as it did.",
+            "details": "Anirudh found the game janky on an iPhone on 2026-12-31. Measured at phone size: 7.0 million triangles and 1,430 calls to a frame by the first view, of which the night's work (shadows close by, turf) added about a fifth. The pace went by the middle frame, which looks quick even when every third is late, so phones climbed a step and stayed there.",
+            "status": "done",
+            "assignee": "Fix choppy gameplay on iPhone",
+            "blocked_reason": "",
+            "summary": "Grass in squares of 2 units, none where turf stands. Things out of view are left out of the view itself. On phones the wide shadows and the reflection are drawn by turns and with less detail. Only what changed is sent to the graphics chip. The pace goes by how long frames take together, and phones do not climb.",
+            "started_at": 1798729324226,
+            "completed_at": 1798732924226,
+            "code": "POL-980",
+            "worked_by": [],
+            "tasks": [],
+            "checks": [
+              {
+                "id": 982105,
+                "story_id": 982104,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "A phone has at most half as much to draw as before, by the first view and from the train.",
+                "status": "passed",
+                "evidence": "7.0 to 2.9 million triangles by the first view, 4.5 to 2.1 from the train; calls 1,432 to 796 and 960 to 560. npm run check -- demo holds the limit.",
+                "checked_by": "claude",
+                "checked_at": 1798732924226
+              },
+              {
+                "id": 982106,
+                "story_id": 982104,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "The picture looks the same at phone size.",
+                "status": "passed",
+                "evidence": "Four views side by side before and after; style pictures kept again, as the blades stand in other spots.",
+                "checked_by": "claude",
+                "checked_at": 1798732924226
+              },
+              {
+                "id": 982107,
+                "story_id": 982104,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "It holds 60 frames a second on Anirudh's iPhone.",
+                "status": "pending",
+                "evidence": "Needs the phone: open the game with ?pace in the address.",
+                "checked_by": "",
+                "checked_at": null
               }
             ],
             "added": {
@@ -17877,7 +17933,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "A Valais Blacknose, a white sheep and their lambs live in the valley in three small flocks, can be petted, and call to each other. Still to do: matched photographs.",
+            "summary": "A Valais Blacknose, a white sheep and their lambs live in the valley in three small flocks, can be petted, and call to each other. Drawn again after photographs: ribbed horns that turn outwards, ringlets over the brow, a longer fleece at the sides, and a bell on the white ewes. Still to do: film of real sheep walking and grazing.",
             "started_at": null,
             "completed_at": null,
             "code": "POL-206",
@@ -17957,9 +18013,9 @@
                 "position": 2,
                 "text": "At least three real views, from different sides, are credited in references/README.md or linked. If it moves or flows, one of them is film, or a measured source says how fast and in what order.",
                 "status": "pending",
-                "evidence": "No photograph of our own yet; this session cannot reach the picture libraries",
+                "evidence": "Four photographs in references/wildlife (sheep-1 to sheep-3, lamb-1), one of them a real Valais Blacknose. No film of sheep yet.",
                 "checked_by": "claude",
-                "checked_at": null
+                "checked_at": "2026-12-31"
               },
               {
                 "id": 90950,
@@ -17978,10 +18034,10 @@
                 "kind": "acceptance",
                 "position": 4,
                 "text": "Matched views show fleece locks, split hooves and grazing steps or a documented source-backed correction. Identify the improvement over the previous crop.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "Held against references/wildlife/sheep-1 to sheep-3: before, the horns were tight curls at the side of the head and the brow was bare; now they turn out to the sides and lift, over a fringe of ringlets. Hooves are split (sheep.ts, foot) and grazing steps are checked in test/animals.ts.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               },
               {
                 "id": 90952,
@@ -27969,7 +28025,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "Let in to the world. Its belfry is open now, with a bell that swings when you pull the rope beside the door, and its four clocks tell the hour. Still to do: photographs of real ones beside it, the recess that faces the lake, and a closer look at the windows.",
+            "summary": "Let in to the world. Its belfry is open, with a bell that swings when you pull the rope beside the door. One old clock over the door tells the hour (Anirudh asked for just one, very vintage), drawn from photographs of real tower clocks. Still to do: the recess that faces the lake, and a closer look at the windows.",
             "started_at": null,
             "completed_at": null,
             "code": "POL-141",
@@ -28037,8 +28093,8 @@
                 "kind": "acceptance",
                 "position": 1,
                 "text": "At least three real views, from different sides, are credited in references/README.md or linked. If it moves or flows, one of them is film, or a measured source says how fast and in what order.",
-                "status": "pending",
-                "evidence": "No photographs yet: Wikimedia Commons and Openverse both turned requests away on 2026-12-31 (too many requests).",
+                "status": "passed",
+                "evidence": "references/buildings: chapel-1, chapel-2, clock-1 and clock-2, credited in references/README.md; how the bell swings is measured in src/things/bell.ts",
                 "checked_by": "claude",
                 "checked_at": "2026-12-31"
               },
@@ -28060,9 +28116,9 @@
                 "position": 3,
                 "text": "Matched views show lake-facing recess, roof ridge, bell support and window depth or a documented source-backed correction. Identify the improvement over the previous crop.",
                 "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "evidence": "From the photographs so far: one dial in a stone ring with moss at its foot, iron numerals from ring to ring, and a spire whose square foot hangs over the wall. The recess and the windows are not done.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               },
               {
                 "id": 90664,

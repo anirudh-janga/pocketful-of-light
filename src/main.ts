@@ -68,6 +68,7 @@ async function begin(): Promise<void> {
   $<HTMLDialogElement>('map').onclose = () => canvas.focus();
   // for whoever is working on the game: ?gate in the address shows what is let in to the world
   $('gate').hidden = !asked.has('gate');
+  $('pace').hidden = !asked.has('pace'); // and ?pace, how smoothly it runs
   $('gate').onclick = () => showGate(world);
   $('shut').onclick = () => $<HTMLDialogElement>('sheet').close();
   speaker.listen(state.sound);
@@ -125,6 +126,7 @@ async function begin(): Promise<void> {
     if (now - shown > 200) {
       shown = now;
       words();
+      if (asked.has('pace')) $('pace').textContent = pace.say();
     }
     if (!still) requestAnimationFrame(tick);
   };

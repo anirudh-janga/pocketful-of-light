@@ -1,19 +1,18 @@
 import type { Pose, Thing } from '../core/thing.ts';
 import { Shaper } from '../core/shape.ts';
-import type { Level, Paint, Shape } from '../core/shape.ts';
-import { STILL, stand, times } from '../lib/matrix.ts';
+import type { Paint } from '../core/shape.ts';
+import { STILL, stand } from '../lib/matrix.ts';
 import { TAU } from '../lib/numbers.ts';
 import { bellParts, bellPose, REST, STRIKES } from './bell.ts';
 import type { Hung } from './bell.ts';
-import { handsAt } from './clock.ts';
 import { door, roof, window } from './joinery.ts';
-// The town's landmark: a white chapel with a clock that is right and a tall shingled spire,
+import { oldDial, oldHands, oldHandsPose } from './tower-clock.ts';
+// The town's landmark: a white chapel with one old clock over its door and a tall shingled spire,
 // seen from every part of the line. In its open belfry hangs a bell, and beside the door the rope to ring it.
 const [TOWER, TOP, FRONT] = [1.36, 4.4, 1.35]; // how wide the tower is, how high its walls are, and where its middle is
 const SILL = 3.27; // the foot of the belfry's openings
 const WALL = 0.15;
-const GOLD: Paint = { color: '#c99b3f', kind: 'metal' };
-const DIAL = 2.45;
+const DIAL = [0, 2.42, FRONT + TOWER / 2] as const;
 const HUNG: Hung = { beam: [0, 4.24, FRONT], long: TOWER - WALL, high: 0.36, rope: [0.5, 3.36, FRONT + TOWER / 2 + 0.095], down: 2.84 };
 
 export interface Belfry { /** seconds since the rope was pulled */ pulled: number }
@@ -51,25 +50,20 @@ export const chapel: Thing<Belfry> = {
     });
     s.frame(stand(0, 0, z), () => {
       for (let k = 0; k < 4; k++) {
-        s.frame(stand(0, 0, 0, (k * Math.PI) / 2), () => {
-          clock(s, [0, DIAL, tower / 2]);
-          opening(s, white, frame);
-        });
+        s.frame(stand(0, 0, 0, (k * Math.PI) / 2), () => opening(s, white, frame));
       }
       door(s, [0, 0.35, tower / 2 + 0.01], 0.46, 0.85, { color: '#7a4a32', kind: 'boards' }, frame);
       window(s, [0, 1.95 - 0.55, tower / 2 + 0.01], 0.18, 0.2, { frame });
     });
+    oldDial(s, DIAL);
     pulley(s);
     spire(s, top, z, tower, shingle);
-    return { chapel: s.done(), ...bellParts(HUNG, seed, level), hours: hand(seed, level, 0.17, 0.034), minutes: hand(seed, level, 0.27, 0.024) };
+    return { chapel: s.done(), ...bellParts(HUNG, seed, level), ...oldHands(seed, level) };
   },
   start: () => ({ pulled: REST }),
   step: ({ pulled }, { act }, dt) => ({ pulled: act === 'ring' && pulled > 9 ? 0 : Math.min(REST, pulled + dt) }),
   pose({ pulled }, { hour }): Pose {
-    const { hours, minutes } = handsAt(hour);
-    const four = (angle: number, out: number) => [0, 1, 2, 3].map((k) =>
-      times(stand(0, DIAL, FRONT, (k * Math.PI) / 2), stand(0, 0, TOWER / 2 + out, 0, 1, 0, -angle)));
-    return { chapel: [STILL], ...bellPose(HUNG, pulled), hours: four(hours, 0.036), minutes: four(minutes, 0.044) };
+    return { chapel: [STILL], ...bellPose(HUNG, pulled), ...oldHandsPose(DIAL, hour) };
   },
   use: {
     text: () => 'Ring the bell', act: (s) => (s.pulled < AGAIN ? s : { pulled: 0 }),
@@ -131,32 +125,19 @@ function pulley(s: Shaper): void {
   });
 }
 
-function hand(seed: number, level: Level, long: number, wide: number): Shape {
-  const s = new Shaper(seed, level);
-  s.level(2, () => s.box([0, long / 2 - 0.02, 0], [wide, long + 0.04, 0.016], GOLD));
-  return s.done();
-}
-
-function clock(s: Shaper, [x, y, z]: readonly [number, number, number]): void {
-  s.level(2, () => {
-    s.tube([x, y, z - 0.02], [x, y, z + 0.03], 0.36, 0.36, { color: '#33507a' }, 24);
-    s.ball([x, y, z + 0.04], [0.03, 0.03, 0.022], GOLD, 10, 6);
-  });
-  s.level(3, () => {
-    for (let k = 0; k < 12; k++) {
-      const a = (k / 12) * TAU;
-      s.frame(stand(x + Math.sin(a) * 0.29, y + Math.cos(a) * 0.29, z + 0.035, 0, 1, 0, -a), () => s.box([0, 0, 0], [0.018, k % 3 ? 0.04 : 0.075, 0.01], GOLD));
-    }
-  });
-}
-
-/** Four sides at the foot, eight above, as real ones change. */
+/** Four sides at the foot, which hangs over the wall all round, and eight above, as real ones change (references/buildings/chapel-2). */
 function spire(s: Shaper, top: number, z: number, wide: number, tiles: Paint): void {
   const ring = (y: number, r: number): [number, number, number][] => Array.from({ length: 8 }, (_, k) => {
     const a = ((k + 0.5) / 8) * TAU;
     return [Math.sin(a) * r, y, z + Math.cos(a) * r];
   });
-  const rings = [ring(top - 0.01, wide * 0.72), ring(top + 0.5, wide * 0.46), ring(top + 3.6, 0.03)];
+  const [W, near] = [wide / 2 + 0.17, 0.86]; // the foot is a square with its corners cut off a little
+  const foot = ring(top - 0.03, 1).map(([x, y, at]): [number, number, number] => {
+    const [across, out] = [x, at - z];
+    const long = Math.abs(across) > Math.abs(out);
+    return [Math.sign(across) * W * (long ? 1 : near), y, z + Math.sign(out) * W * (long ? near : 1)];
+  });
+  const rings = [foot, ring(top + 0.5, wide * 0.46), ring(top + 3.6, 0.03)];
   for (let j = 0; j < 2; j++) {
     for (let k = 0; k < 8; k++) {
       const n = (k + 1) % 8;
