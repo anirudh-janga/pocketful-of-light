@@ -5,15 +5,21 @@ import { Land } from '../map/land.ts';
 import { fieldOf, groundMesh, mountainMesh } from '../draw/ground.ts';
 import { Meadow, Mirror, fieldPictures, light } from '../style/index.ts';
 import { waterOf } from '../draw/water.ts';
+import { Site } from '../world/site.ts';
 import { trainAt, WAIT } from '../world/timetable.ts';
 import type { Entry, Made } from './entry.ts';
 // Pieces of the land with nothing standing on them, cut from the real map.
 interface Laid { land: Land; group: THREE.Group; meadow: Meadow; box: THREE.Box3; mirror: Mirror | null }
 let laid: Laid | null = null;
+/** Where the grass is kept short, to look at. */
+const LAWN = [-58, -9] as const;
 /** Made once, the first time somebody asks for a piece of land. */
 function lay(): Laid {
   if (laid) return laid;
   const land = new Land(firnmere);
+  const kept = new Site(land);
+  kept.mow(LAWN[0] - 1.6, LAWN[1], 2.6);
+  kept.graze(LAWN[0] + 2.2, LAWN[1], 3);
   const cover = coverOf(land);
   const pictures = fieldPictures(fieldOf(land), cover);
   const water = waterOf(land, pictures);
@@ -81,6 +87,9 @@ const spot = (id: string, name: string, x: number, z: number, wide: number, high
 export const LANDS: readonly Entry[] = [
   spot('meadow', 'Grass', -66, 8, 2.6, 0.7, 0.6, {
     from: [0.6, 0.16], acts: [['', 'Sway in the wind'], ['parts', 'Part as somebody walks']],
+  }),
+  spot('lawn', 'Lawn, pasture and meadow', ...LAWN, 4.5, 0.5, 0, {
+    from: [0, 0.17], about: 'Mown on the left, grazed on the right, and left to grow all round.',
   }),
   spot('lane', 'Lane through a meadow', -66.5, 2, 5, 0.6, 0.2),
   spot('shore', 'Lake shore', -35.5, 0, 9, 1, -1.1),

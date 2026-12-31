@@ -190,7 +190,8 @@ export const flowers: Thing = {
         if (y > 24 || land.slope(x, z) > 0.6 || !site.open(x, z, 0.7) || land.toFloor(x, z) < 0.6 || land.gap(land.shade, x, z) > 0.5) continue;
         if (!site.free(x, z, 0.25)) continue; // another flower has it
         const kind = Math.floor(noise(x / 16 + 51, z / 16) * 0.999 * 7) % BLOOMS.length;
-        site.put({ x, z, y, turn, size, look: d.chance(0.8) ? kind : Math.floor(d.next() * BLOOMS.length), seed: (k % 3) + 1 });
+        const look = d.chance(0.8) ? kind : Math.floor(d.next() * BLOOMS.length);
+        if (!site.mown(x, z)) site.put({ x, z, y, turn, size, look, seed: (k % 3) + 1 });
       }
     },
   },

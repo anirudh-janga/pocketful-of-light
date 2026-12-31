@@ -47,7 +47,7 @@ export const sow = ({ drifts, bunches, reach, likes, clear = 0 }: Drift, look: n
         const [x, z] = [cx + u * Math.cos(way) + w * Math.sin(way), cz - u * Math.sin(way) + w * Math.cos(way)];
         if (glad(x, z) < 0.15 || !site.free(x, z, APART)) continue;
         site.take(x, z, APART);
-        site.put({ x, z, y: foot(x, z) + rise * size, turn, size, look, seed: (k % 3) + 1 });
+        if (!site.mown(x, z)) site.put({ x, z, y: foot(x, z) + rise * size, turn, size, look, seed: (k % 3) + 1 });
       }
     }
   },
