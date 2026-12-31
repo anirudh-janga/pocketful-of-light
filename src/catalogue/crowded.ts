@@ -1,3 +1,4 @@
+import * as THREE from 'three';
 import type { Senses, Thing } from '../core/thing.ts';
 import { METRES } from '../core/thing.ts';
 import { Store } from '../detail/store.ts';
@@ -5,7 +6,7 @@ import { Crowd } from '../draw/crowd.ts';
 import type { Drawn } from '../draw/crowd.ts';
 import { STILL } from '../lib/matrix.ts';
 import type { Mat4 } from '../lib/matrix.ts';
-import { light } from '../style/index.ts';
+import { dressed, light } from '../style/index.ts';
 import { ADMITTED } from '../world/admitted.ts';
 import { SPEED } from '../world/timetable.ts';
 import type { Entry, Made } from './entry.ts';
@@ -35,6 +36,7 @@ function stageSenses(t: number, act: string, room: number, ground = ''): Senses 
   return {
     time: t, hour: 11, visitor: act === 'watch' || act === 'pet' ? [0, room * 2] : null, act, ground: heightOf(ground),
     dry: (x, z) => Math.hypot(x, z) < room && dryOn(ground, x, z),
+    lake: () => -9, others: [],
     rail: () => ({ x: 0, y: 0, z: 0, turn: 0, climb: 0, gone: running ? t * SPEED : 0, speed: running ? SPEED : 0 }),
   };
 }
@@ -45,6 +47,13 @@ function tread(t: number, on: boolean): void {
     const a = t * 0.8 - k * 0.3;
     f.set(Math.sin(a) * 0.9, Math.sin(a * 2) * 0.22, on ? Math.max(0, 1 - k * 0.2) : 0, 0.5);
   });
+}
+
+/** Still water, for whatever floats. */
+export function pool(round: number): THREE.Mesh {
+  const water = dressed(new THREE.CircleGeometry(round, 72).rotateX(-Math.PI / 2), { color: '#5aa5c4' }, false);
+  water.castShadow = false;
+  return water;
 }
 
 export function showThing(thing: Thing, look: number, seed = 7): Made {
@@ -73,6 +82,7 @@ export function showThing(thing: Thing, look: number, seed = 7): Made {
   place(0);
   const body = [across / METRES, high / METRES, across / METRES] as const;
   const made = crowdOf(() => [one]);
+  if (thing.floats) made.object.add(pool(across / METRES * 2.4));
   const walks = roams && feels(thing, state, stageSenses(0, '', room));
   return {
     ...made, told: [long, wide, high],
