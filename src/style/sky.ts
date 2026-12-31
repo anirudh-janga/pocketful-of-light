@@ -9,10 +9,36 @@ import { DOME, DOME_VERTEX } from './shaders/dome.ts';
 import { steady } from './steady.ts';
 import { cloudCards } from './clouds.ts';
 // Sky, sun, moon and the shadows they throw.
-const REACH = 50; // shadows reach this far from you
-const DOTS = 3072; // and their picture is this many dots across: about 10 cm to a dot
-const FAR = 300; // how deep it looks, from the sun
-export const GAP = 0.012; // 4 cm
+const FAR = 300; // how deep their pictures look, from the sun
+/** A picture of the shadows round you: how far it reaches, how many dots across it is, and how far behind a thing
+ * its shadow starts: enough to keep speckles off, too little to see. */
+export interface Shade { reach: number; dots: number; gap: number }
+export const WIDE: Shade = { reach: 50, dots: 3072, gap: 0.012 }; // about 10 cm to a dot
+export const CLOSE: Shade = { reach: 8, dots: 2048, gap: 0.002 }; // about 3 cm: ears, posts, railings
+
+const CLOSE_BY = 'close by';
+/** Whether shadows are being drawn into the fine picture just now, which holds only what is near you. */
+export const closeBy = (camera: THREE.Camera): boolean => camera.name === CLOSE_BY;
+/** Whether a thing may throw a shadow into the fine picture. However far off, it may, if it stands between you and the sun. */
+export function shadesNear(x: number, y: number, z: number, size: number): boolean {
+  const s = light.uSun.value;
+  const you = light.uMiddle.value;
+  const off = [x - you.x, y - you.y, z - you.z];
+  const along = off[0] * s.x + off[1] * s.y + off[2] * s.z;
+  const aside = off[0] ** 2 + off[1] ** 2 + off[2] ** 2 - along ** 2;
+  return aside < (CLOSE.reach * Math.SQRT2 + size) ** 2;
+}
+
+function shadeOf(from: THREE.DirectionalLight, { reach, dots, gap }: Shade): { light: THREE.DirectionalLight; dot: number; middle: V3 } {
+  from.castShadow = true;
+  const { shadow } = from;
+  shadow.mapSize.set(dots, dots);
+  shadow.bias = -gap / FAR;
+  shadow.normalBias = gap;
+  Object.assign(shadow.camera, { left: -reach, right: reach, top: reach, bottom: -reach, near: 1, far: FAR });
+  shadow.camera.updateProjectionMatrix();
+  return { light: from, dot: (2 * reach) / dots, middle: [0, 0, 0] };
+}
 
 export class Sky {
   readonly clouds: THREE.Mesh;
@@ -25,7 +51,7 @@ export class Sky {
   private readonly fog = new THREE.FogExp2('#fff', 0.004);
   private readonly side = new THREE.Vector3();
   private readonly up = new THREE.Vector3();
-  private middle: V3 = [0, 0, 0];
+  private readonly shades: readonly { light: THREE.DirectionalLight; dot: number; middle: V3 }[];
 
   constructor(scene: THREE.Scene) {
     const material = new THREE.ShaderMaterial({
@@ -37,15 +63,12 @@ export class Sky {
     this.clouds = cloudCards(cumulus());
     this.clouds.renderOrder = 1;
     const { sun } = this;
-    sun.castShadow = true;
-    sun.shadow.mapSize.set(DOTS, DOTS);
-    // a shadow starts this far behind what throws it: enough to keep speckles off, too little to see
-    sun.shadow.bias = -GAP / FAR;
-    sun.shadow.normalBias = GAP;
-    Object.assign(sun.shadow.camera, { left: -REACH, right: REACH, top: REACH, bottom: -REACH, near: 1, far: FAR });
-    sun.shadow.camera.updateProjectionMatrix();
-    scene.add(this.dome, this.clouds, sun, sun.target, this.round);
-    for (const o of [this.dome, this.clouds, sun, this.round]) o.layers.enable(1);
+    // the second one gives no light. It is there for its picture, which light.ts lays over the first near you
+    const close = new THREE.DirectionalLight('#000');
+    close.shadow.camera.name = CLOSE_BY;
+    this.shades = [shadeOf(sun, WIDE), shadeOf(close, CLOSE)];
+    scene.add(this.dome, this.clouds, sun, sun.target, close, close.target, this.round);
+    for (const o of [this.dome, this.clouds, sun, close, this.round]) o.layers.enable(1);
     scene.fog = this.fog;
   }
 
@@ -85,11 +108,14 @@ export class Sky {
    * depend on where you stand and never on where you look. */
   follow(p: THREE.Vector3): void {
     const d = light.uSun.value;
+    light.uMiddle.value.copy(p);
     this.side.crossVectors(THREE.Object3D.DEFAULT_UP, d).normalize();
     this.up.crossVectors(d, this.side);
-    this.middle = steady(this.middle, p.toArray(), this.side.toArray(), this.up.toArray(), d.toArray(), (2 * REACH) / DOTS);
-    this.sun.target.position.set(...this.middle);
-    this.sun.position.copy(this.sun.target.position).addScaledVector(d, 130);
+    for (const s of this.shades) {
+      s.middle = steady(s.middle, p.toArray(), this.side.toArray(), this.up.toArray(), d.toArray(), s.dot);
+      s.light.target.position.set(...s.middle);
+      s.light.position.copy(s.light.target.position).addScaledVector(d, 130);
+    }
     this.dome.position.set(p.x, 0, p.z);
   }
 }

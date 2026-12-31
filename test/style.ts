@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import { shaped } from '../src/core/thing.ts';
 import { things } from '../src/things/index.ts';
 import { daylight, sunAt, tableHour, TILT } from '../src/style/hours.ts';
-import { GAP } from '../src/style/sky.ts';
+import { CLOSE, WIDE, shadesNear } from '../src/style/sky.ts';
+import { light } from '../src/style/light.ts';
 import { steady } from '../src/style/steady.ts';
 import { cross, dot, unit } from '../src/lib/matrix.ts';
 import type { V3 } from '../src/lib/matrix.ts';
@@ -66,39 +67,49 @@ for (const tilt of TILT) {
 }
 
 // ---- shadows glide: the dots they are drawn with keep to their spots on the ground
-const SIZE = 100 / 3072;
-const axes = (hour: number): [side: V3, up: V3, sun: V3] => {
-  const sun = sunAt(hour, TILT[1]);
-  const side = unit(cross([0, 1, 0], sun));
-  return [side, cross(sun, side), sun];
-};
-const FRAME = 24 / 720 / 60; // hours: a day of twelve minutes, far quicker than ours, so that a slip would show
-const you: V3 = [120, 4, -90]; // far from the middle of the valley
-let middle: V3 = you;
-let slip = 0;
-for (let k = 0, hour = 14; k < 1200; k++, hour += FRAME) {
-  const spot: V3 = [you[0] + 8, 3, you[2] + 6]; // on the ground, ten units (30 m) from you
-  const lies = (at: number): number => {
-    const [side, up, sun] = axes(at);
-    middle = steady(middle, you, side, up, sun, SIZE);
-    return dot([spot[0] - middle[0], spot[1] - middle[1], spot[2] - middle[2]], side) / SIZE;
+for (const { reach, dots } of [WIDE, CLOSE]) {
+  const SIZE = (2 * reach) / dots;
+  const far = Math.min(10, reach); // units from you, or to the rim of the picture
+  const axes = (hour: number): [side: V3, up: V3, sun: V3] => {
+    const sun = sunAt(hour, TILT[1]);
+    const side = unit(cross([0, 1, 0], sun));
+    return [side, cross(sun, side), sun];
   };
-  const moved = lies(hour + FRAME) - lies(hour);
-  slip = Math.max(slip, Math.abs(moved - Math.round(moved)));
-}
-between('how far shadows slip on the ground in a frame while the sun moves, in dots', slip, 0, 0.08);
-{
-  const [side, up, sun] = axes(15);
-  let worst = 0;
-  let last = steady(you, you, side, up, sun, SIZE);
-  for (let k = 0; k < 300; k++) {
-    const next = steady(last, [you[0] + k * 0.013, you[1], you[2] + k * 0.02], side, up, sun, SIZE);
-    for (const way of [side, up]) {
-      const went = dot([next[0] - last[0], next[1] - last[1], next[2] - last[2]], way) / SIZE;
-      worst = Math.max(worst, Math.abs(went - Math.round(went)));
-    }
-    last = next;
+  const FRAME = 24 / 720 / 60; // hours: a day of twelve minutes, far quicker than ours, so that a slip would show
+  const you: V3 = [120, 4, -90]; // far from the middle of the valley
+  let middle: V3 = you;
+  let slip = 0;
+  for (let k = 0, hour = 14; k < 1200; k++, hour += FRAME) {
+    const spot: V3 = [you[0] + far * 0.8, 3, you[2] + far * 0.6]; // on the ground
+    const lies = (at: number): number => {
+      const [side, up, sun] = axes(at);
+      middle = steady(middle, you, side, up, sun, SIZE);
+      return dot([spot[0] - middle[0], spot[1] - middle[1], spot[2] - middle[2]], side) / SIZE;
+    };
+    const moved = lies(hour + FRAME) - lies(hour);
+    slip = Math.max(slip, Math.abs(moved - Math.round(moved)));
   }
-  between('and they move with you by whole dots', worst, 0, 1e-6);
+  between(`how far shadows ${reach} units wide slip on the ground in a frame while the sun moves, in dots`, slip, 0, 0.08);
+  {
+    const [side, up, sun] = axes(15);
+    let worst = 0;
+    let last = steady(you, you, side, up, sun, SIZE);
+    for (let k = 0; k < 300; k++) {
+      const next = steady(last, [you[0] + k * 0.013, you[1], you[2] + k * 0.02], side, up, sun, SIZE);
+      for (const way of [side, up]) {
+        const went = dot([next[0] - last[0], next[1] - last[1], next[2] - last[2]], way) / SIZE;
+        worst = Math.max(worst, Math.abs(went - Math.round(went)));
+      }
+      last = next;
+    }
+    between('and they move with you by whole dots', worst, 0, 1e-6);
+  }
 }
-between('how far behind a thing its shadow begins, in metres', GAP * 2 * 3, 0.03, 0.1);
+between('how far behind a thing its shadow begins, in metres', WIDE.gap * 2 * 3, 0.03, 0.1);
+between('and close to you', CLOSE.gap * 2 * 3, 0.005, 0.03);
+// ---- the fine picture leaves out what cannot shade the ground near you, and nothing else
+light.uSun.value.set(1, 1, 0).normalize();
+light.uMiddle.value.set(100, 2, 50);
+must('a thing beside you is in the fine picture', shadesNear(103, 2, 50, 1));
+must('so is a tall tree far off towards the sun, whose shadow falls by you', shadesNear(130, 32, 50, 1));
+must('one as far off to the side is not', !shadesNear(100, 2, 80, 1));

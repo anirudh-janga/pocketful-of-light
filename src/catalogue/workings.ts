@@ -104,6 +104,10 @@ export function workings(things: Registry): Entry[] {
         return { ...row, size: k ? [4, 3, 4] : [7, 3, 7], middle: k ? [0.8, 1.2, -2] : [1, 1, -4], told: [0, 0, 0] };
       },
     },
+    thin: {
+      looks: ['Hare', 'Street lamp'], hour: 15, from: [0.6, 0.6],
+      make: (k) => ({ ...rowOf(things.get(k ? 'lamp' : 'hare'), 1, 1), size: k ? [1.6, 1.5, 1.6] : [0.4, 0.3, 0.4], told: [0, 0, 0] }),
+    },
     curtain: {
       ground: false,
       make: () => {

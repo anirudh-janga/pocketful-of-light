@@ -1,5 +1,6 @@
 const { play, tools } = require('./browser.cjs');
 const { lines } = require('./lines.cjs');
+const { ours, shaded, REACH } = require('./shadows/page.cjs');
 const { screenshot, selected } = require('./review/capture.cjs');
 const { rows } = require('../test/catalogue-inventory.json');
 // Opens every entry in the catalogue, in turn, and asks each new thing for all it can do.
@@ -117,6 +118,13 @@ play(4320 + part, 'catalogue.html?still', 'globalThis.catalogue', async (p, must
       await new Promise((ok) => setTimeout(ok, 100));
       return catalogue.now.entry.id === b;
     }, [from, to]));
+  }
+  if (part === 1) { // most of the shadow Blender finds; without the fine picture (src/style/sky.ts) a hare had 114 and a lamp 54
+    for (const [id, least] of [['hare', 300], ['lamp', 95]]) {
+      const { picture, bare } = await p.evaluate(ours, { id, hour: 15, reach: REACH });
+      const found = await p.evaluate(shaded, [picture, bare]);
+      must(`the ${id} throws its whole shadow`, found > least, `${Math.round(found)}, not ${least}`);
+    }
   }
   const requested = ids.filter((id, k) => selected.has(id) && k % parts === part - 1);
   if (requested.length) await p.setViewportSize({ width: 1440, height: 900 });

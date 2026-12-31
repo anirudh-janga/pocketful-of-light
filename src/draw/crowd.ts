@@ -8,7 +8,7 @@ import { detailOf, levelFor } from '../detail/sizer.ts';
 import type { Mat4 } from '../lib/matrix.ts';
 import { smooth } from '../lib/numbers.ts';
 import { stand, times } from '../lib/matrix.ts';
-import { leafMaterial, leafShadow, solidMaterial, solidShadow } from '../style/index.ts';
+import { closeBy, leafMaterial, leafShadow, shadesNear, solidMaterial, solidShadow } from '../style/index.ts';
 // Draws every thing there is, however many. All that share a shape are drawn together, in
 // up to four groups by how much detail they need just now.
 
@@ -28,23 +28,35 @@ class Batch {
   private now: THREE.InstancedBufferAttribute;
   private room = 16;
   count = 0;
+  /** the first so many are near enough for the fine picture of the shadows */
+  near = 0;
   constructor(geometry: THREE.BufferGeometry, material: THREE.Material, shadow: THREE.Material, seen: boolean, scene: THREE.Object3D) {
     this.mesh = new THREE.InstancedMesh(geometry, material, this.room);
     this.mesh.frustumCulled = false;
     this.mesh.castShadow = seen;
     this.mesh.receiveShadow = true;
     this.mesh.customDepthMaterial = shadow;
+    this.mesh.onBeforeShadow = (_r, _o, _c, from) => { if (closeBy(from)) this.mesh.count = this.near; };
+    this.mesh.onAfterShadow = () => { this.mesh.count = this.count; };
     if (seen) this.mesh.layers.enable(1); // it is reflected in water
     this.now = new THREE.InstancedBufferAttribute(new Float32Array(this.room * 2), 2);
     geometry.setAttribute('aNow', this.now);
     scene.add(this.mesh);
   }
-  add(m: Mat4, detail: number, snow: number): void {
+  add(m: Mat4, detail: number, snow: number, near: boolean): void {
     if (this.count === this.room) this.grow();
-    (this.mesh.instanceMatrix.array as Float32Array).set(m, this.count * 16);
-    this.now.array[this.count * 2] = detail;
-    this.now.array[this.count * 2 + 1] = snow;
-    this.count++;
+    const all = this.mesh.instanceMatrix.array as Float32Array;
+    const now = this.now.array as Float32Array;
+    let at = this.count++;
+    if (near) { // the first of the far ones makes room for it
+      const first = this.near++;
+      all.copyWithin(at * 16, first * 16, first * 16 + 16);
+      now.copyWithin(at * 2, first * 2, first * 2 + 2);
+      at = first;
+    }
+    all.set(m, at * 16);
+    now[at * 2] = detail;
+    now[at * 2 + 1] = snow;
   }
   private grow(): void {
     this.room *= 2;
@@ -185,7 +197,7 @@ export class Crowd {
     this.welcome(this.fixed === null ? 3 : 99);
     for (const f of this.families.values()) {
       f.grown = Math.min(f.level, f.grown + dt * 1.4);
-      for (const kinds of f.parts.values()) for (const l of kinds) for (const b of l) if (b) b.count = 0;
+      for (const kinds of f.parts.values()) for (const l of kinds) for (const b of l) if (b) b.count = b.near = 0;
     }
     this.view.setFromProjectionMatrix(this.m.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     const lens = (screen * cam.projectionMatrix.elements[5]) / 2;
@@ -233,13 +245,14 @@ export class Crowd {
     const detail = Math.min(want, f.grown);
     const l = Math.min(levelFor(detail), f.level) as Level;
     const snow = thing.where ? 0 : 1; // what moves about shakes it off
+    const near = shadesNear(at[12], at[13], at[14], size);
     for (const [name, kinds] of f.parts) {
       const spots = d.pose?.[name];
       for (const batches of kinds) {
         const b = batches[l - 1];
         if (!b) continue;
-        if (!d.pose) b.add(at, detail, snow);
-        else for (const p of spots ?? []) b.add(times(at, p), detail, snow);
+        if (!d.pose) b.add(at, detail, snow, near);
+        else for (const p of spots ?? []) b.add(times(at, p), detail, snow, near);
       }
     }
   }
