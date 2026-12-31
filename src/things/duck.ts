@@ -3,7 +3,9 @@ import type { Shaper } from '../core/shape.ts';
 import type { Level, Paint, Ring } from '../core/shape.ts';
 import { stand, times } from '../lib/matrix.ts';
 import type { V3 } from '../lib/matrix.ts';
-import { TAU, smooth } from '../lib/numbers.ts';
+import { dice } from '../lib/dice.ts';
+import { TAU, smooth, toLine } from '../lib/numbers.ts';
+import type { Site } from '../world/site.ts';
 import { hinge } from '../abilities/legs.ts';
 import { afloat, bob, hailed, patted, swim, swimmer } from '../abilities/swim.ts';
 import type { Swimming } from '../abilities/swim.ts';
@@ -30,7 +32,7 @@ const BIG: Build = {
 const SMALL: Build = {
   body: [ring(-0.041, 0.027, 0.002, 0.002), ring(-0.034, 0.021, 0.013, 0.012), ring(-0.017, 0.0145, 0.0245, 0.0205), ring(0.004, 0.0135, 0.0255, 0.0215),
     ring(0.022, 0.0165, 0.018, 0.0175), ring(0.03, 0.0185, 0.008, 0.009), ring(0.0325, 0.019, 0.002, 0.002)],
-  neck: [0, 0.017, 0.013], size: 0.6, eyes: { x: 0.022, y: 0.049, z: 0.0275, turn: 0.7, r: 0.0112 },
+  neck: [0, 0.017, 0.013], size: 0.6, eyes: { x: 0.022, y: 0.049, z: 0.0275, turn: 0.7, r: 0.0112, from: 1 },
   wing: [0.0225, 0.02, 0.006], wingSize: [0.0055, 0.0095, 0.0155], foot: [0.01, -0.004, -0.004], footSize: 0.5, low: 0.008,
 };
 /** Eyes are placed in the head as it is drawn, and lids in the head as it is held. */
@@ -143,6 +145,23 @@ function held(s: Swimming, { time, act }: Senses, b: Build, young: boolean): Pos
   };
 }
 
+const FAMILIES = 3;
+/** Where each family swims, and how many young it has: in the bays, near enough to the shore to come and see you. */
+export function homes({ land }: Site): { x: number; z: number; seed: number; young: number }[] {
+  const { map } = land;
+  const d = dice(1977).part(map.id).part('duck families');
+  const out: ReturnType<typeof homes> = [];
+  for (let k = 0; k < 4000 && out.length < FAMILIES; k++) {
+    const [x, z] = [d.between(-60, 60), d.between(-40, 40)];
+    const shore = map.lake(x, z);
+    if (shore > -4.2 || shore < -6 || out.some((o) => Math.hypot(o.x - x, o.z - z) < 24)) continue;
+    if (!out.length && Math.hypot(x - map.landmark[0], z - map.landmark[1]) > 32) continue; // the first by the town
+    if (map.streams.some((s) => toLine(s.course, x, z).gap < 7)) continue; // out of the current
+    out.push({ x, z, seed: 11 + out.length * 6, young: 5 - (out.length % 2) });
+  }
+  return out;
+}
+
 const shared = {
   group: 'Animals', variants: 1, floats: true,
   acts: [['', 'Out for a swim'], ['watch', 'Notice you'], ['pet', 'Being petted']],
@@ -157,7 +176,12 @@ export const duck: Thing<Swimming> = {
   acts: [...shared.acts, ['dabble', 'Tail up']],
   recipe: (look, seed, level) => bird(look ? MOTHER : DRAKE, BIG, seed, level),
   pose: (s, senses) => held(s, senses, BIG, false),
-  use: { text: () => 'Pet the duck', act: patted, call: hailed, near: 1.7, middle: [0, 0.07, 0.01], round: 0.12 },
+  joins: {
+    animals(site) {
+      for (const { x, z, seed } of homes(site)) for (const index of [0, 1]) site.put({ x, z, y: 0, seed, index, look: 1 - index });
+    },
+  },
+  use: { text: () => 'Pet the duck', act: patted, call: hailed, near: 1.7, middle: [0, 0.07, 0.01], round: 0.12, over: 0.11 },
 };
 
 export const duckling: Thing<Swimming> = {
@@ -165,5 +189,10 @@ export const duckling: Thing<Swimming> = {
   about: (_look, year) => about(year, 0, 1) * smooth(0.5, 0.25, year.ice), // hatched in spring, and grown by autumn
   recipe: (_look, seed, level) => bird(YELLOW, SMALL, seed, level),
   pose: (s, senses) => held(s, senses, SMALL, true),
-  use: { text: () => 'Pet the duckling', act: patted, call: hailed, near: 1.7, middle: [0, 0.03, 0.005], round: 0.07 },
+  joins: {
+    animals(site) {
+      for (const { x, z, seed, young } of homes(site)) for (let k = 0; k < young; k++) site.put({ x, z, y: 0, seed, index: k + 2 });
+    },
+  },
+  use: { text: () => 'Pet the duckling', act: patted, call: hailed, near: 1.7, middle: [0, 0.03, 0.005], round: 0.07, over: 0.06 },
 };

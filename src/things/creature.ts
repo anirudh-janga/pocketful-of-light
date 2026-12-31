@@ -30,12 +30,13 @@ export function flow(rings: readonly Ring[], more = 2): Ring[] {
 const DARK: Paint = { color: '#2a1d1a', kind: 'metal' };
 const SHINE: Paint = { color: '#ffffff', kind: 'lamp' };
 
-/** Where the eyes are in the head: how far to each side, up and forward, how far round to the side they look, and how large. */
-export interface Eyes { x: number; y: number; z: number; turn: number; r: number }
+/** Where the eyes are in the head: how far to each side, up and forward, how far round to the side they look, and how large.
+ * `from` is the roughest level that has them: 1 for somebody so small that it is always drawn roughly. */
+export interface Eyes { x: number; y: number; z: number; turn: number; r: number; from?: Level }
 
 /** Both eyes, to draw with the head. */
-export function eyes(s: Shaper, { x, y, z, turn, r }: Eyes): void {
-  s.level(2, () => {
+export function eyes(s: Shaper, { x, y, z, turn, r, from = 2 }: Eyes): void {
+  s.level(from, () => {
     for (const m of [-1, 1]) {
       s.frame(stand(m * x, y, z, m * turn), () => {
         s.ball([0, 0, 0], [r * 0.9, r, r], DARK, 12, 8);
@@ -47,12 +48,12 @@ export function eyes(s: Shaper, { x, y, z, turn, r }: Eyes): void {
 }
 
 /** One eyelid, half a ball that turns down over the eye, with a line of lashes along its edge. */
-export function lid(s: Shaper, { r }: Eyes, skin: Paint): void {
+export function lid(s: Shaper, { r, from = 2 }: Eyes, skin: Paint): void {
   const over = r * 1.14;
   const at = (a: number, b: number): V3 => [Math.sin(a) * Math.cos(b) * over * 0.93, Math.sin(b) * over, Math.cos(a) * Math.cos(b) * over];
   const [across, rows] = [8, 6];
   const quarter = Math.PI / 2;
-  s.level(2, () => {
+  s.level(from, () => {
     for (let k = 0; k < across; k++) {
       for (let l = 0; l < rows; l++) {
         const [a, b] = [k, k + 1].map((i) => -quarter + (i / across) * Math.PI);
@@ -63,7 +64,7 @@ export function lid(s: Shaper, { r }: Eyes, skin: Paint): void {
       }
     }
   });
-  s.level(3, () => {
+  s.level(from === 1 ? 2 : 3, () => {
     const lash = (k: number): V3 => {
       const [x, y, z] = at((k / 4) * 1.1, -0.42 + (k / 4) ** 2 * 0.42);
       return [x * 1.02, y * 1.02, z * 1.02];
