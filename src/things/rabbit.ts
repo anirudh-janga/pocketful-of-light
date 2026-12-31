@@ -65,6 +65,7 @@ function limb(a: V3, b: V3, long: number): Mat4 {
 const lerp = (a: V3, b: V3, t: number): V3 => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
 
 function pose(s: Hopping, senses: Senses): Pose {
+  if (s.inside === 1) return {}; // down its hole
   const t = senses.time + s.seed * 1.7;
   const go = stride(s);
   const loaf = s.loaf * (s.t < 1 ? smooth(0.15, 0, s.t) : 1); // it gets up before it leaves the ground

@@ -15,7 +15,7 @@ export const LIKENESS: Readonly<Record<string, readonly string[]>> = {
   cow: ['wildlife/cow-3', 'wildlife/cow-2'], 'cow/1': ['wildlife/cow-1', 'wildlife/cow-3', 'wildlife/cow-2'],
   fox: ['wildlife/fox-1', 'wildlife/fox-3'], hare: ['wildlife/hare-1', 'wildlife/hare-2'],
   duck: ['wildlife/duck-1'], 'duck/1': ['wildlife/duck-2'],
-  'animal-deer': ['wildlife/roe-6', 'wildlife/roe-2', 'wildlife/roe-4'], 'animal-rabbit': ['wildlife/rabbit-6', 'wildlife/rabbit-5'],
+  'animal-deer': ['wildlife/roe-6', 'wildlife/roe-2', 'wildlife/roe-4'], rabbit: ['wildlife/rabbit-6', 'wildlife/rabbit-5'],
   'animal-hedgehog': ['wildlife/hedgehog-4', 'wildlife/hedgehog-6'], 'animal-squirrel': ['wildlife/squirrel-4', 'wildlife/squirrel-3', 'wildlife/squirrel-1'],
   'animal-marmot': ['wildlife/marmot-5', 'wildlife/marmot-3'], 'animal-swan': ['wildlife/swan-2', 'wildlife/swan-3'],
   'animal-bird': ['wildlife/robin-5', 'wildlife/robin-4'], 'animal-eagle': ['wildlife/eagle-6', 'wildlife/eagle-1', 'wildlife/eagle-2'],
