@@ -37,13 +37,19 @@ export class Mirror {
     this.cam.name = UNDER;
   }
 
+  /** How high the lake lies, if you can see it from there. */
+  level(eye: THREE.PerspectiveCamera): number | null {
+    this.frustum.setFromProjectionMatrix(this.m.multiplyMatrices(eye.projectionMatrix, eye.matrixWorldInverse));
+    const { y } = this.box.max;
+    return this.high < 1 || eye.position.y < y + 0.05 || !this.frustum.intersectsBox(this.box) ? null : y;
+  }
+
   /** `rest`: the last one will do, if there is one. */
   update(scene: THREE.Scene, eye: THREE.PerspectiveCamera, rest = false): void {
     const had = reflection.uMir.value === 1;
-    this.frustum.setFromProjectionMatrix(this.m.multiplyMatrices(eye.projectionMatrix, eye.matrixWorldInverse));
-    const y = this.box.max.y;
+    const y = this.level(eye);
     reflection.uMir.value = 0;
-    if (this.high < 1 || eye.position.y < y + 0.05 || !this.frustum.intersectsBox(this.box)) return;
+    if (y === null) return;
     if (rest && had) {
       reflection.uMir.value = 1;
       return;

@@ -19,6 +19,8 @@ const QUICK = 1 / 58.5;
 const POOR = 1 / 40;
 const WINDOW = 90; // frames
 const ODD = 4; // the longest few do not count: a new shape came in, or a message was shown
+const LATE = 0.025; // seconds: a picture was skipped
+const ms = (seconds: number): string => `${Math.round(seconds * 1000)} ms`;
 const SMALL = 600; // a phone, by its shorter side
 
 export class Pace {
@@ -31,6 +33,10 @@ export class Pace {
   private asked = 0;
   /** seconds a frame took of late, and how many of a hundred were late: for `?pace` */
   lately = { took: 0, late: 0 };
+  /** what the late frames had to draw, how long the longest took, and the most work one gave us: for `?pace` */
+  private why = new Map<string, number>();
+  private worst = { frame: 0, work: 0 };
+  private because = '';
 
   constructor(view: View) {
     this.view = view;
@@ -63,16 +69,24 @@ export class Pace {
   say(): string {
     const { took, late } = this.lately;
     const { w, h } = this.size();
-    return took ? `${Math.round(1 / took)} a second, ${Math.round(late)}% late · step ${this.step + 1} of ${STEPS.length} · ${w} × ${h}` : 'Measuring…';
+    const text = took ? `${Math.round(1 / took)} a second, ${Math.round(late)}% late · step ${this.step + 1} of ${STEPS.length} · ${w} × ${h}` : 'Measuring…';
+    return this.because ? `${text}\n${this.because}` : text;
   }
 
-  learn(seconds: number): void {
+  /** `work`: how much of it was ours to work out, before the graphics chip had its turn. */
+  learn(seconds: number, work = 0): void {
     if (seconds > 0.5) return; // the page was put away for a while
     this.times.push(seconds);
+    this.worst = { frame: Math.max(this.worst.frame, seconds), work: Math.max(this.worst.work, work) };
+    if (seconds > LATE) this.why.set(this.view.extra, (this.why.get(this.view.extra) ?? 0) + 1);
     if (this.times.length < WINDOW) return;
     const took = usual(this.times);
-    this.lately = { took, late: (100 * this.times.filter((t) => t > 0.025).length) / WINDOW };
+    this.lately = { took, late: (100 * this.times.filter((t) => t > LATE).length) / WINDOW };
     this.times.length = 0;
+    const late = [...this.why].map(([what, n]) => `${what} ${n}`).join(', ') || 'none';
+    this.because = `late with: ${late} · longest ${ms(this.worst.frame)} · work up to ${ms(this.worst.work)}`;
+    this.why.clear();
+    this.worst = { frame: 0, work: 0 };
     const next = stepAfter(this.step, took, this.best, this.fell);
     this.asked = next === this.step ? 0 : this.asked + 1;
     if (this.asked < patience(next < this.step, took)) return;

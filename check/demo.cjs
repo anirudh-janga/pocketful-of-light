@@ -68,6 +68,43 @@ play(4311, '?still', READY, async (p, must) => {
   console.log(`a phone: ${(cost.triangles / 1e6).toFixed(1)} million triangles and ${cost.calls.toFixed(0)} calls to a frame`);
   must('a phone is not given too much to draw', cost.triangles < 2.7e6 && cost.calls < 900, JSON.stringify(cost));
 
+  // A house that gains detail once came to the graphics chip all at once, 6.6 MB of it, and held up the picture on a phone.
+  const parcels = await see(async () => {
+    const { view: { crowd, renderer }, you, store } = demo;
+    await store.settled();
+    crowd.welcome();
+    const [key, f] = [...crowd.families].filter(([k, g]) => store.made(k)?.level === g.level && g.level > 1)
+      .sort(([a], [b]) => size(b) - size(a))[0];
+    function size(k) {
+      return Object.values(store.made(k).parts).flatMap((q) => Object.values(q.solid ?? {})).reduce((n, l) => n + (l.byteLength ?? 0), 0);
+    }
+    const gl = renderer.getContext();
+    const real = gl.bufferData;
+    let sent = 0;
+    gl.bufferData = function data(...a) {
+      sent += a[1].byteLength ?? a[1];
+      return real.apply(this, a);
+    };
+    const { rough } = crowd;
+    crowd.rough = true;
+    crowd.send(renderer, you.camera);
+    const all = f.level;
+    f.level = 1;
+    crowd.hear(store.made(key));
+    const each = [];
+    while (crowd.waiting && each.length < 60) {
+      sent = 0;
+      crowd.load();
+      crowd.send(renderer, you.camera);
+      each.push(sent);
+    }
+    crowd.rough = rough;
+    delete gl.bufferData;
+    return { key, whole: size(key), most: Math.max(...each), frames: each.length, back: f.level === all };
+  });
+  must('a new shape comes in small parcels', parcels.back && parcels.frames > 1 && parcels.most < 2e6 && parcels.most < parcels.whole / 2, JSON.stringify(parcels));
+  if (process.env.SAY) console.log('parcels', JSON.stringify(parcels));
+
   // Drag to look, tap to touch, and never both. The mouse is never taken away.
   const facing = () => see(() => [demo.world.state.you.turn, demo.world.state.you.pitch]);
   const taps = () => see(() => globalThis.taps.length);
