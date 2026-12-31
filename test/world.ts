@@ -10,7 +10,8 @@ import { TURF_ENDS, TURF_MOST, turfThick } from '../src/style/shaders/turf.ts';
 import { apply, bent } from '../src/lib/matrix.ts';
 import { along } from '../src/map/railway.ts';
 import { curveOf } from '../src/things/bridges.ts';
-import { firstStep, highest, stepAfter } from '../src/draw/pace.ts';
+import { firstStep, highest, patience, stepAfter, usual } from '../src/draw/pace.ts';
+import { shadeOld, waterOld } from '../src/draw/turns.ts';
 import type { Hopping } from '../src/abilities/hop.ts';
 import { swimmer, trail } from '../src/abilities/swim.ts';
 import { Paths } from '../src/player/walk.ts';
@@ -268,6 +269,19 @@ const climb = (first: number, seconds: number): number => {
   return step;
 };
 must('that Mac climbs to all the detail when its frames are quick', climb(2, 1 / 60) === 0);
-must('a phone climbs one step at most', climb(3, 1 / 60) === 2);
+must('a tablet climbs one step at most', climb(3, 1 / 60) === 2);
+must('a phone stays where it begins', highest(3, true) === 3);
+// a screen skips a frame that comes late, so it is on for two
+const lateEach = (n: number): number[] => Array.from({ length: 90 }, (_, k) => (k % n ? 1 : 2) / 60);
+must('every third frame late is too slow', stepAfter(3, usual(lateEach(3)), 3, false) === 4);
+must('and no reason to climb', stepAfter(3, usual(lateEach(12)), 2, false) === 3);
+must('three hitches in a second and a half are no reason to go down', stepAfter(3, usual([...Array(87).fill(1 / 60), 0.2, 0.2, 0.2]), 3, false) === 3);
+must('it goes down at once when far too slow, else asks twice, and climbs after longer', patience(false, 1 / 30) === 1
+  && patience(false, 1 / 50) === 2 && patience(true, 1 / 60) > 2);
+const seen = { at: [0, 0, 0], way: [0, 0, 1], lens: 2, sun: [0, 1, 0] };
+const turned = { ...seen, way: [Math.sin(0.5), 0, Math.cos(0.5)] };
+must('shadows last while you turn, and the reflection does not', !shadeOld(seen, turned) && waterOld(seen, turned));
+must('neither lasts when you are carried off', shadeOld(seen, { ...seen, at: [3, 0, 0] }) && waterOld(seen, { ...seen, at: [3, 0, 0] }));
+must('a step at walking pace lets both last', !shadeOld(seen, { ...seen, at: [0.05, 0, 0] }) && !waterOld(seen, { ...seen, at: [0.05, 0, 0] }));
 must('slow frames bring any machine down', climb(0, 1 / 30) === 4);
 must('what was once too much is not tried again', stepAfter(2, 1 / 60, 0, true) === 2);

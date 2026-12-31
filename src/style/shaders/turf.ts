@@ -2,6 +2,8 @@
 // third as long is far stiffer, so a gust that bends the meadow over only makes these tremble.
 /** Between these, in units from you, it hands over to the blades of the meadow, which are too few close by. */
 export const TURF_ENDS = [8, 12] as const;
+/** Grass kept as short as this is lawn, and none of the meadow stands in it close by. */
+export const LAWN = 0.36;
 /** So near you, blades are bent; further off they are straight. */
 export const TURF_BENT = 1.2;
 /** The most clumps there can be to a square unit. */
@@ -12,7 +14,7 @@ export const turfThick = (away: number): number => Math.min(TURF_MOST, 2000 * Ma
 /** One corner of a clump. `aB` is its blade's own: where in the clump it stands, which way it leans, and how tall it is. */
 export const turfBlade = (length: string, tint: string, fallen: string): string => `${length}
   float R=distance(xz,cameraPosition.xz), some=1.-smoothstep(.42,.85,kept);
-  float want=min(${TURF_MOST}.,2000.*pow(max(R,.1),-1.5))*(1.-smoothstep(${TURF_ENDS[0]}.,${TURF_ENDS[1]}.,R))*sqrt(uThick)*some, rank=aP.z*${TURF_MOST}.;
+  float want=min(${TURF_MOST}.,2000.*pow(max(R,.1),-1.5))*(1.-smoothstep(${TURF_ENDS[0]}.,${TURF_ENDS[1]}.,R))*uThick*some, rank=aP.z*${TURF_MOST}.;
   float t=position.y;
   vec3 P=vec3(0.,-999.,0.);
   vG=vec4(0.);

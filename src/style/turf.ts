@@ -76,7 +76,7 @@ export class Turf {
       return;
     }
     const large = size > TURF_CELL;
-    const many = Math.ceil(turfThick(away) * Math.sqrt(density) * TURF_CELL * TURF_CELL) * (large ? SHARE * SHARE : 1);
+    const many = Math.ceil(turfThick(away) * density * TURF_CELL * TURF_CELL) * (large ? SHARE * SHARE : 1);
     const m = this.square(large ? 2 : away < TURF_BENT ? 0 : 1);
     m.position.set(x, 0, z);
     m.updateMatrixWorld();
