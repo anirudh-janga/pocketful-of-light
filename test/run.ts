@@ -15,6 +15,7 @@ const PARTS = [
   'clock',
   'world',
   'year',
+  'sound',
   'ride',
   'stick',
   'style',

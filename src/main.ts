@@ -33,7 +33,7 @@ async function begin(): Promise<void> {
   const you = new Explorer(world);
   state.time = opening(land.railway.length);
   you.board(); // every visit begins by the window
-  const speaker = new Speaker();
+  const speaker = new Speaker(land.streams, firnmere.lake);
   const pace = new Pace(view);
 
   let hush = 0;
@@ -81,10 +81,11 @@ async function begin(): Promise<void> {
     const cam = you.aim(size.w / size.h);
     view.draw(cam, dt, size);
     tag.show(you.offer(), (spot) => you.onPicture(spot));
-    const { x, y, z } = cam.position;
-    speaker.update({
-      hour: state.hour, stars: view.sky.now.star, toLake: Math.max(0, firnmere.lake(x, z)), toStream: land.gap(land.toWater, x, z),
-      high: y, time: state.time, winter: state.season === 3 ? 1 : 0, ice: view.year.ice, inside: state.you.aboard && you.way === 'eyes',
+    const { x, y: high, z } = cam.position;
+    const way = cam.matrixWorld.elements;
+    speaker.update({ x, z, high, ahead: [-way[8], -way[10]] }, {
+      hour: state.hour, stars: view.sky.now.star, time: state.time, winter: state.season === 3 ? 1 : 0, ice: view.year.ice,
+      inside: state.you.aboard && you.way === 'eyes',
     }, dt);
   };
   Object.assign(globalThis, { demo: { world, view, you, store, live, frame, pace, orders, speaker } });
