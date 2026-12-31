@@ -2,14 +2,17 @@ import { CALM } from '../src/core/thing.ts';
 import type { Thing } from '../src/core/thing.ts';
 import type { Walking } from '../src/abilities/steps.ts';
 import { fox } from '../src/things/fox.ts';
+import { lamb, sheep } from '../src/things/sheep.ts';
 import { called, petted, roam, settle } from '../src/abilities/roam.ts';
 import { cow, cowPose } from '../src/things/cow.ts';
-import { STILL, apply, times } from '../src/lib/matrix.ts';
+import { STILL, apply, stand, times } from '../src/lib/matrix.ts';
 import { between, must } from './say.ts';
 // A foot that is down stays where it is, whatever the ground, and nobody wanders into the water.
 const LANDS = { flat: () => 0, slope: (x: number) => x * 0.3, uneven: (x: number, z: number) => 0.06 * Math.sin(x * 2.1) * Math.cos(z * 1.7) };
 const anywhere = { ...CALM, lake: () => 9 };
-for (const animal of [cow, fox] as readonly Thing<Walking>[]) {
+/** How high the ankle is over the ground, in units, of those with hooves. */
+const HOOVES: Readonly<Record<string, number>> = { cow: 0.034, sheep: 0.028, lamb: 0.0157 };
+for (const animal of [cow, fox, sheep, lamb] as readonly Thing<Walking>[]) {
   for (const [land, ground] of Object.entries(LANDS)) {
     let n = animal.start!(7, STILL, 1);
     let [slid, off, steps] = [0, 0, 0];
@@ -33,9 +36,10 @@ for (const animal of [cow, fox] as readonly Thing<Walking>[]) {
     must(`${who}: when it stops, no foot is left in the air`, n.feet.every((f) => f.air === 0));
     const legs = animal.pose!(n, { ...anywhere, act: 'look', visitor: null, ground });
     const where = animal.where!(n, { ...anywhere, act: 'look', visitor: null, ground });
-    if (legs.foot?.length === 4) {
+    const hoof = HOOVES[animal.id];
+    if (hoof && legs.foot?.length === 4) {
       const far = legs.foot.map((m, i) => apply(times(where, m), [0, 0, 0]).map((v, k) => v - [n.feet[i].x, n.feet[i].y, n.feet[i].z][k]));
-      between(`${who}: its hooves are drawn where its feet are, up to the ankle`, Math.max(...far.map((v) => Math.hypot(...v))), 0.03, 0.036);
+      between(`${who}: its hooves are drawn where its feet are, up to the ankle`, Math.max(...far.map((v) => Math.hypot(...v))), hoof * 0.88, hoof * 1.06);
     }
     steps = 0;
     const [turn, behind] = [n.turn, [n.x - Math.sin(n.turn), n.z - Math.cos(n.turn)] as const];
@@ -115,3 +119,18 @@ for (let n = petted(calm), k = 0, last = cowPose(0, n).head[0]; k < 240; k++) {
   last = now;
 }
 between('nothing jumps: her head moves at an easy speed, in units a second', fastest, 0.02, 0.8);
+
+// ---- a flock keeps apart: nobody walks through anybody
+{
+  const herd = [0, 1, 2, 3].map((k) => sheep.start!(k + 3, stand(k % 2, 0, k >> 1), k));
+  const still = { ...anywhere, ground: () => 0, act: '', visitor: null };
+  let [closest, walked] = [Infinity, 0];
+  for (let k = 0; k < 600 * 30; k++) {
+    const others = herd.map((s) => stand(s.x, 0, s.z));
+    herd.forEach((s, i) => { herd[i] = sheep.step!(s, { ...still, others }, 1 / 30); });
+    for (let i = 0; i < 4; i++) for (let j = 0; j < i; j++) closest = Math.min(closest, Math.hypot(herd[i].x - herd[j].x, herd[i].z - herd[j].z));
+  }
+  walked = Math.min(...herd.map((s) => s.gone));
+  between('sheep keep apart, in units from middle to middle', closest, 0.24, 1);
+  must('and still go about', walked > 8, `${walked}`);
+}

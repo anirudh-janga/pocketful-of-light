@@ -1,6 +1,6 @@
 import { Shaper } from '../core/shape.ts';
 import type { Level, Paint, Ring, Shape } from '../core/shape.ts';
-import { stand, times } from '../lib/matrix.ts';
+import { cross, minus, stand, times, unit } from '../lib/matrix.ts';
 import type { Mat4, V3 } from '../lib/matrix.ts';
 import { mix } from '../lib/numbers.ts';
 import { hinge } from '../abilities/legs.ts';
@@ -82,3 +82,13 @@ export function blink(t: number): number {
   const into = t % 4.7;
   return into < 0.26 ? Math.sin((into / 0.26) * Math.PI) : 0;
 }
+
+/** Lays a limb that is drawn hanging down from one point to another, and makes it reach. */
+export function limb(a: V3, b: V3, long: number): Mat4 {
+  const y = minus(a, b);
+  const x = unit(cross(y, [0, 0, 1]));
+  const z = unit(cross(x, y));
+  return [...x, 0, y[0] / long, y[1] / long, y[2] / long, 0, ...z, 0, ...a, 1];
+}
+/** A point part of the way from one to another. */
+export const lerp = (a: V3, b: V3, t: number): V3 => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];

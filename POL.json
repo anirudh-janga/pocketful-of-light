@@ -17262,10 +17262,10 @@
             "title": "Improve Sheep [animal-sheep]",
             "goal": "Make Sheep recognizable in a wide shot and rewarding at arm’s length.",
             "details": "One object, start to finish. Catalogue: #animal-sheep. Look for fleece locks, split hooves and grazing steps. Acts: A bit of everything, Graze, Look about, Notice a train, Skip.",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "",
+            "summary": "A Valais Blacknose, a white sheep and their lambs live in the valley in three small flocks, and can be petted. Still to do: matched photographs and a recording.",
             "started_at": null,
             "completed_at": null,
             "code": "POL-206",
@@ -17333,9 +17333,9 @@
                 "kind": "acceptance",
                 "position": 1,
                 "text": "Known fault mended (stationary grazing sheep): A grazing bout includes forward steps and a stepping turn with hoof drift ≤2 cm.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
+                "status": "passed",
+                "evidence": "Zero drift in test/animals.ts, and npm run watch on sheep graze, walk and pet: at most 1.2 cm",
+                "checked_by": "claude",
                 "checked_at": null
               },
               {
@@ -17345,8 +17345,8 @@
                 "position": 2,
                 "text": "At least three real views, from different sides, are credited in references/README.md or linked. If it moves or flows, one of them is film, or a measured source says how fast and in what order.",
                 "status": "pending",
-                "evidence": "",
-                "checked_by": "",
+                "evidence": "No photograph of our own yet; this session cannot reach the picture libraries",
+                "checked_by": "claude",
                 "checked_at": null
               },
               {
@@ -17355,9 +17355,9 @@
                 "kind": "acceptance",
                 "position": 3,
                 "text": "How it works is written down in a few lines, with a source: what carries it, what turns or bends, what drives it. For a still object: what stays still.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
+                "status": "passed",
+                "evidence": "src/things/sheep.ts says how it is built and walks, from the breed standard and the film of the bison calf",
+                "checked_by": "claude",
                 "checked_at": null
               },
               {
@@ -17411,8 +17411,8 @@
                 "position": 8,
                 "text": "If the real thing can be heard from there, a natural recording is heard from where it stands, softer with distance. If not, the story says it is silent.",
                 "status": "pending",
-                "evidence": "",
-                "checked_by": "",
+                "evidence": "No recording yet; this session cannot reach the sound libraries",
+                "checked_by": "claude",
                 "checked_at": null
               }
             ],
