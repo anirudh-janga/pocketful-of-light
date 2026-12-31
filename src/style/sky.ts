@@ -14,7 +14,7 @@ const FAR = 300; // how deep their pictures look, from the sun
  * its shadow starts: enough to keep speckles off, too little to see. */
 export interface Shade { reach: number; dots: number; gap: number }
 export const WIDE: Shade = { reach: 50, dots: 3072, gap: 0.012 }; // about 10 cm to a dot
-export const CLOSE: Shade = { reach: 8, dots: 2048, gap: 0.002 }; // about 2 cm: ears, posts, railings
+export const CLOSE: Shade = { reach: 6, dots: 2048, gap: 0.002 }; // under 2 cm: ears, posts, railings
 
 const CLOSE_BY = 'close by';
 /** Whether shadows are being drawn into the fine picture just now, which holds only what is near you. */

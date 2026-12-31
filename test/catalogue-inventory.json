@@ -42,7 +42,7 @@
   {"id":"garden-bed","how":"added","pull":"#169","why":"What grows in it"},
   {"id":"garden-planted","how":"added","pull":"#169","why":"The two together, through the year"},
   {"id":"odd-mirror","how":"added","pull":"#173","why":"A new oddity"},
-  {"id":"odd-foam","how":"added","pull":"#174","why":"A new oddity"}
+  {"id":"odd-foam","how":"added","pull":"#178","why":"A new oddity"}
  ],
  "rows": [
   {"id":"train-express","name":"Lakeside Express","group":"Trains","kind":"sketch","stands":"sketch","looks":[],"acts":["","slow","stand"],"links":["old-train-express"],"study":"POL-457","drawing":"POL-463"},
@@ -308,7 +308,7 @@
   {"id":"odd-bridge","name":"A straight bridge under a curved line","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["Wide","Narrow","Wide, curving left","Narrow, curving left","Wide, curving right","Narrow, curving right"],"acts":[],"links":[],"check":"POL-317"},
   {"id":"odd-water","name":"Water in the wrong place","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":[],"links":[],"check":"POL-287"},
   {"id":"odd-mirror","name":"The lake breaks into specks far off","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-984"},
-  {"id":"odd-foam","name":"White sheets along the shore","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-985"},
+  {"id":"odd-foam","name":"White sheets along the shore","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-987"},
   {"id":"odd-blades","name":"Black grass at your feet","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-812"},
   {"id":"odd-paving","name":"Grass through the platform","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":[],"links":[],"check":"POL-821"},
   {"id":"odd-bare","name":"Bare green between the blades","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-813"},

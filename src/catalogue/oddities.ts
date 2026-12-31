@@ -52,9 +52,10 @@ export const ODDITIES: readonly Oddity[] = [
   },
   {
     id: 'shadows', name: 'The edges of shadows crawl', mended: true,
-    seen: 'The edge of a shadow boils as you walk past.',
-    why: 'The picture of the shadows slid along with you, by less than one of its dots.',
-    cure: 'It moves in whole dots, and never goes by which way you look.', where: ['src/style/sky.ts'], check: 'check/demo.cjs',
+    seen: 'The edge of a shadow boils as you walk past, or is cut in ledges like a stair.',
+    why: 'The picture of the shadows slid along with you, by less than one of its dots. And each edge was drawn sharp, dot by dot.',
+    cure: 'It moves in whole dots, and never goes by which way you look. Each spot asks five by five dots, and the edge stays as soft as they say.',
+    where: ['src/style/sky.ts', 'src/style/light.ts'], check: 'check/catalogue.cjs',
   },
   {
     id: 'hearts', name: 'Green blobs in winter trees', mended: true,

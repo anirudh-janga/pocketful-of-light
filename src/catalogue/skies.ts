@@ -14,7 +14,7 @@ const GROUP = 'Light, sky and seasons';
 /** Plain white things for light to fall on. */
 export function whites(): THREE.Group {
   const g = new THREE.Group();
-  const m = new THREE.MeshLambertMaterial({ color: '#e9e4da' });
+  const m = new THREE.MeshLambertMaterial({ color: '#e9e4da', shadowSide: THREE.FrontSide });
   const add = (shape: THREE.BufferGeometry, x: number, y: number, z: number): void => {
     const mesh = new THREE.Mesh(shape, m);
     mesh.position.set(x, y, z);
