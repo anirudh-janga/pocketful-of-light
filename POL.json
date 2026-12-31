@@ -2282,10 +2282,10 @@
             "title": "Learn from film",
             "goal": "Movement comes from real footage, not from guesses.",
             "details": "A small tool that takes a freely licensed film, keeps a few frames with their times, and lays them beside ours at the same moments. The film itself stays out of the repository; its page, licence and the times used are written down.",
-            "status": "todo",
+            "status": "done",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "",
+            "summary": "npm run film lays eight frames of a real film above ours. The films, their credits and what they taught us are in references/films.json.",
             "started_at": null,
             "completed_at": null,
             "code": "POL-904",
@@ -2298,10 +2298,10 @@
                 "kind": "acceptance",
                 "position": 1,
                 "text": "For one animal and one stream, frames with times are laid beside ours at the same phase.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "npm run film -- cow and -- stream. A walking bison calf (17.74 to 18.67 s) beside our cow, matched by the stride from the landing of the right hind foot; a mountain stream (4.8 to 6.2 s) beside ours, matched by the clock. Found: our cow's front feet land in the wrong order (left front after right hind, where a real one puts down the right front).",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               },
               {
                 "id": 93942,
@@ -2309,10 +2309,10 @@
                 "kind": "acceptance",
                 "position": 2,
                 "text": "Nothing from it is in the game.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "Films are fetched into visual-review/, which git ignores. test/project.ts fails if a film is in src/, public/ or references/, or if the game reads the list.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               }
             ]
           },
@@ -2323,11 +2323,11 @@
             "title": "Tune the sounds of the valley",
             "goal": "Close your eyes and you are there.",
             "details": "Natural recordings only. Birds, water, wind and leaves, night insects, snow hush. Each heard from its own place, quieter with distance and behind you as in life. No seam, no click, nothing louder than the rest, and quiet moments too.",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "",
-            "started_at": null,
+            "summary": "New dawn and day birds, a check that listens to every recording, and a desk that no longer crackles. Left: sound from its own side and softer behind you, slow changes with season and weather, the thrush, the train, and ears.",
+            "started_at": 1798690105683,
             "completed_at": null,
             "code": "POL-907",
             "worked_by": [],
@@ -2340,7 +2340,7 @@
                 "position": 1,
                 "text": "A test finds no click or gap at the seam of any loop, and no sound that jumps in loudness.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "check/sound.cjs opens every recording in the browser. All six loops join without a click or gap and rise by at most 17 dB in 0.4 s; the old day rose by 32 dB and the old dawn by 31, and both fail. The thrush that sings by itself still rises from silence, and is next.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -2350,10 +2350,10 @@
                 "kind": "acceptance",
                 "position": 2,
                 "text": "All recordings sit at an even, gentle loudness, and the sum never crackles.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "check/sound.cjs: the loudest moments of the six loops lie within 7 dB of each other. With everything playing where the stream meets the lake, the sum peaked at 1.05 at 13:00 before, which crackles, and at 0.78 now; the most at any of four hours is 0.81. Played offline in Chromium, not on Safari.",
+                "checked_by": "claude",
+                "checked_at": 1798690105683
               },
               {
                 "id": 93955,
@@ -2637,7 +2637,7 @@
             "position": 2,
             "title": "Let the river flow like a river",
             "goal": "You could watch it for an hour.",
-            "details": "Water runs quicker in the middle and where it is steep or narrow, turns behind a stone, breaks white over a drop, and slows into the lake. Work out the speed from the slope, width and depth of the bed the map already has, and draw foam and ripples from that speed.",
+            "details": "Water runs quicker in the middle and where it is steep or narrow, turns behind a stone, breaks white over a drop, and slows into the lake. Work out the speed from the slope, width and depth of the bed the map already has, and draw foam and ripples from that speed. Film of a real stream (npm run film -- stream) shows that white water stays in one place, swelling and dying down, while only small flecks travel. In ours every white patch slides along at one speed.",
             "status": "todo",
             "assignee": "",
             "blocked_reason": "",
