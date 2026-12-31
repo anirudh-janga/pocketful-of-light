@@ -178,7 +178,7 @@ export const ODDITIES: readonly Oddity[] = [
     why: 'Everything is drawn from small shapes, each put in its place by numbers. Nobody checked that they touch.',
     cure: 'Each thing is taken apart into its pieces, and every one has to touch another, down to the ground. What hung in the air has been given a '
       + 'bracket, a post or a strap, as on a real one.',
-    where: ['src/things/train.ts'], check: 'test/floating.ts',
+    where: ['src/things/train.ts', 'src/things/joinery.ts', 'src/things/station.ts'], check: 'test/floating.ts',
   },
   {
     id: 'boxes', name: 'Green boxes among the flowers', mended: true,
