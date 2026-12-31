@@ -2,7 +2,8 @@ import type { Thing } from '../core/thing.ts';
 import { Shaper } from '../core/shape.ts';
 import type { Paint } from '../core/shape.ts';
 import { mix } from '../lib/numbers.ts';
-import { door, flowerBox, roof, tint, window } from './joinery.ts';
+import { door, roof, tint, window } from './joinery.ts';
+import { flowerBox } from './window-box.ts';
 import type { WindowLook } from './joinery.ts';
 // An Alpine farmhouse: a stone ground floor for the cold, timber above it for the
 // people, and a wide roof that keeps the snow off the balcony.

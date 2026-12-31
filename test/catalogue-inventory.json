@@ -1,6 +1,6 @@
 {
  "about": "Every entry of the catalogue, one row each. npm run inventory writes it again from the catalogue; stories, defects and changes are written by hand. study, drawing, check and the story of a defect are in agenda.",
- "revision": "a05c4eb",
+ "revision": "499d781",
  "since": "e29820d",
  "changes": [
   {"id":"odd-sundial","how":"added","pull":"#81","why":"A new oddity"},
@@ -26,7 +26,8 @@
   {"id":"flower-forget-me-not","how":"added","pull":"#128","why":"A flower from Sunday Garden"},
   {"id":"animal-rabbit","how":"renamed","to":"rabbit","pull":"#138","why":"The sketch was drawn again"},
   {"id":"burrow","how":"added","pull":"#139","why":"Where the rabbits live"},
-  {"id":"weather-house","how":"added","pull":"#141","why":"The season is changed at a weather house on the platform"}
+  {"id":"weather-house","how":"added","pull":"#141","why":"The season is changed at a weather house on the platform"},
+  {"id":"odd-boxes","how":"added","pull":"#143","why":"A new oddity"}
  ],
  "rows": [
   {"id":"train-express","name":"Lakeside Express","group":"Trains","kind":"sketch","stands":"sketch","looks":[],"acts":["","slow","stand"],"links":["old-train-express"],"study":"POL-457","drawing":"POL-463"},
@@ -284,6 +285,7 @@
   {"id":"odd-paving","name":"Grass through the platform","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":[],"links":[],"check":"POL-821"},
   {"id":"odd-bare","name":"Bare green between the blades","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-813"},
   {"id":"odd-sprouting","name":"Grass grows as you walk","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-814"},
-  {"id":"odd-crossing","name":"Blades cut through each other","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-815"}
+  {"id":"odd-crossing","name":"Blades cut through each other","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-815"},
+  {"id":"odd-boxes","name":"Green boxes among the flowers","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["On the platform","Under a window"],"acts":[],"links":[],"check":"POL-953"}
  ]
 }
