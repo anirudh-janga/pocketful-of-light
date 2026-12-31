@@ -49,15 +49,20 @@ async function begin(): Promise<void> {
     act: () => you.offer()?.act(), way: () => you.nextWay(),
     hour: () => world.grant('hour'),
     season: () => world.grant('season'),
-    sound: () => { $('sound').textContent = speaker.toggle() ? 'Sound on' : 'Sound off'; },
+    sound: () => world.grant('sound'),
   };
   const hands = new Hands(canvas, { walk: $('walk'), gaze: $('gaze') }, orders);
-  for (const id of ['sound', 'act'] as const) $(id).onclick = orders[id];
+  $('act').onclick = orders.act;
   // for whoever is working on the game: ?gate in the address shows what is let in to the world
   $('gate').hidden = !asked.has('gate');
   $('gate').onclick = () => showGate(world);
   $('shut').onclick = () => $<HTMLDialogElement>('sheet').close();
-  $('sound').textContent = speaker.on ? 'Sound on' : 'Sound off';
+  speaker.listen(state.sound);
+  world.life.register('page-sound', { granted({ wish }) {
+    if (wish !== 'sound') return;
+    speaker.listen(state.sound); // at once: a browser starts sound only while you press something
+    say(state.sound ? 'The valley sings.' : 'The valley is hushed.');
+  } });
   for (const e of ['pointerdown', 'keydown']) addEventListener(e, () => speaker.start());
   for (const moment of ['admitted', 'removed'] as const) {
     world.life.register(`page-${moment}`, { [moment]: () => { you.paths.learn(world); view.relay(); } });

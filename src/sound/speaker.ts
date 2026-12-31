@@ -13,7 +13,6 @@ import type { Year } from './year.ts';
 // Plays the world outside and nothing else: real birds, water and wind, recorded in
 // national parks (see public/sound/CREDITS.md). No sound here is made by the game.
 // Each is fetched when it is first about to be heard: they are large, and larger still once opened.
-const KEY = 'valley-sound';
 const OFTEN = 0.1; // seconds between one look round and the next: ears are slower than eyes
 
 type Lake = (x: number, z: number) => number;
@@ -43,9 +42,6 @@ export class Speaker {
     this.tops = tops;
     this.lake = lake;
     this.water = voices(streams, lake);
-    try {
-      this.on = localStorage.getItem(KEY) !== 'off';
-    } catch { /* sound on */ }
   }
 
   /** Browsers only allow sound after you have pressed something. */
@@ -61,15 +57,12 @@ export class Speaker {
     this.thrush = new Thrush(c, this.out, this.tops, () => this.open('thrush'));
     this.level();
   }
-  toggle(): boolean {
-    this.on = !this.on;
+  listen(on: boolean): void {
+    if (on === this.on) return;
+    this.on = on;
     this.year = null; // the year went on while you heard nothing
-    try {
-      localStorage.setItem(KEY, this.on ? 'on' : 'off');
-    } catch { /* kept until the page closes */ }
     this.start();
     this.level();
-    return this.on;
   }
   private level(): void {
     if (this.c) this.out!.gain.setTargetAtTime(this.on ? LOUD : 0, this.c.currentTime, this.on ? 0.8 : 0.15);

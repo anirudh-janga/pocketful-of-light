@@ -260,7 +260,7 @@ play(4311, '?still', READY, async (p, must) => {
     const { world, you, live } = demo;
     const [c, y] = [world.beings.find((b) => b.thing.id === which).at, world.state.you];
     Object.assign(y, { x: c[12] + c[8] * 1.1, z: c[14] + c[10] * 1.1, turn: Math.atan2(c[8], c[10]), pitch: 0 });
-    you.y = you.seen = c[13];
+    you.y = you.seen = you.paths.floor(y.x, y.z, c[13]) ?? c[13];
     live(0.01);
     you.aim(1.6);
     return you.offer()?.text;
@@ -285,6 +285,14 @@ play(4311, '?still', READY, async (p, must) => {
     world.state.season = 1;
     return season === 2 && next === 'Bring in winter';
   }));
+
+  must('beside the nest box, it can be hushed', await beside('nest-box') === 'Hush the valley');
+  await p.keyboard.press('e');
+  must('then the valley is quiet, and it says so', await see(() => !demo.world.state.sound && !demo.speaker.on)
+    && await p.textContent('#say') === 'The valley is hushed.');
+  await p.keyboard.press('m');
+  must('M lets it sing again', await see(() => demo.world.state.sound && demo.speaker.on));
+  must('no button is left on the screen but the one that is offered', await p.locator('button:visible:not(#act)').count() === 0);
 
   must('a thing can be let in', await see(() => {
     demo.world.admit('chapel');

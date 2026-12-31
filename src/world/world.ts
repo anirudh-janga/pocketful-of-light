@@ -91,7 +91,7 @@ export class World {
     const { land, state } = this;
     const { you } = state;
     return {
-      time: state.time, hour: state.hour, season: state.season, visitor: you.aboard ? null : [you.x, you.z], act: '',
+      time: state.time, hour: state.hour, season: state.season, sound: state.sound, visitor: you.aboard ? null : [you.x, you.z], act: '',
       ground: (x, z) => land.at(x, z),
       dry: (x, z) => land.inside(x, z) && this.site.open(x, z, 0.9),
       free: (x, z) => this.site.free(x, z, 0.05), lake: land.map.lake, others: this.movers,
@@ -135,7 +135,9 @@ export class World {
   grant(wish: Wish): void {
     const { state } = this;
     if (wish === 'hour') this.turning = turning(state.hour, this.turning);
-    else state.season = ((state.season + 1) % 4) as Season;
+    else if (wish === 'season') state.season = ((state.season + 1) % 4) as Season;
+    else state.sound = !state.sound;
+    this.life.tell('granted', { world: this, wish });
   }
 
   private wake(b: Being): void {

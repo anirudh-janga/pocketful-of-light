@@ -1,7 +1,7 @@
 import type { Carving } from '../src/core/carved.ts';
 import { LEVELS } from '../src/core/shape.ts';
 import type { Level, Shape } from '../src/core/shape.ts';
-import { METRES } from '../src/core/thing.ts';
+import { CALM, METRES } from '../src/core/thing.ts';
 import type { Thing } from '../src/core/thing.ts';
 import { STILL, apply } from '../src/lib/matrix.ts';
 import { KIND } from '../src/style/paint.ts';
@@ -44,11 +44,7 @@ function blocky({ solid }: Shape): boolean {
 
 function measure(thing: Thing, look: number, carving?: Carving): readonly [number, number, number] {
   const parts = thing.recipe(look, 7, 2, carving);
-  const senses = {
-    time: 0, hour: 11, season: 1, visitor: null, act: '', ground: () => 0, dry: () => true, free: () => true,
-    lake: () => -9, others: [], rail: () => ({ x: 0, y: 0, z: 0, turn: 0, climb: 0, gone: 0, speed: 0 }),
-  };
-  const pose = thing.pose?.(thing.start?.(7, STILL, 0), senses);
+  const pose = thing.pose?.(thing.start?.(7, STILL, 0), { ...CALM, lake: () => -9 });
   const [low, high] = [[Infinity, Infinity, Infinity], [-Infinity, -Infinity, -Infinity]];
   for (const [name, shape] of Object.entries(parts)) {
     for (const m of pose ? (pose[name] ?? []) : [STILL]) {

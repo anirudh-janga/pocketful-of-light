@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { CALM } from '../core/thing.ts';
 import type { Pose, Senses } from '../core/thing.ts';
 import { afloat, swim, swimmer } from '../abilities/swim.ts';
 import { STILL } from '../lib/matrix.ts';
@@ -16,9 +17,8 @@ function family(): Made {
   const seen = (time: number): Senses => {
     const a = act === 'round' ? time * 0.25 : 0.4;
     return {
-      time, hour: 11, season: 1, act: act === 'pet' ? 'pet' : '', visitor: act ? [Math.sin(a) * (WIDE + 0.3), Math.cos(a) * (WIDE + 0.3)] : null,
-      others: all.map((one) => one.at), ground: () => 0, dry: () => false, free: () => true, lake: (x, z) => Math.hypot(x, z) - WIDE,
-      rail: () => ({ x: 0, y: 0, z: 0, turn: 0, climb: 0, gone: 0, speed: 0 }),
+      ...CALM, time, act: act === 'pet' ? 'pet' : '', visitor: act ? [Math.sin(a) * (WIDE + 0.3), Math.cos(a) * (WIDE + 0.3)] : null,
+      others: all.map((one) => one.at), dry: () => false, lake: (x, z) => Math.hypot(x, z) - WIDE,
     };
   };
   const all = Array.from({ length: YOUNG + 2 }, (_, place) => ({

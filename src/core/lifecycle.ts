@@ -1,3 +1,4 @@
+import type { Wish } from './thing.ts';
 import type { Site } from '../world/site.ts';
 import type { World } from '../world/world.ts';
 import type { Being } from '../world/world.ts';
@@ -19,6 +20,8 @@ export interface Living {
   step: { world: World; dt: number };
   /** the hour passed a whole number: lamps, doors, bells */
   hour: { world: World; hour: number };
+  /** the world did what a thing, or a key, asked of it */
+  granted: { world: World; wish: Wish };
   /** a thing was let in or taken out while you watched */
   admitted: { world: World; id: string };
   removed: { world: World; id: string };

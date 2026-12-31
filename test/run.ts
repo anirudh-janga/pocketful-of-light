@@ -15,6 +15,7 @@ const PARTS = [
   'boarding',
   'clock',
   'weather-house',
+  'nest-box',
   'world',
   'year',
   'sound',

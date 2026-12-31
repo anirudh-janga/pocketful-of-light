@@ -1,6 +1,6 @@
 {
  "about": "Every entry of the catalogue, one row each. npm run inventory writes it again from the catalogue; stories, defects and changes are written by hand. study, drawing, check and the story of a defect are in agenda.",
- "revision": "499d781",
+ "revision": "b76530a",
  "since": "e29820d",
  "changes": [
   {"id":"odd-sundial","how":"added","pull":"#81","why":"A new oddity"},
@@ -28,7 +28,8 @@
   {"id":"burrow","how":"added","pull":"#139","why":"Where the rabbits live"},
   {"id":"weather-house","how":"added","pull":"#141","why":"The season is changed at a weather house on the platform"},
   {"id":"land-lawn","how":"added","pull":"#142","why":"Grass is mown, grazed or left to grow"},
-  {"id":"odd-boxes","how":"added","pull":"#143","why":"A new oddity"}
+  {"id":"odd-boxes","how":"added","pull":"#143","why":"A new oddity"},
+  {"id":"nest-box","how":"added","pull":"#144","why":"Sound is hushed at a nest box on the station house"}
  ],
  "rows": [
   {"id":"train-express","name":"Lakeside Express","group":"Trains","kind":"sketch","stands":"sketch","looks":[],"acts":["","slow","stand"],"links":["old-train-express"],"study":"POL-457","drawing":"POL-463"},
@@ -73,6 +74,7 @@
   {"id":"station","name":"Station house","group":"Railway","kind":"thing","stands":"world","looks":[],"acts":[],"links":[],"study":"POL-137","drawing":"POL-142"},
   {"id":"clock","name":"Platform clock","group":"Railway","kind":"thing","stands":"world","looks":[],"acts":["","turn"],"links":[],"study":"POL-929","drawing":"POL-929"},
   {"id":"weather-house","name":"Weather house","group":"Railway","kind":"thing","stands":"world","looks":[],"acts":["","turn"],"links":[],"study":"POL-929","drawing":"POL-929"},
+  {"id":"nest-box","name":"Nest box","group":"Railway","kind":"thing","stands":"world","looks":[],"acts":["","hush"],"links":[],"study":"POL-929","drawing":"POL-929"},
   {"id":"track-bank","name":"Track on a gravel bank","group":"Railway","kind":"sketch","stands":"sketch","looks":[],"acts":[],"links":["old-track-bank"],"study":"POL-293","drawing":"POL-306"},
   {"id":"arch","name":"One arch of a bridge","group":"Railway","kind":"sketch","stands":"sketch","looks":["Edelbrook","Port Marigold","Snowbell","Windmere","Lavender End","Saltwhistle","Coppermill"],"acts":[],"links":["old-arch"],"study":"POL-294","drawing":"POL-307"},
   {"id":"tunnel-mouth","name":"Tunnel mouth","group":"Railway","kind":"sketch","stands":"sketch","looks":[],"acts":[],"links":["old-tunnel-mouth"],"study":"POL-295","drawing":"POL-308"},
