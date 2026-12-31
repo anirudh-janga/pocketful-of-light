@@ -256,7 +256,7 @@ play(4311, '?still', READY, async (p, must) => {
   }));
 
   /** Stands you in front of a thing, and says what is offered there. */
-  const before = (id) => see((which) => {
+  const beside = (id) => see((which) => {
     const { world, you, live } = demo;
     const [c, y] = [world.beings.find((b) => b.thing.id === which).at, world.state.you];
     Object.assign(y, { x: c[12] + c[8] * 1.1, z: c[14] + c[10] * 1.1, turn: Math.atan2(c[8], c[10]), pitch: 0 });
@@ -265,7 +265,7 @@ play(4311, '?still', READY, async (p, must) => {
     you.aim(1.6);
     return you.offer()?.text;
   }, id);
-  must('beside the clock, the clock is offered and not the train', await before('clock') === 'Turn the clock on');
+  must('beside the clock, the clock is offered and not the train', await beside('clock') === 'Turn the clock on');
   await p.keyboard.press('e');
   must('it takes the day on to the next hour, a little at a time', await see(() => {
     const { state } = demo.world;
@@ -275,7 +275,7 @@ play(4311, '?still', READY, async (p, must) => {
     for (let k = 0; k < 40; k++) demo.live(0.1);
     return from < 12 && soon < 0.1 && Math.abs(state.hour - 13) < 0.05;
   }), await see(() => `${demo.world.state.hour}`));
-  must('beside the weather house, the next season is offered', await before('weather-house') === 'Bring in autumn');
+  must('beside the weather house, the next season is offered', await beside('weather-house') === 'Bring in autumn');
   await p.keyboard.press('e');
   must('it brings the season in, and offers the one after', await see(() => {
     const { world, you, live } = demo;
