@@ -23,6 +23,7 @@ canvas:focus-visible { outline: none; }
 #wait { position: fixed; inset: 0; margin: 0; display: grid; place-items: center; font-size: 22px; background: #a9cfe0; transition: opacity .8s; z-index: 3; }
 .ready #wait { opacity: 0; pointer-events: none; }
 #left { position: fixed; top: var(--t); left: var(--l); display: flex; gap: 8px; flex-wrap: wrap; }
+#open { position: fixed; top: var(--t); right: var(--r); }
 #middle { position: fixed; left: 50%; bottom: calc(var(--b) + 96px); transform: translateX(-50%); display: grid; justify-items: center; gap: 10px; pointer-events: none; width: max-content; max-width: 92vw; }
 #act {
   position: fixed; left: 0; top: 0; font-weight: 700; background: #fbf4e4f2; border-radius: 14px; will-change: transform;
@@ -65,3 +66,9 @@ dialog h2 { font-size: 17px; margin: 18px 0 6px; }
 #gaze { right: calc(var(--r) + 14px); --sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7zm0 11a4 4 0 110-8 4 4 0 010 8z'/%3E%3C/svg%3E"); }
 .touch #gaze, .touch.afoot #walk { display: block; }
 .touch #middle { bottom: calc(var(--b) + 140px); }
+
+/* the map: an old game in a wooden frame */
+#map { width: fit-content; height: fit-content; max-width: none; max-height: none; padding: 14px; background: #33292b; overflow: visible; outline: none; }
+#map::backdrop { background: #1b2a3ad9; }
+#map canvas { position: static; display: block; width: auto; height: auto; image-rendering: pixelated; cursor: default; }
+#map button { position: fixed; top: var(--t); right: var(--r); }

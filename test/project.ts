@@ -14,7 +14,7 @@ const MAY: Record<string, readonly string[]> = {
   lib: [], style: ['lib'], core: ['lib', 'world', 'style'], map: ['lib', 'core', 'style'], abilities: ['lib', 'core'],
   things: ['lib', 'core', 'map', 'abilities', 'world'], world: ['lib', 'core', 'map'],
   detail: ['lib', 'core', 'things'], draw: ['lib', 'core', 'map', 'detail', 'world', 'style'], sound: ['lib'],
-  player: ['lib', 'core', 'map', 'world', 'things', 'draw', 'style'], page: ['player', 'world'],
+  player: ['lib', 'core', 'map', 'world', 'things', 'draw', 'style'], page: ['player', 'world'], atlas: ['lib', 'map', 'world'],
   catalogue: ['lib', 'core', 'map', 'abilities', 'things', 'world', 'detail', 'draw', 'style', 'legacy', 'references'],
 };
 const CORE_TYPES_ONLY = /import type .*from '\.\.\/world\//;
