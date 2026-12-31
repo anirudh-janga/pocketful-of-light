@@ -10,6 +10,7 @@ const PARTS = [
   'shapes-kept',
   'animals',
   'swim',
+  'hop',
   'reach',
   'boarding',
   'clock',

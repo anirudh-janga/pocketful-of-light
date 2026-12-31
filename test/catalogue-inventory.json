@@ -1,6 +1,6 @@
 {
  "about": "Every entry of the catalogue, one row each. npm run inventory writes it again from the catalogue; stories, defects and changes are written by hand. study, drawing, check and the story of a defect are in agenda.",
- "revision": "3abfcba",
+ "revision": "6683fed",
  "since": "e29820d",
  "changes": [
   {"id":"odd-sundial","how":"added","pull":"#81","why":"A new oddity"},
@@ -23,7 +23,8 @@
   {"id":"duckling","how":"added","pull":"#129","why":"The young of the mallard"},
   {"id":"duck-family","how":"added","pull":"#129","why":"A pond to watch them swim together"},
   {"id":"flower-crocus","how":"added","pull":"#128","why":"A flower from Sunday Garden"},
-  {"id":"flower-forget-me-not","how":"added","pull":"#128","why":"A flower from Sunday Garden"}
+  {"id":"flower-forget-me-not","how":"added","pull":"#128","why":"A flower from Sunday Garden"},
+  {"id":"animal-rabbit","how":"renamed","to":"rabbit","pull":"#135","why":"The sketch was drawn again"}
  ],
  "rows": [
   {"id":"train-express","name":"Lakeside Express","group":"Trains","kind":"sketch","stands":"sketch","looks":[],"acts":["","slow","stand"],"links":["old-train-express"],"study":"POL-457","drawing":"POL-463"},
@@ -163,12 +164,12 @@
   {"id":"fox","name":"Fox","group":"Animals","kind":"thing","stands":"drawing","looks":[],"acts":["","walk","sit","look","watch"],"links":["old-animal-fox","animal-fox"],"study":"POL-181","drawing":"POL-203","defects":[{"story":"POL-225","what":"A wedge-shaped sitting fox"}]},
   {"id":"duck","name":"Mallard","group":"Animals","kind":"thing","stands":"world","looks":["Drake","Duck"],"acts":["","watch","pet","dabble"],"links":["old-animal-duck","animal-duck"],"study":"POL-183","drawing":"POL-205"},
   {"id":"duckling","name":"Duckling","group":"Animals","kind":"thing","stands":"world","looks":[],"acts":["","watch","pet"],"links":[],"study":"POL-921","drawing":"POL-921"},
+  {"id":"rabbit","name":"Rabbit","group":"Animals","kind":"thing","stands":"drawing","looks":["Fawn","Grey","Cream"],"acts":["","hop","nibble","up","wash","loaf","watch","pet","glad"],"links":["old-animal-rabbit","animal-rabbit"],"study":"POL-187","drawing":"POL-209"},
   {"id":"hare","name":"Mountain hare","group":"Animals","kind":"thing","stands":"world","looks":[],"acts":["","walk","graze","sit","look","watch"],"links":[],"study":"POL-804","drawing":"POL-806"},
   {"id":"duck-family","name":"A duck family","group":"Animals","kind":"family","stands":null,"looks":[],"acts":["","come","round","pet"],"links":[],"inPlace":"src/catalogue/pond.ts","study":"POL-921","drawing":"POL-921"},
   {"id":"animal-sheep","name":"Sheep","group":"Animals","kind":"sketch","stands":"sketch","looks":["On its own","The smallest","Together","Another group"],"acts":["","graze","look","watch","skip"],"links":["old-animal-sheep"],"study":"POL-184","drawing":"POL-206","defects":[{"story":"POL-230","what":"It never steps while grazing"}]},
   {"id":"animal-goat","name":"Goat","group":"Animals","kind":"sketch","stands":"sketch","looks":["On its own","The smallest","Together","Another group"],"acts":["","graze","look","watch"],"links":["old-animal-goat"],"study":"POL-185","drawing":"POL-207","defects":[{"story":"POL-231","what":"It never steps while grazing"}]},
   {"id":"animal-deer","name":"Deer","group":"Animals","kind":"sketch","stands":"sketch","looks":["On its own","The smallest","Together","Another group"],"acts":["","graze","look","watch"],"links":["old-animal-deer"],"study":"POL-186","drawing":"POL-208","defects":[{"story":"POL-232","what":"It never steps while grazing"}]},
-  {"id":"animal-rabbit","name":"Rabbit","group":"Animals","kind":"sketch","stands":"sketch","looks":["On its own","Together","Another group"],"acts":["","hop","sit","flee"],"links":["old-animal-rabbit"],"study":"POL-187","drawing":"POL-209","defects":[{"story":"POL-228","what":"A rigid hop"}]},
   {"id":"animal-hedgehog","name":"Hedgehog","group":"Animals","kind":"sketch","stands":"sketch","looks":["On its own","The smallest","Together","Another group"],"acts":["","walk","tuck"],"links":["old-animal-hedgehog"],"study":"POL-188","drawing":"POL-210","defects":[{"story":"POL-226","what":"It glides"}]},
   {"id":"animal-squirrel","name":"Squirrel","group":"Animals","kind":"sketch","stands":"sketch","looks":["On its own","Another one"],"acts":["","dash","sit","watch"],"links":["old-animal-squirrel"],"study":"POL-189","drawing":"POL-211","defects":[{"story":"POL-229","what":"A rigid leap"}]},
   {"id":"animal-marmot","name":"Marmot","group":"Animals","kind":"sketch","stands":"sketch","looks":["On its own","The smallest","Together","Another group"],"acts":["","up","down","watch"],"links":["old-animal-marmot"],"study":"POL-190","drawing":"POL-212"},

@@ -1683,10 +1683,10 @@
             "title": "Rabbits",
             "goal": "Someone small at the edge of the wood.",
             "details": "Asked for by Anirudh. Cute comes first: round, soft and simple, with a large head and eyes. Real animals say how it is built and moves. They nibble, sit up, wash their ears and hop.",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "thread \"Pet animals and use objects\"",
             "blocked_reason": "",
-            "summary": "",
+            "summary": "Drawn in three coats, with its own hop, in the catalogue. Letting it out at the edge of the wood comes next.",
             "started_at": null,
             "completed_at": null,
             "code": "POL-922",
@@ -1699,9 +1699,9 @@
                 "kind": "acceptance",
                 "position": 1,
                 "text": "A hop is a hop: both hind feet push together, checked against a source.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
+                "status": "passed",
+                "evidence": "The hind feet leave, swing and land as one, a little after the forefeet reach: 'the hindlimbs push off and move together', https://peerj.com/articles/13611. Seen frame by frame in the catalogue.",
+                "checked_by": "claude",
                 "checked_at": null
               },
               {
@@ -1711,8 +1711,8 @@
                 "position": 2,
                 "text": "They come out in the morning and evening, and sit still when you come near rather than bolt.",
                 "status": "pending",
-                "evidence": "",
-                "checked_by": "",
+                "evidence": "The habits are tested (test/hop.ts): out in the morning and evening, and quite still when you come near. Not yet tried in the world.",
+                "checked_by": "claude",
                 "checked_at": null
               },
               {
@@ -1722,8 +1722,8 @@
                 "position": 3,
                 "text": "Watched live, no foot slides, floats or sinks.",
                 "status": "pending",
-                "evidence": "",
-                "checked_by": "",
+                "evidence": "On a sloping test ground no foot slides or leaves the ground (test/hop.ts). Still to be watched live.",
+                "checked_by": "claude",
                 "checked_at": null
               }
             ],
