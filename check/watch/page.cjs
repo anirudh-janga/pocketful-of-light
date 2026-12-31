@@ -18,7 +18,7 @@ async function follow({ id, act, seconds, world, ground, fault }) {
       catalogue.perform(act);
       const { stage } = catalogue;
       const { thing } = stage.made.being();
-      return { being: stage.made.being, step: () => stage.step(DT), parts: thing.recipe(catalogue.now.look, 7, 2) };
+      return { being: stage.made.being, step: () => stage.step(DT), parts: thing.recipe(catalogue.now.look, 7, 2, await thing.carving?.()) };
     }
     demo.world.admit(id);
     const b = demo.world.beings.find((x) => x.thing.id === id);
@@ -26,7 +26,8 @@ async function follow({ id, act, seconds, world, ground, fault }) {
     demo.world.senses = () => ({ ...senses(), act, visitor: null });
     return {
       being: () => ({ at: b.at, pose: b.pose, height: (x, z) => demo.world.land.at(x, z) }),
-      step: () => demo.world.step(DT, [b.at[12], b.at[14]]), parts: b.thing.recipe(b.placement.look, b.placement.seed, 2),
+      step: () => demo.world.step(DT, [b.at[12], b.at[14]]),
+      parts: b.thing.recipe(b.placement.look, b.placement.seed, 2, await b.thing.carving?.()),
     };
   };
   const times = (a, b) => {

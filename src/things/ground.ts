@@ -6,19 +6,19 @@ import type { Mat4, V3 } from '../lib/matrix.ts';
 import { stand } from '../lib/matrix.ts';
 import { about } from '../abilities/year.ts';
 import { TAU, hills, noise, smooth } from '../lib/numbers.ts';
-import boulders from './shapes/boulder.json' with { type: 'json' };
 // Small things that lie or grow on the ground.
 /** Lying flat on a surface that faces this way. */
 const facing = (at: V3, [x, y, z]: V3): Mat4 => stand(...at, Math.atan2(x, z), 1, Math.atan2(Math.hypot(x, z), y));
 
 export const boulder: Thing = {
   id: 'boulder', name: 'Boulder', group: 'Land', variants: 4, solid: 0.45, size: { wide: 3, high: 2 },
-  recipe(_look, seed, level) {
+  carving: () => import('./shapes/boulder.json', { with: { type: 'json' } }).then((file) => file.default),
+  recipe(_look, seed, level, carving) {
     const s = new Shaper(seed, level);
     const d = s.dice('shape');
     const color = d.pick(['#a59d93', '#978f88', '#b2a99b', '#8f8a86']);
     const moss = d.pick(['#6f8445', '#7a8c4c', '#66803f']);
-    const spots = carve(s, boulders, seed - 1, { rock: { color, kind: 'rock' }, moss: { color: moss, kind: 'fur' } });
+    const spots = carve(s, carving!, seed - 1, { rock: { color, kind: 'rock' }, moss: { color: moss, kind: 'fur' } });
     s.level(3, () => { // lichen
       for (const { at, way } of spots) {
         const r = d.between(0.018, 0.045);
