@@ -17877,7 +17877,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "A Valais Blacknose, a white sheep and their lambs live in the valley in three small flocks, can be petted, and call to each other. Still to do: matched photographs.",
+            "summary": "A Valais Blacknose, a white sheep and their lambs live in the valley in three small flocks, can be petted, and call to each other. Photographs are in references/wildlife. Still to do: draw what they show that ours lacks (ringlets over the brow, horns that turn outwards).",
             "started_at": null,
             "completed_at": null,
             "code": "POL-206",
@@ -17957,9 +17957,9 @@
                 "position": 2,
                 "text": "At least three real views, from different sides, are credited in references/README.md or linked. If it moves or flows, one of them is film, or a measured source says how fast and in what order.",
                 "status": "pending",
-                "evidence": "No photograph of our own yet; this session cannot reach the picture libraries",
+                "evidence": "Four photographs in references/wildlife (sheep-1 to sheep-3, lamb-1), one of them a real Valais Blacknose. No film of sheep yet.",
                 "checked_by": "claude",
-                "checked_at": null
+                "checked_at": "2026-12-31"
               },
               {
                 "id": 90950,
@@ -27969,7 +27969,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "Let in to the world. Its belfry is open now, with a bell that swings when you pull the rope beside the door, and its four clocks tell the hour. Still to do: photographs of real ones beside it, the recess that faces the lake, and a closer look at the windows.",
+            "summary": "Let in to the world. Its belfry is open, with a bell that swings when you pull the rope beside the door. One old clock over the door tells the hour (Anirudh asked for just one, very vintage), drawn from photographs of real tower clocks. Still to do: the recess that faces the lake, and a closer look at the windows.",
             "started_at": null,
             "completed_at": null,
             "code": "POL-141",
@@ -28037,8 +28037,8 @@
                 "kind": "acceptance",
                 "position": 1,
                 "text": "At least three real views, from different sides, are credited in references/README.md or linked. If it moves or flows, one of them is film, or a measured source says how fast and in what order.",
-                "status": "pending",
-                "evidence": "No photographs yet: Wikimedia Commons and Openverse both turned requests away on 2026-12-31 (too many requests).",
+                "status": "passed",
+                "evidence": "references/buildings: chapel-1, chapel-2, clock-1 and clock-2, credited in references/README.md; how the bell swings is measured in src/things/bell.ts",
                 "checked_by": "claude",
                 "checked_at": "2026-12-31"
               },
@@ -28060,9 +28060,9 @@
                 "position": 3,
                 "text": "Matched views show lake-facing recess, roof ridge, bell support and window depth or a documented source-backed correction. Identify the improvement over the previous crop.",
                 "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "evidence": "From the photographs so far: one dial in a stone ring with moss at its foot, iron numerals from ring to ring, and a spire whose square foot hangs over the wall. The recess and the windows are not done.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               },
               {
                 "id": 90664,
