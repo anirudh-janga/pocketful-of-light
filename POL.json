@@ -2657,6 +2657,456 @@
               "date": "2026-12-31",
               "by": "Anirudh"
             }
+          },
+          {
+            "id": 98100,
+            "wave_id": 1002,
+            "position": 18,
+            "title": "No dark glow round things",
+            "goal": "A pencil line lies on the thing it belongs to, never on what is behind it.",
+            "details": "Anirudh saw a dark glow and an outline round flowers and everything else, and shadows that are not right. The cause was shared by every asset: src/style/shaders/finish.ts drew each line on both sides of an edge. The side behind became a dirty rim, three dots wide on a phone. And where things stand in grass, the line broke up into specks.",
+            "status": "done",
+            "assignee": "Correct shadows and outlines on every asset",
+            "blocked_reason": "",
+            "summary": "Lines are drawn only on the nearer thing, in a darker shade of its own colour, and run unbroken in grass. A check measures it on the whole catalogue.",
+            "started_at": 1798709000000,
+            "completed_at": 1798709000000,
+            "code": "POL-970",
+            "worked_by": [],
+            "tasks": [
+              {
+                "id": 98101,
+                "story_id": 98100,
+                "position": 1,
+                "title": "Find where the glow comes from",
+                "details": "",
+                "status": "done",
+                "note": "",
+                "updated_by": "",
+                "updated_at": null
+              },
+              {
+                "id": 98102,
+                "story_id": 98100,
+                "position": 2,
+                "title": "A check that sees it on every asset",
+                "details": "",
+                "status": "done",
+                "note": "",
+                "updated_by": "",
+                "updated_at": null
+              },
+              {
+                "id": 98103,
+                "story_id": 98100,
+                "position": 3,
+                "title": "Mend it in the shared step",
+                "details": "",
+                "status": "done",
+                "note": "",
+                "updated_by": "",
+                "updated_at": null
+              }
+            ],
+            "checks": [
+              {
+                "id": 98104,
+                "story_id": 98100,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "npm run check fails when more than 2% of the dots of a thing's pencil lines lie on what is behind it, for every entry in the catalogue but the sky and light.",
+                "status": "passed",
+                "evidence": "check/lines.cjs, used by check/catalogue.cjs. With the old lines 170 of the 223 entries that have lines failed, half of them by more than 10%. Now none has more than 0.1%.",
+                "checked_by": "claude",
+                "checked_at": 1798709000000
+              },
+              {
+                "id": 98105,
+                "story_id": 98100,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "Flowers, a cow, a tree and the platform look right in the game at the size a phone draws.",
+                "status": "passed",
+                "evidence": "Compared before and after at 750 x 1000 dots, beside each of them. A very few single dark dots are left in dense grass, seen only when enlarged.",
+                "checked_by": "claude",
+                "checked_at": 1798709000000
+              }
+            ],
+            "added": {
+              "date": "2026-12-31",
+              "by": "Anirudh"
+            }
+          },
+          {
+            "id": 98106,
+            "wave_id": 1002,
+            "position": 19,
+            "title": "Hold our shadows against Blender's",
+            "goal": "For every asset we know how much of its true shadow we draw.",
+            "details": "Blender follows each ray of light, so its shadow is the true one. A first try on 31 December 2026, at three in the afternoon in summer, counted the dots of floor in shadow in both pictures and how far they agree (shared dots over all dots, seen from almost above, without what the thing itself hides). Farmhouse 95%, carriage 95%, station 94%, cow 73%, street lamp 26%, rabbit 3%, hare 1%, foxglove 0%. Large things are right. Small ones lose their shadow, because one dot of our picture of the shadows is 10 cm wide, and flowers were left out on purpose. Make that try a command.",
+            "status": "todo",
+            "assignee": "",
+            "blocked_reason": "",
+            "summary": "",
+            "started_at": null,
+            "completed_at": null,
+            "code": "POL-971",
+            "worked_by": [],
+            "tasks": [
+              {
+                "id": 98107,
+                "story_id": 98106,
+                "position": 1,
+                "title": "Give the shapes, sun and camera of a catalogue entry to Blender",
+                "details": "",
+                "status": "todo",
+                "note": "",
+                "updated_by": "",
+                "updated_at": null
+              },
+              {
+                "id": 98108,
+                "story_id": 98106,
+                "position": 2,
+                "title": "Draw the true shadow and compare",
+                "details": "",
+                "status": "todo",
+                "note": "",
+                "updated_by": "",
+                "updated_at": null
+              },
+              {
+                "id": 98109,
+                "story_id": 98106,
+                "position": 3,
+                "title": "List every asset, worst first",
+                "details": "",
+                "status": "todo",
+                "note": "",
+                "updated_by": "",
+                "updated_at": null
+              }
+            ],
+            "checks": [
+              {
+                "id": 98110,
+                "story_id": 98106,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "One command compares any catalogue entry with Blender and saves both shadows, one over the other. Without a name it does all of them and lists the worst first.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              },
+              {
+                "id": 98111,
+                "story_id": 98106,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "It is shown to work: a sun turned by 10 degrees, and a shadow left out, are both found.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              },
+              {
+                "id": 98112,
+                "story_id": 98106,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "Leaves, which are cut out of cards, are compared too, or the list says that they are not.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              }
+            ],
+            "added": {
+              "date": "2026-12-31",
+              "by": "Anirudh"
+            }
+          },
+          {
+            "id": 98113,
+            "wave_id": 1002,
+            "position": 20,
+            "title": "Small things cast their whole shadow",
+            "goal": "A hare, a lamp post and the ears of a cow throw the shadow they should.",
+            "details": "Measured in POL-971: one dot of the picture of the shadows covers 10 cm (src/style/sky.ts: 100 units over 3072 dots), and the soft edge in src/style/light.ts then rubs out what is only a dot or two wide. Try a second, finer picture for the ground close to you, about 1 to 2 cm to a dot, blended into the wide one with no seam. Compare with other ways, such as a smaller reach. It must stay steady as you walk (POL-47) and as the sun moves (POL-816), and smooth on a phone.",
+            "status": "todo",
+            "assignee": "",
+            "blocked_reason": "",
+            "summary": "",
+            "started_at": null,
+            "completed_at": null,
+            "code": "POL-972",
+            "worked_by": [],
+            "tasks": [
+              {
+                "id": 98114,
+                "story_id": 98113,
+                "position": 1,
+                "title": "Measure what a second picture costs",
+                "details": "",
+                "status": "todo",
+                "note": "",
+                "updated_by": "",
+                "updated_at": null
+              },
+              {
+                "id": 98115,
+                "story_id": 98113,
+                "position": 2,
+                "title": "Draw it, and blend the two",
+                "details": "",
+                "status": "todo",
+                "note": "",
+                "updated_by": "",
+                "updated_at": null
+              },
+              {
+                "id": 98116,
+                "story_id": 98113,
+                "position": 3,
+                "title": "Hold it against Blender again",
+                "details": "",
+                "status": "todo",
+                "note": "",
+                "updated_by": "",
+                "updated_at": null
+              }
+            ],
+            "checks": [
+              {
+                "id": 98117,
+                "story_id": 98113,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "Cow, hare, rabbit and lamp agree with Blender at 85% or more within 8 units of you, at 9 in the morning, noon and 5 in the afternoon.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              },
+              {
+                "id": 98118,
+                "story_id": 98113,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "Walking towards a hare, its shadow does not jump, crawl or show a seam. A film strip is linked.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              },
+              {
+                "id": 98119,
+                "story_id": 98113,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "The added work per frame is measured on the phone's quality step and stays in the budget of POL-902. On a real iPhone: POL-785.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              }
+            ],
+            "added": {
+              "date": "2026-12-31",
+              "by": "Anirudh"
+            }
+          },
+          {
+            "id": 98120,
+            "wave_id": 1002,
+            "position": 21,
+            "title": "Flowers stand on the ground",
+            "goal": "Each flower near you has a soft shade at its foot and a shadow, so that it does not look pasted on.",
+            "details": "Flowers cast no shadow at all: src/draw/crowd.ts leaves them out to save work. Once POL-972 gives fine shadows close by, let the nearest flowers into it, and the plants in window boxes and pots. Further off, darken the grass a little at the foot instead.",
+            "status": "todo",
+            "assignee": "",
+            "blocked_reason": "",
+            "summary": "",
+            "started_at": null,
+            "completed_at": null,
+            "code": "POL-973",
+            "worked_by": [],
+            "tasks": [
+              {
+                "id": 98121,
+                "story_id": 98120,
+                "position": 1,
+                "title": "Let the nearest flowers cast a shadow",
+                "details": "",
+                "status": "todo",
+                "note": "",
+                "updated_by": "",
+                "updated_at": null
+              },
+              {
+                "id": 98122,
+                "story_id": 98120,
+                "position": 2,
+                "title": "A soft shade at the foot of the others",
+                "details": "",
+                "status": "todo",
+                "note": "",
+                "updated_by": "",
+                "updated_at": null
+              },
+              {
+                "id": 98123,
+                "story_id": 98120,
+                "position": 3,
+                "title": "Count the added work",
+                "details": "",
+                "status": "todo",
+                "note": "",
+                "updated_by": "",
+                "updated_at": null
+              }
+            ],
+            "checks": [
+              {
+                "id": 98124,
+                "story_id": 98120,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "In the catalogue and in the game a foxglove, a lupin and a cornflower throw a shadow that agrees with Blender at 70% or more, from close by.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              },
+              {
+                "id": 98125,
+                "story_id": 98120,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "Shadows of flowers come and go with distance without a visible step.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              },
+              {
+                "id": 98126,
+                "story_id": 98120,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "The added triangles and draws are written down at three places in the valley, and stay in the budget of POL-902.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              }
+            ],
+            "added": {
+              "date": "2026-12-31",
+              "by": "Anirudh"
+            }
+          },
+          {
+            "id": 98127,
+            "wave_id": 1002,
+            "position": 22,
+            "title": "Look at the light on every asset",
+            "goal": "Every asset has been looked at once for shadows, shading and outline, and what is wrong is mended or on a list.",
+            "details": "After POL-971 to POL-973. Go through the catalogue group by group, at noon, near sunset, at night and in winter. Look for faces with no shading, light coming through walls, shadows that hang loose, dark rims, and lines that are too heavy for small things. Known already: the rims of foxglove bells have a dotted pale edge.",
+            "status": "todo",
+            "assignee": "",
+            "blocked_reason": "",
+            "summary": "",
+            "started_at": null,
+            "completed_at": null,
+            "code": "POL-974",
+            "worked_by": [],
+            "tasks": [
+              {
+                "id": 98128,
+                "story_id": 98127,
+                "position": 1,
+                "title": "Trains and railway",
+                "details": "",
+                "status": "todo",
+                "note": "",
+                "updated_by": "",
+                "updated_at": null
+              },
+              {
+                "id": 98129,
+                "story_id": 98127,
+                "position": 2,
+                "title": "Homes and buildings",
+                "details": "",
+                "status": "todo",
+                "note": "",
+                "updated_by": "",
+                "updated_at": null
+              },
+              {
+                "id": 98130,
+                "story_id": 98127,
+                "position": 3,
+                "title": "Animals",
+                "details": "",
+                "status": "todo",
+                "note": "",
+                "updated_by": "",
+                "updated_at": null
+              },
+              {
+                "id": 98131,
+                "story_id": 98127,
+                "position": 4,
+                "title": "Trees, flowers and land",
+                "details": "",
+                "status": "todo",
+                "note": "",
+                "updated_by": "",
+                "updated_at": null
+              },
+              {
+                "id": 98132,
+                "story_id": 98127,
+                "position": 5,
+                "title": "Everything else, sketches too",
+                "details": "",
+                "status": "todo",
+                "note": "",
+                "updated_by": "",
+                "updated_at": null
+              }
+            ],
+            "checks": [
+              {
+                "id": 98133,
+                "story_id": 98127,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "Every asset has a line in the list with the date, what was seen and what was done.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              },
+              {
+                "id": 98134,
+                "story_id": 98127,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "What was wrong in the shared drawing is mended there, once, and has a check.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              }
+            ],
+            "added": {
+              "date": "2026-12-31",
+              "by": "Anirudh"
+            }
           }
         ],
         "agent_checks": []
@@ -12584,7 +13034,7 @@
             "position": 3,
             "title": "Improve Cast shadows [light-shadow]",
             "goal": "Make Cast shadows recognizable in a wide shot and rewarding at arm’s length.",
-            "details": "One object, start to finish. Catalogue: #light-shadow. Look for contact softness, long shadows and stable penumbra.",
+            "details": "One object, start to finish. Catalogue: #light-shadow. Look for contact softness, long shadows and stable penumbra. Comes after POL-971 to POL-973, which hold our shadows against Blender's and give small things theirs.",
             "status": "todo",
             "assignee": "",
             "blocked_reason": "",
