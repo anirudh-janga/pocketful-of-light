@@ -1563,7 +1563,7 @@
             "status": "in_progress",
             "assignee": "thread \"Bring in Sunday Garden flowers\"",
             "blocked_reason": "",
-            "summary": "Foxglove, lupin, cornflower, cowslip and red clover grow in the valley. Next: gentian, edelweiss, crocus and forget-me-not.",
+            "summary": "Foxglove, lupin, cornflower, cowslip and red clover grow in the valley. Gentian, edelweiss, crocus and forget-me-not are in the catalogue, and go into the world next.",
             "started_at": 1798597349335,
             "completed_at": null,
             "code": "POL-930",
@@ -1576,10 +1576,10 @@
                 "kind": "acceptance",
                 "position": 1,
                 "text": "Each flower brought over is in the catalogue, in all four seasons.",
-                "status": "pending",
-                "evidence": "The first five are there. Four more to come.",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "All nine are there. npm run check opens each, and npm test holds each to the seasons it flowers in.",
+                "checked_by": "claude",
+                "checked_at": 1798690017797
               },
               {
                 "id": 95131,
@@ -2326,7 +2326,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "New dawn and day birds, a check that listens to every recording, and a desk that no longer crackles. Left: sound from its own side and softer behind you, slow changes with season and weather, the thrush, the train, and ears.",
+            "summary": "New dawn and day birds, a check that listens to every recording, a desk that no longer crackles, and running water heard from the side it is on. Left: slow changes with season and weather, the thrush from a place of its own, the train, and ears.",
             "started_at": 1798690105683,
             "completed_at": null,
             "code": "POL-907",
@@ -2362,7 +2362,7 @@
                 "position": 3,
                 "text": "Water, wind and birds change slowly with place, hour, season and weather. None starts or stops at once.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "Place: src/sound/water.ts adds up every bit of stream. test/sound.ts walks every lane in the real valley, and water never swells by more than 0.03 in 15 cm. Before, the stream was heard everywhere, as the kept distances stop at 8 units. Still open: the seasons change the birds within seconds, and weather does nothing yet.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -22019,11 +22019,11 @@
             "title": "Improve Gentian [flower-gentian]",
             "goal": "Make Gentian recognizable in a wide shot and rewarding at arm’s length.",
             "details": "One object, start to finish. Catalogue: #flower-gentian. Look for flared blue trumpet and paired leaves. Acts: In the breeze, Somebody walks through.",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "",
-            "started_at": null,
+            "summary": "Drawn in the catalogue from the Sunday Garden study. Not yet in the world.",
+            "started_at": 1798690017797,
             "completed_at": null,
             "code": "POL-79",
             "tasks": [
@@ -22091,7 +22091,7 @@
                 "position": 1,
                 "text": "At least three real views, from different sides, are credited in references/README.md or linked. If it moves or flows, one of them is film, or a measured source says how fast and in what order.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "One photograph so far, brought from Sunday Garden with its credit. More sides and film are still to be found.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -22112,10 +22112,10 @@
                 "kind": "acceptance",
                 "position": 3,
                 "text": "Matched views show flared blue trumpet and paired leaves or a documented source-backed correction. Identify the improvement over the previous crop.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "Deep blue trumpet with five broad points and small ones between, green spots down the throat, over a cushion of paired leaves on a mossy stone. Held against the photograph in references/plants.",
+                "checked_by": "claude",
+                "checked_at": 1798690017797
               },
               {
                 "id": 90316,
@@ -22156,10 +22156,10 @@
                 "kind": "acceptance",
                 "position": 7,
                 "text": "If the real thing can be heard from there, a natural recording is heard from where it stands, softer with distance. If not, the story says it is silent.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "It is silent.",
+                "checked_by": "claude",
+                "checked_at": 1798690017797
               }
             ],
             "absorbs": [
@@ -22173,11 +22173,11 @@
             "title": "Improve Edelweiss [flower-edelweiss]",
             "goal": "Make Edelweiss recognizable in a wide shot and rewarding at arm’s length.",
             "details": "One object, start to finish. Catalogue: #flower-edelweiss. Look for woolly bracts surrounding small flower heads. Acts: In the breeze, Somebody walks through.",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "",
-            "started_at": null,
+            "summary": "Drawn in the catalogue from the Sunday Garden study. Not yet in the world.",
+            "started_at": 1798690017797,
             "completed_at": null,
             "code": "POL-80",
             "tasks": [
@@ -22245,7 +22245,7 @@
                 "position": 1,
                 "text": "At least three real views, from different sides, are credited in references/README.md or linked. If it moves or flows, one of them is film, or a measured source says how fast and in what order.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "One photograph so far, brought from Sunday Garden with its credit. More sides and film are still to be found.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -22266,10 +22266,10 @@
                 "kind": "acceptance",
                 "position": 3,
                 "text": "Matched views show woolly bracts surrounding small flower heads or a documented source-backed correction. Identify the improvement over the previous crop.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "An uneven star of white woolly bracts in two rings round six yellow heads, on a grey-green stem, on a mossy stone. Held against the photograph in references/plants.",
+                "checked_by": "claude",
+                "checked_at": 1798690017797
               },
               {
                 "id": 90328,
@@ -22310,10 +22310,10 @@
                 "kind": "acceptance",
                 "position": 7,
                 "text": "If the real thing can be heard from there, a natural recording is heard from where it stands, softer with distance. If not, the story says it is silent.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "It is silent.",
+                "checked_by": "claude",
+                "checked_at": 1798690017797
               }
             ],
             "absorbs": [
@@ -25486,6 +25486,316 @@
                 "checked_at": null
               }
             ]
+          },
+          {
+            "id": 97800,
+            "wave_id": 1009,
+            "position": 35,
+            "title": "Improve Crocus [flower-crocus]",
+            "goal": "Make Crocus recognizable in a wide shot and rewarding at arm’s length.",
+            "details": "One object, start to finish. Catalogue: #flower-crocus. Look for a six-petalled goblet straight out of the ground, with an orange flame inside. Acts: In the breeze, Somebody walks through.",
+            "status": "in_progress",
+            "assignee": "",
+            "blocked_reason": "",
+            "summary": "Drawn in the catalogue from the Sunday Garden study. Not yet in the world.",
+            "started_at": 1798690017797,
+            "completed_at": null,
+            "code": "POL-950",
+            "tasks": [
+              {
+                "id": 97801,
+                "story_id": 97800,
+                "position": 1,
+                "title": "Watch real ones: pictures from several sides, and film where it moves",
+                "details": "",
+                "status": "todo",
+                "note": "",
+                "updated_by": "",
+                "updated_at": null
+              },
+              {
+                "id": 97802,
+                "story_id": 97800,
+                "position": 2,
+                "title": "Write down how it is built and how it works",
+                "details": "",
+                "status": "todo",
+                "note": "",
+                "updated_by": "",
+                "updated_at": null
+              },
+              {
+                "id": 97803,
+                "story_id": 97800,
+                "position": 3,
+                "title": "Draw it in the catalogue",
+                "details": "",
+                "status": "todo",
+                "note": "",
+                "updated_by": "",
+                "updated_at": null
+              },
+              {
+                "id": 97804,
+                "story_id": 97800,
+                "position": 4,
+                "title": "Let it into the world and watch it there",
+                "details": "",
+                "status": "todo",
+                "note": "",
+                "updated_by": "",
+                "updated_at": null
+              },
+              {
+                "id": 97805,
+                "story_id": 97800,
+                "position": 5,
+                "title": "Check the frame time, then publish",
+                "details": "",
+                "status": "todo",
+                "note": "",
+                "updated_by": "",
+                "updated_at": null
+              }
+            ],
+            "checks": [
+              {
+                "id": 97806,
+                "story_id": 97800,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "At least three real views, from different sides, are credited in references/README.md or linked. If it moves or flows, one of them is film, or a measured source says how fast and in what order.",
+                "status": "pending",
+                "evidence": "One photograph so far, brought from Sunday Garden with its credit. More sides and film are still to be found.",
+                "checked_by": "",
+                "checked_at": null
+              },
+              {
+                "id": 97807,
+                "story_id": 97800,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "How it works is written down in a few lines, with a source: what carries it, what turns or bends, what drives it. For a still object: what stays still.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              },
+              {
+                "id": 97808,
+                "story_id": 97800,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "Matched views show a six-petalled goblet straight out of the ground, with an orange flame inside, or a documented source-backed correction.",
+                "status": "passed",
+                "evidence": "Six petals in two rings on a pale tube, an orange stigma with a frill, and thin leaves. Held against the photograph in references/plants.",
+                "checked_by": "claude",
+                "checked_at": 1798690017797
+              },
+              {
+                "id": 97809,
+                "story_id": 97800,
+                "kind": "acceptance",
+                "position": 4,
+                "text": "In the catalogue every look and act plays by day and night and in all four seasons, and from every side, with no clipping or jumps.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              },
+              {
+                "id": 97810,
+                "story_id": 97800,
+                "kind": "acceptance",
+                "position": 5,
+                "text": "It is let into the world and watched there: on a slope, in wind, by day and night, in every season it is out, and as the player walks up to it. Nothing floats, slides, sinks, passes through or changes suddenly.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              },
+              {
+                "id": 97811,
+                "story_id": 97800,
+                "kind": "acceptance",
+                "position": 6,
+                "text": "The frame check before and after shows no longer frames and no more memory than the budget allows.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              },
+              {
+                "id": 97812,
+                "story_id": 97800,
+                "kind": "acceptance",
+                "position": 7,
+                "text": "If the real thing can be heard from there, a natural recording is heard from where it stands, softer with distance. If not, the story says it is silent.",
+                "status": "passed",
+                "evidence": "It is silent.",
+                "checked_by": "claude",
+                "checked_at": 1798690017797
+              }
+            ],
+            "added": {
+              "date": "2026-12-31",
+              "by": "claude"
+            }
+          },
+          {
+            "id": 97820,
+            "wave_id": 1009,
+            "position": 36,
+            "title": "Improve Forget-me-not [flower-forget-me-not]",
+            "goal": "Make Forget-me-not recognizable in a wide shot and rewarding at arm’s length.",
+            "details": "One object, start to finish. Catalogue: #flower-forget-me-not. Look for sprays of flat blue flowers with a yellow eye, and pink buds. Acts: In the breeze, Somebody walks through.",
+            "status": "in_progress",
+            "assignee": "",
+            "blocked_reason": "",
+            "summary": "Drawn in the catalogue from the Sunday Garden study. Not yet in the world.",
+            "started_at": 1798690017797,
+            "completed_at": null,
+            "code": "POL-951",
+            "tasks": [
+              {
+                "id": 97821,
+                "story_id": 97820,
+                "position": 1,
+                "title": "Watch real ones: pictures from several sides, and film where it moves",
+                "details": "",
+                "status": "todo",
+                "note": "",
+                "updated_by": "",
+                "updated_at": null
+              },
+              {
+                "id": 97822,
+                "story_id": 97820,
+                "position": 2,
+                "title": "Write down how it is built and how it works",
+                "details": "",
+                "status": "todo",
+                "note": "",
+                "updated_by": "",
+                "updated_at": null
+              },
+              {
+                "id": 97823,
+                "story_id": 97820,
+                "position": 3,
+                "title": "Draw it in the catalogue",
+                "details": "",
+                "status": "todo",
+                "note": "",
+                "updated_by": "",
+                "updated_at": null
+              },
+              {
+                "id": 97824,
+                "story_id": 97820,
+                "position": 4,
+                "title": "Let it into the world and watch it there",
+                "details": "",
+                "status": "todo",
+                "note": "",
+                "updated_by": "",
+                "updated_at": null
+              },
+              {
+                "id": 97825,
+                "story_id": 97820,
+                "position": 5,
+                "title": "Check the frame time, then publish",
+                "details": "",
+                "status": "todo",
+                "note": "",
+                "updated_by": "",
+                "updated_at": null
+              }
+            ],
+            "checks": [
+              {
+                "id": 97826,
+                "story_id": 97820,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "At least three real views, from different sides, are credited in references/README.md or linked. If it moves or flows, one of them is film, or a measured source says how fast and in what order.",
+                "status": "pending",
+                "evidence": "One photograph so far, brought from Sunday Garden with its credit. More sides and film are still to be found.",
+                "checked_by": "",
+                "checked_at": null
+              },
+              {
+                "id": 97827,
+                "story_id": 97820,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "How it works is written down in a few lines, with a source: what carries it, what turns or bends, what drives it. For a still object: what stays still.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              },
+              {
+                "id": 97828,
+                "story_id": 97820,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "Matched views show sprays of flat blue flowers with a yellow eye, and pink buds, or a documented source-backed correction.",
+                "status": "passed",
+                "evidence": "Two sprays of flat flowers with five round petals, a yellow eye in a white star, and pink buds. Held against the photograph in references/plants.",
+                "checked_by": "claude",
+                "checked_at": 1798690017797
+              },
+              {
+                "id": 97829,
+                "story_id": 97820,
+                "kind": "acceptance",
+                "position": 4,
+                "text": "In the catalogue every look and act plays by day and night and in all four seasons, and from every side, with no clipping or jumps.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              },
+              {
+                "id": 97830,
+                "story_id": 97820,
+                "kind": "acceptance",
+                "position": 5,
+                "text": "It is let into the world and watched there: on a slope, in wind, by day and night, in every season it is out, and as the player walks up to it. Nothing floats, slides, sinks, passes through or changes suddenly.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              },
+              {
+                "id": 97831,
+                "story_id": 97820,
+                "kind": "acceptance",
+                "position": 6,
+                "text": "The frame check before and after shows no longer frames and no more memory than the budget allows.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              },
+              {
+                "id": 97832,
+                "story_id": 97820,
+                "kind": "acceptance",
+                "position": 7,
+                "text": "If the real thing can be heard from there, a natural recording is heard from where it stands, softer with distance. If not, the story says it is silent.",
+                "status": "passed",
+                "evidence": "It is silent.",
+                "checked_by": "claude",
+                "checked_at": 1798690017797
+              }
+            ],
+            "added": {
+              "date": "2026-12-31",
+              "by": "claude"
+            }
           }
         ],
         "agent_checks": []

@@ -2,19 +2,19 @@ import { METRES } from '../core/thing.ts';
 import type { Thing } from '../core/thing.ts';
 import { Shaper } from '../core/shape.ts';
 import type { Dice } from '../lib/dice.ts';
-import type { Mat4, V3 } from '../lib/matrix.ts';
+import type { V3 } from '../lib/matrix.ts';
 import { times } from '../lib/matrix.ts';
 import { TAU, mix, smooth } from '../lib/numbers.ts';
 import { about } from '../abilities/year.ts';
 import { sow } from './drifts.ts';
 import type { Drift, Spot } from './drifts.ts';
-import { GOLDEN, bell, facing, leaf, onPetal, petal, plant, ring, sheet, skyIn, stem } from './petals.ts';
+import { crocus, edelweiss, forgetMeNot, gentian } from './posies.ts';
+import { DEEP, GOLDEN, GREEN, add, bell, close, pick, round, facing, leaf, onPetal, petal, plant, ring, sheet, skyIn, stem } from './petals.ts';
+import type { Plant } from './petals.ts';
 // Wild flowers brought over from Sunday Garden, each a thing of its own, so that each can be let in by
 // itself. They are true to how the real ones grow, with plumper heads on stems tall enough to stand over
 // our grass. Every plant bends from its root, in the wind and out of the way of your feet.
 
-/** What one plant is drawn with. `k` is which one in the bunch it is. */
-interface Plant { s: Shaper; d: Dice; at: V3; tall: number; k: number; lone: boolean }
 interface Kind extends Drift {
   id: string; name: string;
   /** metres, as we draw it */
@@ -24,19 +24,11 @@ interface Kind extends Drift {
   /** the first and last season it flowers in */
   from: number; to: number;
   draw(p: Plant): void;
+  /** in metres, how high a stone it grows on, for small plants of the mountains */
+  stone?: number;
 }
 
-const GREEN = '#6f9a45';
-const DEEP = '#55803a';
 const LEAVES = [DEEP, GREEN] as const;
-const pick = <T>(list: readonly T[], k: number): T => list[k % list.length];
-const round = (a: number, out: number, y = 0): V3 => [Math.sin(a) * out, y, Math.cos(a) * out];
-const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
-
-/** Close detail inside the frame `m`. It grows out of the stem at the height where it sits. */
-function close({ s, at }: Plant, m: Mat4, draw: () => void): void {
-  s.level(3, () => s.growFrom([at[0], m[13], at[2]], () => s.frame(m, draw)));
-}
 
 // ---- foxglove: bells down one side of a tall stem, the lowest the largest and open first
 const BELLS = [
@@ -240,11 +232,43 @@ const KINDS: readonly Kind[] = [
     drifts: 28, bunches: 14, reach: 1.9,
     likes: (p) => (open(p) ? (0.45 + 0.55 * smooth(8, 3, Math.min(p.lane, p.home))) * smooth(20, 14, p.y) : 0),
   },
+  { // high pasture, on stones that lift it into the sun
+    id: 'flower-gentian', name: 'Gentian', high: 0.2, stone: 0.42, many: 5, spread: 0.11, from: 0, to: 1, draw: gentian,
+    drifts: 18, bunches: 7, reach: 1.7,
+    likes: (p) => (open(p, 1) ? smooth(12, 18, p.y) * smooth(40, 34, p.y) : 0),
+  },
+  { // higher still, among the rocks
+    id: 'flower-edelweiss', name: 'Edelweiss', high: 0.34, stone: 0.42, many: 5, spread: 0.11, from: 1, to: 1, draw: edelweiss,
+    drifts: 16, bunches: 7, reach: 1.7,
+    likes: (p) => (open(p, 1) ? smooth(16, 23, p.y) * smooth(42, 36, p.y) : 0),
+  },
+  { // short grass round homes, as soon as the snow has gone
+    id: 'flower-crocus', name: 'Crocus', high: 0.3, many: 7, spread: 0.13, from: 0, to: 0, draw: crocus,
+    drifts: 30, bunches: 12, reach: 1.1,
+    likes: (p) => (open(p, 0.35) ? smooth(1.9, 1.1, p.home) : 0),
+  },
+  { // damp ground beside streams
+    id: 'flower-forget-me-not', name: 'Forget-me-not', high: 0.7, many: 4, spread: 0.17, from: 0, to: 1, draw: forgetMeNot,
+    drifts: 24, bunches: 12, reach: 1.5,
+    likes: (p) => (open({ ...p, shade: 0 }, 0.6) && p.shade < 0.7 ? smooth(4.5, 1.8, p.water) * smooth(26, 20, p.y) : 0),
+  },
 ];
 
 const BUNCH = 1;
+/** A mossy stone whose top is where the plants stand, at nought, so that they bend from there and it does not. */
+function rock(s: Shaper, high: number, wide: number): void {
+  const d = s.dice('stone');
+  const color = d.pick(['#b2a99b', '#a59d93', '#bdb5a6']);
+  s.ball([0, -high * 0.6, 0], [wide * 1.6, high * 0.6, wide * 1.4], { color, kind: 'rock' }, 12, 7, 0.16);
+  s.ball([wide * 1.5, -high * 0.95, wide * 0.8], [wide * 0.6, high * 0.32, wide * 0.55], { color, kind: 'rock' }, 9, 5, 0.18);
+  const moss = plant(d.pick(['#6f8f42', '#7d9a4a']));
+  for (let k = 0; k < 6; k++) { // cushions, each a little higher or lower than the next
+    const [a, out, r] = [k * GOLDEN, k ? wide * 0.55 : 0, wide * d.between(0.5, 0.68)];
+    s.ball(round(a, out, -0.017 - (k % 3) * 0.003), [r, 0.021, r], moss, 9, 4, 0.1);
+  }
+}
 const thingOf = (kind: Kind): Thing => ({
-  id: kind.id, name: kind.name, group: 'Flowers', variants: 3, size: { high: kind.high },
+  id: kind.id, name: kind.name, group: 'Flowers', variants: 3, size: { high: kind.high + (kind.stone ?? 0) },
   looks: ['One', 'A bunch, in all its colours'],
   acts: [['', 'In the breeze'], ['walk', 'Somebody walks through']],
   about: (_look, year) => about(year, kind.from, kind.to),
@@ -252,6 +276,7 @@ const thingOf = (kind: Kind): Thing => ({
     const s = new Shaper(seed, level);
     const many = look === BUNCH ? kind.many : 1;
     const room = s.dice('bunch');
+    if (kind.stone) s.level(2, () => rock(s, kind.stone! / METRES, look === BUNCH ? kind.spread : kind.spread * 0.75));
     for (let k = 0; k < many; k++) {
       // spread as seeds in a sunflower are, then nudged, so that none stand in one another
       const [a, r] = [k * GOLDEN + room.between(-0.4, 0.4), Math.sqrt(k / many) * kind.spread * room.between(0.85, 1.15)];
@@ -262,6 +287,6 @@ const thingOf = (kind: Kind): Thing => ({
     }
     return { plant: s.done() };
   },
-  joins: sow(kind, BUNCH),
+  joins: sow(kind, BUNCH, (kind.stone ?? 0) / METRES),
 });
 export const wild: readonly Thing[] = KINDS.map(thingOf);

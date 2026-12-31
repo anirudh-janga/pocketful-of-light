@@ -195,7 +195,7 @@ must('it starts afresh if what was kept is spoilt', restore(fresh(0, 0, 0), keep
 const noon = (tilt: number): number => (Math.asin(sunAt(12, tilt)[1]) * 180) / Math.PI;
 between('the sun at noon at midsummer', noon(TILT[1]), ...NOON.summer);
 between('the sun at noon at midwinter', noon(TILT[3]), ...NOON.winter);
-const heardAt = { hour: 23, stars: 1, toLake: 99, toStream: 99, high: 3, time: 0, inside: false, winter: 0, ice: 0 };
+const heardAt = { hour: 23, stars: 1, toLake: 99, stream: 0, high: 3, time: 0, inside: false, winter: 0, ice: 0 };
 must('no birds by night', mixOf(heardAt).day === 0 && mixOf(heardAt).dawn === 0);
 const none = new Set<Bed>();
 const byDay = mixOf({ ...heardAt, hour: 13, stars: 0 });

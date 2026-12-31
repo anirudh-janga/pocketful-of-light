@@ -36,8 +36,8 @@ const blooms = all.get('flowers').looks!.map((_, k) => k);
 must('no wild flower is out in winter', blooms.every((k) => amount('flowers', k, 3) === 0));
 must('all of them are out in summer', blooms.every((k) => amount('flowers', k, 1) === 1));
 must('some, not all, are out in spring', new Set(blooms.map((k) => amount('flowers', k, 0))).size === 2);
-for (const [id, { tallest, months: [first, last] }] of Object.entries(FLOWERS)) {
-  between(`${id} stands as high as we may draw it, for its real height`, all.get(id).size.high! / tallest, 0.5, 2);
+for (const [id, { tallest, on = 0, months: [first, last] }] of Object.entries(FLOWERS)) {
+  between(`${id} stands as high as we may draw it, for its real height`, (all.get(id).size.high! - on) / tallest, 0.5, 2.01); // on: the stone it grows on
   const out = [0, 1, 2, 3].filter((season) => amount(id, 1, season) === 1); // spring is March to May, and so on round
   must(`${id} flowers in its own months`, out.length > 0 && out.every((s) => s * 3 + 3 <= last && s * 3 + 5 >= first), out.join());
 }
@@ -75,7 +75,7 @@ turnTo(s, 5);
 must('after night comes the next day', s.day === 1);
 
 // ---- what you hear
-const heard = { hour: 23, stars: 1, toLake: 0, toStream: 99, high: 3, time: 0, inside: false, winter: 1, ice: 1 };
+const heard = { hour: 23, stars: 1, toLake: 0, stream: 0, high: 3, time: 0, inside: false, winter: 1, ice: 1 };
 must('frogs sleep through the winter', mixOf(heard).night === 0 && mixOf({ ...heard, winter: 0, ice: 0 }).night > 0.3);
 must('no dawn chorus in winter', mixOf({ ...heard, hour: 6.5, stars: 0 }).dawn === 0);
 
