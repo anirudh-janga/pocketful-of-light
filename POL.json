@@ -3184,7 +3184,7 @@
             "position": 6,
             "title": "Improve Land · shore [land-shore]",
             "goal": "Make Land · shore recognizable in a wide shot and rewarding at arm’s length.",
-            "details": "One object, start to finish. Catalogue: #land-shore. Look for wet band, foam and reflection contact.",
+            "details": "One object, start to finish. Catalogue: #land-shore. Look for wet band, foam and reflection contact. Seen on 30 December 2026 while the ducks were let in: by the town the waves show as a broad plain white sheet, 2 to 3 metres wide, which looks odd up close. Start there (`uSurf` in `src/style/shaders/water.ts`).",
             "status": "todo",
             "assignee": "",
             "blocked_reason": "",
