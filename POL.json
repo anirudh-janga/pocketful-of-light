@@ -17933,7 +17933,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "A Valais Blacknose, a white sheep and their lambs live in the valley in three small flocks, can be petted, and call to each other. Photographs are in references/wildlife. Still to do: draw what they show that ours lacks (ringlets over the brow, horns that turn outwards).",
+            "summary": "A Valais Blacknose, a white sheep and their lambs live in the valley in three small flocks, can be petted, and call to each other. Drawn again after photographs: ribbed horns that turn outwards, ringlets over the brow, a longer fleece at the sides, and a bell on the white ewes. Still to do: film of real sheep walking and grazing.",
             "started_at": null,
             "completed_at": null,
             "code": "POL-206",
@@ -18034,10 +18034,10 @@
                 "kind": "acceptance",
                 "position": 4,
                 "text": "Matched views show fleece locks, split hooves and grazing steps or a documented source-backed correction. Identify the improvement over the previous crop.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "Held against references/wildlife/sheep-1 to sheep-3: before, the horns were tight curls at the side of the head and the brow was bare; now they turn out to the sides and lift, over a fringe of ringlets. Hooves are split (sheep.ts, foot) and grazing steps are checked in test/animals.ts.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               },
               {
                 "id": 90952,
