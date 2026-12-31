@@ -14,6 +14,7 @@ const PARTS = [
   'boarding',
   'world',
   'year',
+  'sound',
   'ride',
   'stick',
   'style',
