@@ -1,6 +1,6 @@
 import type * as THREE from 'three';
 // The wide picture of the shadows and the reflection in the lake each cost nearly as much as the view itself, and hardly
-// change from one frame to the next. So a phone draws one of them in each frame. Both lie where they were
+// change from one frame to the next. So a phone draws one of them in each frame, and so does any machine on a ride. Both lie where they were
 // drawn, and not on the screen, so nothing trails behind as you move. After a jump both are drawn at once.
 // A train that rolls past is quicker: its shadow would jerk along behind it, so then the shadows do not wait, and the
 // lake has every third frame.

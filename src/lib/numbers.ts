@@ -97,15 +97,15 @@ export function toLine(line: readonly Point[], x: number, z: number): { gap: num
 }
 
 /** A smooth line through every point, cut into even steps. `closed` joins the ends. */
-export function curve(points: readonly Point[], step: number, closed = false): Point[] {
+export function curve(points: readonly Point[], step: number, closed = false, pieces = 40): Point[] {
   const n = points.length;
   const at = (i: number): Point => (closed ? points[(i + n) % n] : points[clamp(i, 0, n - 1)]);
   const fine: Point[] = [];
   const spans = closed ? n : n - 1;
   for (let i = 0; i < spans; i++) {
     const [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
-    for (let k = 0; k < 40; k++) {
-      const t = k / 40;
+    for (let k = 0; k < pieces; k++) {
+      const t = k / pieces;
       const one = (p: number, q: number, r: number, s: number): number =>
         0.5 * (2 * q + (r - p) * t + (2 * p - 5 * q + 4 * r - s) * t * t + (3 * q - p - 3 * r + s) * t * t * t);
       fine.push([one(a[0], b[0], c[0], d[0]), one(a[1], b[1], c[1], d[1])]);

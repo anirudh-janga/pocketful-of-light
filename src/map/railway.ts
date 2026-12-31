@@ -6,6 +6,8 @@ import type { HaltPlan } from './types.ts';
 // steeper than a real one, and high enough over every stream for a bridge.
 const STEP = 0.5;
 const STEEPEST = 0.025; // see test/standards.ts
+const FINE = 800; // pieces between two points of the course: with few, the line is a row of straight bits, and the train twitches
+const EASED = 4; // steps to each side over which a bend begins and ends, as on a real line
 const CLEAR = 1.9; // rail above water at a bridge
 const LEVEL = [-15, 5] as const; // units behind and before the front of a train at a halt: the line is flat there
 
@@ -48,7 +50,9 @@ function gentle(list: number[], most: number): number[] {
 export function layRailway(
   course: readonly Point[], [station, ...halts]: readonly HaltPlan[], streams: readonly Stream[], ground: (x: number, z: number) => number,
 ): Railway {
-  const line = curve(course, STEP, true);
+  const laid = curve(course, STEP, true, FINE);
+  const [xs, zs] = [0, 1].map((k) => evened(evened(laid.map((p) => p[k]), EASED), EASED));
+  const line = xs.map((x, i): Point => [x, zs[i]]);
   const n = line.length;
   const crossings = findCrossings(line, streams);
   const land = evened(evened(line.map(([x, z]) => ground(x, z) + 0.4), 45), 30);
