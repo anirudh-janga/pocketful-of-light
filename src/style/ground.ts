@@ -17,6 +17,9 @@ export function groundMaterial(field: Field, pictures: FieldPictures): THREE.Mes
       ['vertexShader', '#include <begin_vertex>', '#include <begin_vertex>\nvW=position;'],
       ['fragmentShader', '#include <common>', head],
       ['fragmentShader', '#include <color_fragment>', `#include <color_fragment>\n${NEAR_MARKS}`],
+      // A little over 1 says that this is land, where a shadow gets no pencil line (shaders/finish.ts). No more than
+      // a little, or a dot that is part grass and part land would seem solid, and get a line.
+      ['fragmentShader', '#include <opaque_fragment>', '#include <opaque_fragment>\n gl_FragColor.a=1.05;'],
     ]);
 }
 

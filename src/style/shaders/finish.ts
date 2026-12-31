@@ -113,6 +113,13 @@ export const BASE = `
   }`;
 /** pencil lines where one thing stands before another, and a little glow */
 export const PENCIL = `
+  // Whether two colours are one and the same in sun and in shade: shade takes most from red and least from blue.
+  float shadow(vec3 a,vec3 b){
+  vec3 v=log((a+.02)/(b+.02));
+  v*=v.r>0.?-1.:1.; // from sun to shade every colour falls, so none may rise here
+  float blue=v.b-v.r;
+  return smoothstep(.04,.12,blue)*smoothstep(.7,.55,blue)*smoothstep(-1.,-.8,v.r)*smoothstep(.16,.1,abs(v.g-(v.r+v.b)*.5))*step(v.b,0.);
+  }
   void main(){
   vec4 b=texture2D(tBase,vUv);
   vec3 c=b.rgb;
@@ -125,7 +132,11 @@ export const PENCIL = `
   float across=l.a+r.a-2.*d0, along=u.a+d.a-2.*d0;
   float ahead=max(across,0.)+max(along,0.), behind=max(-across,0.)+max(-along,0.);
   float ln=smoothstep(.0035,.014,ahead);
-  ln=max(ln,smoothstep(.16,.42,length(l.rgb-r.rgb)+length(u.rgb-d.rgb))*.55*smoothstep(.62,.3,d0));
+  // And where one colour of paint meets another. On the land (marked by a little over 1) not where a shadow ends. Only there:
+  // window bars before their panes, and shutters on a wall, differ by just what shade does.
+  float own=texture2D(tSrc,vUv).a, land=smoothstep(1.01,1.04,own);
+  float paint=length(l.rgb-r.rgb)*(1.-land*shadow(l.rgb,r.rgb))+length(u.rgb-d.rgb)*(1.-land*shadow(u.rgb,d.rgb));
+  ln=max(ln,smoothstep(.16,.42,paint)*.55*smoothstep(.62,.3,d0));
   ln*=1.-smoothstep(.0035,.01,behind-ahead);
   // Grass and stems have none. A dot on an edge is part one thing and part another, so this is asked of the two
   // dots further in, away from where it drops off, slantwise too. If it drops off there as well, it is only a blade.
@@ -133,7 +144,7 @@ export const PENCIL = `
   vec2 in_=floor(fall/max(max(abs(fall.x),abs(fall.y)),.002)+.5)*q;
   float gap=max(abs(texture2D(tBase,vUv+in_).a-d0),abs(texture2D(tBase,vUv+in_*2.).a-d0)*.5);
   float solid=min(texture2D(tSrc,vUv+in_).a,texture2D(tSrc,vUv+in_*2.).a);
-  float own=texture2D(tSrc,vUv).a, most=mix(.0035,max(ahead,.008)*.4,smoothstep(.9,1.,own)); // stricter beside grass
+  float most=mix(.0035,max(ahead,.008)*.4,smoothstep(.9,1.,own)); // stricter beside grass
   ln*=smoothstep(.8,1.,solid)*smoothstep(.2,.5,own)*(1.-smoothstep(most*.6,most*1.4,gap));
   ln*=mix(.22,1.,smoothstep(.86,.34,d0))*(.72+.28*ns(vUv/uPx*.11));
   if(d0>.995)ln=0.;

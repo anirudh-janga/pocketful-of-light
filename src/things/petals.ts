@@ -135,16 +135,22 @@ export function bell(s: Shaper, { rings, sides, colors, inside, lobe = 0 }: Bell
     const [dr, dy, turn] = [b[0] - a[0], b[1] - a[1], (j / sides) * TAU];
     return unit([Math.sin(turn) * dy, -dr, Math.cos(turn) * dy]);
   };
+  // The lining meets the outside at the rim only. Where both were in one place, dots of it showed along the edge.
+  const lining = (i: number, j: number): V3 => {
+    const [x, y, z] = spot(i, j);
+    const by = i === last ? 1 : 0.93;
+    return [x * by, y, z * by];
+  };
   for (let i = 0; i < last; i++) {
     for (let j = 0; j < sides; j++) {
       const four = ([[i, j], [i, j + 1], [i + 1, j + 1], [i + 1, j]] as const).filter(([a], k) => rings[a][0] > 1e-6 || k % 2 === 0);
       const at = four.map(([a, b]) => spot(a, b));
       s.face(at, plant(colors[Math.min(i, colors.length - 1)]), at[0], four.map(([a, b]) => out(a, b)));
       if (!inside || i < last - 1) continue; // only the mouth is seen into; a floor closes the rest
-      s.face([...at].reverse(), plant(inside), at[0]);
+      s.face(four.map(([a, b]) => lining(a, b)).reverse(), plant(inside), at[0]);
     }
   }
-  if (inside) s.face(Array.from({ length: sides }, (_, j) => spot(last - 1, j)), plant(inside), [0, 0, 0]);
+  if (inside) s.face(Array.from({ length: sides }, (_, j) => lining(last - 1, j)), plant(inside), [0, 0, 0]);
 }
 
 /** A stem along a smooth bow from one spot to another; gives back any spot along it. */

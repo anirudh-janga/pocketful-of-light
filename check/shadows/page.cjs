@@ -106,10 +106,13 @@ exports.compare = async (urls) => {
   let deep = 0;
   for (let k = 0; k < mine.data.length; k += 4) deep = Math.max(deep, darker(k));
   const cut = Math.max(deep / 2, 0.03);
+  // A low sun lights the floor little, so Blender's shadow too is what is darker than half of its lit floor.
+  let lit = 0;
+  for (let k = 0; k < theirs.data.length; k += 4) if (theirs.data[k + 3] > 250) lit = Math.max(lit, theirs.data[k + 1]);
   for (let k = 0; k < mine.data.length; k += 4) {
     const clear = theirs.data[k + 3] > 250;
     const a = clear && darker(k) > cut;
-    const b = clear && theirs.data[k + 1] < 60;
+    const b = clear && theirs.data[k + 1] < Math.min(60, lit / 2);
     both += a && b;
     either += a || b;
     drawn.data.set(clear ? [a * 255, b * 255, b * 255, 255] : [40, 40, 40, 255], k);
