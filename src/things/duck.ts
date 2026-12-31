@@ -5,7 +5,7 @@ import { stand, times } from '../lib/matrix.ts';
 import type { V3 } from '../lib/matrix.ts';
 import { TAU, smooth } from '../lib/numbers.ts';
 import { hinge } from '../abilities/legs.ts';
-import { afloat, hailed, patted, swim, swimmer } from '../abilities/swim.ts';
+import { afloat, bob, hailed, patted, swim, swimmer } from '../abilities/swim.ts';
 import type { Swimming } from '../abilities/swim.ts';
 import { about } from '../abilities/year.ts';
 import { blink, eyes, flow, fur, lid, lids, make, ring } from './creature.ts';
@@ -125,7 +125,8 @@ function held(s: Swimming, { time, act }: Senses, b: Build, young: boolean): Pos
   const quick = young ? 2.6 : 1;
   const paddle = (s.gone / 0.12) * TAU * quick + t * 1.5;
   const wiggle = Math.sin(t * 11) * s.joy; // a duck that is pleased shakes its tail
-  const body = hinge(0, dip * 0.01, 0, dip * 1.25, wiggle * 0.12, Math.sin(paddle) * 0.03);
+  const [lift, tip] = bob(s, time);
+  const body = hinge(0, lift + dip * 0.01, 0, tip + dip * 1.25, wiggle * 0.12, Math.sin(paddle) * 0.03);
   const nod = Math.sin(paddle * 2) * 0.05 * smooth(0.05, 0.2, s.speed);
   const idle = Math.sin(t * 0.6) * 0.45 * (1 - dip) * (1 - Math.max(s.alert, s.joy));
   const tilt = s.alert * 0.16 * Math.sin(t * 0.5) + s.joy * Math.sin(t * 2.4) * 0.16;
@@ -147,7 +148,7 @@ const shared = {
   acts: [['', 'Out for a swim'], ['watch', 'Notice you'], ['pet', 'Being petted']],
   start: (seed, at, index) => swimmer(seed, at, index),
   step: swim,
-  where: (s, senses) => afloat(s, senses.time),
+  where: afloat,
 } satisfies Partial<Thing<Swimming>>;
 
 export const duck: Thing<Swimming> = {

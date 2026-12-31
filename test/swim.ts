@@ -16,7 +16,7 @@ for (const seed of [1, 3, 8, 12]) {
     const time = 400 + k * DT;
     const you = time > 460 && time < 520 ? [6.2, 0.5] as const : time > 560 && time < 600 ? [1, 6.3] as const : null;
     const before = all;
-    const others = all.map((s) => afloat(s, time));
+    const others = all.map((s) => afloat(s));
     all = all.map((s) => swim(s, { ...senses, time, others, visitor: you }, DT));
     if (k === 0) continue;
     all.forEach((s, i) => {

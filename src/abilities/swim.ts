@@ -120,5 +120,7 @@ export const patted = (s: Swimming): Swimming => ({ ...s, left: 5 });
 export const hailed = (s: Swimming): Swimming => ({ ...s, called: 20 });
 
 /** On the water, rising and falling a little. */
-export const afloat = (s: Swimming, time: number): Mat4 =>
-  stand(s.x, s.y + Math.sin(time * 1.7 + s.place * 1.3 + s.seed) * 0.005, s.z, s.turn, 1, Math.sin(time * 1.3 + s.place) * 0.02);
+export const afloat = (s: Swimming): Mat4 => stand(s.x, s.y, s.z, s.turn);
+/** How far the water lifts it, and how far it tips its nose. The ripples behind it stay flat. */
+export const bob = (s: Swimming, time: number): readonly [lift: number, tip: number] =>
+  [Math.sin(time * 1.7 + s.place * 1.3 + s.seed) * 0.005, Math.sin(time * 1.3 + s.place) * 0.02];

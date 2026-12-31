@@ -29,7 +29,7 @@ function family(): Made {
     const senses = seen(time);
     for (const one of all) {
       one.state = swim(one.state, senses, dt);
-      one.at = afloat(one.state, time);
+      one.at = afloat(one.state);
       one.pose = one.thing.pose!(one.state, senses);
     }
   };
