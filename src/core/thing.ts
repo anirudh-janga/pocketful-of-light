@@ -133,6 +133,8 @@ export interface Thing<State = unknown> {
   room?: readonly [low: V3, high: V3];
   /** how far from its middle you cannot walk, in units */
   solid?: number;
+  /** low walls and fences you cannot walk through, each from one end to the other, from where it stands */
+  walls?: readonly (readonly [ax: number, az: number, bx: number, bz: number])[];
 }
 
 /** A house's own dice from where it stands. */

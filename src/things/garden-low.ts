@@ -10,13 +10,13 @@ export function cabbage(p: Plant): void {
   const red = Math.floor(k / 3) === 1;
   const [heart, inner, outer] = red ? ['#8d6b82', '#785a72', '#676d82'] : ['#c5d99a', '#a3c283', '#7fa67e'];
   const [size, way] = [d.between(0.88, 1.08), d.next() * TAU];
-  s.ball(add(at, [0, 0.05 * size, 0]), [0.052 * size, 0.048 * size, 0.052 * size], plant(heart), 9, 6);
+  s.ball(add(at, [0, 0.05 * size, 0]), [0.052 * size, 0.048 * size, 0.052 * size], plant(heart), 7, 4);
   const wide = { long: 0.125 * size, wide: 0.1 * size, open: 1.05, curl: 1.5, cup: 0.4, out: 0.012, tip: 'heart' } as const;
   const m = facing(at, [d.between(-0.1, 0.1), 1, d.between(-0.1, 0.1)], way);
-  s.level(2, () => s.frame(m, () => {
+  s.level(3, () => s.frame(m, () => {
     ring(s, 6, 0, { long: 0.092 * size, wide: 0.088 * size, open: 0.86, curl: 0.72, cup: 0.7, colors: [inner, inner, heart], out: 0.014 });
-    ring(s, 7, 0.4, { ...wide, colors: [inner, outer, outer] });
   }));
+  s.level(2, () => s.frame(m, () => ring(s, 7, 0.4, { ...wide, colors: [inner, outer, outer] })));
   s.level(3, () => s.growFrom(at, () => s.frame(m, () =>
     ribs(s, 7, 0.4, { ...wide, colors: [] }, red ? '#a88aa0' : '#cfe0b8'))));
 }
@@ -28,18 +28,18 @@ export function salad(p: Plant): void {
   if (row === 0 || row === 4) return marigold(p);
   const [dark, light] = row === 2 ? ['#8a4a4c', '#b06a5c'] : ['#86b54a', '#bcd873'];
   const [size, way] = [d.between(0.85, 1.12), d.next() * TAU];
-  s.ball(add(at, [0, 0.022, 0]), [0.034 * size, 0.03 * size, 0.034 * size], plant(light), 7, 4);
-  s.level(2, () => s.frame(facing(at, [0, 1, 0], way), () => {
-    for (const [many, open, long, from] of [[4, 0.5, 0.058, 0], [6, 1.0, 0.07, 0.5]] as const) {
+  s.ball(add(at, [0, 0.022, 0]), [0.034 * size, 0.03 * size, 0.034 * size], plant(light), 6, 3);
+  s.frame(facing(at, [0, 1, 0], way), () => {
+    for (const [level, many, open, long, from] of [[3, 4, 0.5, 0.058, 0], [2, 6, 1.0, 0.07, 0.5]] as const) {
       const blade = { long: long * size, wide: long * size * 0.95, open, curl: open + 0.45, cup: 0.6, tip: 'heart', out: 0.006 } as const;
-      ring(s, many, from, { ...blade, colors: [light, light, dark] });
+      s.level(level, () => ring(s, many, from, { ...blade, colors: [light, light, dark] }));
     }
-  }));
+  });
 }
 function marigold(p: Plant): void {
   const { s, d, at } = p;
   const way = d.next() * TAU;
-  s.level(2, () => {
+  s.level(3, () => {
     for (let i = 0; i < 5; i++) {
       leaf(s, at, way + i * GOLDEN, d.between(0.5, 1.1), d.between(0.045, 0.065), 0.02, i % 2 ? GREEN : DEEP, { tip: 'small', plain: true });
     }
@@ -71,7 +71,7 @@ export function strawberry(p: Plant): void {
       s.frame(facing(to, round(a, 0.5, 1)), () =>
       ring(s, 3, a, { long: 0.04, wide: 0.034, open: 1.2, curl: 1.45, tip: 'small', plain: true, colors: [i % 2 ? '#5f9742' : '#4f8638'] }));
     };
-    if (i % 2) s.level(2, three);
+    if (i % 3) s.level(i % 3 === 1 ? 2 : 3, three);
     else three();
   }
   s.level(2, () => {
@@ -106,7 +106,7 @@ export function strawberry(p: Plant): void {
 export function straw(s: Shaper): void {
   const ROOM = BED.half - 0.03;
   const d = s.dice('straw');
-  s.level(2, () => {
+  s.level(3, () => {
     for (let k = 0; k < 110; k++) {
       const [x, z, a] = [d.between(-ROOM, ROOM) * 0.95, d.between(-ROOM, ROOM) * 0.95, d.next() * TAU];
       const way = round(a, d.between(0.025, 0.045));

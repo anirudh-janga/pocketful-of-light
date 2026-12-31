@@ -1,4 +1,6 @@
 import { smooth } from '../lib/numbers.ts';
+import { apply } from '../lib/matrix.ts';
+import { offLine } from '../map/land.ts';
 import type { Land } from '../map/land.ts';
 import type { Deck, Site } from '../world/site.ts';
 import type { World } from '../world/world.ts';
@@ -9,7 +11,10 @@ const CLIMB = 0.42; // the highest step up
 const STEEP = 1.15; // about 50 degrees
 const BODY = 0.16;
 
-export interface Solid { x: number; z: number; r: number }
+const BESIDE = 0.11; // you turn your shoulder to go through a gate
+
+/** What you cannot walk through: a wall from a to b, or a round thing, whose ends are one. `r` is how near your middle can come. */
+interface Solid { ax: number; az: number; bx: number; bz: number; r: number }
 const SQUARE = 6;
 
 export class Paths {
@@ -26,18 +31,24 @@ export class Paths {
   learn(world: World): this {
     this.solids = new Map();
     for (const { thing, placement: p } of world.beings) {
-      if (!thing.solid || thing.where) continue; // animals step aside, and trains keep to their rails
-      const size = Math.hypot(p.at[0], p.at[1], p.at[2]);
-      const s = { x: p.at[12], z: p.at[14], r: thing.solid * size };
-      const reach = s.r + BODY;
-      for (let i = Math.floor((s.x - reach) / SQUARE); i <= Math.floor((s.x + reach) / SQUARE); i++) {
-        for (let j = Math.floor((s.z - reach) / SQUARE); j <= Math.floor((s.z + reach) / SQUARE); j++) {
-          const key = `${i},${j}`;
-          this.solids.set(key, [...(this.solids.get(key) ?? []), s]);
-        }
+      if (thing.where) continue; // animals step aside, and trains keep to their rails
+      const [x, z] = [p.at[12], p.at[14]];
+      if (thing.solid) this.block({ ax: x, az: z, bx: x, bz: z, r: thing.solid * Math.hypot(p.at[0], p.at[1], p.at[2]) + BODY });
+      for (const [ax, az, bx, bz] of thing.walls ?? []) {
+        const [a, b] = [apply(p.at, [ax, 0, az]), apply(p.at, [bx, 0, bz])];
+        this.block({ ax: a[0], az: a[2], bx: b[0], bz: b[2], r: BESIDE });
       }
     }
     return this;
+  }
+  private block(s: Solid): void {
+    const square = (v: number): number => Math.floor(v / SQUARE);
+    for (let i = square(Math.min(s.ax, s.bx) - s.r); i <= square(Math.max(s.ax, s.bx) + s.r); i++) {
+      for (let j = square(Math.min(s.az, s.bz) - s.r); j <= square(Math.max(s.az, s.bz) + s.r); j++) {
+        const key = `${i},${j}`;
+        this.solids.set(key, [...(this.solids.get(key) ?? []), s]);
+      }
+    }
   }
 
   /** How high your feet are here, or null where there is only water. */
@@ -57,8 +68,8 @@ export class Paths {
 
   private open(x: number, z: number, fromX: number, fromZ: number): boolean {
     for (const s of this.solids.get(`${Math.floor(x / SQUARE)},${Math.floor(z / SQUARE)}`) ?? []) {
-      const gap = Math.hypot(s.x - x, s.z - z);
-      if (gap < s.r + BODY && gap <= Math.hypot(s.x - fromX, s.z - fromZ)) return false; // you may always walk out
+      const gap = offLine(x, z, s.ax, s.az, s.bx, s.bz);
+      if (gap < s.r && gap <= offLine(fromX, fromZ, s.ax, s.az, s.bx, s.bz)) return false; // you may always walk out
     }
     return true;
   }

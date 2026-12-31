@@ -1,6 +1,6 @@
 {
  "about": "Every entry of the catalogue, one row each. npm run inventory writes it again from the catalogue; stories, defects and changes are written by hand. study, drawing, check and the story of a defect are in agenda.",
- "revision": "69e118c",
+ "revision": "c69be0a",
  "since": "e29820d",
  "changes": [
   {"id":"odd-sundial","how":"added","pull":"#81","why":"A new oddity"},
@@ -159,10 +159,10 @@
   {"id":"home-lavender-station","name":"Wisteria halt","group":"Homes and buildings","kind":"sketch","stands":"sketch","looks":["1","2","3","4"],"acts":[],"links":["old-home-lavender-station"],"study":"POL-667","drawing":"POL-680"},
   {"id":"home-lavender-shop","name":"Blue shop","group":"Homes and buildings","kind":"sketch","stands":"sketch","looks":["1","2","3","4"],"acts":[],"links":["old-home-lavender-shop"],"study":"POL-668","drawing":"POL-681"},
   {"id":"footbridge","name":"Wooden footbridge","group":"Round the houses","kind":"thing","stands":"world","looks":["Long","Short"],"acts":[],"links":["old-footbridge"],"study":"POL-146","drawing":"POL-161"},
-  {"id":"garden","name":"Kitchen garden","group":"Round the houses","kind":"thing","stands":"drawing","looks":["Grey larch","White, with an arch of roses","Brown, with an arch of roses"],"acts":[],"links":[],"study":"POL-160","drawing":"POL-175"},
-  {"id":"garden-bed","name":"Garden bed","group":"Round the houses","kind":"thing","stands":"drawing","looks":["Cabbages","Lettuce and marigolds","Runner beans","Sunflowers","Strawberries","Pumpkins"],"acts":["","walk"],"links":[],"study":"POL-160","drawing":"POL-175"},
   {"id":"lamp","name":"Lane lantern","group":"Round the houses","kind":"thing","stands":"world","looks":[],"acts":["","lit","out","pull"],"links":[],"study":"POL-147","drawing":"POL-162"},
   {"id":"bench","name":"Bench","group":"Round the houses","kind":"thing","stands":"world","looks":["Red boards","Half a log"],"acts":[],"links":[],"study":"POL-155","drawing":"POL-170"},
+  {"id":"garden","name":"Kitchen garden","group":"Round the houses","kind":"thing","stands":"world","looks":["Grey larch","White, with an arch of roses","Brown, with an arch of roses"],"acts":[],"links":[],"study":"POL-160","drawing":"POL-175"},
+  {"id":"garden-bed","name":"Garden bed","group":"Round the houses","kind":"thing","stands":"world","looks":["Cabbages","Lettuce and marigolds","Runner beans","Sunflowers","Strawberries","Pumpkins"],"acts":["","walk"],"links":[],"study":"POL-160","drawing":"POL-175"},
   {"id":"garden-planted","name":"Kitchen garden, planted","group":"Round the houses","kind":"planted","stands":null,"looks":["Grey larch","White, with an arch of roses","Brown, with an arch of roses"],"acts":[],"links":[],"inPlace":"src/catalogue/gardens.ts","study":"POL-160","drawing":"POL-175"},
   {"id":"fence","name":"Garden fence","group":"Round the houses","kind":"sketch","stands":"sketch","looks":[],"acts":[],"links":["old-fence"],"study":"POL-148","drawing":"POL-163"},
   {"id":"washing","name":"Washing line","group":"Round the houses","kind":"sketch","stands":"sketch","looks":[],"acts":[],"links":["old-washing"],"study":"POL-149","drawing":"POL-164","defects":[{"story":"POL-176","what":"Stiff washing"}]},

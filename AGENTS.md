@@ -167,6 +167,7 @@ Every object, from a lantern to a train, is described in the same way: a `Thing`
   what E, the button and a tap mean; a fixed spot that is not a thing can be added there too.
 - `voice` names its recording in `public/sound/`, single calls with silence between, and whom it answers. `src/sound/calls.ts` lets one
   near you call now and then, from where it stands, and when you pet it. With `rung` it is a bell: heard only when used, stroke by stroke.
+- `solid` says how near its middle you can come, and `walls` where its fences run, for whoever walks (`src/player/walk.ts`).
 - `about` says how much of it there is at a time of year, 0 to 1. Without it, a thing is always there.
 - `joins` says where it belongs in the world. It reads the land only through the `site` it is given.
 - `recipe`, `step`, `where` and `pose` are **pure**: same in, same out. All that a thing can notice comes in as `senses`.
