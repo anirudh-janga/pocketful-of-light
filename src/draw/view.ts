@@ -23,6 +23,8 @@ export class View {
   readonly mirror: Mirror;
   /** whether the wide shadows and the reflection are drawn by turns */
   readonly turns = new Turns();
+  /** parts left out, to find out what each costs (trial.ts) */
+  readonly without = new Set<'grass' | 'things' | 'shadows' | 'water'>();
   private readonly world: World;
   private readonly store: Store;
   private ground: THREE.Group;
@@ -65,6 +67,7 @@ export class View {
   /** Spares a machine with less to give: far shadows and reflections are drawn with less detail, and by turns. */
   spare(on: boolean): void {
     this.turns.on = this.crowd.rough = this.mirror.rough = this.mirror.spare = on;
+    this.painter.whole = !on;
     light.uShadeFine.value = on ? 2 : 4;
   }
 
@@ -91,9 +94,13 @@ export class View {
     this.sky.follow(cam.position);
     this.crowd.draw(drawn(beings, year), cam, size.h, dt);
     this.meadow.update(cam);
+    const { without } = this;
+    if (without.has('grass')) this.meadow.hide();
+    this.crowd.group.visible = !without.has('things');
+    if (this.turns.on && this.crowd.group.visible) this.crowd.send(this.renderer, cam);
     const due = this.turns.next(cam, light.uSun.value);
-    this.sky.rest(!due.shade);
-    this.mirror.update(this.scene, cam, !due.water);
+    this.sky.due(due.shade && !without.has('shadows'), !without.has('shadows'));
+    if (!without.has('water')) this.mirror.update(this.scene, cam, !due.water);
     this.painter.render(this.scene, cam, { ...size, lamp: this.sky.now.lamp });
   }
 

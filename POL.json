@@ -1588,7 +1588,7 @@
                 "position": 2,
                 "text": "They are let into the world where they would really grow, or in gardens.",
                 "status": "passed",
-                "evidence": "Foxgloves by the wood and on banks, lupins by streams and the railway, cornflowers by lanes and homes, cowslips in open meadow in spring, clover in the grass, gentian and edelweiss on stones high up, crocuses on humps in the pastures, forget-me-nots by the streams. npm test holds each kind to more than 100 bunches, growing together, clear of water, lanes, rails and homes.",
+                "evidence": "Foxgloves by the wood and on banks, lupins by streams and the railway, cornflowers by lanes and homes, cowslips in open meadow in spring, clover in the grass, gentian and edelweiss on stones high up, crocuses in the short grass of the cows' pastures, forget-me-nots by the streams. npm test holds each kind to more than 100 bunches, growing together, clear of water, lanes, rails and homes.",
                 "checked_by": "claude",
                 "checked_at": 1798691890995
               },
@@ -3196,7 +3196,7 @@
             "status": "done",
             "assignee": "Fix choppy gameplay on iPhone",
             "blocked_reason": "",
-            "summary": "Grass in squares of 2 units, none where turf stands. Things out of view are left out of the view itself. On phones the wide shadows and the reflection are drawn by turns and with less detail. Only what changed is sent to the graphics chip. The pace goes by how long frames take together, and phones do not climb.",
+            "summary": "Grass in squares of 2 units, none where turf stands. Things out of view are left out of the view itself. On phones the wide shadows and the reflection are drawn by turns and with less detail. Only what changed is sent to the graphics chip. The pace goes by how long frames take together, and phones do not climb. A real iPhone then ran at 22 frames a second at the lightest step (2026-12-31, Safari, 712 × 1264, all frames late). So on phones edges are now smoothed after drawing, mountains out of view are left out, lists are sent before a picture is begun, and there is a sixth, lighter step.",
             "started_at": 1798729324226,
             "completed_at": 1798732924226,
             "code": "POL-980",
@@ -3232,7 +3232,7 @@
                 "position": 3,
                 "text": "It holds 60 frames a second on Anirudh's iPhone.",
                 "status": "pending",
-                "evidence": "Needs the phone: open the game with ?pace in the address.",
+                "evidence": "2026-12-31: 22 a second at step 5 of 5 before the second round. The shadows were left as they were, as Anirudh found them jagged and jerky and they have a thread of their own. Not measured since; open the game with ?trial and with ?pace.",
                 "checked_by": "",
                 "checked_at": null
               }
@@ -26438,7 +26438,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "Drawn in the catalogue from the Sunday Garden study, and growing in the valley. In drifts on low humps of turf, in open meadow near lanes and homes, in spring. In plain grass it could not be seen.",
+            "summary": "Drawn in the catalogue from the Sunday Garden study, and growing in the valley. In drifts in the cows' pastures, where the grass is short, in spring.",
             "started_at": 1798690017797,
             "completed_at": null,
             "code": "POL-950",
@@ -26551,7 +26551,7 @@
                 "position": 5,
                 "text": "It is let into the world and watched there: on a slope, in wind, by day and night, in every season it is out, and as the player walks up to it. Nothing floats, slides, sinks, passes through or changes suddenly.",
                 "status": "pending",
-                "evidence": "In drifts on low humps of turf, in open meadow near lanes and homes, in spring. In plain grass it could not be seen. Looked at in its place in still pictures. Still to do: walk up to it in the game, in wind.",
+                "evidence": "In drifts in the cows' pastures, where the grass is short, in spring. Until 31 December they stood on low mounds of plain green, which Anirudh rightly asked about; npm test now fails if a flower stands on one. Looked at in its place in still pictures, by day, at dusk and in autumn. Still to do: walk up to it in the game, in wind.",
                 "checked_by": "",
                 "checked_at": null
               },

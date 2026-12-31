@@ -7,7 +7,7 @@ import { STILL, apply } from '../src/lib/matrix.ts';
 import { KIND } from '../src/style/paint.ts';
 import { things } from '../src/things/index.ts';
 import { between, must } from './say.ts';
-import { STANDARDS } from './standards.ts';
+import { FLOWERS, STANDARDS } from './standards.ts';
 // Every shape, without a browser: the same each time, true to size, not too heavy, and
 // finer detail only ever adds to it.
 const HEAVY = [6000, 40000, 260000, 700000] as const; // corners at each level, for all its parts
@@ -40,6 +40,13 @@ function blocky({ solid }: Shape): boolean {
     if (solid.kind[k] === KIND.leafy && [0, 1, 2].some((axis) => flat(k, axis))) return true;
   }
   return false;
+}
+
+/** How far a flower reaches under the spot it grows from, leaving out bare stone. A mound of plain green once stood under some. */
+function mound({ solid }: Shape): number {
+  let low = 0;
+  for (let k = 0; k < (solid?.upTo[3] ?? 0); k++) if (solid!.kind[k] !== KIND.rock) low = Math.min(low, solid!.position[k * 3 + 1]);
+  return -low;
 }
 
 function measure(thing: Thing, look: number, carving?: Carving): readonly [number, number, number] {
@@ -87,6 +94,7 @@ for (const thing of things().all()) {
       const corners = Object.values(all[3]).reduce((n, s) => n + (s.solid?.upTo[l - 1] ?? 0) + (s.leaves?.upTo[l - 1] ?? 0), 0);
       must(`${who} is light enough at level ${l}`, corners <= HEAVY[l - 1], `${corners} corners`);
     }
+    if (FLOWERS[thing.id]) must(`${who} grows from the ground or a stone, not from a mound`, Object.values(all[3]).every((s) => mound(s) < 0.07));
     const [across, tall, deep] = measure(thing, look, carving);
     const { long, wide, high } = thing.size;
     // animals are told to the shoulder, and hold their heads above it
