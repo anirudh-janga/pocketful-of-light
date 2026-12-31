@@ -30,15 +30,15 @@ class Batch {
   count = 0;
   /** the first so many are near enough for the fine picture of the shadows */
   near = 0;
-  constructor(geometry: THREE.BufferGeometry, material: THREE.Material, shadow: THREE.Material, seen: boolean, scene: THREE.Object3D) {
+  constructor(geometry: THREE.BufferGeometry, material: THREE.Material, shadow: THREE.Material, tall: boolean, scene: THREE.Object3D) {
     this.mesh = new THREE.InstancedMesh(geometry, material, this.room);
     this.mesh.frustumCulled = false;
-    this.mesh.castShadow = seen;
+    this.mesh.castShadow = true;
     this.mesh.receiveShadow = true;
     this.mesh.customDepthMaterial = shadow;
-    this.mesh.onBeforeShadow = (_r, _o, _c, from) => { if (closeBy(from)) this.mesh.count = this.near; };
+    this.mesh.onBeforeShadow = (_r, _o, _c, from) => { this.mesh.count = closeBy(from) ? this.near : tall ? this.count : 0; };
     this.mesh.onAfterShadow = () => { this.mesh.count = this.count; };
-    if (seen) this.mesh.layers.enable(1); // it is reflected in water
+    if (tall) this.mesh.layers.enable(1); // it is reflected in water
     this.now = new THREE.InstancedBufferAttribute(new Float32Array(this.room * 2), 2);
     geometry.setAttribute('aNow', this.now);
     scene.add(this.mesh);
@@ -93,7 +93,7 @@ class Family {
   /** how far its finer levels have come in, so that one made late still grows gently */
   grown = 1;
   parts = new Map<string, (Batch | null)[][]>();
-  /** it throws a shadow and shows in the water. Flowers are too small and too many */
+  /** it throws a shadow from afar and shows in the water. Flowers are too small and too many: theirs are only drawn near you */
   readonly tall: boolean;
   constructor(tall: boolean) {
     this.tall = tall;
@@ -234,7 +234,8 @@ export class Crowd {
     this.ball.center.set(at[12], at[13] + size * 0.4, at[14]);
     this.ball.radius = size * 0.85;
     const inView = this.view.intersectsSphere(this.ball);
-    if ((blooms || gap > SHADOW) && !inView) return;
+    const near = shadesNear(at[12], at[13], at[14], size);
+    if ((blooms ? !near : gap > SHADOW) && !inView) return;
     if (inView && dots > NOTICED) this.seen.add(thing.id);
     if (thing.room && !this.rooms.has(thing.id)) this.rooms.set(thing.id, solidMaterial(thing.room));
     if (there < 1) at = times(at, stand(0, 0, 0, 0, Math.max(0.02, there)));
@@ -245,7 +246,6 @@ export class Crowd {
     const detail = Math.min(want, f.grown);
     const l = Math.min(levelFor(detail), f.level) as Level;
     const snow = thing.where ? 0 : 1; // what moves about shakes it off
-    const near = shadesNear(at[12], at[13], at[14], size);
     for (const [name, kinds] of f.parts) {
       const spots = d.pose?.[name];
       for (const batches of kinds) {

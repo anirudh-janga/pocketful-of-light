@@ -94,7 +94,7 @@ export const ODDITIES: readonly Oddity[] = [
   },
   {
     id: 'thin', name: 'Small things have no shadow', mended: true,
-    seen: 'A lamp stands without the shadow of its post, a cow without that of its ears, and a hare with none at all.',
+    seen: 'A lamp stands without the shadow of its post, a cow without that of its ears, and a hare or a flower with none at all.',
     why: 'The picture of the shadows had 10 cm to a dot, and its soft edge rubbed out whatever is only a dot or two wide.',
     cure: 'A second, finer picture holds the ground near you, 2 cm to a dot. It goes over into the wide one little by little.',
     where: ['src/style/sky.ts', 'src/style/light.ts', 'src/draw/crowd.ts'], check: 'check/catalogue.cjs',

@@ -36,6 +36,10 @@ exports.ours = async ({ id, hour, reach }) => {
       return;
     }
     for (const m of [o.material].flat()) materials.add(m);
+    if (g.attributes.kind) { // as if made of nothing in particular, so that no wind leans it over, which Blender is not told
+      g.attributes.kind.array.fill(0);
+      g.attributes.kind.needsUpdate = true;
+    }
     const end = Math.min(g.index ? g.index.count : position.count, g.drawRange.start + g.drawRange.count);
     for (let n = 0; n < (o.isInstancedMesh ? o.count : 1); n++) {
       const m = o.matrixWorld.clone();

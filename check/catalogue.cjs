@@ -120,7 +120,7 @@ play(4320 + part, 'catalogue.html?still', 'globalThis.catalogue', async (p, must
     }, [from, to]));
   }
   if (part === 1) { // most of the shadow Blender finds; without the fine picture (src/style/sky.ts) a hare had 114 and a lamp 54
-    for (const [id, least] of [['hare', 300], ['lamp', 95]]) {
+    for (const [id, least] of [['hare', 300], ['lamp', 95], ['flower-foxglove', 15]]) {
       const { picture, bare } = await p.evaluate(ours, { id, hour: 15, reach: REACH });
       const found = await p.evaluate(shaded, [picture, bare]);
       must(`the ${id} throws its whole shadow`, found > least, `${Math.round(found)}, not ${least}`);
