@@ -23,6 +23,8 @@ export interface Senses {
   ground(x: number, z: number): number;
   /** may it stand here? */
   dry(x: number, z: number): boolean;
+  /** true if nothing stands there that would be in the way of somebody small */
+  free(x: number, z: number): boolean;
   /** how far it is to the lake's shore; below 0 is water */
   lake(x: number, z: number): number;
   /** where everybody else who moves about is, and itself among them, so that nobody walks through another */

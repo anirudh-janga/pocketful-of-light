@@ -99,7 +99,7 @@ export function coverOf(land: Land): Cover {
       c.grass.set([screen(g[0]), screen(g[1]), screen(g[2]), 255 * (1 - land.litter[k])], k * 4);
       const low = smooth(44, 32, y + noise(x / 6, z / 6) * 8) * (1 - snow);
       const bare = land.map.ice(x, z) > 0 ? 0 : 1 - land.shade[k] * 0.25;
-      const long = smooth(0.4, 0.5, up) * smooth(0.25, 0.9, land.toWater[k]) * low * bare;
+      const long = smooth(0.4, 0.5, up) * smooth(0.25, 0.9, land.toWater[k]) * low * bare * land.cropped(x, z);
       c.map.set([...[land.toLane[k], land.toRail[k], land.toHome[k]].map((d) => (Math.max(0, d) / FAR) * 255), long * 255], k * 4);
     }
   }

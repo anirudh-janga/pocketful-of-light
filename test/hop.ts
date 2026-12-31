@@ -6,7 +6,7 @@ import { between, must } from './say.ts';
 const DT = 1 / 60;
 const ground = (x: number, z: number): number => x * 0.2 + Math.sin(z) * 0.1;
 const senses = {
-  hour: 9, act: '', others: [], ground, dry: () => true, lake: () => 99, visitor: null as readonly [number, number] | null,
+  hour: 9, act: '', others: [], ground, dry: () => true, free: () => true, lake: () => 99, visitor: null as readonly [number, number] | null,
   rail: () => ({ x: 0, y: 0, z: 0, turn: 0, climb: 0, gone: 0, speed: 0 }),
 };
 let [slid, off, far, fastest, hops, bold] = [0, 0, 0, 0, 0, 0];
@@ -33,12 +33,18 @@ for (const seed of [1, 5, 9]) {
   // you come near: it holds still where it is, and never bolts
   for (let k = 0; k < 2 / DT; k++) s = hop(s, { ...senses, time: 0, visitor: [s.to.x + 1.5, s.to.z] }, DT);
   const was = s.to;
-  for (let k = 0; k < 20 / DT; k++) s = hop(s, { ...senses, time: 0, visitor: [was.x + 1.5, was.z] }, DT);
+  for (let k = 0; k < 3.5 / DT; k++) s = hop(s, { ...senses, time: 0, visitor: [was.x + 1.5, was.z] }, DT);
   bold = Math.max(bold, Math.hypot(s.to.x - was.x, s.to.z - was.z));
+  const seen = new Set<string>();
+  for (let k = 0; k < 60 / DT; k++) {
+    s = hop(s, { ...senses, time: 0, visitor: [was.x + 1.5, was.z] }, DT);
+    seen.add(s.mood);
+  }
+  must('stay there, and it gets used to you and goes on with its day', seen.size >= 4, [...seen].join());
   // petted, it leaps for joy and comes along
   s = petted(s);
   let leapt = false;
-  const away = [was.x + 5, was.z] as const;
+  const away = [s.to.x + 4, s.to.z] as const;
   for (let k = 0; k < 24 / DT; k++) {
     s = hop(s, { ...senses, time: 0, visitor: away }, DT);
     leapt ||= s.glad && s.t < 1;

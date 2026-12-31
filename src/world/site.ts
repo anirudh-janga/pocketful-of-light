@@ -52,6 +52,11 @@ export class Site {
     if (low) this.land.floors.push({ ax: d.a[0], az: d.a[2], bx: d.b[0], bz: d.b[2], half: d.half });
   }
 
+  /** Grass that is kept short, by whoever lives there and eats it. */
+  graze(x: number, z: number, r: number): void {
+    this.land.lawns.push({ x, z, r });
+  }
+
   /** Keeps others from being put here. */
   take(x: number, z: number, r: number): void {
     const key = `${Math.floor(x / SQUARE)},${Math.floor(z / SQUARE)}`;

@@ -1,6 +1,6 @@
 {
  "about": "Every entry of the catalogue, one row each. npm run inventory writes it again from the catalogue; stories, defects and changes are written by hand. study, drawing, check and the story of a defect are in agenda.",
- "revision": "8401a4b",
+ "revision": "5025f12",
  "since": "e29820d",
  "changes": [
   {"id":"odd-sundial","how":"added","pull":"#81","why":"A new oddity"},
@@ -24,7 +24,8 @@
   {"id":"duck-family","how":"added","pull":"#129","why":"A pond to watch them swim together"},
   {"id":"flower-crocus","how":"added","pull":"#128","why":"A flower from Sunday Garden"},
   {"id":"flower-forget-me-not","how":"added","pull":"#128","why":"A flower from Sunday Garden"},
-  {"id":"animal-rabbit","how":"renamed","to":"rabbit","pull":"#138","why":"The sketch was drawn again"}
+  {"id":"animal-rabbit","how":"renamed","to":"rabbit","pull":"#138","why":"The sketch was drawn again"},
+  {"id":"burrow","how":"added","pull":"#139","why":"Where the rabbits live"}
  ],
  "rows": [
   {"id":"train-express","name":"Lakeside Express","group":"Trains","kind":"sketch","stands":"sketch","looks":[],"acts":["","slow","stand"],"links":["old-train-express"],"study":"POL-457","drawing":"POL-463"},
@@ -164,7 +165,8 @@
   {"id":"fox","name":"Fox","group":"Animals","kind":"thing","stands":"drawing","looks":[],"acts":["","walk","sit","look","watch"],"links":["old-animal-fox","animal-fox"],"study":"POL-181","drawing":"POL-203","defects":[{"story":"POL-225","what":"A wedge-shaped sitting fox"}]},
   {"id":"duck","name":"Mallard","group":"Animals","kind":"thing","stands":"world","looks":["Drake","Duck"],"acts":["","watch","pet","dabble"],"links":["old-animal-duck","animal-duck"],"study":"POL-183","drawing":"POL-205"},
   {"id":"duckling","name":"Duckling","group":"Animals","kind":"thing","stands":"world","looks":[],"acts":["","watch","pet"],"links":[],"study":"POL-921","drawing":"POL-921"},
-  {"id":"rabbit","name":"Rabbit","group":"Animals","kind":"thing","stands":"drawing","looks":["Fawn","Grey","Cream"],"acts":["","hop","nibble","up","wash","loaf","watch","pet","glad"],"links":["old-animal-rabbit","animal-rabbit"],"study":"POL-187","drawing":"POL-209"},
+  {"id":"rabbit","name":"Rabbit","group":"Animals","kind":"thing","stands":"world","looks":["Fawn","Grey","Cream"],"acts":["","hop","nibble","up","wash","loaf","watch","pet","glad"],"links":["old-animal-rabbit","animal-rabbit"],"study":"POL-187","drawing":"POL-209"},
+  {"id":"burrow","name":"Rabbit hole","group":"Animals","kind":"thing","stands":"world","looks":[],"acts":[],"links":[],"study":"POL-922","drawing":"POL-922"},
   {"id":"hare","name":"Mountain hare","group":"Animals","kind":"thing","stands":"world","looks":[],"acts":["","walk","graze","sit","look","watch"],"links":[],"study":"POL-804","drawing":"POL-806"},
   {"id":"duck-family","name":"A duck family","group":"Animals","kind":"family","stands":null,"looks":[],"acts":["","come","round","pet"],"links":[],"inPlace":"src/catalogue/pond.ts","study":"POL-921","drawing":"POL-921"},
   {"id":"animal-sheep","name":"Sheep","group":"Animals","kind":"sketch","stands":"sketch","looks":["On its own","The smallest","Together","Another group"],"acts":["","graze","look","watch","skip"],"links":["old-animal-sheep"],"study":"POL-184","drawing":"POL-206","defects":[{"story":"POL-230","what":"It never steps while grazing"}]},
