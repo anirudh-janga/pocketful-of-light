@@ -2,6 +2,7 @@ import type * as THREE from 'three';
 // The wide picture of the shadows and the reflection in the lake each cost nearly as much as the view itself, and hardly
 // change from one frame to the next. So a phone draws one of them in each frame. Both lie where they were
 // drawn, and not on the screen, so nothing trails behind as you move. After a jump both are drawn at once.
+// A train that rolls past is quicker: its shadow would jerk along behind it, so then the shadows do not wait.
 const FAR = 0.3; // units moved
 const TURNED = 0.03; // so far across the picture, of 1. The reflection has a little to spare at its edges (mirror.ts)
 const SUN = 0.9999;
@@ -22,13 +23,13 @@ export class Turns {
   private shade: Seen | null = null;
   private water: Seen | null = null;
 
-  /** What is to be drawn in this frame. */
-  next(cam: THREE.PerspectiveCamera, sun: THREE.Vector3): { shade: boolean; water: boolean } {
+  /** What is to be drawn in this frame. `rolling`: a train goes by, near you. */
+  next(cam: THREE.PerspectiveCamera, sun: THREE.Vector3, rolling = false): { shade: boolean; water: boolean } {
     const m = cam.matrixWorld.elements;
     const lens = Math.max(cam.projectionMatrix.elements[0], cam.projectionMatrix.elements[5]);
     const now: Seen = { at: [m[12], m[13], m[14]], way: [m[8], m[9], m[10]], lens, sun: sun.toArray() };
     this.odd = !this.odd;
-    const shade = !this.on || this.odd || !this.shade || shadeOld(this.shade, now);
+    const shade = !this.on || this.odd || rolling || !this.shade || shadeOld(this.shade, now);
     const water = !this.on || !this.odd || !this.water || waterOld(this.water, now);
     if (shade) this.shade = now;
     if (water) this.water = now;

@@ -19,6 +19,7 @@ export interface Paint {
   color: string;
   kind?: Kind;
   /** For pied fur: how far inside a patch a spot is, from -1 well outside to 1 well inside. */
+  /** For boards: 1 for a small shingle, which snow buries. */
   mark?: (at: V3) => number;
 }
 /** What a surface is made of and how marked it is, as one number: the kind, and up to 0.45 either way. */

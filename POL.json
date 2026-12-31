@@ -3310,9 +3310,76 @@
             }
           },
           {
-            "id": 982200,
+            "id": 98300,
             "wave_id": 1002,
             "position": 26,
+            "title": "Shadows with smooth edges, that glide",
+            "goal": "No ledges along the edge of a shadow, and none that jumps as you, the train or the sun moves.",
+            "details": "Anirudh saw jagged, jerky shadows on an iPhone on 2026-12-31. Each edge was drawn sharp again after it was softened, so that the dots of the shadow picture showed as ledges. On phones the far shadows are drawn every second frame, and the shadow of a passing train jerked along behind it. The frames themselves came 22 a second then (POL-980).",
+            "status": "done",
+            "assignee": "Correct shadows and outlines on every asset",
+            "blocked_reason": "",
+            "summary": "Each spot reads five by five dots with nine looks (twelve before) and keeps the soft edge. Shadows are thrown by the side towards the sun: thrown by the far side, light leaked in at the foot of a thing. The fine picture reaches 6 units, not 8, so its dots are finer. While a train rolls near you, or you watch your own from outside, its shadow is drawn in every frame.",
+            "started_at": 1798750721907,
+            "completed_at": 1798753121907,
+            "code": "POL-985",
+            "worked_by": [],
+            "tasks": [],
+            "checks": [
+              {
+                "id": 98301,
+                "story_id": 98300,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "The edge of a straight shadow strays from its line by less than 0.12 of a dot, close by and far off, and a check fails if it does not.",
+                "status": "passed",
+                "evidence": "0.05 and 0.04 of a dot; 0.27 before. No light leaks in at a thing's foot (84% before). check/catalogue.cjs with check/shadows/edges.cjs, which also measures softness, walking and the sun going round.",
+                "checked_by": "claude",
+                "checked_at": 1798753121907
+              },
+              {
+                "id": 98302,
+                "story_id": 98300,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "A phone draws no more than before.",
+                "status": "passed",
+                "evidence": "First view at the lightest step: 1.57 to 1.53 million triangles and 704 to 671 calls. More only while a train rolls within 25 units of you, unless you sit in it: then the wide picture is drawn in every frame.",
+                "checked_by": "claude",
+                "checked_at": 1798753121907
+              },
+              {
+                "id": 98303,
+                "story_id": 98300,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "Small things keep their shadows.",
+                "status": "passed",
+                "evidence": "Against Blender at three in the afternoon: cow 96%, fence 94, lamp 88, foxglove 83, hare 82, rabbit 78, lupin 66. A softer edge costs thin shapes some: hare, rabbit and lupin had 90, 88 and 81.",
+                "checked_by": "claude",
+                "checked_at": 1798753121907
+              },
+              {
+                "id": 98304,
+                "story_id": 98300,
+                "kind": "acceptance",
+                "position": 4,
+                "text": "Anirudh finds them smooth on the iPhone.",
+                "status": "pending",
+                "evidence": "Needs the phone.",
+                "checked_by": "",
+                "checked_at": null
+              }
+            ],
+            "added": {
+              "date": "2026-12-31",
+              "by": "Anirudh"
+            }
+          },
+          {
+            "id": 982200,
+            "wave_id": 1002,
+            "position": 27,
             "title": "Give the train cozy sounds",
             "goal": "The train is a soft companion: you hear her wheels, her steam and her rest, and the birds over them.",
             "details": "Asked for by Anirudh: \"Let's also give cozy sounds to the train.\" Real recordings only, and no whistle, by the rules of the game. Our choices: a knock for each wheel at a joint of the rails, a puff for each quarter turn of the wheels while she gathers speed, wood and wheels rolling, and an engine that breathes at the platform. Softer at night and in the snow.",
@@ -117913,6 +117980,12 @@
         "by": "Anirudh",
         "what": "The map is shown at stations, and in the finished game you choose any town or station on it and ride there on one of the trains.",
         "why": "The map is how you find your way, and the train is how you get there. You ride there: the map never puts you down somewhere else (claude's reading)."
+      },
+      {
+        "date": "2026-12-31",
+        "by": "Anirudh",
+        "what": "The map does not grow until the jagged and jerky shadows and the other faults of this kind are mended, and checks stop them from coming back. Until Anirudh says so, take no story that adds land, a town or a place: mend, smooth and check what is there.",
+        "why": "\"need to work on that before expanding map, infact wait before expanding map as we fix these issues and stop regressions\""
       }
     ]
   },

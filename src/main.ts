@@ -107,16 +107,16 @@ async function begin(): Promise<void> {
     if (canvas.width !== size.w || canvas.height !== size.h) view.renderer.setSize(size.w, size.h, false);
     live(dt);
     const cam = you.aim(size.w / size.h);
+    view.inside = state.you.aboard && you.way === 'eyes';
     if (map?.open) map.draw(performance.now()); // it covers the valley, which rests its picture meanwhile
     else if (trial?.draws ?? true) view.draw(cam, dt, size);
     tag.show(you.offer(), (spot) => you.onPicture(spot));
     const { x, y: high, z } = cam.position;
     const way = cam.matrixWorld.elements;
-    const inside = state.you.aboard && you.way === 'eyes';
     speaker.update({ x, z, high, ahead: [-way[8], -way[10]] }, {
       hour: state.hour, stars: view.sky.now.star, time: state.time,
       year: yearOf(state.season, warmth(state.season, state.day + state.hour / 24), view.year.ice),
-      inside, still: you.still, train: riding(world, inside),
+      inside: view.inside, still: you.still, train: riding(world, view.inside),
     }, dt);
   };
   Object.assign(globalThis, { demo: { world, view, you, store, live, frame, pace, orders, speaker, riding } });

@@ -10,12 +10,13 @@ import { FINE, GUST, PARTED } from './shaders/wind.ts';
 // root by how near you are, so nothing is ever swapped.
 //
 // aNow, for each one drawn: how much detail, whether snow settles on it, which leaves fall.
-const GROW = `attribute vec4 grow; attribute vec2 aNow; uniform float uFall;
+const GROW = `attribute vec4 grow; attribute vec2 aNow; uniform float uFall,uSnow;
   float grown(float level){ return level<1.5?1.:smoothstep(level-1.,level,aNow.x); }`;
 const is = (kind: keyof typeof KIND): string => `abs(kind-${KIND[kind]}.)<.5`;
 const STEM = `(${is('stem')}||${is('flower')})`;
 
-const SOLID_PLACE = `vec3 transformed=mix(grow.xyz,position,grown(grow.w)*(${is('leafy')}?1.-smoothstep(.05,.5,uFall):1.));
+const SOLID_PLACE = `vec3 transformed=mix(grow.xyz,position,grown(grow.w)*(${is('leafy')}?1.-smoothstep(.05,.5,uFall):1.)
+    *(${is('boards')}&&kind>${KIND.boards}.2?1.-smoothstep(.6,.95,uSnow*aNow.y):1.)); // shingles are buried once the roof is white
   vLocal=position; vKind=kind; vSnowy=aNow.y;
   vec4 wp=vec4(transformed,1.), wn=vec4(normal,0.);
   #ifdef USE_INSTANCING
@@ -102,7 +103,8 @@ export function solidMaterial(room?: readonly [V3, V3]): THREE.MeshLambertMateri
     ...shared, uSun: light.uSun, uSunC: light.uSunC, uSky: light.uSky, uMoon: light.uMoon, uLamp: light.uLamp, uHor: light.uHor,
     uZen: light.uZen, uRoomLow: { value: new THREE.Vector3(...low) }, uRoomHigh: { value: new THREE.Vector3(...high) },
   };
-  return adapt(new THREE.MeshLambertMaterial({ vertexColors: true }), 'solid', uniforms, [
+  // Shadows are thrown by the side towards the sun. Thrown by the far side, light leaked in where a thing meets the ground.
+  return adapt(new THREE.MeshLambertMaterial({ vertexColors: true, shadowSide: THREE.FrontSide }), 'solid', uniforms, [
     ...solidChanges,
     ['fragmentShader', '#include <common>', `#include <common>\n${GUST}\n${FINE}\n${VARY}
       uniform vec3 uSun,uSunC,uSky,uHor,uZen,uRoomLow,uRoomHigh; uniform float uMoon,uLamp,uSnow,uAutumn;`],
