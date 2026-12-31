@@ -14,7 +14,7 @@ const STEP = 0.0025;
 const CURVES = [0, 5, -5, ...Array.from({ length: 24 }, (_, k) => k + 1).filter((k) => k !== 5).flatMap((k) => [k, -k])].map((k) => k * STEP);
 const SHOWN = ['', ', curving left', ', curving right'];
 /** A look is a span and a curve. */
-export const bridgeLook = (span: number, curve: number): number =>
+const bridgeLook = (span: number, curve: number): number =>
   span + SPANS.length * CURVES.reduce((best, c, k) => (Math.abs(c - curve) < Math.abs(CURVES[best] - curve) ? k : best), 0);
 export const curveOf = (look: number): number => CURVES[Math.floor(look / SPANS.length)];
 

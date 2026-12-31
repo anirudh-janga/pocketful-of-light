@@ -30,7 +30,7 @@ A day takes twelve minutes. In winter the grass lies under snow, the cattle are 
 
 ## Working on it
 
-Needs Node 22.6 or newer.
+Needs Node 22.13 or newer.
 
 ```
 npm ci

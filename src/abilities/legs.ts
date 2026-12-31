@@ -1,11 +1,11 @@
-import { STILL, stand, times } from '../lib/matrix.ts';
+import { stand } from '../lib/matrix.ts';
 import type { Mat4 } from '../lib/matrix.ts';
-import { TAU, mix } from '../lib/numbers.ts';
+import { mix } from '../lib/numbers.ts';
 // Legs that step. A foot on the ground moves back exactly as fast as the body moves on, so
 // it stays where it was put; then it is lifted and swung forward.
 
 /** For one foot: how far forward or back it is, and how high. `cycle` counts strides. */
-export function footfall(cycle: number, stride: number, lift: number): { ahead: number; up: number } {
+function footfall(cycle: number, stride: number, lift: number): { ahead: number; up: number } {
   const t = ((cycle % 1) + 1) % 1;
   const DOWN = 0.62; // the part of each stride a foot spends on the ground
   if (t < DOWN) return { ahead: mix(0.5, -0.5, t / DOWN) * stride * DOWN, up: 0 };
@@ -54,4 +54,3 @@ export function fold(legs: readonly Leg[], low: number) {
 /** Turned about a joint. */
 export const hinge = (x: number, y: number, z: number, pitch: number, turn = 0, roll = 0): Mat4 =>
   stand(x, y, z, turn, 1, pitch, roll);
-export { STILL, TAU, times };

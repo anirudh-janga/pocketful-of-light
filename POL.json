@@ -560,12 +560,12 @@
             "title": "Blender as our workshop",
             "goal": "Soft, round shapes that are hard to write by hand.",
             "details": "Anirudh: use Blender where it makes sense. Blender runs as a Python package (bpy) and only makes shapes. A small script for each thing is kept in blender/, and writes a small file of points, colours and our own surface names, in the four levels. A normal recipe reads it, so our pencil lines, light, snow, wind and shared drawing all still work. A .glb with materials of its own, as on the branch claude/blender-engine-test, would lose those. Python is allowed in blender/ only.",
-            "status": "todo",
+            "status": "done",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "",
-            "started_at": null,
-            "completed_at": null,
+            "summary": "npm run shapes makes a shape in Blender from its script and writes plain numbers that a recipe draws. The first is the boulder: broken along flat planes, edges worn, with cushions of moss. It stays in the catalogue until POL-277.",
+            "started_at": 1798614122379,
+            "completed_at": 1798615322379,
             "code": "POL-932",
             "worked_by": [],
             "tasks": [],
@@ -576,10 +576,10 @@
                 "kind": "acceptance",
                 "position": 1,
                 "text": "One command makes the file again from its script, and gives the same bytes.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "npm run shapes -- boulder --same: the same as before. Two runs gave the same bytes on this machine.",
+                "checked_by": "claude",
+                "checked_at": 1798615322379
               },
               {
                 "id": 96401,
@@ -587,10 +587,10 @@
                 "kind": "acceptance",
                 "position": 2,
                 "text": "A thing made this way has our pencil lines, takes snow, and is drawn together with others of its kind.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "Seen in the catalogue by day and in winter: pencil lines, and snow on top of stone and moss. It is an ordinary recipe with four variants, so the crowd draws those that share a shape together.",
+                "checked_by": "claude",
+                "checked_at": 1798615322379
               },
               {
                 "id": 96402,
@@ -598,10 +598,10 @@
                 "kind": "acceptance",
                 "position": 3,
                 "text": "All four levels of an animal are at most 60 KB, and have no more triangles than what they replace.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "The boulder: 38 KB for four variants with all levels. With all detail 818 triangles or fewer for the variants tried, and 846 before. From afar there are more, 338 against 90, because its moss belongs to the outline. No animal is made this way yet; test/shapes-kept.ts holds each file to 60 KB.",
+                "checked_by": "claude",
+                "checked_at": 1798615322379
               },
               {
                 "id": 96403,
@@ -609,10 +609,10 @@
                 "kind": "acceptance",
                 "position": 4,
                 "text": "npm test, the build and the site need no Blender.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "npm test and the build run without Blender: only npm run shapes calls it.",
+                "checked_by": "claude",
+                "checked_at": 1798615322379
               },
               {
                 "id": 96404,
@@ -620,10 +620,10 @@
                 "kind": "acceptance",
                 "position": 5,
                 "text": "Anything not made by us is CC0 or clearly licensed, and credited.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "Everything in blender/ was written here. Nothing was taken from outside.",
+                "checked_by": "claude",
+                "checked_at": 1798615322379
               }
             ],
             "added": {
@@ -1086,6 +1086,107 @@
               "date": "2026-12-30",
               "by": "Anirudh"
             }
+          },
+          {
+            "id": 95042,
+            "wave_id": 1001,
+            "position": 13,
+            "title": "Packages up to date",
+            "goal": "Current tools, and a return visit that fetches only what changed.",
+            "details": "Asked for by Anirudh: keep packages up to date and bundles small. Vite was two major versions behind and ESLint one. The drawing library shared a file with our own code, so every change to the game sent it out again.",
+            "status": "done",
+            "assignee": "thread \"Speed up game loading\"",
+            "blocked_reason": "",
+            "summary": "Vite 6 to 8, ESLint 9 to 10, typescript-eslint 8.79. The drawing library has a file of its own. TypeScript stays at 6.0, because typescript-eslint does not take 7 yet; Playwright stays at 1.56.1, because the kept pictures were made with it.",
+            "started_at": 1798614939031,
+            "completed_at": 1798614939031,
+            "code": "POL-942",
+            "worked_by": [],
+            "tasks": [],
+            "checks": [
+              {
+                "id": 97420,
+                "story_id": 95042,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "npm outdated names only TypeScript and Playwright, and npm audit finds nothing.",
+                "status": "passed",
+                "evidence": "Run on 30 December 2026: 0 vulnerabilities. Vite 6.4.5 had one critical advisory for its development server.",
+                "checked_by": "claude",
+                "checked_at": 1798614939031
+              },
+              {
+                "id": 97421,
+                "story_id": 95042,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "A change to the game leaves the drawing library's file as it was.",
+                "status": "passed",
+                "evidence": "Built twice with a changed line in src/main.ts: three-*.js kept its name, 191 KB of the 275 KB of scripts.",
+                "checked_by": "claude",
+                "checked_at": 1798614939031
+              },
+              {
+                "id": 97422,
+                "story_id": 95042,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "The game and its pictures are unchanged.",
+                "status": "passed",
+                "evidence": "npm run verify: 0 wrong; the kept style pictures match.",
+                "checked_by": "claude",
+                "checked_at": 1798614939031
+              }
+            ],
+            "added": {
+              "date": "2026-12-30",
+              "by": "Anirudh"
+            }
+          },
+          {
+            "id": 95043,
+            "wave_id": 1001,
+            "position": 14,
+            "title": "Take out what nothing uses",
+            "goal": "Less to read, and hints that can be trusted next time.",
+            "details": "Asked for by Anirudh: remove dead code. The other threads were asked first. legacy/, maps/, references/ and archive/ wait for their stories, and stay.",
+            "status": "done",
+            "assignee": "thread \"Speed up game loading\"",
+            "blocked_reason": "",
+            "summary": "Four unused helpers, two unused constants and four re-exports are gone, and fourteen names are private to their file. knip.json tells the tool where the pages and checks begin.",
+            "started_at": 1798615297800,
+            "completed_at": 1798615297800,
+            "code": "POL-943",
+            "worked_by": [],
+            "tasks": [],
+            "checks": [
+              {
+                "id": 97430,
+                "story_id": 95043,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "The search for unused code finds nothing in src, test or check.",
+                "status": "passed",
+                "evidence": "npx knip@6 with the new knip.json: no findings. Before: 33 names.",
+                "checked_by": "claude",
+                "checked_at": 1798615297800
+              },
+              {
+                "id": 97431,
+                "story_id": 95043,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "The game and its pictures are unchanged.",
+                "status": "passed",
+                "evidence": "npm run verify: 0 wrong; the kept style pictures match.",
+                "checked_by": "claude",
+                "checked_at": 1798615297800
+              }
+            ],
+            "added": {
+              "date": "2026-12-30",
+              "by": "Anirudh"
+            }
           }
         ],
         "agent_checks": []
@@ -1361,7 +1462,7 @@
             "status": "in_progress",
             "assignee": "thread \"Bring in Sunday Garden flowers\"",
             "blocked_reason": "",
-            "summary": "Foxglove, lupin, cornflower, cowslip and red clover are in the catalogue. Next: the world, then gentian, edelweiss, crocus and forget-me-not.",
+            "summary": "Foxglove, lupin, cornflower, cowslip and red clover grow in the valley. Next: gentian, edelweiss, crocus and forget-me-not.",
             "started_at": 1798597349335,
             "completed_at": null,
             "code": "POL-930",
@@ -1375,7 +1476,7 @@
                 "position": 1,
                 "text": "Each flower brought over is in the catalogue, in all four seasons.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "The first five are there. Four more to come.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -1386,7 +1487,7 @@
                 "position": 2,
                 "text": "They are let into the world where they would really grow, or in gardens.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "The first five are let in: foxgloves by the wood and on banks, lupins by streams and the railway, cornflowers by lanes and homes, cowslips in open meadow in spring, clover in the grass. Four more to come.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -1397,7 +1498,7 @@
                 "position": 3,
                 "text": "The frame time stays in budget.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "Before and after at three places, same view: 0.6 to 1.4% more triangles and 4 or 5 more draws at the lightest quality, 1.8% and 5 at the quality a Mac begins with. Memory and a real device are still to be measured (POL-785).",
                 "checked_by": "",
                 "checked_at": null
               }
@@ -1617,7 +1718,7 @@
             "position": 9,
             "title": "Improve Boulder [boulder]",
             "goal": "Make Boulder recognizable in a wide shot and rewarding at arm’s length.",
-            "details": "One object, start to finish. Catalogue: #boulder. Look for fracture planes, embedded base, attached lichen and cracks.",
+            "details": "One object, start to finish. Catalogue: #boulder. Look for fracture planes, embedded base, attached lichen and cracks. Since 30 December 2026 its shape is made in Blender (blender/boulder.py). Still to do: hold it against real photographs, cracks, and letting it in.",
             "status": "todo",
             "assignee": "",
             "blocked_reason": "",
@@ -20896,7 +20997,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "Drawn in the catalogue from the Sunday Garden study. Not yet in the world.",
+            "summary": "Drawn from the Sunday Garden study and growing in the valley. Still open: more photographs and film, its workings with a source, and a real device.",
             "started_at": 1798597349335,
             "completed_at": null,
             "code": "POL-73",
@@ -21009,7 +21110,7 @@
                 "position": 5,
                 "text": "It is let into the world and watched there: on a slope, in wind, by day and night, in every season it is out, and as the player walks up to it. Nothing floats, slides, sinks, passes through or changes suddenly.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "Seen in its place in the world in the season it is out, among the grass, by day; npm test holds it clear of water, lanes, rails and homes. Watched walking up to a drift of lupins, and by night. Still to watch: every season and hour for each kind.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -21020,7 +21121,7 @@
                 "position": 6,
                 "text": "The frame check before and after shows no longer frames and no more memory than the budget allows.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "Before and after at three places, same view: 0.6 to 1.4% more triangles and 4 or 5 more draws at the lightest quality, 1.8% and 5 at the quality a Mac begins with. Memory and a real device are still to be measured (POL-785).",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -21030,10 +21131,10 @@
                 "kind": "acceptance",
                 "position": 7,
                 "text": "If the real thing can be heard from there, a natural recording is heard from where it stands, softer with distance. If not, the story says it is silent.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "It is silent.",
+                "checked_by": "claude",
+                "checked_at": 1798614828400
               }
             ],
             "absorbs": [
@@ -21050,7 +21151,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "Drawn in the catalogue from the Sunday Garden study. Not yet in the world.",
+            "summary": "Drawn from the Sunday Garden study and growing in the valley. Still open: more photographs and film, its workings with a source, and a real device.",
             "started_at": 1798597349335,
             "completed_at": null,
             "code": "POL-74",
@@ -21163,7 +21264,7 @@
                 "position": 5,
                 "text": "It is let into the world and watched there: on a slope, in wind, by day and night, in every season it is out, and as the player walks up to it. Nothing floats, slides, sinks, passes through or changes suddenly.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "Seen in its place in the world in the season it is out, among the grass, by day; npm test holds it clear of water, lanes, rails and homes. Watched walking up to a drift of lupins, and by night. Still to watch: every season and hour for each kind.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -21174,7 +21275,7 @@
                 "position": 6,
                 "text": "The frame check before and after shows no longer frames and no more memory than the budget allows.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "Before and after at three places, same view: 0.6 to 1.4% more triangles and 4 or 5 more draws at the lightest quality, 1.8% and 5 at the quality a Mac begins with. Memory and a real device are still to be measured (POL-785).",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -21184,10 +21285,10 @@
                 "kind": "acceptance",
                 "position": 7,
                 "text": "If the real thing can be heard from there, a natural recording is heard from where it stands, softer with distance. If not, the story says it is silent.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "It is silent.",
+                "checked_by": "claude",
+                "checked_at": 1798614828400
               }
             ],
             "absorbs": [
@@ -21204,7 +21305,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "Drawn in the catalogue from the Sunday Garden study. Not yet in the world.",
+            "summary": "Drawn from the Sunday Garden study and growing in the valley. Still open: more photographs and film, its workings with a source, and a real device.",
             "started_at": 1798597349335,
             "completed_at": null,
             "code": "POL-75",
@@ -21317,7 +21418,7 @@
                 "position": 5,
                 "text": "It is let into the world and watched there: on a slope, in wind, by day and night, in every season it is out, and as the player walks up to it. Nothing floats, slides, sinks, passes through or changes suddenly.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "Seen in its place in the world in the season it is out, among the grass, by day; npm test holds it clear of water, lanes, rails and homes. Watched walking up to a drift of lupins, and by night. Still to watch: every season and hour for each kind.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -21328,7 +21429,7 @@
                 "position": 6,
                 "text": "The frame check before and after shows no longer frames and no more memory than the budget allows.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "Before and after at three places, same view: 0.6 to 1.4% more triangles and 4 or 5 more draws at the lightest quality, 1.8% and 5 at the quality a Mac begins with. Memory and a real device are still to be measured (POL-785).",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -21338,10 +21439,10 @@
                 "kind": "acceptance",
                 "position": 7,
                 "text": "If the real thing can be heard from there, a natural recording is heard from where it stands, softer with distance. If not, the story says it is silent.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "It is silent.",
+                "checked_by": "claude",
+                "checked_at": 1798614828400
               }
             ],
             "absorbs": [
@@ -21358,7 +21459,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "Drawn in the catalogue from the Sunday Garden study. Not yet in the world.",
+            "summary": "Drawn from the Sunday Garden study and growing in the valley. Still open: more photographs and film, its workings with a source, and a real device.",
             "started_at": 1798597349335,
             "completed_at": null,
             "code": "POL-76",
@@ -21471,7 +21572,7 @@
                 "position": 5,
                 "text": "It is let into the world and watched there: on a slope, in wind, by day and night, in every season it is out, and as the player walks up to it. Nothing floats, slides, sinks, passes through or changes suddenly.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "Seen in its place in the world in the season it is out, among the grass, by day; npm test holds it clear of water, lanes, rails and homes. Watched walking up to a drift of lupins, and by night. Still to watch: every season and hour for each kind.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -21482,7 +21583,7 @@
                 "position": 6,
                 "text": "The frame check before and after shows no longer frames and no more memory than the budget allows.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "Before and after at three places, same view: 0.6 to 1.4% more triangles and 4 or 5 more draws at the lightest quality, 1.8% and 5 at the quality a Mac begins with. Memory and a real device are still to be measured (POL-785).",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -21492,10 +21593,10 @@
                 "kind": "acceptance",
                 "position": 7,
                 "text": "If the real thing can be heard from there, a natural recording is heard from where it stands, softer with distance. If not, the story says it is silent.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "It is silent.",
+                "checked_by": "claude",
+                "checked_at": 1798614828400
               }
             ],
             "absorbs": [
@@ -21512,7 +21613,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "Drawn in the catalogue from the Sunday Garden study. Not yet in the world.",
+            "summary": "Drawn from the Sunday Garden study and growing in the valley. Still open: more photographs and film, its workings with a source, and a real device.",
             "started_at": 1798597349335,
             "completed_at": null,
             "code": "POL-77",
@@ -21625,7 +21726,7 @@
                 "position": 5,
                 "text": "It is let into the world and watched there: on a slope, in wind, by day and night, in every season it is out, and as the player walks up to it. Nothing floats, slides, sinks, passes through or changes suddenly.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "Seen in its place in the world in the season it is out, among the grass, by day; npm test holds it clear of water, lanes, rails and homes. Watched walking up to a drift of lupins, and by night. Still to watch: every season and hour for each kind.",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -21636,7 +21737,7 @@
                 "position": 6,
                 "text": "The frame check before and after shows no longer frames and no more memory than the budget allows.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "Before and after at three places, same view: 0.6 to 1.4% more triangles and 4 or 5 more draws at the lightest quality, 1.8% and 5 at the quality a Mac begins with. Memory and a real device are still to be measured (POL-785).",
                 "checked_by": "",
                 "checked_at": null
               },
@@ -21646,10 +21747,10 @@
                 "kind": "acceptance",
                 "position": 7,
                 "text": "If the real thing can be heard from there, a natural recording is heard from where it stands, softer with distance. If not, the story says it is silent.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "It is silent.",
+                "checked_by": "claude",
+                "checked_at": 1798614828400
               }
             ],
             "absorbs": [

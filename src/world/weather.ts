@@ -2,7 +2,7 @@ import { mix, noise, smooth } from '../lib/numbers.ts';
 import type { Season } from './state.ts';
 // How cold it is. Every day has its own weather, worked out from which day it is, so it need
 // not be kept. Winters are like those of Davos: about 5 below zero, and now and then a thaw.
-export const MEAN = [6, 13, 6, -4.7] as const; // degrees Celsius, the whole day through
+const MEAN = [6, 13, 6, -4.7] as const; // degrees Celsius, the whole day through
 const SWING = [5, 5, 5, 11] as const; // how far a warm or a cold spell may go from that
 
 /** `days` is how many have gone by, and the part of this one that has. */
