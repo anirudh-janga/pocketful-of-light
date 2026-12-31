@@ -10,6 +10,7 @@ import { apply, bent } from '../src/lib/matrix.ts';
 import { along } from '../src/map/railway.ts';
 import { curveOf } from '../src/things/bridges.ts';
 import { firstStep, highest, stepAfter } from '../src/draw/pace.ts';
+import { swimmer, trail } from '../src/abilities/swim.ts';
 import { Paths } from '../src/player/walk.ts';
 import { mixOf, nextBed } from '../src/sound/mix.ts';
 import type { Bed } from '../src/sound/mix.ts';
@@ -149,6 +150,20 @@ for (const [season, field, inside] of [[1, 1, 0], [3, 0, 1]] as const) {
   must(`the cattle are in one place in season ${season}`, out === field && home === inside, `${out}, ${home}`);
 }
 must('there is a stall for every cow', w.beings.filter((b) => b.thing.id === 'stalled').length >= w.beings.filter((b) => b.thing.id === 'cow').length);
+// ---- the duck families
+const ducks = w.beings.filter((b) => b.thing.id === 'duck' && b.placement.look === 1);
+must('three duck families live on the lake', ducks.length === 3, `${ducks.length}`);
+const { lake } = firnmere;
+for (const { placement: p } of ducks) {
+  const [x, z] = [p.at[12], p.at[14]];
+  const family = w.beings.filter((b) => b.placement.seed === p.seed && b.thing.id.startsWith('duck'));
+  must('a mother, a drake and her young, each with its own place in the line', new Set(family.map((b) => b.placement.index)).size === family.length);
+  let shore = -Infinity;
+  for (let t = 0; t < 400; t++) for (const b of family) shore = Math.max(shore, lake(...trail(swimmer(p.seed, p.at, b.placement.index), t)));
+  between(`the family at ${x.toFixed(0)}, ${z.toFixed(0)} keeps to the water all the way round`, shore, -6, -0.8);
+  const spots = Array.from({ length: 60 }, (_, k) => [x + Math.sin(k / 9.5) * 7.5, z + Math.cos(k / 9.5) * 7.5] as const);
+  must('and you can walk to where they see you', spots.some(([a, b]) => lake(a, b) > 0.3 && lake(a, b) < 2 && reached(a, b, 0.6)));
+}
 must('you cannot walk on the lake', !reached(0, 0, 1));
 must('you can walk to the train', reached(trainAt(land.railway, 0, 8).x, trainAt(land.railway, 0, 8).z, 2.4));
 

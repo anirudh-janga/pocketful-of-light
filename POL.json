@@ -1619,7 +1619,7 @@
             "status": "in_progress",
             "assignee": "thread \"Pet animals and use objects\"",
             "blocked_reason": "",
-            "summary": "The mother, the drake and the ducklings are drawn and swim together on a pond in the catalogue. Letting them onto the lake comes next.",
+            "summary": "Three families live on the lake, one of them by the town. They swim, come to the shore when you do, and can be petted. Only a mallard recording is missing.",
             "started_at": null,
             "completed_at": null,
             "code": "POL-921",
@@ -1632,8 +1632,8 @@
                 "kind": "acceptance",
                 "position": 1,
                 "text": "The ducklings follow the path their mother took, each a little late, and none swims through another.",
-                "status": "pending",
-                "evidence": "On the catalogue pond, test/swim.ts holds them to a line behind their mother and apart from one another. Not yet tried on the lake.",
+                "status": "passed",
+                "evidence": "test/swim.ts follows four families for four minutes: each keeps its place behind the mother, and nobody comes within 13 cm of another, middle to middle. Seen on the lake too.",
                 "checked_by": "claude",
                 "checked_at": null
               },
@@ -1644,8 +1644,8 @@
                 "position": 2,
                 "text": "They sit in the water by their real waterline, rise and fall with the waves, and leave small wakes.",
                 "status": "pending",
-                "evidence": "",
-                "checked_by": "",
+                "evidence": "They lie at the waterline of the drawing, rise and fall, and leave flat ripples. The bobbing goes by the clock, not by the waves that are drawn.",
+                "checked_by": "claude",
                 "checked_at": null
               },
               {
@@ -1654,9 +1654,9 @@
                 "kind": "acceptance",
                 "position": 3,
                 "text": "In winter they keep to open water or are gone.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
+                "status": "passed",
+                "evidence": "They leave as the ice closes the lake (test/year.ts), and the young are gone by autumn.",
+                "checked_by": "claude",
                 "checked_at": null
               },
               {

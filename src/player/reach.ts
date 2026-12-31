@@ -5,7 +5,7 @@ import type { Being, World } from '../world/world.ts';
 // What is close enough to do something with, and what a tap lands on. Numbers only: it
 // knows nothing of the screen, the mouse or fingers.
 
-/** What there is to do here, and the point in the world it belongs to. */
+/** What there is to do here, and the point in the world just over it, where its label goes. */
 export interface Offer { text: string; act: () => void; at: V3 }
 /** Where you look from, and which way (one unit long). */
 export interface Sight { from: V3; way: V3 }
@@ -46,7 +46,7 @@ export class Reach {
       const to = minus(f.at, sight.from);
       const far = Math.hypot(...to) || 1;
       const ahead = far < f.round ? 1 : dot(to, sight.way) / far;
-      if (ahead > most) [best, most] = [{ text: f.text, act: f.act, at: f.at }, ahead];
+      if (ahead > most) [best, most] = [{ text: f.text, act: f.act, at: [f.at[0], f.at[1] + f.round * 0.9, f.at[2]] }, ahead];
     }
     return best;
   }
