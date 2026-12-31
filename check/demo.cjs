@@ -323,8 +323,14 @@ play(4311, '?still', READY, async (p, must) => {
     demo.frame(0.1);
     return demo.world.beings.some((b) => b.thing.id === 'chapel');
   }));
+  await see(() => { // out in the open, where the year shows
+    const { you } = demo.world.state;
+    const { at, look } = demo.world.land.map.views[0];
+    Object.assign(you, { x: at[0], z: at[1], turn: Math.atan2(at[0] - look[0], at[1] - look[1]), pitch: 0 });
+  });
   for (const season of [0, 2, 3]) {
     must(`season ${season} looks different`, await see((k) => {
+      demo.frame(0.01); // the last picture may be gone by now, and anything is unlike an empty one
       const a = dots(demo.view.renderer);
       demo.world.state.season = k;
       for (let i = 0; i < 40; i++) demo.view.turnYear(0.1);

@@ -90,7 +90,7 @@ function conifer(kind: 'spruce' | 'larch') {
     const d = s.dice('shape');
     const tall = 5;
     const bark: Paint = { color: larch ? '#8a6148' : '#5f4a3b', kind: 'boards' };
-    s.tube([0, -0.2, 0], [0, tall * 0.93, 0], 0.11, 0.015, bark, 8);
+    s.tube([0, -0.2, 0], [0, tall * 0.985, 0], 0.11, 0.009, bark, 8);
     s.level(3, () => { // roots
       for (let k = 0; k < 5; k++) {
         const a = (k / 5) * TAU + d.next();

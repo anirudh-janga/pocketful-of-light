@@ -112,18 +112,17 @@ export const footbridge: Thing = {
         s.box([0, -0.02, 0], [0.86, 0.04, long], wood);
         for (const m of [-1, 1]) {
           s.box([m * 0.36, -0.1, 0], [0.08, 0.14, long], dark);
-          s.box([m * 0.42, 0.34, 0], [0.045, 0.04, long], wood);
-          s.level(2, () => s.box([m * 0.42, 0.18, 0], [0.025, 0.035, long], wood));
+          s.box([m * 0.42, 0.34, 0], [0.045, 0.04, long + 0.02], wood); // the outside of a bend is longer
+          s.level(2, () => s.box([m * 0.42, 0.18, 0], [0.025, 0.035, long + 0.01], wood));
         }
         s.level(3, () => {
           for (let j = 0; j < 4; j++) s.box([0, 0.006, long * ((j + 0.5) / 4 - 0.5)], [0.88, 0.02, long / 4 - 0.012], { ...wood,
             color: tint(wood.color, ((j * 7 + k * 5) % 5) * 0.04 - 0.08) });
         });
       });
-      s.level(2, () => {
-        if ((k + n) % 2) return;
-        for (const m of [-1, 1]) s.box([m * 0.42, arch(a) + 0.13, a], [0.05, 0.5, 0.05], dark);
-      });
+      const post = k === n - 1 ? b : a; // one at every second joint, and one at each end
+      if ((k + n) % 2 && post === a) continue;
+      for (const m of [-1, 1]) s.box([m * 0.42, arch(post) + 0.13, post], [0.05, 0.5, 0.05], dark);
     }
     return { footbridge: s.done() };
   },

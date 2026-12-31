@@ -58,7 +58,7 @@ function dial(s: Shaper): void {
 function hand(seed: number, level: 1 | 2 | 3 | 4, long: number, wide: number): Shape {
   const s = new Shaper(seed, level);
   s.box([0, long / 2 - 0.01, 0], [wide, long + 0.02, 0.003], INK);
-  s.level(3, () => s.tube([0, 0, -0.002], [0, 0, 0.003], 0.009, 0.009, INK, 10));
+  s.tube([0, 0, -0.012], [0, 0, 0.003], 0.009, 0.009, INK, 8); // the spindle, that holds it off the dial
   return s.done();
 }
 

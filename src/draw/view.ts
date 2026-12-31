@@ -48,7 +48,7 @@ export class View {
   relay(): void {
     const cover = coverOf(this.world.land);
     const next = fieldPictures(fieldOf(this.world.land), cover);
-    for (const k of ['tH', 'tCol', 'tMap', 'tEdge'] as const) {
+    for (const k of ['tH', 'tCol', 'tMap', 'tEdge', 'tKept'] as const) {
       this.pictures[k].value.dispose();
       this.pictures[k].value = next[k].value;
     }
