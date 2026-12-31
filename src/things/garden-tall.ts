@@ -89,7 +89,9 @@ export function pumpkin(p: Plant): void {
   s.ball(add(at, [0, high * 0.95, 0]), [size * 0.4, high * 0.88, size * 0.4], { color: skin }, 7, 5); // what the ribs close round
   for (let i = 0; i < RIBS; i++) {
     const a = way + (i / RIBS) * TAU;
-    s.ball(add(at, round(a, size * 0.52, high * 0.95)), [size * 0.5, high, size * 0.5], { color: skin }, 7, 5);
+    const rib = (): void => s.ball(add(at, round(a, size * 0.52, high * 0.95)), [size * 0.5, high, size * 0.5], { color: skin }, 7, 5);
+    if (i % 3) s.level(2, rib);
+    else rib();
   }
   s.level(2, () => {
     s.tube(add(at, [0, high * 1.6, 0]), add(at, round(way, size * 0.2, high * 2.15)), size * 0.13, size * 0.09, { color: '#8a8a4c' }, 6);

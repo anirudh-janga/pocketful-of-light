@@ -1743,9 +1743,9 @@
             "goal": "Each home looks loved, front and back.",
             "details": "Asked for by Anirudh. After the flowers of Sunday Garden have landed, so that these gardens can use them. A small front garden with a gate and a path, and a back garden with beds, herbs, a bench or a washing line. Each home gets its own, by its place, sun and door.",
             "status": "in_progress",
-            "assignee": "thread \"Build the next piece of the valley\"",
+            "assignee": "",
             "blocked_reason": "",
-            "summary": "The garden and six kinds of bed are drawn, and planted through the year in the catalogue. Next: one beside every home.",
+            "summary": "Live: every one of the 19 homes in Firnmere has its own garden. Left: let the light of a window fall on the beds at dusk.",
             "started_at": null,
             "completed_at": null,
             "code": "POL-923",
@@ -1758,10 +1758,10 @@
                 "kind": "acceptance",
                 "position": 1,
                 "text": "Every home in Firnmere has a front or back garden, and no two are laid out the same.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "test/garden.ts: 19 homes, 19 gardens, each with four beds, and no two with the same fence and beds. One home on a steep bank has its garden a few steps off.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               },
               {
                 "id": 95061,
@@ -1769,10 +1769,10 @@
                 "kind": "acceptance",
                 "position": 2,
                 "text": "Plants are ones that grow at that height, and bloom in their real months. In winter the beds sleep under snow.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "Cabbages, lettuce, marigolds, beans, sunflowers, strawberries, pumpkins and roses, as in farm gardens of the Alps. test/garden.ts: each is at its best in summer or autumn and gone in winter. Seen in the game in winter, with snow on the bare beds.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               },
               {
                 "id": 95062,
@@ -1780,10 +1780,10 @@
                 "kind": "acceptance",
                 "position": 3,
                 "text": "Every door, gate and path can still be walked.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "test/garden.ts walks in at every gate and out again, and into the fence, which stops you. test/world.ts still walks to every house, barn and view.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               },
               {
                 "id": 95063,
@@ -1791,10 +1791,10 @@
                 "kind": "acceptance",
                 "position": 4,
                 "text": "The frame check before and after stays within the budget.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "npm run check -- demo: 2.7 million triangles and 788 calls on a phone at the first view, 2.4 and 721 without gardens; the limit is 3.4 and 900. Frame times on a real device: not measured.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               },
               {
                 "id": 95064,
@@ -1803,9 +1803,9 @@
                 "position": 5,
                 "text": "At dusk a lit window falls on the garden.",
                 "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "evidence": "The windows beside a garden are lit at dusk, and seen from it. They throw no light on the beds yet.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               }
             ],
             "added": {
@@ -31153,7 +31153,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "Drawn in the catalogue for POL-923: fence, crossed paths, four beds edged with stone, a rose tree, and what grows in them. It goes into the world with POL-923.",
+            "summary": "Beside every home in Firnmere since POL-923. Left: watch it in motion in the world, and measure frame times on a real device.",
             "started_at": null,
             "completed_at": null,
             "code": "POL-175",
@@ -31254,10 +31254,10 @@
                 "kind": "acceptance",
                 "position": 4,
                 "text": "In the catalogue every look and act plays by day and night and in all four seasons, and from every side, with no clipping or jumps.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "npm run check opens every look and act. Pictures of all three fences and six crops were looked at by day and night, in four seasons and from several sides; loose leaves and cards that were found are held now, and test/floating.ts keeps them so.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               },
               {
                 "id": 90905,
@@ -31266,9 +31266,9 @@
                 "position": 5,
                 "text": "It is let into the world and watched there: on a slope, in wind, by day and night, in every season it is out, and as the player walks up to it. Nothing floats, slides, sinks, passes through or changes suddenly.",
                 "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "evidence": "In the game: seen on flat and sloping ground, by day, dusk and night, in summer, autumn and winter; test/garden.ts holds each to the ground. Not watched in motion: the wind, and walking up to one.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               },
               {
                 "id": 90906,
@@ -31277,9 +31277,9 @@
                 "position": 6,
                 "text": "The frame check before and after shows no longer frames and no more memory than the budget allows.",
                 "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "evidence": "Triangles and calls are within the limit for a phone (see POL-923). Frame times and memory need a real device.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               },
               {
                 "id": 90907,
@@ -31287,10 +31287,10 @@
                 "kind": "acceptance",
                 "position": 7,
                 "text": "If the real thing can be heard from there, a natural recording is heard from where it stands, softer with distance. If not, the story says it is silent.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "A garden is silent. The birds and the wind round it are heard as before.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               }
             ],
             "absorbs": [

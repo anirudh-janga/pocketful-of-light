@@ -4,6 +4,7 @@ import type { Paint } from '../core/shape.ts';
 import type { V3 } from '../lib/matrix.ts';
 import { stand } from '../lib/matrix.ts';
 import { TAU, mix } from '../lib/numbers.ts';
+import { gardenBeside, homesOf } from './garden-plot.ts';
 import { GOLDEN, round } from './petals.ts';
 // A farmhouse garden, as they are laid out all over the foothills of the Alps: a fence of pickets, two paths
 // that cross, four square beds edged with stones from the fields, and something pretty in the middle. What
@@ -11,7 +12,7 @@ import { GOLDEN, round } from './petals.ts';
 // After https://www.babs.admin.ch/dam/de/sd-web/GTqMrX7aTsNY/gaerten3_merkblatt-de.pdf
 export const HALF = 1.05; // from the middle to the fence: 3.15 m
 export const BED = { at: 0.55, half: 0.32, soil: 0.045 } as const; // how far out each bed is, and how high its earth
-export const GATE = 0.2; // half of the way in, which is in the middle of the side that faces +z
+export const GATE = 0.24; // half of the way in, which is in the middle of the side that faces +z
 const POST = 0.33; // a metre
 const PICKET = 0.27;
 
@@ -55,7 +56,7 @@ function run(s: Shaper, name: string, a: number, b: number, { wood, tones, tip }
       const [high, tone, lean] = [PICKET + d.between(-0.009, 0.009), d.pick(tones), d.between(-0.025, 0.025)];
       s.frame(stand(x, 0, 0, 0, 1, 0, lean), () => {
         picket(s, 0, d.between(0.028, 0.033), high, tip, { color: tone, kind: 'boards' });
-        s.level(3, () => {
+        s.level(4, () => {
           for (const y of [0.085, 0.215]) s.ball([0, y, 0.009], [0.0028, 0.0028, 0.0016], { color: '#4b4743', kind: 'metal' }, 5, 3);
         });
       });
@@ -155,13 +156,13 @@ function edging(s: Shaper, name: string): void {
   for (let side = 0; side < 4; side++) {
     s.frame(stand(0, 0, 0, (side * TAU) / 4), () => {
       s.box([0, soil / 2 - 0.03, half + 0.016], [half * 2 + 0.03, soil + 0.05, 0.03], { color: '#a59c8e', kind: 'rock' });
-      s.level(2, () => {
+      s.level(3, () => {
         let x = -half - 0.02;
         while (x < half) {
           const long = d.between(0.035, 0.06);
           const color = d.pick(['#b7ae9f', '#a69d90', '#c3b9a8', '#99938b', '#aaa38f']);
           const at: V3 = [x + long, soil * 0.45, half + 0.018 + d.between(-0.006, 0.006)];
-          s.ball(at, [long, d.between(0.034, 0.045), d.between(0.028, 0.036)], { color, kind: 'rock' }, 7, 4, 0.14);
+          s.ball(at, [long, d.between(0.034, 0.045), d.between(0.028, 0.036)], { color, kind: 'rock' }, 7, 3, 0.14);
           x += long * 1.86;
         }
       });
@@ -181,7 +182,7 @@ function bed(s: Shaper, name: string): void {
     }
   });
   const d = s.dice(`clods ${name}`);
-  s.level(3, () => {
+  s.level(4, () => {
     for (let k = 0; k < 90; k++) {
       const r = d.between(0.004, 0.01);
       const at: V3 = [d.between(-half, half) * 0.95, soil + 0.004, d.between(-half, half) * 0.95];
@@ -225,9 +226,9 @@ function middle(s: Shaper, { roses }: Look): void {
 
 function paths(s: Shaper): void {
   s.box([0, -0.05, 0], [HALF * 2 - 0.03, 0.12, HALF * 2 - 0.03], { color: '#cbbd9f' });
-  s.box([0, -0.05, HALF + 0.09], [GATE * 1.8, 0.115, 0.24], { color: '#cbbd9f' });
+  s.box([0, -0.07, HALF + 0.09], [GATE * 1.8, 0.155, 0.24], { color: '#cbbd9f' });
   const d = s.dice('gravel');
-  s.level(3, () => {
+  s.level(4, () => {
     for (let k = 0; k < 700; k++) {
       const [x, z] = [d.between(-1, 1) * (HALF - 0.05), d.between(-1, 1) * (HALF - 0.05)];
       if (Math.abs(Math.abs(x) - BED.at) < BED.half && Math.abs(Math.abs(z) - BED.at) < BED.half) continue;
@@ -239,6 +240,8 @@ function paths(s: Shaper): void {
 
 export const garden: Thing = {
   id: 'garden', name: 'Kitchen garden', group: 'Round the houses', size: { long: 6.4, wide: 6.4 }, looks: LOOKS.map((l) => l.name),
+  solid: 0.05, // the rose tree
+  walls: [[-HALF, -HALF, HALF, -HALF], [-HALF, -HALF, -HALF, HALF], [HALF, -HALF, HALF, HALF], [-HALF, HALF, -GATE, HALF], [GATE, HALF, HALF, HALF]],
   recipe(k, seed, level) {
     const s = new Shaper(seed, level);
     const look = LOOKS[k % LOOKS.length];
@@ -248,5 +251,21 @@ export const garden: Thing = {
     fence(s, look);
     if (look.arch) arch(s, look);
     return { garden: s.done() };
+  },
+  joins: {
+    town(site) {
+      const { land } = site;
+      homesOf(site).forEach((home, k) => {
+        const plot = gardenBeside(site, home, HALF);
+        if (!plot) return;
+        const { x, z, turn, y } = plot;
+        land.level(x, z, HALF * 1.45, y, 1.1);
+        const [dx, dz] = [Math.sin(turn) * HALF, Math.cos(turn) * HALF];
+        site.deck({ a: [x - dx, y + 0.01, z - dz], b: [x + dx, y + 0.01, z + dz], half: HALF }, true);
+        site.mow(x, z, HALF + 1.6);
+        site.take(x, z, HALF * 1.45);
+        site.put({ x, z, turn, y, look: k % LOOKS.length, seed: 1, index: k });
+      });
+    },
   },
 };

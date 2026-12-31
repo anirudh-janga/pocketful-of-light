@@ -4,8 +4,9 @@ import type { Dice } from '../lib/dice.ts';
 import type { V3 } from '../lib/matrix.ts';
 import { mix, smooth } from '../lib/numbers.ts';
 import { cabbage, salad, straw, strawberry } from './garden-low.ts';
+import { plantedIn } from './garden-plan.ts';
 import { FEET, SOWN, bean, pumpkin, ridge, sunflower } from './garden-tall.ts';
-import { BED } from './garden.ts';
+import { BED, garden } from './garden.ts';
 import type { Plant } from './petals.ts';
 // What grows in a garden, one bed at a time: vegetables in rows, with flowers among them, as farmers' wives in
 // the Alps have always done. Every plant is plump and larger than life, and bends from its own root.
@@ -59,5 +60,13 @@ export const gardenBed: Thing = {
       s.growFrom(at, () => crop.draw({ s, d, at, tall: 0, k, lone: false }));
     });
     return { bed: s.done() };
+  },
+  joins: {
+    town(site) { // wherever there is a garden
+      for (const { at, index } of site.placed.filter((p) => p.thing === garden.id)) {
+        const turn = Math.atan2(at[8], at[10]);
+        for (const bed of plantedIn(index, at, turn)) site.put({ x: bed.at[12], z: bed.at[14], ...bed });
+      }
+    },
   },
 };

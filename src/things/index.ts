@@ -28,7 +28,7 @@ import { weatherHouse } from './weather-house.ts';
 // comes first chooses its ground first.
 export const things = (): Registry => new Registry().add(
   track, bridge, platform, engine, coach,
-  station, halt, clock, weatherHouse, nestBox, mapBoard, chapel, footbridge, farmhouse, garden, gardenBed, barn, lamp, bench,
+  station, halt, clock, weatherHouse, nestBox, mapBoard, chapel, footbridge, farmhouse, barn, lamp, bench, garden, gardenBed,
   maple, birch, larch, spruce, boulder, ...wild, flowers,
   cow, stalled, sheep, lamb, fox, duck, duckling, rabbit, burrow, hare,
 );

@@ -156,10 +156,10 @@ export class Land {
     });
   }
 
-  /** Makes level ground for something to stand on, and keeps the grass off it. */
-  level(x: number, z: number, radius: number, y = this.at(x, z)): number {
+  /** Makes level ground for something to stand on, and keeps the grass off it. It slopes to what is round it over `edge` units. */
+  level(x: number, z: number, radius: number, y = this.at(x, z), edge = 3): number {
     this.near(x, z, radius + FAR, (k, d) => {
-      this.height[k] = mix(y, this.height[k], smooth(radius, radius + 3, d));
+      this.height[k] = mix(y, this.height[k], smooth(radius, radius + edge, d));
       this.toHome[k] = Math.min(this.toHome[k], Math.max(0, d - radius));
     });
     return y;
