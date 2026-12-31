@@ -46,7 +46,7 @@ export const CALM: Senses = {
 };
 
 /** What a thing can ask of the world when it is used. */
-export type Wish = 'hour' | 'season' | 'sound';
+export type Wish = 'hour' | 'season' | 'sound' | 'map';
 
 /** What is heard from a thing now and then: single calls, from a real recording. */
 export interface Voice {

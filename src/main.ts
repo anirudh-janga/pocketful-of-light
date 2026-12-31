@@ -76,6 +76,7 @@ async function begin(): Promise<void> {
     speaker.listen(state.sound); // at once: a browser starts sound only while you press something
     say(state.sound ? 'The valley sings.' : 'The valley is hushed.');
   } });
+  world.life.register('page-map', { granted: ({ wish }) => { if (wish === 'map') void openMap(); } });
   for (const e of ['pointerdown', 'keydown']) addEventListener(e, () => speaker.start());
   for (const moment of ['admitted', 'removed'] as const) {
     world.life.register(`page-${moment}`, { [moment]: () => { you.paths.learn(world); view.relay(); } });
