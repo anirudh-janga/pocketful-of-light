@@ -28,7 +28,7 @@
   {"id":"burrow","how":"added","pull":"#139","why":"Where the rabbits live"},
   {"id":"weather-house","how":"added","pull":"#141","why":"The season is changed at a weather house on the platform"},
   {"id":"odd-hanging","how":"added","pull":"#146","why":"A new oddity"},
-  {"id":"odd-halo","how":"added","pull":"#148","why":"A new oddity"},
+  {"id":"odd-halo","how":"added","pull":"#149","why":"A new oddity"},
   {"id":"land-lawn","how":"added","pull":"#142","why":"Grass is mown, grazed or left to grow"},
   {"id":"odd-boxes","how":"added","pull":"#143","why":"A new oddity"},
   {"id":"nest-box","how":"added","pull":"#144","why":"Sound is hushed at a nest box on the station house"}
