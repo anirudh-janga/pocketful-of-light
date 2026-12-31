@@ -13,6 +13,8 @@ const LOOKS = [
   { name: 'All timber', wall: '#a6764c', wood: '#7c5236', roof: '#6f6a69', shutter: '#d9b25c', flowers: ['#d8433f', '#f5f0e2'] },
 ] as const;
 
+const YARD = 5.5; // units from the middle of the house to where its lawn ends
+
 export const farmhouse: Thing = {
   id: 'farmhouse', name: 'Farmhouse', group: 'Homes and buildings', place: 'Firnmere', looks: LOOKS.map((l) => l.name), variants: 2, solid: 2.2,
   size: { wide: 11.7, long: 12, high: 9 },
@@ -62,6 +64,7 @@ export const farmhouse: Thing = {
     town(site) {
       site.plots(1.95).forEach((p, i) => {
         const y = site.land.level(p.x, p.z, 2.05) - 0.02;
+        site.mow(p.x, p.z, YARD);
         site.put({ x: p.x, z: p.z, turn: p.turn, y, look: i % LOOKS.length, seed: (i % 2) + 1 });
       });
     },

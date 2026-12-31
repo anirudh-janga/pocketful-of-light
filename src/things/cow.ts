@@ -252,6 +252,7 @@ export const cow: Thing<Walking> = {
       const d = site.dice('herds');
       const { land } = site;
       for (const [hx, hz] of PASTURES) {
+        site.graze(hx, hz, 13, 0.55);
         for (let k = 0, got = 0; k < 60 && got < 4; k++) {
           const [x, z] = [hx + d.between(-9, 9), hz + d.between(-7, 7)];
           if (!site.open(x, z, 1.6) || land.slope(x, z) > 0.35 || !site.free(x, z, 0.8)) continue;

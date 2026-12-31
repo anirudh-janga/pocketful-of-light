@@ -23,6 +23,13 @@ export const NEAR_MARKS = `
   float below=gr*smoothstep(.38,.41,lane)*(1.-smoothstep(2.,9.,DD))*smoothstep(.1,.5,map.a)*(1.-smoothstep(.1,.8,uSnow));
   float hollow=mix(.5,.72,smoothstep(1.5,5.,distance(vW.xz,cameraPosition.xz))); // right at your feet a gap is deep shade
   if(below>0.) diffuseColor.rgb*=mix(1.,hollow+.1*(1.-smoothstep(0.,.16,tuft(vW.xz,MEADOW_TUFT).z)),below);
+  // short grass does not hide the ground, so the ground itself is drawn as grass: fine blades, lying every way
+  float turf=gr*smoothstep(.62,.35,map.a)*smoothstep(.05,.12,map.a)*smoothstep(.38,.41,lane)*smoothstep(1.,1.3,map.g*8.)*(1.-smoothstep(9.,22.,DD))*(1.-uSnow);
+  if(turf>0.){
+  vec2 one=vec2(vW.x*.8+vW.z*.6,vW.z*.8-vW.x*.6)*vec2(42.,150.), two=vec2(vW.x*.6-vW.z*.8,vW.z*.6+vW.x*.8)*vec2(42.,150.);
+  float nap=mix(gn(one),gn(two),smoothstep(.42,.58,gn(vW.xz*7.+4.)))-.5;
+  diffuseColor.rgb*=1.+turf*(nap*mix(.24,.5,smoothstep(.6,1.8,DD))*fine(one)+(gn(vW.xz*9.)-.5)*.14);
+  }
   vec2 fc=floor(X*1.9),fp=fract(X*1.9)-.5-(vec2(gh(fc+3.),gh(fc+8.))-.5)*.5;
   float pn=gn(X*.11+20.),kind=floor(gn(X*.07+51.)*5.99);
   vec3 fl=kind<2.?vec3(.95,.93,.86):kind<3.?vec3(.95,.72,.1):kind<4.?vec3(.8,.09,.06):vec3(.16,.26,.8);

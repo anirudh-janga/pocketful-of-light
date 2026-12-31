@@ -35,6 +35,9 @@ function landColour(map: MapPlan, x: number, y: number, z: number, up: number, w
   return ice > 0 ? blend(c, blend(SNOW, ICE, noise(x / 6, z / 3) * 0.7), smooth(0.05, 0.5, ice)) : c;
 }
 
+/** No meadow is one height: here it stands a little lower than there. */
+const uneven = (x: number, z: number): number => mix(0.7, 1, smooth(0.3, 0.65, noise(x / 9 + 30, z / 9)));
+
 export interface Cover {
   normal: Float32Array;
   /** the colour of the bare ground */
@@ -99,7 +102,7 @@ export function coverOf(land: Land): Cover {
       c.grass.set([screen(g[0]), screen(g[1]), screen(g[2]), 255 * (1 - land.litter[k])], k * 4);
       const low = smooth(44, 32, y + noise(x / 6, z / 6) * 8) * (1 - snow);
       const bare = land.map.ice(x, z) > 0 ? 0 : 1 - land.shade[k] * 0.25;
-      const long = smooth(0.4, 0.5, up) * smooth(0.25, 0.9, land.toWater[k]) * low * bare * land.cropped(x, z);
+      const long = smooth(0.4, 0.5, up) * smooth(0.25, 0.9, land.toWater[k]) * low * bare * land.kept[k] * uneven(x, z);
       c.map.set([...[land.toLane[k], land.toRail[k], land.toHome[k]].map((d) => (Math.max(0, d) / FAR) * 255), long * 255], k * 4);
     }
   }
