@@ -31,7 +31,7 @@
     "middle": [[0, 1100, 620]],
     "ours": { "id": "land-stream", "act": "", "turn": 0.4, "high": 0.22, "zoom": 0.55 },
     "learned": [
-      "White water stays where the rock under it is. It swells, breaks and dies down in half a second to a second, then starts again.",
+      "White water stays in one place, as it would over a rock on the bed. It swells, breaks and dies down in half a second to a second, then starts again.",
       "Only small flecks and glints travel with the water, in thin lines that bend round the slower patches.",
       "Between them the water is clear, and the bed shows through, brown and gold.",
       "In ours every white patch slides down the stream at one speed, which is why it looks like a moving sheet."

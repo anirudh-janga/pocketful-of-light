@@ -2592,7 +2592,7 @@
             "position": 2,
             "title": "Let the river flow like a river",
             "goal": "You could watch it for an hour.",
-            "details": "Water runs quicker in the middle and where it is steep or narrow, turns behind a stone, breaks white over a drop, and slows into the lake. Work out the speed from the slope, width and depth of the bed the map already has, and draw foam and ripples from that speed. Film of a real stream (npm run film -- stream) shows that white water stays where the rock under it is, swelling and dying down, while only small flecks travel. In ours every white patch slides along at one speed.",
+            "details": "Water runs quicker in the middle and where it is steep or narrow, turns behind a stone, breaks white over a drop, and slows into the lake. Work out the speed from the slope, width and depth of the bed the map already has, and draw foam and ripples from that speed. Film of a real stream (npm run film -- stream) shows that white water stays in one place, swelling and dying down, while only small flecks travel. In ours every white patch slides along at one speed.",
             "status": "todo",
             "assignee": "",
             "blocked_reason": "",
