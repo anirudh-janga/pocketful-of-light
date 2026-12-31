@@ -5,10 +5,12 @@ import type { V3 } from '../lib/matrix.ts';
 import { light } from '../style/index.ts';
 import { COACH, ENGINE, SEAT } from '../things/train.ts';
 import { standing } from '../world/timetable.ts';
-import type { World } from '../world/world.ts';
+import type { Being, World } from '../world/world.ts';
 import { boarding } from './boarding.ts';
 import { Reach } from './reach.ts';
 import type { Offer, Sight } from './reach.ts';
+import { eyesOf, resting, rise, settle, sitOn, stillness, turned } from './resting.ts';
+import type { Rest } from './resting.ts';
 import { EYE, PACE, Paths } from './walk.ts';
 // You, and what your eyes see. Either on foot, or in a seat by a window. From the train
 // you can also look at it from outside. What you want comes in as wishes, not keys.
@@ -33,6 +35,8 @@ export class Explorer {
   private y: number;
   private seen: number; // your eyes follow your feet a little behind, so that steps are not felt
   private speed = 0;
+  /** on a bench, or getting on or off one */
+  private rest: Rest | null = null;
   /** round the train, when you look from outside */
   private round = { turn: 0.9, high: 0.2 };
   private readonly prints: [x: number, z: number][] = [];
@@ -42,6 +46,7 @@ export class Explorer {
     this.paths = new Paths(world.site).learn(world);
     this.reach = new Reach(world);
     this.reach.add(boarding(world, () => this.board()));
+    this.reach.add(resting(world, (b) => this.sit(b), () => !!this.rest));
     const { you } = world.state;
     this.y = this.paths.floor(you.x, you.z, 1e3) ?? world.land.at(you.x, you.z);
     this.seen = this.y;
@@ -75,6 +80,7 @@ export class Explorer {
   /** What there is to do here, if anything. */
   offer(): Offer | null {
     const { state, land } = this.world;
+    if (this.rest) return this.rest.down === 1 && this.since < SHOWN ? { text: 'Get up', act: () => this.getUp(), at: this.lap() } : null;
     if (!state.you.aboard) return this.reach.offer(this.sight());
     const at = (x: number, y: number, z: number): V3 => apply(this.middle().elements, [x, y, z]);
     if (standing(land.railway, state.time)) return { text: 'Get off here', act: () => this.leave(), at: at(0, 0.8, 1.6) };
@@ -86,7 +92,7 @@ export class Explorer {
   /** A tap or a click on the picture, from -1 to 1 across and up. On the train it leans out, or sits down again. */
   tap(x: number, y: number): void {
     if (this.world.state.you.aboard) this.see(this.way === 'eyes' ? 'beside' : 'eyes');
-    else this.reach.tap(this.sight(x, y));
+    else if (!this.reach.tap(this.sight(x, y)) && this.rest) this.since = 0; // the way to get up is shown again
   }
   /** Where you look from, and which way: straight on, or through a spot on the picture. */
   private sight(x = 0, y = 0): Sight {
@@ -103,6 +109,44 @@ export class Explorer {
     return { x: (p.x + 1) / 2, y: (1 - p.y) / 2, ahead };
   }
 
+  private sit(b: Being): void {
+    const { x, y, z } = this.camera.position;
+    this.rest = sitOn(b, [x, y, z]);
+    [this.zoom, this.speed, this.since] = [1, 0, 0];
+  }
+  private getUp(): void {
+    const { rest } = this;
+    if (!rest || rest.rising) return;
+    const [x, z] = rest.before;
+    this.rest = rise(rest, this.paths.floor(x, z, 1e3) ?? this.world.land.at(x, z));
+  }
+  /** Just before you, low down, where a label is out of the way of the view. */
+  private lap(): V3 {
+    const [x, y, z] = this.rest!.eyes;
+    const { turn } = this.world.state.you;
+    return [x - Math.sin(turn), y - 0.42, z - Math.cos(turn)];
+  }
+  /** How still it has become round you, 0 to 1, for what you hear. */
+  get still(): number {
+    return stillness(this.rest);
+  }
+  /** Sits you down or lets you up, a little further. A wish to walk gets you up. */
+  private settle(dt: number, walks: boolean): void {
+    const { you } = this.world.state;
+    if (walks) this.getUp();
+    const before = this.rest!;
+    this.rest = settle(before, dt);
+    const { down, rising } = this.rest ?? { down: 0, rising: true };
+    if (!rising) {
+      you.turn += turned(before, before.down, down, you.turn);
+      you.pitch *= Math.exp(-dt * 3 * (1 - down));
+    }
+    if (down === 1) [you.x, you.z] = before.before;
+    if (this.rest) return;
+    [you.x, you.z] = [before.stood[0], before.stood[2]];
+    this.y = this.seen = before.stood[1] - EYE;
+  }
+
   private middle(): THREE.Matrix4 {
     const coach = this.world.beings.filter((b) => b.thing.id === 'coach')[1] ?? this.world.beings.find((b) => b.thing.id === 'coach');
     return new THREE.Matrix4().fromArray(coach?.at ?? new THREE.Matrix4().elements);
@@ -110,6 +154,7 @@ export class Explorer {
   /** Takes your seat by the window. A visit begins there, and so does every ride. */
   board(): void {
     const { you } = this.world.state;
+    this.rest = null;
     you.aboard = true;
     you.turn = -Math.PI / 2; // out of the window, over the lake
     you.pitch = -0.05;
@@ -142,7 +187,8 @@ export class Explorer {
   step(dt: number, w: Wishes): void {
     this.since += dt;
     const { you } = this.world.state;
-    const wanted = you.aboard ? 0 : Math.min(1, Math.hypot(w.ahead, w.aside)) * PACE * (w.hurry ? 2.4 : 1);
+    if (this.rest) this.settle(dt, Math.hypot(w.ahead, w.aside) > 0.1);
+    const wanted = you.aboard || this.rest ? 0 : Math.min(1, Math.hypot(w.ahead, w.aside)) * PACE * (w.hurry ? 2.4 : 1);
     this.speed += (wanted - this.speed) * (1 - Math.exp(-dt * 8));
     if (wanted > 0) {
       const [s, c] = [Math.sin(you.turn), Math.cos(you.turn)];
@@ -181,7 +227,8 @@ export class Explorer {
       camera.quaternion.setFromRotationMatrix(m)
         .multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(you.pitch, you.turn, 0, 'YXZ')));
     } else {
-      camera.position.set(you.x, this.seen + EYE, you.z);
+      if (this.rest) camera.position.set(...eyesOf(this.rest));
+      else camera.position.set(you.x, this.seen + EYE, you.z);
       camera.quaternion.setFromEuler(new THREE.Euler(you.pitch, you.turn, 0, 'YXZ'));
     }
     camera.fov = (Math.atan(Math.tan((FIELD * Math.PI) / 360) / this.zoom) * 360) / Math.PI;

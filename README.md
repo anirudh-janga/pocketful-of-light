@@ -26,6 +26,7 @@ On an iPad, *Share → Add to Home Screen* runs it full-screen.
 | **Change the hour** | Turn on the clock on the station platform, or press T | Tap the clock |
 | **Change the season** | Bring in the next one at the weather house, on the platform too, or press Y | Tap the weather house |
 | **Hush the valley** | Click the nest box on the front of the station house, or press H. The same lets it sing again | Tap the nest box |
+| **Sit on a bench** | Click it from in front, or press E. Walk to get up again | Tap it, and push the left stick to get up |
 | **Light a lamp, or put it out** | Click one beside the lane when you stand by it, or press E. It goes by the hour again from the next evening or morning | Tap the lamp |
 | **Open the map** | The Map button, or M | The Map button |
 

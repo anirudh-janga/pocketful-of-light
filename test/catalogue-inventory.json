@@ -1,6 +1,6 @@
 {
  "about": "Every entry of the catalogue, one row each. npm run inventory writes it again from the catalogue; stories, defects and changes are written by hand. study, drawing, check and the story of a defect are in agenda.",
- "revision": "f08788e",
+ "revision": "abee2aa",
  "since": "e29820d",
  "changes": [
   {"id":"odd-sundial","how":"added","pull":"#81","why":"A new oddity"},
@@ -27,6 +27,7 @@
   {"id":"animal-rabbit","how":"renamed","to":"rabbit","pull":"#138","why":"The sketch was drawn again"},
   {"id":"animal-sheep","how":"renamed","to":"sheep","pull":"#155","why":"The sketch was drawn again, in two coats"},
   {"id":"lamb","how":"added","pull":"#155","why":"The young of the sheep"},
+  {"id":"bench","how":"added","pull":"#160","why":"Somewhere to sit, where the view is good"},
   {"id":"burrow","how":"added","pull":"#139","why":"Where the rabbits live"},
   {"id":"weather-house","how":"added","pull":"#141","why":"The season is changed at a weather house on the platform"},
   {"id":"odd-hanging","how":"added","pull":"#146","why":"A new oddity"},
@@ -152,6 +153,7 @@
   {"id":"home-lavender-shop","name":"Blue shop","group":"Homes and buildings","kind":"sketch","stands":"sketch","looks":["1","2","3","4"],"acts":[],"links":["old-home-lavender-shop"],"study":"POL-668","drawing":"POL-681"},
   {"id":"footbridge","name":"Wooden footbridge","group":"Round the houses","kind":"thing","stands":"world","looks":["Long","Short"],"acts":[],"links":["old-footbridge"],"study":"POL-146","drawing":"POL-161"},
   {"id":"lamp","name":"Lane lantern","group":"Round the houses","kind":"thing","stands":"world","looks":[],"acts":["","lit","out","pull"],"links":[],"study":"POL-147","drawing":"POL-162"},
+  {"id":"bench","name":"Bench","group":"Round the houses","kind":"thing","stands":"world","looks":["Red boards","Half a log"],"acts":[],"links":[],"study":"POL-155","drawing":"POL-170"},
   {"id":"fence","name":"Garden fence","group":"Round the houses","kind":"sketch","stands":"sketch","looks":[],"acts":[],"links":["old-fence"],"study":"POL-148","drawing":"POL-163"},
   {"id":"washing","name":"Washing line","group":"Round the houses","kind":"sketch","stands":"sketch","looks":[],"acts":[],"links":["old-washing"],"study":"POL-149","drawing":"POL-164","defects":[{"story":"POL-176","what":"Stiff washing"}]},
   {"id":"beehives","name":"Beehives","group":"Round the houses","kind":"sketch","stands":"sketch","looks":[],"acts":[],"links":["old-beehives"],"study":"POL-150","drawing":"POL-165","defects":[{"story":"POL-177","what":"Sealed, ring-shaped hives"}]},

@@ -15,6 +15,8 @@ export interface Spot {
   /** how large it is to tap, and how near you have to be */
   round: number;
   near: number;
+  /** how far over it the label stands */
+  over?: number;
   text(): string | null;
   act(): void;
 }
