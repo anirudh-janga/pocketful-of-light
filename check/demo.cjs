@@ -338,6 +338,10 @@ play(4311, '?still', READY, async (p, must) => {
       return unlike(a, dots(demo.view.renderer)) > 1;
     }, season));
   }
+  await see(async () => { // the chapel was only just let in
+    await demo.store.settled();
+    demo.frame(0.01);
+  });
   await screenshot(p, 'winter');
   const cold = await see(() => { // it is winter now
     const { view, world } = demo;

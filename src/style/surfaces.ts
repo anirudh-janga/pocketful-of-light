@@ -63,7 +63,7 @@ const MARKS = `
     base*=.9+.16*smoothstep(-.6,.6,Ln.y); }
   else if(${STEM}){ base*=.82+.36*smoothstep(0.,.2,q3.y); }
   else if(${is('leafy')}){ base=mix(base*1.18,vec3(.42,.2,.05),uAutumn); }
-  float snow=uSnow*vSnowy*smoothstep(.3,.62,Nw.y+(gn(vWorld.xz*2.3)-.5)*.3); if(${is('lamp')}||${is('glass')}) snow=0.;
+  float snow=uSnow*vSnowy*smoothstep(.3,.62,Nw.y+(gn(vWorld.xz*2.3)-.5)*.3); if(${is('lamp')}||${is('glass')}||${is('flame')}) snow=0.;
   if(all(greaterThan(vLocal,uRoomLow))&&all(lessThan(vLocal,uRoomHigh))) snow=0.; // none falls indoors
   diffuseColor.rgb=mix(base,vec3(.95,.965,1.),snow);`;
 
@@ -82,6 +82,7 @@ const FINISH = `{ vec3 own=diffuseColor.rgb, V=normalize(vViewPosition), Vw=inve
   if(${is('glass')}){ float on=smoothstep(.25,1.5,uLamp); vec3 sky=mix(uHor,uZen,pow(clamp(r.y,0.,1.),.55)); vec3 dark=own*(uSky*.22+uSunC*.03);
     outgoingLight=mix(dark,vec3(1.,.66,.3)*(.75+.4*gn(vLocal.xy*7.)),on); outgoingLight=mix(outgoingLight,sky,(.16+.6*fr)*mix(.8,.25,on)); }
   if(${is('lamp')}) outgoingLight=mix(own*(uSky*.5+uSunC*.2),own*vec3(1.6,1.25,.8),smoothstep(0.,1.,uLamp));
+  if(${is('flame')}) outgoingLight=own*mix(vec3(1.12,.95,.62),vec3(1.6,1.25,.8),smoothstep(0.,1.,uLamp));
   vec3 low=step(uRoomLow,vLocal), high=step(vLocal,uRoomHigh); float inside=low.x*low.y*low.z*high.x*high.y*high.z;
   outgoingLight+=own*inside*mix(uSky*.24,vec3(1.,.72,.42)*(.42+.3*smoothstep(uRoomLow.y,uRoomHigh.y,vLocal.y)),smoothstep(.2,1.4,uLamp)); }
   #include <opaque_fragment>

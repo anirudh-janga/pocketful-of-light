@@ -11,6 +11,8 @@ export const KIND = {
   pied: 12,
   /** a stem that grows from the ground, and all it carries: it also leans out of the way of your feet */
   flower: 13,
+  /** glass with a flame behind it that is burning, whatever the hour; a lamp only shines when it grows dark */
+  flame: 14,
 } as const;
 export type Kind = keyof typeof KIND;
 export interface Paint {
