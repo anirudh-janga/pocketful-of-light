@@ -1345,7 +1345,7 @@
                 "position": 3,
                 "text": "Only the map keeps a button of its own on the screen.",
                 "status": "pending",
-                "evidence": "Open. The train (PR 125) and the hour are done; the season, sound and the map are left.",
+                "evidence": "Open. The train (PR 125), the hour (PR 130) and the season (PR 141) are done; sound and the map are left.",
                 "checked_by": "",
                 "checked_at": null
               }
