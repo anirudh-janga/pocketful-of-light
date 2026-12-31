@@ -84,7 +84,9 @@ export class Reach {
     const year = { season, ice: iceOn(season, day + hour / 24) };
     for (const b of world.beings) {
       const { use } = b.thing;
-      if (!use || !b.awake || Math.hypot(b.at[12] - you.x, b.at[14] - you.z) > Math.max(call, use.near) + 1) continue;
+      if (!use || !b.awake) continue;
+      const aside = Math.hypot(use.middle[0], use.middle[2]); // a bell rope is far from the middle of its chapel
+      if (Math.hypot(b.at[12] - you.x, b.at[14] - you.z) > Math.max(call, use.near) + aside + 1) continue;
       const at = apply(b.at, use.middle);
       const near = gap(at) <= use.near;
       if ((!near && !(use.call && gap(at) <= call)) || (use.front && !this.faces(b))) continue;

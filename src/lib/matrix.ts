@@ -35,6 +35,9 @@ export function apply(m: Mat4, [x, y, z]: V3): V3 {
   ];
 }
 
+/** `m`, but about a spot and not about 0: for a part that was drawn where it hangs. */
+export const around = (m: Mat4, [x, y, z]: V3): Mat4 => times(times(stand(x, y, z), m), stand(-x, -y, -z));
+
 export const minus = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 export const cross = (a: V3, b: V3): V3 =>
   [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];

@@ -56,6 +56,10 @@ export interface Voice {
   loud: number;
   /** whose calls it may answer, by `id` */
   answers: readonly string[];
+  /** how high above its foot it is heard from, in units */
+  high?: number;
+  /** for what is only heard when you use it, such as a bell: seconds after that, and how hard each stroke is */
+  rung?: readonly (readonly [after: number, hard: number])[];
 }
 
 /** Something you can do to a thing when you are close to it, by a tap or with E. */

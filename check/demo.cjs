@@ -360,9 +360,9 @@ play(4311, '?still', READY, async (p, must) => {
   must('M opens it, and so does Close put it away', await see(() => !document.querySelector('#map').open));
 
   must('a thing can be let in', await see(() => {
-    demo.world.admit('chapel');
+    demo.world.admit('larch');
     demo.frame(0.1);
-    return demo.world.beings.some((b) => b.thing.id === 'chapel');
+    return demo.world.beings.some((b) => b.thing.id === 'larch');
   }));
   await see(() => { // out in the open, where the year shows
     const { you } = demo.world.state;
@@ -380,7 +380,7 @@ play(4311, '?still', READY, async (p, must) => {
       return unlike(a, dots(demo.view.renderer)) > 1;
     }, season));
   }
-  await see(async () => { // the chapel was only just let in
+  await see(async () => { // the larches were only just let in
     await demo.store.settled();
     do demo.frame(0.01); while (demo.view.crowd.waiting); // a few shapes are taken in with every picture
   });

@@ -36,7 +36,7 @@ async function begin(): Promise<void> {
   state.time = opening(land.railway.length);
   you.board(); // every visit begins by the window
   const speaker = new Speaker(land.streams, firnmere.lake, () => world.treetops(), () => world.callers(view.year));
-  world.life.register('page-voices', { used: ({ being }) => speaker.petted(callerOf(being)) });
+  world.life.register('page-voices', { used: ({ being }) => speaker.used(callerOf(being)) });
   const pace = new Pace(view);
 
   let map: MapPage | null = null;

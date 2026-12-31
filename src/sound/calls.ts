@@ -1,8 +1,6 @@
 import { SLOT, another, carries, quiet, wait, whoAnswers, whoCalls } from './callers.ts';
 import type { Caller, Calling } from './callers.ts';
-import { place } from './desk.ts';
-import type { Place } from './desk.ts';
-import { side } from './water.ts';
+import { Here } from './here.ts';
 import type { Listener, Moment } from './thrush.ts';
 // The animals near you, calling now and then from where they stand. Few calls and long quiet between them.
 const NIGHT = 0.25; // with more stars out than this, they are asleep
@@ -10,8 +8,6 @@ const ANSWERED = 0.6; // the share of calls that get an answer
 const STROKED = 0.5; // seconds after you pet one, that it is heard
 const AGAIN = 9; // seconds before petting is answered once more
 const FULL = 3; // no more than this many are ever waiting or calling
-
-interface Live { who: Calling; from: Place; loud: GainNode }
 
 export class Calls {
   /** seconds until somebody calls */
@@ -24,7 +20,7 @@ export class Calls {
   private readonly open: (name: string) => Promise<AudioBuffer | null>;
   private readonly known = new Map<string, AudioBuffer | null>();
   private readonly last = new Map<string, number>();
-  private readonly live = new Set<Live>();
+  private readonly live = new Set<Here>();
   private waiting: { who: Calling; left: number; answered: boolean }[] = [];
   private stroked = 0;
 
@@ -46,7 +42,7 @@ export class Calls {
 
   update(you: Listener, now: Moment, dt: number): void {
     const ears = { x: you.x, y: you.high, z: you.z };
-    for (const l of this.live) this.hear(l, you, now.inside);
+    for (const h of this.live) h.hear(you, now.inside);
     this.stroked -= dt;
     this.due -= dt;
     if (this.due <= 0) {
@@ -81,32 +77,15 @@ export class Calls {
       if (b === null) this.waiting.push({ who, left: 0.2, answered }); // it is still on its way
       return;
     }
-    const { c } = this;
     const k = another(Math.round(b.duration / SLOT), this.last.get(calls) ?? -1, Math.random());
     this.last.set(calls, k);
-    const [s, loud, from] = [c.createBufferSource(), c.createGain(), place(c, this.out)];
-    const l: Live = { who, from, loud };
-    s.buffer = b;
-    s.connect(loud).connect(from.into);
-    loud.gain.value = 0;
-    this.live.add(l);
-    this.hear(l, you, inside);
-    s.onended = () => {
-      from.away();
-      this.live.delete(l);
-    };
-    s.start(0, k * SLOT, SLOT);
+    const h = new Here(this.c, this.out, who, { of: b, at: k * SLOT, long: SLOT, carries: (ears) => carries(who, ears) }, (over) => this.live.delete(over));
+    this.live.add(h);
+    h.hear(you, inside);
     this.told.push({ id: who.id, far: Math.hypot(who.x - you.x, who.z - you.z), loud: carries(who, { x: you.x, y: you.high, z: you.z }) });
     if (this.told.length > 20) this.told.shift();
     if (answered || Math.random() > ANSWERED) return;
     const other = whoAnswers(this.all(), who);
     if (other) this.soon(other, SLOT * 0.7 + wait(Math.random()), true);
-  }
-
-  private hear({ who, from, loud }: Live, { x, z, high, ahead }: Listener, inside: boolean): void {
-    const far = Math.hypot(who.x - x, who.z - z) || 1;
-    const { right, behind } = side({ x: (who.x - x) / far, z: (who.z - z) / far }, ahead);
-    from.turn(right, behind);
-    loud.gain.setTargetAtTime(carries(who, { x, y: high, z }) * (inside ? 0.7 : 1), this.c.currentTime, 0.03);
   }
 }

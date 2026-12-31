@@ -22,10 +22,12 @@ export interface Being {
   awake: boolean;
 }
 
-/** An animal, as it is heard. */
+/** An animal or a bell, as it is heard. */
 export interface Caller { id: string; voice: Voice | null; x: number; y: number; z: number }
-export const callerOf = ({ thing, placement, at }: Being): Caller =>
-  ({ id: thing.id, voice: thing.voice?.(placement.look) ?? null, x: at[12], y: at[13], z: at[14] });
+export const callerOf = ({ thing, placement, at }: Being): Caller => {
+  const voice = thing.voice?.(placement.look) ?? null;
+  return { id: thing.id, voice, x: at[12], y: at[13] + (voice?.high ?? 0), z: at[14] };
+};
 
 const WAKE = 75; // units: nearer than this it has a life of its own
 const SLEEP = 90;
@@ -92,7 +94,7 @@ export class World {
     });
   }
 
-  /** Everybody with a voice who is awake and out at this time of year. */
+  /** Everything with a voice that is awake and out at this time of year. */
   callers(year: Year): Caller[] {
     return this.beings.filter((b) => b.awake && b.thing.voice && (b.thing.about?.(b.placement.look, year) ?? 1) > 0.5).map(callerOf);
   }

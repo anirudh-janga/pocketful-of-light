@@ -133,6 +133,28 @@ const animals = async ([name, many, loud, far]) => {
   return { seconds: b.duration, say };
 };
 
+/** Runs in the page: one pull of the bell rope on a quiet day, from `far` units below the bell: how much louder it gets, and the peak. */
+const bell = async (far) => {
+  const { desk, loop, tolls, LOUD } = demo.speaker.parts;
+  const voice = demo.world.registry.get('chapel').voice(0);
+  const c = new OfflineAudioContext(1, 44100 * 14, 44100);
+  const out = desk(c);
+  out.gain.value = LOUD;
+  for (const [bed, much] of [['day', 0.9], ['pines', 0.2]]) loop(c, globalThis.heard[bed], out, 0).gain.value = much;
+  for (const [after, hard] of voice.rung) {
+    const [s, g] = [c.createBufferSource(), c.createGain()];
+    s.buffer = globalThis.heard.bell;
+    g.gain.value = hard * tolls({ x: 0, y: far, z: 0, voice }, { x: 0, y: 0, z: 0 });
+    s.connect(g).connect(out);
+    s.start(1.5 + after);
+  }
+  const d = (await c.startRendering()).getChannelData(0);
+  const [long, loud] = [17640, []];
+  for (let at = 0; at + long <= d.length; at += long / 4) loud.push(10 * Math.log10(d.subarray(at, at + long).reduce((sum, v) => sum + v * v, 0) / long));
+  return { rise: Math.max(...loud.slice(4).map((v, k) => v - loud[k])), over: Math.max(...loud) - Math.max(...loud.slice(0, 11)),
+    peak: d.reduce((m, v) => Math.max(m, Math.abs(v)), 0) };
+};
+
 /** Runs in the page: how loud the stream is in each ear, in dB, and how much of that is bright, when it lies there. */
 const ears = async ([right, behind]) => {
   const { loop, place } = demo.speaker.parts;
@@ -183,6 +205,12 @@ play(4319, '?still', 'globalThis.demo && document.body.classList.contains("ready
     must(`each call of ${name} is heard beside you`, close.say.every((s) => s.over > 3 && s.over < 18), JSON.stringify(close.say));
     must(`and softly from 60 metres`, away.say.every((s) => s.over > -12 && s.over < 6), JSON.stringify(away.say));
   }
+
+  const [under, over, none] = [await p.evaluate(bell, 3), await p.evaluate(bell, 40), await p.evaluate(bell, 1e9)];
+  if (process.env.SAY) console.log('bell', JSON.stringify([under, over, none]));
+  must('the bell does not make you jump, right under it', under.rise < SUDDEN && under.peak < 0.92, JSON.stringify(under));
+  must('it rings out over the birds there', under.over - none.over > 4, JSON.stringify(under));
+  must('and softly from 120 metres', over.over - none.over < 3, JSON.stringify(over));
 
   const [front, east, back] = [await p.evaluate(ears, [0, 0]), await p.evaluate(ears, [1, 0]), await p.evaluate(ears, [0, 1])];
   if (process.env.SAY) console.log(JSON.stringify({ front, east, back }));
@@ -272,4 +300,26 @@ play(4319, '?still', 'globalThis.demo && document.body.classList.contains("ready
   });
   must('an animal near you calls', flock.first === 1 && flock.told.every((t) => t.far < 26 && t.loud > 0), JSON.stringify(flock));
   must('and one that you pet has something to say', flock.petted === 1 && flock.told.at(-1).id === 'sheep', JSON.stringify(flock));
+
+  // the bell: every stroke of one pull is heard, no sooner than it is seen
+  const rung = await p.evaluate(async () => {
+    const { speaker, world, live } = demo;
+    const { you } = world.state;
+    const chapel = world.beings.find((b) => b.thing.id === 'chapel');
+    Object.assign(you, { aboard: false, x: chapel.at[12] + chapel.at[8] * 4, z: chapel.at[14] + chapel.at[10] * 4 });
+    you.y = you.seen = world.land.at(you.x, you.z);
+    const now = { hour: 11, stars: 0, time: 0, inside: false, year: speaker.parts.yearOf(0, 12, 0) };
+    const go = (dt) => {
+      live(dt);
+      speaker.update({ x: you.x, z: you.z, high: you.y + 0.55, ahead: [0, -1] }, now, dt);
+    };
+    for (let k = 0; k < 12; k++) go(0.1);
+    for (let k = 0; k < 80 && !speaker.ring.known.get('bell'); k++) await new Promise((ok) => setTimeout(ok, 50));
+    world.use(chapel);
+    go(0.1);
+    const early = speaker.ring.told.length;
+    for (let k = 0; k < 40; k++) go(0.1);
+    return { early, told: speaker.ring.told, strikes: chapel.thing.voice(0).rung.length };
+  });
+  must('one pull of the rope, and every stroke of the bell is heard', rung.early === 0 && rung.told.length === rung.strikes, JSON.stringify(rung));
 });
