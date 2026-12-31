@@ -446,6 +446,26 @@ play(4311, '?still', READY, async (p, must) => {
     demo.frame(0.01);
   });
   await screenshot(p, 'winter');
+  // Edges thinner than a dot once left single brown dots all over a snowy roof, where edges are smoothed afterwards.
+  const specks = await see(() => {
+    demo.frame(0.01);
+    const from = demo.view.renderer.domElement;
+    const c = document.createElement('canvas');
+    const [w, h] = [c.width, c.height] = [from.width, from.height];
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(from, 0, 0);
+    const d = g.getImageData(0, 0, w, h).data;
+    const light = (k) => 0.3 * d[k * 4] + 0.59 * d[k * 4 + 1] + 0.11 * d[k * 4 + 2];
+    let n = 0;
+    for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+      const k = y * w + x;
+      const round = Math.min(...[-w - 1, -w, -w + 1, -1, 1, w - 1, w, w + 1].map((by) => light(k + by)));
+      if (round > 180 && round - light(k) > 30) n++;
+    }
+    return { n, w, h, smoothed: demo.view.painter.whole };
+  });
+  must('no specks on the snow', specks.n < 60, JSON.stringify(specks));
+  if (process.env.SAY) console.log('specks', JSON.stringify(specks));
   const cold = await see(() => { // it is winter now
     const { view, world } = demo;
     const drawn = [...view.crowd.families].filter(([key, f]) => /^(cow|flowers)\|/.test(key)
