@@ -10,6 +10,7 @@ export const STANDARDS: Readonly<Record<string, Standard>> = {
   clock: { high: [2.6, 4], source: 'Dials on platforms are 50 to 80 cm across, https://www.mobatime.com/product/metroline; the height is our choice: over your head, and in reach of your eye' },
   'weather-house': { high: [1.8, 2.4], source: 'The real ones are about 20 cm high and hang indoors, https://en.wikipedia.org/wiki/Weather_house; ours stands out of doors with its stage a little under your eyes, which is our choice' },
   'nest-box': { high: [0.25, 0.6], source: 'A box for tits is about 25 cm high; ours is twice that, so that the bird in it can be seen. https://en.wikipedia.org/wiki/Nest_box' },
+  'map-board': { wide: [1, 2.6], high: [2, 3.2], source: 'Map boards in Swiss towns and at stations have a panel of 89.5 by 128 cm, the F4 poster, or wider, https://de.wikipedia.org/wiki/Plakat; the height of the roof is our choice' },
   bench: { wide: [1.5, 2], high: [0.75, 1], source: 'Red benches stand all over the Swiss Alps, https://www.swisscommunity.org/en/news-media/swiss-revue/article/switzerland-and-its-bench-culture; the measures are our reckoning, from a seat at the height of a chair' },
   cow: { high: [1.2, 1.6], long: [2, 2.7], source: 'Alpine dairy cattle, about 1.4 m at the withers. https://en.wikipedia.org/wiki/Simmental_cattle' },
   fox: { high: [0.35, 0.5], long: [0.8, 1.45], source: 'Red fox: 35 to 50 cm at the shoulder. https://en.wikipedia.org/wiki/Red_fox' },
