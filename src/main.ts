@@ -7,6 +7,8 @@ import { Land } from './map/land.ts';
 import { Explorer } from './player/explorer.ts';
 import { Hands } from './player/hands.ts';
 import { showGate } from './page/sheets.ts';
+import * as desk from './sound/desk.ts';
+import { mixOf } from './sound/mix.ts';
 import { Speaker } from './sound/speaker.ts';
 import { things } from './things/index.ts';
 import { ADMITTED } from './world/admitted.ts';
@@ -85,7 +87,7 @@ async function begin(): Promise<void> {
       high: y, time: state.time, winter: state.season === 3 ? 1 : 0, ice: view.year.ice, inside: state.you.aboard && you.way === 'eyes',
     }, dt);
   };
-  Object.assign(globalThis, { demo: { world, view, you, store, frame, pace, orders } });
+  Object.assign(globalThis, { demo: { world, view, you, store, frame, pace, orders, sound: { ...desk, mixOf } } });
   let last = performance.now();
   let shown = 0;
   const still = asked.has('still');

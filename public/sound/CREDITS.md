@@ -9,7 +9,7 @@ domain, may be used without limitation, and ask for this credit:
 | File | Recording | Recorded by |
 |---|---|---|
 | dawn.mp3 | Dawn, Sun Valley Trail, Rocky Mountain, 2016 | J. Job |
-| day.mp3 | Moraine Park, Rocky Mountain, 2016 | J. Job |
+| day.mp3 | Dawn, Sun Valley Trail, Rocky Mountain, 2016, another part of it | J. Job |
 | marsh.mp3 | Moraine wetland, Rocky Mountain, 2016 | J. Job |
 | stream.mp3 | Stream, Black Canyon Trail, Rocky Mountain, 2016 | J. Job |
 | thrush.mp3 | Hermit thrush, Fern Lake Trail, Rocky Mountain, 2015 | J. Job |
@@ -19,5 +19,5 @@ domain, may be used without limitation, and ask for this credit:
 - https://www.nps.gov/romo/learn/photosmultimedia/soundlibrary.htm
 - https://www.nps.gov/yell/learn/photosmultimedia/soundlibrary.htm
 
-They were shortened, filtered, levelled and joined into loops for this game.
+They were shortened, filtered, levelled and joined into loops for this game. How dawn and day were cut is in `check/cut-sounds.cjs`.
 No sound in the game is generated.
