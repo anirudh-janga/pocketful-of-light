@@ -1,6 +1,6 @@
 {
  "about": "Every entry of the catalogue, one row each. npm run inventory writes it again from the catalogue; stories, defects and changes are written by hand. study, drawing, check and the story of a defect are in agenda.",
- "revision": "b8006a2",
+ "revision": "5132b0c",
  "since": "e29820d",
  "changes": [
   {"id":"odd-sundial","how":"added","pull":"#81","why":"A new oddity"},
@@ -28,6 +28,7 @@
   {"id":"burrow","how":"added","pull":"#139","why":"Where the rabbits live"},
   {"id":"weather-house","how":"added","pull":"#141","why":"The season is changed at a weather house on the platform"},
   {"id":"odd-hanging","how":"added","pull":"#146","why":"A new oddity"},
+  {"id":"odd-halo","how":"added","pull":"#148","why":"A new oddity"},
   {"id":"land-lawn","how":"added","pull":"#142","why":"Grass is mown, grazed or left to grow"},
   {"id":"odd-boxes","how":"added","pull":"#143","why":"A new oddity"},
   {"id":"nest-box","how":"added","pull":"#144","why":"Sound is hushed at a nest box on the station house"}
@@ -278,6 +279,7 @@
   {"id":"odd-patches","name":"Square patches on the cows","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["One cow","Another"],"acts":[],"links":[],"check":"POL-820"},
   {"id":"odd-sundial","name":"Shadows stutter as the sun moves","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":[],"links":[],"check":"POL-816"},
   {"id":"odd-loose","name":"Shadows come loose from what throws them","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":[],"links":[],"check":"POL-817"},
+  {"id":"odd-halo","name":"A dark glow round things","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["Cows","Mountain maples"],"acts":[],"links":[],"check":"POL-970"},
   {"id":"odd-curtain","name":"The village is missing when the game begins","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":[],"links":[],"check":"POL-818"},
   {"id":"odd-grain","name":"Fine marks shimmer far away","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-21"},
   {"id":"odd-feet","name":"Animals glide","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["Cow","Fox"],"acts":[],"links":[],"check":"POL-224"},
