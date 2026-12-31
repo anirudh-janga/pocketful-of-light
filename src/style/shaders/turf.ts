@@ -15,7 +15,7 @@ export const SPARSE = 0.65;
 /** So near you, blades are bent; further off they are straight. */
 export const TURF_BENT = 1.2;
 /** How many units of ground one side of the picture of a lawn covers (clippings.ts). */
-export const COVERS = 1;
+const COVERS = 0.55;
 /** The most clumps there can be to a square unit. */
 export const TURF_MOST = 1100;
 /** How many clumps to a square unit, so far off. The shader below must say the same. */
@@ -65,5 +65,6 @@ export const CLIPPINGS = `
   if(mowed>0.){
   mat2 a=mat2(.8,-.6,.6,.8), b=mat2(.3,.8,-.8,.3);
   float one=textureGrad(tLawn,a*way,a*wx,a*wy).r, two=textureGrad(tLawn,b*way+.37,b*wx,b*wy).r;
-  diffuseColor.rgb*=1.+mowed*(mix(one,two,smoothstep(.44,.56,gn(vW.xz*1.7)))-.5)*1.5;
+  float lies=step(0.,(gn(vW.xz*1.7)-.5)*3.+two-one); // where they meet, the lighter blade lies on top
+  diffuseColor.rgb*=1.+mowed*(mix(one,two,lies)-.5)*1.7;
   }`;

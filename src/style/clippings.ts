@@ -1,25 +1,23 @@
 import * as THREE from 'three';
 import { dice } from '../lib/dice.ts';
 import { TAU } from '../lib/numbers.ts';
-import { COVERS } from './shaders/turf.ts';
 // A mown lawn seen from above, painted once when the game starts: thousands of short cropped blades that
 // lie every way, dark and deep first, light and high last. It wraps round at its edges, and how light it is
 // comes to a half over the whole of it, so that far off, where the blades run together, the land keeps its colour.
 /** Dots to a side. */
 const SIDE = 512;
 const BLADES = 15000;
-const [LONG, WIDE] = [[0.022, 0.052], 0.0027] as const; // in units; the width is to either side
+const [LONG, WIDE] = [[11, 27], 1.4] as const; // in dots; the width is to either side
 
 /** How light each dot is, from 0 to 1. */
 export function lawnDots(): Float32Array {
   const dots = new Float32Array(SIDE * SIDE).fill(0.3);
   const d = dice(41);
-  const scale = SIDE / COVERS;
   for (let i = 0; i < BLADES; i++) {
     const high = i / BLADES;
     let [x, y, turn] = [d.next() * SIDE, d.next() * SIDE, d.next() * TAU];
-    const long = d.between(...LONG) * scale;
-    const wide = WIDE * scale * d.between(0.8, 1.2);
+    const long = d.between(...LONG);
+    const wide = WIDE * d.between(0.8, 1.2);
     const [bend, own] = [d.between(-1.1, 1.1) / long, d.between(-0.13, 0.13)];
     for (let s = 0; s < long; s++) {
       const along = s / long;
