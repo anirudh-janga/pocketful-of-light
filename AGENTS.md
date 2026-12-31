@@ -320,11 +320,7 @@ materials of its own would lose our pencil lines, snow and wind.
 |---|---|---|
 | `npm test` | Lint, types, the map, every shape, the world walked on foot, and the rules of the project | 20 seconds |
 | `npm run build` | Builds the site into `dist/` | seconds |
-<<<<<<< HEAD
-| `npm run check` | Plays the built game in a browser, opens the whole catalogue, listens to every sound, and compares the art style with its kept pictures. Add `-- demo`, `-- catalogue`, `-- sound` or `-- style` for one part | about 90 seconds |
-=======
-| `npm run check` | Plays the built game in a browser, opens the whole catalogue, and compares the art style with its kept pictures. Measures what a first visit loads, and starts the game again with no connection. Add `-- demo`, `-- load`, `-- catalogue` or `-- style` for one part | about 90 seconds |
->>>>>>> origin/main
+| `npm run check` | Plays the built game in a browser, opens the whole catalogue, listens to every sound, and compares the art style with its kept pictures. Measures what a first visit loads, and starts the game again with no connection. Add `-- demo`, `-- load`, `-- sound`, `-- catalogue` or `-- style` for one part | about 90 seconds |
 | `npm run dev` | Serves the game while you work | |
 | `npm run watch -- fox` | After a build: follows one thing in the catalogue over flat, sloping and uneven ground and a shore, saves strips of pictures in `visual-review/watch-fox/`, and measures feet that slide, float or sink, and sudden moves. `-- fox sit 12` asks for another act and time. `--world` does it in the open world, `--prove` shows that each fault is found | 10 seconds |
 | `npm run shapes -- boulder` | Makes a shape again from its script in Blender | 5 seconds, and minutes the first time |
