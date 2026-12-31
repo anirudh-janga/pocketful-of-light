@@ -15,7 +15,7 @@ export const lightOldLamps = (lamp: number): void => {
 
 /** Sketches that have been drawn again, and what took their place. They are listed once, as the new one. */
 const DONE: Readonly<Record<string, string>> = {
-  'animal-cow': 'cow', 'animal-fox': 'fox', 'animal-duck': 'duck', 'tree-spruce': 'spruce', 'tree-larch': 'larch',
+  'animal-cow': 'cow', 'animal-fox': 'fox', 'animal-duck': 'duck', 'animal-rabbit': 'rabbit', 'tree-spruce': 'spruce', 'tree-larch': 'larch',
   'tree-birch': 'birch', 'tree-maple': 'maple', track: 'track', footbridge: 'footbridge',
   'flower-foxglove': 'flower-foxglove', 'flower-lupin': 'flower-lupin', 'flower-cornflower': 'flower-cornflower',
   'flower-cowslip': 'flower-cowslip', 'flower-clover': 'flower-clover', 'flower-gentian': 'flower-gentian',

@@ -8,5 +8,11 @@ export const ADMITTED: Readonly<Record<string, Standing>> = {
   spruce: 'world', maple: 'world', flowers: 'world', cow: 'world', hare: 'world', duck: 'world', duckling: 'world',
   'flower-foxglove': 'world', 'flower-lupin': 'world', 'flower-cornflower': 'world', 'flower-cowslip': 'world', 'flower-clover': 'world',
   'flower-gentian': 'world', 'flower-edelweiss': 'world', 'flower-crocus': 'world', 'flower-forget-me-not': 'world',
-  chapel: 'drawing', larch: 'drawing', birch: 'drawing', boulder: 'drawing', fox: 'drawing',
+  // drawn and not let in yet, one to a line, so that two changes at once do not get in each other's way
+  chapel: 'drawing',
+  larch: 'drawing',
+  birch: 'drawing',
+  boulder: 'drawing',
+  fox: 'drawing',
+  rabbit: 'drawing',
 };
