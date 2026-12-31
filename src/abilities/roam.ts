@@ -46,6 +46,8 @@ export interface Habits {
   /** how fast it turns, in radians a second, and how far its feet step for each radian, in units */
   nimble: number;
   round: number;
+  /** true if it sits down to be petted */
+  sits?: boolean;
   /** how large it is drawn */
   size?: number;
 }
@@ -120,11 +122,13 @@ export function roam(s: Roaming, h: Habits, senses: Senses, dt: number): Roaming
   const walking = n.mood === 'walk' || coming;
   const heeding = senses.visitor && (n.mood === 'watch' || n.mood === 'pet' || n.mood === 'follow');
   const toYou = heeding ? veer(n.turn, Math.atan2(senses.visitor![0] - n.x, senses.visitor![1] - n.z)) : 0;
+  // you are behind it, so it steps round to see you, and does not stop until it can look at you with ease
+  const round = n.mood === 'pet' && Math.abs(toYou) > (n.going > 0.2 ? NECK * 0.6 : NECK);
   n.facing = ease(n.facing, clamp(toYou, -NECK, NECK), 3, dt);
   n.joy = ease(n.joy, n.mood === 'pet' ? 1 : 0, 2.6, dt);
   n.going = ease(n.going, walking && n.seated < 0.15 ? 1 : 0, 3, dt); // it gets up first
   n.down = ease(n.down, n.mood === 'graze' ? 1 : 0, 2, dt);
-  n.seated = ease(n.seated, n.mood === 'sit' ? 1 : 0, 2.4, dt);
+  n.seated = ease(n.seated, n.mood === 'sit' || (h.sits && n.mood === 'pet' && !round && n.going < 0.1) ? 1 : 0, 2.4, dt);
   n.alert = ease(n.alert, n.mood === 'watch' ? 1 : n.mood === 'follow' ? 0.5 : 0, 4, dt);
   const [dx, dz] = [n.toX - n.x, n.toZ - n.z];
   if (walking) {
@@ -132,7 +136,7 @@ export function roam(s: Roaming, h: Habits, senses: Senses, dt: number): Roaming
     n.turn += by;
     n.gone += Math.abs(by) * h.round;
     if (n.mood === 'walk' && !asked && Math.hypot(dx, dz) < 0.25) n.left = 0;
-  } else if (n.mood === 'pet' && Math.abs(toYou) > NECK) { // you are behind it, so it steps round to see you
+  } else if (round && n.seated < 0.15) {
     const by = Math.sign(toYou) * Math.min(0.7, h.nimble) * dt;
     n.turn += by;
     n.gone += Math.abs(by) * h.round;

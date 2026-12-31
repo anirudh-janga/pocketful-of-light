@@ -1,5 +1,5 @@
 import { Registry } from '../core/registry.ts';
-import { fox } from './animals.ts';
+import { fox } from './fox.ts';
 import { barn, stalled } from './barn.ts';
 import { bridge, footbridge } from './bridges.ts';
 import { chapel } from './chapel.ts';
