@@ -3196,7 +3196,7 @@
             "status": "done",
             "assignee": "Fix choppy gameplay on iPhone",
             "blocked_reason": "",
-            "summary": "Grass in squares of 2 units, none where turf stands. Things out of view are left out of the view itself. On phones the wide shadows and the reflection are drawn by turns and with less detail. Only what changed is sent to the graphics chip. The pace goes by how long frames take together, and phones do not climb. A real iPhone then ran at 22 frames a second at the lightest step (2026-12-31, Safari, 712 × 1264, all frames late). So on phones edges are now smoothed after drawing, both shadow pictures and the reflection take turns, small things throw no far shadow, mountains out of view are left out, lists are sent before a picture is begun, and there is a sixth, lighter step.",
+            "summary": "Grass in squares of 2 units, none where turf stands. Things out of view are left out of the view itself. On phones the wide shadows and the reflection are drawn by turns and with less detail. Only what changed is sent to the graphics chip. The pace goes by how long frames take together, and phones do not climb. A real iPhone then ran at 22 frames a second at the lightest step (2026-12-31, Safari, 712 × 1264, all frames late). So on phones edges are now smoothed after drawing, mountains out of view are left out, lists are sent before a picture is begun, and there is a sixth, lighter step.",
             "started_at": 1798729324226,
             "completed_at": 1798732924226,
             "code": "POL-980",
@@ -3232,7 +3232,7 @@
                 "position": 3,
                 "text": "It holds 60 frames a second on Anirudh's iPhone.",
                 "status": "pending",
-                "evidence": "2026-12-31: 22 a second at step 5 of 5 before the second round. Not measured since; open the game with ?trial and with ?pace.",
+                "evidence": "2026-12-31: 22 a second at step 5 of 5 before the second round. The shadows were left as they were, as Anirudh found them jagged and jerky and they have a thread of their own. Not measured since; open the game with ?trial and with ?pace.",
                 "checked_by": "",
                 "checked_at": null
               }

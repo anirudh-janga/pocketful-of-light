@@ -1,11 +1,10 @@
-import { lookLess } from '../style/index.ts';
 import type { View } from './view.ts';
 // How much this machine can draw. It starts from what the machine says about itself, and
 // goes down a step when frames are late. While hardly any is late it climbs, until it has once been too much:
 // after that it never climbs again, so it never swings. A screen shows a picture 60 times a second or skips one, so
 // the usual frame looks quick even when every third is late. What is asked is how long they take taken together.
 interface Step { dots: number; sharp: number; grass: number; mirror: number; spare: boolean; shade: boolean }
-/** dots: how many a frame has. sharp: how early finer shapes are used. spare: shadows and reflections by turns,
+/** dots: how many a frame has. sharp: how early finer shapes are used. spare: far shadows and reflections by turns,
  * and edges smoothed afterwards. shade: soft shade in corners. */
 const STEPS: readonly Step[] = [
   { dots: 8.3e6, sharp: 1.7, grass: 1, mirror: 900, spare: false, shade: true }, // a strong graphics chip and a fine screen
@@ -40,7 +39,6 @@ export class Pace {
     const chip = about ? String(gl.getParameter(about.UNMASKED_RENDERER_WEBGL)) : '';
     this.step = firstStep(chip, navigator.hardwareConcurrency ?? 4, matchMedia('(pointer: coarse)').matches, navigator.maxTouchPoints);
     this.best = highest(this.step, Math.min(screen.width, screen.height) < SMALL);
-    if (this.step > 2) lookLess();
     this.apply();
   }
 

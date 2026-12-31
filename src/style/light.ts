@@ -33,20 +33,14 @@ const change = (chunk: Chunk, from: string, to: string): void => {
 // There are two pictures (sky.ts): a wide one, and a finer one of what is near you, which goes over into the first
 // little by little. Shadows fade before the edge of the wide one, so none stops in view.
 const LOOKS = 12;
-const FEWER = 6;
 const WIDE = '2.0'; // dots
 const five = /shadow = \(\s*texture\( shadowMap, vec3\( shadowCoord\.xy \+ vogel[\s\S]*?\) \* 0\.2;/.exec(THREE.ShaderChunk.shadowmap_pars_fragment);
 if (!five) throw new Error('Three.js has changed: its soft shadows');
 change('shadowmap_pars_fragment', five[0], `shadow = 0.0;
-  for ( int i = 0; i < LOOKS; i ++ ) {
-    shadow += texture( shadowMap, vec3( shadowCoord.xy + vogelDiskSample( i, LOOKS, phi ) * radius * ${WIDE}, shadowCoord.z ) );
+  for ( int i = 0; i < ${LOOKS}; i ++ ) {
+    shadow += texture( shadowMap, vec3( shadowCoord.xy + vogelDiskSample( i, ${LOOKS}, phi ) * radius * ${WIDE}, shadowCoord.z ) );
   }
-  shadow = smoothstep( 0.2, 0.8, shadow / float( LOOKS ) );`);
-THREE.ShaderChunk.shadowmap_pars_fragment = `#define LOOKS ${LOOKS}\n${THREE.ShaderChunk.shadowmap_pars_fragment}`;
-/** For a phone. Only before the first picture: the materials are made with it. */
-export const lookLess = (): void => {
-  THREE.ShaderChunk.shadowmap_pars_fragment = THREE.ShaderChunk.shadowmap_pars_fragment.replace(`#define LOOKS ${LOOKS}`, `#define LOOKS ${FEWER}`);
-};
+  shadow = smoothstep( 0.2, 0.8, shadow / ${LOOKS}.0 );`);
 change('shadowmap_pars_fragment', 'interleavedGradientNoise( gl_FragCoord.xy ) * PI2', '0.6');
 const SOFT = '0.4';
 const look = (k: number, soft: string): string => `getShadow( directionalShadowMap[ ${k} ], directionalLightShadows[ ${k} ].shadowMapSize,

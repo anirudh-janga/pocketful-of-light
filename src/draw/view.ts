@@ -99,7 +99,7 @@ export class View {
     this.crowd.group.visible = !without.has('things');
     if (this.turns.on && this.crowd.group.visible) this.crowd.send(this.renderer, cam);
     const due = this.turns.next(cam, light.uSun.value);
-    this.sky.due(due.wide && !without.has('shadows'), due.close && !without.has('shadows'));
+    this.sky.due(due.shade && !without.has('shadows'), !without.has('shadows'));
     if (!without.has('water')) this.mirror.update(this.scene, cam, !due.water);
     this.painter.render(this.scene, cam, { ...size, lamp: this.sky.now.lamp });
   }
