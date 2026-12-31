@@ -4,6 +4,8 @@ import { LEVELS } from '../src/core/shape.ts';
 import type { Level } from '../src/core/shape.ts';
 import { STILL, apply } from '../src/lib/matrix.ts';
 import type { Mat4 } from '../src/lib/matrix.ts';
+import { mix, smooth } from '../src/lib/numbers.ts';
+import { YEAR } from '../src/style/paint.ts';
 import { things } from '../src/things/index.ts';
 import { must } from './say.ts';
 import { Heap, TOUCH } from './touching.ts';
@@ -15,27 +17,7 @@ import type { Loose } from './touching.ts';
 const DOTS: Record<Level, number> = { 1: 60, 2: 320, 3: 1200, 4: Infinity };
 
 /** Still to be mended, one to a line. A name comes off this list with its mend, and no new one goes on. */
-const WAITING: readonly string[] = [
-  'station',
-  'farmhouse',
-  'barn',
-  'clock',
-  'weather-house',
-  'chapel',
-  'footbridge',
-  'lamp',
-  'maple',
-  'birch',
-  'larch',
-  'spruce',
-  'flower-cornflower',
-  'flower-clover',
-  'flower-gentian',
-  'flower-edelweiss',
-  'flower-forget-me-not',
-  'fox',
-  'burrow',
-];
+const WAITING: readonly string[] = [];
 
 function heapOf(parts: Parts, pose: Pose | null, level: Level): Heap {
   const heap = new Heap();
@@ -44,7 +26,10 @@ function heapOf(parts: Parts, pose: Pose | null, level: Level): Heap {
       if (solid) heap.add(solid.position, m, solid.upTo[level - 1] * 3);
       for (let i = 0; leaves && i < leaves.upTo[level - 1]; i += 6) {
         const [x, y, z] = leaves.position.subarray(i * 3, i * 3 + 3);
-        heap.cards.push({ at: apply(m, [x, y, z]), size: Math.hypot(leaves.card[i * 3], leaves.card[i * 3 + 1]) / Math.SQRT2 });
+        const [, far, year] = leaves.grow.subarray(i * 3, i * 3 + 3);
+        if (year === YEAR.falling) continue; // on its way down from the tree
+        const large = mix(far, 1, smooth(1, 3, level)); // from afar a few stand in for all, as in the leaf shader
+        heap.cards.push({ at: apply(m, [x, y, z]), size: (large * Math.hypot(leaves.card[i * 3], leaves.card[i * 3 + 1])) / Math.SQRT2 });
       }
     }
   }

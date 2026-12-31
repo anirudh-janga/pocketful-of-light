@@ -65,7 +65,9 @@ export const burrow: Thing = {
         });
         s.level(3, () => {
           for (let k = 0; k < 9; k++) {
-            s.ball([d.between(-0.07, 0.07), 0.028, d.between(0.12, 0.18)], [0.007, 0.005, 0.006], fur('#8f7048'), 6, 4, 0.3);
+            const [x, z] = [d.between(-0.07, 0.07), d.between(0.12, 0.18)];
+            const on = Math.sqrt(Math.max(0, 1 - (x / 0.085) ** 2 - ((z - 0.115) / 0.075) ** 2)); // they lie on the spoil, or beside it
+            s.ball([x, 0.002 + 0.018 * on, z], [0.007, 0.005, 0.006], fur('#8f7048'), 6, 4, 0.3);
           }
         });
       }),

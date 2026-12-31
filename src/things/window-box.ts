@@ -6,6 +6,7 @@ import { TAU, mix } from '../lib/numbers.ts';
 // A box is open, with soil in it. The plants are drawn as leaves and blossom all through, with nothing solid
 // behind them. They are taken in for the winter, and the soil is left.
 const WOOD: Paint = { color: '#7a5133', kind: 'boards' };
+const IRON: Paint = { color: '#3b4440', kind: 'metal' };
 const SOIL: Paint = { color: '#4a382b' };
 const LEAVES = ['#5d8a45', '#6b9a4c', '#527d40', '#78a556'] as const;
 
@@ -64,6 +65,7 @@ function planted(s: Shaper, name: string, [x, y, z]: V3, { wide, deep, tall, col
     const across = [0.75, -0.55, 0.15][k % 3] + d.between(-0.2, 0.2);
     const color = d.pick(colors);
     const middle: V3 = [x + (along * wide) / 2, y + top(Math.abs(across), along) + d.between(0.004, 0.022), z + (across * deep) / 2];
+    s.level(2, () => s.tube([middle[0], y - 0.004, middle[2]], middle, 0.0018, 0.0014, { color: '#6b8f4a' }, 3, false)); // its stalk
     for (let j = 0; j < 4; j++) { // a head is round: one card is there from afar, and three fill it out
       const a = (j / 3) * TAU + along;
       const out = j ? 0.009 : 0;
@@ -74,8 +76,17 @@ function planted(s: Shaper, name: string, [x, y, z]: V3, { wide, deep, tall, col
   }
 }
 
-/** A box under a window or on a rail, facing +z. */
-export function flowerBox(s: Shaper, [x, y, z]: V3, wide: number, colors: readonly string[]): void {
+/** A box under a window or on a rail, facing +z. If `wall` is given, the wall is that far behind its middle, and
+ * two iron brackets hold the box up from there. */
+export function flowerBox(s: Shaper, [x, y, z]: V3, wide: number, colors: readonly string[], wall = 0): void {
+  if (wall) {
+    s.level(2, () => {
+      for (const m of [-0.32, 0.32]) {
+        s.box([x + m * wide, y - 0.039, z + (0.035 - wall) / 2], [0.014, 0.01, 0.035 + wall], IRON);
+        s.box([x + m * wide, y - 0.07, z - wall + 0.004], [0.014, 0.07, 0.01], IRON);
+      }
+    });
+  }
   const soil = trough(s, [x, y, z], [wide, 0.07, 0.08], 0.009, WOOD);
   planted(s, `box${x},${y}`, [x, soil, z], { wide: wide - 0.02, deep: 0.066, tall: 0.05, colors, front: 0.04 });
 }

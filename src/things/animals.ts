@@ -40,7 +40,7 @@ const FOX_LEGS: readonly Leg[] = [
 ];
 const FOX: Habits = { nimble: 2, round: 0.17, pace: 0.32, range: 7, shy: 3.4, pastimes: [['sit', 9], ['look', 4], ['look', 6]] };
 const FOX_GAIT: Gait = { legs: FOX_LEGS, stride: 0.15, lift: 0.02, down: 0.55, reach: 0.055, quick: 4 };
-const PAW = 0.007;
+const PAW = 0.001; // how high its ankles are: its paws reach a hair below them
 const RUST = '#c9682f';
 const CREAM = '#f3e6d2';
 const SOOT = '#3a2c2a';
@@ -131,7 +131,7 @@ function tufts(s: Shaper, many: number, r: number, y: number, color: string): vo
     for (let k = 0; k < many; k++) {
       const [a, z] = [d.between(-1.9, 1.9), d.between(-0.08, 0.08)];
       const [x, up] = [Math.sin(a) * r, y + Math.cos(a) * (r + 0.004)];
-      s.tube([x, up, z], [x * 1.09, up + Math.cos(a) * 0.002, z - 0.012], 0.0017, 0, fur(color), 3, false);
+      s.tube([x * 0.8, y + (up - y) * 0.8, z + 0.005], [x * 1.09, up + Math.cos(a) * 0.002, z - 0.012], 0.0017, 0, fur(color), 3, false);
     }
   });
 }
