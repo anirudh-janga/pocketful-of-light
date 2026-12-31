@@ -86,6 +86,13 @@ export const ODDITIES: readonly Oddity[] = [
     where: ['src/style/sky.ts', 'src/style/light.ts'], check: 'test/style.ts',
   },
   {
+    id: 'halo', name: 'A dark glow round things', mended: true,
+    seen: 'Flowers, trees and animals have a dirty, jagged rim round them, as if something dark shone from behind.',
+    why: 'A pencil line was drawn on both sides of an edge: on the thing, and again on whatever stood behind it. On a phone that made it three dots wide.',
+    cure: 'A line is only ever drawn on the thing itself, in a darker shade of its own colour, and it runs unbroken where the thing stands in grass.',
+    where: ['src/style/shaders/finish.ts'], check: 'check/catalogue.cjs',
+  },
+  {
     id: 'curtain', name: 'The village is missing when the game begins', mended: true,
     seen: 'The first view is empty meadow, and a moment later all the houses are there.',
     why: 'Shapes are taken in three to a frame, so that nothing stutters. The game waited for them to be made, but not to be taken in.',
