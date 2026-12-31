@@ -3,11 +3,29 @@ import { promisify } from 'node:util';
 import { bad, count } from './say.ts';
 // npm test: spelling and types first, then every rule that needs no browser.
 // The two read the project side by side, while the rules are tried.
+// One to a line, so that two people adding a part do not get in each other's way
+const PARTS = [
+  'map',
+  'shapes',
+  'shapes-kept',
+  'animals',
+  'swim',
+  'reach',
+  'boarding',
+  'world',
+  'year',
+  'ride',
+  'stick',
+  'style',
+  'catalogue',
+  'plan',
+  'project',
+];
 const reading = [['lint', 'npx eslint src legacy test'], ['types', 'npx tsc -p .']].map(async ([what, how]) => {
   const said = await promisify(exec)(how).then(() => '', (e: { stdout: string; message: string }) => e.stdout || e.message);
   return [what, said];
 });
-for (const part of ['map', 'shapes', 'shapes-kept', 'animals', 'reach', 'boarding', 'world', 'year', 'ride', 'stick', 'style', 'catalogue', 'plan', 'project']) {
+for (const part of PARTS) {
   const before = [count(), bad.length];
   await import(`./${part}.ts`);
   console.log(`${part}: ${count() - before[0]} checks${bad.length > before[1] ? `, ${bad.length - before[1]} wrong` : ''}`);
