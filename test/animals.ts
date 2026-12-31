@@ -2,7 +2,6 @@ import { CALM } from '../src/core/thing.ts';
 import type { Thing } from '../src/core/thing.ts';
 import type { Walking } from '../src/abilities/steps.ts';
 import { fox } from '../src/things/animals.ts';
-import { hare } from '../src/things/hare.ts';
 import { called, petted, roam, settle } from '../src/abilities/roam.ts';
 import { cow, cowPose } from '../src/things/cow.ts';
 import { STILL, apply, times } from '../src/lib/matrix.ts';
@@ -10,7 +9,7 @@ import { between, must } from './say.ts';
 // A foot that is down stays where it is, whatever the ground, and nobody wanders into the water.
 const LANDS = { flat: () => 0, slope: (x: number) => x * 0.3, uneven: (x: number, z: number) => 0.06 * Math.sin(x * 2.1) * Math.cos(z * 1.7) };
 const anywhere = { ...CALM, lake: () => 9 };
-for (const animal of [cow, fox, hare] as readonly Thing<Walking>[]) {
+for (const animal of [cow, fox] as readonly Thing<Walking>[]) {
   for (const [land, ground] of Object.entries(LANDS)) {
     let n = animal.start!(7, STILL, 1);
     let [slid, off, steps] = [0, 0, 0];

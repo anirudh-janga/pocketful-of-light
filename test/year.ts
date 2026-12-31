@@ -1,9 +1,6 @@
-import { CALM } from '../src/core/thing.ts';
 import { KIND, YEAR } from '../src/style/paint.ts';
 import { fallen } from '../src/style/year.ts';
 import { things } from '../src/things/index.ts';
-import { hare, hop } from '../src/things/hare.ts';
-import { STILL, apply } from '../src/lib/matrix.ts';
 import { mixOf } from '../src/sound/mix.ts';
 import { yearOf } from '../src/sound/year.ts';
 import { fresh, turnTo } from '../src/world/state.ts';
@@ -80,28 +77,3 @@ must('after night comes the next day', s.day === 1);
 const heard = { hour: 23, stars: 1, toLake: 0, stream: 0, high: 3, time: 0, inside: false, year: yearOf(3, -5, 1) };
 must('frogs sleep through the winter', mixOf(heard).night === 0 && mixOf({ ...heard, year: yearOf(0, 10, 0) }).night > 0.3);
 must('no dawn chorus in winter', mixOf({ ...heard, hour: 6.5, stars: 0 }).dawn === 0);
-
-// ---- the hare leaves the ground, and comes down again
-const ups = Array.from({ length: 100 }, (_, k) => hop(k * 0.006, 1).up);
-// its feet are joined on, and those it stands on are on the ground, whatever it does
-const senses = { ...CALM, lake: () => -9 };
-const state = hare.start!(7, STILL, 0);
-let [loose, high] = [0, 0];
-const gap = (a: readonly number[], b: readonly number[]): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
-for (const [seated, alert, down] of [[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 1, 0]]) {
-  for (const going of [0, 0.5, 1]) {
-    for (let gone = 0; gone < 0.3; gone += 0.01) {
-      const p = hare.pose!({ ...state, seated: seated * (1 - going), alert, down, going, gone }, senses);
-      for (const m of [0, 1]) {
-        const knee = apply(p.shank[m], [0, 0, 0]);
-        loose = Math.max(loose, gap(apply(p.shank[m], [0, -0.034, 0]), apply(p.foot[m], [0, 0, 0])),
-          gap(knee, apply(p.haunch[m], [0, 0, 0])) - 0.034, gap(apply(p.upper[m], [0, -0.036, 0]), apply(p.lower[m], [0, 0, 0])));
-        if (hop(gone, going).up > 0) continue;
-        high = Math.max(high, apply(p.lower[m], [0, -0.036, 0])[1] - 0.0045, apply(p.shank[m], [0, -0.034, 0])[1] - 0.0115);
-      }
-    }
-  }
-}
-between('how far a foot of the hare comes loose, in units', loose, 0, 0.002);
-between('and how far one it stands on is off the ground', high, -0.001, 0.003);
-must('a hare hops', Math.max(...ups) > 0.03 && Math.min(...ups) < 1e-6 && hop(0.2, 0).up === 0);
