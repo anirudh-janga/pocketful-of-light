@@ -7,6 +7,7 @@ import { Land } from './map/land.ts';
 import type { MapPage } from './atlas/page.ts';
 import { Explorer } from './player/explorer.ts';
 import { Hands } from './player/hands.ts';
+import { riding } from './player/riding.ts';
 import { keepForNextTime } from './page/keep.ts';
 import { showGate } from './page/sheets.ts';
 import { Tag } from './page/tag.ts';
@@ -108,13 +109,14 @@ async function begin(): Promise<void> {
     tag.show(you.offer(), (spot) => you.onPicture(spot));
     const { x, y: high, z } = cam.position;
     const way = cam.matrixWorld.elements;
+    const inside = state.you.aboard && you.way === 'eyes';
     speaker.update({ x, z, high, ahead: [-way[8], -way[10]] }, {
       hour: state.hour, stars: view.sky.now.star, time: state.time,
       year: yearOf(state.season, warmth(state.season, state.day + state.hour / 24), view.year.ice),
-      inside: state.you.aboard && you.way === 'eyes', still: you.still,
+      inside, still: you.still, train: riding(world, inside),
     }, dt);
   };
-  Object.assign(globalThis, { demo: { world, view, you, store, live, frame, pace, orders, speaker } });
+  Object.assign(globalThis, { demo: { world, view, you, store, live, frame, pace, orders, speaker, riding } });
   let last = performance.now();
   let shown = 0;
   const still = asked.has('still');

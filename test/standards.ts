@@ -23,6 +23,10 @@ export const STANDARDS: Readonly<Record<string, Standard>> = {
   rabbit: { long: [0.38, 0.5], source: 'European rabbit, 38 to 50 cm. https://animaldiversity.org/accounts/Oryctolagus_cuniculus/' },
 };
 /** Months in which each is heard, and the warmth, in degrees Celsius, below which it calls less. */
+/** How long one rail is on a line laid with joints, and how often a steam engine with two cylinders puffs. */
+export const JOINTS = { metres: [9.1, 18.3], source: 'Rails grew from 30 to 60 feet long. https://en.wikipedia.org/wiki/History_of_the_railway_track' } as const;
+export const PUFFS = { inATurn: 4, source: 'Each of two cylinders is pushed from both ends, so four in one turn of the wheels. https://trains.com/?p=39527'
+  + '; no two of them are quite as loud, https://cs.trains.com/trn/f/111/t/169345.aspx' } as const;
 export const CALLS = {
   thrush: { months: [4, 8], source: 'Hermit thrush, sings from April to late August, mostly at dawn and dusk. '
     + 'https://www.massaudubon.org/our-work/birds-wildlife/bird-conservation-research/breeding-bird-atlases/find-a-bird-bba1?id=132; '

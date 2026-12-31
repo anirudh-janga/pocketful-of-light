@@ -2326,7 +2326,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "New dawn and day birds, a check that listens to every recording, a desk that no longer crackles, and running water heard from the side it is on. The thrush sings from a tree near you, and birds and frogs follow the season and the warmth over a minute. Left: wind that follows the gusts in the grass (POL-905), the train, and ears.",
+            "summary": "New dawn and day birds, a check that listens to every recording, a desk that no longer crackles, and running water heard from the side it is on. The thrush sings from a tree near you, and birds and frogs follow the season and the warmth over a minute. The train is heard softly (POL-981). Left: wind that follows the gusts in the grass (POL-905), and ears.",
             "started_at": 1798690105683,
             "completed_at": null,
             "code": "POL-907",
@@ -2372,10 +2372,10 @@
                 "kind": "acceptance",
                 "position": 4,
                 "text": "The train is quieter than the nature round it.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "check/train.cjs plays the ride faster than life: weighed roughly as an ear does, the train lies 4 to 7 dB under the valley in your seat by day, by night and in winter, and as she sets off, also from the platform. Three times as loud, it fails.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               },
               {
                 "id": 93957,
@@ -3241,6 +3241,70 @@
               "date": "2026-12-31",
               "by": "Anirudh"
             }
+          },
+          {
+            "id": 982200,
+            "wave_id": 1002,
+            "position": 25,
+            "title": "Give the train cozy sounds",
+            "goal": "The train is a soft companion: you hear her wheels, her steam and her rest, and the birds over them.",
+            "details": "Asked for by Anirudh: \"Let's also give cozy sounds to the train.\" Real recordings only, and no whistle, by the rules of the game. Our choices: a knock for each wheel at a joint of the rails, a puff for each quarter turn of the wheels while she gathers speed, wood and wheels rolling, and an engine that breathes at the platform. Softer at night and in the snow.",
+            "status": "done",
+            "assignee": "thread \"Give the train cozy sounds\"",
+            "blocked_reason": "",
+            "summary": "Wheels knock over the joints in time with the train, the engine puffs as she sets off and breathes while she waits. All of it from two public domain recordings, quieter than the valley, and hushed with it at the nest box.",
+            "started_at": null,
+            "completed_at": "2026-12-31",
+            "code": "POL-981",
+            "worked_by": [],
+            "tasks": [],
+            "checks": [
+              {
+                "id": 982201,
+                "story_id": 982200,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "Every knock is a wheel at a joint and every puff a part of a turn, at any frame rate.",
+                "status": "passed",
+                "evidence": "test/wheels.ts rides the real timetable at 60 and 10 steps a second.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
+              },
+              {
+                "id": 982202,
+                "story_id": 982200,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "She is quieter than the valley, and still heard, in the seat and on the platform.",
+                "status": "passed",
+                "evidence": "check/train.cjs: 4 to 7 dB under the valley as a whole; knocks and puffs 1 to 3 dB over it in their own range of pitch.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
+              },
+              {
+                "id": 982203,
+                "story_id": 982200,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "No click, crackle or sudden noise, nothing from 180 metres on, and nothing while the valley is hushed.",
+                "status": "passed",
+                "evidence": "check/train.cjs and check/sound.cjs. Played in Chromium, not on Safari.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
+              },
+              {
+                "id": 982204,
+                "story_id": 982200,
+                "kind": "acceptance",
+                "position": 4,
+                "text": "Anirudh has listened. Until then this stays open.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              }
+            ],
+            "added": "2026-12-31, asked for by Anirudh"
           }
         ],
         "agent_checks": []

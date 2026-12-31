@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const { play } = require('./browser.cjs');
 // Listens to every recording as the browser opens it, and to all of them together as the game plays them.
 // It finds clicks, gaps, sudden noises and crackle. It cannot tell whether the valley sounds lovely: that needs ears.
-const LOOPS = ['dawn', 'day', 'marsh', 'night', 'pines', 'stream'];
+const LOOPS = ['dawn', 'day', 'marsh', 'night', 'pines', 'stream', 'rolling', 'resting'];
 // Our own choice, with the recordings that led to it: a chipping call that ticked every four seconds rose by 32 dB in no time.
 const CALLS = { sheep: 4, lamb: 3, duck: 3 }; // single calls, two seconds for each
 const SUDDEN = 20; // dB, the most that anything may rise in four tenths of a second

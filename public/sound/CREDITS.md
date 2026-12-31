@@ -40,7 +40,17 @@ Published on radio aporee with the Public Domain Mark 1.0: https://archive.org/d
 
 Published on radio aporee with the Public Domain Mark 1.0: https://archive.org/details/aporee_14385_16739
 
+## The train
+
+| File | Recording | Recorded by |
+|---|---|---|
+| rolling.mp3, knock.mp3 | Under the floor of the guard's van, Brecon Mountain Railway, Wales, 2019 | David Pitt |
+| resting.mp3, puff.mp3 | A steam train waits and sets off, Braník station, Prague | Peter Cusack |
+
+Published on radio aporee with the Public Domain Mark 1.0: https://archive.org/details/aporee_53305_60903 and
+https://archive.org/details/aporee_58159_66684. The game plays one knock for each wheel at a joint of the rails, and one puff for each quarter turn of the engine's wheels.
+
 ## What was done with them
 
-They were shortened, filtered, levelled and joined into loops for this game. How dawn, day, the animals and the bell were cut is in `check/cut-sounds.cjs`.
+They were shortened, filtered, levelled and joined into loops for this game. How dawn, day, the animals, the bell and the train were cut is in `check/cut-sounds.cjs`.
 No sound in the game is generated.
