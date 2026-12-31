@@ -33,7 +33,8 @@
   {"id":"odd-halo","how":"added","pull":"#149","why":"A new oddity"},
   {"id":"land-lawn","how":"added","pull":"#142","why":"Grass is mown, grazed or left to grow"},
   {"id":"odd-boxes","how":"added","pull":"#143","why":"A new oddity"},
-  {"id":"nest-box","how":"added","pull":"#144","why":"Sound is hushed at a nest box on the station house"}
+  {"id":"nest-box","how":"added","pull":"#144","why":"Sound is hushed at a nest box on the station house"},
+  {"id":"odd-thin","how":"added","pull":"#156","why":"A new oddity"}
  ],
  "rows": [
   {"id":"train-express","name":"Lakeside Express","group":"Trains","kind":"sketch","stands":"sketch","looks":[],"acts":["","slow","stand"],"links":["old-train-express"],"study":"POL-457","drawing":"POL-463"},
@@ -283,6 +284,7 @@
   {"id":"odd-sundial","name":"Shadows stutter as the sun moves","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":[],"links":[],"check":"POL-816"},
   {"id":"odd-loose","name":"Shadows come loose from what throws them","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":[],"links":[],"check":"POL-817"},
   {"id":"odd-halo","name":"A dark glow round things","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["Farmhouses","Mountain maples"],"acts":[],"links":[],"check":"POL-970"},
+  {"id":"odd-thin","name":"Small things have no shadow","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["Hare","Street lamp"],"acts":[],"links":[],"check":"POL-972"},
   {"id":"odd-curtain","name":"The village is missing when the game begins","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":[],"links":[],"check":"POL-818"},
   {"id":"odd-grain","name":"Fine marks shimmer far away","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-21"},
   {"id":"odd-feet","name":"Animals glide","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["Cow","Fox"],"acts":[],"links":[],"check":"POL-224"},

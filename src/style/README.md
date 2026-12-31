@@ -48,6 +48,7 @@ One unit is about 3 metres, and marks such as bricks are sized for that.
 - **Pencil, not ink:** thin, warm brown lines where one thing stands before another. Always on the nearer thing and never on what is behind it, where it
   would look like a dark glow. Never on grass or thin stems, and fainter far away.
 - **Light has an edge.** Sunlit and shaded sides meet clearly, and shade is blue, never grey or black.
+- **Everything throws its own shadow.** Near you they are drawn finely enough for the ears of a hare. The game holds them against Blender's.
 - **Surfaces have drawn marks,** never photographs. Marks fade before they are too small to see.
 - **Night is blue.** Lamps are warm and soft, and only a little of their light spreads.
 - **No brush strokes, blur or grain** on the picture.

@@ -74,6 +74,7 @@ exports.ours = async ({ id, hour, reach }) => {
   floor.visible = true;
   floor.material.opacity = opacity;
   painter.shade = true;
+  delete sky.follow;
   for (const [m, color, depth] of kept) Object.assign(m, { colorWrite: color, depthWrite: depth });
   return {
     picture, bare, corners, leaves, size: [domElement.width, domElement.height], field: cam.fov, camera: cam.matrixWorld.toArray(),
@@ -95,9 +96,15 @@ exports.compare = async (urls) => {
   const g = map.getContext('2d');
   const drawn = g.createImageData(mine.width, mine.height);
   let [both, either] = [0, 0];
+  // Light, and not what the screen is told, or an edge would seem to lie too far in. Mist makes a shadow less than black,
+  // so its edge is where half of the darkest one is reached.
+  const darker = (k) => (bare.data[k + 1] / 255) ** 2.2 - (mine.data[k + 1] / 255) ** 2.2;
+  let deep = 0;
+  for (let k = 0; k < mine.data.length; k += 4) deep = Math.max(deep, darker(k));
+  const cut = Math.max(deep / 2, 0.03);
   for (let k = 0; k < mine.data.length; k += 4) {
     const clear = theirs.data[k + 3] > 250;
-    const a = clear && mine.data[k + 1] < bare.data[k + 1] * 0.5;
+    const a = clear && darker(k) > cut;
     const b = clear && theirs.data[k + 1] < 60;
     both += a && b;
     either += a || b;
@@ -105,4 +112,17 @@ exports.compare = async (urls) => {
   }
   g.putImageData(drawn, 0, 0);
   return { right: either > mine.width * mine.height * 0.001 ? both / either : null, map: map.toDataURL() };
+};
+
+/** How much floor is in shadow, in squares as wide as a hundredth of the picture is high. Blender is not asked. */
+exports.shaded = async ([picture, bare]) => {
+  const [mine, without] = await Promise.all([picture, bare].map(async (u) => {
+    const i = await createImageBitmap(await (await fetch(u)).blob());
+    const g = new OffscreenCanvas(i.width, i.height).getContext('2d');
+    g.drawImage(i, 0, 0);
+    return g.getImageData(0, 0, i.width, i.height);
+  }));
+  let dots = 0;
+  for (let k = 1; k < mine.data.length; k += 4) dots += mine.data[k] < without.data[k] * 0.7;
+  return dots / (mine.height / 100) ** 2;
 };
