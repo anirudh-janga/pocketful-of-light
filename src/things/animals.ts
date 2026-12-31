@@ -2,11 +2,14 @@ import type { Pose, Thing } from '../core/thing.ts';
 import { Shaper } from '../core/shape.ts';
 import type { Level, Paint, Ring, Shape } from '../core/shape.ts';
 import { apply, stand, times } from '../lib/matrix.ts';
+import type { Mat4 } from '../lib/matrix.ts';
 import { TAU, hills, mix } from '../lib/numbers.ts';
-import { bend, fourLegs, hinge } from '../abilities/legs.ts';
+import { hinge, limbs, onFoot } from '../abilities/legs.ts';
 import type { Leg } from '../abilities/legs.ts';
 import { onGround, roam, settle } from '../abilities/roam.ts';
-import type { Habits, Roaming } from '../abilities/roam.ts';
+import type { Habits } from '../abilities/roam.ts';
+import { holds, sag, square, tread } from '../abilities/steps.ts';
+import type { Gait, Walking } from '../abilities/steps.ts';
 // The wild animals. Each has a skin over a row of ovals, legs of two parts that step, and
 // habits. What they can do is shared, in abilities/; only what is their own is here.
 const make = (seed: number, level: Level, draw: (s: Shaper) => void): Shape => {
@@ -28,18 +31,21 @@ function eyes(s: Shaper, x: number, y: number, z: number, r: number): void {
 }
 
 // ---- fox: 40 cm at the shoulder, and a tail nearly half as long as the rest
+// It trots: the fore foot on one side and the hind foot on the other go together.
 const FOX_LEGS: readonly Leg[] = [
-  { x: 0.025, hip: 0.085, z: 0.075, upper: 0.044, lower: 0.044, hind: false, beat: 0.25 },
-  { x: -0.025, hip: 0.085, z: 0.075, upper: 0.044, lower: 0.044, hind: false, beat: 0.75 },
+  { x: 0.025, hip: 0.085, z: 0.075, upper: 0.044, lower: 0.044, hind: false, beat: 0.5 },
+  { x: -0.025, hip: 0.085, z: 0.075, upper: 0.044, lower: 0.044, hind: false, beat: 0 },
   { x: 0.025, hip: 0.085, z: -0.085, upper: 0.045, lower: 0.045, hind: true, beat: 0 },
   { x: -0.025, hip: 0.085, z: -0.085, upper: 0.045, lower: 0.045, hind: true, beat: 0.5 },
 ];
-const FOX: Habits = { pace: 0.32, range: 7, shy: 3.4, pastimes: [['sit', 9], ['look', 4], ['look', 6]] };
+const FOX: Habits = { nimble: 2, round: 0.17, pace: 0.32, range: 7, shy: 3.4, pastimes: [['sit', 9], ['look', 4], ['look', 6]] };
+const FOX_GAIT: Gait = { legs: FOX_LEGS, stride: 0.15, lift: 0.02, down: 0.55, reach: 0.055, quick: 4 };
+const PAW = 0.007;
 const RUST = '#c9682f';
 const CREAM = '#f3e6d2';
 const SOOT = '#3a2c2a';
 
-export const fox: Thing<Roaming> = {
+export const fox: Thing<Walking> = {
   id: 'fox', name: 'Fox', group: 'Animals', variants: 1, size: { long: 1.1, high: 0.45 },
   acts: [['', 'Out and about'], ['walk', 'Trot'], ['sit', 'Sit'], ['look', 'Look about'], ['watch', 'Notice you']],
   recipe(_look, seed, level) {
@@ -82,37 +88,24 @@ export const fox: Thing<Roaming> = {
       }),
     };
   },
-  start: (seed, at) => settle(seed, at, 'sit'),
-  step: (s, senses, dt) => roam(s, FOX, senses, dt),
+  start: (seed, at) => square(settle(seed, at, 'sit'), FOX_GAIT),
+  step: (s, senses, dt) => tread(s, roam(s, FOX, senses, dt), FOX_GAIT, senses, dt),
   where: (s, senses) => onGround(s, FOX, senses, 0.09),
   pose(s, senses): Pose {
     const t = senses.time + s.seed;
     const sit = s.seated;
-    const legs = fourLegs(FOX_LEGS, s.gone, s.going, 0.22, 0.02);
-    const upper = [...legs.upper];
-    const lower = [...legs.lower];
-    // sitting: the front legs stand, the back sinks and the hind legs fold under it
-    const tip = sit * 0.62;
-    const drop = sit * 0.028;
-    const body = hinge(0, -drop, -sit * 0.012, -tip);
-    for (const k of sit > 0.02 ? [0, 1] : []) { // straight down from the raised shoulder
-      const leg = FOX_LEGS[k];
-      const [x, y, z] = apply(body, [leg.x, leg.hip, leg.z]);
-      const b = bend({ ...leg, x, hip: y, z }, 0, 0);
-      [upper[k], lower[k]] = [b.upper, b.lower];
-    }
-    for (const k of [2, 3]) {
-      const x = FOX_LEGS[k].x * (1 + sit * 0.35);
-      if (sit > 0.02) {
-        upper[k] = stand(x, mix(0.085, 0.05, sit), mix(-0.085, -0.062, sit), 0, 1, mix(0, -1.35, sit));
-        lower[k] = stand(x, mix(0.045, 0.043, sit), mix(-0.085, -0.018, sit), 0, 1, mix(0, -0.12, sit));
-      }
-    }
+    // when it sits its forelegs still stand, so it sinks as far as they allow and its hocks fold under it
+    const tip = sit * 0.36;
+    const feet = holds(onGround(s, FOX, senses, 0.09), s.feet);
+    const bodyAt = (drop: number): Mat4 => hinge(0, -drop, 0, -tip);
+    const hips = (body: Mat4) => FOX_LEGS.map((leg) => apply(body, [leg.x, leg.hip, leg.z]));
+    const body = bodyAt(sag(hips(bodyAt(0)).map(([x, hip, z], k) => ({ ...FOX_LEGS[k], x, hip, z })), feet, PAW, FOX_GAIT, s.going));
+    const { upper, lower } = limbs(hips(body).map((hip, k) => onFoot(FOX_LEGS[k], hip, feet[k], PAW)));
     const look = Math.sin(t * 0.45) * 0.7 * (1 - s.going) * (1 - s.alert);
     const neck = times(body, hinge(0, 0.132, 0.09, -0.75 + tip * 0.35 + s.going * 0.3));
     const head = times(neck, hinge(0, 0.004, 0.05, 0.75 + tip * 0.65 - s.going * 0.3 + Math.sin(t * 0.8) * 0.05, look));
-    const wag = Math.sin((s.gone / 0.22) * TAU) * 0.12 * s.going + Math.sin(t * 0.9) * 0.1;
-    const tail = times(body, hinge(0, 0.118, -0.108, mix(-0.32, -0.15, sit) + tip * 0.55, wag + sit * 1.1));
+    const wag = Math.sin((s.gone / FOX_GAIT.stride) * TAU) * 0.12 * s.going + Math.sin(t * 0.9) * 0.1;
+    const tail = times(body, hinge(0, 0.118, -0.108, mix(-0.32, -0.15, sit) + tip * 0.9, wag + sit * 1.1));
     return { body: [body], neck: [neck], head: [head], tail: [tail], upper, lower };
   },
   joins: {

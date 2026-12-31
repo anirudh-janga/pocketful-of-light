@@ -19,7 +19,7 @@ export interface Roaming {
   toZ: number;
   homeX: number;
   homeZ: number;
-  /** how far its feet have carried it: legs go by this, so they never slide */
+  /** how far its feet have carried it, on and round: they step by this */
   gone: number;
   /** how much it is walking, grazing, sitting or watching, 0 to 1, easing between moods */
   going: number;
@@ -43,6 +43,9 @@ export interface Habits {
   pastimes: readonly (readonly [Mood, number])[];
   /** how close you may come before it looks up */
   shy: number;
+  /** how fast it turns, in radians a second, and how far its feet step for each radian, in units */
+  nimble: number;
+  round: number;
   /** how large it is drawn */
   size?: number;
 }
@@ -82,9 +85,9 @@ const [NEAR, OFF] = [1.25, 1.9]; // it stops this near to you, and sets off agai
 const NECK = 1; // radians it can turn its head to either side
 
 /** You stroke it. Again while it still enjoys it, and it goes on for longer. */
-export const petted = (s: Roaming): Roaming => ({ ...s, mood: 'pet', left: PETTED });
+export const petted = <S extends Roaming>(s: S): S => ({ ...s, mood: 'pet', left: PETTED });
 /** You call it over from a little way off. */
-export const called = (s: Roaming): Roaming => (s.mood === 'pet' ? s : { ...s, mood: 'follow', left: FOND });
+export const called = <S extends Roaming>(s: S): S => (s.mood === 'pet' ? s : { ...s, mood: 'follow', left: FOND });
 
 /** Coming along with you: it goes to you, and stops while there is still room between you. */
 function along(s: Roaming, senses: Senses, away: number): boolean {
@@ -119,18 +122,20 @@ export function roam(s: Roaming, h: Habits, senses: Senses, dt: number): Roaming
   const toYou = heeding ? veer(n.turn, Math.atan2(senses.visitor![0] - n.x, senses.visitor![1] - n.z)) : 0;
   n.facing = ease(n.facing, clamp(toYou, -NECK, NECK), 3, dt);
   n.joy = ease(n.joy, n.mood === 'pet' ? 1 : 0, 2.6, dt);
-  n.going = ease(n.going, walking ? 1 : 0, 3, dt);
+  n.going = ease(n.going, walking && n.seated < 0.15 ? 1 : 0, 3, dt); // it gets up first
   n.down = ease(n.down, n.mood === 'graze' ? 1 : 0, 2, dt);
   n.seated = ease(n.seated, n.mood === 'sit' ? 1 : 0, 2.4, dt);
   n.alert = ease(n.alert, n.mood === 'watch' ? 1 : n.mood === 'follow' ? 0.5 : 0, 4, dt);
   const [dx, dz] = [n.toX - n.x, n.toZ - n.z];
   if (walking) {
-    n.turn += clamp(veer(n.turn, Math.atan2(dx, dz)), -1.6 * dt, 1.6 * dt);
+    const by = clamp(veer(n.turn, Math.atan2(dx, dz)), -h.nimble * dt, h.nimble * dt) * n.going;
+    n.turn += by;
+    n.gone += Math.abs(by) * h.round;
     if (n.mood === 'walk' && !asked && Math.hypot(dx, dz) < 0.25) n.left = 0;
   } else if (n.mood === 'pet' && Math.abs(toYou) > NECK) { // you are behind it, so it steps round to see you
-    const by = Math.sign(toYou) * 0.7 * dt;
+    const by = Math.sign(toYou) * Math.min(0.7, h.nimble) * dt;
     n.turn += by;
-    n.gone += Math.abs(by) * 0.15;
+    n.gone += Math.abs(by) * h.round;
     n.going = ease(n.going, 0.5, 6, dt);
   }
   const facing = walking ? smooth(1.6, 0.4, Math.abs(veer(n.turn, Math.atan2(dx, dz)))) : 1;
@@ -141,9 +146,11 @@ export function roam(s: Roaming, h: Habits, senses: Senses, dt: number): Roaming
   return n;
 }
 
-/** On the ground, leaning with the slope. */
-export function onGround(s: Roaming, h: Habits, senses: Senses, half: number): Mat4 {
+/** On the ground, leaning with the slope: all the way up or down it, and in part to the side, as legs make up for the rest. */
+export function onGround(s: Roaming, h: Habits, { ground }: Senses, half: number): Mat4 {
   const [dx, dz] = [Math.sin(s.turn) * half, Math.cos(s.turn) * half];
-  const [front, back] = [senses.ground(s.x + dx, s.z + dz), senses.ground(s.x - dx, s.z - dz)];
-  return stand(s.x, (front + back) / 2, s.z, s.turn, h.size ?? 1, -Math.atan2(front - back, half * 2));
+  const [front, back] = [ground(s.x + dx, s.z + dz), ground(s.x - dx, s.z - dz)];
+  const side = half / 2;
+  const across = ground(s.x + dz / 2, s.z - dx / 2) - ground(s.x - dz / 2, s.z + dx / 2);
+  return stand(s.x, (front + back) / 2, s.z, s.turn, h.size ?? 1, -Math.atan2(front - back, half * 2), Math.atan2(across, side * 2) * 0.7);
 }
