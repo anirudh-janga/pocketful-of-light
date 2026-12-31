@@ -1,4 +1,5 @@
 import { smooth } from '../../lib/numbers.ts';
+import { TURF_ENDS } from './turf.ts';
 // One blade of grass: where it stands, how it bends, and its colour from root to tip. Its
 // numbers tell how near the edge of a lane it is: `rim`, the last before it, hang out over it.
 /** How many to a square unit, so far off, in numbers and on the graphics chip. The two must say the same. */
@@ -17,20 +18,36 @@ export const grown = (room: number): { tall: number; wide: number } => {
   return { tall: NEW + (1 - NEW) * come, wide: come };
 };
 
-export const BLADE = `
+/** How long the grass is at xz, and what it is worked out from. */
+export const LENGTH = `
   vec2 ed=edges(xz);
-  float beside=1.-smoothstep(1.2,2.6,ed.x), rim=1.-smoothstep(.38,.7,ed.x); // close to a lane; and the last before it
-  float R=distance(xz,cameraPosition.xz), want=min(3700.,6800.*pow(max(R,1.),-1.43))*
-    mix(1.+.3*rim,1.,smoothstep(1.,5.,R))*(1.-smoothstep(48.,60.,R))*uThick, rank=aP.z*MOST;
   vec4 map=textureLod(tMap,landUv(xz),0.);
   float rl=map.g*8.,hm=map.b*8.;
   // none on lanes, rails and built floors, and shorter along a floor and round a home
   float len=map.a*step(0.385,ed.x)*step(.035,ed.y)*mix(.4,1.,smoothstep(0.,.5,ed.y))*step(1.02,rl)*
     step(.03,hm)*mix(.45,1.,smoothstep(0.,1.1,hm));
   len*=1.-smoothstep(.1,.8,uSnow); // snow buries it, and what is buried does not wave
+  float kept=textureLod(tKept,landUv(xz),0.).r;`;
+/** Its colour, where `v` is a number of its own from 0 to 1 and `cl` one for the few round it. */
+export const TINT = `
+  vec4 own=textureLod(tCol,landUv(xz),0.);
+  vTint=own.rgb*mix(.72,1.2,v)*mix(.88,1.08,cl)*vec3(1.+(v-.5)*.12,1.,1.)*mix(vec3(1.),vec3(1.5,1.,.62),
+    uAutumn*.8*(.6+.6*v))*(1.+vec3(1.9,1.05,.35)*uLamp*pow(smoothstep(3.4,0.,hm),2.));`;
+
+/** Fallen leaves, caught in the grass under the trees they came from. */
+export const LEAVES = `
+  vec2 lc=floor(xz/.055);
+  float pick=hs(lc+3.);
+  if(hs(lc)<leaves*.5) vTint=mix(vTint,mix(vec3(.72,.4,.07),vec3(.6,.17,.05),step(.6,pick))*(.75+.6*pick),smoothstep(.3,.62,t));`;
+
+export const BLADE = `${LENGTH}
+  float brief=1.-smoothstep(.36,.8,kept); // a lawn: close by, the blades of shaders/turf.ts stand here instead
+  float beside=1.-smoothstep(1.2,2.6,ed.x), rim=1.-smoothstep(.38,.7,ed.x); // close to a lane; and the last before it
+  float R=distance(xz,cameraPosition.xz), want=min(3700.,6800.*pow(max(R,1.),-1.43))*
+    mix(1.+.3*rim,1.,smoothstep(1.,5.,R))*(1.-smoothstep(48.,60.,R))*uThick*(1.-brief*(1.-smoothstep(${TURF_ENDS[0]}.,${TURF_ENDS[1]}.,R))), rank=aP.z*MOST;
   float t=position.y, leaves=0.;
   vec3 P;
-  if(rank>want||len<.05){
+  if(rank>want||len<.06){
   P=vec3(0.,-999.,0.);
   vG=vec4(0.);
   vTint=vec3(0.);
@@ -47,12 +64,11 @@ export const BLADE = `
   float come=smoothstep(0.,.8,(want-rank)/want), tall=mix(${NEW},1.,come); // as in grown()
   float h=.6*(.19+.17*gn(xz*.34)*.95+.1*c2)*mix(.62,1.25,aQ.x*.6+v*.4)*mix(.9,1.,smoothstep(.4,2.4,R))*len*
     mix(1.,.85,far)*tall;
-  if(low) h=(.062+.022*mid+.022*v)*mix(.42,1.,smoothstep(.05,.7,len))*tall;
+  if(low) h=(.062+.022*mid+.022*v)*mix(.55,1.,smoothstep(.05,.7,len))*tall;
   // neighbours lie the same way and sway as one, so that they pass beside each other and not through
   float turn=gn(xz*.9+vec2(7.,0.))-.5, lie=turn*7.+(aQ.y-.5)*.7, ph=xz.x*5.+xz.y*3.7,
     lean=(.6+.17*sin(turn*14.))*(1.+(aQ.z-.5)*.35);
   vec2 dir=vec2(cos(lie),sin(lie));
-  float brief=smoothstep(.06,.24,len)*(1.-smoothstep(.25,.6,len)); // a lawn: finer blades that lie over more, so that they still hide the ground
   if(rim>.05){ // the last ones before a lane hang out over it
     vec2 off=vec2(edges(xz+vec2(.12,0.)).x,edges(xz+vec2(0.,.12)).x)-ed.x;
     dir=normalize(dir*.75-off/max(length(off),.01)*rim*1.5);
@@ -60,19 +76,18 @@ export const BLADE = `
   }
   // ripples run through the field, and the tips trail behind the roots
   float lag=ph-h*7.5*t;
-  float wave=1.4*(.14*sin(uTime*2.1+lag)+.08*sin(uTime*3.7+lag*1.7+1.))*(.45+G);
-  vec2 bd=dir*lean+WIND*(G*.8+.08+wave)+vec2(-WIND.y,WIND.x)*wave*.45;
+  float wave=1.4*(.14*sin(uTime*2.1+lag)+.08*sin(uTime*3.7+lag*1.7+1.))*(.45+G)*mix(1.,.3,brief);
+  vec2 bd=dir*lean+WIND*(G*mix(.8,.2,brief)+.08+wave)+vec2(-WIND.y,WIND.x)*wave*.45;
   bd*=h/.2; // one curve for all: a short blade is the lower part of a long one
-  bd+=dir*(.5+.7*v)*brief;
   // narrow at the root, so that no cut end shows
   float w=mix(.008,.0475,far)*come*(.75+.5*aQ.x)*uWide*(low?(1.-pow(t,5.))*mix(.88,1.,far):(1.-pow(t,3.))*(.8+.3*t))*
-    mix(.4,1.,smoothstep(0.,.4,t))*mix(1.,.62,brief);
+    mix(.4,1.,smoothstep(0.,.4,t));
   if(R<12.){
   vec3 ft=parted(xz);
   bd=bd*(1.-.7*ft.z)+ft.xy*(low?.1:.3);
   h*=1.-.22*ft.z;
   bd+=dir*.75*(1.-smoothstep(.2,1.1,R)); // right below you they would be seen end on, and hide nothing
-  w*=1.+.5*(1.-smoothstep(.2,.9,R))*(1.-brief);
+  w*=1.+.5*(1.-smoothstep(.2,.9,R));
   }
   float bb=dot(bd,bd);
   vec2 to=(xz-cameraPosition.xz)/max(R,.01);
@@ -81,15 +96,10 @@ export const BLADE = `
   P=vec3(xz.x-modelMatrix[3].x,y0-.02,xz.y-modelMatrix[3].z)+vec3(bd.x,0.,bd.y)*h*t*t+vec3(0.,h*t*
     (1.-.34/(1.+.5*bb)*bb*t),0.)+sd*position.x*w;
   vG=vec4(position.x,low?.36+.34*t+.08*mid:mix(.24+.76*t,.42+.42*t,.4*smoothstep(3.,.8,R)),low?G*.4:G,aQ.w);
-  vec4 own=textureLod(tCol,landUv(xz),0.);
+  ${TINT}
   leaves=(1.-own.a)*uAutumn;
-  vTint=own.rgb*mix(.72,1.2,v)*mix(.88,1.08,cl)*vec3(1.+(v-.5)*.12,1.,1.)*mix(vec3(1.),vec3(1.5,1.,.62),
-    uAutumn*.8*(.6+.6*v))*(1.+vec3(1.9,1.05,.35)*uLamp*pow(smoothstep(3.4,0.,hm),2.));
   }
-  if(len>=.05&&leaves>0.){ // fallen leaves, caught in the grass under the trees they came from
-  vec2 lc=floor(xz/.055);
-  float pick=hs(lc+3.);
-  if(hs(lc)<leaves*.5) vTint=mix(vTint,mix(vec3(.72,.4,.07),vec3(.6,.17,.05),step(.6,pick))*(.75+.6*pick),smoothstep(.3,.62,t));
+  if(len>=.06&&leaves>0.){${LEAVES}
   }
   vTint=mix(vTint,vec3(.9,.92,.95),uSnow*.55);
   objectNormal=vec3(0.,1.,0.);`;
