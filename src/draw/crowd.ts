@@ -158,7 +158,7 @@ class Family {
 
 const attributes = (s: Solid | Leaves): THREE.BufferGeometry => {
   const g = new THREE.BufferGeometry();
-  const size = { position: 3, normal: 3, color: 3, uv: 2, card: 3, kind: 1 } as Record<string, number>;
+  const size = { position: 3, normal: 3, color: 3, uv: 2, card: 4, kind: 1 } as Record<string, number>;
   for (const [name, list] of Object.entries(s)) {
     if (!(list instanceof Float32Array)) continue;
     g.setAttribute(name, new THREE.BufferAttribute(list, name === 'grow' ? ('card' in s ? 3 : 4) : size[name]));

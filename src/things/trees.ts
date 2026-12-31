@@ -2,26 +2,29 @@ import type { Site } from '../world/site.ts';
 import type { Thing } from '../core/thing.ts';
 import { Shaper } from '../core/shape.ts';
 import type { LeafLook, Paint } from '../core/shape.ts';
+import type { Leaf } from '../style/paint.ts';
 import type { Dice } from '../lib/dice.ts';
 import type { V3 } from '../lib/matrix.ts';
 import { TAU, hills, mix, smooth } from '../lib/numbers.ts';
 // Trees. From afar a quarter of the leaves stand in for all of them, each drawn larger. As you
 // come closer the others grow in while those shrink to their own size.
 const FAR = 1.75;
+/** How far a bough may hang from straight down, in radians, to either side. */
+const HANG = 0.45;
 
-interface Crown { colors: readonly string[]; year: LeafLook['year']; tile: 'round' | 'needle'; size: number }
+interface Crown { colors: readonly string[]; year: LeafLook['year']; tile: Leaf; fallen: Leaf; size: number }
 
 /** One leafy card: every fourth is there from afar, the rest come closer by. */
 function foliage(s: Shaper, k: number, at: V3, normal: V3, crown: Crown, size: number, shade: number, color: string, turn: number): void {
   const level = k % 4 === 0 ? 1 : k % 4 === 2 ? 2 : 3;
-  s.leaf(at, size, normal, crown.tile, { color, shade, level, far: level === 1 ? FAR : 1.2, year: crown.year }, turn);
+  s.leaf(at, size, normal, crown.tile, { color, shade, level, far: level === 1 ? FAR : 1.2, year: crown.year, hang: 1 }, turn);
 }
 
 /** A few single leaves on their way down. They are only seen in autumn. */
 function falling(s: Shaper, many: number, crown: Crown, spot: (d: Dice) => V3): void {
   const d = s.dice('falling');
   for (let k = 0; k < many; k++) {
-    s.leaf(spot(d), d.between(0.045, 0.065), [0, 1, 0], 'single', { color: crown.colors[0], level: 2, year: 'falling' }, d.next() * TAU);
+    s.leaf(spot(d), d.between(0.045, 0.065), [0, 1, 0], crown.fallen, { color: crown.colors[0], level: 2, year: 'falling' }, d.next() * TAU);
   }
 }
 
@@ -76,15 +79,15 @@ function cloud(s: Shaper, name: string, at: V3, rx: number, ry: number, many: nu
     const n: V3 = [Math.cos(a) * q, u, Math.sin(a) * q];
     const f = d.between(0.78, 1.06);
     foliage(s, k, [at[0] + n[0] * rx * f, at[1] + u * ry * f, at[2] + n[2] * rx * f], n, crown,
-      crown.size * d.between(0.75, 1.2), mix(0.66, 1.06, u * 0.5 + 0.5) * d.between(0.92, 1.08), d.pick(crown.colors), d.next() * TAU);
+      crown.size * d.between(0.75, 1.2), mix(0.66, 1.06, u * 0.5 + 0.5) * d.between(0.92, 1.08), d.pick(crown.colors), d.between(-HANG, HANG));
   }
 }
 
 function conifer(kind: 'spruce' | 'larch') {
   const larch = kind === 'larch';
   const crown: Crown = larch
-    ? { colors: ['#8fae5a', '#9dbb63', '#80a052'], year: 'turning', tile: 'needle', size: 0.3 }
-    : { colors: ['#3d7350', '#47805a', '#356848', '#457b5f'], year: 'evergreen', tile: 'needle', size: 0.33 };
+    ? { colors: ['#8fae5a', '#9dbb63', '#80a052'], year: 'turning', tile: 'larch', fallen: 'larchTuft', size: 0.3 }
+    : { colors: ['#3d7350', '#47805a', '#356848', '#457b5f'], year: 'evergreen', tile: 'spruce', fallen: 'single', size: 0.33 };
   return (_look: number, seed: number, level: 1 | 2 | 3 | 4) => {
     const s = new Shaper(seed, level);
     const d = s.dice('shape');
@@ -116,11 +119,11 @@ function conifer(kind: 'spruce' | 'larch') {
           const spread = d.between(-0.3, 0.3) * (1.1 - f * 0.4);
           const at: V3 = [Math.cos(a + spread) * long * f, y - droop * f * f + d.between(-0.04, 0.06), Math.sin(a + spread) * long * f];
           const n: V3 = [Math.cos(a + spread) * 0.8, 0.6, Math.sin(a + spread) * 0.8];
-          foliage(s, k + b + j, at, n, crown, crown.size * mix(1.1, 0.55, t) * d.between(0.8, 1.15), mix(0.72, 1.1, f), d.pick(crown.colors), d.next() * TAU);
+          foliage(s, k + b + j, at, n, crown, crown.size * mix(1.1, 0.55, t) * d.between(0.8, 1.15), mix(0.72, 1.1, f), d.pick(crown.colors), d.between(-HANG, HANG));
         }
       }
     }
-    s.leaf([0, tall * 0.98, 0], 0.17, [0, 1, 0], 'needle', { color: crown.colors[1], level: 1, year: crown.year }, 0.3);
+    s.leaf([0, tall * 0.965, 0], 0.17, [0, 1, 0], crown.tile, { color: crown.colors[1], level: 1, year: crown.year, hang: 1 }, Math.PI);
     if (larch) {
       falling(s, 10, crown, (f) => {
         const [a, up] = [f.next() * TAU, f.next()];
@@ -134,8 +137,8 @@ function conifer(kind: 'spruce' | 'larch') {
 function broadleaf(kind: 'birch' | 'maple') {
   const birch = kind === 'birch';
   const crown: Crown = birch
-    ? { colors: ['#a3c75c', '#93b953', '#b4d06c'], year: 'turning', tile: 'round', size: 0.27 }
-    : { colors: ['#6f9f46', '#7dab4e', '#618f40'], year: 'turning', tile: 'round', size: 0.34 };
+    ? { colors: ['#a3c75c', '#93b953', '#b4d06c'], year: 'turning', tile: 'birch', fallen: 'birchLeaf', size: 0.27 }
+    : { colors: ['#6f9f46', '#7dab4e', '#618f40'], year: 'turning', tile: 'maple', fallen: 'mapleLeaf', size: 0.34 };
   return (_look: number, seed: number, level: 1 | 2 | 3 | 4) => {
     const s = new Shaper(seed, level);
     const d = s.dice('shape');

@@ -43,7 +43,8 @@ change('shadowmap_pars_fragment', five[0], `shadow = 0.0;
   shadow = smoothstep( 0.2, 0.8, shadow / ${LOOKS}.0 );`);
 change('shadowmap_pars_fragment', 'interleavedGradientNoise( gl_FragCoord.xy ) * PI2', '0.6');
 const SOFT = '0.4';
-const look = (k: number, soft: string): string => `getShadow( directionalShadowMap[ ${k} ], directionalLightShadows[ ${k} ].shadowMapSize,
+/** How much sun one of the two pictures lets through. */
+export const shadeIn = (k: number, soft: string): string => `getShadow( directionalShadowMap[ ${k} ], directionalLightShadows[ ${k} ].shadowMapSize,
   1.0, directionalLightShadows[ ${k} ].shadowBias, ${soft}, vDirectionalShadowCoord[ ${k} ] )`;
 THREE.ShaderChunk.shadowmap_pars_fragment += `
 #if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
@@ -52,9 +53,9 @@ float sunShade() {
   float close = 0.0, shade = 1.0;
   #if NUM_DIR_LIGHT_SHADOWS > 1
   close = within( vDirectionalShadowCoord[ 1 ].xy, 0.1 );
-  if ( close > 0.0 ) shade = ${look(1, SOFT)};
+  if ( close > 0.0 ) shade = ${shadeIn(1, SOFT)};
   #endif
-  if ( close < 1.0 ) shade = mix( mix( 1.0, ${look(0, '1.0')}, within( vDirectionalShadowCoord[ 0 ].xy, 0.16 ) ), shade, close );
+  if ( close < 1.0 ) shade = mix( mix( 1.0, ${shadeIn(0, '1.0')}, within( vDirectionalShadowCoord[ 0 ].xy, 0.16 ) ), shade, close );
   return shade;
 }
 #endif`;

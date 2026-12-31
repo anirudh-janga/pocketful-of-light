@@ -43,10 +43,10 @@ export interface Shape { solid: Solid | null; leaves: Leaves | null }
 
 interface Face { level: Level; corners: V3[]; normals: V3[]; color: V3; kinds: number[]; root: V3 }
 interface Card {
-  level: Level; at: V3; normal: V3; size: number; tile: number; color: V3; turn: number; far: number; sway: number; year: number;
+  level: Level; at: V3; normal: V3; size: number; tile: number; color: V3; turn: number; far: number; sway: number; hang: number; year: number;
 }
 export interface Ring { at: V3; wide: number; high: number }
-export interface LeafLook { color: string; shade?: number; level?: Level; far?: number; sway?: number; year?: keyof typeof YEAR }
+export interface LeafLook { color: string; shade?: number; level?: Level; far?: number; sway?: number; hang?: number; year?: keyof typeof YEAR }
 
 export class Shaper {
   readonly wanted: Level;
@@ -232,7 +232,7 @@ export class Shaper {
     const c = hue(look.color);
     this.cards.push({
       level, at: apply(this.place, at), normal, size, tile: LEAF[tile], color: [c[0] * s, c[1] * s, c[2] * s], turn,
-      far: look.far ?? 1, sway: look.sway ?? 1, year: YEAR[look.year ?? 'evergreen'],
+      far: look.far ?? 1, sway: look.sway ?? 1, hang: look.hang ?? 0, year: YEAR[look.year ?? 'evergreen'],
     });
   }
 
@@ -277,7 +277,7 @@ function leavesOf(cards: Card[]): Leaves {
   const total = upTo[3];
   const l: Leaves = {
     position: new Float32Array(total * 3), normal: new Float32Array(total * 3), color: new Float32Array(total * 3),
-    uv: new Float32Array(total * 2), card: new Float32Array(total * 3), grow: new Float32Array(total * 3), upTo,
+    uv: new Float32Array(total * 2), card: new Float32Array(total * 4), grow: new Float32Array(total * 3), upTo,
   };
   let i = 0;
   for (const level of LEVELS) {
@@ -289,7 +289,7 @@ function leavesOf(cards: Card[]): Leaves {
         l.normal.set(q.normal, i * 3);
         l.color.set(q.color, i * 3);
         l.uv.set(leafUv(q.tile, a, b), i * 2);
-        l.card.set([a * c - b * s, a * s + b * c, q.sway], i * 3);
+        l.card.set([a * c - b * s, a * s + b * c, q.sway, q.hang], i * 4);
         l.grow.set([level, q.far, q.year], i * 3);
         i++;
       }

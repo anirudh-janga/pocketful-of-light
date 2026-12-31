@@ -26,20 +26,23 @@ export function kindAt({ kind = 'plain', mark }: Paint, at: V3): number {
   return KIND[kind] + (mark ? Math.max(-1, Math.min(1, mark(at))) * 0.45 : 0);
 }
 
-/** The drawn sheet of leaves: four pictures side by side, each this many dots across, over a white strip
- * with one single leaf at its end. */
-export const LEAF = { round: 0, needle: 1, strand: 2, blossom: 3, single: 4 } as const;
+/** The drawn sheet of leaves: a bough of each tree, small leaves for hedges and window boxes, blossom, and one leaf of each
+ * kind by itself, for those that fall. */
+export const LEAF = {
+  maple: 0, birch: 1, spruce: 2, larch: 3, round: 4, blossom: 5, single: 6, mapleLeaf: 7, birchLeaf: 8, larchTuft: 9,
+} as const;
 export type Leaf = keyof typeof LEAF;
-export const LEAF_DOTS = 256;
-export const LEAF_STRIP = 64;
+/** How many dots wide and high the sheet is. */
+export const SHEET = [2048, 768] as const;
+/** Where each picture lies on it: from the left, from the top, and how many dots across. In the order of LEAF. */
+export const LEAF_AT: readonly (readonly [x: number, y: number, size: number])[] = [
+  [0, 0, 512], [512, 0, 512], [1024, 0, 512], [1536, 0, 512], [0, 512, 256], [256, 512, 256],
+  [512, 512, 128], [640, 512, 128], [768, 512, 128], [896, 512, 128],
+];
 /** Where a corner of a card finds its picture on the sheet. `a` and `b` are -1 or 1. */
 export function leafUv(tile: number, a: number, b: number): [number, number] {
-  const high = LEAF_DOTS + LEAF_STRIP;
-  if (tile === LEAF.single) {
-    const half = LEAF_STRIP / 2;
-    return [(LEAF_DOTS * 4 - half + a * half * 0.9) / (LEAF_DOTS * 4), (half + b * half * 0.9) / high];
-  }
-  return [(tile + 0.5 + a * 0.485) / 4, (LEAF_STRIP + LEAF_DOTS * (0.5 + b * 0.485)) / high];
+  const [x, y, size] = LEAF_AT[tile];
+  return [(x + size * (0.5 + a * 0.485)) / SHEET[0], 1 - (y + size * (0.5 - b * 0.485)) / SHEET[1]];
 }
 /** evergreen keeps its colour, turning leaves go gold and fall, blossom is for spring; falling ones are
  * on their way down in autumn; and summer is for what is planted out, and brought in before the snow */
