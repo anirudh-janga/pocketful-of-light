@@ -84,6 +84,7 @@ export function workings(things: Registry): Entry[] {
       looks: ['Mountain maple', 'Birch', 'Larch'], from: [0.6, 0.1],
       make: (k) => ({ ...shown((['maple', 'birch', 'larch'] as const)[k]), light: (t) => ({ season: 1 + (thereAndBack(t, 18) - 1) * (2 / 3) }) }),
     },
+    pegs: { ground: false, sky: true, from: [0, 0.9], make: () => piece(-59.6, -9, 1.6, 0.4) },
     boxes: {
       looks: ['On the platform', 'Under a window'], from: [0.8, 0.5],
       make: (k) => (k ? shown('station') : showThing(things.get('platform'), 0, 2)),
