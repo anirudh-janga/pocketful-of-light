@@ -7,6 +7,7 @@ export const STANDARDS: Readonly<Record<string, Standard>> = {
   maple: { high: [8, 35], source: 'Sycamore maple, 20 to 35 m; wide and lower in open pasture. https://en.wikipedia.org/wiki/Acer_pseudoplatanus' },
   larch: { high: [10, 45], source: 'European larch, 25 to 45 m. https://en.wikipedia.org/wiki/Larix_decidua' },
   birch: { high: [8, 25], source: 'Silver birch, 15 to 25 m. https://en.wikipedia.org/wiki/Betula_pendula' },
+  clock: { high: [2.6, 4], source: 'Dials on platforms are 50 to 80 cm across, https://www.mobatime.com/product/metroline; the height is our choice: over your head, and in reach of your eye' },
   cow: { high: [1.2, 1.6], long: [2, 2.7], source: 'Alpine dairy cattle, about 1.4 m at the withers. https://en.wikipedia.org/wiki/Simmental_cattle' },
   fox: { high: [0.35, 0.5], long: [0.8, 1.45], source: 'Red fox: 35 to 50 cm at the shoulder. https://en.wikipedia.org/wiki/Red_fox' },
   hare: { long: [0.45, 0.65], source: 'Mountain hare, 45 to 65 cm. https://en.wikipedia.org/wiki/Mountain_hare' },

@@ -27,7 +27,7 @@ export function boarding(world: World, board: () => void): Spot {
   const { you } = world.state;
   return {
     get at() { return closest(world, you.x, you.z); },
-    round: 0.9, near: NEAR, act: board,
+    round: 0.6, near: NEAR, act: board,
     text: () => (!you.aboard && standing(world.land.railway, world.state.time) ? 'Get on the train' : null),
   };
 }

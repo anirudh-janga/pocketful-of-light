@@ -1,11 +1,13 @@
 import { BUILDING, Lifecycle } from '../core/lifecycle.ts';
 import type { Gate, Registry } from '../core/registry.ts';
-import type { Placement, Pose, Senses, Thing } from '../core/thing.ts';
+import type { Placement, Pose, Senses, Thing, Wish } from '../core/thing.ts';
 import type { Mat4 } from '../lib/matrix.ts';
 import type { Land } from '../map/land.ts';
 import { Site } from './site.ts';
 import { trainAt } from './timetable.ts';
 import { DAY, turnTo } from './state.ts';
+import { turning, turnOn } from './turning.ts';
+import type { Turning } from './turning.ts';
 import type { WorldState } from './state.ts';
 // The open world: it tells every admitted thing as the world is built, and then gives a
 // life to whatever is near you. It knows nothing about how anything looks.
@@ -30,6 +32,8 @@ export class World {
   readonly gate: Gate;
   state: WorldState;
   beings: Being[] = [];
+  /** on the way to another hour */
+  private turning: Turning | null = null;
   /** where everybody who moves about was at the start of this step */
   private movers: readonly Mat4[] = [];
 
@@ -90,7 +94,8 @@ export class World {
     const s = this.state;
     const before = Math.floor(s.hour);
     s.time += dt;
-    if (s.flowing) turnTo(s, (s.hour + (dt * 24) / DAY) % 24);
+    if (this.turning) this.turning = turnOn(s, this.turning, dt);
+    else if (s.flowing) turnTo(s, (s.hour + (dt * 24) / DAY) % 24);
     this.movers = this.beings.filter((b) => b.awake && b.thing.step).map((b) => b.at);
     const senses = this.senses();
     for (const b of this.beings) {
@@ -115,6 +120,11 @@ export class World {
     if (!use) return;
     const next = from === 'near' ? use.act(b.state) : use.call?.(b.state);
     if (next !== undefined) b.state = next;
+    if (use.wish && from === 'near') this.grant(use.wish);
+  }
+  /** Does what was asked of the world as a whole. */
+  grant(wish: Wish): void {
+    if (wish === 'hour') this.turning = turning(this.state.hour, this.turning);
   }
 
   private wake(b: Being): void {

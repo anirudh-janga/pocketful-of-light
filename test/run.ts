@@ -12,6 +12,7 @@ const PARTS = [
   'swim',
   'reach',
   'boarding',
+  'clock',
   'world',
   'year',
   'ride',

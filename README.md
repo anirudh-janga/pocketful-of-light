@@ -23,7 +23,8 @@ On an iPad, *Share → Add to Home Screen* runs it full-screen.
 | **Get on or off the train** | You begin on board. While it waits at the station, click the train or the label beside it, or press E | Tap the train or its label |
 | **Pet a cow or a duck** | Click it, or E when you are beside it. A click from further off calls it over | Tap it, or the button that appears |
 | **See the train from outside** | Click the view, scroll back, or press V. The same brings you in again | Tap the view, or pinch |
-| **Change the hour, the season** | T, Y | The buttons at the top |
+| **Change the hour** | Turn on the clock on the station platform, or press T | Tap the clock |
+| **Change the season** | Y | The button at the top |
 | **Sound** | M | The button at the top |
 
 A day takes twelve minutes. In winter the grass lies under snow, the cattle are indoors, white hares are out, and the lake freezes if the days are cold enough.

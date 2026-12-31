@@ -362,7 +362,7 @@ code finds the story that absorbed it.
 
 - Design at 1440 x 900 and 1920 x 1080, then see that it still works at tablet and phone size.
 - Controls belong to things in the world, with a label beside the thing (`src/page/tag.ts`) and a key. Only the map has a button of its
-  own on the screen; the hour, the season and sound still have theirs until each has its thing. Never depend on hovering, or on a touch gesture, alone. On a Mac you
+  own on the screen; the season and sound still have theirs until each has its thing. What a thing asks of the whole world is its `wish`. Never depend on hovering, or on a touch gesture, alone. On a Mac you
   click and drag to look; on a touch screen there is one stick to walk and one to look, and dragging looks too. A press that
   neither moves nor lasts is a tap, and never also a look.
 - Buttons are at least 44 px for touch, and stay clear of rounded corners.
