@@ -1,15 +1,23 @@
-import { desk, loop, LOUD, round } from './desk.ts';
+import { desk, loop, LOUD, place, round } from './desk.ts';
+import type { Place } from './desk.ts';
 import { mixOf, nextBed } from './mix.ts';
 import type { Bed, Heard } from './mix.ts';
+import { lakeAt, side, voices, waterAt } from './water.ts';
+import type { Voice } from './water.ts';
 // Plays the world outside and nothing else: real birds, water and wind, recorded in
 // national parks (see public/sound/CREDITS.md). No sound here is made by the game.
 // Each is fetched when it is first about to be heard: they are large, and larger still once opened.
 const KEY = 'valley-sound';
+const OFTEN = 0.1; // seconds between one look round and the next: ears are slower than eyes
 const THRUSH = 10; // seconds before it sings, that it is fetched
+
+type Lake = (x: number, z: number) => number;
+/** Where your ears are, and which way you look. */
+export interface Ears { x: number; z: number; high: number; ahead: readonly [x: number, z: number] }
 
 export class Speaker {
   /** for the check that listens: what the sound of the valley is made with */
-  readonly parts = { desk, loop, round, mixOf, LOUD };
+  readonly parts = { desk, loop, place, round, mixOf, LOUD };
   on = true;
   private c: AudioContext | null = null;
   private out: GainNode | null = null;
@@ -19,8 +27,15 @@ export class Speaker {
   private fetching = false;
   private thrush: Promise<AudioBuffer | null> | null = null;
   private due = 14;
+  private since = OFTEN;
+  /** what has a place of its own: all else is all around you */
+  private readonly places: Partial<Record<Bed, Place>> = {};
+  private readonly lake: Lake;
+  private readonly water: readonly Voice[];
 
-  constructor() {
+  constructor(streams: Parameters<typeof voices>[0], lake: Lake) {
+    this.lake = lake;
+    this.water = voices(streams, lake);
     try {
       this.on = localStorage.getItem(KEY) !== 'off';
     } catch { /* sound on */ }
@@ -35,6 +50,7 @@ export class Speaker {
     if (!this.on || !globalThis.AudioContext) return;
     const c = (this.c = new AudioContext());
     this.out = desk(c);
+    for (const name of ['stream', 'marsh'] as const) this.places[name] = place(c, this.out);
     this.level();
   }
   toggle(): boolean {
@@ -65,20 +81,29 @@ export class Speaker {
     this.asked.add(name);
     this.fetching = true;
     const b = await this.open(name);
-    if (b) this.beds.set(name, loop(this.c!, b, this.out!, Math.random()));
+    if (b) this.beds.set(name, loop(this.c!, b, this.places[name]?.into ?? this.out!, Math.random()));
     this.fetching = false;
   }
 
-  update(heard: Heard, dt: number): void {
+  update(ears: Ears, now: Omit<Heard, 'toLake' | 'stream' | 'high'>, dt: number): void {
     if (this.c?.state !== 'running' || !this.on) return;
-    const mix = mixOf(heard);
+    this.since += dt;
+    if (this.since < OFTEN) return;
+    const { x, z, high, ahead } = ears;
+    const stream = waterAt(this.water, x, high, z);
+    for (const [name, from] of [['stream', stream], ['marsh', lakeAt(this.lake, x, z)]] as const) {
+      const { right, behind } = side(from, ahead);
+      this.places[name]!.turn(right, behind);
+    }
+    const mix = mixOf({ ...now, high, toLake: Math.max(0, this.lake(x, z)), stream: stream.loud });
     for (const [name, g] of this.beds) g.gain.setTargetAtTime(mix[name], this.c.currentTime, 1.6);
     void this.fetchNext(mix);
-    this.due -= dt; // now and then a thrush sings by itself in the woods
-    if (this.due < THRUSH && heard.stars <= 0.25) this.thrush ??= this.open('thrush');
+    this.due -= this.since; // now and then a thrush sings by itself in the woods
+    this.since = 0;
+    if (this.due < THRUSH && now.stars <= 0.25) this.thrush ??= this.open('thrush');
     if (this.due > 0) return;
     this.due = 38 + Math.random() * 50;
-    if (heard.stars <= 0.25) void this.thrush?.then((b) => this.sing(b));
+    if (now.stars <= 0.25) void this.thrush?.then((b) => this.sing(b));
   }
   private sing(b: AudioBuffer | null): void {
     if (!b || !this.c) return;

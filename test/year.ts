@@ -75,7 +75,7 @@ turnTo(s, 5);
 must('after night comes the next day', s.day === 1);
 
 // ---- what you hear
-const heard = { hour: 23, stars: 1, toLake: 0, toStream: 99, high: 3, time: 0, inside: false, winter: 1, ice: 1 };
+const heard = { hour: 23, stars: 1, toLake: 0, stream: 0, high: 3, time: 0, inside: false, winter: 1, ice: 1 };
 must('frogs sleep through the winter', mixOf(heard).night === 0 && mixOf({ ...heard, winter: 0, ice: 0 }).night > 0.3);
 must('no dawn chorus in winter', mixOf({ ...heard, hour: 6.5, stars: 0 }).dawn === 0);
 

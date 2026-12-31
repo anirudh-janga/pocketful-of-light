@@ -48,13 +48,18 @@ const listen = async (names) => {
 };
 
 /** Runs in the page: the loudest dot of sound the whole desk gives for one place and hour, over a full round of the loops. */
-const together = async ([where, names]) => {
-  const { desk, loop, mixOf, LOUD } = demo.speaker.parts;
+const together = async ([where, names, right]) => {
+  const { desk, loop, mixOf, place, LOUD } = demo.speaker.parts;
   const mix = mixOf(where);
   const c = new OfflineAudioContext(2, 44100 * 45, 44100);
   const out = desk(c);
   out.gain.value = LOUD;
-  for (const name of names) if (mix[name] > 0) loop(c, globalThis.heard[name], out, 0.3).gain.value = mix[name];
+  const from = place(c, out);
+  from.turn(right, 0);
+  for (const name of names) {
+    const into = name === 'stream' || name === 'marsh' ? from.into : out;
+    if (mix[name] > 0) loop(c, globalThis.heard[name], into, 0.3).gain.value = mix[name];
+  }
   if (where.stars <= 0.25) { // and the thrush sings over it, as loudly as it ever does
     const [s, g] = [c.createBufferSource(), c.createGain()];
     s.buffer = globalThis.heard.thrush;
@@ -64,6 +69,19 @@ const together = async ([where, names]) => {
   }
   const b = await c.startRendering();
   return [0, 1].reduce((m, k) => b.getChannelData(k).reduce((n, v) => Math.max(n, Math.abs(v)), m), 0);
+};
+
+/** Runs in the page: how loud the stream is in each ear, in dB, and how much of that is bright, when it lies there. */
+const ears = async ([right, behind]) => {
+  const { loop, place } = demo.speaker.parts;
+  const c = new OfflineAudioContext(2, 44100 * 3, 44100);
+  const from = place(c, c.destination);
+  from.turn(right, behind);
+  loop(c, globalThis.heard.stream, from.into, 0).gain.value = 1;
+  const b = await c.startRendering();
+  const db = (f) => 10 * Math.log10(b.getChannelData(f.side).slice(44100).reduce((sum, v, k, d) => sum + f.of(v, d[k - 1] ?? v) ** 2, 0) / 88200);
+  const [left, other, bright] = [{ side: 0, of: (v) => v }, { side: 1, of: (v) => v }, { side: 1, of: (v, last) => v - last }].map(db);
+  return { left, right: other, bright: bright - other };
 };
 
 play(4319, '?still', 'globalThis.demo && document.body.classList.contains("ready")', async (p, must) => {
@@ -81,10 +99,30 @@ play(4319, '?still', 'globalThis.demo && document.body.classList.contains("ready
   const most = LOOPS.map((name) => say[name].most);
   must('all recordings are about as loud', Math.max(...most) - Math.min(...most) < EVEN, most.map((v) => v.toFixed(1)).join());
 
-  const here = { toLake: 0, toStream: 0, high: 3, time: 8, inside: false, winter: 0, ice: 0 }; // where the stream meets the lake
-  for (const [hour, stars] of [[6.2, 0], [13, 0], [19, 0.2], [23, 1]]) {
-    const peak = await p.evaluate(together, [{ ...here, hour, stars }, LOOPS]);
-    if (process.env.SAY) console.log(`all together at ${hour}: ${peak.toFixed(2)}`);
-    must(`all together never crackle at ${hour}`, peak < 0.92, peak.toFixed(2));
+  const here = { toLake: 0, stream: 1, high: 3, time: 8, inside: false, winter: 0, ice: 0 }; // where the stream meets the lake
+  for (const [hour, stars, right] of [[6.2, 0, 0], [13, 0, 0], [13, 0, 1], [19, 0.2, 0], [23, 1, 0], [23, 1, 1]]) {
+    const peak = await p.evaluate(together, [{ ...here, hour, stars }, LOOPS, right]);
+    if (process.env.SAY) console.log(`all together at ${hour}${right ? ', water beside you' : ''}: ${peak.toFixed(2)}`);
+    must(`all together never crackle at ${hour}${right ? ' with the water beside you' : ''}`, peak < 0.92, peak.toFixed(2));
   }
+
+  const [front, east, back] = [await p.evaluate(ears, [0, 0]), await p.evaluate(ears, [1, 0]), await p.evaluate(ears, [0, 1])];
+  if (process.env.SAY) console.log(JSON.stringify({ front, east, back }));
+  must('water on your right is louder in your right ear', east.right - east.left > 4, JSON.stringify(east));
+  must('but no louder there than in front of you by much', east.right - front.right < 3, `${front.right} ${east.right}`);
+  must('water behind you is softer and duller', back.right < front.right - 2 && back.bright < front.bright - 2, JSON.stringify([front, back]));
+
+  // and in the game itself: a click starts the sound, and the stream comes in when you stand beside it
+  await p.mouse.click(480, 200);
+  const began = await p.evaluate(async () => {
+    const { you, speaker, world, frame } = { ...demo, you: demo.world.state.you };
+    const a = world.land.streams[0].spots[90];
+    Object.assign(you, { aboard: false, x: a.x + a.half + 1, z: a.z, turn: 0 });
+    for (let k = 0; k < 60 && !speaker.beds.has('stream'); k++) {
+      frame(0.1);
+      await new Promise((ok) => setTimeout(ok, 100));
+    }
+    return { state: speaker.c?.state, beds: [...speaker.beds.keys()] };
+  });
+  must('beside the stream you hear the stream', began.state === 'running' && began.beds.includes('stream'), JSON.stringify(began));
 });
