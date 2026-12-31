@@ -113,25 +113,29 @@ export const BASE = `
   }`;
 /** pencil lines where one thing stands before another, and a little glow */
 export const PENCIL = `
-  float dep(vec2 u){
-  return texture2D(tBase,u).a;
-  }
   void main(){
   vec4 b=texture2D(tBase,vUv);
   vec3 c=b.rgb;
   float d0=b.a;
   vec2 q=uPx*max(1.,.0011/uPx.y);
-  // pencil: where one thing stands in front of another, lighter with distance
-  float dd=abs(dep(vUv+vec2(q.x,0.))+dep(vUv-vec2(q.x,0.))-2.*d0)+abs(dep(vUv+vec2(0.,q.y))+
-    dep(vUv-vec2(0.,q.y))-2.*d0);
-  vec3 l=texture2D(tBase,vUv-vec2(q.x,0.)).rgb,r=texture2D(tBase,vUv+vec2(q.x,0.)).rgb,
-    u=texture2D(tBase,vUv+vec2(0.,q.y)).rgb,d=texture2D(tBase,vUv-vec2(0.,q.y)).rgb;
-  float near=smoothstep(.86,.34,d0);
-  float ln=smoothstep(.0035,.014,dd);
-  ln=max(ln,smoothstep(.16,.42,length(l-r)+length(u-d))*.55*smoothstep(.62,.3,d0));
-  ln*=mix(.22,1.,near)*smoothstep(.9,1.,min(texture2D(tSrc,vUv).a,min(min(texture2D(tSrc,vUv+vec2(q.x,
-    0.)).a,texture2D(tSrc,vUv-vec2(q.x,0.)).a),min(texture2D(tSrc,vUv+vec2(0.,q.y)).a,texture2D(tSrc,
-    vUv-vec2(0.,q.y)).a))))*(.72+.28*ns(vUv/uPx*.11));
+  vec2 X=vec2(q.x,0.),Y=vec2(0.,q.y);
+  vec4 l=texture2D(tBase,vUv-X),r=texture2D(tBase,vUv+X),u=texture2D(tBase,vUv+Y),d=texture2D(tBase,vUv-Y);
+  // pencil: on the edge of a thing that stands before another, lighter with distance. Never on what is
+  // behind, where it would look like a dark glow round the thing
+  float across=l.a+r.a-2.*d0, along=u.a+d.a-2.*d0;
+  float ahead=max(across,0.)+max(along,0.), behind=max(-across,0.)+max(-along,0.);
+  float ln=smoothstep(.0035,.014,ahead);
+  ln=max(ln,smoothstep(.16,.42,length(l.rgb-r.rgb)+length(u.rgb-d.rgb))*.55*smoothstep(.62,.3,d0));
+  ln*=1.-smoothstep(.0035,.01,behind-ahead);
+  // Grass and stems have none. A dot on an edge is part one thing and part another, so this is asked of the two
+  // dots further in, away from where it drops off, slantwise too. If it drops off there as well, it is only a blade.
+  vec2 fall=vec2(l.a-r.a,d.a-u.a);
+  vec2 in_=floor(fall/max(max(abs(fall.x),abs(fall.y)),.002)+.5)*q;
+  float gap=max(abs(texture2D(tBase,vUv+in_).a-d0),abs(texture2D(tBase,vUv+in_*2.).a-d0)*.5);
+  float solid=min(texture2D(tSrc,vUv+in_).a,texture2D(tSrc,vUv+in_*2.).a);
+  float own=texture2D(tSrc,vUv).a, most=mix(.0035,max(ahead,.008)*.4,smoothstep(.9,1.,own)); // stricter beside grass
+  ln*=smoothstep(.8,1.,solid)*smoothstep(.2,.5,own)*(1.-smoothstep(most*.6,most*1.4,gap));
+  ln*=mix(.22,1.,smoothstep(.86,.34,d0))*(.72+.28*ns(vUv/uPx*.11));
   if(d0>.995)ln=0.;
   c=mix(c,c*vec3(.4,.3,.27)+vec3(.05,.025,.02),ln*.74);
   vec3 gl=vec3(0.);
@@ -139,6 +143,6 @@ export const PENCIL = `
   c+=gl*mix(.05,.2,uDark)*(1.-c*.7);
   c=mix(c,c*c*(3.-2.*c),.14+.04*uDay);
   c+=mix(vec3(.012,.008,.02),vec3(.012,.008,-.008),smoothstep(.2,.8,lum(c)));
-  gl_FragColor=vec4(clamp(c,0.,1.),1.);
+  gl_FragColor=vec4(clamp(c,0.,1.),ln); // how strong the line is goes along, for check/lines.cjs to read
   }`;
 export const COPY = 'void main(){ gl_FragColor=vec4(texture2D(tInk,vUv).rgb,1.); }';

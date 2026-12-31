@@ -1,4 +1,5 @@
 const { play, tools } = require('./browser.cjs');
+const { lines } = require('./lines.cjs');
 const { screenshot, selected } = require('./review/capture.cjs');
 const { rows } = require('../test/catalogue-inventory.json');
 // Opens every entry in the catalogue, in turn, and asks each new thing for all it can do.
@@ -7,6 +8,7 @@ const { rows } = require('../test/catalogue-inventory.json');
 const [part, parts] = (process.env.PART || '1/1').split('/').map(Number);
 play(4320 + part, 'catalogue.html?still', 'globalThis.catalogue', async (p, must) => {
   await p.evaluate(tools);
+  await p.evaluate(lines);
   const ids = await p.evaluate(() => catalogue.ENTRIES.map((e) => e.id));
   must('everything is listed', ids.length > 200, `${ids.length}`);
   const listed = new Set(rows.map((r) => r.id));
@@ -82,6 +84,11 @@ play(4320 + part, 'catalogue.html?still', 'globalThis.catalogue', async (p, must
         object.visible = false;
         if (unlike(there, draw()) < 0.02) out.push('cannot be seen');
         object.visible = true;
+      }
+      if (!/^(sky|light)-/.test(id)) {
+        const { drawn, behind } = linesFromAbove(stage);
+        if (drawn > 30 && behind > 0.02) out.push(`${Math.round(behind * 100)}% of its pencil lines fall on what is behind it`);
+        if (id === 'cow' && drawn < 300) out.push(`it has hardly any pencil lines (${drawn} dots)`);
       }
       if (now.entry.stands !== 'sketch') {
         for (const [act] of now.entry.acts ?? []) {
