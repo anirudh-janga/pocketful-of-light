@@ -5,3 +5,4 @@ dist-studio
 check/style/now
 
 /visual-review/
+__pycache__

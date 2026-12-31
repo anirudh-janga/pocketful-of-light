@@ -1,31 +1,29 @@
 import type { Thing } from '../core/thing.ts';
+import { carve } from '../core/carved.ts';
 import { Shaper } from '../core/shape.ts';
 import type { Paint } from '../core/shape.ts';
-import type { V3 } from '../lib/matrix.ts';
+import type { Mat4, V3 } from '../lib/matrix.ts';
 import { stand } from '../lib/matrix.ts';
 import { about } from '../abilities/year.ts';
 import { TAU, hills, noise, smooth } from '../lib/numbers.ts';
+import boulders from './shapes/boulder.json' with { type: 'json' };
 // Small things that lie or grow on the ground.
+/** Lying flat on a surface that faces this way. */
+const facing = (at: V3, [x, y, z]: V3): Mat4 => stand(...at, Math.atan2(x, z), 1, Math.atan2(Math.hypot(x, z), y));
+
 export const boulder: Thing = {
   id: 'boulder', name: 'Boulder', group: 'Land', variants: 4, solid: 0.45, size: { wide: 3, high: 2 },
   recipe(_look, seed, level) {
     const s = new Shaper(seed, level);
     const d = s.dice('shape');
     const color = d.pick(['#a59d93', '#978f88', '#b2a99b', '#8f8a86']);
-    s.ball([0, 0.13, 0], [0.5, 0.36, d.between(0.36, 0.5)], { color, kind: 'rock' }, 9, 6, 0.32);
-    s.level(2, () => {
-      for (let k = 0; k < 3; k++) {
-        const a = d.next() * TAU;
-        const r = d.between(0.08, 0.17);
-        s.ball([Math.cos(a) * 0.56, r * 0.3, Math.sin(a) * 0.56], [r, r * 0.7, r], { color, kind: 'rock' }, 7, 5, 0.35);
-      }
-    });
+    const moss = d.pick(['#6f8445', '#7a8c4c', '#66803f']);
+    const spots = carve(s, boulders, seed - 1, { rock: { color, kind: 'rock' }, moss: { color: moss, kind: 'fur' } });
     s.level(3, () => { // lichen
-      for (let k = 0; k < 14; k++) {
-        const [a, b] = [d.next() * TAU, d.between(0.2, 1.1)];
-        const at: V3 = [Math.sin(b) * Math.cos(a) * 0.47, 0.13 + Math.cos(b) * 0.345, Math.sin(b) * Math.sin(a) * 0.4];
-        const r = d.between(0.02, 0.05);
-        s.ball(at, [r, r * 0.35, r], { color: d.pick(['#c7bd72', '#8fa05c', '#d8d3b8']), kind: 'rock' }, 7, 4, 0.2);
+      for (const { at, way } of spots) {
+        const r = d.between(0.018, 0.045);
+        const paint: Paint = { color: d.pick(['#c9c096', '#b4b48c', '#d2ccb2']), kind: 'rock' };
+        s.frame(facing(at, way), () => s.ball([0, 0, 0], [r, r * 0.12, r * d.between(0.6, 1)], paint, 9, 3, 0.4));
       }
     });
     return { boulder: s.done() };

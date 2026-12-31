@@ -242,6 +242,7 @@ src/sound/      what you hear
 src/page/       the sheets that open over the world, and keeping the game on the device for the next visit
 src/catalogue/  every thing, one at a time, and the oddities
 src/main.ts     puts them together
+blender/        scripts that make soft shapes in Blender, for src/things/shapes/. The game, the tests and the build do not need it
 legacy/         sketches: simpler drawings in JavaScript, for the catalogue only, until each is drawn in detail
 maps/           the seven places of the first game, kept as numbers. Nothing reads them yet
 references/     photographs to draw from. Shown in the catalogue, never in the game
@@ -264,6 +265,16 @@ style.html      the art style on one small scene; catalogue.html is the catalogu
 4. **Let it in** after the catalogue review, passing tests and [approval](#ten-rules-for-each-story).
    Change its word to `'world'`, then look at it in its place.
 5. **Delete** the sketch from `legacy/` once an agent links evidence that the replacement is better and old links work.
+
+### A shape from Blender
+
+For soft, round shapes that are hard to write by hand: cushions, bodies, bread. Blender is a workshop and makes shapes only. A `.glb` with
+materials of its own would lose our pencil lines, snow and wind.
+
+- Write `blender/ID.py` with the helpers in `blender/workshop.py`, then `npm run shapes -- ID`. It writes a file into `src/things/shapes/`,
+  at most 60 KB. `-- ID --same` says whether the script still gives that file, byte for byte. The first run fetches Blender, about 430 MB.
+- The recipe draws it with `carve` (`src/core/carved.ts`), gives each named paint its colour and surface, and adds small detail
+  itself, on the `spots` the script has marked. `boulder` in `src/things/ground.ts` is the example.
 
 ### The catalogue
 
@@ -296,7 +307,7 @@ style.html      the art style on one small scene; catalogue.html is the catalogu
 
 ### Style
 
-- TypeScript, checked strictly. No Python in the project.
+- TypeScript, checked strictly. Python only in `blender/`.
 - One statement to a line, and lines under about 110 characters. The check fails at 160.
 - Use words for names, except for x, y, z and simple loop counters.
 - Do not reformat a file in the same pull request as a change to what it does.
@@ -311,6 +322,7 @@ style.html      the art style on one small scene; catalogue.html is the catalogu
 | `npm run check` | Plays the built game in a browser, opens the whole catalogue, and compares the art style with its kept pictures. Measures what a first visit loads, and starts the game again with no connection. Add `-- demo`, `-- load`, `-- catalogue` or `-- style` for one part | about 90 seconds |
 | `npm run dev` | Serves the game while you work | |
 | `npm run watch -- fox` | After a build: follows one thing in the catalogue over flat, sloping and uneven ground and a shore, saves strips of pictures in `visual-review/watch-fox/`, and measures feet that slide, float or sink, and sudden moves. `-- fox sit 12` asks for another act and time. `--world` does it in the open world, `--prove` shows that each fault is found | 10 seconds |
+| `npm run shapes -- boulder` | Makes a shape again from its script in Blender | 5 seconds, and minutes the first time |
 | `npm run inventory` | Writes the list of the catalogue again, and says what is still to be filled in | seconds |
 | `npm run archive -- COMMIT FOLDER` | Takes fixed pictures of the meadow in another version, with what each one costs. Tried on `e94f9a4` and `2eefc4f`; others may need a change to `check/archive/shoot.cjs`. Needs Podman. The places are in `check/archive/route.json` | over an hour |
 
