@@ -1,6 +1,6 @@
 {
  "about": "Every entry of the catalogue, one row each. npm run inventory writes it again from the catalogue; stories, defects and changes are written by hand. study, drawing, check and the story of a defect are in agenda.",
- "revision": "5132b0c",
+ "revision": "58ea3c1",
  "since": "e29820d",
  "changes": [
   {"id":"odd-sundial","how":"added","pull":"#81","why":"A new oddity"},
@@ -279,7 +279,7 @@
   {"id":"odd-patches","name":"Square patches on the cows","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["One cow","Another"],"acts":[],"links":[],"check":"POL-820"},
   {"id":"odd-sundial","name":"Shadows stutter as the sun moves","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":[],"links":[],"check":"POL-816"},
   {"id":"odd-loose","name":"Shadows come loose from what throws them","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":[],"links":[],"check":"POL-817"},
-  {"id":"odd-halo","name":"A dark glow round things","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["Cows","Mountain maples"],"acts":[],"links":[],"check":"POL-970"},
+  {"id":"odd-halo","name":"A dark glow round things","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["Farmhouses","Mountain maples"],"acts":[],"links":[],"check":"POL-970"},
   {"id":"odd-curtain","name":"The village is missing when the game begins","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":[],"links":[],"check":"POL-818"},
   {"id":"odd-grain","name":"Fine marks shimmer far away","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-21"},
   {"id":"odd-feet","name":"Animals glide","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["Cow","Fox"],"acts":[],"links":[],"check":"POL-224"},

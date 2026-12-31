@@ -98,10 +98,10 @@ export function workings(things: Registry): Entry[] {
       make: () => ({ object: whites(), size: [3, 1.4, 3], told: [0, 0, 0], light: () => ({ hour: 15.5 }) }),
     },
     halo: { // each stands before the next, so that a glow would have something to fall on
-      looks: ['Cows', 'Mountain maples'], ground: false,
+      looks: ['Farmhouses', 'Mountain maples'], ground: false,
       make: (k) => {
-        const row = k ? rowOf(things.get('maple'), 5, 1.6) : rowOf(things.get('cow'), 5, 0.7);
-        return { ...row, size: k ? [4, 3, 4] : [2, 0.8, 2], middle: k ? [0.8, 1.2, -2] : [0.5, 0.3, -1], told: [0, 0, 0] };
+        const row = k ? rowOf(things.get('maple'), 5, 1.6) : rowOf(things.get('farmhouse'), 4, 3);
+        return { ...row, size: k ? [4, 3, 4] : [7, 3, 7], middle: k ? [0.8, 1.2, -2] : [1, 1, -4], told: [0, 0, 0] };
       },
     },
     curtain: {
