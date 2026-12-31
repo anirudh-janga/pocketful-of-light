@@ -47,7 +47,7 @@ export const FLOWERS: Readonly<Record<string, { tallest: number; on?: number; mo
   'flower-gentian': { tallest: 0.1, on: 0.42, months: [4, 8], source: 'Gentiana acaulis, to 10 cm, spring and summer. https://www.rhs.org.uk/plants/7756/wd/details' },
   'flower-edelweiss': { tallest: 0.2, on: 0.42, months: [6, 8], source: 'Leontopodium nivale alpinum, 8 to 20 cm, on rocks and steep slopes at 2,200 m, '
     + 'in flower in mid-July. https://doc.rero.ch/record/332981/files/35_2014_Article_142.pdf' },
-  'flower-crocus': { tallest: 0.15, on: 0.4, months: [3, 6], source: 'Crocus vernus, 10 to 15 cm. https://www.gardenia.net/plant/crocus_vernus; '
+  'flower-crocus': { tallest: 0.15, months: [3, 6], source: 'Crocus vernus, 10 to 15 cm. https://www.gardenia.net/plant/crocus_vernus; '
     + 'March to June. https://naturblick.museumfuernaturkunde.berlin/species/portrait/573?lang=en' },
   'flower-forget-me-not': { tallest: 0.5, months: [4, 6], source: 'Myosotis sylvatica, to 50 cm, April to June. https://wildlifetrusts.org/node/470' },
 };

@@ -92,7 +92,7 @@ export function crocus(p: Plant): void {
     }
     for (let i = 0; i < 3; i++) s.tube(round(i * TAU / 3 + 1, 0.002, 0.014), round(i * TAU / 3 + 1, 0.008, tall * 0.3), 0.0016, 0.0011, plant('#f8dc72'), 4);
   });
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 3; i++) {
     leaf(s, at, way + i * GOLDEN, d.between(1, 1.3), tall * d.between(0.6, 0.9), 0.0075, i % 2 ? '#4f8240' : GREEN, { tip: 'strap', plain: true });
   }
 }
