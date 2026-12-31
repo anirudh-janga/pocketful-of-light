@@ -1,3 +1,6 @@
+import { carries } from './callers.ts';
+import type { Caller } from './callers.ts';
+import { Calls } from './calls.ts';
 import { desk, loop, LOUD, place, round } from './desk.ts';
 import type { Place } from './desk.ts';
 import { mixOf, nextBed } from './mix.ts';
@@ -20,7 +23,7 @@ type Now = Omit<Heard, 'toLake' | 'stream' | 'high'> & Omit<Moment, 'thrush'>;
 
 export class Speaker {
   /** for the check that listens: what the sound of the valley is made with */
-  readonly parts = { desk, loop, place, round, mixOf, yearOf, reach, LOUD };
+  readonly parts = { desk, loop, place, round, mixOf, yearOf, reach, carries, LOUD };
   on = true;
   private c: AudioContext | null = null;
   private out: GainNode | null = null;
@@ -29,7 +32,9 @@ export class Speaker {
   /** one at a time, so that opening them never holds up the picture */
   private fetching = false;
   private thrush: Thrush | null = null;
+  private calls: Calls | null = null;
   private readonly tops: () => readonly Spot[];
+  private readonly animals: () => readonly Caller[];
   /** the year as it is heard: it follows the real one slowly */
   private year: Year | null = null;
   private since = OFTEN;
@@ -38,7 +43,8 @@ export class Speaker {
   private readonly lake: Lake;
   private readonly water: readonly Voice[];
 
-  constructor(streams: Parameters<typeof voices>[0], lake: Lake, tops: () => readonly Spot[]) {
+  constructor(streams: Parameters<typeof voices>[0], lake: Lake, tops: () => readonly Spot[], animals: () => readonly Caller[]) {
+    this.animals = animals;
     this.tops = tops;
     this.lake = lake;
     this.water = voices(streams, lake);
@@ -55,6 +61,7 @@ export class Speaker {
     this.out = desk(c);
     for (const name of ['stream', 'marsh', 'night'] as const) this.places[name] = place(c, this.out);
     this.thrush = new Thrush(c, this.out, this.tops, () => this.open('thrush'));
+    this.calls = new Calls(c, this.out, this.animals, (name) => this.open(name));
     this.level();
   }
   listen(on: boolean): void {
@@ -63,6 +70,10 @@ export class Speaker {
     this.year = null; // the year went on while you heard nothing
     this.start();
     this.level();
+  }
+  /** You stroked an animal, which may have something to say. */
+  petted(it: Caller): void {
+    if (this.c?.state === 'running' && this.on) this.calls?.petted(it);
   }
   private level(): void {
     if (this.c) this.out!.gain.setTargetAtTime(this.on ? LOUD : 0, this.c.currentTime, this.on ? 0.8 : 0.15);
@@ -103,6 +114,7 @@ export class Speaker {
     for (const [name, g] of this.beds) g.gain.setTargetAtTime(mix[name], this.c.currentTime, 1.6);
     void this.fetchNext(mix);
     this.thrush?.update(ears, { ...now, thrush: year.thrush }, this.since);
+    this.calls?.update(ears, { ...now, thrush: year.thrush }, this.since);
     this.since = 0;
   }
 }

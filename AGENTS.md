@@ -163,6 +163,8 @@ Every object, from a lantern to a train, is described in the same way: a `Thing`
 - `recipe(look, seed, level)` makes its shape. `acts`, `start`, `step`, `where` and `pose` say what it does. Simple things have only a recipe and a place.
 - `use` says what you can do with it from close by: the words on the button, how near, and what changes. `src/player/reach.ts` finds
   what E, the button and a tap mean; a fixed spot that is not a thing can be added there too.
+- `voice` names its recording in `public/sound/`, single calls with silence between, and whom it answers. `src/sound/calls.ts` lets one
+  near you call now and then, from where it stands, and when you pet it.
 - `about` says how much of it there is at a time of year, 0 to 1. Without it, a thing is always there.
 - `joins` says where it belongs in the world. It reads the land only through the `site` it is given.
 - `recipe`, `step`, `where` and `pose` are **pure**: same in, same out. All that a thing can notice comes in as `senses`.

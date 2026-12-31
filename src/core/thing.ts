@@ -48,6 +48,16 @@ export const CALM: Senses = {
 /** What a thing can ask of the world when it is used. */
 export type Wish = 'hour' | 'season' | 'sound';
 
+/** What is heard from a thing now and then: single calls, from a real recording. */
+export interface Voice {
+  /** the recording in public/sound/, without its ending */
+  calls: string;
+  /** how loud it is when you stand beside it */
+  loud: number;
+  /** whose calls it may answer, by `id` */
+  answers: readonly string[];
+}
+
 /** Something you can do to a thing when you are close to it, by a tap or with E. */
 export interface Use<State = unknown> {
   /** what the button says, or null if there is nothing to do just now */
@@ -107,6 +117,8 @@ export interface Thing<State = unknown> {
   floats?: boolean;
   /** what you can do with it */
   use?: Use<State>;
+  /** its voice, if this look of it has one */
+  voice?(look: number): Voice | null;
 
   /** how much of it there is at this time of year, from 0 to 1. Things without it are always there */
   about?(look: number, year: Year): number;

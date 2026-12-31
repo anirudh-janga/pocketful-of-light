@@ -209,6 +209,7 @@ const shared = (of: Kind) => ({
 export const sheep: Thing<Walking> = {
   ...shared(GROWN), id: 'sheep', name: 'Sheep', size: { long: 1.25, high: 1.1 }, solid: 0.2,
   use: { text: () => 'Pet the sheep', act: petted, call: called, near: 1.5, middle: [0, 0.21, 0.04], round: 0.2, over: 0.2 },
+  voice: () => ({ calls: 'sheep', loud: 1.1, answers: ['lamb'] }),
   joins: {
     animals(site) {
       for (const { x, z, seed, ewes } of flocks(site)) {
@@ -224,6 +225,7 @@ export const sheep: Thing<Walking> = {
 export const lamb: Thing<Walking> = {
   ...shared(YOUNG), id: 'lamb', name: 'Lamb', size: { long: 0.7, high: 0.62 },
   use: { text: () => 'Pet the lamb', act: petted, call: called, near: 1.4, middle: [0, 0.12, 0.02], round: 0.13, over: 0.14 },
+  voice: () => ({ calls: 'lamb', loud: 0.85, answers: ['sheep'] }),
   joins: {
     animals(site) { // each close to its mother, and with her coat
       for (const { seed, ewes } of flocks(site)) for (let k = 0; k < LAMBS; k++) {

@@ -17,7 +17,7 @@ import { ADMITTED } from './world/admitted.ts';
 import { fresh, restore, save } from './world/state.ts';
 import { opening } from './world/timetable.ts';
 import { warmth } from './world/weather.ts';
-import { World } from './world/world.ts';
+import { World, callerOf } from './world/world.ts';
 // Puts the parts together and runs the clock. Nothing is decided here.
 const $ = <T extends HTMLElement>(id: string): T => document.querySelector<T>(`#${id}`)!;
 const asked = new URLSearchParams(location.search);
@@ -35,7 +35,8 @@ async function begin(): Promise<void> {
   const you = new Explorer(world);
   state.time = opening(land.railway.length);
   you.board(); // every visit begins by the window
-  const speaker = new Speaker(land.streams, firnmere.lake, () => world.treetops());
+  const speaker = new Speaker(land.streams, firnmere.lake, () => world.treetops(), () => world.callers(view.year));
+  world.life.register('page-voices', { used: ({ being }) => speaker.petted(callerOf(being)) });
   const pace = new Pace(view);
 
   let map: MapPage | null = null;

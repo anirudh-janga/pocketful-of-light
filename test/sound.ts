@@ -1,11 +1,17 @@
 import { firnmere } from '../src/map/firnmere.ts';
 import { Land } from '../src/map/land.ts';
 import { mix } from '../src/lib/numbers.ts';
+import { HEARD, another, carries, quiet, whoAnswers, whoCalls } from '../src/sound/callers.ts';
+import type { Caller, Calling } from '../src/sound/callers.ts';
 import { mixOf } from '../src/sound/mix.ts';
 import { perch, reach, rest, stays } from '../src/sound/perch.ts';
 import { lakeAt, side, voices, waterAt } from '../src/sound/water.ts';
 import type { Water } from '../src/sound/water.ts';
 import { settle, yearOf } from '../src/sound/year.ts';
+import { Gate } from '../src/core/registry.ts';
+import { things } from '../src/things/index.ts';
+import { fresh } from '../src/world/state.ts';
+import { World, callerOf } from '../src/world/world.ts';
 import { warmth } from '../src/world/weather.ts';
 import { between, must } from './say.ts';
 import { CALLS } from './standards.ts';
@@ -97,3 +103,43 @@ between('its song from twice as far', from(20) / from(10), 0.49, 0.51);
 between('and from the next tree', from(2), 0.4, 0.6);
 between('it rests longer at noon than at dawn', rest(13, 0.5) / rest(6, 0.5), 2, 8);
 must('it sings at dusk as it does at dawn', near(rest(19, 0.5), rest(6, 0.5)));
+
+// ---- the animals: each calls from where it stands, and a ewe and her lamb answer each other
+const VOICES = { sheep: { calls: 'sheep', loud: 0.8, answers: ['lamb'] }, lamb: { calls: 'lamb', loud: 0.5, answers: ['sheep'] } };
+const at = (id: 'sheep' | 'lamb' | 'rabbit', ax: number): Caller => ({ id, x: ax, y: 0, z: 0, voice: id === 'rabbit' ? null : VOICES[id] });
+const field = [at('rabbit', 1), at('sheep', 5), at('lamb', 9), at('sheep', 11), at('sheep', HEARD + 20)];
+const ears = { x: 0, y: 0, z: 0 };
+const heardOnes = new Set(Array.from({ length: 60 }, (_, k) => field.indexOf(whoCalls(field, ears, k / 60)!)));
+must('only those with a voice who are near enough call', [...heardOnes].sort().join() === '1,2,3', [...heardOnes].join());
+must('nobody calls where nobody is', whoCalls([], ears, 0.5) === null && whoCalls([field[4]], ears, 0.5) === null);
+must('the nearest ewe answers a lamb, and a lamb answers a ewe', whoAnswers(field, field[2]) === field[3] && whoAnswers(field, field[1]) === field[2]);
+must('and nobody answers a rabbit', whoAnswers(field, field[0]) === null);
+const loudAt = (d: number): number => carries(field[1] as Calling, { x: 5 + d, y: 0, z: 0 });
+between('a call from twice as far', loudAt(20) / loudAt(10), 0.49, 0.51);
+must('and it grows no louder right beside you', near(loudAt(0.3), loudAt(2)));
+must('no call comes twice in a row', [2, 3, 4].every((many) => [0, 1].every((last) => [0, 0.5, 0.99].every((roll) => {
+  const next = another(many, last, roll);
+  return next !== last && next >= 0 && next < many;
+}))));
+between('seconds of quiet, at the least', quiet(0), 10, 60);
+
+// ---- and in the valley itself
+const state = fresh(0, 0, 0);
+const flock = new World(new Land(firnmere), things(), new Gate({ sheep: 'world', lamb: 'world', duck: 'world', duckling: 'world' }), state).build();
+const of = (id: string) => flock.beings.filter((b) => b.thing.id === id);
+const [ewe] = of('sheep');
+flock.step(0.1, [ewe.at[12], ewe.at[14]]);
+const summer = { season: 1, ice: 0 };
+const lambNow = callerOf(of('lamb').find((b) => b.awake)!);
+must('a ewe of its own flock answers a lamb', Math.hypot(whoAnswers(flock.callers(summer), lambNow)!.x - lambNow.x, whoAnswers(flock.callers(summer), lambNow)!.z - lambNow.z) < 8);
+must('no sheep is heard in winter', !flock.callers({ season: 3, ice: 0 }).some((c) => c.voice && c.voice.calls !== 'duck'));
+const [family] = of('duck');
+flock.step(0.1, [family.at[12], family.at[14]]);
+const out = flock.callers(summer).filter((c) => c.id === 'duck');
+must('of a pair of ducks one quacks', out.filter((c) => c.voice).length * 2 === out.length && out.length > 0, `${out.length}`);
+must('her mother answers when you pet a duckling', whoAnswers(out, callerOf(of('duckling').find((b) => b.awake)!))?.id === 'duck');
+const used: string[] = [];
+flock.life.register('test', { used: ({ being }) => used.push(being.thing.id) });
+flock.use(family);
+flock.use(family, 'far');
+must('the valley hears of it when you pet one, and not when you call it', used.join() === 'duck');
