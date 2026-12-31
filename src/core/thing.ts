@@ -82,6 +82,8 @@ export interface Thing<State = unknown> {
   /** where its moving parts are. Things without it hold still */
   pose?(state: State, senses: Senses): Pose;
 
+  /** true if it lives on the water: the catalogue shows it on a small pool */
+  floats?: boolean;
   /** what you can do with it */
   use?: Use<State>;
 

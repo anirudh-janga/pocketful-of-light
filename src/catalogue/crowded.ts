@@ -1,3 +1,4 @@
+import * as THREE from 'three';
 import type { Senses, Thing } from '../core/thing.ts';
 import { METRES } from '../core/thing.ts';
 import { Store } from '../detail/store.ts';
@@ -5,7 +6,7 @@ import { Crowd } from '../draw/crowd.ts';
 import type { Drawn } from '../draw/crowd.ts';
 import { STILL } from '../lib/matrix.ts';
 import type { Mat4 } from '../lib/matrix.ts';
-import { light } from '../style/index.ts';
+import { dressed, light } from '../style/index.ts';
 import { ADMITTED } from '../world/admitted.ts';
 import { SPEED } from '../world/timetable.ts';
 import type { Entry, Made } from './entry.ts';
@@ -48,6 +49,13 @@ function tread(t: number, on: boolean): void {
   });
 }
 
+/** Still water, for whatever floats. */
+export function pool(round: number): THREE.Mesh {
+  const water = dressed(new THREE.CircleGeometry(round, 72).rotateX(-Math.PI / 2), { color: '#5aa5c4' }, false);
+  water.castShadow = false;
+  return water;
+}
+
 export function showThing(thing: Thing, look: number, seed = 7): Made {
   const { long = 0, wide = 0, high = 0 } = thing.size;
   const across = long || wide ? Math.max(long, wide) : high * 2; // a clump, when nobody says
@@ -74,6 +82,7 @@ export function showThing(thing: Thing, look: number, seed = 7): Made {
   place(0);
   const body = [across / METRES, high / METRES, across / METRES] as const;
   const made = crowdOf(() => [one]);
+  if (thing.floats) made.object.add(pool(across / METRES * 2.4));
   const walks = roams && feels(thing, state, stageSenses(0, '', room));
   return {
     ...made, told: [long, wide, high],

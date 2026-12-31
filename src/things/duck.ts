@@ -60,7 +60,7 @@ function head(s: Shaper, c: Coat, b: Build, young: boolean): void {
   s.level(3, () => {
     for (const m of [-1, 1]) {
       s.ball([m * 0.005, 0.0405, 0.052], [0.0014, 0.0011, 0.0019], { color: '#9a5f35' }, 6, 4);
-      s.tube([m * 0.0128, 0.032, 0.0435], [m * 0.0158, 0.0345, 0.0405], 0.001, 0.0008, { color: '#9a5f35' }, 5); // the corner of a smile
+      s.tube([m * 0.0112, 0.0325, 0.0455], [m * 0.0134, 0.0342, 0.0412], 0.001, 0.0008, { color: '#9a5f35' }, 5); // the corner of a smile
     }
   });
 }
@@ -143,7 +143,7 @@ function held(s: Swimming, { time, act }: Senses, b: Build, young: boolean): Pos
 }
 
 const shared = {
-  group: 'Animals', variants: 1,
+  group: 'Animals', variants: 1, floats: true,
   acts: [['', 'Out for a swim'], ['watch', 'Notice you'], ['pet', 'Being petted']],
   start: (seed, at, index) => swimmer(seed, at, index),
   step: swim,

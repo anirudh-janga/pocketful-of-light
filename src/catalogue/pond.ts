@@ -2,18 +2,16 @@ import * as THREE from 'three';
 import type { Pose, Senses } from '../core/thing.ts';
 import { afloat, swim, swimmer } from '../abilities/swim.ts';
 import { STILL } from '../lib/matrix.ts';
-import { dressed } from '../style/index.ts';
 import { duck, duckling } from '../things/duck.ts';
-import { crowdOf } from './crowded.ts';
+import { crowdOf, pool } from './crowded.ts';
 import type { Entry, Made } from './entry.ts';
 // A pond to try things on that swim together, before they go out on the lake. You can stand on
 // its shore, or walk round it, and see what they do.
-const [WIDE, SIDES] = [3.6, 72];
+const WIDE = 3.6;
 const YOUNG = 5;
 
 function family(): Made {
-  const water = dressed(new THREE.CircleGeometry(WIDE, SIDES).rotateX(-Math.PI / 2), { color: '#5aa5c4' }, false);
-  water.castShadow = false;
+  const water = pool(WIDE);
   let act = '';
   const seen = (time: number): Senses => {
     const a = act === 'round' ? time * 0.25 : 0.4;
@@ -35,12 +33,17 @@ function family(): Made {
       one.pose = one.thing.pose!(one.state, senses);
     }
   };
-  step(0, 0);
   const made = crowdOf(() => all);
-  const group = new THREE.Group().add(water, made.object);
+  const pond = new THREE.Group().add(water, made.object);
+  const update = (time: number, dt: number): void => {
+    step(time, dt);
+    const middle = (k: 12 | 14): number => all.reduce((sum, one) => sum + one.at[k], 0) / all.length;
+    pond.position.set(-middle(12), 0, -middle(14)); // held in the middle, so that you can stay close
+  };
+  update(0, 0);
   return {
-    ...made, object: group, size: [WIDE * 1.7, 0.4, WIDE * 1.7], told: [WIDE * 6, WIDE * 6, 0],
-    act: (id) => { act = id; }, update: step,
+    ...made, object: new THREE.Group().add(pond), size: [1.1, 0.3, 1.1], told: [WIDE * 6, WIDE * 6, 0],
+    act: (id) => { act = id; }, update,
     forget: () => {
       water.geometry.dispose();
       made.forget?.();
