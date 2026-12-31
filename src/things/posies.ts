@@ -83,8 +83,8 @@ export function crocus(p: Plant): void {
   s.frame(m, () => {
     ring(s, 3, 0, { ...goblet, colors, out: 0.0035 });
     ring(s, 3, TAU / 6, { ...goblet, long: tall * 0.6, open, colors, out: 0.002 });
-    s.tube([0, 0, 0], [0, tall * 0.32, 0], 0.0022, 0.0028, plant('#f2a130'), 3, false);
-    for (let i = 0; i < 3; i++) s.ball(round(i * TAU / 3, 0.0042, tall * 0.35), [0.0038, 0.0062, 0.0038], plant('#f4781c'), 4, 3);
+    s.tube([0, 0, 0], [0, tall * 0.32, 0], 0.0022, 0.0028, plant('#f2a130'), 4, false);
+    for (let i = 0; i < 3; i++) s.ball(round(i * TAU / 3, 0.0042, tall * 0.35), [0.0038, 0.0062, 0.0038], plant('#f4781c'), 5, 3);
   });
   close(p, m, () => { // the frill of the flame, and three pale stamens
     for (let i = 0; i < 9; i++) {

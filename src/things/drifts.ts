@@ -45,7 +45,7 @@ export const sow = ({ drifts, bunches, reach, likes, clear = 0, short }: Drift, 
       left--;
       const each = site.dice(`drift ${left}`);
       const [long, way, room] = [each.between(1, 1.5), each.next() * TAU, reach * each.between(0.75, 1.2)]; // longer one way than the other
-      cropped.push([cx, cz, room * long + 1]);
+      cropped.push([cx, cz, room * long * 1.15 + 1.2]);
       for (let k = 0; k < bunches; k++) {
         const [a, out] = [k * GOLDEN + each.between(-0.5, 0.5), room * ((k + 0.5) / bunches) ** 0.75 * each.between(0.85, 1.15)];
         const [turn, size] = [each.next() * TAU, each.between(0.95, 1.22)];
