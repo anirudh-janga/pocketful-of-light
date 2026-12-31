@@ -18,7 +18,8 @@ const DONE: Readonly<Record<string, string>> = {
   'animal-cow': 'cow', 'animal-fox': 'fox', 'animal-duck': 'duck', 'tree-spruce': 'spruce', 'tree-larch': 'larch',
   'tree-birch': 'birch', 'tree-maple': 'maple', track: 'track', footbridge: 'footbridge',
   'flower-foxglove': 'flower-foxglove', 'flower-lupin': 'flower-lupin', 'flower-cornflower': 'flower-cornflower',
-  'flower-cowslip': 'flower-cowslip', 'flower-clover': 'flower-clover',
+  'flower-cowslip': 'flower-cowslip', 'flower-clover': 'flower-clover', 'flower-gentian': 'flower-gentian',
+  'flower-edelweiss': 'flower-edelweiss',
 };
 /** Two that would share a name with something else. */
 const CALLED: Readonly<Record<string, string>> = { platform: 'platforms' };

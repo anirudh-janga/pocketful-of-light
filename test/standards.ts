@@ -13,7 +13,7 @@ export const STANDARDS: Readonly<Record<string, Standard>> = {
   duck: { long: [0.5, 0.65], source: 'Mallard, 50 to 65 cm. https://en.wikipedia.org/wiki/Mallard' },
 };
 /** How tall wild flowers stand, in metres. Ours may be up to twice the tallest, so that they show over our grass. */
-export const FLOWERS: Readonly<Record<string, { tallest: number; months: readonly [first: number, last: number]; source: string }>> = {
+export const FLOWERS: Readonly<Record<string, { tallest: number; on?: number; months: readonly [first: number, last: number]; source: string }>> = {
   'flower-foxglove': { tallest: 2, months: [6, 8], source: 'Digitalis purpurea, 1 to 2 m, summer. https://www.rhs.org.uk/plants/5862/digitalis-purpurea/details' },
   'flower-lupin': { tallest: 1.5, months: [5, 8], source: 'Lupinus polyphyllus, 1 to 1.5 m. https://www.rhs.org.uk/plants/10573/wd/details; '
     + 'in flower for six months from early spring in New Zealand. https://www.nzpcn.org.nz/flora/species/lupinus-polyphyllus/' },
@@ -21,6 +21,12 @@ export const FLOWERS: Readonly<Record<string, { tallest: number; months: readonl
   'flower-cowslip': { tallest: 0.5, months: [4, 5], source: 'Primula veris, 10 to 50 cm. https://www.rhs.org.uk/plants/13892/primula-veris/details; '
     + 'April to May. https://www.woodlandtrust.org.uk/trees-woods-and-wildlife/plants/wild-flowers/cowslip/' },
   'flower-clover': { tallest: 0.4, months: [5, 10], source: 'Trifolium pratense, to 40 cm, May to October. https://www.wildlifetrusts.org/node/399' },
+  'flower-gentian': { tallest: 0.1, on: 0.42, months: [4, 8], source: 'Gentiana acaulis, to 10 cm, spring and summer. https://www.rhs.org.uk/plants/7756/wd/details' },
+  'flower-edelweiss': { tallest: 0.2, on: 0.42, months: [6, 8], source: 'Leontopodium nivale alpinum, 8 to 20 cm, on rocks and steep slopes at 2,200 m, '
+    + 'in flower in mid-July. https://doc.rero.ch/record/332981/files/35_2014_Article_142.pdf' },
+  'flower-crocus': { tallest: 0.15, months: [3, 6], source: 'Crocus vernus, 10 to 15 cm. https://www.gardenia.net/plant/crocus_vernus; '
+    + 'March to June. https://naturblick.museumfuernaturkunde.berlin/species/portrait/573?lang=en' },
+  'flower-forget-me-not': { tallest: 0.5, months: [4, 6], source: 'Myosotis sylvatica, to 50 cm, April to June. https://wildlifetrusts.org/node/470' },
 };
 export const RAIL = {
   steepest: 0.025, tightest: 50,

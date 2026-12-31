@@ -15,14 +15,14 @@ export interface Drift {
 const APART = 0.3;
 const TRIES = 60; // for each drift: what grows on few spots needs many
 
-/** Plants one kind. `look` is the bunch to put down. */
-export const sow = ({ drifts, bunches, reach, likes }: Drift, look: number): Hooks => ({
+/** Plants one kind. `look` is the bunch to put down, and `rise` how far its own middle is above the ground. */
+export const sow = ({ drifts, bunches, reach, likes }: Drift, look: number, rise = 0): Hooks => ({
   plants(site) {
     const { land } = site;
     const glad = (x: number, z: number): number => {
       const y = land.at(x, z);
       const slope = land.slope(x, z);
-      if (y > 30 || slope > 0.6 || !land.inside(x, z) || land.toFloor(x, z) < 0.6) return 0;
+      if (y > 42 || slope > 0.6 || !land.inside(x, z) || land.toFloor(x, z) < 0.6) return 0;
       const gap = (list: Float32Array): number => land.gap(list, x, z);
       return clamp(likes({
         y, slope, water: gap(land.toWater), lane: gap(land.toLane), home: gap(land.toHome), rail: gap(land.toRail), shade: gap(land.shade),
@@ -42,7 +42,7 @@ export const sow = ({ drifts, bunches, reach, likes }: Drift, look: number): Hoo
         const [x, z] = [cx + u * Math.cos(way) + w * Math.sin(way), cz - u * Math.sin(way) + w * Math.cos(way)];
         if (glad(x, z) < 0.15 || !site.free(x, z, APART)) continue;
         site.take(x, z, APART);
-        site.put({ x, z, y: land.at(x, z), turn, size, look, seed: (k % 3) + 1 });
+        site.put({ x, z, y: land.at(x, z) + rise * size, turn, size, look, seed: (k % 3) + 1 });
       }
     }
   },

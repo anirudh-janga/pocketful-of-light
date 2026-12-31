@@ -1,6 +1,6 @@
 {
  "about": "Every entry of the catalogue, one row each. npm run inventory writes it again from the catalogue; stories, defects and changes are written by hand. study, drawing, check and the story of a defect are in agenda.",
- "revision": "1374462",
+ "revision": "80d0e46",
  "since": "e29820d",
  "changes": [
   {"id":"odd-sundial","how":"added","pull":"#81","why":"A new oddity"},
@@ -18,7 +18,9 @@
   {"id":"odd-paving","how":"added","pull":"#93","why":"A new oddity"},
   {"id":"odd-bare","how":"added","pull":"#93","why":"A new oddity"},
   {"id":"odd-sprouting","how":"added","pull":"#98","why":"A new oddity"},
-  {"id":"odd-crossing","how":"added","pull":"#98","why":"A new oddity"}
+  {"id":"odd-crossing","how":"added","pull":"#98","why":"A new oddity"},
+  {"id":"flower-crocus","how":"added","pull":"#124","why":"A flower from Sunday Garden"},
+  {"id":"flower-forget-me-not","how":"added","pull":"#124","why":"A flower from Sunday Garden"}
  ],
  "rows": [
   {"id":"train-express","name":"Lakeside Express","group":"Trains","kind":"sketch","stands":"sketch","looks":[],"acts":["","slow","stand"],"links":["old-train-express"],"study":"POL-457","drawing":"POL-463"},
@@ -203,13 +205,15 @@
   {"id":"flower-cornflower","name":"Cornflower","group":"Flowers","kind":"thing","stands":"world","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-cornflower"],"study":"POL-55","drawing":"POL-73"},
   {"id":"flower-cowslip","name":"Cowslip","group":"Flowers","kind":"thing","stands":"world","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-cowslip"],"study":"POL-57","drawing":"POL-75"},
   {"id":"flower-clover","name":"Red clover","group":"Flowers","kind":"thing","stands":"world","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-clover"],"study":"POL-56","drawing":"POL-74"},
+  {"id":"flower-gentian","name":"Gentian","group":"Flowers","kind":"thing","stands":"drawing","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-gentian"],"study":"POL-61","drawing":"POL-79"},
+  {"id":"flower-edelweiss","name":"Edelweiss","group":"Flowers","kind":"thing","stands":"drawing","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-edelweiss"],"study":"POL-62","drawing":"POL-80"},
+  {"id":"flower-crocus","name":"Crocus","group":"Flowers","kind":"thing","stands":"drawing","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":[],"study":"POL-945","drawing":"POL-945"},
+  {"id":"flower-forget-me-not","name":"Forget-me-not","group":"Flowers","kind":"thing","stands":"drawing","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":[],"study":"POL-946","drawing":"POL-946"},
   {"id":"flowers","name":"Wild flowers","group":"Flowers","kind":"thing","stands":"world","looks":["Ox-eye daisies","Poppies","Bellflowers","Buttercups","Pink campion"],"acts":[],"links":[],"study":"POL-51","drawing":"POL-69","defects":[{"story":"POL-88","what":"Sparse, uniform flowers"}]},
   {"id":"flower-daisy","name":"Oxeye daisy","group":"Flowers","kind":"sketch","stands":"sketch","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-daisy"],"study":"POL-52","drawing":"POL-70"},
   {"id":"flower-buttercup","name":"Buttercup","group":"Flowers","kind":"sketch","stands":"sketch","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-buttercup"],"study":"POL-53","drawing":"POL-71"},
   {"id":"flower-poppy","name":"Poppy","group":"Flowers","kind":"sketch","stands":"sketch","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-poppy"],"study":"POL-54","drawing":"POL-72"},
   {"id":"flower-bluebell","name":"Bluebell","group":"Flowers","kind":"sketch","stands":"sketch","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-bluebell"],"study":"POL-60","drawing":"POL-78"},
-  {"id":"flower-gentian","name":"Gentian","group":"Flowers","kind":"sketch","stands":"sketch","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-gentian"],"study":"POL-61","drawing":"POL-79"},
-  {"id":"flower-edelweiss","name":"Edelweiss","group":"Flowers","kind":"sketch","stands":"sketch","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-edelweiss"],"study":"POL-62","drawing":"POL-80"},
   {"id":"flower-alpenrose","name":"Alpenrose","group":"Flowers","kind":"sketch","stands":"sketch","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-alpenrose"],"study":"POL-63","drawing":"POL-81"},
   {"id":"flower-marigold","name":"Marsh marigold","group":"Flowers","kind":"sketch","stands":"sketch","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-marigold"],"study":"POL-64","drawing":"POL-82"},
   {"id":"flower-iris","name":"Yellow flag iris","group":"Flowers","kind":"sketch","stands":"sketch","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-iris"],"study":"POL-65","drawing":"POL-83"},

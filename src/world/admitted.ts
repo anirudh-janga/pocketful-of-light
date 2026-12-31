@@ -7,5 +7,6 @@ export const ADMITTED: Readonly<Record<string, Standing>> = {
   farmhouse: 'world', barn: 'world', stalled: 'world', footbridge: 'world', lamp: 'world',
   spruce: 'world', maple: 'world', flowers: 'world', cow: 'world', hare: 'world',
   'flower-foxglove': 'world', 'flower-lupin': 'world', 'flower-cornflower': 'world', 'flower-cowslip': 'world', 'flower-clover': 'world',
+  'flower-gentian': 'drawing', 'flower-edelweiss': 'drawing', 'flower-crocus': 'drawing', 'flower-forget-me-not': 'drawing',
   chapel: 'drawing', larch: 'drawing', birch: 'drawing', boulder: 'drawing', fox: 'drawing', duck: 'drawing',
 };
