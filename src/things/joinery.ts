@@ -1,6 +1,7 @@
 import { stand } from '../lib/matrix.ts';
 import type { V3 } from '../lib/matrix.ts';
 import { mix } from '../lib/numbers.ts';
+import { pane } from '../core/evening.ts';
 import type { Paint, Shaper } from '../core/shape.ts';
 import { flowerBox } from './window-box.ts';
 // The parts that buildings share: gabled roofs, windows, doors. Each gains detail by itself.
@@ -82,14 +83,16 @@ export function tint(hex: string, by: number): string {
   return `#${((part(16) << 16) | (part(8) << 8) | part(0)).toString(16).padStart(6, '0')}`;
 }
 
-export interface WindowLook { frame: Paint; shutters?: Paint; flowers?: readonly string[] }
-const GLASS: Paint = { color: '#7fa6b8', kind: 'glass' };
+export interface WindowLook { frame: Paint; shutters?: Paint; flowers?: readonly string[];
+  /** which room of a home it belongs to, if its lamp is lit by whoever lives there */
+  room?: number }
+const glass = (room?: number): Paint => ({ color: '#7fa6b8', kind: 'glass', mark: room === undefined ? undefined : pane(room) });
 
 /** A window on a wall that faces +z, its middle at `at`. */
 export function window(s: Shaper, at: V3, wide: number, high: number, look: WindowLook): void {
   const [x, y, z] = at;
   s.level(2, () => {
-    s.box([x, y, z], [wide, high, 0.02], GLASS);
+    s.box([x, y, z], [wide, high, 0.02], glass(look.room));
     for (const m of [-1, 1]) {
       s.box([x + (m * (wide + 0.03)) / 2, y, z + 0.01], [0.035, high + 0.06, 0.045], look.frame);
       s.box([x, y + (m * (high + 0.03)) / 2, z + 0.01], [wide + 0.06, 0.035, 0.045], look.frame);
@@ -113,7 +116,7 @@ export function window(s: Shaper, at: V3, wide: number, high: number, look: Wind
 }
 
 /** A boarded door with a step, facing +z, its foot at `at`. */
-export function door(s: Shaper, [x, y, z]: V3, wide: number, high: number, paint: Paint, frame: Paint): void {
+export function door(s: Shaper, [x, y, z]: V3, wide: number, high: number, paint: Paint, frame: Paint, room?: number): void {
   s.level(2, () => {
     s.box([x, y + high / 2, z], [wide, high, 0.03], paint);
     for (const m of [-1, 1]) s.box([x + (m * (wide + 0.04)) / 2, y + high / 2, z + 0.008], [0.045, high + 0.04, 0.05], frame);
@@ -124,7 +127,7 @@ export function door(s: Shaper, [x, y, z]: V3, wide: number, high: number, paint
     const dark: Paint = { ...paint, color: tint(paint.color, -0.25) };
     for (const t of [0.2, 0.8]) s.box([x, y + high * t, z + 0.018], [wide * 0.9, 0.04, 0.016], dark);
     s.ball([x + wide * 0.36, y + high * 0.47, z + 0.027], [0.014, 0.014, 0.014], { color: '#c9a050', kind: 'metal' }, 8, 5);
-    s.box([x, y + high * 0.8, z + 0.014], [wide * 0.4, high * 0.18, 0.012], GLASS);
+    s.box([x, y + high * 0.8, z + 0.014], [wide * 0.4, high * 0.18, 0.012], glass(room));
   });
   s.level(4, () => {
     for (const t of [0.2, 0.8]) {

@@ -199,13 +199,13 @@ function bladeMaterial(size: number, cell: number, field: Field, pictures: Field
     vec2 xz=org+fract(aP.xy+vec2(hs(org),hs(org+7.)))*${cell}.;
     ${short ? CLUMP : ''}float G=gust(xz); vec3 objectNormal; ${short ? turfBlade(LENGTH, TINT, LEAVES) : BLADE}`;
   const uniforms = {
-    ...pictures, uTime: light.uTime, uWide: light.uWide, uFeet: light.uFeet, uThick: light.uThick, uLamp: light.uLamp,
+    ...pictures, uTime: light.uTime, uWide: light.uWide, uFeet: light.uFeet, uThick: light.uThick, uLamp: light.uLamp, uHomes: light.uHomes,
     uSnow: light.uSnow, uAutumn: light.uAutumn, tVeins: { value: veins() },
   };
   return adapt(new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }),
     `${short ? 'turf' : 'grass'}${size}/${field.count}/${field.cell}/${field.start}`, uniforms, [
     ['vertexShader', '#include <common>', `#include <common>\n${GUST}\n${TUFTED}\n${PARTED}\n${fieldGlsl(field)}
-      varying vec4 vG; varying vec3 vTint; uniform float uWide,uThick,uLamp,uSnow,uAutumn; attribute vec4 aP,${short ? 'aB' : 'aQ'};
+      varying vec4 vG; varying vec3 vTint; uniform float uWide,uThick,uLamp,uHomes,uSnow,uAutumn; attribute vec4 aP,${short ? 'aB' : 'aQ'};
       const float MOST=${MOST}.;
       float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}`],
     ['vertexShader', '#include <beginnormal_vertex>', place],

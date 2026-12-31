@@ -11,9 +11,9 @@ const seasons = { uTime: light.uTime, uSnow: light.uSnow, uAutumn: light.uAutumn
 /** For a mesh with a colour at each corner, set down where the field is. */
 export function groundMaterial(field: Field, pictures: FieldPictures): THREE.MeshLambertMaterial {
   const head = `#include <common>\n${GUST}\n${TUFTED}\n${FINE}\n${fieldGlsl(field)}
-    varying vec3 vW; uniform sampler2D tLawn; uniform float uLamp,uSnow,uAutumn,uSpring;`;
+    varying vec3 vW; uniform sampler2D tLawn; uniform float uLamp,uHomes,uSnow,uAutumn,uSpring;`;
   return adapt(new THREE.MeshLambertMaterial({ vertexColors: true }), `ground${field.count}/${field.cell}/${field.start}`,
-    { ...seasons, ...pictures, uLamp: light.uLamp, tLawn: { value: clippings() } }, [
+    { ...seasons, ...pictures, uLamp: light.uLamp, uHomes: light.uHomes, tLawn: { value: clippings() } }, [
       ['vertexShader', '#include <common>', '#include <common>\nvarying vec3 vW;'],
       ['vertexShader', '#include <begin_vertex>', '#include <begin_vertex>\nvW=position;'],
       ['fragmentShader', '#include <common>', head],

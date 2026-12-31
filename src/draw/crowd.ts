@@ -1,12 +1,13 @@
 import * as THREE from 'three';
 import type { Leaves, Level, Solid } from '../core/shape.ts';
 import { METRES } from '../core/thing.ts';
-import type { Pose, Thing } from '../core/thing.ts';
+import type { Pose, Rooms, Thing } from '../core/thing.ts';
 import type { Made } from '../detail/maker.ts';
 import type { Store } from '../detail/store.ts';
 import { detailOf, levelFor } from '../detail/sizer.ts';
 import type { Mat4 } from '../lib/matrix.ts';
 import { smooth } from '../lib/numbers.ts';
+import { ROOMS } from '../style/paint.ts';
 import { stand, times } from '../lib/matrix.ts';
 import { closeBy, leafMaterial, leafShadow, shadesNear, solidMaterial, solidShadow, underWater } from '../style/index.ts';
 // Draws every thing there is, however many. All that share a shape are drawn together, in
@@ -15,7 +16,9 @@ import { closeBy, leafMaterial, leafShadow, shadesNear, solidMaterial, solidShad
 /** One thing to be drawn. The crowd reads `at` and `pose` afresh every frame. */
 export interface Drawn { thing: Thing; look: number; seed: number; at: Mat4; pose: Pose | null
   /** how much of it there is just now, 0 to 1. Without it, all */
-  about?: number }
+  about?: number
+  /** for a home: which of its rooms have a lamp lit. The crowd turns each up or down in its own time */
+  lights?: Rooms }
 
 const SHADOW = 46; // things this near may throw a shadow into view, wherever you look
 const FINE = 32; // steps between two levels of detail, so that not every step you take changes everything
@@ -24,21 +27,27 @@ const RISE = [7, 17] as const; // dots
 const NOTICED = 60; // dots
 const LOAD = 0.8e6; // bytes of a new shape sent in one frame, so that no frame has to wait for all of it
 const BLOOMS = 'Flowers';
+const LIT = 1.4; // seconds to turn a lamp up or down
+/** Lamps on their way to where they should be, a little nearer; and there already if time stands still. */
+export const turnedUp = (now: Rooms, want: Rooms, dt: number): Rooms => (dt === 0 ? want :
+  now.map((v, k) => v + Math.max(-dt / LIT, Math.min(dt / LIT, want[k] - v))) as unknown as Rooms);
 
 /** Some of one shape that are drawn: where each stands, and its detail and snow. */
 class Row {
   private readonly at: Mat4[] = [];
   private readonly now: number[] = [];
+  private readonly lit: (Rooms | undefined)[] = [];
   many = 0;
-  add(m: Mat4, detail: number, snow: number): void {
+  add(m: Mat4, detail: number, snow: number, lit?: Rooms): void {
     const k = this.many++;
     this.at[k] = m;
     this.now[k * 2] = detail;
     this.now[k * 2 + 1] = snow;
+    this.lit[k] = lit;
   }
   /** Writes itself into the lists for the graphics chip, and says which of the two it changed. */
-  write(all: Float32Array, now: Float32Array, from: number): { moved: boolean; grew: boolean } {
-    let [moved, grew] = [false, false];
+  write(all: Float32Array, now: Float32Array, from: number, lit?: Float32Array): { moved: boolean; grew: boolean; shone: boolean } {
+    let [moved, grew, shone] = [false, false, false];
     for (let k = 0; k < this.many; k++) {
       const m = this.at[k];
       const a = (from + k) * 16;
@@ -54,8 +63,14 @@ class Row {
         now[(from + k) * 2 + i] = v;
         grew = true;
       }
+      for (let i = 0; lit && i < ROOMS; i++) {
+        const v = Math.fround(this.lit[k]?.[i] ?? 0);
+        if (lit[(from + k) * ROOMS + i] === v) continue;
+        lit[(from + k) * ROOMS + i] = v;
+        shone = true;
+      }
     }
-    return { moved, grew };
+    return { moved, grew, shone };
   }
 }
 
@@ -66,6 +81,8 @@ type Place = 'near' | 'seen' | 'wet' | 'round';
 class Batch {
   readonly mesh: THREE.InstancedMesh;
   private now: THREE.InstancedBufferAttribute;
+  /** only homes have rooms to light */
+  private lit: THREE.InstancedBufferAttribute | null = null;
   private room = 16;
   private readonly rows: Record<Place, Row> = { near: new Row(), seen: new Row(), wet: new Row(), round: new Row() };
   /** how large the largest of them looks, in dots */
@@ -74,7 +91,7 @@ class Batch {
   private readonly corners: number;
   /** `upTo`: how many of its corners belong to the first so many levels. `far` says how much is enough for shadows and the lake. */
   constructor(geometry: THREE.BufferGeometry, material: THREE.Material, shadow: THREE.Material, tall: boolean, scene: THREE.Object3D,
-    upTo: readonly number[], far: () => { rough: boolean; speck: number }) {
+    upTo: readonly number[], far: () => { rough: boolean; speck: number }, homes: boolean) {
     this.corners = geometry.drawRange.count;
     this.mesh = new THREE.InstancedMesh(geometry, material, this.room);
     const { mesh, rows } = this;
@@ -98,6 +115,7 @@ class Batch {
     if (tall) mesh.layers.enable(1); // it is reflected in water
     this.now = new THREE.InstancedBufferAttribute(new Float32Array(this.room * 2), 2);
     geometry.setAttribute('aNow', this.now);
+    if (homes) geometry.setAttribute('aLit', (this.lit = new THREE.InstancedBufferAttribute(new Float32Array(this.room * ROOMS), ROOMS)));
     scene.add(mesh);
   }
   get count(): number {
@@ -110,8 +128,8 @@ class Batch {
   clear(): void {
     this.rows.near.many = this.rows.seen.many = this.rows.wet.many = this.rows.round.many = this.large = 0;
   }
-  add(m: Mat4, detail: number, snow: number, place: Place, dots: number): void {
-    this.rows[place].add(m, detail, snow);
+  add(m: Mat4, detail: number, snow: number, place: Place, dots: number, lit?: Rooms): void {
+    this.rows[place].add(m, detail, snow, lit);
     this.large = Math.max(this.large, dots);
   }
   private grow(): void {
@@ -119,9 +137,11 @@ class Batch {
     this.mesh.dispose();
     this.mesh.instanceMatrix = new THREE.InstancedBufferAttribute(new Float32Array(this.room * 16), 16);
     this.now = new THREE.InstancedBufferAttribute(new Float32Array(this.room * 2), 2);
-    for (const a of [this.mesh.instanceMatrix, this.now]) a.setUsage(THREE.DynamicDrawUsage);
+    if (this.lit) this.lit = new THREE.InstancedBufferAttribute(new Float32Array(this.room * ROOMS), ROOMS);
+    for (const a of [this.mesh.instanceMatrix, this.now, this.lit]) a?.setUsage(THREE.DynamicDrawUsage);
     this.mesh.geometry.dispose();
     this.mesh.geometry.setAttribute('aNow', this.now);
+    if (this.lit) this.mesh.geometry.setAttribute('aLit', this.lit);
   }
   /** When all have been added. Only what has changed is sent to the graphics chip: most things stand still. */
   done(): void {
@@ -130,15 +150,17 @@ class Batch {
     mesh.visible = count > 0;
     if (!count) return;
     if (count > this.room) this.grow();
-    let [from, moved, grew] = [0, false, false];
+    let [from, moved, grew, shone] = [0, false, false, false];
     for (const row of [rows.near, rows.seen, rows.wet, rows.round]) {
-      const changed = row.write(mesh.instanceMatrix.array as Float32Array, this.now.array as Float32Array, from);
+      const changed = row.write(mesh.instanceMatrix.array as Float32Array, this.now.array as Float32Array, from,
+        this.lit?.array as Float32Array | undefined);
       moved ||= changed.moved;
       grew ||= changed.grew;
+      shone ||= changed.shone;
       from += row.many;
     }
-    for (const [a, changed] of [[mesh.instanceMatrix, moved], [this.now, grew]] as const) {
-      if (!changed) continue;
+    for (const [a, changed] of [[mesh.instanceMatrix, moved], [this.now, grew], [this.lit, shone]] as const) {
+      if (!a || !changed) continue;
       a.clearUpdateRanges();
       a.addUpdateRange(0, count * a.itemSize);
       a.needsUpdate = true;
@@ -195,6 +217,8 @@ export class Crowd {
   speck = 0;
   /** a fixed amount of detail, for looking at one thing in the catalogue */
   fixed: number | null = null;
+  /** how many of the homes have a lamp lit downstairs, 0 to 1. All, where there is no home */
+  homely = 1;
   /** how many corners were drawn last time */
   corners = 0;
   /** the things large enough to be noticed in the last frame */
@@ -205,6 +229,9 @@ export class Crowd {
   private readonly leaf = leafMaterial();
   private readonly shadows = { solid: solidShadow(), leaves: leafShadow() };
   private readonly rooms = new Map<string, THREE.Material>();
+  private readonly homes = new Set<string>();
+  /** how far each lamp of a home is turned up, by where the home stands */
+  private readonly lamps = new WeakMap<Mat4, Rooms>();
   private readonly nowhere = new THREE.WebGLRenderTarget(1, 1, { depthBuffer: false });
   private readonly ball = new THREE.Sphere();
   private readonly view = new THREE.Frustum();
@@ -305,7 +332,7 @@ export class Crowd {
         const material = kind === 'leaves' ? this.leaf : (this.rooms.get(thing) ?? this.solid);
         return Array.from({ length: made.level }, (_, l) => (s.upTo[l]
           ? new Batch(upTo(all, s.upTo[l]), material, this.shadows[kind], f.tall, this.group,
-            s.upTo, () => this) : null));
+            s.upTo, () => this, kind === 'solid' && this.homes.has(thing)) : null));
       }));
     }
   }
@@ -322,7 +349,16 @@ export class Crowd {
     const lens = (screen * cam.projectionMatrix.elements[5]) / 2;
     const eye = cam.position;
     this.seen.clear();
-    for (const d of list) this.one(d, eye, lens);
+    let [homes, lit] = [0, 0];
+    for (const d of list) {
+      if (d.lights) {
+        homes++;
+        const [kitchen, parlour] = this.turnUp(d, d.lights, dt); // from upstairs, little light comes down
+        lit += Math.max(kitchen, parlour);
+      }
+      this.one(d, eye, lens);
+    }
+    this.homely = homes ? lit / homes : 1;
     this.corners = 0;
     for (const f of this.families.values()) {
       for (const kinds of f.parts.values()) {
@@ -358,6 +394,15 @@ export class Crowd {
     return this.view.intersectsSphere(this.ball);
   }
 
+  /** However far off, or behind you: a lamp must not wait to be looked at. */
+  private turnUp({ at, thing }: Drawn, want: Rooms, dt: number): Rooms {
+    this.homes.add(thing.id);
+    const was = this.lamps.get(at);
+    const now = was ? turnedUp(was, want, dt) : want;
+    this.lamps.set(at, now);
+    return now;
+  }
+
   private one(d: Drawn, eye: THREE.Vector3, lens: number): void {
     const { thing } = d;
     let { at } = d;
@@ -388,13 +433,14 @@ export class Crowd {
     const l = Math.min(levelFor(detail), f.level) as Level;
     const place = near ? 'near' : inView ? 'seen' : this.mirrored() ? 'wet' : 'round';
     const snow = thing.where ? 0 : 1; // what moves about shakes it off
+    const lit = d.lights && this.lamps.get(d.at);
     for (const [name, kinds] of f.parts) {
       const spots = d.pose?.[name];
       for (const batches of kinds) {
         const b = batches[l - 1];
         if (!b) continue;
-        if (!d.pose) b.add(at, detail, snow, place, dots);
-        else for (const p of spots ?? []) b.add(times(at, p), detail, snow, place, dots);
+        if (!d.pose) b.add(at, detail, snow, place, dots, lit);
+        else for (const p of spots ?? []) b.add(times(at, p), detail, snow, place, dots, lit);
       }
     }
   }

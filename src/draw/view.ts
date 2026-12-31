@@ -110,7 +110,8 @@ export class View {
     this.turns.on = this.mirror.spare = this.spares || this.riding; // on a ride the whole valley goes by, which is the most there is to draw
     this.crowd.lake = this.mirror.level(cam);
     this.crowd.speck = (SMALLEST * size.h) / this.mirror.high;
-    this.crowd.draw(drawn(beings, year), cam, size.h, dt);
+    this.crowd.draw(drawn(beings, year, state), cam, size.h, dt);
+    light.uHomes.value = this.crowd.homely;
     this.meadow.update(cam);
     const { without } = this;
     if (without.has('grass')) this.meadow.hide();
@@ -131,13 +132,13 @@ export class View {
   }
 }
 
-function* drawn(beings: World['beings'], year: Year): Generator<Drawn> {
+function* drawn(beings: World['beings'], year: Year, { hour, season }: World['state']): Generator<Drawn> {
   for (const b of beings) {
-    const { look, seed } = b.placement;
+    const { look, seed, index } = b.placement;
     const about = b.thing.about?.(look, year);
     if (about === 0) continue;
     if (b.thing.pose && !b.pose) b.pose = restPose(b);
-    yield { thing: b.thing, look, seed, at: b.at, pose: b.pose, about };
+    yield { thing: b.thing, look, seed, at: b.at, pose: b.pose, about, lights: b.thing.lights?.(index, hour, season) };
   }
 }
 /** How a sleeping animal is held: as it would be on waking. */

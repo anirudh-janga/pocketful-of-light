@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { KIND, YEAR } from './paint.ts';
+import { KIND, ROOM_STEP, YEAR } from './paint.ts';
 import type { V3 } from '../lib/matrix.ts';
 import { adapt, light } from './light.ts';
 import type { Change } from './light.ts';
@@ -9,7 +9,8 @@ import { FINE, GUST, PARTED } from './shaders/wind.ts';
 // chosen by what they are made of, and one for leaves. Both grow finer detail out of its
 // root by how near you are, so nothing is ever swapped.
 //
-// aNow, for each one drawn: how much detail, whether snow settles on it, which leaves fall.
+// aNow, for each one drawn: how much detail, and whether snow settles on it.
+// aLit, for each home: how far the lamp in each of its rooms is turned up.
 const GROW = `attribute vec4 grow; attribute vec2 aNow; uniform float uFall,uSnow;
   float grown(float level){ return level<1.5?1.:smoothstep(level-1.,level,aNow.x); }`;
 const is = (kind: keyof typeof KIND): string => `abs(kind-${KIND[kind]}.)<.5`;
@@ -18,6 +19,8 @@ const STEM = `(${is('stem')}||${is('flower')})`;
 const SOLID_PLACE = `vec3 transformed=mix(grow.xyz,position,grown(grow.w)*(${is('leafy')}?1.-smoothstep(.05,.5,uFall):1.)
     *(${is('boards')}&&kind>${KIND.boards}.2?1.-smoothstep(.6,.95,uSnow*aNow.y):1.)); // shingles are buried once the roof is white
   vLocal=position; vKind=kind; vSnowy=aNow.y;
+  float room=floor((kind-floor(kind+.5))/${ROOM_STEP}+.5);
+  vRoom=room<.5?-1.:dot(aLit,vec4(equal(vec4(room),vec4(1.,2.,3.,4.))));
   vec4 wp=vec4(transformed,1.), wn=vec4(normal,0.);
   #ifdef USE_INSTANCING
   wp=instanceMatrix*wp; wn=instanceMatrix*wn;
@@ -80,7 +83,9 @@ const FINISH = `{ vec3 own=diffuseColor.rgb, V=normalize(vViewPosition), Vw=inve
     outgoingLight+=lift*mix(vec3(.16),vec3(.3,.29,.33),nt)*(.55+.45*(N2.y*.5+.5)); outgoingLight+=uSky*fr*(.1+.16*(N2.y*.5+.5));
     float up=smoothstep(.62,.72,N2.y)*(1.-smoothstep(.9,.97,N2.y)); outgoingLight+=(lift*.5+.05)*uSky*up*.7;
       outgoingLight+=uSunC*.12*smoothstep(.9,.97,max(dot(r,uSun),0.)); }
-  if(${is('glass')}){ float on=smoothstep(.25,1.5,uLamp); vec3 sky=mix(uHor,uZen,pow(clamp(r.y,0.,1.),.55)); vec3 dark=own*(uSky*.22+uSunC*.03);
+  if(${is('glass')}){
+    float on=vRoom<0.?smoothstep(.25,1.5,uLamp):vRoom*mix(.55,1.,smoothstep(.3,1.5,uLamp));
+    vec3 sky=mix(uHor,uZen,pow(clamp(r.y,0.,1.),.55)); vec3 dark=own*(uSky*.22+uSunC*.03);
     outgoingLight=mix(dark,vec3(1.,.66,.3)*(.75+.4*gn(vLocal.xy*7.)),on); outgoingLight=mix(outgoingLight,sky,(.16+.6*fr)*mix(.8,.25,on)); }
   if(${is('lamp')}) outgoingLight=mix(own*(uSky*.5+uSunC*.2),own*vec3(1.6,1.25,.8),smoothstep(0.,1.,uLamp));
   if(${is('flame')}) outgoingLight=own*mix(vec3(1.12,.95,.62),vec3(1.6,1.25,.8),smoothstep(0.,1.,uLamp));
@@ -89,9 +94,9 @@ const FINISH = `{ vec3 own=diffuseColor.rgb, V=normalize(vViewPosition), Vw=inve
   #include <opaque_fragment>
   if(abs(vKind-${KIND.stem}.)<.5||abs(vKind-${KIND.leafy}.)<.5||abs(vKind-${KIND.flower}.)<.5) gl_FragColor.a=0.; // no pencil line on thin stems`;
 
-const VARY = 'varying vec3 vLocal,vWorld,vWn,vLn; varying float vKind,vSnowy;';
+const VARY = 'varying vec3 vLocal,vWorld,vWn,vLn; varying float vKind,vSnowy,vRoom;';
 const solidChanges: readonly Change[] = [
-  ['vertexShader', '#include <common>', `#include <common>\n${GUST}\n${PARTED}\n${GROW}\nattribute float kind; ${VARY}`],
+  ['vertexShader', '#include <common>', `#include <common>\n${GUST}\n${PARTED}\n${GROW}\nattribute float kind; attribute vec4 aLit; ${VARY}`],
   ['vertexShader', '#include <begin_vertex>', SOLID_PLACE],
 ];
 const shared = { uTime: light.uTime, uSnow: light.uSnow, uAutumn: light.uAutumn, uSpring: light.uSpring, uFall: light.uFall, uFeet: light.uFeet };

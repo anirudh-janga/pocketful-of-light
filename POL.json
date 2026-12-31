@@ -2397,10 +2397,10 @@
             "title": "Evening comes home",
             "goal": "Windows light one by one, and the chimneys begin to smoke.",
             "details": "An idea of ours. No two homes light up in the same minute. A warm window falls on the grass outside. Smoke drifts with the one wind.",
-            "status": "todo",
-            "assignee": "",
+            "status": "in_progress",
+            "assignee": "thread \"Build the next piece of the valley\" (31 December 2026)",
             "blocked_reason": "",
-            "summary": "",
+            "summary": "Live: every home in Firnmere lights its own rooms in its own time, and goes to bed. Left: smoke from the chimneys, and light that falls on the grass from each window by itself.",
             "started_at": null,
             "completed_at": null,
             "code": "POL-924",
@@ -2413,10 +2413,10 @@
                 "kind": "acceptance",
                 "position": 1,
                 "text": "Lights come on over at least half an hour of game time, in an order each home keeps.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "test/home-lights.ts: from the first home to the last takes between half an hour and four hours in every season. Each home keeps its own order, the kitchen first, and no two are lit within the same minute.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               },
               {
                 "id": 95071,
@@ -2435,10 +2435,10 @@
                 "kind": "acceptance",
                 "position": 3,
                 "text": "Late at night most windows go dark again, and one or two stay lit.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "test/home-lights.ts: at two in the morning one or two of the 19 homes are lit, the same ones until morning. Seen in the game at 1:00.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               },
               {
                 "id": 95073,
@@ -2446,10 +2446,10 @@
                 "kind": "acceptance",
                 "position": 4,
                 "text": "Nothing switches on in a single frame in view.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "test/home-lights.ts: a lamp takes over a second to be turned up. npm run check -- demo reads the same off what the graphics chip is told in the game.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               }
             ],
             "added": {

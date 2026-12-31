@@ -20,6 +20,7 @@ const PARTS = [
   'nest-box',
   'map-board',
   'lamp',
+  'home-lights',
   'bench',
   'bell',
   'garden',
