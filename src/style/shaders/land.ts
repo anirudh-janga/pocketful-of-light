@@ -1,3 +1,4 @@
+import { MOWED, PILE } from './turf.ts';
 // Marks on the ground, dot by dot. Close by: earth, pebbles, lanes, ballast, tufts, flowers.
 export const NEAR_MARKS = `
   vec2 wp=vec2(vW.x+vW.z*.35,vW.y*1.3+vW.z*.8);
@@ -29,8 +30,9 @@ export const NEAR_MARKS = `
   if(turf>0.){
   vec2 one=vec2(vW.x*.8+vW.z*.6,vW.z*.8-vW.x*.6)*vec2(42.,150.), two=vec2(vW.x*.6-vW.z*.8,vW.z*.6+vW.x*.8)*vec2(42.,150.);
   float nap=mix(gn(one),gn(two),smoothstep(.42,.58,gn(vW.xz*7.+4.)))-.5;
-  diffuseColor.rgb*=1.+turf*(nap*mix(.24,.5,smoothstep(.6,1.8,DD))*fine(one)+(gn(vW.xz*9.)-.5)*.14);
+  diffuseColor.rgb*=1.+turf*(nap*mix(.24,.5,smoothstep(.6,1.8,DD))*mix(1.,smoothstep(3.,6.,DD),${MOWED})*fine(one)+(gn(vW.xz*9.)-.5)*.14);
   }
+  ${PILE}
   vec2 fc=floor(X*1.9),fp=fract(X*1.9)-.5-(vec2(gh(fc+3.),gh(fc+8.))-.5)*.5;
   float pn=gn(X*.11+20.),kind=floor(gn(X*.07+51.)*5.99);
   vec3 fl=kind<2.?vec3(.95,.93,.86):kind<3.?vec3(.95,.72,.1):kind<4.?vec3(.8,.09,.06):vec3(.16,.26,.8);
@@ -55,9 +57,12 @@ export const NEAR_MARKS = `
   diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.42,.98,.66),uAutumn*gr*.75);
   // and fallen leaves lie under the trees they came from
   float under=(1.-texture2D(tCol,landUv(vW.xz)).a)*uAutumn*pth;
+  float told=fine(X*9.);
+  if(under>.01){ // only where some have come down: an iPhone seems to have drawn a few on summer lawns
   vec2 lc=floor(X*9.);
   float one=step(gh(lc)+.001,under*.6)*smoothstep(.5,.3,length(fract(X*9.)-.5));
-  diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.72,.4,.07),vec3(.6,.17,.05),step(.6,gh(lc+3.))),mix(under*.3,one,fine(X*9.)));
+  diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.72,.4,.07),vec3(.6,.17,.05),step(.6,gh(lc+3.))),mix(under*.3,one,told));
+  }
   float dull=dot(diffuseColor.rgb,vec3(.3,.55,.15));
   diffuseColor.rgb=mix(diffuseColor.rgb,dull*vec3(1.12,.98,.74),uSnow*gr*.85);
   float level=abs(normalize(cross(dFdx(vW),dFdy(vW))).y);
