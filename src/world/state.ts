@@ -23,7 +23,7 @@ export interface WorldState {
   you: You;
 }
 
-export const DAY = 720; // seconds in a day
+export const DAY = 24 * 60 * 60; // seconds in a day: as long as a real one
 export const fresh = (x: number, z: number, turn: number): WorldState => ({
   time: 0, hour: 9.2, day: 0, season: 1, flowing: true, you: { x, z, turn, pitch: 0, aboard: false },
 });

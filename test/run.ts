@@ -14,6 +14,7 @@ const PARTS = [
   'reach',
   'boarding',
   'clock',
+  'weather-house',
   'world',
   'year',
   'sound',

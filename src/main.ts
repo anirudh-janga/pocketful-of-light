@@ -13,8 +13,7 @@ import { Speaker } from './sound/speaker.ts';
 import { yearOf } from './sound/year.ts';
 import { things } from './things/index.ts';
 import { ADMITTED } from './world/admitted.ts';
-import { fresh, restore, save, SEASONS } from './world/state.ts';
-import type { Season } from './world/state.ts';
+import { fresh, restore, save } from './world/state.ts';
 import { opening } from './world/timetable.ts';
 import { warmth } from './world/weather.ts';
 import { World } from './world/world.ts';
@@ -49,11 +48,11 @@ async function begin(): Promise<void> {
     tap: (x: number, y: number) => you.tap(x, y),
     act: () => you.offer()?.act(), way: () => you.nextWay(),
     hour: () => world.grant('hour'),
-    season: () => { state.season = ((state.season + 1) % 4) as Season; },
+    season: () => world.grant('season'),
     sound: () => { $('sound').textContent = speaker.toggle() ? 'Sound on' : 'Sound off'; },
   };
   const hands = new Hands(canvas, { walk: $('walk'), gaze: $('gaze') }, orders);
-  for (const id of ['season', 'sound', 'act'] as const) $(id).onclick = orders[id];
+  for (const id of ['sound', 'act'] as const) $(id).onclick = orders[id];
   // for whoever is working on the game: ?gate in the address shows what is let in to the world
   $('gate').hidden = !asked.has('gate');
   $('gate').onclick = () => showGate(world);
@@ -69,7 +68,6 @@ async function begin(): Promise<void> {
   const tag = new Tag($('act'));
   const words = (): void => {
     document.body.classList.toggle('afoot', !state.you.aboard);
-    $('season').textContent = SEASONS[state.season];
   };
   /** You and the world go on, with nothing drawn. */
   const live = (dt: number): void => {

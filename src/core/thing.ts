@@ -18,6 +18,8 @@ export interface Year { season: number; ice: number }
 export interface Senses {
   time: number;
   hour: number;
+  /** 0 spring, 1 summer, 2 autumn, 3 winter */
+  season: number;
   /** where you are, if you are near enough to matter */
   visitor: Point | null;
   ground(x: number, z: number): number;
@@ -37,7 +39,7 @@ export interface Senses {
 export interface RailSpot { x: number; y: number; z: number; turn: number; climb: number; gone: number; speed: number }
 
 /** What a thing can ask of the world when it is used. */
-export type Wish = 'hour';
+export type Wish = 'hour' | 'season';
 
 /** Something you can do to a thing when you are close to it, by a tap or with E. */
 export interface Use<State = unknown> {
