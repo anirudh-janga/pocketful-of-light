@@ -65,7 +65,7 @@ function planted(s: Shaper, name: string, [x, y, z]: V3, { wide, deep, tall, col
     const across = [0.75, -0.55, 0.15][k % 3] + d.between(-0.2, 0.2);
     const color = d.pick(colors);
     const middle: V3 = [x + (along * wide) / 2, y + top(Math.abs(across), along) + d.between(0.004, 0.022), z + (across * deep) / 2];
-    s.level(2, () => s.tube([middle[0], y - 0.004, middle[2]], middle, 0.0018, 0.0014, { color: '#6b8f4a' }, 3, false)); // its stalk
+    leaf([middle[0], middle[1] - 0.014, middle[2]], 0.017, [0, 0.9, 0.2], 0.95, 4); // the leaf that holds it up
     for (let j = 0; j < 4; j++) { // a head is round: one card is there from afar, and three fill it out
       const a = (j / 3) * TAU + along;
       const out = j ? 0.009 : 0;

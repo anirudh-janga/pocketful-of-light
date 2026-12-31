@@ -9,6 +9,7 @@ const PARTS = [
   'shapes',
   'shapes-kept',
   'floating',
+  'floating-sketches',
   'animals',
   'swim',
   'hop',

@@ -8,16 +8,12 @@ import { mix, smooth } from '../src/lib/numbers.ts';
 import { YEAR } from '../src/style/paint.ts';
 import { things } from '../src/things/index.ts';
 import { must } from './say.ts';
-import { Heap, TOUCH } from './touching.ts';
-import type { Loose } from './touching.ts';
+import { Heap, TOUCH, told } from './touching.ts';
 // Nothing floats: every piece of every thing touches the rest of it, or the ground. At rest at each level
 // of detail, and with all its detail in every act.
 
 /** How many dots tall a thing can look while this is all there is of it. A gap finer than a dot cannot be seen. */
 const DOTS: Record<Level, number> = { 1: 60, 2: 320, 3: 1200, 4: Infinity };
-
-/** Still to be mended, one to a line. A name comes off this list with its mend, and no new one goes on. */
-const WAITING: readonly string[] = [];
 
 function heapOf(parts: Parts, pose: Pose | null, level: Level): Heap {
   const heap = new Heap();
@@ -45,8 +41,6 @@ function posed(thing: Thing, act: string, seconds: number): Pose | null {
   for (let t = 0; t < seconds; t += 0.1) state = thing.step?.(state, senses(act, t), 0.1) ?? state;
   return thing.pose?.(state, senses(act, seconds)) ?? null;
 }
-const say = (list: readonly Loose[]): string => list.length && `${list.length} loose: ${list.slice(0, 3).map(({ what, middle, size }) =>
-  `${what} at ${middle.map((v) => v.toFixed(2)).join(' ')}, ${Math.round(Math.max(...size) * 3000)} mm`).join('; ')}` || '';
 
 for (const thing of things().all()) {
   const carving = await thing.carving?.();
@@ -57,18 +51,17 @@ for (const thing of things().all()) {
     const high = (thing.size.high ?? thing.size.wide ?? thing.size.long ?? 1) / 3;
     for (const level of LEVELS) {
       const list = heapOf(parts, posed(thing, '', 0), level).loose(ground, Math.max(TOUCH, high / DOTS[level]));
-      if (list.length) found.push(`look ${look}, level ${level}: ${say(list)}`);
+      if (list.length) found.push(`look ${look}, level ${level}: ${told(list)}`);
     }
     if (look || !thing.pose) continue;
     for (const [act] of thing.acts ?? [['']]) {
       for (const seconds of [0.7, 3.1]) {
         const list = heapOf(parts, posed(thing, act, seconds), 4).loose(ground);
-        if (list.length) found.push(`${act || 'by itself'} after ${seconds} s: ${say(list)}`);
+        if (list.length) found.push(`${act || 'by itself'} after ${seconds} s: ${told(list)}`);
       }
     }
   }
-  if (WAITING.includes(thing.id)) must(`${thing.id} no longer floats, so it can come off the list in test/floating.ts`, found.length > 0);
-  else must(`nothing floats in ${thing.id}`, !found.length, found.join(' | '));
+  must(`nothing floats in ${thing.id}`, !found.length, found.join(' | '));
 }
 
 // The check itself: it finds a box that hangs, whatever is around it, and leaves alone what is held.
