@@ -175,6 +175,25 @@ must('and lives at its mouth', rabbits.every((r, k) => Math.hypot(r.placement.at
 must('there are rabbits a short walk from the station',
   rabbits.some((r) => Math.hypot(r.at[12] - firnmere.station[0], r.at[14] - firnmere.station[1]) < 28 && reached(r.at[12], r.at[14], 1)));
 must('the lawn by their holes is short', holes.every((h) => w.land.cropped(h.at[12], h.at[14]) < 0.5) && w.land.cropped(0, -60) === 1);
+// ---- grass is mown, grazed, or left to grow
+{
+  const long = coverOf(w.land).map;
+  const at = (x: number, z: number): number => w.land.cropped(x, z);
+  for (const b of w.beings) {
+    if (b.thing.id !== 'farmhouse' && b.thing.id !== 'station') continue;
+    const [x, , z] = apply(b.at, [0, 0, 3]);
+    must(`there is a lawn before the ${b.thing.id} at ${x.toFixed(0)}, ${z.toFixed(0)}`, at(x, z) < 0.4, at(x, z).toFixed(2));
+  }
+  for (const [x, z] of PASTURES) must(`the herd keeps its pasture at ${x}, ${z} short, and no lawn`, at(x, z) < 0.6 && !w.site.mown(x + 5, z));
+  const houses = w.beings.filter((b) => b.thing.id === 'farmhouse');
+  const picked = w.beings.filter((b) => b.thing.group === 'Flowers'
+    && houses.some((h) => Math.hypot(h.at[12] - b.at[12], h.at[14] - b.at[14]) < 4));
+  must('no wild flower stands on a lawn', picked.length === 0, `${picked.length}`);
+  const open = Array.from(w.land.kept, (k, i) => (k === 1 && w.land.shade[i] === 0 && w.land.toWater[i] > 1 ? long[i * 4 + 3] : 0)).filter((v) => v > 170);
+  const spread = Math.max(...open.slice(0, 50000)) - Math.min(...open.slice(0, 50000));
+  must('the meadow is not all one height', spread > 40, `${spread}`);
+  must('and most of the land is still meadow', w.land.kept.filter((k) => k === 1).length > w.land.kept.length * 0.85);
+}
 let nearest = Infinity;
 {
   const live = world();

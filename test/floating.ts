@@ -35,7 +35,6 @@ const WAITING: readonly string[] = [
   'flower-forget-me-not',
   'fox',
   'burrow',
-  'hare',
 ];
 
 function heapOf(parts: Parts, pose: Pose | null, level: Level): Heap {

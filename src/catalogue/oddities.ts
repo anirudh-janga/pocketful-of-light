@@ -180,4 +180,11 @@ export const ODDITIES: readonly Oddity[] = [
       + 'bracket, a post or a strap, as on a real one.',
     where: ['src/things/train.ts'], check: 'test/floating.ts',
   },
+  {
+    id: 'boxes', name: 'Green boxes among the flowers', mended: true,
+    seen: 'The flowers on the station platform, and those under the windows, stand in plain green blocks with sharp corners.',
+    why: 'A block stood in for all the leaves. That is enough from across the lane, but it was still there when you bent over it.',
+    cure: 'A box is open, with soil in it, and its plants are leaves and blossom all through. In winter only the soil is left.',
+    where: ['src/things/window-box.ts'], check: 'test/shapes.ts',
+  },
 ];

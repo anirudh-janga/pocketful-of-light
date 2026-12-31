@@ -2,7 +2,8 @@ import type { Thing } from '../core/thing.ts';
 import { Shaper } from '../core/shape.ts';
 import type { Paint } from '../core/shape.ts';
 import { mix } from '../lib/numbers.ts';
-import { door, flowerBox, roof, tint, window } from './joinery.ts';
+import { door, roof, tint, window } from './joinery.ts';
+import { flowerBox } from './window-box.ts';
 import type { WindowLook } from './joinery.ts';
 // An Alpine farmhouse: a stone ground floor for the cold, timber above it for the
 // people, and a wide roof that keeps the snow off the balcony.
@@ -12,6 +13,8 @@ const LOOKS = [
   { name: 'Blue shutters', wall: '#e9e2d6', wood: '#9c6b43', roof: '#9a7258', shutter: '#4a6f94', flowers: ['#ef7d92', '#f7e6ef'] },
   { name: 'All timber', wall: '#a6764c', wood: '#7c5236', roof: '#6f6a69', shutter: '#d9b25c', flowers: ['#d8433f', '#f5f0e2'] },
 ] as const;
+
+const YARD = 5.5; // units from the middle of the house to where its lawn ends
 
 export const farmhouse: Thing = {
   id: 'farmhouse', name: 'Farmhouse', group: 'Homes and buildings', place: 'Firnmere', looks: LOOKS.map((l) => l.name), variants: 2, solid: 2.2,
@@ -62,6 +65,7 @@ export const farmhouse: Thing = {
     town(site) {
       site.plots(1.95).forEach((p, i) => {
         const y = site.land.level(p.x, p.z, 2.05) - 0.02;
+        site.mow(p.x, p.z, YARD);
         site.put({ x: p.x, z: p.z, turn: p.turn, y, look: i % LOOKS.length, seed: (i % 2) + 1 });
       });
     },

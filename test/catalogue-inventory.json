@@ -1,6 +1,6 @@
 {
  "about": "Every entry of the catalogue, one row each. npm run inventory writes it again from the catalogue; stories, defects and changes are written by hand. study, drawing, check and the story of a defect are in agenda.",
- "revision": "499d781",
+ "revision": "b76530a",
  "since": "e29820d",
  "changes": [
   {"id":"odd-sundial","how":"added","pull":"#81","why":"A new oddity"},
@@ -27,7 +27,9 @@
   {"id":"animal-rabbit","how":"renamed","to":"rabbit","pull":"#138","why":"The sketch was drawn again"},
   {"id":"burrow","how":"added","pull":"#139","why":"Where the rabbits live"},
   {"id":"weather-house","how":"added","pull":"#141","why":"The season is changed at a weather house on the platform"},
-  {"id":"odd-hanging","how":"added","pull":"#146","why":"A new oddity"}
+  {"id":"odd-hanging","how":"added","pull":"#146","why":"A new oddity"},
+  {"id":"land-lawn","how":"added","pull":"#142","why":"Grass is mown, grazed or left to grow"},
+  {"id":"odd-boxes","how":"added","pull":"#143","why":"A new oddity"}
  ],
  "rows": [
   {"id":"train-express","name":"Lakeside Express","group":"Trains","kind":"sketch","stands":"sketch","looks":[],"acts":["","slow","stand"],"links":["old-train-express"],"study":"POL-457","drawing":"POL-463"},
@@ -170,7 +172,7 @@
   {"id":"duckling","name":"Duckling","group":"Animals","kind":"thing","stands":"world","looks":[],"acts":["","watch","pet"],"links":[],"study":"POL-921","drawing":"POL-921"},
   {"id":"rabbit","name":"Rabbit","group":"Animals","kind":"thing","stands":"world","looks":["Fawn","Grey","Cream"],"acts":["","hop","nibble","up","wash","loaf","watch","pet","glad"],"links":["old-animal-rabbit","animal-rabbit"],"study":"POL-187","drawing":"POL-209"},
   {"id":"burrow","name":"Rabbit hole","group":"Animals","kind":"thing","stands":"world","looks":[],"acts":[],"links":[],"study":"POL-922","drawing":"POL-922"},
-  {"id":"hare","name":"Mountain hare","group":"Animals","kind":"thing","stands":"world","looks":[],"acts":["","walk","graze","sit","look","watch"],"links":[],"study":"POL-804","drawing":"POL-806"},
+  {"id":"hare","name":"Mountain hare","group":"Animals","kind":"thing","stands":"world","looks":[],"acts":["","hop","nibble","up","wash","loaf","watch","pet","glad"],"links":[],"study":"POL-804","drawing":"POL-806"},
   {"id":"duck-family","name":"A duck family","group":"Animals","kind":"family","stands":null,"looks":[],"acts":["","come","round","pet"],"links":[],"inPlace":"src/catalogue/pond.ts","study":"POL-921","drawing":"POL-921"},
   {"id":"animal-sheep","name":"Sheep","group":"Animals","kind":"sketch","stands":"sketch","looks":["On its own","The smallest","Together","Another group"],"acts":["","graze","look","watch","skip"],"links":["old-animal-sheep"],"study":"POL-184","drawing":"POL-206","defects":[{"story":"POL-230","what":"It never steps while grazing"}]},
   {"id":"animal-goat","name":"Goat","group":"Animals","kind":"sketch","stands":"sketch","looks":["On its own","The smallest","Together","Another group"],"acts":["","graze","look","watch"],"links":["old-animal-goat"],"study":"POL-185","drawing":"POL-207","defects":[{"story":"POL-231","what":"It never steps while grazing"}]},
@@ -237,6 +239,7 @@
   {"id":"meadow","name":"Meadow with wild flowers","group":"Grass","kind":"sketch","stands":"sketch","looks":["Edelbrook","Port Marigold","Windmere","Lavender End","Saltwhistle","Coppermill"],"acts":["","walk"],"links":["old-meadow"],"study":"POL-2","drawing":"POL-10"},
   {"id":"boulder","name":"Boulder","group":"Land","kind":"thing","stands":"drawing","looks":[],"acts":[],"links":[],"study":"POL-267","drawing":"POL-277"},
   {"id":"land-meadow","name":"Grass","group":"Land","kind":"land","stands":null,"looks":[],"acts":["","parts"],"links":[],"inPlace":"src/catalogue/lands.ts","study":"POL-3","drawing":"POL-11","defects":[{"story":"POL-789","what":"The tone at the root of a blade depends on how far away you are (POL-3)"},{"story":"POL-789","what":"Footprints fade by steps, not by time (POL-3)"}]},
+  {"id":"land-lawn","name":"Lawn, pasture and meadow","group":"Land","kind":"land","stands":null,"looks":[],"acts":[],"links":[],"inPlace":"src/catalogue/lands.ts","study":"POL-952","drawing":"POL-952"},
   {"id":"land-lane","name":"Lane through a meadow","group":"Land","kind":"land","stands":null,"looks":[],"acts":[],"links":[],"inPlace":"src/catalogue/lands.ts","study":"POL-4","drawing":"POL-12"},
   {"id":"land-shore","name":"Lake shore","group":"Land","kind":"land","stands":null,"looks":[],"acts":[],"links":[],"inPlace":"src/catalogue/lands.ts","study":"POL-268","drawing":"POL-278"},
   {"id":"land-stream","name":"Mountain stream","group":"Land","kind":"land","stands":null,"looks":[],"acts":[],"links":[],"inPlace":"src/catalogue/lands.ts","study":"POL-269","drawing":"POL-279"},
@@ -286,6 +289,7 @@
   {"id":"odd-bare","name":"Bare green between the blades","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-813"},
   {"id":"odd-sprouting","name":"Grass grows as you walk","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-814"},
   {"id":"odd-crossing","name":"Blades cut through each other","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-815"},
-  {"id":"odd-hanging","name":"Pieces that hang in the air","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["Engine","Carriage"],"acts":[],"links":[],"check":"POL-960"}
+  {"id":"odd-hanging","name":"Pieces that hang in the air","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["Engine","Carriage"],"acts":[],"links":[],"check":"POL-960"},
+  {"id":"odd-boxes","name":"Green boxes among the flowers","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["On the platform","Under a window"],"acts":[],"links":[],"check":"POL-953"}
  ]
 }
