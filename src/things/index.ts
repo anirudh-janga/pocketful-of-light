@@ -1,10 +1,11 @@
 import { Registry } from '../core/registry.ts';
-import { duck, fox } from './animals.ts';
+import { fox } from './animals.ts';
 import { barn, stalled } from './barn.ts';
 import { bridge, footbridge } from './bridges.ts';
 import { chapel } from './chapel.ts';
 import { clock } from './clock.ts';
 import { cow } from './cow.ts';
+import { duck, duckling } from './duck.ts';
 import { farmhouse } from './farmhouse.ts';
 import { wild } from './flowers.ts';
 import { boulder, flowers } from './ground.ts';
@@ -20,5 +21,5 @@ export const things = (): Registry => new Registry().add(
   track, bridge, platform, engine, coach,
   station, clock, chapel, footbridge, farmhouse, barn, lamp,
   maple, birch, larch, spruce, boulder, ...wild, flowers,
-  cow, stalled, fox, duck, hare,
+  cow, stalled, fox, duck, duckling, hare,
 );

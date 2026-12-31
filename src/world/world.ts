@@ -34,6 +34,8 @@ export class World {
   beings: Being[] = [];
   /** on the way to another hour */
   private turning: Turning | null = null;
+  /** where everybody who moves about was at the start of this step */
+  private movers: readonly Mat4[] = [];
 
   constructor(land: Land, registry: Registry, gate: Gate, state: WorldState) {
     this.land = land;
@@ -83,6 +85,7 @@ export class World {
       time: state.time, hour: state.hour, visitor: you.aboard ? null : [you.x, you.z], act: '',
       ground: (x, z) => land.at(x, z),
       dry: (x, z) => land.inside(x, z) && this.site.open(x, z, 0.9),
+      lake: land.map.lake, others: this.movers,
       rail: (back) => trainAt(land.railway, state.time, back),
     };
   }
@@ -93,6 +96,7 @@ export class World {
     s.time += dt;
     if (this.turning) this.turning = turnOn(s, this.turning, dt);
     else if (s.flowing) turnTo(s, (s.hour + (dt * 24) / DAY) % 24);
+    this.movers = this.beings.filter((b) => b.awake && b.thing.step).map((b) => b.at);
     const senses = this.senses();
     for (const b of this.beings) {
       if (!b.thing.start) continue;
