@@ -24,7 +24,7 @@
   {"id":"duck-family","how":"added","pull":"#129","why":"A pond to watch them swim together"},
   {"id":"flower-crocus","how":"added","pull":"#128","why":"A flower from Sunday Garden"},
   {"id":"flower-forget-me-not","how":"added","pull":"#128","why":"A flower from Sunday Garden"},
-  {"id":"animal-rabbit","how":"renamed","to":"rabbit","pull":"#137","why":"The sketch was drawn again"}
+  {"id":"animal-rabbit","how":"renamed","to":"rabbit","pull":"#138","why":"The sketch was drawn again"}
  ],
  "rows": [
   {"id":"train-express","name":"Lakeside Express","group":"Trains","kind":"sketch","stands":"sketch","looks":[],"acts":["","slow","stand"],"links":["old-train-express"],"study":"POL-457","drawing":"POL-463"},
