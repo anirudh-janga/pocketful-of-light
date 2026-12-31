@@ -49,15 +49,15 @@ const listen = async (names) => {
 
 /** Runs in the page: the loudest dot of sound the whole desk gives for one place and hour, over a full round of the loops. */
 const together = async ([where, names, right]) => {
-  const { desk, loop, mixOf, place, LOUD } = demo.speaker.parts;
-  const mix = mixOf(where);
+  const { desk, loop, mixOf, place, yearOf, LOUD } = demo.speaker.parts;
+  const mix = mixOf({ ...where, year: yearOf(0, 12, 0) });
   const c = new OfflineAudioContext(2, 44100 * 45, 44100);
   const out = desk(c);
   out.gain.value = LOUD;
   const from = place(c, out);
   from.turn(right, 0);
   for (const name of names) {
-    const into = name === 'stream' || name === 'marsh' ? from.into : out;
+    const into = ['stream', 'marsh', 'night'].includes(name) ? from.into : out;
     if (mix[name] > 0) loop(c, globalThis.heard[name], into, 0.3).gain.value = mix[name];
   }
   if (where.stars <= 0.25) { // and the thrush sings over it, as loudly as it ever does
@@ -69,6 +69,26 @@ const together = async ([where, names, right]) => {
   }
   const b = await c.startRendering();
   return [0, 1].reduce((m, k) => b.getChannelData(k).reduce((n, v) => Math.max(n, Math.abs(v)), m), 0);
+};
+
+/** Runs in the page: how much louder it gets in four tenths of a second, in dB, when the thrush begins close by on a quiet day. */
+const begins = async (near) => {
+  const { desk, loop, LOUD } = demo.speaker.parts;
+  const c = new OfflineAudioContext(2, 44100 * 16, 44100);
+  const out = desk(c);
+  out.gain.value = LOUD;
+  loop(c, globalThis.heard.day, out, 0).gain.value = 0.9;
+  loop(c, globalThis.heard.pines, out, 0).gain.value = 0.2;
+  const [s, g] = [c.createBufferSource(), c.createGain()];
+  s.buffer = globalThis.heard.thrush;
+  g.gain.value = near;
+  s.connect(g).connect(out);
+  s.start();
+  const d = (await c.startRendering()).getChannelData(0);
+  const long = 17640;
+  const loud = [];
+  for (let at = 0; at + long <= d.length; at += long / 4) loud.push(10 * Math.log10(d.subarray(at, at + long).reduce((sum, v) => sum + v * v, 0) / long));
+  return Math.max(...loud.slice(4).map((v, k) => v - loud[k]));
 };
 
 /** Runs in the page: how loud the stream is in each ear, in dB, and how much of that is bright, when it lies there. */
@@ -99,12 +119,17 @@ play(4319, '?still', 'globalThis.demo && document.body.classList.contains("ready
   const most = LOOPS.map((name) => say[name].most);
   must('all recordings are about as loud', Math.max(...most) - Math.min(...most) < EVEN, most.map((v) => v.toFixed(1)).join());
 
-  const here = { toLake: 0, stream: 1, high: 3, time: 8, inside: false, winter: 0, ice: 0 }; // where the stream meets the lake
+  const here = { toLake: 0, stream: 1, high: 3, time: 8, inside: false }; // where the stream meets the lake
   for (const [hour, stars, right] of [[6.2, 0, 0], [13, 0, 0], [13, 0, 1], [19, 0.2, 0], [23, 1, 0], [23, 1, 1]]) {
     const peak = await p.evaluate(together, [{ ...here, hour, stars }, LOOPS, right]);
     if (process.env.SAY) console.log(`all together at ${hour}${right ? ', water beside you' : ''}: ${peak.toFixed(2)}`);
     must(`all together never crackle at ${hour}${right ? ' with the water beside you' : ''}`, peak < 0.92, peak.toFixed(2));
   }
+
+  const near = await p.evaluate(() => demo.speaker.parts.reach({ x: 0, y: 0, z: 0 }, 1, 0, 0));
+  const up = await p.evaluate(begins, near);
+  if (process.env.SAY) console.log(`the thrush begins: up ${up.toFixed(1)} dB`);
+  must('the thrush does not make you jump, even from the nearest tree', up < SUDDEN, `up ${up.toFixed(1)} dB`);
 
   const [front, east, back] = [await p.evaluate(ears, [0, 0]), await p.evaluate(ears, [1, 0]), await p.evaluate(ears, [0, 1])];
   if (process.env.SAY) console.log(JSON.stringify({ front, east, back }));
@@ -116,6 +141,7 @@ play(4319, '?still', 'globalThis.demo && document.body.classList.contains("ready
   await p.mouse.click(480, 200);
   const began = await p.evaluate(async () => {
     const { you, speaker, world, frame } = { ...demo, you: demo.world.state.you };
+    demo.you.way = 'eyes'; // the click also showed the train from beside
     const a = world.land.streams[0].spots[90];
     Object.assign(you, { aboard: false, x: a.x + a.half + 1, z: a.z, turn: 0 });
     for (let k = 0; k < 60 && !speaker.beds.has('stream'); k++) {
@@ -125,4 +151,23 @@ play(4319, '?still', 'globalThis.demo && document.body.classList.contains("ready
     return { state: speaker.c?.state, beds: [...speaker.beds.keys()] };
   });
   must('beside the stream you hear the stream', began.state === 'running' && began.beds.includes('stream'), JSON.stringify(began));
+
+  // the thrush: it chooses a tree of the wood you stand in, and is heard from there
+  const sung = await p.evaluate(async () => {
+    const { speaker, world, frame } = demo;
+    const { you } = world.state;
+    const [x, z] = world.land.map.views.find((v) => v.id === 'arrive').at;
+    Object.assign(world.state, { season: 0, hour: 6.5, flowing: false });
+    Object.assign(you, { aboard: false, x, z, turn: 0 });
+    speaker.thrush.due = 5;
+    frame(0.1); // its song is fetched before it is wanted
+    await speaker.thrush.song;
+    speaker.thrush.due = 0;
+    frame(0.1);
+    const { at, due } = speaker.thrush;
+    await new Promise((ok) => setTimeout(ok, 1500));
+    return { far: at && Math.hypot(at.x - x, at.z - z), tree: world.treetops().some((t) => at && t.x === at.x && t.z === at.z), due,
+      loud: speaker.thrush.carries.gain.value };
+  });
+  must('the thrush sings from a tree near you', sung.tree && sung.far > 8 && sung.far < 28 && sung.loud > 0.1, JSON.stringify(sung));
 });

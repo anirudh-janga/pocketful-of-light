@@ -12,6 +12,8 @@ import { curveOf } from '../src/things/bridges.ts';
 import { firstStep, highest, stepAfter } from '../src/draw/pace.ts';
 import { swimmer, trail } from '../src/abilities/swim.ts';
 import { Paths } from '../src/player/walk.ts';
+import { perch } from '../src/sound/perch.ts';
+import { yearOf } from '../src/sound/year.ts';
 import { mixOf, nextBed } from '../src/sound/mix.ts';
 import type { Bed } from '../src/sound/mix.ts';
 import { things } from '../src/things/index.ts';
@@ -195,7 +197,12 @@ must('it starts afresh if what was kept is spoilt', restore(fresh(0, 0, 0), keep
 const noon = (tilt: number): number => (Math.asin(sunAt(12, tilt)[1]) * 180) / Math.PI;
 between('the sun at noon at midsummer', noon(TILT[1]), ...NOON.summer);
 between('the sun at noon at midwinter', noon(TILT[3]), ...NOON.winter);
-const heardAt = { hour: 23, stars: 1, toLake: 99, stream: 0, high: 3, time: 0, inside: false, winter: 0, ice: 0 };
+const heardAt = { hour: 23, stars: 1, toLake: 99, stream: 0, high: 3, time: 0, inside: false, year: yearOf(0, 10, 0) };
+const valley = world();
+for (const id of ['arrive', 'river', 'town', 'glacier']) { // there is hardly a tree at the shore, and no thrush
+  const [x, z] = firnmere.views.find((v) => v.id === id)!.at;
+  must(`a thrush finds a treetop near ${id}`, perch(valley.treetops(), x, z, 0.5) !== null);
+}
 must('no birds by night', mixOf(heardAt).day === 0 && mixOf(heardAt).dawn === 0);
 const none = new Set<Bed>();
 const byDay = mixOf({ ...heardAt, hour: 13, stars: 0 });
