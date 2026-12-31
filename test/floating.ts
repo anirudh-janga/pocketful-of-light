@@ -33,7 +33,6 @@ const WAITING: readonly string[] = [
   'flower-gentian',
   'flower-edelweiss',
   'flower-forget-me-not',
-  'fox',
   'burrow',
 ];
 
