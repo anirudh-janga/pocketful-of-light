@@ -3,7 +3,7 @@ const path = require('node:path');
 const { gzipSync } = require('node:zlib');
 const { play } = require('./browser.cjs');
 // What a visit loads: a first one, one after that, and one with no connection.
-const MOST = 340; // KB of scripts, as they are sent
+const MOST = 320; // KB of scripts, as they are sent
 const READY = 'document.body.classList.contains("ready")';
 const KEPT = 'caches.open("pocketful-of-light").then((c) => c.keys()).then((all) => all.map((r) => r.url))';
 

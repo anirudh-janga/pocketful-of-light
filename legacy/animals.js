@@ -12,6 +12,8 @@ function fleece(c, x, y, z, a, b, d, curls = 46, deep = 0.13) {
   const w = Math.sqrt(4 * Math.PI / curls) * 0.62; for (let i = 0; i < p.count; i++) { const X = p.getX(i), Y = p.getY(i), Z = p.getZ(i); let m = 9; for (const f of F) m = Math.min(m, Math.hypot(X - f[0], Y - f[1], Z - f[2])); const k = 1 - deep + deep * Math.sqrt(Math.max(0, 1 - (m / w) ** 2 * 0.8)); p.setXYZ(i, X * k * a + x, Y * k * b + y, Z * k * d + z); }
   g.computeVertexNormals(); return tint(g, c);
 }
+// how far out the skin of a ball is, r wide, at u and v of the way up and along it
+export const onBall = (r, u, v) => r * Math.sqrt(Math.max(0, 1 - u * u - v * v)) - 0.01;
 const eyes = (x, y, z, r) => [-1, 1].flatMap((s) => [ball('#2b2019', s * x, y, z, r * 0.8, r, r * 0.7), ball('#ffffff', s * x * 1.02, y + r * 0.4, z + r * 0.55, r * 0.3)]);
 const cheeks = (x, y, z, r, c = '#f2a497') => [-1, 1].map((s) => ball(c, s * x, y, z, r, r * 0.65, r * 0.4));
 
@@ -39,8 +41,8 @@ export const MAKE = {
 };
 Object.assign(MAKE, {
   deer(coat = '#b57a4a', pale = '#f3e0c4', horns = 1, spots = 0) {
-    const bits = []; if (horns) for (const s of [-1, 1]) for (const [x, y, z, l, r] of [[0.1, 0.3, -0.03, 0.17, -0.5], [0.17, 0.42, 0.0, 0.1, 0.25], [0.13, 0.33, 0.03, 0.08, 0.35]]) bits.push(ball('#8a6a4a', s * x, y, z, 0.016, l, 0.016, 0, 0, s * r));
-    const dots = []; if (spots) for (const s of [-1, 1]) for (let k = 0; k < 7; k++) dots.push(ball('#fff3df', s * 0.165, 0.68 + (k % 2) * 0.06, -0.24 + k * 0.065, 0.03, 0.02, 0.02));
+    const bits = []; if (horns) for (const s of [-1, 1]) for (const [x, y, z, l, r] of [[0.1, 0.3, -0.03, 0.17, -0.5], [0.17, 0.42, -0.022, 0.1, 0.25], [0.13, 0.33, -0.012, 0.08, 0.35]]) bits.push(ball('#8a6a4a', s * x, y, z, 0.016, l, 0.016, 0, 0, s * r));
+    const dots = []; if (spots) for (const s of [-1, 1]) for (let k = 0; k < 7; k++) dots.push(ball('#fff3df', s * onBall(0.2, (0.08 + (k % 2) * 0.06) / 0.2, (k * 0.065 - 0.22) / 0.36), 0.68 + (k % 2) * 0.06, -0.24 + k * 0.065, 0.03, 0.02, 0.02));
     return { body: [ball(coat, 0, 0.6, -0.02, 0.2, 0.2, 0.36), ball(pale, 0, 0.51, 0, 0.15, 0.13, 0.28), ball(coat, 0, 0.77, 0.29, 0.1, 0.22, 0.11, 0.42), ball(pale, 0, 0.68, -0.37, 0.05, 0.08, 0.05, -0.4), ...dots, ...[-1, 1].flatMap((s) => [-0.2, 0.2].flatMap((z) => [leg(coat, s * 0.1, z, 0.5, 0.036), leg('#4f3626', s * 0.1, z, 0.07, 0.042)]))], pivot: [0, 0.9, 0.34],
       head: [ball(coat, 0, 0.09, 0.05, 0.13, 0.13, 0.15), ball(pale, 0, 0.03, 0.18, 0.075, 0.065, 0.1), ball('#3a2a20', 0, 0.06, 0.275, 0.028, 0.02, 0.018), ...eyes(0.098, 0.105, 0.125, 0.029), ...cheeks(0.1, 0.045, 0.13, 0.025), ...[-1, 1].flatMap((s) => [ball(coat, s * 0.17, 0.17, -0.02, 0.1, 0.052, 0.03, 0, 0, s * 0.45), ball('#f0c3ac', s * 0.172, 0.172, 0.008, 0.065, 0.03, 0.02, 0, 0, s * 0.45)]), ...bits] };
   },
@@ -69,7 +71,7 @@ Object.assign(MAKE, {
       head: [tube(feather, young ? [[0, 0, 0], [0, 0.12, 0.05], [0, 0.24, 0.02]] : [[0, -0.02, -0.02], [0, 0.16, 0.12], [0, 0.36, 0.06], [0, 0.55, 0.03], [0, 0.64, 0.1]], young ? 0.075 : 0.065), ...[ball(feather, 0, young ? 0.3 : 0.65, 0.13, 0.095, 0.09, 0.115), cone(beak, 0, young ? 0.28 : 0.625, 0.29, 0.045, 0.16, Math.PI / 2 + 0.15), ball('#2b2019', 0, young ? 0.32 : 0.665, 0.225, 0.04, 0.035, 0.03)], ...eyes(0.075, young ? 0.33 : 0.68, 0.185, 0.02)] };
   },
   squirrel(fur = '#b9562c', pale = '#fbe8cf') {
-    return { body: [ball(fur, 0, 0.3, 0, 0.19, 0.25, 0.2, 0.15), ball(pale, 0, 0.3, 0.1, 0.13, 0.19, 0.12), ...[ball(fur, 0, 0.3, -0.24, 0.12, 0.22, 0.13, -0.2), ball(fur, 0, 0.58, -0.3, 0.145, 0.2, 0.15, 0.2), ball(fur, 0, 0.76, -0.2, 0.12, 0.1, 0.13)], ...[-1, 1].flatMap((s) => [ball(fur, s * 0.15, 0.13, 0.04, 0.09, 0.12, 0.14), ball(fur, s * 0.12, 0.05, 0.14, 0.05, 0.04, 0.1), ball(fur, s * 0.1, 0.33, 0.17, 0.04, 0.045, 0.09)]), ball('#8a5a32', 0, 0.34, 0.25, 0.055, 0.065, 0.055)], pivot: [0, 0.52, 0.06],
+    return { body: [ball(fur, 0, 0.3, 0, 0.19, 0.25, 0.2, 0.15), ball(pale, 0, 0.3, 0.1, 0.13, 0.19, 0.12), ...[ball(fur, 0, 0.3, -0.24, 0.12, 0.22, 0.13, -0.2), ball(fur, 0, 0.58, -0.3, 0.145, 0.2, 0.15, 0.2), ball(fur, 0, 0.76, -0.2, 0.12, 0.1, 0.13)], ...[-1, 1].flatMap((s) => [ball(fur, s * 0.15, 0.13, 0.04, 0.09, 0.12, 0.14), ball(fur, s * 0.12, 0.038, 0.14, 0.05, 0.04, 0.1), ball(fur, s * 0.1, 0.33, 0.17, 0.04, 0.045, 0.09)]), ball('#8a5a32', 0, 0.34, 0.25, 0.055, 0.065, 0.055)], pivot: [0, 0.52, 0.06],
       head: [ball(fur, 0, 0.08, 0.03, 0.155, 0.14, 0.16), ball(pale, 0, 0.03, 0.13, 0.08, 0.06, 0.07), ball('#3a2a20', 0, 0.06, 0.2, 0.02), ...eyes(0.095, 0.1, 0.13, 0.032), ...[-1, 1].map((s) => cone(fur, s * 0.09, 0.26, 0, 0.045, 0.17))] };
   },
   marmot(fur = '#9a7650', pale = '#e2c79c') {
@@ -82,7 +84,7 @@ Object.assign(MAKE, {
   },
   eagle(brown = '#6a4a30', pale = '#f4e6c8') { return { body: [ball(brown, 0, 0, 0, 0.13, 0.12, 0.36), ball(brown, 0, 0, -0.42, 0.14, 0.02, 0.18)], pivot: [0, 0.03, 0.34], head: [ball(pale, 0, 0, 0.03, 0.09, 0.085, 0.12), cone('#e8a33a', 0, -0.01, 0.18, 0.035, 0.1, Math.PI / 2 + 0.3), ...eyes(0.065, 0.025, 0.09, 0.016)] }; },
 });
-export const shapes = { ball, leg, cone, fleece, eyes, cheeks, tube, tint };
+export const shapes = { ball, leg, cone, fleece, eyes, cheeks, tube, tint, onBall };
 export const mat = new THREE.MeshLambertMaterial({ vertexColors: true }); const cache = new Map();
 export function animal(kind, size, ...colours) {
   const key = kind + colours; if (!cache.has(key)) { const m = MAKE[kind](...colours); cache.set(key, { body: mergeGeometries(m.body), head: mergeGeometries(m.head), pivot: m.pivot }); }

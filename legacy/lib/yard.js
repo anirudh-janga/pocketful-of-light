@@ -13,15 +13,15 @@ export function washing(S, a, b) {
   S.put(BOX, '#e9dfc6', M((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 1, (a[2] + b[2]) / 2, turn, long, 0.015, 0.015));
   for (let q = 0; q < 5; q++) {
     const t = (q + 0.8) / 5.6;
-    const at = [mix(a[0], b[0], t), mix(a[1], b[1], t) + 0.8, mix(a[2], b[2], t)];
-    S.put(BOX, CLOTH[q], M(...at, turn, 0.27, 0.36, 0.02, 0.12));
+    const at = [mix(a[0], b[0], t), mix(a[1], b[1], t) + 0.815, mix(a[2], b[2], t)];
+    S.put(BOX, CLOTH[q], M(...at, turn, 0.27, 0.36, 0.02, 0.06));
   }
 }
 // one straw beehive on its board
 export function beehive(S, [x, y, z], turn) {
   for (let r = 0; r < 4; r++) {
     const wide = 0.2 - r * r * 0.012;
-    S.put(CYL, r % 2 ? '#d9b45c' : '#e6c673', M(x, y + 0.12 + r * 0.1, z, 0, wide, 0.1, wide));
+    S.put(CYL, r % 2 ? '#d9b45c' : '#e6c673', M(x, y + 0.105 + r * 0.1, z, 0, wide, 0.1, wide));
   }
   S.put(BOX, '#6d4a35', M(x, y + 0.03, z, turn, 0.42, 0.06, 0.42));
 }
@@ -32,7 +32,7 @@ export function well(S, [x, y, z]) {
     const at = [x + Math.cos(a) * 0.34, y + 0.2, z + Math.sin(a) * 0.34];
     S.put(STONE, r % 2 ? '#b8aa97' : '#a39584', M(...at, r, 0.13, 0.24, 0.11));
   }
-  for (const s of [-1, 1]) S.put(BOX, '#7a5238', M(x + s * 0.36, y + 0.7, z, 0, 0.06, 1, 0.06));
+  for (const s of [-1, 1]) S.put(BOX, '#7a5238', M(x + s * 0.36, y + 0.77, z, 0, 0.06, 1.14, 0.06));
   for (const s of [-1, 1]) S.put(BOX, '#a8573f', M(x, y + 1.26, z + s * 0.17, 0, 0.95, 0.05, 0.42, s * 0.6));
   S.put(CYL, '#8a5b35', M(x, y + 0.98, z, 0, 0.05, 0.7, 0.05, 0, PI / 2));
 }
@@ -41,7 +41,7 @@ export function woodpile(S, [x, y, z], turn) {
   for (let r = 0; r < 4; r++) {
     for (let c = 0; c < 9 - r; c++) {
       const u = (c - 4 + r / 2) * 0.13;
-      const at = [x + Math.sin(turn) * u, y + 0.08 + r * 0.12, z + Math.cos(turn) * u];
+      const at = [x + Math.sin(turn) * u, y + 0.064 + r * 0.106, z + Math.cos(turn) * u];
       S.put(CYL, c % 3 ? '#c99a62' : '#b98650', M(...at, turn, 0.065, 0.4, 0.065, 0, PI / 2));
     }
   }
