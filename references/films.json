@@ -1,0 +1,40 @@
+{
+  "cow": {
+    "shows": "A bison calf walks after its mother, seen from its right side. A calf of the same family as our cow, and close to her in shape",
+    "by": "NPS/L. Cisneros",
+    "licence": "Public domain",
+    "page": "https://archive.org/details/nps-video-grca-north-rim-bison-in-meadow---b-roll-video",
+    "file": "https://archive.org/download/nps-video-grca-north-rim-bison-in-meadow---b-roll-video/06fbbf73-8e2d-4f3a-baa7-12c8d6eb49fa1080p.mp4",
+    "from": 17.74,
+    "stride": 1.06,
+    "lands": { "right hind": 0, "right front": 0.27, "left hind": 0.49, "left front": 0.81 },
+    "down": 0.75,
+    "size": [280, 200],
+    "middle": [[17.6, 447, 582], [18.6, 570, 588], [19.6, 638, 576]],
+    "ours": { "id": "cow", "act": "walk", "zoom": 0.98 },
+    "learned": [
+      "After each hind foot, the front foot on the same side lands. Then the same on the other side.",
+      "A hind foot comes down close behind the front foot that is just leaving the ground.",
+      "Each foot is down for about three quarters of a stride, so two or three are always on the ground.",
+      "The back stays level. The head stays nearly still, a little lower than the back."
+    ]
+  },
+  "stream": {
+    "shows": "A mountain stream in Rocky Mountain National Park, during the spring melt",
+    "by": "NPS",
+    "licence": "Public domain",
+    "page": "https://archive.org/details/nps-video-romo-b-roll-water-flowing-in-a-mountain-stream-in-summer-in-rocky-mountain-national-park",
+    "file": "https://archive.org/download/nps-video-romo-b-roll-water-flowing-in-a-mountain-stream-in-summer-in-rocky-mountain-national-park/38095ac7-7f22-4421-838f-a9e3d8c2a55d1080p.mp4",
+    "from": 4.8,
+    "every": 0.2,
+    "size": [1440, 760],
+    "middle": [[0, 1100, 620]],
+    "ours": { "id": "land-stream", "act": "", "turn": 0.4, "high": 0.22, "zoom": 0.55 },
+    "learned": [
+      "White water stays in one place, as it would over a rock on the bed. It swells, breaks and dies down in half a second to a second, then starts again.",
+      "Only small flecks and glints travel with the water, in thin lines that bend round the slower patches.",
+      "Between them the water is clear, and the bed shows through, brown and gold.",
+      "In ours every white patch slides down the stream at one speed, which is why it looks like a moving sheet."
+    ]
+  }
+}

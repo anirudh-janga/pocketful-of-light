@@ -44,6 +44,18 @@ for (const p of photos) must(`${p} is credited in references/README.md`, credite
 for (const p of credited.keys()) must(`the credited photograph ${p} is there`, photos.includes(p));
 for (const [id, names] of Object.entries(LIKENESS)) for (const p of names) must(`${id} is held against a photograph that is there: ${p}`, credited.has(p));
 
+// ---- films: each is credited and taught us something, and none is kept here or used by the game
+interface Film { by: string; licence: string; page: string; file: string; learned: string[] }
+const films = JSON.parse(fs.readFileSync('references/films.json', 'utf8')) as Record<string, Film>;
+for (const [id, f] of Object.entries(films)) {
+  must(`the film ${id} says whose it is, and where`, !!f.by && [f.page, f.file].every((to) => to.startsWith('https://')));
+  must(`the film ${id} may be shared`, /^(Public domain|CC0|CC BY(-SA|-NC-SA)? \d\.\d)$/.test(f.licence), f.licence);
+  must(`the film ${id} taught us something`, f.learned.length > 0);
+}
+const isFilm = /\.(mp4|mov|webm|ogv|mpe?g|avi|m4v)$/i;
+for (const f of ['src', 'public', 'references'].flatMap(files)) must(`${f} is not a film`, !isFilm.test(f));
+for (const f of own) must(`${f} does not read the list of films`, !fs.readFileSync(f, 'utf8').includes('films.json'));
+
 // ---- the documents speak of the game as it is: links lead somewhere, and files they name exist
 for (const f of ['AGENTS.md', 'README.md']) {
   const text = fs.readFileSync(f, 'utf8');
