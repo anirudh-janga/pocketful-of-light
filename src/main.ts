@@ -123,7 +123,8 @@ async function begin(): Promise<void> {
   };
   frame(0.01);
   await view.settled();
-  tick(performance.now());
+  last = performance.now(); // the wait does not count, or the train would start with a leap
+  tick(last);
   document.body.classList.add('ready');
   if (import.meta.env.PROD && !still) void keepForNextTime();
   canvas.focus();
