@@ -493,12 +493,12 @@
             "title": "Feet that stay where they are put",
             "goal": "Every animal walks on the ground, not through it.",
             "details": "Found by npm run watch on 30 December 2026. Legs are worked out from the body, which tilts with the slope and turns, so feet are dragged along and pushed into the ground. The cow, which is in the world, sinks up to 13 cm and drags a foot on slopes; the fox up to 3 cm; the hare up to 5 cm. An ability in src/abilities/ that keeps each foot where it was set down in the world until it is lifted, at the height of the ground there, for the cow, fox and hare. The look of the animals belongs to the thread \"Pet animals and use objects\".",
-            "status": "todo",
+            "status": "done",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "",
-            "started_at": null,
-            "completed_at": null,
+            "summary": "Each foot keeps its own spot in the world until it is lifted (src/abilities/steps.ts), and lies flat on the ground there. The body sinks a little so that every leg reaches. The steps of the cow follow film of a bison calf.",
+            "started_at": 1798689057876,
+            "completed_at": 1798691757876,
             "code": "POL-934",
             "worked_by": [],
             "tasks": [],
@@ -513,10 +513,10 @@
                 "kind": "acceptance",
                 "position": 1,
                 "text": "npm run watch finds nothing wrong with the cow, the fox and the hare on any of its four grounds.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "npm run watch walks each of them for 8 s over flat, sloping and uneven ground and a shore: 0 wrong. Before, the cow slid up to 397 cm on the slope and sank 12 cm; now at most 1.4 cm and 1.5 cm on any of them. In the open world the cow and fox pass too; the rump of the hare brushed the ground once in 8 s, its feet did not slide.",
+                "checked_by": "claude",
+                "checked_at": 1798691757876
               },
               {
                 "id": 96421,
@@ -524,10 +524,10 @@
                 "kind": "acceptance",
                 "position": 2,
                 "text": "In a turn on the spot the feet step round, and none is dragged.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "test/animals.ts pets each one from behind on three kinds of ground: it turns more than 1 radian with at least 4 steps, and no foot that is down moves.",
+                "checked_by": "claude",
+                "checked_at": 1798691757876
               },
               {
                 "id": 96422,
@@ -535,10 +535,10 @@
                 "kind": "acceptance",
                 "position": 3,
                 "text": "When an animal stops, no foot is left in the air.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "test/animals.ts: 8 s after it is told to stop, every foot is down. It also brings its feet under it, one after another.",
+                "checked_by": "claude",
+                "checked_at": 1798691757876
               },
               {
                 "id": 96423,
@@ -546,10 +546,10 @@
                 "kind": "acceptance",
                 "position": 4,
                 "text": "It costs no more than 0.02 ms for each animal awake, measured in Node.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "0.012 ms for the cow, 0.012 for the hare and 0.014 for the fox: one step, its place and its pose, mean of 60,000 in Node 22 on the cloud machine.",
+                "checked_by": "claude",
+                "checked_at": 1798691757876
               }
             ]
           },

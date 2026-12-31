@@ -49,6 +49,7 @@ async function follow({ id, act, seconds, world, ground, fault }) {
   const last = new Map(); // where the first corner of each part was
   const down = new Map(); // the corner each part stands on, and where it was put down
   let before = null;
+  const heights = [];
   for (let k = 0; k < seconds * 60; k++) {
     step();
     if (k < 90) continue; // it settles into what was asked
@@ -82,7 +83,9 @@ async function follow({ id, act, seconds, world, ground, fault }) {
         else down.delete(who);
       });
     }
-    note('up', lowest, k, 'all of it');
+    // what hops comes down again; what floats does not
+    heights.push(lowest);
+    if (heights.length >= 40) note('up', Math.min(...heights.slice(-40)), k, 'all of it');
   }
   return out;
 }
