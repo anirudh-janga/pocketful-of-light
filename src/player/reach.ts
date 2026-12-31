@@ -5,7 +5,7 @@ import type { Being, World } from '../world/world.ts';
 // What is close enough to do something with, and what a tap lands on. Numbers only: it
 // knows nothing of the screen, the mouse or fingers.
 
-/** What there is to do here, and the point in the world it belongs to. */
+/** What there is to do here, and the point in the world where its label goes. */
 export interface Offer { text: string; act: () => void; at: V3 }
 /** Where you look from, and which way (one unit long). */
 export interface Sight { from: V3; way: V3 }
@@ -18,7 +18,7 @@ export interface Spot {
   text(): string | null;
   act(): void;
 }
-interface Found { at: V3; round: number; near: number; text: string; act: () => void; call?: () => void }
+interface Found { at: V3; over?: number; round: number; near: number; text: string; act: () => void; call?: () => void }
 
 const AHEAD = 0.72; // it is offered while it is within about 44 degrees of where you look
 const EASY = 0.12; // a tap may miss by this much, and still counts
@@ -46,7 +46,7 @@ export class Reach {
       const to = minus(f.at, sight.from);
       const far = Math.hypot(...to) || 1;
       const ahead = far < f.round ? 1 : dot(to, sight.way) / far;
-      if (ahead > most) [best, most] = [{ text: f.text, act: f.act, at: f.at }, ahead];
+      if (ahead > most) [best, most] = [{ text: f.text, act: f.act, at: [f.at[0], f.at[1] + (f.over ?? 0), f.at[2]] }, ahead];
     }
     return best;
   }
@@ -88,7 +88,7 @@ export class Reach {
       if ((b.thing.about?.(b.placement.look, year) ?? 1) < 0.5) continue;
       const text = use.text(b.state);
       if (text !== null) {
-        yield { at, round: use.round, near: use.near, text, act: () => world.use(b), call: () => world.use(b, 'far') };
+        yield { at, over: use.over, round: use.round, near: use.near, text, act: () => world.use(b), call: () => world.use(b, 'far') };
       }
     }
   }

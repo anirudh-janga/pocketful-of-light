@@ -5,8 +5,8 @@ import type { Standing } from '../core/registry.ts';
 export const ADMITTED: Readonly<Record<string, Standing>> = {
   track: 'world', bridge: 'world', platform: 'world', station: 'world', clock: 'world', engine: 'world', coach: 'world',
   farmhouse: 'world', barn: 'world', stalled: 'world', footbridge: 'world', lamp: 'world',
-  spruce: 'world', maple: 'world', flowers: 'world', cow: 'world', hare: 'world',
+  spruce: 'world', maple: 'world', flowers: 'world', cow: 'world', hare: 'world', duck: 'world', duckling: 'world',
   'flower-foxglove': 'world', 'flower-lupin': 'world', 'flower-cornflower': 'world', 'flower-cowslip': 'world', 'flower-clover': 'world',
   'flower-gentian': 'world', 'flower-edelweiss': 'world', 'flower-crocus': 'world', 'flower-forget-me-not': 'world',
-  chapel: 'drawing', larch: 'drawing', birch: 'drawing', boulder: 'drawing', fox: 'drawing', duck: 'drawing', duckling: 'drawing',
+  chapel: 'drawing', larch: 'drawing', birch: 'drawing', boulder: 'drawing', fox: 'drawing',
 };
