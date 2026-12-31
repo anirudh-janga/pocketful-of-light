@@ -28,6 +28,8 @@ export interface MapPlan {
   railway: readonly Point[];
   station: Point;
   landmark: Point;
+  /** where the names are written on the map you open */
+  names: { lake: Point; ice: Point };
   lanes: readonly LanePlan[];
   views: readonly View[];
 }

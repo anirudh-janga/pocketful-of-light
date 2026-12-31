@@ -71,6 +71,7 @@ export const firnmere: MapPlan = {
   ],
   station: [-82, 37],
   landmark: [-52, 19],
+  names: { lake: [13, 1], ice: [-33, -166] },
   lanes: [
     { name: 'Station Lane', homes: 4, course: [[-76, 32], [-68, 27], [-58, 24], [-48, 23], [-42, 20]] },
     { name: 'Shore Walk', homes: 5, course: [[-47, -20], [-48, -8], [-45, 4], [-44, 14], [-42, 20], [-35, 27], [-25, 33], [-14, 35], [-2, 35]] },
