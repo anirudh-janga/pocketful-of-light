@@ -5,7 +5,9 @@ import { adapt, light } from './light.ts';
 import { fieldGlsl } from './field.ts';
 import type { Field, FieldPictures } from './field.ts';
 import { GUST, PARTED, TUFTED } from './shaders/wind.ts';
-import { BLADE, BLADE_COLOUR, MOST, thick } from './shaders/grass.ts';
+import { BLADE, BLADE_COLOUR, LENGTH, MOST, TINT, thick } from './shaders/grass.ts';
+import { turfBlade } from './shaders/turf.ts';
+import { TURF_CELL, Turf } from './turf.ts';
 import { veins } from './veins.ts';
 // The meadow follows you. The ground is divided into squares; every square in view draws
 // the same handful of blades, which look up their own height, colour and length from the
@@ -32,6 +34,7 @@ export class Meadow {
   private readonly shapes: { pos: THREE.BufferAttribute; nor: THREE.BufferAttribute; ix: THREE.BufferAttribute }[];
   private readonly materials: THREE.Material[];
   private readonly pool: THREE.Mesh<THREE.InstancedBufferGeometry>[] = [];
+  private readonly turf: Turf;
   private readonly frustum = new THREE.Frustum();
   private readonly m = new THREE.Matrix4();
   private readonly box = new THREE.Box3();
@@ -56,7 +59,8 @@ export class Meadow {
       return { many, cells, p: new THREE.InterleavedBufferAttribute(b, 4, 0), q: new THREE.InterleavedBufferAttribute(b, 4, 4) };
     });
     this.shapes = [5, 3, 2].map(blade);
-    this.materials = SIZES.map((size) => bladeMaterial(size, field, pictures));
+    this.materials = SIZES.map((size) => bladeMaterial(size, CELL, field, pictures));
+    this.turf = new Turf(parent, field, [TURF_CELL, TURF_CELL * 2].map((size) => bladeMaterial(size, TURF_CELL, field, pictures, true)));
   }
 
   /** How full it is, 0 to 1. It gets there over a few seconds, so it is not seen; before the first picture, at once. */
@@ -100,6 +104,7 @@ export class Meadow {
     }
     for (const m of this.pool) m.visible = false;
     this.blades = 0;
+    this.turf.hide();
     if (light.uSnow.value > 0.8) return; // all of it is under the snow
     this.frustum.setFromProjectionMatrix(this.m.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     const around = Math.ceil(REACH / BIG);
@@ -111,6 +116,8 @@ export class Meadow {
         if (Math.max(Math.abs(x + BIG / 2), Math.abs(z + BIG / 2)) < edge + BIG / 2) this.put(cam.position, x, z, 2);
       }
     }
+    this.turf.update(cam.position, this.frustum, this.density);
+    this.blades += this.turf.blades;
   }
 
   private put(eye: THREE.Vector3, x: number, z: number, k: number): void {
@@ -156,18 +163,23 @@ function blade(joints: number): { pos: THREE.BufferAttribute; nor: THREE.BufferA
   };
 }
 
-function bladeMaterial(size: number, field: Field, pictures: FieldPictures): THREE.Material {
-  const across = size / CELL;
+/** Each clump is turned its own way, and each blade in it stands on its own spot. */
+const CLUMP = 'float ca=cos(aP.w*6.2832),sa=sin(aP.w*6.2832); xz+=vec2(aB.x*ca-aB.y*sa,aB.x*sa+aB.y*ca); ';
+/** For squares made of cells of ground. `short`: the packed clumps of a lawn, not the blades of the meadow. */
+function bladeMaterial(size: number, cell: number, field: Field, pictures: FieldPictures, short = false): THREE.Material {
+  const across = size / cell;
   const place = `int part=gl_InstanceID%${across * across};
-    vec2 org=vec2(modelMatrix[3].x,modelMatrix[3].z)+${CELL}.*vec2(float(part%${across}),float(part/${across}));
-    vec2 xz=org+fract(aP.xy+vec2(hs(org),hs(org+7.)))*${CELL}.; float G=gust(xz); vec3 objectNormal; ${BLADE}`;
+    vec2 org=vec2(modelMatrix[3].x,modelMatrix[3].z)+${cell}.*vec2(float(part%${across}),float(part/${across}));
+    vec2 xz=org+fract(aP.xy+vec2(hs(org),hs(org+7.)))*${cell}.;
+    ${short ? CLUMP : ''}float G=gust(xz); vec3 objectNormal; ${short ? turfBlade(LENGTH, TINT) : BLADE}`;
   const uniforms = {
     ...pictures, uTime: light.uTime, uWide: light.uWide, uFeet: light.uFeet, uThick: light.uThick, uLamp: light.uLamp,
     uSnow: light.uSnow, uAutumn: light.uAutumn, tVeins: { value: veins() },
   };
-  return adapt(new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }), `grass${size}/${field.count}/${field.cell}/${field.start}`, uniforms, [
+  return adapt(new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }),
+    `${short ? 'turf' : 'grass'}${size}/${field.count}/${field.cell}/${field.start}`, uniforms, [
     ['vertexShader', '#include <common>', `#include <common>\n${GUST}\n${TUFTED}\n${PARTED}\n${fieldGlsl(field)}
-      varying vec4 vG; varying vec3 vTint; uniform float uWide,uThick,uLamp,uSnow,uAutumn; attribute vec4 aP,aQ;
+      varying vec4 vG; varying vec3 vTint; uniform float uWide,uThick,uLamp,uSnow,uAutumn; attribute vec4 aP,${short ? 'aB' : 'aQ'};
       const float MOST=${MOST}.;
       float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}`],
     ['vertexShader', '#include <beginnormal_vertex>', place],

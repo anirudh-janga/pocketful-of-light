@@ -14,6 +14,8 @@ export interface Field {
   at(x: number, z: number): number;
   /** how far a spot is from the nearest lane, where grass is thicker. Without it, all of it may be. */
   lane?(x: number, z: number): number;
+  /** how long the grass is left there, 0 to 1. Without it, all of it is left to grow. */
+  kept?(x: number, z: number): number;
 }
 /** Four numbers from 0 to 255 for each height. */
 export interface FieldCover {
@@ -26,14 +28,16 @@ export interface FieldCover {
    * spot: how far to a lane (255 is 3 units or more), and to a floor that nothing grows through (1.5).
    */
   edge: Uint8Array;
+  /** how long the grass is left by whoever mows or grazes it: 255 where nobody does. Without it, nobody does anywhere. */
+  kept?: Uint8Array;
 }
-type Name = 'tH' | 'tCol' | 'tMap' | 'tEdge';
+type Name = 'tH' | 'tCol' | 'tMap' | 'tEdge' | 'tKept';
 export type FieldPictures = Record<Name, { value: THREE.Texture }>;
 
 /** Looks up the height and the pictures of a field on the graphics chip. Needs GUST. */
 export const fieldGlsl = ({ start, count, cell }: Field): string => {
   const from = start.toFixed(3);
-  return `uniform highp sampler2D tH; uniform sampler2D tCol,tMap,tEdge;
+  return `uniform highp sampler2D tH; uniform sampler2D tCol,tMap,tEdge,tKept;
   float ground(vec2 p){ vec2 g=clamp((p-vec2(${from}))/${cell},vec2(0.),vec2(${count - 1}.)-.001);
   ivec2 i=ivec2(g); vec2 f=g-vec2(i);
   float a=texelFetch(tH,i,0).r,b=texelFetch(tH,i+ivec2(1,0),0).r;
@@ -63,5 +67,10 @@ export function fieldPictures({ count: n, height }: Field, cover: FieldCover): F
   edge.needsUpdate = true;
   const tCol = soft(cover.grass);
   tCol.colorSpace = THREE.SRGBColorSpace;
-  return { tH: { value: tall }, tCol: { value: tCol }, tMap: { value: soft(cover.map) }, tEdge: { value: edge } };
+  const one = cover.kept ? n : 1;
+  const kept = new THREE.DataTexture((cover.kept ?? new Uint8Array([255])) as Uint8Array<ArrayBuffer>, one, one, THREE.RedFormat, THREE.UnsignedByteType);
+  kept.minFilter = kept.magFilter = THREE.LinearFilter;
+  kept.unpackAlignment = 1;
+  kept.needsUpdate = true;
+  return { tKept: { value: kept }, tH: { value: tall }, tCol: { value: tCol }, tMap: { value: soft(cover.map) }, tEdge: { value: edge } };
 }

@@ -6,7 +6,8 @@ export const NEAR_MARKS = `
   diffuseColor.rgb*=mix(.95,1.04,pa)*mix(1.,.95,pb);
   float gr=smoothstep(.0,.06,diffuseColor.g-diffuseColor.r*.98);
   vec4 map=texture2D(tMap,landUv(vW.xz));
-  diffuseColor.rgb+=vec3(.07,.075,.025)*gust(vW.xz)*gr*(1.-uSnow);
+  float kept=texture2D(tKept,landUv(vW.xz)).r;
+  diffuseColor.rgb+=vec3(.07,.075,.025)*gust(vW.xz)*gr*(1.-uSnow)*mix(.2,1.,smoothstep(.35,.85,kept)); // short grass hardly moves
   float e=(gn(vW.xz*3.)-.5)*.3, lane=edges(vW.xz).x;
   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.6,.46,.29)*mix(.86,1.08,gn(vW.xz*7.)),smoothstep(.4,.375,lane+(gn(vW.xz*22.)-.5)*.03));
   diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.5,.45,.38)*mix(.8,1.12,mix(.5,smoothstep(.35,.65,gn(vW.xz*
@@ -24,7 +25,7 @@ export const NEAR_MARKS = `
   float hollow=mix(.5,.72,smoothstep(1.5,5.,distance(vW.xz,cameraPosition.xz))); // right at your feet a gap is deep shade
   if(below>0.) diffuseColor.rgb*=mix(1.,hollow+.1*(1.-smoothstep(0.,.16,tuft(vW.xz,MEADOW_TUFT).z)),below);
   // short grass does not hide the ground, so the ground itself is drawn as grass: fine blades, lying every way
-  float turf=gr*smoothstep(.62,.35,map.a)*smoothstep(.05,.12,map.a)*smoothstep(.38,.41,lane)*smoothstep(1.,1.3,map.g*8.)*(1.-smoothstep(9.,22.,DD))*(1.-uSnow);
+  float turf=gr*smoothstep(.75,.35,kept)*smoothstep(.03,.1,map.a)*smoothstep(.38,.41,lane)*smoothstep(1.,1.3,map.g*8.)*(1.-smoothstep(9.,22.,DD))*(1.-uSnow);
   if(turf>0.){
   vec2 one=vec2(vW.x*.8+vW.z*.6,vW.z*.8-vW.x*.6)*vec2(42.,150.), two=vec2(vW.x*.6-vW.z*.8,vW.z*.6+vW.x*.8)*vec2(42.,150.);
   float nap=mix(gn(one),gn(two),smoothstep(.42,.58,gn(vW.xz*7.+4.)))-.5;

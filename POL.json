@@ -12128,6 +12128,90 @@
               "date": "2026-12-31",
               "by": "Anirudh"
             }
+          },
+          {
+            "id": 97882,
+            "wave_id": 1005,
+            "position": 22,
+            "title": "Dense, steady short grass",
+            "goal": "A lawn you want to take your shoes off for.",
+            "details": "Asked for by Anirudh: shorter grass needs to be dense and relatively stable with wind. Blender if needed. Catalogue: #land-lawn. A short stem is far stiffer than a long one: under the same load, the bend of a beam held at its foot grows with a high power of its length.",
+            "status": "in_progress",
+            "assignee": "",
+            "blocked_reason": "",
+            "summary": "Lawns and pastures near you are drawn with packed clumps of small blades, a layer of its own, which hand over to the meadow's blades 8 to 12 units off. They tremble where the meadow sways.",
+            "started_at": null,
+            "completed_at": null,
+            "code": "POL-954",
+            "worked_by": [],
+            "tasks": [],
+            "checks": [
+              {
+                "id": 97883,
+                "story_id": 97882,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "At your feet and from a few steps away, blades hide the ground of a lawn.",
+                "status": "passed",
+                "evidence": "Looked at in the game before and after, at the fewest blades we draw and at the most.",
+                "checked_by": "claude",
+                "checked_at": null
+              },
+              {
+                "id": 97884,
+                "story_id": 97882,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "In a gust, short grass moves far less than the meadow.",
+                "status": "passed",
+                "evidence": "Pictures a quarter of a second apart, looking down: a lawn changes by 0.35 to 0.46 of 255, the open meadow by 6.3 to 7.0.",
+                "checked_by": "claude",
+                "checked_at": null
+              },
+              {
+                "id": 97885,
+                "story_id": 97882,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "Nothing jumps as you walk over a lawn.",
+                "status": "passed",
+                "evidence": "Fourteen steps of 5 cm by script: each picture differs from the last by about as much as the one before, with no spike.",
+                "checked_by": "claude",
+                "checked_at": null
+              },
+              {
+                "id": 97886,
+                "story_id": 97882,
+                "kind": "acceptance",
+                "position": 4,
+                "text": "It costs little more to draw.",
+                "status": "passed",
+                "evidence": "Standing on a lawn: 5.1 million triangles instead of 4.5 at the most blades, 2.2 instead of 1.8 at the fewest. Nothing more where no short grass is near.",
+                "checked_by": "claude",
+                "checked_at": null
+              },
+              {
+                "id": 97887,
+                "story_id": 97882,
+                "kind": "acceptance",
+                "position": 5,
+                "text": "Frame time on a real iPhone, iPad and Mac.",
+                "status": "pending",
+                "evidence": "Needs a real device (POL-785).",
+                "checked_by": "",
+                "checked_at": null
+              }
+            ],
+            "added": {
+              "date": "2026-12-31",
+              "by": "Anirudh"
+            },
+            "decision": {
+              "date": "2026-12-31",
+              "by": "claude",
+              "what": "No Blender shape for the clump.",
+              "why": "A clump is nine blades of one or two joints. Written as numbers it is a few lines, and it can be bent, thinned and coloured by the land, which a finished shape could not."
+            }
           }
         ],
         "agent_checks": [
