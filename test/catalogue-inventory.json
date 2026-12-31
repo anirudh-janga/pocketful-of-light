@@ -44,7 +44,7 @@
   {"id":"odd-mirror","how":"added","pull":"#173","why":"A new oddity"},
   {"id":"odd-foam","how":"added","pull":"#178","why":"A new oddity"},
   {"id":"odd-pegs","how":"added","pull":"#180","why":"A new oddity"},
-  {"id":"light-homes","how":"added","pull":"#181","why":"Homes light their lamps one after the other"}
+  {"id":"light-homes","how":"added","pull":"#182","why":"Homes light their lamps one after the other"}
  ],
  "rows": [
   {"id":"train-express","name":"Lakeside Express","group":"Trains","kind":"sketch","stands":"sketch","looks":[],"acts":["","slow","stand"],"links":["old-train-express"],"study":"POL-457","drawing":"POL-463"},

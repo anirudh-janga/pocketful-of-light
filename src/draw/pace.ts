@@ -21,14 +21,37 @@ const WINDOW = 90; // frames
 const ODD = 4; // the longest few do not count: a new shape came in, or a message was shown
 const LATE = 0.025; // seconds: a picture was skipped
 const ms = (seconds: number): string => `${Math.round(seconds * 1000)} ms`;
+const KEPT = 'pocketful-pace';
+const LASTS = 7 * 24 * 3600 * 1000; // ms: after a week it tries again, as the machine may have been busy with something else
 const SMALL = 600; // a phone, by its shorter side
+
+type Keeper = Pick<Storage, 'getItem' | 'setItem'>;
+/** Exported for its test: the best step that an earlier visit found was not too much, or 0. Or every visit would climb
+ *  until it stutters, and that would be on the first ride. */
+export function recall(keeper: Pick<Storage, 'getItem'>, now: number): number {
+  try {
+    const { best, when } = JSON.parse(keeper.getItem(KEPT) ?? '{}') as { best?: number; when?: number };
+    return Number.isInteger(best) && best! > 0 && best! < STEPS.length && now - (when ?? 0) < LASTS ? best! : 0;
+  } catch {
+    return 0; // private windows may refuse, and then it finds out anew
+  }
+}
+/** Exported for its test. */
+export function remember(keeper: Pick<Storage, 'setItem'>, best: number, when: number): void {
+  try {
+    keeper.setItem(KEPT, JSON.stringify({ best, when }));
+  } catch { /* as above */ }
+}
 
 export class Pace {
   step: number;
   private readonly view: View;
   private readonly times: number[] = [];
-  private readonly best: number;
+  private best: number;
+  private readonly keeper: Keeper;
   private fell = false;
+  /** whether the last change was a climb, so that going down again means it was too much */
+  private climbed = false;
   /** how often in a row the frames asked for the same change */
   private asked = 0;
   /** seconds a frame took of late, and how many of a hundred were late: for `?pace` */
@@ -38,13 +61,14 @@ export class Pace {
   private worst = { frame: 0, work: 0 };
   private because = '';
 
-  constructor(view: View) {
+  constructor(view: View, keeper: Keeper) {
     this.view = view;
+    this.keeper = keeper;
     const gl = view.renderer.getContext();
     const about = gl.getExtension('WEBGL_debug_renderer_info');
     const chip = about ? String(gl.getParameter(about.UNMASKED_RENDERER_WEBGL)) : '';
     this.step = firstStep(chip, navigator.hardwareConcurrency ?? 4, matchMedia('(pointer: coarse)').matches, navigator.maxTouchPoints);
-    this.best = highest(this.step, Math.min(screen.width, screen.height) < SMALL);
+    this.best = Math.max(highest(this.step, Math.min(screen.width, screen.height) < SMALL), recall(keeper, Date.now()));
     this.apply();
   }
 
@@ -92,6 +116,11 @@ export class Pace {
     if (this.asked < patience(next < this.step, took)) return;
     this.asked = 0;
     this.fell ||= next > this.step;
+    if (next > this.step && this.climbed) {
+      this.best = next;
+      remember(this.keeper, next, Date.now());
+    }
+    this.climbed = next < this.step;
     this.step = next;
     this.apply();
   }

@@ -12,7 +12,7 @@ import { CLIPPED, SPARSE, TURF_ENDS, TURF_MOST, turfThick } from '../src/style/s
 import { apply, bent } from '../src/lib/matrix.ts';
 import { along } from '../src/map/railway.ts';
 import { curveOf } from '../src/things/bridges.ts';
-import { firstStep, highest, patience, stepAfter, usual } from '../src/draw/pace.ts';
+import { firstStep, highest, patience, recall, remember, stepAfter, usual } from '../src/draw/pace.ts';
 import { Turns, shadeOld, waterOld } from '../src/draw/turns.ts';
 import type { Hopping } from '../src/abilities/hop.ts';
 import { swimmer, trail } from '../src/abilities/swim.ts';
@@ -310,6 +310,15 @@ must('a step at walking pace lets both last', !shadeOld(seen, { ...seen, at: [0.
   must('far shadows rest every second frame, but not while a train goes by', drawn(false) === 5 && drawn(true) === 10);
   const lake = Array.from({ length: 12 }, () => turns.next(eye, noon, true)).filter((d) => d.water).length;
   must('and then the lake waits longer, so that both seldom come together', lake === 4, `${lake}`);
+}
+{
+  const kept = new Map<string, string>();
+  const keeper = { getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => void kept.set(k, v) };
+  const [now, day] = [1e12, 24 * 3600 * 1000];
+  must('a first visit knows nothing', recall(keeper, now) === 0);
+  remember(keeper, 1, now);
+  must('what was too much on the last visit is not tried on the next, but is after some time', recall(keeper, now + day) === 1 && recall(keeper, now + 8 * day) === 0);
+  must('nonsense that was kept does no harm', recall({ getItem: () => '{"best":99,"when":1e12}' }, now) === 0 && recall({ getItem: () => '?' }, now) === 0);
 }
 must('slow frames bring any machine down', climb(0, 1 / 30) === 5);
 must('what was once too much is not tried again', stepAfter(2, 1 / 60, 0, true) === 2);

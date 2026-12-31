@@ -41,7 +41,7 @@ async function begin(): Promise<void> {
   if (!trying) you.board(); // every visit begins by the window
   const speaker = new Speaker(land.streams, firnmere.lake, () => world.treetops(), () => world.callers(view.year));
   world.life.register('page-voices', { used: ({ being }) => speaker.used(callerOf(being)) });
-  const pace = new Pace(view);
+  const pace = new Pace(view, keeper);
   const trial = trying ? new (await import('./draw/trial.ts')).Trial(view, (text) => ($('pace').textContent = text)) : null;
 
   let map: MapPage | null = null;
@@ -107,6 +107,7 @@ async function begin(): Promise<void> {
     if (canvas.width !== size.w || canvas.height !== size.h) view.renderer.setSize(size.w, size.h, false);
     live(dt);
     const cam = you.aim(size.w / size.h);
+    view.riding = state.you.aboard;
     view.inside = state.you.aboard && you.way === 'eyes';
     if (map?.open) map.draw(performance.now()); // it covers the valley, which rests its picture meanwhile
     else if (trial?.draws ?? true) view.draw(cam, dt, size);
