@@ -6,6 +6,7 @@ import { firnmere } from './map/firnmere.ts';
 import { Land } from './map/land.ts';
 import { Explorer } from './player/explorer.ts';
 import { Hands } from './player/hands.ts';
+import { keepForNextTime } from './page/keep.ts';
 import { showGate } from './page/sheets.ts';
 import { Speaker } from './sound/speaker.ts';
 import { things } from './things/index.ts';
@@ -104,6 +105,7 @@ async function begin(): Promise<void> {
   await view.settled();
   tick(performance.now());
   document.body.classList.add('ready');
+  if (import.meta.env.PROD && !still) void keepForNextTime();
   canvas.focus();
   if (!document.body.classList.contains('touch')) say('Drag to look round.');
 }
