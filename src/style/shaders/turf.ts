@@ -10,7 +10,7 @@ export const TURF_MOST = 1100;
 export const turfThick = (away: number): number => Math.min(TURF_MOST, 2000 * Math.max(away, 0.1) ** -1.5);
 
 /** One corner of a clump. `aB` is its blade's own: where in the clump it stands, which way it leans, and how tall it is. */
-export const turfBlade = (length: string, tint: string): string => `${length}
+export const turfBlade = (length: string, tint: string, fallen: string): string => `${length}
   float R=distance(xz,cameraPosition.xz), some=1.-smoothstep(.42,.85,kept);
   float want=min(${TURF_MOST}.,2000.*pow(max(R,.1),-1.5))*(1.-smoothstep(${TURF_ENDS[0]}.,${TURF_ENDS[1]}.,R))*sqrt(uThick)*some, rank=aP.z*${TURF_MOST}.;
   float t=position.y;
@@ -35,6 +35,9 @@ export const turfBlade = (length: string, tint: string): string => `${length}
   P=vec3(xz.x-modelMatrix[3].x,ground(xz)-.006,xz.y-modelMatrix[3].z)+vec3(bd.x*along,1.-.2*dot(bd,bd)*along,bd.y*along)*t*h+sd*position.x*w;
   vG=vec4(position.x,.42+.4*t,G*.1,aP.w);
   ${tint}
+  float leaves=(1.-own.a)*uAutumn;
+  if(leaves>0.){${fallen}
+  }
   }
   vTint=mix(vTint,vec3(.9,.92,.95),uSnow*.55);
   objectNormal=vec3(0.,1.,0.);`;

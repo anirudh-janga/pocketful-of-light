@@ -34,8 +34,14 @@ export const TINT = `
   vTint=own.rgb*mix(.72,1.2,v)*mix(.88,1.08,cl)*vec3(1.+(v-.5)*.12,1.,1.)*mix(vec3(1.),vec3(1.5,1.,.62),
     uAutumn*.8*(.6+.6*v))*(1.+vec3(1.9,1.05,.35)*uLamp*pow(smoothstep(3.4,0.,hm),2.));`;
 
+/** Fallen leaves, caught in the grass under the trees they came from. */
+export const LEAVES = `
+  vec2 lc=floor(xz/.055);
+  float pick=hs(lc+3.);
+  if(hs(lc)<leaves*.5) vTint=mix(vTint,mix(vec3(.72,.4,.07),vec3(.6,.17,.05),step(.6,pick))*(.75+.6*pick),smoothstep(.3,.62,t));`;
+
 export const BLADE = `${LENGTH}
-  float brief=1.-smoothstep(.36,.6,kept); // a lawn: close by, the blades of shaders/turf.ts stand here instead
+  float brief=1.-smoothstep(.36,.8,kept); // a lawn: close by, the blades of shaders/turf.ts stand here instead
   float beside=1.-smoothstep(1.2,2.6,ed.x), rim=1.-smoothstep(.38,.7,ed.x); // close to a lane; and the last before it
   float R=distance(xz,cameraPosition.xz), want=min(3700.,6800.*pow(max(R,1.),-1.43))*
     mix(1.+.3*rim,1.,smoothstep(1.,5.,R))*(1.-smoothstep(48.,60.,R))*uThick*(1.-brief*(1.-smoothstep(${TURF_ENDS[0]}.,${TURF_ENDS[1]}.,R))), rank=aP.z*MOST;
@@ -93,10 +99,7 @@ export const BLADE = `${LENGTH}
   ${TINT}
   leaves=(1.-own.a)*uAutumn;
   }
-  if(len>=.06&&leaves>0.){ // fallen leaves, caught in the grass under the trees they came from
-  vec2 lc=floor(xz/.055);
-  float pick=hs(lc+3.);
-  if(hs(lc)<leaves*.5) vTint=mix(vTint,mix(vec3(.72,.4,.07),vec3(.6,.17,.05),step(.6,pick))*(.75+.6*pick),smoothstep(.3,.62,t));
+  if(len>=.06&&leaves>0.){${LEAVES}
   }
   vTint=mix(vTint,vec3(.9,.92,.95),uSnow*.55);
   objectNormal=vec3(0.,1.,0.);`;

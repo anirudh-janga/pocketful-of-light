@@ -12264,7 +12264,7 @@
                 "position": 2,
                 "text": "In a gust, short grass moves far less than the meadow.",
                 "status": "passed",
-                "evidence": "Pictures a quarter of a second apart, looking down: a lawn changes by 0.35 to 0.46 of 255, the open meadow by 6.3 to 7.0.",
+                "evidence": "Pictures a quarter of a second apart, looking down: a lawn changes by 0.35 to 0.46 of 255, the open meadow by 6.3 to 7.0. At one place in a pasture it is at most 1.1, where it was 2.6.",
                 "checked_by": "claude",
                 "checked_at": null
               },

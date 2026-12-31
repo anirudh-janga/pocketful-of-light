@@ -5,7 +5,7 @@ import { adapt, light } from './light.ts';
 import { fieldGlsl } from './field.ts';
 import type { Field, FieldPictures } from './field.ts';
 import { GUST, PARTED, TUFTED } from './shaders/wind.ts';
-import { BLADE, BLADE_COLOUR, LENGTH, MOST, TINT, thick } from './shaders/grass.ts';
+import { BLADE, BLADE_COLOUR, LEAVES, LENGTH, MOST, TINT, thick } from './shaders/grass.ts';
 import { turfBlade } from './shaders/turf.ts';
 import { TURF_CELL, Turf } from './turf.ts';
 import { veins } from './veins.ts';
@@ -171,7 +171,7 @@ function bladeMaterial(size: number, cell: number, field: Field, pictures: Field
   const place = `int part=gl_InstanceID%${across * across};
     vec2 org=vec2(modelMatrix[3].x,modelMatrix[3].z)+${cell}.*vec2(float(part%${across}),float(part/${across}));
     vec2 xz=org+fract(aP.xy+vec2(hs(org),hs(org+7.)))*${cell}.;
-    ${short ? CLUMP : ''}float G=gust(xz); vec3 objectNormal; ${short ? turfBlade(LENGTH, TINT) : BLADE}`;
+    ${short ? CLUMP : ''}float G=gust(xz); vec3 objectNormal; ${short ? turfBlade(LENGTH, TINT, LEAVES) : BLADE}`;
   const uniforms = {
     ...pictures, uTime: light.uTime, uWide: light.uWide, uFeet: light.uFeet, uThick: light.uThick, uLamp: light.uLamp,
     uSnow: light.uSnow, uAutumn: light.uAutumn, tVeins: { value: veins() },

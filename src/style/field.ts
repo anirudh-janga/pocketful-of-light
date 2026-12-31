@@ -14,7 +14,7 @@ export interface Field {
   at(x: number, z: number): number;
   /** how far a spot is from the nearest lane, where grass is thicker. Without it, all of it may be. */
   lane?(x: number, z: number): number;
-  /** how long the grass is left there, 0 to 1. Without it, all of it is left to grow. */
+  /** how long the grass is left there, 0 to 1, the same as in the cover's `kept`. Without it, all of it is left to grow. */
   kept?(x: number, z: number): number;
 }
 /** Four numbers from 0 to 255 for each height. */
