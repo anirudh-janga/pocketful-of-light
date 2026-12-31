@@ -19,7 +19,7 @@
   {"id":"odd-bare","how":"added","pull":"#93","why":"A new oddity"},
   {"id":"odd-sprouting","how":"added","pull":"#98","why":"A new oddity"},
   {"id":"odd-crossing","how":"added","pull":"#98","why":"A new oddity"},
-  {"id":"clock","how":"added","pull":"#126","why":"The hour is changed at a clock on the platform"}
+  {"id":"clock","how":"added","pull":"#130","why":"The hour is changed at a clock on the platform"}
  ],
  "rows": [
   {"id":"train-express","name":"Lakeside Express","group":"Trains","kind":"sketch","stands":"sketch","looks":[],"acts":["","slow","stand"],"links":["old-train-express"],"study":"POL-457","drawing":"POL-463"},
