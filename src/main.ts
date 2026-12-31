@@ -12,13 +12,12 @@ import { Tag } from './page/tag.ts';
 import { Speaker } from './sound/speaker.ts';
 import { things } from './things/index.ts';
 import { ADMITTED } from './world/admitted.ts';
-import { fresh, restore, save, SEASONS, turnTo } from './world/state.ts';
+import { fresh, restore, save, SEASONS } from './world/state.ts';
 import type { Season } from './world/state.ts';
 import { opening } from './world/timetable.ts';
 import { World } from './world/world.ts';
 // Puts the parts together and runs the clock. Nothing is decided here.
 const $ = <T extends HTMLElement>(id: string): T => document.querySelector<T>(`#${id}`)!;
-const HOURS = [5.6, 9.2, 13, 18.9, 22.5];
 const asked = new URLSearchParams(location.search);
 
 async function begin(): Promise<void> {
@@ -47,12 +46,12 @@ async function begin(): Promise<void> {
     look: (dx: number, dy: number) => you.look(dx, dy), zoom: (by: number) => you.zoomBy(by),
     tap: (x: number, y: number) => you.tap(x, y),
     act: () => you.offer()?.act(), way: () => you.nextWay(),
-    hour: () => turnTo(state, HOURS.find((h) => h > state.hour + 0.2) ?? HOURS[0]),
+    hour: () => world.grant('hour'),
     season: () => { state.season = ((state.season + 1) % 4) as Season; },
     sound: () => { $('sound').textContent = speaker.toggle() ? 'Sound on' : 'Sound off'; },
   };
   const hands = new Hands(canvas, { walk: $('walk'), gaze: $('gaze') }, orders);
-  for (const id of ['hour', 'season', 'sound', 'act'] as const) $(id).onclick = orders[id];
+  for (const id of ['season', 'sound', 'act'] as const) $(id).onclick = orders[id];
   // for whoever is working on the game: ?gate in the address shows what is let in to the world
   $('gate').hidden = !asked.has('gate');
   $('gate').onclick = () => showGate(world);
@@ -68,7 +67,6 @@ async function begin(): Promise<void> {
   const tag = new Tag($('act'));
   const words = (): void => {
     document.body.classList.toggle('afoot', !state.you.aboard);
-    $('hour').textContent = clock(state.hour);
     $('season').textContent = SEASONS[state.season];
   };
   /** You and the world go on, with nothing drawn. */
@@ -112,11 +110,6 @@ async function begin(): Promise<void> {
   canvas.focus();
   if (!document.body.classList.contains('touch')) say('Drag to look round.');
 }
-
-export const clock = (hour: number): string => {
-  const m = Math.floor((hour * 60) / 10) * 10;
-  return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
-};
 
 begin().catch((e: unknown) => {
   console.error(e);
