@@ -11,6 +11,8 @@ import { burrow, rabbit } from './rabbit.ts';
 import { farmhouse } from './farmhouse.ts';
 import { wild } from './flowers.ts';
 import { boulder, flowers } from './ground.ts';
+import { garden } from './garden.ts';
+import { gardenBed } from './garden-beds.ts';
 import { halt } from './halt.ts';
 import { hare } from './hare.ts';
 import { lamp } from './lamp.ts';
@@ -26,7 +28,7 @@ import { weatherHouse } from './weather-house.ts';
 // comes first chooses its ground first.
 export const things = (): Registry => new Registry().add(
   track, bridge, platform, engine, coach,
-  station, halt, clock, weatherHouse, nestBox, mapBoard, chapel, footbridge, farmhouse, barn, lamp, bench,
+  station, halt, clock, weatherHouse, nestBox, mapBoard, chapel, footbridge, farmhouse, garden, gardenBed, barn, lamp, bench,
   maple, birch, larch, spruce, boulder, ...wild, flowers,
   cow, stalled, sheep, lamb, fox, duck, duckling, rabbit, burrow, hare,
 );

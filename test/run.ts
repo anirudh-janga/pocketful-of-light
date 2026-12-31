@@ -22,6 +22,7 @@ const PARTS = [
   'lamp',
   'bench',
   'bell',
+  'garden',
   'atlas',
   'journey',
   'world',

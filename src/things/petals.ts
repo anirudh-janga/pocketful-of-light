@@ -118,6 +118,10 @@ export function ring(s: Shaper, many: number, from: number, p: Petal): void {
   for (let k = 0; k < many; k++) petal(s, from + (k / many) * TAU, p);
 }
 
+/** A pale line down the middle of each leaf in a ring, a hair over them. */
+export const ribs = (s: Shaper, many: number, from: number, blade: Petal, color: string): void =>
+  s.frame(facing([0, 0.0016, 0], [0, 1, 0]), () => ring(s, many, from, { ...blade, wide: blade.wide * 0.09, cup: 0, plain: true, colors: [color] }));
+
 export interface Bell { rings: readonly (readonly [r: number, y: number])[]; sides: number; colors: readonly string[]; inside?: string
   /** how far the rim runs out in lobes */
   lobe?: number }

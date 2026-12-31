@@ -12,6 +12,8 @@ export const STANDARDS: Readonly<Record<string, Standard>> = {
   'nest-box': { high: [0.25, 0.6], source: 'A box for tits is about 25 cm high; ours is twice that, so that the bird in it can be seen. https://en.wikipedia.org/wiki/Nest_box' },
   'map-board': { wide: [1, 2.6], high: [2, 3.2], source: 'Map boards in Swiss towns and at stations have a panel of 89.5 by 128 cm, the F4 poster, or wider, https://de.wikipedia.org/wiki/Plakat; the height of the roof is our choice' },
   halt: { long: [3, 6], high: [2.5, 4], source: 'Our reckoning: a bench for four, 60 cm a seat and room at the ends, and a doorway of 2.2 m under the roof' },
+  garden: { long: [4, 12], wide: [4, 12], source: 'Our reckoning: four beds that can be reached across from both sides, 1.2 to 2 m, and paths for a barrow between them. '
+    + 'Laid out as in https://www.babs.admin.ch/dam/de/sd-web/GTqMrX7aTsNY/gaerten3_merkblatt-de.pdf' },
   bench: { wide: [1.5, 2], high: [0.75, 1], source: 'Red benches stand all over the Swiss Alps, https://www.swisscommunity.org/en/news-media/swiss-revue/article/switzerland-and-its-bench-culture; the measures are our reckoning, from a seat at the height of a chair' },
   cow: { high: [1.2, 1.6], long: [2, 2.7], source: 'Alpine dairy cattle, about 1.4 m at the withers. https://en.wikipedia.org/wiki/Simmental_cattle' },
   fox: { high: [0.35, 0.5], long: [0.8, 1.45], source: 'Red fox: 35 to 50 cm at the shoulder. https://en.wikipedia.org/wiki/Red_fox' },

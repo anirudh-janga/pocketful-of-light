@@ -56,6 +56,15 @@ export function pool(round: number): THREE.Mesh {
   return water;
 }
 
+/** How high it is as it is drawn, for a thing whose looks are not all as high as each other. */
+function tallness(thing: Thing, look: number, seed: number): number {
+  let top = 0;
+  for (const { solid, leaves } of Object.values(thing.recipe(look, seed, 1))) {
+    for (const list of [solid?.position, leaves?.position]) for (let i = 1; i < (list?.length ?? 0); i += 3) top = Math.max(top, list![i]);
+  }
+  return top;
+}
+
 export function showThing(thing: Thing, look: number, seed = 7): Made {
   const { long = 0, wide = 0, high = 0 } = thing.size;
   const across = long || wide ? Math.max(long, wide) : high * 2; // a clump, when nobody says
@@ -80,7 +89,7 @@ export function showThing(thing: Thing, look: number, seed = 7): Made {
     one.pose = thing.pose?.(state, s) ?? null;
   };
   place(0);
-  const body = [across / METRES, high / METRES, across / METRES] as const;
+  const body = [across / METRES, high / METRES || (thing.carving ? 0 : tallness(thing, look, seed)), across / METRES] as const;
   const made = crowdOf(() => [one]);
   if (thing.floats) made.object.add(pool(across / METRES * 2.4));
   const walks = roams && feels(thing, state, stageSenses(0, '', room));

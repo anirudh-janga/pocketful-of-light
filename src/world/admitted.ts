@@ -14,4 +14,6 @@ export const ADMITTED: Readonly<Record<string, Standing>> = {
   larch: 'drawing',
   birch: 'drawing',
   boulder: 'drawing',
+  garden: 'drawing',
+  'garden-bed': 'drawing',
 };

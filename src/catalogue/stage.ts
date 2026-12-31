@@ -193,7 +193,7 @@ export class Stage {
     if (this.floor.visible) light.uMist.value = 0;
     this.sky.follow(cam.position);
     const { width: w, height: h } = this.renderer.domElement;
-    made?.view?.({ cam, high: h, dt: this.dt, t: this.t, scene: this.scene, renderer: this.renderer });
+    made?.view?.({ cam, high: h, dt: this.dt, t: this.t, season, scene: this.scene, renderer: this.renderer });
     this.painter.small = this.radius < 0.6 || !!made?.entry.inside;
     this.painter.render(this.scene, cam, { w, h, lamp: this.sky.now.lamp });
   }
