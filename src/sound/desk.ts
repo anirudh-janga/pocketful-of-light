@@ -31,3 +31,28 @@ export function loop(c: BaseAudioContext, b: AudioBuffer, out: AudioNode, start:
   s.start(0, from + start * (to - from));
   return g;
 }
+
+/** A spot in the world that a sound comes from: to one side of you, and duller and softer when it is behind you. */
+export interface Place { into: AudioNode; turn(right: number, behind: number): void }
+const ASIDE = 0.6; // even water right beside you is heard in the other ear too
+const ONE_EAR = 0.25; // the share taken off then, as both sides of the recording meet in one ear
+const FRONT = 16000; // Hz: all there is in the recordings
+const BACK = 2800; // Hz: your own ears keep the brightest part of what is behind you out
+const SOFTER = 0.25; // the share that is lost behind you
+const TURNING = 0.12; // seconds: quick enough to follow your head, slow enough never to click
+
+export function place(c: BaseAudioContext, out: AudioNode): Place {
+  const [dull, soft, aside] = [c.createBiquadFilter(), c.createGain(), c.createStereoPanner()];
+  dull.type = 'lowpass';
+  dull.Q.value = 0; // no ring at the edge
+  dull.frequency.value = FRONT;
+  dull.connect(soft).connect(aside).connect(out);
+  return {
+    into: dull,
+    turn(right, behind) {
+      dull.frequency.setTargetAtTime(FRONT * (BACK / FRONT) ** behind, c.currentTime, TURNING);
+      soft.gain.setTargetAtTime((1 - SOFTER * behind) * (1 - ONE_EAR * Math.abs(right)), c.currentTime, TURNING);
+      aside.pan.setTargetAtTime(right * ASIDE, c.currentTime, TURNING);
+    },
+  };
+}

@@ -2326,7 +2326,7 @@
             "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "New dawn and day birds, a check that listens to every recording, and a desk that no longer crackles. Left: sound from its own side and softer behind you, slow changes with season and weather, the thrush, the train, and ears.",
+            "summary": "New dawn and day birds, a check that listens to every recording, a desk that no longer crackles, and running water heard from the side it is on. Left: slow changes with season and weather, the thrush from a place of its own, the train, and ears.",
             "started_at": 1798690105683,
             "completed_at": null,
             "code": "POL-907",
@@ -2362,7 +2362,7 @@
                 "position": 3,
                 "text": "Water, wind and birds change slowly with place, hour, season and weather. None starts or stops at once.",
                 "status": "pending",
-                "evidence": "",
+                "evidence": "Place: src/sound/water.ts adds up every bit of stream. test/sound.ts walks every lane in the real valley, and water never swells by more than 0.03 in 15 cm. Before, the stream was heard everywhere, as the kept distances stop at 8 units. Still open: the seasons change the birds within seconds, and weather does nothing yet.",
                 "checked_by": "",
                 "checked_at": null
               },
