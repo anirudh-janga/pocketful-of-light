@@ -88,8 +88,10 @@ export class Rails {
     this.fetching = true;
     const b = await this.open(name);
     if (!b) this.wait = AGAIN;
-    else if (name === 'rolling' || name === 'resting') this.hums.set(name, loop(this.c, b, (name === 'rolling' ? this.coach : this.engine).into, Math.random()));
-    else this.singles.set(name, b);
+    else if (name === 'rolling' || name === 'resting') {
+      const from = name === 'rolling' ? this.coach : this.engine;
+      this.hums.set(name, loop(this.c, b, from.into, Math.random()));
+    } else this.singles.set(name, b);
     this.fetching = false;
   }
 }

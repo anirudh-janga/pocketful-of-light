@@ -5,7 +5,10 @@ const YOURS = 1; // the middle one, as in src/player/explorer.ts
 const HIGH = { engine: 1, coach: 0.4 } as const; // units above the rail: the chimney, and the floor
 
 interface Spot { x: number; y: number; z: number }
-export interface Riding { gone: number; speed: number; engine: Spot; coaches: Spot[]; axles: readonly (readonly number[])[]; puff: number; yours: number | null }
+export interface Riding {
+  gone: number; speed: number; engine: Spot; coaches: Spot[];
+  axles: readonly (readonly number[])[]; puff: number; yours: number | null;
+}
 
 export function riding(world: World, seated: boolean): Riding {
   const { rail } = world.senses();
