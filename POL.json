@@ -26470,7 +26470,7 @@
             "status": "todo",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "",
+            "summary": "The boxes are open now, with soil in them, and round-leaved plants that spill over the front in place of a green block (POL-953). Brackets, wear and tear, and photographs to draw from are still to come.",
             "started_at": null,
             "completed_at": null,
             "code": "POL-124",
@@ -30657,6 +30657,50 @@
                 "checked_at": null
               }
             ]
+          },
+          {
+            "id": 97860,
+            "wave_id": 1010,
+            "position": 32,
+            "title": "Verify #odd-boxes · Green boxes among the flowers",
+            "goal": "Planted flowers look planted, from as near as you can get.",
+            "details": "Seen by Anirudh on an iPhone, at the trough on the station platform. The leaves were one plain green block, in every flower box in the valley, and the trough was a solid block of wood. Cure in src/things/window-box.ts: an open box with soil, and plants made of leaves and blossom all through.",
+            "status": "done",
+            "assignee": "",
+            "blocked_reason": "",
+            "summary": "Drawn again: the trough on the platform, and the boxes under windows and on balconies.",
+            "started_at": null,
+            "completed_at": null,
+            "code": "POL-953",
+            "tasks": [],
+            "checks": [
+              {
+                "id": 97861,
+                "story_id": 97860,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "No thing has greenery with a flat side, in any look or variant, and the old boxes fail the same check.",
+                "status": "passed",
+                "evidence": "test/shapes.ts. It failed on the station and all four farmhouses before the change.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
+              },
+              {
+                "id": 97862,
+                "story_id": 97860,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "In the game, on foot, the trough and a window box look planted from close by, and in winter only soil is left.",
+                "status": "passed",
+                "evidence": "Pictures from the game on foot at a phone's size: by day, by night, in autumn and in winter. A software renderer, not a real iPhone.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
+              }
+            ],
+            "added": {
+              "date": "2026-12-31",
+              "by": "Anirudh"
+            }
           }
         ],
         "agent_checks": [

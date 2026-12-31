@@ -3,7 +3,8 @@ import { Shaper } from '../core/shape.ts';
 import type { Paint } from '../core/shape.ts';
 import { stand } from '../lib/matrix.ts';
 import { along } from '../map/railway.ts';
-import { door, flowerBox, roof, window } from './joinery.ts';
+import { door, roof, window } from './joinery.ts';
+import { planter } from './window-box.ts';
 // The station: a small house of yellow plaster, and a stone platform on the town side.
 const BACK = 13; // how much platform lies behind where the engine stops
 
@@ -86,12 +87,7 @@ export const platform: Thing = {
         }
       }
     });
-    if (seed === 2) {
-      s.level(2, () => s.box([0.66, 0.09, 0], [0.2, 0.18, 0.7], { color: '#8d6a48', kind: 'boards' }));
-      flowerBox(s, [0.66, 0.16, 0], 0.18, ['#d8433f', '#f2b632', '#f5f0e2']);
-      flowerBox(s, [0.66, 0.16, 0.22], 0.18, ['#ef7d92', '#f2b632']);
-      flowerBox(s, [0.66, 0.16, -0.22], 0.18, ['#ef7d92', '#8a6fc0']);
-    }
+    if (seed === 2) planter(s, [0.66, 0.007, 0], 0.7, ['#d8433f', '#ef7d92', '#f2b632', '#8a6fc0', '#f5f0e2']);
     return { platform: s.done() };
   },
   joins: {

@@ -27,7 +27,8 @@
   {"id":"animal-rabbit","how":"renamed","to":"rabbit","pull":"#138","why":"The sketch was drawn again"},
   {"id":"burrow","how":"added","pull":"#139","why":"Where the rabbits live"},
   {"id":"weather-house","how":"added","pull":"#141","why":"The season is changed at a weather house on the platform"},
-  {"id":"land-lawn","how":"added","pull":"#142","why":"Grass is mown, grazed or left to grow"}
+  {"id":"land-lawn","how":"added","pull":"#142","why":"Grass is mown, grazed or left to grow"},
+  {"id":"odd-boxes","how":"added","pull":"#143","why":"A new oddity"}
  ],
  "rows": [
   {"id":"train-express","name":"Lakeside Express","group":"Trains","kind":"sketch","stands":"sketch","looks":[],"acts":["","slow","stand"],"links":["old-train-express"],"study":"POL-457","drawing":"POL-463"},
@@ -286,6 +287,7 @@
   {"id":"odd-paving","name":"Grass through the platform","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":[],"links":[],"check":"POL-821"},
   {"id":"odd-bare","name":"Bare green between the blades","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-813"},
   {"id":"odd-sprouting","name":"Grass grows as you walk","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-814"},
-  {"id":"odd-crossing","name":"Blades cut through each other","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-815"}
+  {"id":"odd-crossing","name":"Blades cut through each other","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-815"},
+  {"id":"odd-boxes","name":"Green boxes among the flowers","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["On the platform","Under a window"],"acts":[],"links":[],"check":"POL-953"}
  ]
 }
