@@ -25,7 +25,7 @@ const WAITING: readonly string[] = [
   'boat-steamer',
   'home-coppermill-coppersmith',
   'home-coppermill-cottage',
-  'home-coppermill-mill',
+  'home-coppermill-mill_house',
   'home-coppermill-sawmill',
   'home-coppermill-wheelhouse',
   'home-coppermill-works',

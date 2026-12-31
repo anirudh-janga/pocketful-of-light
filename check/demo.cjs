@@ -290,9 +290,29 @@ play(4311, '?still', READY, async (p, must) => {
   await p.keyboard.press('e');
   must('then the valley is quiet, and it says so', await see(() => !demo.world.state.sound && !demo.speaker.on)
     && await p.textContent('#say') === 'The valley is hushed.');
+  await p.keyboard.press('h');
+  must('H lets it sing again', await see(() => demo.world.state.sound && demo.speaker.on));
+  must('only the map keeps a button of its own', (await p.locator('button:visible:not(#act)').allTextContents()).join() === 'Map');
+
+  await p.click('#open');
+  await p.waitForSelector('#map[open]');
+  const inks = () => see(() => {
+    const c = document.querySelector('#map canvas');
+    return { list: new Set(new Uint32Array(c.getContext('2d').getImageData(0, 0, c.width, c.height).data.buffer)).size, edge: c.offsetWidth, high: innerHeight };
+  });
+  const summer = await inks();
+  must('the map is drawn in a few inks, and fits the screen', summer.list > 12 && summer.list <= 32 && summer.edge <= summer.high, JSON.stringify(summer));
+  must('the world goes on under it', await see(() => {
+    const { time } = demo.world.state;
+    demo.frame(0.1);
+    return demo.world.state.time > time;
+  }));
   await p.keyboard.press('m');
-  must('M lets it sing again', await see(() => demo.world.state.sound && demo.speaker.on));
-  must('no button is left on the screen but the one that is offered', await p.locator('button:visible:not(#act)').count() === 0);
+  must('M puts it away', await see(() => !document.querySelector('#map').open));
+  await p.keyboard.press('m');
+  await p.waitForSelector('#map[open]');
+  await p.click('#map button');
+  must('M opens it, and so does Close put it away', await see(() => !document.querySelector('#map').open));
 
   must('a thing can be let in', await see(() => {
     demo.world.admit('chapel');

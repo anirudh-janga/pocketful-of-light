@@ -240,6 +240,7 @@ src/style/      the art style by itself: light, sky, pencil, surfaces, grass, wa
 src/draw/       draws our world in that style: crowd, land, water, and how much this machine can draw
 src/player/     hands, the sticks for fingers, walking, what your eyes see
 src/sound/      what you hear
+src/atlas/      the 8-bit map you open: the land, homes, trains and animals from above, dot by dot. Fetched when first opened
 src/page/       the sheets that open over the world, and keeping the game on the device for the next visit
 src/catalogue/  every thing, one at a time, and the oddities
 src/main.ts     puts them together
