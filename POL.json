@@ -25488,7 +25488,7 @@
             ]
           },
           {
-            "id": 97443,
+            "id": 97800,
             "wave_id": 1009,
             "position": 35,
             "title": "Improve Crocus [flower-crocus]",
@@ -25500,11 +25500,11 @@
             "summary": "Drawn in the catalogue from the Sunday Garden study. Not yet in the world.",
             "started_at": 1798690017797,
             "completed_at": null,
-            "code": "POL-945",
+            "code": "POL-950",
             "tasks": [
               {
-                "id": 97444,
-                "story_id": 97443,
+                "id": 97801,
+                "story_id": 97800,
                 "position": 1,
                 "title": "Watch real ones: pictures from several sides, and film where it moves",
                 "details": "",
@@ -25514,8 +25514,8 @@
                 "updated_at": null
               },
               {
-                "id": 97445,
-                "story_id": 97443,
+                "id": 97802,
+                "story_id": 97800,
                 "position": 2,
                 "title": "Write down how it is built and how it works",
                 "details": "",
@@ -25525,8 +25525,8 @@
                 "updated_at": null
               },
               {
-                "id": 97446,
-                "story_id": 97443,
+                "id": 97803,
+                "story_id": 97800,
                 "position": 3,
                 "title": "Draw it in the catalogue",
                 "details": "",
@@ -25536,8 +25536,8 @@
                 "updated_at": null
               },
               {
-                "id": 97447,
-                "story_id": 97443,
+                "id": 97804,
+                "story_id": 97800,
                 "position": 4,
                 "title": "Let it into the world and watch it there",
                 "details": "",
@@ -25547,8 +25547,8 @@
                 "updated_at": null
               },
               {
-                "id": 97448,
-                "story_id": 97443,
+                "id": 97805,
+                "story_id": 97800,
                 "position": 5,
                 "title": "Check the frame time, then publish",
                 "details": "",
@@ -25560,8 +25560,8 @@
             ],
             "checks": [
               {
-                "id": 97449,
-                "story_id": 97443,
+                "id": 97806,
+                "story_id": 97800,
                 "kind": "acceptance",
                 "position": 1,
                 "text": "At least three real views, from different sides, are credited in references/README.md or linked. If it moves or flows, one of them is film, or a measured source says how fast and in what order.",
@@ -25571,8 +25571,8 @@
                 "checked_at": null
               },
               {
-                "id": 97450,
-                "story_id": 97443,
+                "id": 97807,
+                "story_id": 97800,
                 "kind": "acceptance",
                 "position": 2,
                 "text": "How it works is written down in a few lines, with a source: what carries it, what turns or bends, what drives it. For a still object: what stays still.",
@@ -25582,8 +25582,8 @@
                 "checked_at": null
               },
               {
-                "id": 97451,
-                "story_id": 97443,
+                "id": 97808,
+                "story_id": 97800,
                 "kind": "acceptance",
                 "position": 3,
                 "text": "Matched views show a six-petalled goblet straight out of the ground, with an orange flame inside, or a documented source-backed correction.",
@@ -25593,8 +25593,8 @@
                 "checked_at": 1798690017797
               },
               {
-                "id": 97452,
-                "story_id": 97443,
+                "id": 97809,
+                "story_id": 97800,
                 "kind": "acceptance",
                 "position": 4,
                 "text": "In the catalogue every look and act plays by day and night and in all four seasons, and from every side, with no clipping or jumps.",
@@ -25604,8 +25604,8 @@
                 "checked_at": null
               },
               {
-                "id": 97453,
-                "story_id": 97443,
+                "id": 97810,
+                "story_id": 97800,
                 "kind": "acceptance",
                 "position": 5,
                 "text": "It is let into the world and watched there: on a slope, in wind, by day and night, in every season it is out, and as the player walks up to it. Nothing floats, slides, sinks, passes through or changes suddenly.",
@@ -25615,8 +25615,8 @@
                 "checked_at": null
               },
               {
-                "id": 97454,
-                "story_id": 97443,
+                "id": 97811,
+                "story_id": 97800,
                 "kind": "acceptance",
                 "position": 6,
                 "text": "The frame check before and after shows no longer frames and no more memory than the budget allows.",
@@ -25626,8 +25626,8 @@
                 "checked_at": null
               },
               {
-                "id": 97455,
-                "story_id": 97443,
+                "id": 97812,
+                "story_id": 97800,
                 "kind": "acceptance",
                 "position": 7,
                 "text": "If the real thing can be heard from there, a natural recording is heard from where it stands, softer with distance. If not, the story says it is silent.",
@@ -25643,7 +25643,7 @@
             }
           },
           {
-            "id": 97456,
+            "id": 97820,
             "wave_id": 1009,
             "position": 36,
             "title": "Improve Forget-me-not [flower-forget-me-not]",
@@ -25655,11 +25655,11 @@
             "summary": "Drawn in the catalogue from the Sunday Garden study. Not yet in the world.",
             "started_at": 1798690017797,
             "completed_at": null,
-            "code": "POL-946",
+            "code": "POL-951",
             "tasks": [
               {
-                "id": 97457,
-                "story_id": 97456,
+                "id": 97821,
+                "story_id": 97820,
                 "position": 1,
                 "title": "Watch real ones: pictures from several sides, and film where it moves",
                 "details": "",
@@ -25669,8 +25669,8 @@
                 "updated_at": null
               },
               {
-                "id": 97458,
-                "story_id": 97456,
+                "id": 97822,
+                "story_id": 97820,
                 "position": 2,
                 "title": "Write down how it is built and how it works",
                 "details": "",
@@ -25680,8 +25680,8 @@
                 "updated_at": null
               },
               {
-                "id": 97459,
-                "story_id": 97456,
+                "id": 97823,
+                "story_id": 97820,
                 "position": 3,
                 "title": "Draw it in the catalogue",
                 "details": "",
@@ -25691,8 +25691,8 @@
                 "updated_at": null
               },
               {
-                "id": 97460,
-                "story_id": 97456,
+                "id": 97824,
+                "story_id": 97820,
                 "position": 4,
                 "title": "Let it into the world and watch it there",
                 "details": "",
@@ -25702,8 +25702,8 @@
                 "updated_at": null
               },
               {
-                "id": 97461,
-                "story_id": 97456,
+                "id": 97825,
+                "story_id": 97820,
                 "position": 5,
                 "title": "Check the frame time, then publish",
                 "details": "",
@@ -25715,8 +25715,8 @@
             ],
             "checks": [
               {
-                "id": 97462,
-                "story_id": 97456,
+                "id": 97826,
+                "story_id": 97820,
                 "kind": "acceptance",
                 "position": 1,
                 "text": "At least three real views, from different sides, are credited in references/README.md or linked. If it moves or flows, one of them is film, or a measured source says how fast and in what order.",
@@ -25726,8 +25726,8 @@
                 "checked_at": null
               },
               {
-                "id": 97463,
-                "story_id": 97456,
+                "id": 97827,
+                "story_id": 97820,
                 "kind": "acceptance",
                 "position": 2,
                 "text": "How it works is written down in a few lines, with a source: what carries it, what turns or bends, what drives it. For a still object: what stays still.",
@@ -25737,8 +25737,8 @@
                 "checked_at": null
               },
               {
-                "id": 97464,
-                "story_id": 97456,
+                "id": 97828,
+                "story_id": 97820,
                 "kind": "acceptance",
                 "position": 3,
                 "text": "Matched views show sprays of flat blue flowers with a yellow eye, and pink buds, or a documented source-backed correction.",
@@ -25748,8 +25748,8 @@
                 "checked_at": 1798690017797
               },
               {
-                "id": 97465,
-                "story_id": 97456,
+                "id": 97829,
+                "story_id": 97820,
                 "kind": "acceptance",
                 "position": 4,
                 "text": "In the catalogue every look and act plays by day and night and in all four seasons, and from every side, with no clipping or jumps.",
@@ -25759,8 +25759,8 @@
                 "checked_at": null
               },
               {
-                "id": 97466,
-                "story_id": 97456,
+                "id": 97830,
+                "story_id": 97820,
                 "kind": "acceptance",
                 "position": 5,
                 "text": "It is let into the world and watched there: on a slope, in wind, by day and night, in every season it is out, and as the player walks up to it. Nothing floats, slides, sinks, passes through or changes suddenly.",
@@ -25770,8 +25770,8 @@
                 "checked_at": null
               },
               {
-                "id": 97467,
-                "story_id": 97456,
+                "id": 97831,
+                "story_id": 97820,
                 "kind": "acceptance",
                 "position": 6,
                 "text": "The frame check before and after shows no longer frames and no more memory than the budget allows.",
@@ -25781,8 +25781,8 @@
                 "checked_at": null
               },
               {
-                "id": 97468,
-                "story_id": 97456,
+                "id": 97832,
+                "story_id": 97820,
                 "kind": "acceptance",
                 "position": 7,
                 "text": "If the real thing can be heard from there, a natural recording is heard from where it stands, softer with distance. If not, the story says it is silent.",

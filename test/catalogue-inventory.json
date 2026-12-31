@@ -19,8 +19,8 @@
   {"id":"odd-bare","how":"added","pull":"#93","why":"A new oddity"},
   {"id":"odd-sprouting","how":"added","pull":"#98","why":"A new oddity"},
   {"id":"odd-crossing","how":"added","pull":"#98","why":"A new oddity"},
-  {"id":"flower-crocus","how":"added","pull":"#124","why":"A flower from Sunday Garden"},
-  {"id":"flower-forget-me-not","how":"added","pull":"#124","why":"A flower from Sunday Garden"}
+  {"id":"flower-crocus","how":"added","pull":"#125","why":"A flower from Sunday Garden"},
+  {"id":"flower-forget-me-not","how":"added","pull":"#125","why":"A flower from Sunday Garden"}
  ],
  "rows": [
   {"id":"train-express","name":"Lakeside Express","group":"Trains","kind":"sketch","stands":"sketch","looks":[],"acts":["","slow","stand"],"links":["old-train-express"],"study":"POL-457","drawing":"POL-463"},
@@ -207,8 +207,8 @@
   {"id":"flower-clover","name":"Red clover","group":"Flowers","kind":"thing","stands":"world","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-clover"],"study":"POL-56","drawing":"POL-74"},
   {"id":"flower-gentian","name":"Gentian","group":"Flowers","kind":"thing","stands":"drawing","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-gentian"],"study":"POL-61","drawing":"POL-79"},
   {"id":"flower-edelweiss","name":"Edelweiss","group":"Flowers","kind":"thing","stands":"drawing","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-edelweiss"],"study":"POL-62","drawing":"POL-80"},
-  {"id":"flower-crocus","name":"Crocus","group":"Flowers","kind":"thing","stands":"drawing","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":[],"study":"POL-945","drawing":"POL-945"},
-  {"id":"flower-forget-me-not","name":"Forget-me-not","group":"Flowers","kind":"thing","stands":"drawing","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":[],"study":"POL-946","drawing":"POL-946"},
+  {"id":"flower-crocus","name":"Crocus","group":"Flowers","kind":"thing","stands":"drawing","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":[],"study":"POL-950","drawing":"POL-950"},
+  {"id":"flower-forget-me-not","name":"Forget-me-not","group":"Flowers","kind":"thing","stands":"drawing","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":[],"study":"POL-951","drawing":"POL-951"},
   {"id":"flowers","name":"Wild flowers","group":"Flowers","kind":"thing","stands":"world","looks":["Ox-eye daisies","Poppies","Bellflowers","Buttercups","Pink campion"],"acts":[],"links":[],"study":"POL-51","drawing":"POL-69","defects":[{"story":"POL-88","what":"Sparse, uniform flowers"}]},
   {"id":"flower-daisy","name":"Oxeye daisy","group":"Flowers","kind":"sketch","stands":"sketch","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-daisy"],"study":"POL-52","drawing":"POL-70"},
   {"id":"flower-buttercup","name":"Buttercup","group":"Flowers","kind":"sketch","stands":"sketch","looks":["One","A bunch, in all its colours"],"acts":["","walk"],"links":["old-flower-buttercup"],"study":"POL-53","drawing":"POL-71"},
