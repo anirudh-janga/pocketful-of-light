@@ -97,6 +97,13 @@ export function workings(things: Registry): Entry[] {
       from: [-0.5, 0.45], ground: false,
       make: () => ({ object: whites(), size: [3, 1.4, 3], told: [0, 0, 0], light: () => ({ hour: 15.5 }) }),
     },
+    halo: { // each stands before the next, so that a glow would have something to fall on
+      looks: ['Farmhouses', 'Mountain maples'], ground: false,
+      make: (k) => {
+        const row = k ? rowOf(things.get('maple'), 5, 1.6) : rowOf(things.get('farmhouse'), 4, 3);
+        return { ...row, size: k ? [4, 3, 4] : [7, 3, 7], middle: k ? [0.8, 1.2, -2] : [1, 1, -4], told: [0, 0, 0] };
+      },
+    },
     curtain: {
       ground: false,
       make: () => {
