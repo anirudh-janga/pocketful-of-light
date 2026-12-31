@@ -20,6 +20,7 @@ const PARTS = [
   'nest-box',
   'lamp',
   'bench',
+  'bell',
   'atlas',
   'world',
   'year',

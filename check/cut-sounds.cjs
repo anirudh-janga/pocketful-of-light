@@ -21,6 +21,8 @@ const LEAD = 0.15; // seconds of silence before each call
 const CALLS = {
   sheep: { from: SHETLAND, calls: [[322.7, 1.3], [310.6, 1.3], [316.7, 1.7], [349.05, 1.35]], below: 170, above: 5500 },
   lamb: { from: SHETLAND, calls: [[350.55, 0.95], [284.5, 1], [253.2, 0.8]], below: 250, above: 4500 },
+  // one stroke of a village bell, and as much of its ringing as there is before a car comes by
+  bell: { from: 'https://archive.org/download/aporee_14385_16739/BettelKircheGlocke13Uhr.mp3', calls: [[5.33, 11.5]], below: 130, above: 6500, slot: 11.6, lead: 0, open: 0.004, shut: 5 },
   duck: { from: `${NPS}romo-MALLROMO672017BierstadtLake.mp3`, calls: [[33.15, 1.75], [29.3, 0.8], [28, 0.5]], below: 450, above: 4500 },
 };
 const AS_LOUD = 0.05; // how strong the loudest fifth of a second of every call is made
@@ -72,16 +74,17 @@ function strongest(heard) {
 async function single(name) {
   const c = CALLS[name];
   const source = await original(c.from);
-  const all = new Float32Array(c.calls.length * SLOT * RATE);
+  const { slot = SLOT, lead = LEAD, open = OPEN, shut = SHUT } = c;
+  const all = new Float32Array(Math.round(c.calls.length * slot * RATE));
   c.calls.forEach(([at, long], k) => {
     const raw = ffmpeg(['-ss', at - 1, '-t', long + 1, '-i', source, '-af',
       `highpass=f=${c.below},highpass=f=${c.below},lowpass=f=${c.above},atrim=start=1`, '-f', 'f32le', '-ar', RATE, '-ac', 1, '-']);
     const heard = new Float32Array(raw.buffer, raw.byteOffset, raw.length / 4);
     const gain = AS_LOUD / strongest(heard);
     const seconds = heard.length / RATE;
-    const first = Math.round((k * SLOT + LEAD) * RATE);
+    const first = Math.round((k * slot + lead) * RATE);
     heard.forEach((v, j) => {
-      const edge = Math.min(1, j / RATE / OPEN, (seconds - j / RATE) / SHUT);
+      const edge = Math.min(1, j / RATE / open, (seconds - j / RATE) / shut);
       all[first + j] = v * gain * Math.sin((edge * Math.PI) / 2);
     });
   });

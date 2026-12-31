@@ -1,6 +1,6 @@
 {
  "about": "Every entry of the catalogue, one row each. npm run inventory writes it again from the catalogue; stories, defects and changes are written by hand. study, drawing, check and the story of a defect are in agenda.",
- "revision": "abee2aa",
+ "revision": "2550218",
  "since": "e29820d",
  "changes": [
   {"id":"odd-sundial","how":"added","pull":"#81","why":"A new oddity"},
@@ -106,7 +106,7 @@
   {"id":"landmark-saltwhistle-station","name":"Pier station","group":"Landmarks","kind":"sketch","stands":"sketch","looks":["1","2","3","4"],"acts":[],"links":["old-landmark-saltwhistle-station"],"study":"POL-626","drawing":"POL-642"},
   {"id":"landmark-lavender-dovecote","name":"Dovecote","group":"Landmarks","kind":"sketch","stands":"sketch","looks":["1","2","3","4"],"acts":[],"links":["old-landmark-lavender-dovecote"],"study":"POL-661","drawing":"POL-674"},
   {"id":"landmark-lavender-chapel","name":"Bell chapel","group":"Landmarks","kind":"sketch","stands":"sketch","looks":["1","2","3","4"],"acts":[],"links":["old-landmark-lavender-chapel"],"study":"POL-662","drawing":"POL-675"},
-  {"id":"chapel","name":"Lake chapel","group":"Homes and buildings","kind":"thing","stands":"drawing","looks":[],"acts":[],"links":[],"study":"POL-136","drawing":"POL-141"},
+  {"id":"chapel","name":"Lake chapel","group":"Homes and buildings","kind":"thing","stands":"world","looks":[],"acts":["","ring"],"links":[],"study":"POL-136","drawing":"POL-141"},
   {"id":"farmhouse","name":"Farmhouse","group":"Homes and buildings","kind":"thing","stands":"world","looks":["Green shutters","Red shutters","Blue shutters","All timber"],"acts":[],"links":[],"study":"POL-133","drawing":"POL-134"},
   {"id":"barn","name":"Cow barn","group":"Homes and buildings","kind":"thing","stands":"world","looks":["Dark timber","Red doors"],"acts":[],"links":[],"study":"POL-808","drawing":"POL-809"},
   {"id":"home-edelbrook-chalet","name":"Flower-balcony chalet","group":"Homes and buildings","kind":"sketch","stands":"sketch","looks":["1","2","3","4"],"acts":[],"links":["old-home-edelbrook-chalet"],"study":"POL-417","drawing":"POL-432"},

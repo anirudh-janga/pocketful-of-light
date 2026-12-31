@@ -32,7 +32,15 @@ without limitation, and ask for this credit:
 
 Published on radio aporee with the Public Domain Mark 1.0: https://archive.org/details/aporee_65114_75208
 
+## The chapel bell
+
+| File | Recording | Recorded by |
+|---|---|---|
+| bell.mp3 | One stroke of the village church, Bettel, Luxembourg, at one o'clock | Frank Schulte |
+
+Published on radio aporee with the Public Domain Mark 1.0: https://archive.org/details/aporee_14385_16739
+
 ## What was done with them
 
-They were shortened, filtered, levelled and joined into loops for this game. How dawn, day and the animals were cut is in `check/cut-sounds.cjs`.
+They were shortened, filtered, levelled and joined into loops for this game. How dawn, day, the animals and the bell were cut is in `check/cut-sounds.cjs`.
 No sound in the game is generated.

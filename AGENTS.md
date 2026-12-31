@@ -102,7 +102,7 @@ These are the owner's decisions. Keep them fixed when choosing among proposals.
 - **Grass and cozy homes matter most.** Small things matter, because you see them from close by.
 - **Five trains**, each with its own body, interior and moving parts, and a room in every carriage. They travel between towns on different routes. Make one better before suggesting a sixth, and add nothing that only works on a loop, or for one train.
 - **Every place has its own** buildings, station, colours, landmark and animal. Nothing is reused with a new coat of paint.
-- **Sound is the world outside:** real recordings of water, wind and birds. No horns, tones or generated effects. The train is quieter than the nature round it.
+- **Sound is the world outside:** real recordings of water, wind, birds and animals, and a chapel bell that only you ring. No horns, tones or generated effects. The train is quieter than the nature round it.
 - **Nothing changes suddenly in view:** trees, light and places blend. The world answers gently: grass leans, animals look up, nothing startles.
 - **Everything is seen from arm's length,** from any side, at any hour. There is no back that nobody sees.
 - **Better before more.** Between two pieces of work, or two ways to do one, prefer the one that gives a better picture. The game stays playable on `main` at all times.
@@ -164,7 +164,7 @@ Every object, from a lantern to a train, is described in the same way: a `Thing`
 - `use` says what you can do with it from close by: the words on the button, how near, and what changes. `src/player/reach.ts` finds
   what E, the button and a tap mean; a fixed spot that is not a thing can be added there too.
 - `voice` names its recording in `public/sound/`, single calls with silence between, and whom it answers. `src/sound/calls.ts` lets one
-  near you call now and then, from where it stands, and when you pet it.
+  near you call now and then, from where it stands, and when you pet it. With `rung` it is a bell: heard only when used, stroke by stroke.
 - `about` says how much of it there is at a time of year, 0 to 1. Without it, a thing is always there.
 - `joins` says where it belongs in the world. It reads the land only through the `site` it is given.
 - `recipe`, `step`, `where` and `pose` are **pure**: same in, same out. All that a thing can notice comes in as `senses`.

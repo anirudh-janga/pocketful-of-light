@@ -1488,10 +1488,10 @@
             "title": "Cute hare, fox and duck, then other objects",
             "goal": "Every animal of the valley has charm, and things can be used.",
             "details": "Cute comes first: round, soft and simple, with a large head and eyes. Real animals say how it is built and moves. Found by watching the fox live on 2026-12-30: its feet slide when it turns, sink about 4 cm on slopes, and its tail goes 12 cm into the ground when it sits. Its hips do not fold when it sits. After the animals, things in the world that a hand would reach for.",
-            "status": "in_progress",
-            "assignee": "thread \"Give sheep and ducks natural sounds\"",
+            "status": "done",
+            "assignee": "",
             "blocked_reason": "",
-            "summary": "The hare and the fox are drawn again, live in the valley and can be petted. The lamps beside the lanes can be lit and put out with a small chain, one by one, and a moth visits them on mild nights. Benches to sit on are POL-925. Left: a chapel bell to ring by hand, once the chapel is let in.",
+            "summary": "The hare and the fox are drawn again, live in the valley and can be petted. The lamps beside the lanes can be lit and put out with a small chain, one by one, and a moth visits them on mild nights. Benches to sit on are POL-925. The chapel stands in the town, and its bell is rung by a rope beside the door.",
             "started_at": null,
             "completed_at": null,
             "code": "POL-920",
@@ -27888,10 +27888,10 @@
             "title": "Improve Lake chapel [chapel]",
             "goal": "Make Lake chapel recognizable in a wide shot and rewarding at arm’s length.",
             "details": "One object, start to finish. Catalogue: #chapel. Look for lake-facing recess, roof ridge, bell support and window depth.",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "",
+            "summary": "Let in to the world. Its belfry is open now, with a bell that swings when you pull the rope beside the door, and its four clocks tell the hour. Still to do: photographs of real ones beside it, the recess that faces the lake, and a closer look at the windows.",
             "started_at": null,
             "completed_at": null,
             "code": "POL-141",
@@ -27960,9 +27960,9 @@
                 "position": 1,
                 "text": "At least three real views, from different sides, are credited in references/README.md or linked. If it moves or flows, one of them is film, or a measured source says how fast and in what order.",
                 "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "evidence": "No photographs yet: Wikimedia Commons and Openverse both turned requests away on 2026-12-31 (too many requests).",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               },
               {
                 "id": 90662,
@@ -27970,10 +27970,10 @@
                 "kind": "acceptance",
                 "position": 2,
                 "text": "How it works is written down in a few lines, with a source: what carries it, what turns or bends, what drives it. For a still object: what stays still.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "src/things/bell.ts: the bell hangs from a beam between two walls and swings as a pendulum, 1.7 s there and back by T = 2π√(l/g) with l = 0.7 m; the clapper strikes where a swing ends. test/bell.ts",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               },
               {
                 "id": 90663,
@@ -28004,9 +28004,9 @@
                 "position": 5,
                 "text": "It is let into the world and watched there: on a slope, in wind, by day and night, in every season it is out, and as the player walks up to it. Nothing floats, slides, sinks, passes through or changes suddenly.",
                 "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "evidence": "Let in and looked at from the front, the side and below, by day and at night, and in winter. Not walked round in every season yet.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               },
               {
                 "id": 90666,
@@ -28025,10 +28025,10 @@
                 "kind": "acceptance",
                 "position": 7,
                 "text": "If the real thing can be heard from there, a natural recording is heard from where it stands, softer with distance. If not, the story says it is silent.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "One stroke of a real village bell in Bettel, Luxembourg, Public Domain Mark. Heard from the belfry at each strike, softer with distance, and only when somebody rings it. test/bell.ts and check/sound.cjs. Not listened to by ear.",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               }
             ],
             "absorbs": [

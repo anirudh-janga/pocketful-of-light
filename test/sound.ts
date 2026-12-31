@@ -1,7 +1,7 @@
 import { firnmere } from '../src/map/firnmere.ts';
 import { Land } from '../src/map/land.ts';
 import { mix } from '../src/lib/numbers.ts';
-import { HEARD, another, carries, quiet, whoAnswers, whoCalls } from '../src/sound/callers.ts';
+import { HEARD, another, carries, quiet, tolls, whoAnswers, whoCalls } from '../src/sound/callers.ts';
 import type { Caller, Calling } from '../src/sound/callers.ts';
 import { mixOf } from '../src/sound/mix.ts';
 import { perch, reach, rest, stays } from '../src/sound/perch.ts';
@@ -111,6 +111,9 @@ const field = [at('rabbit', 1), at('sheep', 5), at('lamb', 9), at('sheep', 11), 
 const ears = { x: 0, y: 0, z: 0 };
 const heardOnes = new Set(Array.from({ length: 60 }, (_, k) => field.indexOf(whoCalls(field, ears, k / 60)!)));
 must('only those with a voice who are near enough call', [...heardOnes].sort().join() === '1,2,3', [...heardOnes].join());
+const tower: Caller = { id: 'chapel', x: 2, y: 4, z: 0, voice: { calls: 'bell', loud: 1, answers: [], rung: [[0.4, 1]] } };
+must('a bell is silent until it is rung', whoCalls([tower], ears, 0.5) === null);
+between('and is heard a long way off', tolls(tower, { x: 60, y: 0, z: 0 }), 0.05, 0.3);
 must('nobody calls where nobody is', whoCalls([], ears, 0.5) === null && whoCalls([field[4]], ears, 0.5) === null);
 must('the nearest ewe answers a lamb, and a lamb answers a ewe', whoAnswers(field, field[2]) === field[3] && whoAnswers(field, field[1]) === field[2]);
 must('and nobody answers a rabbit', whoAnswers(field, field[0]) === null);
