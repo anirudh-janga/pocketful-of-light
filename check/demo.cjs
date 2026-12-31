@@ -313,6 +313,47 @@ play(4311, '?still', READY, async (p, must) => {
   }));
   await p.keyboard.press('m');
   must('M puts it away', await see(() => !document.querySelector('#map').open));
+  // A bench: walk up to it, sit, look at the view, and walk off again.
+  const sat = await see(() => {
+    const { world, you, orders, live, frame } = demo;
+    const me = world.state.you;
+    const { at } = world.beings.filter((b) => b.thing.id === 'bench')[1];
+    const facing = Math.atan2(-at[8], -at[10]);
+    const spot = (far) => [at[12] + at[8] * far, at[14] + at[10] * far];
+    const was = { ...me };
+    [me.x, me.z] = spot(0.9);
+    Object.assign(me, { aboard: false, turn: facing + Math.PI, pitch: -0.2 });
+    you.y = you.seen = world.land.at(me.x, me.z); // carried there, so your feet have to be put down
+    frame(0.01);
+    frame(0.01);
+    const out = { asked: you.offer()?.text, most: 0 };
+    orders.act();
+    let last = you.camera.position.clone();
+    for (let k = 0; k < 90; k++) {
+      live(1 / 60);
+      const now = you.aim(1.6).position.clone();
+      out.most = Math.max(out.most, now.distanceTo(last) * 60);
+      last = now;
+    }
+    out.off = Math.abs(Math.atan2(Math.sin(me.turn - facing), Math.cos(me.turn - facing)));
+    out.low = last.y - at[13];
+    out.then = you.offer()?.text;
+    for (let k = 0; k < 300; k++) live(0.1);
+    out.still = you.still;
+    you.getUp();
+    for (let k = 0; k < 90; k++) live(1 / 60);
+    const up = you.aim(1.6).position;
+    out.high = up.y - world.land.at(me.x, me.z);
+    out.clear = Math.hypot(me.x - at[12], me.z - at[14]);
+    Object.assign(me, was);
+    you.y = you.seen = world.land.at(me.x, me.z);
+    frame(0.01);
+    return out;
+  });
+  must('you can sit down on a bench, and it turns you to the view', sat.asked === 'Sit down' && sat.off < 0.01 && Math.abs(sat.low - 0.4) < 0.01, JSON.stringify(sat));
+  must('nothing jolts on the way', sat.most > 0.5 && sat.most < 2.5, JSON.stringify(sat));
+  must('it grows still, and you get up clear of it', sat.then === 'Get up' && sat.still === 1 && Math.abs(sat.high - 0.55) < 0.05 && sat.clear > 0.35, JSON.stringify(sat));
+
   await p.keyboard.press('m');
   await p.waitForSelector('#map[open]');
   await p.click('#map button');
@@ -327,6 +368,7 @@ play(4311, '?still', READY, async (p, must) => {
     const { you } = demo.world.state;
     const { at, look } = demo.world.land.map.views[0];
     Object.assign(you, { x: at[0], z: at[1], turn: Math.atan2(at[0] - look[0], at[1] - look[1]), pitch: 0 });
+    demo.you.y = demo.you.seen = demo.world.land.at(you.x, you.z);
   });
   for (const season of [0, 2, 3]) {
     must(`season ${season} looks different`, await see((k) => {
@@ -340,7 +382,7 @@ play(4311, '?still', READY, async (p, must) => {
   }
   await see(async () => { // the chapel was only just let in
     await demo.store.settled();
-    demo.frame(0.01);
+    do demo.frame(0.01); while (demo.view.crowd.waiting); // a few shapes are taken in with every picture
   });
   await screenshot(p, 'winter');
   const cold = await see(() => { // it is winter now

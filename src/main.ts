@@ -103,7 +103,7 @@ async function begin(): Promise<void> {
     speaker.update({ x, z, high, ahead: [-way[8], -way[10]] }, {
       hour: state.hour, stars: view.sky.now.star, time: state.time,
       year: yearOf(state.season, warmth(state.season, state.day + state.hour / 24), view.year.ice),
-      inside: state.you.aboard && you.way === 'eyes',
+      inside: state.you.aboard && you.way === 'eyes', still: you.still,
     }, dt);
   };
   Object.assign(globalThis, { demo: { world, view, you, store, live, frame, pace, orders, speaker } });
