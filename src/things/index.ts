@@ -13,6 +13,7 @@ import { boulder, flowers } from './ground.ts';
 import { hare } from './hare.ts';
 import { lamp } from './lamp.ts';
 import { nestBox } from './nest-box.ts';
+import { lamb, sheep } from './sheep.ts';
 import { platform, station } from './station.ts';
 import { track } from './track.ts';
 import { coach, engine } from './train.ts';
@@ -24,5 +25,5 @@ export const things = (): Registry => new Registry().add(
   track, bridge, platform, engine, coach,
   station, clock, weatherHouse, nestBox, chapel, footbridge, farmhouse, barn, lamp,
   maple, birch, larch, spruce, boulder, ...wild, flowers,
-  cow, stalled, fox, duck, duckling, rabbit, burrow, hare,
+  cow, stalled, sheep, lamb, fox, duck, duckling, rabbit, burrow, hare,
 );

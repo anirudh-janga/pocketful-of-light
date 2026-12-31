@@ -46,6 +46,8 @@ export interface Habits {
   /** how fast it turns, in radians a second, and how far its feet step for each radian, in units */
   nimble: number;
   round: number;
+  /** units it keeps between itself and the others. Without this, it does not mind them */
+  room?: number;
   /** true if it sits down to be petted */
   sits?: boolean;
   /** how large it is drawn */
@@ -99,6 +101,16 @@ function along(s: Roaming, senses: Senses, away: number): boolean {
   return senses.dry(s.x + Math.sin(turn) * 0.5, s.z + Math.cos(turn) * 0.5);
 }
 
+/** Somebody else stands close before it, on its way. */
+function blocked(s: Roaming, { room = 0 }: Habits, { others }: Senses): boolean {
+  const way = Math.atan2(s.toX - s.x, s.toZ - s.z);
+  return room > 0 && others.some((o) => {
+    const [dx, dz] = [o[12] - s.x, o[14] - s.z];
+    const far = Math.hypot(dx, dz);
+    return far > 0.02 && far < room && dx * Math.sin(way) + dz * Math.cos(way) > far * 0.35; // the nearest of all is itself
+  });
+}
+
 export function roam(s: Roaming, h: Habits, senses: Senses, dt: number): Roaming {
   let n: Roaming = { ...s, left: s.left - dt };
   const you = senses.visitor ? Math.hypot(senses.visitor[0] - s.x, senses.visitor[1] - s.z) : Infinity;
@@ -119,7 +131,9 @@ export function roam(s: Roaming, h: Habits, senses: Senses, dt: number): Roaming
 
   const coming = along(n, senses, you);
   if (coming) [n.toX, n.toZ] = senses.visitor!;
-  const walking = n.mood === 'walk' || coming;
+  const stopped = (n.mood === 'walk' || coming) && !asked && blocked(n, h, senses);
+  if (stopped && n.mood === 'walk') n.left = Math.min(n.left, 0); // and next time it goes another way
+  const walking = (n.mood === 'walk' || coming) && !stopped;
   const heeding = senses.visitor && (n.mood === 'watch' || n.mood === 'pet' || n.mood === 'follow');
   const toYou = heeding ? veer(n.turn, Math.atan2(senses.visitor![0] - n.x, senses.visitor![1] - n.z)) : 0;
   // you are behind it, so it steps round to see you, and does not stop until it can look at you with ease

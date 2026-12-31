@@ -13,6 +13,7 @@ export const STANDARDS: Readonly<Record<string, Standard>> = {
   cow: { high: [1.2, 1.6], long: [2, 2.7], source: 'Alpine dairy cattle, about 1.4 m at the withers. https://en.wikipedia.org/wiki/Simmental_cattle' },
   fox: { high: [0.35, 0.5], long: [0.8, 1.45], source: 'Red fox: 35 to 50 cm at the shoulder. https://en.wikipedia.org/wiki/Red_fox' },
   hare: { long: [0.45, 0.65], source: 'Mountain hare, 45 to 65 cm. https://en.wikipedia.org/wiki/Mountain_hare' },
+  sheep: { long: [1.1, 1.5], source: 'Valais Blacknose, ewes 72 to 78 cm at the withers; the length is our reckoning from that. https://en.wikipedia.org/wiki/Valais_Blacknose' },
   duck: { long: [0.5, 0.65], source: 'Mallard, 50 to 65 cm. https://en.wikipedia.org/wiki/Mallard' },
   rabbit: { long: [0.38, 0.5], source: 'European rabbit, 38 to 50 cm. https://animaldiversity.org/accounts/Oryctolagus_cuniculus/' },
 };

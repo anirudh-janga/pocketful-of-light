@@ -13,6 +13,10 @@ export function jetty(S, J, { pick, rr }) {
     const [x, z] = at(k * 0.22, 0);
     S.put(BOX, pick(PLANK), M(x, J.y + rr(-0.008, 0.008), z, turn, 0.205, 0.055, 1.25));
   }
+  for (const s of [-0.45, 0.45]) { // two beams carry the boards
+    const [x, z] = at((J.len - 1.32) / 2, s);
+    S.put(BOX, '#7a5a40', M(x, J.y - 0.054, z, turn, J.len + 1.32, 0.07, 0.07));
+  }
   for (let k = 0; k < 5; k++) {
     for (const s of [-0.58, 0.58]) {
       const [x, z] = at(0.4 + k * 1.4, s);
@@ -32,7 +36,7 @@ export function lilyPad(S, x, y, z, size, turn, pick) {
 export function whiteLily(S, x, y, z) {
   for (let j = 0; j < 7; j++) {
     const a = j * 0.9;
-    S.put(BALL, '#fff6f2', M(x + Math.cos(a) * 0.05, y, z + Math.sin(a) * 0.05, -a, 0.05, 0.016, 0.026, 0, 0.5));
+    S.put(BALL, '#fff6f2', M(x + Math.cos(a) * 0.05, y - 0.012, z + Math.sin(a) * 0.05, -a, 0.05, 0.016, 0.026, 0, 0.5));
   }
 }
 export function pinkLily(S, x, z, colour) {
@@ -40,9 +44,9 @@ export function pinkLily(S, x, z, colour) {
     const outer = j < 6;
     const a = j * 0.571 * (outer ? 1.833 : 1), t = outer ? 0.75 : 0.35;
     const px = x + Math.cos(a) * 0.05 * (1 + t), pz = z + Math.sin(a) * 0.05 * (1 + t);
-    S.put(BALL, colour, M(px, 0.075, pz, -a, 0.05, 0.016, 0.026, 0, 0.9 - t));
+    S.put(BALL, colour, M(px, 0.062, pz, -a, 0.05, 0.016, 0.026, 0, 0.9 - t));
   }
-  S.put(BALL, '#f2c230', M(x, 0.09, z, 0, 0.025));
+  S.put(BALL, '#f2c230', M(x, 0.05, z, 0, 0.042));
 }
 
 export const STAR = ['#e86f5a', '#f4a261', '#d8604a'], SHELL = ['#fdf3e2', '#f4b6c2', '#e3c89f'];

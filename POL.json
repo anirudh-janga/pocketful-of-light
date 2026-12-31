@@ -2564,13 +2564,13 @@
             "position": 17,
             "title": "Nothing hangs in the air",
             "goal": "Every piece of everything in the catalogue touches the rest of it, or the ground.",
-            "details": "Anirudh saw many floating pieces, such as parts of the train. A check in test/floating.ts takes every thing apart into its pieces and finds those that nothing holds. What is still to be mended is on the list in that file, and comes off it as it is mended. Sketches count too.",
-            "status": "in_progress",
+            "details": "Anirudh saw many floating pieces, such as parts of the train. test/floating.ts (things) and test/floating-sketches.ts (sketches) take everything apart into its pieces and find those that nothing holds.",
+            "status": "done",
             "assignee": "Fix floating pieces across the catalog",
             "blocked_reason": "",
-            "summary": "",
+            "summary": "Every thing and every sketch in the catalogue is held together, and npm test fails when a new piece hangs in the air.",
             "started_at": 1798703752732,
-            "completed_at": null,
+            "completed_at": 1798710312514,
             "code": "POL-960",
             "tasks": [
               {
@@ -2612,7 +2612,7 @@
                 "position": 4,
                 "title": "Mend the sketches",
                 "details": "",
-                "status": "todo",
+                "status": "done",
                 "note": "",
                 "updated_by": "",
                 "updated_at": null
@@ -2647,10 +2647,10 @@
                 "kind": "acceptance",
                 "position": 3,
                 "text": "No sketch has a loose piece, and npm test says so.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "test/floating-sketches.ts takes all 174 sketches apart in every look, and it has no waiting list any more.",
+                "checked_by": "claude",
+                "checked_at": 1798710312514
               }
             ],
             "added": {
@@ -17796,10 +17796,10 @@
             "title": "Improve Sheep [animal-sheep]",
             "goal": "Make Sheep recognizable in a wide shot and rewarding at arm’s length.",
             "details": "One object, start to finish. Catalogue: #animal-sheep. Look for fleece locks, split hooves and grazing steps. Acts: A bit of everything, Graze, Look about, Notice a train, Skip.",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "",
             "blocked_reason": "",
-            "summary": "",
+            "summary": "A Valais Blacknose, a white sheep and their lambs live in the valley in three small flocks, and can be petted. Still to do: matched photographs and a recording.",
             "started_at": null,
             "completed_at": null,
             "code": "POL-206",
@@ -17867,9 +17867,9 @@
                 "kind": "acceptance",
                 "position": 1,
                 "text": "Known fault mended (stationary grazing sheep): A grazing bout includes forward steps and a stepping turn with hoof drift ≤2 cm.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
+                "status": "passed",
+                "evidence": "Zero drift in test/animals.ts, and npm run watch on sheep graze, walk and pet: at most 1.2 cm",
+                "checked_by": "claude",
                 "checked_at": null
               },
               {
@@ -17879,8 +17879,8 @@
                 "position": 2,
                 "text": "At least three real views, from different sides, are credited in references/README.md or linked. If it moves or flows, one of them is film, or a measured source says how fast and in what order.",
                 "status": "pending",
-                "evidence": "",
-                "checked_by": "",
+                "evidence": "No photograph of our own yet; this session cannot reach the picture libraries",
+                "checked_by": "claude",
                 "checked_at": null
               },
               {
@@ -17889,9 +17889,9 @@
                 "kind": "acceptance",
                 "position": 3,
                 "text": "How it works is written down in a few lines, with a source: what carries it, what turns or bends, what drives it. For a still object: what stays still.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
+                "status": "passed",
+                "evidence": "src/things/sheep.ts says how it is built and walks, from the breed standard and the film of the bison calf",
+                "checked_by": "claude",
                 "checked_at": null
               },
               {
@@ -17945,8 +17945,8 @@
                 "position": 8,
                 "text": "If the real thing can be heard from there, a natural recording is heard from where it stands, softer with distance. If not, the story says it is silent.",
                 "status": "pending",
-                "evidence": "",
-                "checked_by": "",
+                "evidence": "No recording yet; this session cannot reach the sound libraries",
+                "checked_by": "claude",
                 "checked_at": null
               }
             ],

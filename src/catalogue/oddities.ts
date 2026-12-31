@@ -187,12 +187,12 @@ export const ODDITIES: readonly Oddity[] = [
     where: ['src/style/shaders/grass.ts'], check: null,
   },
   {
-    id: 'hanging', name: 'Pieces that hang in the air', mended: false,
+    id: 'hanging', name: 'Pieces that hang in the air', mended: true,
     seen: 'The steps of a carriage, a bell or a lamp float beside what they belong to, with nothing between.',
     why: 'Everything is drawn from small shapes, each put in its place by numbers. Nobody checked that they touch.',
     cure: 'Each thing is taken apart into its pieces, and every one has to touch another, down to the ground. What hung in the air has been given a '
       + 'bracket, a post or a strap, as on a real one.',
-    where: ['src/things/train.ts', 'src/things/joinery.ts', 'src/things/station.ts'], check: 'test/floating.ts',
+    where: ['src/things/train.ts', 'src/things/joinery.ts', 'src/things/station.ts', 'legacy/lib/house.js'], check: 'test/touching.ts',
   },
   {
     id: 'boxes', name: 'Green boxes among the flowers', mended: true,

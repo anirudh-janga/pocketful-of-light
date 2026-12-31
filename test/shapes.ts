@@ -44,7 +44,10 @@ function blocky({ solid }: Shape): boolean {
 
 function measure(thing: Thing, look: number, carving?: Carving): readonly [number, number, number] {
   const parts = thing.recipe(look, 7, 2, carving);
-  const pose = thing.pose?.(thing.start?.(7, STILL, 0), { ...CALM, lake: () => -9 });
+  const state = thing.start?.(7, STILL, 0);
+  const senses = { ...CALM, lake: () => -9 };
+  const pose = thing.pose?.(state, senses);
+  const size = Math.hypot(...(thing.where?.(state, senses) ?? STILL).slice(0, 3)); // a lamb is drawn as a sheep, and made small
   const [low, high] = [[Infinity, Infinity, Infinity], [-Infinity, -Infinity, -Infinity]];
   for (const [name, shape] of Object.entries(parts)) {
     for (const m of pose ? (pose[name] ?? []) : [STILL]) {
@@ -58,7 +61,7 @@ function measure(thing: Thing, look: number, carving?: Carving): readonly [numbe
       }
     }
   }
-  return [0, 1, 2].map((k) => (high[k] - low[k]) * METRES) as unknown as readonly [number, number, number];
+  return [0, 1, 2].map((k) => (high[k] - low[k]) * METRES * size) as unknown as readonly [number, number, number];
 }
 
 for (const thing of things().all()) {

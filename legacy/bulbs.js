@@ -43,4 +43,4 @@ export function hang(S, D, a, b, { cols = WARM, sag = 0.1, step = 0.34, size = 0
 }
 // strings of bulbs in a boat's own space, so they go where it goes
 function aboard(list) { const S = new Solid(1e6), D = []; for (const [a, b, o] of list) hang(S, D, a, b, o); const g = new THREE.Group(); g.add(S.mesh(), dots(D)); g.traverse((c) => c.layers.enable(1)); return g; }
-export const boatLights = (kind) => aboard(kind === 'sail' ? [[[0.18, 3.35, 0], [1.3, 0.45, 0], { sag: 0.03 }], [[0.18, 3.35, 0], [-1.32, 0.5, 0], { sag: 0.03 }]] : [-1, 1].map((s) => [[-2.65, 2.02, s * 0.88], [0.5, 2.02, s * 0.88], { cols: WARM, sag: 0.03, step: 0.24, size: 0.04 }]).concat([[[2.7, 2.5, 0], [0.62, 3.0, 0], { cols: GAY, sag: 0.08, size: 0.04 }]]));
+export const boatLights = (kind) => aboard(kind === 'sail' ? [[[0.18, 3.35, 0], [1.3, 0.45, 0], { sag: 0.03 }], [[0.18, 3.35, 0], [-1.32, 0.5, 0], { sag: 0.03 }]] : [-1, 1].map((s) => [[-2.46, 2.071, s * 0.843], [0.38, 2.071, s * 0.843], { cols: WARM, sag: 0.03, step: 0.24, size: 0.04 }]).concat([[[2.7, 2.5, 0], [0.62, 3.0, 0], { cols: GAY, sag: 0.08, size: 0.04 }]]));
