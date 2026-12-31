@@ -71,6 +71,12 @@ export class Meadow {
     this.goal = goal;
     if (!this.begun) this.fill(goal);
   }
+  /** Draws none, until it is brought up to date again. */
+  hide(): void {
+    for (const m of this.pool) m.visible = false;
+    this.turf.hide();
+    this.blades = 0;
+  }
   /** After the land has changed. */
   relay(): void {
     this.lawns.clear();
@@ -109,9 +115,7 @@ export class Meadow {
       const step = this.goal - this.density;
       this.fill(this.density + Math.sign(step) * Math.min(Math.abs(step), 0.002));
     }
-    for (const m of this.pool) m.visible = false;
-    this.blades = 0;
-    this.turf.hide();
+    this.hide();
     if (light.uSnow.value > 0.8) return; // all of it is under the snow
     this.frustum.setFromProjectionMatrix(this.m.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     const around = Math.ceil(REACH / BIG);

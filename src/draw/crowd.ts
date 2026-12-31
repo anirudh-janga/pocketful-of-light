@@ -18,6 +18,7 @@ export interface Drawn { thing: Thing; look: number; seed: number; at: Mat4; pos
   about?: number }
 
 const SHADOW = 46; // things this near may throw a shadow into view, wherever you look
+const FINE = 32; // steps between two levels of detail, so that not every step you take changes everything
 const LEAST = 1.6; // smaller than this many dots, it is not drawn
 const RISE = [7, 17] as const; // dots
 const NOTICED = 60; // dots
@@ -191,6 +192,7 @@ export class Crowd {
   private readonly leaf = leafMaterial();
   private readonly shadows = { solid: solidShadow(), leaves: leafShadow() };
   private readonly rooms = new Map<string, THREE.Material>();
+  private readonly nowhere = new THREE.WebGLRenderTarget(1, 1, { depthBuffer: false });
   private readonly ball = new THREE.Sphere();
   private readonly view = new THREE.Frustum();
   private readonly m = new THREE.Matrix4();
@@ -276,6 +278,19 @@ export class Crowd {
     }
   }
 
+  /**
+   * Sends what has changed to the graphics chip, before anything is drawn. Three would send each list as it comes to
+   * the thing, in the middle of a picture, which Safari then has to put away and take up again.
+   */
+  send(renderer: THREE.WebGLRenderer, cam: THREE.Camera): void {
+    const materials = [this.solid, this.leaf, ...this.rooms.values()];
+    for (const m of materials) m.visible = false; // nothing is drawn, but every list is looked at
+    renderer.setRenderTarget(this.nowhere);
+    renderer.render(this.group, cam);
+    renderer.setRenderTarget(null);
+    for (const m of materials) m.visible = true;
+  }
+
   private one(d: Drawn, eye: THREE.Vector3, lens: number): void {
     const { thing } = d;
     let { at } = d;
@@ -302,7 +317,7 @@ export class Crowd {
     const key = this.store.ask(thing.id, d.look, d.seed, levelFor(want, this.fixed === null ? 0.5 : 0), gap);
     const f = this.family(key, !blooms);
     if (!f.level) return;
-    const detail = Math.min(want, f.grown);
+    const detail = Math.round(Math.min(want, f.grown) * FINE) / FINE;
     const l = Math.min(levelFor(detail), f.level) as Level;
     const place = near ? 'near' : inView ? 'seen' : 'round';
     const snow = thing.where ? 0 : 1; // what moves about shakes it off
