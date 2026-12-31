@@ -23,10 +23,14 @@ function trough(s: Shaper, [x, y, z]: V3, [wide, high, deep]: V3, board: number,
   return soil;
 }
 
-interface Bed { wide: number; deep: number; tall: number; colors: readonly string[] }
+interface Bed {
+  wide: number; deep: number; tall: number; colors: readonly string[];
+  /** how far the front of the box is from its middle, if shoots are to hang down over it */
+  front?: number;
+}
 /** Geraniums, or something like them: a cushion of round leaves that spills over the edges, and heads of blossom
  * held above it. From afar a quarter of the leaves stand in for all. */
-function planted(s: Shaper, name: string, [x, y, z]: V3, { wide, deep, tall, colors }: Bed): void {
+function planted(s: Shaper, name: string, [x, y, z]: V3, { wide, deep, tall, colors, front }: Bed): void {
   const d = s.dice(name);
   /** How high the cushion is: lower at the edges and the ends, and uneven along it. */
   const [slow, late] = [d.between(24, 32), d.next() * TAU];
@@ -44,13 +48,13 @@ function planted(s: Shaper, name: string, [x, y, z]: V3, { wide, deep, tall, col
     leaf([x + (along * wide) / 2, y + top(Math.min(1, Math.abs(across)), along) * up, z + (across * deep) / 2],
       d.between(0.017, 0.025), [along * 0.2, 0.9, across * 0.35], mix(0.55, 1.08, up), k);
   }
-  const trails = Math.round(wide / 0.11);
+  const trails = front ? Math.round(wide / 0.11) : 0;
   for (let k = 0; k < trails; k++) { // here and there a shoot hangs down over the front
     const from = mix(-0.92, 0.92, (k + d.between(0.1, 0.9)) / trails);
     const long = d.between(0.02, 0.05);
     for (let j = 0; j < 7; j++) {
       const t = j / 6;
-      leaf([x + (from * wide) / 2 + d.between(-0.012, 0.012) * (1.3 - t), y + 0.022 - long * t * t, z + deep / 2 + 0.006 + 0.014 * Math.sqrt(t)],
+      leaf([x + (from * wide) / 2 + d.between(-0.012, 0.012) * (1.3 - t), y + 0.022 - long * t * t, z + (front ?? 0) + 0.014 * Math.sqrt(t)],
         mix(0.018, 0.011, t), [0, 0.8, 0.5], mix(1, 0.86, t), j);
     }
   }
@@ -73,7 +77,7 @@ function planted(s: Shaper, name: string, [x, y, z]: V3, { wide, deep, tall, col
 /** A box under a window or on a rail, facing +z. */
 export function flowerBox(s: Shaper, [x, y, z]: V3, wide: number, colors: readonly string[]): void {
   const soil = trough(s, [x, y, z], [wide, 0.07, 0.08], 0.009, WOOD);
-  planted(s, `box${x},${y}`, [x, soil, z], { wide: wide - 0.02, deep: 0.066, tall: 0.05, colors });
+  planted(s, `box${x},${y}`, [x, soil, z], { wide: wide - 0.02, deep: 0.066, tall: 0.05, colors, front: 0.04 });
 }
 
 /** A long trough that stands on the ground along z, its foot at `at`: low boards between four posts, on short feet. */
