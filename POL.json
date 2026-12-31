@@ -3014,12 +3014,12 @@
             "title": "Look at the light on every asset",
             "goal": "Every asset has been looked at once for shadows, shading and outline, and what is wrong is mended or on a list.",
             "details": "After POL-971 to POL-973. Go through the catalogue group by group, at noon, near sunset, at night and in winter. Look for faces with no shading, light coming through walls, shadows that hang loose, dark rims, and lines that are too heavy for small things. Known already: the rims of foxglove bells have a dotted pale edge.",
-            "status": "in_progress",
+            "status": "done",
             "assignee": "Correct shadows and outlines on every asset",
             "blocked_reason": "",
-            "summary": "",
+            "summary": "All 214 entries were seen at noon, sunset, night and in winter. Mended for all: a thin brown line round shadows, plainest on snow, and shadows that vanished from the catalogue floor in evening mist. The list is references/light.json.",
             "started_at": 1798722000000,
-            "completed_at": null,
+            "completed_at": 1798726000000,
             "code": "POL-974",
             "worked_by": [],
             "tasks": [
@@ -3029,7 +3029,7 @@
                 "position": 1,
                 "title": "Trains and railway",
                 "details": "",
-                "status": "todo",
+                "status": "done",
                 "note": "",
                 "updated_by": "",
                 "updated_at": null
@@ -3040,7 +3040,7 @@
                 "position": 2,
                 "title": "Homes and buildings",
                 "details": "",
-                "status": "todo",
+                "status": "done",
                 "note": "",
                 "updated_by": "",
                 "updated_at": null
@@ -3051,7 +3051,7 @@
                 "position": 3,
                 "title": "Animals",
                 "details": "",
-                "status": "todo",
+                "status": "done",
                 "note": "",
                 "updated_by": "",
                 "updated_at": null
@@ -3062,7 +3062,7 @@
                 "position": 4,
                 "title": "Trees, flowers and land",
                 "details": "",
-                "status": "todo",
+                "status": "done",
                 "note": "",
                 "updated_by": "",
                 "updated_at": null
@@ -3073,7 +3073,7 @@
                 "position": 5,
                 "title": "Everything else, sketches too",
                 "details": "",
-                "status": "todo",
+                "status": "done",
                 "note": "",
                 "updated_by": "",
                 "updated_at": null
@@ -3086,10 +3086,10 @@
                 "kind": "acceptance",
                 "position": 1,
                 "text": "Every asset has a line in the list with the date, what was seen and what was done.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "references/light.json, 214 rows. Seen at 200 dots wide, 8 of them closer.",
+                "checked_by": "claude",
+                "checked_at": 1798726000000
               },
               {
                 "id": 98134,
@@ -3097,10 +3097,10 @@
                 "kind": "acceptance",
                 "position": 2,
                 "text": "What was wrong in the shared drawing is mended there, once, and has a check.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "The line round shadows: src/style/shaders/finish.ts, watched by the kept pictures of check/style (winter day, close to a wall). The evening shadow: check/catalogue.cjs measures a cow at 19:00 and 22:00; against Blender the cow has 98% at 18:36 and at 22:00.",
+                "checked_by": "claude",
+                "checked_at": 1798726000000
               }
             ],
             "added": {

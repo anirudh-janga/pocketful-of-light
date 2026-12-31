@@ -189,6 +189,8 @@ export class Stage {
     const season = own?.season ?? this.season;
     setSeason(season, own?.ice);
     this.sky.set(own?.hour ?? this.hour, season);
+    // The flat floor has no depth, so mist would lie over the shadow on it as thick as over the sky far behind.
+    if (this.floor.visible) light.uMist.value = 0;
     this.sky.follow(cam.position);
     const { width: w, height: h } = this.renderer.domElement;
     made?.view?.({ cam, high: h, dt: this.dt, t: this.t, scene: this.scene, renderer: this.renderer });
