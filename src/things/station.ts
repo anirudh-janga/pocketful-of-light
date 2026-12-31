@@ -37,11 +37,6 @@ export const station: Thing = {
       });
     }
     canopy(s, wide / 2, wood);
-    s.level(2, () => { // the clock over the door
-      s.tube([0, 1.28, wide / 2], [0, 1.28, wide / 2 + 0.05], 0.12, 0.12, { color: '#f7f2e4' }, 18);
-      s.box([0, 1.31, wide / 2 + 0.056], [0.01, 0.07, 0.006], { color: '#2f2b2c' });
-      s.box([0.025, 1.28, wide / 2 + 0.056], [0.06, 0.01, 0.006], { color: '#2f2b2c' });
-    });
     for (const x of [-0.62, 0.62]) bench(s, x, wide / 2 + 0.2, wood);
     return { station: s.done() };
   },
