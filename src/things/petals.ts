@@ -1,5 +1,6 @@
 import type { Shaper } from '../core/shape.ts';
 import type { Paint } from '../core/shape.ts';
+import type { Dice } from '../lib/dice.ts';
 import type { Mat4, V3 } from '../lib/matrix.ts';
 import { cross, dot, minus, unit } from '../lib/matrix.ts';
 import { TAU } from '../lib/numbers.ts';
@@ -10,8 +11,21 @@ import { TAU } from '../lib/numbers.ts';
 export const plant = (color: string): Paint => ({ color, kind: 'flower' });
 export const GOLDEN = 2.39996; // radians from one leaf or floret to the next, as most plants set them
 
-const plus = (a: V3, b: V3, by = 1): V3 => [a[0] + b[0] * by, a[1] + b[1] * by, a[2] + b[2] * by];
+export const GREEN = '#6f9a45';
+export const DEEP = '#55803a';
+
+/** What one plant is drawn with. `k` is which one in the bunch it is. */
+export interface Plant { s: Shaper; d: Dice; at: V3; tall: number; k: number; lone: boolean }
+
+export const pick = <T>(list: readonly T[], k: number): T => list[k % list.length];
+export const round = (a: number, out: number, y = 0): V3 => [Math.sin(a) * out, y, Math.cos(a) * out];
+export const add = (a: V3, b: V3, by = 1): V3 => [a[0] + b[0] * by, a[1] + b[1] * by, a[2] + b[2] * by];
 const same = (a: V3, b: V3): boolean => Math.hypot(...minus(a, b)) < 1e-6;
+
+/** Close detail inside the frame `m`. It grows out of the stem at the height where it sits. */
+export function close({ s, at }: Plant, m: Mat4, draw: () => void): void {
+  s.level(3, () => s.growFrom([at[0], m[13], at[2]], () => s.frame(m, draw)));
+}
 
 /** A frame at a spot whose y is the way something faces, turned about that by `roll`. */
 export function facing(at: V3, way: V3, roll = 0): Mat4 {
@@ -135,7 +149,7 @@ export function bell(s: Shaper, { rings, sides, colors, inside, lobe = 0 }: Bell
 
 /** A stem along a smooth bow from one spot to another; gives back any spot along it. */
 export function stem(s: Shaper, from: V3, to: V3, bow: V3, thick: number, color: string, joints = 3): (t: number) => V3 {
-  const at = (t: number): V3 => plus([0, 1, 2].map((k) => from[k] + (to[k] - from[k]) * t) as unknown as V3, bow, Math.sin(t * Math.PI));
+  const at = (t: number): V3 => add([0, 1, 2].map((k) => from[k] + (to[k] - from[k]) * t) as unknown as V3, bow, Math.sin(t * Math.PI));
   for (let k = 0; k < joints; k++) {
     const [a, b] = [k / joints, (k + 1) / joints];
     s.tube(at(a), at(b), thick * (1 - a * 0.4), thick * (1 - b * 0.4), plant(color), 4, false);
