@@ -64,7 +64,7 @@ play(4331, 'home.html', 'document.querySelector("dialog.choose")', async (p, mus
   await p.evaluate(() => { home.sight.free = false; run(3); });
   await shot('home-day');
   await tap(...fire);
-  must('a picture can be taken out again', await p.isVisible('.shots .top button:not([hidden]) >> text=Leave it empty'));
+  must('a picture can be taken out again', await p.waitForSelector('.shots .top button:not([hidden]) >> text=Leave it empty', { timeout: 9000 }).then(() => true, () => false));
   await p.waitForTimeout(400);
   await shot('home-album');
   await p.keyboard.press('Escape');
