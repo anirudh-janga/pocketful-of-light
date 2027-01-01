@@ -1,5 +1,5 @@
 import { clamp, ease, mix } from './geo.ts';
-import type { Hour } from './draw.ts';
+import type { Hour } from './pictures.ts';
 // The light of each hour: how much of it is lamplight, and the tint of the day. The same as in the village.
 const HOURS = [
   [0, 1, 1, 1, 1],
@@ -30,4 +30,23 @@ export function hourInWords(hour: number): string {
   const m = Math.floor(hour * 60) % 1440;
   const h = Math.floor(m / 60);
   return `${h % 12 || 12}:${String(Math.floor((m % 60) / 10) * 10).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`;
+}
+
+/** An hour there is two and a half minutes. */
+export const HOURS_A_SECOND = 1 / 150;
+const KEY = 'lantern-halt-hour';
+/** The hour it was when you left the last place, or a fine morning. */
+export function keptHour(): number {
+  try {
+    return Number(localStorage.getItem(KEY) ?? 10) % 24 || 10;
+  } catch {
+    return 10;
+  }
+}
+export function keepHour(hour: number): void {
+  try {
+    localStorage.setItem(KEY, hour.toFixed(3));
+  } catch {
+    /* then it is morning again next time */
+  }
 }

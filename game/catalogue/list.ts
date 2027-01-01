@@ -14,7 +14,7 @@ export type Made =
   | { as: 'person'; id: string }
   | Drawn;
 /** Painted from above for the garden, and not a model yet: shown as pictures. */
-export type Drawn = { as: 'flower'; flower: Flower } | { as: 'thing'; thing: string };
+export type Drawn = { as: 'flower'; flower: Flower } | { as: 'thing'; thing: string; on: 'things' | 'room' };
 
 /** A way the thing can stand: another pose, or wheels that turn. */
 export interface Look { name: string; model?: string; rolling?: true; pose?: 'idle' | 'talk' | 'sit' | 'sig' }
@@ -35,7 +35,7 @@ export interface Item {
   left?: string;
 }
 
-const MADE = ['Neighbors', 'Houses', 'The train', 'Animals', 'Trees and plants', 'The garden'] as const;
+const MADE = ['Neighbors', 'Houses', 'The train', 'Animals', 'Trees and plants', 'The garden', 'The room'] as const;
 type Group = (typeof MADE)[number] | `Flowers from ${string}`;
 const from = (region: string): Group => `Flowers from ${region.replace(/^Med/, 'the Med')}`;
 export const GROUPS: readonly Group[] = [...MADE, ...REGIONS.map((r) => from(r.name))];
@@ -55,7 +55,9 @@ const car = (id: string, name: string, about: string, model: string): Item => (
 const plant = (id: string, name: string, about: string, model: string): Item => (
   { id, name, group: 'Trees and plants', about, made: { as: 'plant', model }, left: OLDER });
 const inGarden = (id: string, name: string, about: string, thing = id): Item => (
-  { id: `garden-${id}`, name, group: 'The garden', about, made: { as: 'thing', thing } });
+  { id: `garden-${id}`, name, group: 'The garden', about, made: { as: 'thing', thing, on: 'things' } });
+const inRoom = (id: string, name: string, about: string, thing = id): Item => (
+  { id, name, group: 'The room', about, made: { as: 'thing', thing, on: 'room' } });
 
 const SEASON: Record<string, string> = { spring: 'spring', summer: 'summer', autumn: 'fall', winter: 'winter' };
 const PLACE = { land: 'in a bed', edge: 'at the edge of the pond', water: 'on the pond' } as const;
@@ -74,6 +76,7 @@ export const ITEMS: readonly Item[] = [
 
   { id: 'bakery', name: 'Bakery', group: 'Houses', about: 'Marta’s shop, with loaves in the window.', made: { as: 'house', model: 'bakery' } },
   { id: 'chalet', name: 'Log chalet', group: 'Houses', about: 'Notched logs on a stone foot, and a balcony under a deep roof.', made: { as: 'house', model: 'chalet' } },
+  { id: 'second-chalet', name: 'Second chalet', group: 'Houses', about: 'Honey-colored logs, cream shutters, and a blanket airing on the balcony.', made: { as: 'house', model: 'chalet2' } },
 
   { id: 'train', name: 'The whole train', group: 'The train', about: 'The engine and its three carriages, coupled.',
     made: { as: 'train', cars: ['loco', 'coach', 'dining', 'saloon'] }, looks: ROLL, from: -42 },
@@ -115,6 +118,11 @@ export const ITEMS: readonly Item[] = [
   inGarden('oak', 'Garden oak', 'It gives the garden its shade.', 'oak'),
   inGarden('birch', 'Garden birch', 'Thin twigs that hang down to the grass.', 'birch'),
   inGarden('fir', 'Garden fir', 'It stands behind the fence.', 'fir'),
+
+  inRoom('room', 'Your room', 'A fire, a quilt, and empty frames for your own pictures.'),
+  inRoom('armchair', 'Armchair', 'Soft and deep, with a yellow cushion.'),
+  inRoom('tea-table', 'Tea table', 'Laid for tea, with an orange beside the pot.', 'table'),
+  inRoom('chair', 'Chair', 'Turned legs, and a red seat to match the quilt.'),
 
   ...FLOWERS.map(flower).sort((a, b) => a.name.localeCompare(b.name)),
 ];

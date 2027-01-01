@@ -12,7 +12,7 @@ self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
 function kindOf(request) {
   const { href, pathname } = new URL(request.url);
   if (request.method !== 'GET' || !href.startsWith(folder) || request.headers.has('range')) return null;
-  if (request.mode === 'navigate') return /\/(village|garden|catalogue|valley-catalogue|style)\.html/.test(pathname) ? null : 'page';
+  if (request.mode === 'navigate') return /\/(village|garden|home|catalogue|valley-catalogue|style)\.html/.test(pathname) ? null : 'page';
   if (/\/assets\/[^/]+\.(js|css|json|bin)$/.test(pathname)) return 'file';
   return /\/sound\/[^/]+\.mp3$/.test(pathname) ? 'sound' : null;
 }

@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Your home, Lantern Halt</title>
+<meta name="description" content="Your own room: a fire, a bed, and empty picture frames for the pictures you take.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="icon" href="./icon.svg">
+<link rel="stylesheet" href="./game/maps/curtain.css"><link rel="stylesheet" href="./game/garden/garden.css"><link rel="stylesheet" href="./game/home/home.css">
+</head><body>
+<div id="curtain"><h1>Your home</h1><p>Somebody left the fire on for you</p></div>
+<canvas id="view" tabindex="0" aria-label="Your room. Tap to walk, or tap a picture frame"></canvas>
+<header><button id="village">To the village</button><button id="garden">To the garden</button><button id="who">You</button></header>
+<p id="hint">Tap a frame to hang one of your pictures.</p>
+<script type="module" src="./game/home/page.ts"></script></body></html>

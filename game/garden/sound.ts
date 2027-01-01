@@ -54,11 +54,11 @@ export class Sound {
     localStorage.setItem(KEY, quiet ? '1' : '0');
     this.all?.gain.setTargetAtTime(quiet ? 0 : 1, this.ac!.currentTime, 0.1);
   }
-  /** How loud each is now: by the light, and by how near the water is. */
-  live(dusk: number, water: number): void {
+  /** How loud each is now: by the light, by how near the water is, and how much of it comes through the walls. */
+  live(dusk: number, water: number, through = 1): void {
     const near = clamp(1 - water / 7, 0, 1);
     const loud = { day: 0.5 * (1 - dusk), night: 0.4 * dusk, marsh: 0.3 * near * near };
-    for (const [name, g] of this.loops) g.gain.setTargetAtTime(loud[name as keyof typeof loud], this.ac!.currentTime, 0.6);
+    for (const [name, g] of this.loops) g.gain.setTargetAtTime(loud[name as keyof typeof loud] * through, this.ac!.currentTime, 0.6);
   }
   play(name: (typeof ONCE)[number], loud = 1, pitch = 1): void {
     const b = this.once.get(name);

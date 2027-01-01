@@ -109,7 +109,7 @@ test/  check/   checks without and with a browser
 
 ### Maps, and how to add one
 
-- **Each place is a page of its own:** `village.html`, `garden.html`. Going to another page frees all memory of the last one. No page loads another place.
+- **Each place is a page of its own:** `village.html`, `home.html`, `garden.html`. Going to another page frees all memory of the last one. No page loads another place.
 - **The curtain** (`game/maps/curtain.ts`) closes over the place you leave and opens over the next. To add a place: make its page, put `<div id="curtain">` with its title and a line
   in it and link `game/maps/curtain.css` in the head, so that it is there from the first moment. Call `Curtain.share` as files arrive, `Curtain.open` when everything in the first
   view is there, `freeOnLeaving` once, and `travel` to go on. Add the page to `vite.config.ts`, and to the list of pages in `public/sw.js`.
@@ -117,6 +117,7 @@ test/  check/   checks without and with a browser
 
 ### The garden
 
+- `game/home/` is the room in the traveler's house, drawn by the garden's own engine. `room.ts` describes it, and `studio/garden/room.py` models it from the same numbers: change both. Its frames start empty; `frames.ts` knows where each hangs, `album.ts` reads the camera's album.
 - `game/garden/` is the page. `home.ts` describes this garden as data: paths, beds, water, things. The other files know no garden by name.
 - It is not one big picture, because the player changes it. The ground is a map of distances to paths, beds and water (`lay.ts`), covered with painted lawn, soil, gravel
   and pebbles in the shader. Everything that stands is a picture, drawn from far to near in one go (`draw.ts`, `atlas.ts`).

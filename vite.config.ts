@@ -35,7 +35,7 @@ export default defineConfig({
     // a maker has no document to put a preload in, so only the pages name theirs
     modulePreload: { resolveDependencies: (_file, needs, { hostType }) => (hostType === 'html' ? needs : []) },
     rolldownOptions: {
-      input: ['index.html', 'village.html', 'garden.html', 'catalogue.html', 'valley-catalogue.html', 'style.html'],
+      input: ['index.html', 'village.html', 'garden.html', 'home.html', 'catalogue.html', 'valley-catalogue.html', 'style.html'],
       // the drawing library is most of the download and seldom changes, so whoever comes back keeps the one they have
       output: { codeSplitting: { groups: [{ name: 'three', test: /node_modules[\\/]three[\\/]/ }] } },
     },

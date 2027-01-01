@@ -1,5 +1,5 @@
 """Packs the painted pieces of the garden for the game.
-python pack.py land|things|flowers|book FROM OUT    python pack.py list SPECIES FLOWERS LIST"""
+python pack.py land|things|room|flowers|book FROM OUT    python pack.py list SPECIES FLOWERS LIST"""
 import glob, json, os, sys
 import numpy as np
 from PIL import Image, ImageFilter
@@ -44,18 +44,19 @@ def cut(im):
 
 
 def things(src, out):
-    lamps = {'home', 'lamp'}
     parts, said = [], {}
     for path in sorted(glob.glob(f'{src}/*.json')):
         name, d = os.path.basename(path)[:-5], json.load(open(path))
         day, x, y = cut(Image.open(f'{src}/{name}.day.png').convert('RGBA'))
         said[name] = dict(x=round(d['x'] - x, 1), y=round(d['y'] - y, 1), ppu=d['ppu'])
         parts.append((name, 'day', day))
-        if name in lamps:
+        if os.path.exists(f'{src}/{name}.night.png'):
             night = Image.open(f'{src}/{name}.night.png').convert('RGBA').crop((x, y, x + day.width, y + day.height))
+            if name in ('table', 'chair', 'armchair'):  # furniture of the room, painted away from its fire: give it back the warm light
+                night = Image.blend(night, Image.fromarray((np.asarray(day) * np.array([.78, .52, .33, 1])).astype(np.uint8)), .62)
             night.putalpha(day.getchannel('A'))
             parts.append((name, 'night', night))
-        if name not in lamps and not name.startswith(('tuft', 'stone', 'step')) or name == 'home':
+        if name != 'lamp' and not name.startswith(('tuft', 'stone', 'step', 'room')):
             s, sx, sy = cut(tidy(Image.open(f'{src}/{name}.shadow.png').convert('RGBA')))
             said[name]['shadow'] = dict(x=round(d['shadow']['x'] - sx, 1), y=round(d['shadow']['y'] - sy, 1), ppu=d['ppu'] / 3)
             parts.append((name, 'shadow', s))
@@ -139,4 +140,4 @@ if __name__ == '__main__':
         listing(a, b, sys.argv[4])
     else:
         os.makedirs(b, exist_ok=True)
-        dict(land=land, things=things, flowers=flowers, book=book)[what](a, b)
+        dict(land=land, things=things, room=things, flowers=flowers, book=book)[what](a, b)

@@ -28,21 +28,23 @@ async function flower(f: Flower): Promise<HTMLElement[]> {
     figure(`In the garden, open and in bud${colors > 1 ? `, in its ${colors} colors` : ''}`, all), thanks];
 }
 
-let sheets: Promise<[ThingList, HTMLImageElement[]]> | undefined;
-async function things(): Promise<[ThingList, HTMLImageElement[]]> {
-  const r = await fetch(`${GARDEN}/things/things.json`);
-  if (!r.ok) throw new Error('The list of the garden did not come');
+type Sheets = [ThingList, HTMLImageElement[]];
+const sheets = new Map<string, Promise<Sheets>>();
+async function bring(on: string): Promise<Sheets> {
+  const r = await fetch(`${GARDEN}/${on}/things.json`);
+  if (!r.ok) throw new Error(`The list of ${on} did not come`);
   const list = await r.json() as ThingList;
-  return [list, await Promise.all(Array.from({ length: list.sheets }, (_, n) => image(`${GARDEN}/things/things-${n}.webp`, '')))];
+  return [list, await Promise.all(Array.from({ length: list.sheets }, (_, n) => image(`${GARDEN}/${on}/things-${n}.webp`, '')))];
 }
-async function thing(name: string): Promise<HTMLElement[]> {
-  sheets ??= things();
-  const [list, all] = await sheets.catch((e: unknown) => { sheets = undefined; throw e; }), t = list.things[name];
+async function thing(name: string, on: string): Promise<HTMLElement[]> {
+  const asked = sheets.get(on) ?? bring(on);
+  sheets.set(on, asked);
+  const [list, all] = await asked.catch((e: unknown) => { sheets.delete(on); throw e; }), t = list.things[name];
   return ([['By day', t.day], ['By lamplight', t.night]] as const).flatMap(([words, at]) => {
     if (!at) return [];
     const [x, y, w, h] = at, c = Object.assign(document.createElement('canvas'), { width: w, height: h });
     c.getContext('2d')!.drawImage(all[t.sheet], x, y, w, h, 0, 0, w, h);
-    return [figure(t.night ? words : 'As it stands in the garden', c)];
+    return [figure(t.night ? words : 'As it stands there', c)];
   });
 }
-export const pictures = (made: Drawn): Promise<HTMLElement[]> => (made.as === 'flower' ? flower(made.flower) : thing(made.thing));
+export const pictures = (made: Drawn): Promise<HTMLElement[]> => (made.as === 'flower' ? flower(made.flower) : thing(made.thing, made.on));

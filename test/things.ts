@@ -9,14 +9,16 @@ import { between, must } from './say.ts';
 const gap = (a: V3, b: V3): number => Math.hypot(...a.map((v, k) => v - b[k]));
 
 // ---- the list
-const SHEET = 'public/art/home-garden/things/things.json';
-const things = fs.existsSync(SHEET) && (JSON.parse(fs.readFileSync(SHEET, 'utf8')) as { things: object }).things;
+const sheet = (on: string): object | null => {
+  const file = `public/art/home-garden/${on}/things.json`;
+  return fs.existsSync(file) ? (JSON.parse(fs.readFileSync(file, 'utf8')) as { things: object }).things : null;
+};
 must('no two entries share an address', new Set(ITEMS.map((i) => i.id)).size === ITEMS.length);
 for (const i of ITEMS) {
   must(`${i.id} can stand in an address`, /^[a-z]+(-[a-z]+)*$/.test(i.id));
   must(`${i.name} says what it is, in a sentence or two`, /^[A-Z].{8,110}\.$/.test(i.about), i.about);
   if (i.made.as === 'animal') must(`${i.id} names a model for each way it stands`, !!i.looks?.length && i.looks.every((l) => l.model));
-  if (i.made.as === 'thing') must(`${i.id} is on the garden’s sheets`, !things || i.made.thing in things);
+  if (i.made.as === 'thing') must(`${i.id} is on its sheet`, i.made.thing in (sheet(i.made.on) ?? { [i.made.thing]: 1 }));
   if (i.made.as === 'person') must(`${i.id} has a pose for each look`, !!i.looks?.length && i.looks.every((l) => l.pose));
 }
 for (const g of GROUPS) must(`there is something under ${g}`, ITEMS.some((i) => i.group === g));

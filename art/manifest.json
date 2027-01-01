@@ -3,9 +3,9 @@
     {
       "place": "catalogue",
       "name": "thumbs",
-      "hash": "70f5cb9c9d11e7bee99194b03e891cc563ad92ce1f898cdf048fc7e866e973d9",
-      "size": 470794,
-      "files": 38
+      "hash": "53ed21a3fc600fa17e680d92ef9a421cbe803e148013cfd4af4620049a714ac4",
+      "size": 502691,
+      "files": 43
     },
     {
       "place": "home-garden",
@@ -30,59 +30,17 @@
     },
     {
       "place": "home-garden",
+      "name": "room",
+      "hash": "ebf70d7faa1ada04617cd0f07c20873e2125d02095fe10bd90ebf8687a8d3a6f",
+      "size": 335541,
+      "files": 2
+    },
+    {
+      "place": "home-garden",
       "name": "things",
       "hash": "6764b57344a3f9d99e1131ae4d75df56999eba94deb8a82485cb70275ba5c296",
       "size": 810665,
       "files": 2
-    },
-    {
-      "place": "lantern-halt",
-      "name": "joins",
-      "hash": "8b3d89e0946f304ea8e738ce50ae251fb679ba3523ed60df9e2fda3f18a6be31",
-      "size": 1726873,
-      "files": 2
-    },
-    {
-      "place": "lantern-halt",
-      "name": "map",
-      "hash": "fa28afb54d65599742bdf820a1abb1b251baeadc024a7c6c9d3a1d378b736e29",
-      "size": 8896169,
-      "files": 180
-    },
-    {
-      "place": "lantern-halt",
-      "name": "people",
-      "hash": "b5f9501339f1cb7259c6c7c2ec975d4b8e525fb0f278382b33e46cdfc1eab09c",
-      "size": 4756729,
-      "files": 14
-    },
-    {
-      "place": "lantern-halt",
-      "name": "room",
-      "hash": "951064a5ac494f1babf60b2886df5e24d94f55d04b59d8b75b4a17ab1fbdb74c",
-      "size": 628421,
-      "files": 2
-    },
-    {
-      "place": "lantern-halt",
-      "name": "sound",
-      "hash": "21869be8e616b7120e5e85e2f2313923ae32339922ef0f9f99b106eb01e9efd7",
-      "size": 1208659,
-      "files": 10
-    },
-    {
-      "place": "lantern-halt",
-      "name": "things",
-      "hash": "4c9c4f679a9183cfbdba51c8d21efd7506de13be9c29744ef4bda55562f087ca",
-      "size": 1515836,
-      "files": 2
-    },
-    {
-      "place": "lantern-halt",
-      "name": "train",
-      "hash": "492cc692f7f61fb9a5d9cda30ec9604a081e637c71e43d7a4ba29cf42a887de2",
-      "size": 1157976,
-      "files": 5
     },
     {
       "place": "lantern-halt-faces",
@@ -139,6 +97,55 @@
       "hash": "a5a0a142497e9c952fd460ebd47d91aa3ee8dba6d332e017d96c90bb422f87b9",
       "size": 8448694,
       "files": 37
+    },
+    {
+      "place": "lantern-halt",
+      "name": "joins",
+      "hash": "8b3d89e0946f304ea8e738ce50ae251fb679ba3523ed60df9e2fda3f18a6be31",
+      "size": 1726873,
+      "files": 2
+    },
+    {
+      "place": "lantern-halt",
+      "name": "map",
+      "hash": "fa28afb54d65599742bdf820a1abb1b251baeadc024a7c6c9d3a1d378b736e29",
+      "size": 8896169,
+      "files": 180
+    },
+    {
+      "place": "lantern-halt",
+      "name": "people",
+      "hash": "b5f9501339f1cb7259c6c7c2ec975d4b8e525fb0f278382b33e46cdfc1eab09c",
+      "size": 4756729,
+      "files": 14
+    },
+    {
+      "place": "lantern-halt",
+      "name": "room",
+      "hash": "951064a5ac494f1babf60b2886df5e24d94f55d04b59d8b75b4a17ab1fbdb74c",
+      "size": 628421,
+      "files": 2
+    },
+    {
+      "place": "lantern-halt",
+      "name": "sound",
+      "hash": "21869be8e616b7120e5e85e2f2313923ae32339922ef0f9f99b106eb01e9efd7",
+      "size": 1208659,
+      "files": 10
+    },
+    {
+      "place": "lantern-halt",
+      "name": "things",
+      "hash": "4c9c4f679a9183cfbdba51c8d21efd7506de13be9c29744ef4bda55562f087ca",
+      "size": 1515836,
+      "files": 2
+    },
+    {
+      "place": "lantern-halt",
+      "name": "train",
+      "hash": "492cc692f7f61fb9a5d9cda30ec9604a081e637c71e43d7a4ba29cf42a887de2",
+      "size": 1157976,
+      "files": 5
     },
     {
       "place": "maps",

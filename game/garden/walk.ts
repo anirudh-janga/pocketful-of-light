@@ -36,6 +36,7 @@ export function floorOf(p: Place, g: Ground): Floor {
     const x = x0 + ((i % wide) + 0.5) * CELL;
     const y = y0 + (Math.floor(i / wide) + 0.5) * CELL;
     const deck = decks.some((t) => within(p.kinds[t.is].deck!, x - t.at[0], y - t.at[1], -0.1));
+    const wall = (p.solid ?? []).some((b) => within(b, x, y, 0.1));
     const wet = measure(p, g, 'water', x, y) < 0.12;
     const hit = solid.some((t) => {
       const { box, round } = p.kinds[t.is];
@@ -43,7 +44,7 @@ export function floorOf(p: Place, g: Ground): Floor {
       const dy = y - t.at[1];
       return box ? within(box, dx, dy, 0.16) : Math.hypot(dx, dy) < round! * (t.size ?? 1) + 0.14;
     });
-    open[i] = deck || (!wet && !hit) ? 1 : 0;
+    open[i] = deck || (!wet && !hit && !wall) ? 1 : 0;
   }
   return { x0, y0, wide, high, open };
 }

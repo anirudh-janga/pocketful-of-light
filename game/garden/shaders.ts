@@ -2,7 +2,7 @@ import { TREAD } from './tread.ts';
 // What the graphics chip is told. Everything is painted beforehand; here it is laid out, lit by the hour, and the water added.
 
 /** Day and lamplight, mixed by the hour exactly as in the village. */
-const LIGHT = `
+export const LIGHT = `
 uniform float dusk;uniform vec3 day;
 vec3 light(vec3 d,vec3 n){n*=mix(vec3(.62,.76,1.10),vec3(1.12,1.05,.95),smoothstep(.10,.50,n.r));float k=dusk*dusk*(3.-2.*dusk),m=dusk*(1.-dusk)*4.;
  vec3 e=mix(day,vec3(1),k);vec3 c=mix(d*e,n,k)+max(n-d,0.)*m*.35;return c*1.14*mix(vec3(1),vec3(1.10,.90,.92),m*.7);}

@@ -52,7 +52,11 @@ export interface Place {
   water: Round[];
   /** Flowers that grow by themselves when you first come, in the lawn or in the water. */
   wild: Bed[];
+  /** Indoors: how far the picture of the room reaches, as the eye sees it: left, bottom, right, top. */
+  seen?: readonly [number, number, number, number];
   kinds: Record<string, Kind>;
+  /** Boxes nobody walks into, besides the things: left, front, right, back. */
+  solid?: readonly (readonly [number, number, number, number])[];
   things: Thing[];
   /** Where you come in, and the way you face. */
   start: { at: Spot; way: number };
