@@ -35,6 +35,7 @@ const PARTS = [
   'style',
   'catalogue',
   'art',
+  'traveler',
   'plan',
   'project',
 ];

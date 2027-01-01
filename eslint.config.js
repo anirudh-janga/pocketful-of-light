@@ -5,7 +5,7 @@ const unused = ['error', { args: 'none', varsIgnorePattern: '^_', caughtErrors: 
 // game/village is the trial as it was, and joins when it is made clean (POL-1014)
 export default ts.config(
   {
-    files: ['src/**/*.ts', 'studio/**/*.ts', 'test/**/*.ts'], extends: [ts.configs.recommended],
+    files: ['src/**/*.ts', 'game/**/*.ts', 'studio/**/*.ts', 'test/**/*.ts'], extends: [ts.configs.recommended],
     rules: { '@typescript-eslint/no-unused-vars': unused, '@typescript-eslint/no-non-null-assertion': 'off' },
   },
   {
