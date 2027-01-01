@@ -10,7 +10,7 @@ const { rows } = require('../test/catalogue-inventory.json');
 // PART=1/4 does a quarter of them, so that four can run side by side. SAY=1 names the slowest.
 // Every check has a port of its own: demo 4311, style 4314, watch 4315, these from 4321.
 const [part, parts] = (process.env.PART || '1/1').split('/').map(Number);
-play(4320 + part, 'catalogue.html?still', 'globalThis.catalogue', async (p, must) => {
+play(4320 + part, 'valley-catalogue.html?still', 'globalThis.catalogue', async (p, must) => {
   await p.evaluate(tools);
   await p.evaluate(lines);
   const ids = await p.evaluate(() => catalogue.ENTRIES.map((e) => e.id));

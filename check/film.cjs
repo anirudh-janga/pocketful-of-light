@@ -48,7 +48,7 @@ async function frame(t) {
 const say = (lands) => Object.entries(lands).sort((a, b) => a[1] - b[1]).map(([foot, at]) => `${foot} ${at.toFixed(2)}`).join(', ');
 
 fetchFilm();
-play(4316, 'catalogue.html?still', 'globalThis.catalogue', async (p, must) => {
+play(4316, 'valley-catalogue.html?still', 'globalThis.catalogue', async (p, must) => {
   const every = film.stride ? film.stride / MANY : film.every;
   const times = Array.from({ length: MANY }, (_, k) => film.from + k * every);
   const real = await Promise.all(times.map(frame));

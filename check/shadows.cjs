@@ -27,7 +27,7 @@ async function blender(files) {
 }
 const turned = ([x, y, z], by) => [x * Math.cos(by) + z * Math.sin(by), y, z * Math.cos(by) - x * Math.sin(by)];
 
-play(4316, 'catalogue.html?still', 'globalThis.catalogue', async (p, must) => {
+play(4316, 'valley-catalogue.html?still', 'globalThis.catalogue', async (p, must) => {
   fs.mkdirSync(folder, { recursive: true });
   const all = await p.evaluate(() => catalogue.ENTRIES.filter((e) => e.ground !== false && !e.inside && !/^(sky|light|land|odd)-/.test(e.id)).map((e) => e.id));
   const ids = prove ? ['farmhouse'] : names.length ? names : all;

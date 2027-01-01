@@ -18,7 +18,7 @@ const FAULTS = { float: 'up', slide: 'slid', sink: 'under', jump: 'jump' };
 const found = (r) => Object.keys(MOST).filter((k) => r[k].most > MOST[k]);
 const say = (r) => Object.keys(MOST).map((k) => `${k} ${(r[k].most * 100).toFixed(1)} cm${r[k].what && ` (${r[k].what})`}`).join(', ');
 
-const page = world ? '?still' : 'catalogue.html?still';
+const page = world ? '?still' : 'valley-catalogue.html?still';
 const ready = world ? 'globalThis.demo && document.body.classList.contains("ready")' : 'globalThis.catalogue';
 play(4315, page, ready, async (p, must) => {
   const ask = { id, act, seconds: Number(seconds), world, ground: '', fault: '' };

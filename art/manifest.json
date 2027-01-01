@@ -1,6 +1,13 @@
 {
   "packs": [
     {
+      "place": "catalogue",
+      "name": "thumbs",
+      "hash": "53ed21a3fc600fa17e680d92ef9a421cbe803e148013cfd4af4620049a714ac4",
+      "size": 502691,
+      "files": 43
+    },
+    {
       "place": "home-garden",
       "name": "book",
       "hash": "dc880ea1357e3cd1ec3e1813c1ff108b5c0cc88b51db26400d0fb5639a5b1337",
