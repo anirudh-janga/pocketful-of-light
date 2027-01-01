@@ -7,7 +7,7 @@ import { hourInWords } from './hour.ts';
 // The page of the garden behind the house: brings everything in behind the curtain, and then lets time run.
 const byId = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
 const ROOM = { page: './home.html', title: 'Your home', words: 'Somebody left the fire on for you' };
-const VILLAGE = { page: './village.html', title: 'Lantern Halt', words: 'Down the path and over the rails' };
+const VILLAGE = { page: './village.html#home', title: 'Lantern Halt', words: 'Down the path and over the rails' };
 
 async function begin(): Promise<void> {
   Curtain.share(0);

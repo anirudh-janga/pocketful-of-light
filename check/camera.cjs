@@ -3,7 +3,7 @@ const path = require('node:path');
 const { play } = require('./browser.cjs');
 // The camera in the painted village, at the size of a phone held upright: raised and lowered twenty times, a picture that
 // outlives the page, and the view from above as it was. PLACES=20 also takes that many pictures from random places.
-const READY = 'document.querySelector("#load")?.classList.contains("off")';
+const READY = 'document.querySelector("#curtain.up") !== null';
 const TIMES = 20;
 
 /** Runs before the page: counts what lies on the graphics chip. */
@@ -61,7 +61,7 @@ play(4333, 'village.html', READY, async (p, must) => {
   const open = async () => { await p.reload(); await p.waitForFunction(READY, null, { timeout: 90000 }); await p.evaluate(hands); };
   const ask = (what) => p.evaluate(what);
   await open();
-  await p.addStyleTag({ content: '#load,#say{display:none!important}' });
+  await p.addStyleTag({ content: '#curtain,#say{display:none!important}' });
 
   await ask('hands.stand(-8.4, -9.3, 16); hands.above()');
   const before = await p.locator('#view').screenshot();
@@ -91,5 +91,12 @@ play(4333, 'village.html', READY, async (p, must) => {
       fs.writeFileSync(path.join(process.env.REVIEW_DIR || '.', `place-${k}-${hour}.jpg`), Buffer.from(jpeg, 'base64'));
     }
   }
+  // a picture taken here can hang at home
+  await p.goto(p.url().replace(/village\.html.*/, 'home.html'));
+  await p.click('.choose [type=submit]');
+  await p.waitForFunction('globalThis.home && document.elementFromPoint(200, 400)?.id === "view"', null, { timeout: 90000 });
+  await p.mouse.click(...await p.evaluate(() => { const e = home.sight.eye; return [innerWidth / 2 + (1.67 - e.u) * e.zoom, innerHeight / 2 - (1.84 - e.v) * e.zoom]; }));
+  await p.click('.prints button');
+  must('a picture from the camera hangs in a frame', await p.waitForFunction(() => home.frames.some((f) => f !== null), null, { timeout: 9000 }).then(() => true, () => false));
   must('everything asked for is there', !failed.length, failed.slice(0, 3).join());
 });
