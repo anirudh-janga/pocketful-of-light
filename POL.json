@@ -13519,6 +13519,84 @@
               "what": "A lawn is painted from a picture made at the start, not worked out blade by blade for every dot.",
               "why": "One upright blade to each square of a grid showed as pegs in rows on a phone. A picture can hold thousands of blades that cross each other, costs less to read, and fades evenly with distance."
             }
+          },
+          {
+            "id": 984000,
+            "wave_id": 1005,
+            "position": 25,
+            "title": "Finer and denser short grass",
+            "goal": "Short grass that is soft and full close by, as a real lawn is.",
+            "details": "Anirudh, 2027-01-01, first: the mowed lawn and the short grass are spiky and sparse, revert them. Then, before that was live: the short grass is fine, it is just that the grass is too wide, it has to be short and more dense, with the green backdrop left. Then: the two variants are fine, shorter and longer grass. So lawns and pastures stay, with new blades, and the tall meadow is left as it is.",
+            "status": "in_progress",
+            "assignee": "",
+            "blocked_reason": "",
+            "summary": "A blade of short grass is about 7 mm wide at your feet, where it was 19, and there are some 8000 to a square metre, where there were about 700. Each is one triangle, and they thin out with distance, where they hide each other, so a lawn costs less to draw than before.",
+            "started_at": null,
+            "completed_at": null,
+            "code": "POL-992",
+            "worked_by": [],
+            "tasks": [],
+            "checks": [
+              {
+                "id": 984001,
+                "story_id": 984000,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "Blades are fine and packed, close by.",
+                "status": "passed",
+                "evidence": "Looked at straight down and from eye height at a Mac's Retina size, beside references/plants/lawn-1.jpg. A test holds the width to 3 to 8 mm and the number to 5000 to 12000 a square metre.",
+                "checked_by": "claude",
+                "checked_at": null
+              },
+              {
+                "id": 984002,
+                "story_id": 984000,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "The tall meadow looks as it did.",
+                "status": "passed",
+                "evidence": "Its blades and shader are not changed. Looked at beside a lane and by a garden.",
+                "checked_by": "claude",
+                "checked_at": null
+              },
+              {
+                "id": 984003,
+                "story_id": 984000,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "It is no heavier on a Mac.",
+                "status": "passed",
+                "evidence": "At a Mac's best, triangles for short grass before a farmhouse: 568 thousand, where it was 705. Where lawn meets meadow there are more, 681 where it was 545. All that is drawn there: 3.1 million, where it was 3.0.",
+                "checked_by": "claude",
+                "checked_at": null
+              },
+              {
+                "id": 984004,
+                "story_id": 984000,
+                "kind": "acceptance",
+                "position": 4,
+                "text": "Grass grows right up to the garden fences.",
+                "status": "passed",
+                "evidence": "A garden's floor kept the grass off a strip outside its fence. It now ends at the fence, and a test asks it of every garden.",
+                "checked_by": "claude",
+                "checked_at": null
+              },
+              {
+                "id": 984005,
+                "story_id": 984000,
+                "kind": "acceptance",
+                "position": 5,
+                "text": "Anirudh likes it.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              }
+            ],
+            "added": {
+              "date": "2027-01-01",
+              "by": "Anirudh"
+            }
           }
         ],
         "agent_checks": [
