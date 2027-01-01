@@ -36,7 +36,7 @@ const hands = () => {
   };
 };
 
-play(4319, 'village.html', READY, async (p, must) => {
+play(4327, 'village.html', READY, async (p, must) => {
   const failed = [];
   const strange = [];
   p.on('response', (r) => r.status() >= 400 && failed.push(r.url()));
