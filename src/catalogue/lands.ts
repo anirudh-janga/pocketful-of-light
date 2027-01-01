@@ -3,13 +3,13 @@ import { coverOf } from '../map/colours.ts';
 import { firnmere } from '../map/firnmere.ts';
 import { Land } from '../map/land.ts';
 import { fieldOf, groundMesh, mountainMesh } from '../draw/ground.ts';
-import { Meadow, Mirror, fieldPictures, light } from '../style/index.ts';
+import { Meadow, fieldPictures, light } from '../style/index.ts';
 import { waterOf } from '../draw/water.ts';
 import { Site } from '../world/site.ts';
 import { trainAt, WAIT } from '../world/timetable.ts';
 import type { Entry, Made } from './entry.ts';
 // Pieces of the land with nothing standing on them, cut from the real map.
-interface Laid { land: Land; group: THREE.Group; meadow: Meadow; box: THREE.Box3; mirror: Mirror | null }
+interface Laid { land: Land; group: THREE.Group; meadow: Meadow }
 let laid: Laid | null = null;
 /** Where the grass is kept short, to look at. */
 const LAWN = [-58, -9] as const;
@@ -25,7 +25,7 @@ function lay(): Laid {
   const water = waterOf(land, pictures);
   const group = new THREE.Group();
   group.add(groundMesh(land, cover, pictures), mountainMesh(land), water.group);
-  laid = { land, group, meadow: new Meadow(group, fieldOf(land), pictures), box: water.box, mirror: null };
+  laid = { land, group, meadow: new Meadow(group, fieldOf(land), pictures) };
   return laid;
 }
 
@@ -56,10 +56,7 @@ export function piece(x: number, z: number, wide: number, high: number, walk?: S
         }
       });
     },
-    view: ({ cam, scene, renderer }) => {
-      l.meadow.update(cam);
-      (l.mirror ??= new Mirror(renderer, l.box)).update(scene, cam);
-    },
+    view: ({ cam }) => l.meadow.update(cam),
     forget: () => feet.forEach((f) => { f.z = 0; }),
   };
 }

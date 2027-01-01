@@ -14,7 +14,6 @@ const PARTS: readonly Part[] = [
   without('No grass', 'grass'),
   without('No things', 'things'),
   without('Shadows not redrawn', 'shadows'),
-  without('No reflection', 'water'),
   { name: 'No finish', on: (v) => { v.painter.bare = true; }, off: (v) => { v.painter.bare = false; } },
   { name: 'Edges as on a Mac', on: (v) => { v.painter.whole = true; }, off: (v) => { v.painter.whole = false; } },
   { name: 'Quarter of the dots', on: () => {}, off: () => {} },

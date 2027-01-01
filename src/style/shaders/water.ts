@@ -6,33 +6,15 @@ export const WATER_VERTEX = `attribute vec4 flow; attribute float fade; varying 
 const HEAD = `${GUST} uniform vec3 uSun,uSunC,uSky,uFog,uDeep,uShal,uZen,uHor; uniform float uFogD;
   varying vec3 vP; varying vec4 vF;`;
 /**
- * What a calm lake mirrors: soft, drawn out upright, and steady. Ripples are not shown one by one, as they stay where they are
- * on the water while you go by: each would tug at what is mirrored behind it, and from a train the whole lake would tremble.
- * All of them together only blur it, the more so the farther what is mirrored stands behind the water. So a far shore keeps a
- * clean foot, and its heights run into soft streaks. What is left of the waves is a broad, slow swell.
- * Light never comes from under the water, so the lower end of a streak stops at the waterline.
+ * What a calm lake shows of the land and the sky: no picture of them, only their colours, worked out from how flat you look at the
+ * water. So nothing in it can lag, shake or flicker. Far off lies the dark of the far slopes, and nearer to you the sky.
+ * A true reflection is kept for later (POL-996): with one, the lake did not lie still as you moved.
  */
-const MIRRORED = `
-  const float BLUR=.03; // how far ripples spread the light, in radians: a lake on a still day
-  const float SWELL=.012;
-  const float SOFT=1.; // never sharper than this level of the picture, or its dots would show as they move
-  vec3 mirrored(float lean,vec3 V,float D){
-  vec2 h=-V.xz/max(length(V.xz),1e-4);
-  vec2 o=(vP.xz-uLake.xy)/uLake.zw, d=h/uLake.zw;
-  float A=dot(d,d), B=dot(o,d);
-  float shore=max(0.,(sqrt(max(B*B-A*(dot(o,o)-1.),0.))-B)/A); // from here on to the far shore
-  float reach=D*shore/(shore+D);
-  // from an older picture, what stands at the far shore is looked up where it stood, and does not slide along with the water
-  vec4 m=uMirM*vec4(vec3(vP.x,uY,vP.z)+uMirD*reach/D,1.);
-  vec4 up=uMirM*vec4(-h.x*V.y,length(V.xz),-h.y*V.y,0.)*reach;
-  float low=-.8*V.y, tall=float(textureSize(tMirror,0).y);
-  float lod=max(SOFT,log2(max(1.,BLUR*.5*abs(up.y/m.w-up.w*m.y/(m.w*m.w))*tall)));
-  vec3 sum=vec3(0.);
-  for(int i=-3;i<4;i++){
-  vec4 q=m+up*max(low,SWELL*lean+BLUR*.5*float(i));
-  sum+=textureLod(tMirror,clamp(q.xy/q.w,vec2(.002),vec2(.998)),lod).rgb*(4.-abs(float(i)));
-  }
-  return sum/16.;
+const SHOWN = `
+  vec3 shown(vec3 V,float swell,vec3 day){
+  float high=V.y/max(length(V.xz),1e-3)+swell*.05;
+  vec3 slopes=mix(uDeep,vec3(.07,.2,.15),.55)*day, sky=mix(uHor,uZen,pow(clamp(high*1.6,0.,1.),.6));
+  return mix(slopes,sky,smoothstep(.0,.3,high)*.8);
   }`;
 /** By the shore: the bed seen through clear water, with its stones, and the thin broken line that the water leaves as it laps. */
 const SHORE = `
@@ -64,12 +46,9 @@ const SHORE = `
 const FINISH = 'c=mix(uFog,c,exp(-pow(D*uFogD,2.))); gl_FragColor=vec4(c,1.);';
 export const lakeWater = (landGlsl: string): string => `${HEAD} ${landGlsl}
   ${FINE}
-  uniform float uY,uMir,uMirY,uCalm,uMoon,uIce,uSurf;
-  uniform vec3 uMoonP,uMirD;
-  uniform sampler2D tMirror;
-  uniform mat4 uMirM;
-  uniform vec4 uLake;
-  ${MIRRORED}
+  uniform float uY,uCalm,uMoon,uIce,uSurf;
+  uniform vec3 uMoonP;
+  ${SHOWN}
   ${SHORE}
   void main(){
   float dep=uY-ground(vP.xz);
@@ -83,18 +62,10 @@ export const lakeWater = (landGlsl: string): string => `${HEAD} ${landGlsl}
   vec3 c=mix(uShal,uDeep,smoothstep(.0,2.4,dep+(w-.5)*.5))*(uSunC*.2+uSky*.62);
   float clear=exp(-max(dep,0.)*4.2)*calm;
   if(clear>.03) c=mix(c,bed(vP.xz+(w-.5)*dep*.5,dep)*(uSunC*.3+uSky*.6),clear);
-  vec3 n=normalize(vec3((w-.5)*.22,1.,(gn(vP.xz*.8+9.)-.5)*.3*calm));
-  vec3 r=reflect(-V,n);
-  float fr=pow(1.-max(V.y,0.),3.);
-  if(uMir>.5&&abs(uY-uMirY)<.1){
-  vec3 rf=mirrored((gn(vP.xz*.16+uTime*.05)-.5)*calm,V,D);
-  // you see into water at your feet, and hardly at all into water far off (Schlick's rule, a little stronger far off)
-  float shine=mix(.5+fr*.95,.02+1.08*pow(1.-max(V.y,0.),4.),calm);
-  c=mix(c,rf*vec3(.9,.97,1.),min(shine,mix(.92,.97,calm))*smoothstep(mix(-.05,0.,calm),mix(.1,.06,calm),dep));
-  fr=0.;
-  }
-  c=mix(c,mix(uHor,uZen,pow(clamp(r.y,0.,1.),.55)),fr*.72);
-  c*=.9+.2*w;
+  // you see into water at your feet, and hardly at all into water far off (Schlick's rule)
+  float shine=.02+.98*pow(1.-max(V.y,0.),4.), swell=(gn(vP.xz*.16+uTime*.05)-.5)*calm;
+  c=mix(c,shown(V,swell,uSunC*.2+uSky*.62),min(shine,.9)*smoothstep(0.,.3,dep));
+  c*=.94+.12*w;
   // the low sun lies on the water as a long soft streak, and the ripples only make it a little brighter here and there
   vec2 away=vec2(dot(-V.xz,normalize(vec2(-uSun.z,uSun.x)+1e-5)),V.y-uSun.y)/vec2(.11,.3);
   c+=uSunC*exp(-dot(away,away))*step(0.,dot(-V.xz,uSun.xz))*.4*smoothstep(-.02,.06,uSun.y)*smoothstep(0.,.12,dep)*mix(.7,1.3,smoothstep(.3,.7,w));
@@ -104,7 +75,7 @@ export const lakeWater = (landGlsl: string): string => `${HEAD} ${landGlsl}
   float al=dot(to,mp), ac=abs(dot(to,vec2(-mp.y,mp.x))), wd=.5+al*.055;
   vec2 band=vec2(dot(vP.xz,vec2(-mp.y,mp.x))*.45,dot(vP.xz,mp)*3.);
   float br=mix(.5,gn(band-uTime*vec2(.03,.2)),fine(band));
-  float path=smoothstep(wd*1.9,0.,ac+(br-.5)*wd*1.2)*step(0.,al)*smoothstep(.25,.8,br)*uMoon*
+  float path=smoothstep(wd*1.9,0.,ac+(br-.5)*wd*1.2)*step(0.,al)*smoothstep(.1,1.,br)*1.3*uMoon*
     smoothstep(.0,.25,dep);
   c+=vec3(.62,.72,.95)*path*mix(1.5,.8,calm);
   c+=vec3(.05,.075,.15)*uMoon*(1.-calm)*(.6+.4*smoothstep(wd*7.,0.,ac));

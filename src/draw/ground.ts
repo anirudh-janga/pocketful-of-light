@@ -56,7 +56,6 @@ function tile(land: Land, shared: Record<string, THREE.BufferAttribute>, a: numb
   g.boundingSphere = new THREE.Sphere(middle, Math.hypot(half, half, (high - low) / 2) + 1);
   const m = new THREE.Mesh(g, material);
   m.receiveShadow = m.castShadow = true;
-  m.layers.enable(1);
   return m;
 }
 
@@ -113,7 +112,6 @@ export function mountainMesh(land: Land): THREE.Group {
     for (const i of own) box.expandByPoint(at.fromArray(position, i * 3));
     slice.boundingSphere = box.getBoundingSphere(new THREE.Sphere());
     const m = new THREE.Mesh(slice, material);
-    m.layers.enable(1);
     group.add(m);
   }
   return group;

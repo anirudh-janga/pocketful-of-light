@@ -157,7 +157,7 @@ export const ODDITIES: readonly Oddity[] = [
     id: 'mirror', name: 'The lake breaks into specks far off', mended: true,
     seen: 'What the lake mirrors is torn into dark and pale specks at the far shore, and lies as thickly on the water at your feet.',
     why: 'Far ripples are smaller than a dot of the screen, and each dot picked one of them by chance. They moved things aside as much as up and down.',
-    cure: 'Ripples too small to draw make soft upright streaks instead. You see into near water, and far water mirrors more.',
+    cure: 'The lake shows no picture of the land any more, only soft colours. You see into near water, and far water is deep and blue.',
     where: ['src/style/shaders/water.ts'], check: 'check/water.cjs',
   },
   {
@@ -244,9 +244,9 @@ export const ODDITIES: readonly Oddity[] = [
     seen: 'From the train, what the lake mirrors shakes and flickers. At sunset, bright patches with hard edges slide over the water.',
     why: 'Ripples stay where they are on the water, and each tugged at what was mirrored behind it as you passed. '
       + 'And on a ride the reflection was drawn only in every second frame.',
-    cure: 'The lake lies calm: ripples only soften what it mirrors, and the sun and the moon lie on it as soft streaks. It is drawn in every frame. '
-      + 'On a phone, where it still rests, far things stay where they stood.',
-    where: ['src/style/shaders/water.ts', 'src/draw/turns.ts', 'src/draw/crowd.ts', 'src/style/mirror.ts'], check: 'check/water.cjs',
+    cure: 'The reflection is gone. The water has calm colours, worked out from how flat you look at it, and the sun and the moon lie on it as soft '
+      + 'streaks. A reflection that lies still is kept for later.',
+    where: ['src/style/shaders/water.ts'], check: 'check/water.cjs',
   },
   {
     id: 'cuts', name: 'Leaves cut through one another', mended: true,

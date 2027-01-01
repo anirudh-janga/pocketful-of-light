@@ -21,7 +21,6 @@ export function dressed(shape: THREE.BufferGeometry, { color, kind = 'plain' }: 
   const m = new THREE.Mesh(g, (material ??= solidMaterial()));
   m.customDepthMaterial = (shadow ??= solidShadow());
   m.castShadow = m.receiveShadow = true;
-  m.layers.enable(1); // it is reflected in water
   return m;
 }
 
@@ -46,6 +45,5 @@ export function foliage(cards: readonly Card[], color: string, picture: Leaf = '
   m.customDepthMaterial = (leafy ??= leafShadow());
   m.castShadow = m.receiveShadow = true;
   m.frustumCulled = false;
-  m.layers.enable(1);
   return m;
 }

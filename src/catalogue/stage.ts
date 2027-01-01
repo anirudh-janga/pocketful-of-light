@@ -33,7 +33,6 @@ export class Stage {
 
   constructor(canvas: HTMLCanvasElement) {
     this.renderer = plainRenderer(canvas);
-    this.cam.layers.enable(1);
     this.sky = new Sky(this.scene);
     this.painter = new Painter(this.renderer);
     // nothing but the shadow is drawn on the floor
@@ -49,7 +48,6 @@ export class Stage {
     this.bare = false;
     this.t = 0;
     const made = (this.made = { ...entry.make(look), entry });
-    if (!made.keep) made.object.traverse((o) => { o.layers.enable(1); }); // the land knows for itself what is reflected
     Object.assign(made, act && made.act?.(act));
     this.scene.add(made.object);
     this.sky.clouds.visible = !!entry.sky;

@@ -9,7 +9,7 @@ import type { Mat4 } from '../lib/matrix.ts';
 import { smooth } from '../lib/numbers.ts';
 import { ROOMS } from '../style/paint.ts';
 import { stand, times } from '../lib/matrix.ts';
-import { closeBy, leafMaterial, leafShadow, shadesNear, solidMaterial, solidShadow, underWater } from '../style/index.ts';
+import { closeBy, leafMaterial, leafShadow, shadesNear, solidMaterial, solidShadow } from '../style/index.ts';
 // Draws every thing there is, however many. All that share a shape are drawn together, in
 // up to four groups by how much detail they need just now.
 
@@ -75,8 +75,8 @@ class Row {
 }
 
 /** Who is drawn, in the order they are kept: each picture draws the first so many, and no more than it shows.
- * near: whoever throws a shadow into the fine picture. seen: the others in view. wet: only the lake shows them. round: only for the wide shadows. */
-type Place = 'near' | 'seen' | 'wet' | 'round';
+ * near: whoever throws a shadow into the fine picture. seen: the others in view. round: only for the wide shadows. */
+type Place = 'near' | 'seen' | 'round';
 
 class Batch {
   readonly mesh: THREE.InstancedMesh;
@@ -84,18 +84,15 @@ class Batch {
   /** only homes have rooms to light */
   private lit: THREE.InstancedBufferAttribute | null = null;
   private room = 16;
-  private readonly rows: Record<Place, Row> = { near: new Row(), seen: new Row(), wet: new Row(), round: new Row() };
-  /** how large the largest of them looks, in dots, and the largest that shows in the lake */
+  private readonly rows: Record<Place, Row> = { near: new Row(), seen: new Row(), round: new Row() };
+  /** how large the largest of them looks, in dots */
   private large = 0;
-  private wet = 0;
   /** all its corners */
   private readonly corners: number;
-  private readonly far: () => { rough: boolean; speck: number };
-  /** `upTo`: how many of its corners belong to the first so many levels. `far` says how much is enough for shadows and the lake. */
+  /** `upTo`: how many of its corners belong to the first so many levels. `far` says how much is enough for shadows. */
   constructor(geometry: THREE.BufferGeometry, material: THREE.Material, shadow: THREE.Material, tall: boolean, scene: THREE.Object3D,
-    upTo: readonly number[], far: () => { rough: boolean; speck: number }, homes: boolean) {
+    upTo: readonly number[], far: () => { rough: boolean }, homes: boolean) {
     this.corners = geometry.drawRange.count;
-    this.far = far;
     this.mesh = new THREE.InstancedMesh(geometry, material, this.room);
     const { mesh, rows } = this;
     mesh.frustumCulled = false;
@@ -112,35 +109,27 @@ class Batch {
     const whole = (): void => show(this.count);
     mesh.onBeforeShadow = (_r, _o, _c, from) => (closeBy(from) ? show(rows.near.many, 3) : show(tall && this.large > FAINT ? this.count : 0, 2));
     mesh.onAfterShadow = whole;
-    mesh.onBeforeRender = (_r, _s, from) => (underWater(from) ? show(this.mirrored, far().rough ? 2 : 1)
-      : show(rows.near.many + rows.seen.many));
+    mesh.onBeforeRender = () => show(rows.near.many + rows.seen.many);
     mesh.onAfterRender = whole;
-    if (tall) mesh.layers.enable(1); // it is reflected in water
     this.now = new THREE.InstancedBufferAttribute(new Float32Array(this.room * 2), 2);
     geometry.setAttribute('aNow', this.now);
     if (homes) geometry.setAttribute('aLit', (this.lit = new THREE.InstancedBufferAttribute(new Float32Array(this.room * ROOMS), ROOMS)));
     scene.add(mesh);
   }
   get count(): number {
-    return this.rows.near.many + this.rows.seen.many + this.rows.wet.many + this.rows.round.many;
-  }
-  /** How many of them go into the lake's picture. */
-  private get mirrored(): number {
-    const { near, seen, wet } = this.rows;
-    return this.wet > this.far().speck ? near.many + seen.many + wet.many : 0;
+    return this.rows.near.many + this.rows.seen.many + this.rows.round.many;
   }
   /** How many corners the view itself has of it. */
   get drawn(): number {
     return (this.rows.near.many + this.rows.seen.many) * this.corners;
   }
   clear(): void {
-    this.rows.near.many = this.rows.seen.many = this.rows.wet.many = this.rows.round.many = this.large = this.wet = 0;
+    this.rows.near.many = this.rows.seen.many = this.rows.round.many = this.large = 0;
   }
-  /** `dots`: how large it looks. `wet`: whether it shows in the lake. */
-  add(m: Mat4, detail: number, snow: number, place: Place, dots: number, wet: boolean, lit?: Rooms): void {
+  /** `dots`: how large it looks. */
+  add(m: Mat4, detail: number, snow: number, place: Place, dots: number, lit?: Rooms): void {
     this.rows[place].add(m, detail, snow, lit);
     this.large = Math.max(this.large, dots);
-    if (wet) this.wet = Math.max(this.wet, dots);
   }
   private grow(): void {
     while (this.room < this.count) this.room *= 2;
@@ -161,7 +150,7 @@ class Batch {
     if (!count) return;
     if (count > this.room) this.grow();
     let [from, moved, grew, shone] = [0, false, false, false];
-    for (const row of [rows.near, rows.seen, rows.wet, rows.round]) {
+    for (const row of [rows.near, rows.seen, rows.round]) {
       const changed = row.write(mesh.instanceMatrix.array as Float32Array, this.now.array as Float32Array, from,
         this.lit?.array as Float32Array | undefined);
       moved ||= changed.moved;
@@ -184,34 +173,13 @@ class Batch {
 }
 
 const FAINT = 4; // dots: whatever looks smaller throws a shadow that nobody can see
-const RIPPLES = 2; // units: so far beyond the shore counts as lake, as ripples draw out what they mirror
-/** Exported for its test: whether the light from a thing can reach your eye by way of the lake, or meets only land there. */
-export function onLake(eye: THREE.Vector3, { center, radius }: THREE.Sphere, lake: THREE.Box3): boolean {
-  const high = eye.y - lake.max.y;
-  const [top, foot] = [center.y + radius, center.y - radius].map((y) => high / (high + Math.max(0, y - lake.max.y)));
-  // from its top to its foot, it is mirrored along this line on the water
-  let [from, to] = [top, foot];
-  for (const k of ['x', 'z'] as const) {
-    const way = center[k] - eye[k];
-    const spare = radius + RIPPLES;
-    const [a, b] = [lake.min[k] - spare - eye[k], lake.max[k] + spare - eye[k]];
-    if (Math.abs(way) < 1e-6) {
-      if (a > 0 || b < 0) return false;
-      continue;
-    }
-    from = Math.max(from, Math.min(a / way, b / way));
-    to = Math.min(to, Math.max(a / way, b / way));
-  }
-  return from <= to;
-}
-
 /** All that is drawn from one shape: one look of one thing. */
 class Family {
   level = 0;
   /** how far its finer levels have come in, so that one made late still grows gently */
   grown = 1;
   parts = new Map<string, (Batch | null)[][]>();
-  /** it throws a shadow from afar and shows in the water. Flowers are too small and too many: theirs are only drawn near you */
+  /** it throws a shadow from afar. Flowers are too small and too many: theirs are only drawn near you */
   readonly tall: boolean;
   constructor(tall: boolean) {
     this.tall = tall;
@@ -243,10 +211,8 @@ export class Crowd {
   readonly group = new THREE.Group();
   /** above 1 on a strong machine: finer detail from further off */
   sharp = 1;
-  /** shadows from further off, and reflections, are drawn from the first two levels only, and not three; shadows close by from three, and not all */
+  /** shadows from further off are drawn from the first two levels only, and not three; shadows close by from three, and not all */
   rough = false;
-  /** things that look smaller than this, in dots, are left out of the lake's picture, which has fewer dots */
-  speck = 0;
   /** a fixed amount of detail, for looking at one thing in the catalogue */
   fixed: number | null = null;
   /** how many of the homes have a lamp lit downstairs, 0 to 1. All, where there is no home */
@@ -273,8 +239,6 @@ export class Crowd {
   /** a shape on its way to the graphics chip, a few lists at a time, before anything is drawn with it */
   private loading: { made: Made; ready: Ready; lists: [string, THREE.BufferAttribute][] } | null = null;
   private readonly parcel = new THREE.Mesh(new THREE.BufferGeometry(), this.solid);
-  /** what the lake takes up, while it is in sight */
-  lake: THREE.Box3 | null = null;
   /** whether something large was sent in the last frame */
   busy = false;
   private readonly hear = (made: Made): void => {
@@ -419,14 +383,6 @@ export class Crowd {
     this.parcel.visible = false; // it was only to be sent
   }
 
-  /** Whether the thing last looked at shows in the lake: what is mirrored there looks as if it stood on its head below it. */
-  private mirrored(eye: THREE.Vector3): boolean {
-    const { ball, lake } = this;
-    if (!lake || !onLake(eye, ball, lake)) return false;
-    ball.center.y = 2 * lake.max.y - ball.center.y;
-    return this.view.intersectsSphere(ball);
-  }
-
   /** However far off, or behind you: a lamp must not wait to be looked at. */
   private turnUp({ at, thing }: Drawn, want: Rooms, dt: number): Rooms {
     this.homes.add(thing.id);
@@ -464,8 +420,7 @@ export class Crowd {
     if (!f.level) return;
     const detail = Math.round(Math.min(want, f.grown) * FINE) / FINE;
     const l = Math.min(levelFor(detail), f.level) as Level;
-    const wet = !blooms && this.mirrored(eye);
-    const place = near ? 'near' : inView ? 'seen' : wet ? 'wet' : 'round';
+    const place = near ? 'near' : inView ? 'seen' : 'round';
     const snow = thing.where ? 0 : 1; // what moves about shakes it off
     const lit = d.lights && this.lamps.get(d.at);
     for (const [name, kinds] of f.parts) {
@@ -473,8 +428,8 @@ export class Crowd {
       for (const batches of kinds) {
         const b = batches[l - 1];
         if (!b) continue;
-        if (!d.pose) b.add(at, detail, snow, place, dots, wet, lit);
-        else for (const p of spots ?? []) b.add(times(at, p), detail, snow, place, dots, wet, lit);
+        if (!d.pose) b.add(at, detail, snow, place, dots, lit);
+        else for (const p of spots ?? []) b.add(times(at, p), detail, snow, place, dots, lit);
       }
     }
   }

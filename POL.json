@@ -3732,7 +3732,7 @@
                 "position": 4,
                 "text": "Anirudh finds the lake calm on a real Mac and iPhone.",
                 "status": "pending",
-                "evidence": "Ride past the lake, and walk along its shore.",
+                "evidence": "Not calm enough: Anirudh on 2027-01-01, after PR 188 and 189, \"Yeah the reflection is still not smooth\". See POL-997, which takes the reflection out.",
                 "checked_by": "",
                 "checked_at": null
               }
@@ -3796,6 +3796,62 @@
             "added": {
               "date": "2027-01-01",
               "by": "an agent"
+            }
+          },
+          {
+            "id": 991000,
+            "wave_id": 1002,
+            "position": 34,
+            "title": "Calm water in the lake, without a live reflection",
+            "goal": "The lake is a serene thing to look at.",
+            "details": "Anirudh on 2027-01-01: \"Yeah the reflection is still not smooth\". They had offered a way out: leave the reflection for later, as calm water matters more.",
+            "status": "done",
+            "assignee": "Correct water reflections with distance",
+            "blocked_reason": "",
+            "summary": "The second picture of the land is gone, with all that only served it. The lake is deep blue far off, takes the colour of the sky nearer to you, and is clear over its stones. The sun and the moon still lie on it as soft streaks.",
+            "started_at": 1798783713320,
+            "completed_at": 1798786113320,
+            "code": "POL-997",
+            "worked_by": [],
+            "tasks": [],
+            "checks": [
+              {
+                "id": 991001,
+                "story_id": 991000,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "Nothing in the open water trembles when you ride past, by day, at sunset, at night and as on a phone.",
+                "status": "passed",
+                "evidence": "check/water.cjs: at most 0.4 of 255 between frames, and no leaps. In the game's own frames, on foot and from the train, only stones and foam at your feet change.",
+                "checked_by": "claude",
+                "checked_at": 1798786113320
+              },
+              {
+                "id": 991002,
+                "story_id": 991000,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "A phone has less to draw.",
+                "status": "passed",
+                "evidence": "npm run check -- demo: 1.6 million triangles and 507 calls to a frame; 1.9 million and 570 before.",
+                "checked_by": "claude",
+                "checked_at": 1798786113320
+              },
+              {
+                "id": 991003,
+                "story_id": 991000,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "Anirudh finds the lake calm on a real device.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              }
+            ],
+            "added": {
+              "date": "2027-01-01",
+              "by": "Anirudh"
             }
           }
         ],
@@ -5710,6 +5766,62 @@
                 "checked_at": null
               }
             ]
+          },
+          {
+            "id": 990000,
+            "wave_id": 1003,
+            "position": 15,
+            "title": "A lake that mirrors the valley, and lies still",
+            "goal": "The mountains in the water, with nothing that moves by itself.",
+            "details": "Kept for later, as Anirudh offered on 2027-01-01: \"If water reflection is not possible and hard you can leave it as a story for later, we don’t want jittery experience\". What was tried, all with a second picture of the land taken from under the water: streaks by distance (POL-984, PR 173), drawn in every frame (POL-990, PR 184), and only blurred, never bent by ripples (POL-994, PR 188). Simulated frames became four to seven times steadier, and on the real device it was still not smooth. Nobody has measured it there, so begin with that: film the screen, and read ?pace by the lake with and without. The code is in git at 8f327fa (src/style/mirror.ts, and MIRRORED in src/style/shaders/water.ts). Ideas: a still picture of the far shore made once for each hour, or only the outline of the mountains, worked out in the water itself.",
+            "status": "todo",
+            "assignee": "",
+            "blocked_reason": "",
+            "summary": "",
+            "started_at": null,
+            "completed_at": null,
+            "code": "POL-996",
+            "worked_by": [],
+            "tasks": [],
+            "checks": [
+              {
+                "id": 990001,
+                "story_id": 990000,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "Filmed on a real Mac and iPhone, on foot and by train, the reflection moves as evenly as the shore above it.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              },
+              {
+                "id": 990002,
+                "story_id": 990000,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "Anirudh finds it calm.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              },
+              {
+                "id": 990003,
+                "story_id": 990000,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "With it, no device drops a step of quality by the lake.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              }
+            ],
+            "added": {
+              "date": "2027-01-01",
+              "by": "Anirudh"
+            }
           }
         ],
         "agent_checks": []
@@ -118612,6 +118724,12 @@
         "by": "Anirudh",
         "what": "The map does not grow until the jagged and jerky shadows and the other faults of this kind are mended, and checks stop them from coming back. Until Anirudh says so, take no story that adds land, a town or a place: mend, smooth and check what is there.",
         "why": "\"need to work on that before expanding map, infact wait before expanding map as we fix these issues and stop regressions\""
+      },
+      {
+        "date": "2027-01-01",
+        "by": "Anirudh",
+        "what": "The lake has no live reflection for now. Calm water comes first; a reflection that lies still is POL-996, for later.",
+        "why": "\"Yeah the reflection is still not smooth\", after four rounds of work on it. Before that: \"we don’t want jittery experience\"."
       }
     ]
   },

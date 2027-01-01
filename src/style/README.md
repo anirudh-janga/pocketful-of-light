@@ -39,7 +39,6 @@ One unit is about 3 metres, and marks such as bricks are sized for that.
 | Boughs of maple, birch, spruce and larch, small round leaves, blossom | `foliage(cards, color, picture, year)` |
 | Grass that moves in the wind and parts at your feet | `Meadow`, on a `Field`. Neighbours lie and sway together, and close by you see the veins of real blades ([veins.ts](veins.ts)). Its `FieldCover` says where lanes and floors end: grass hangs over a lane, and none grows through a floor |
 | Ground, mountains, still and running water | `groundMaterial`, `mountainMaterial`, `lakeMaterial`, `streamMaterial` |
-| Reflections in water | `Mirror` |
 | The hour, the season, the sun and moon | `Sky`, `setSeason`, `daylight`, `sunAt`, `moonAt` |
 | Thousands of shapes, finer as you come closer | `solidMaterial` and `leafMaterial`, as `src/draw/crowd.ts` in the game does |
 

@@ -68,7 +68,6 @@ export class Sky {
     close.shadow.camera.name = CLOSE_BY;
     this.shades = [shadeOf(sun, WIDE), shadeOf(close, CLOSE)];
     scene.add(this.dome, this.clouds, sun, sun.target, close, close.target, this.round);
-    for (const o of [this.dome, this.clouds, sun, close, this.round]) o.layers.enable(1);
     scene.fog = this.fog;
   }
 

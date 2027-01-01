@@ -51,7 +51,6 @@ export class Explorer {
     const { you } = world.state;
     this.y = this.paths.floor(you.x, you.z, 1e3) ?? world.land.at(you.x, you.z);
     this.seen = this.y;
-    this.camera.layers.enable(1);
   }
 
   look(dx: number, dy: number): void {
