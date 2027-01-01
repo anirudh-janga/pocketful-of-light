@@ -117,6 +117,29 @@ play(4327, 'village.html', READY, async (p, must) => {
   must('no line shows a gap', !lines.flat().some((text) => /[{}]/.test(text)));
   await ask('scene.next()');
 
+  // Grass gives way where you walk, and nowhere else: no wind blows over the land.
+  await ask('scene.clock = 13; Object.assign(scene.me, { x: -2.3, y: 4.2, z: 0, way: [] }); scene.back(); scene.cam.cut = 1; hands.run(3)');
+  await settle();
+  const meadow = () => p.evaluate(() => {
+    const S = globalThis.scene, view = document.querySelector('#view'), gl = view.getContext('webgl2'), { width: w, height: h } = view, k = S.cam.z * w / view.clientWidth;
+    S.clock = 13; S.draw();
+    const read = (x, y) => { const r = Math.round(.5 * k), d = new Uint8Array(r * r * 4); gl.readPixels(Math.round(w / 2 + x * k - r / 2), Math.round(h / 2 + y * k - r / 2), r, r, gl.RGBA, gl.UNSIGNED_BYTE, d); return [...d]; };
+    return { far: read(-1.7, -2.2), feet: read(-.35, -.55) };
+  });
+  const apart = (a, b) => a.reduce((sum, v, i) => sum + Math.abs(v - b[i]), 0) / a.length;
+  await ask('scene.cam.free = 1; Object.assign(scene.me, { x: 2, y: 2 }); hands.run(4)');
+  const before = await meadow();
+  await ask('hands.run(10)');
+  const later = await meadow();
+  must('no wind moves the grass', apart(before.far, later.far) + apart(before.feet, later.feet) < .05, apart(before.far, later.far).toFixed(3));
+  await ask('Object.assign(scene.me, { x: -2.3, y: 4.2 }); hands.run(1)');
+  const pressed = await meadow();
+  must('grass gives way to your feet', apart(before.feet, pressed.feet) > 1, apart(before.feet, pressed.feet).toFixed(2));
+  await ask('Object.assign(scene.me, { x: 2, y: 2 }); hands.run(4)');
+  const risen = await meadow();
+  must('and springs back when you have gone', apart(before.feet, risen.feet) < .05, apart(before.feet, risen.feet).toFixed(3));
+  if (process.env.REVIEW_DIR) { await ask('scene.back(); Object.assign(scene.me, { x: -2.3, y: 4.9, way: [] }); scene.cam.cut = 1; hands.run(1); scene.go(1.5, 4.2); hands.run(.6)'); await shot('village-grass'); }
+
   await ask('scene.clock = 20.5; scene.me.x = -1.2; scene.me.y = -4.9; scene.me.z = 0; scene.me.way = []; scene.back(); scene.cam.cut = 1; hands.run(2)');
   await shot('village-lamplight');
 

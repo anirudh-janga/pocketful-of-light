@@ -366,6 +366,7 @@ const cows = [seenAt(-24.3, -16.4), seenAt(-27.0, -18.3)].map((c, i) => ({ ...c,
 const sheep = [[-8.8, -16.0], [-12.2, -17.6], [-9.4, -17.6]].map(([u, g], i) => ({ ...seenAt(u, g), t: i * 2.3, joy: 0 }));
 for (const c of cows) block(c.x, c.y, .95);
 for (const c of sheep) block(c.x, c.y, .55);
+for (const [x, y, r] of [[-28, -7, .66], [-28.5, -9.9, .66], [-28.9, -6.2, .5]]) block(x, y, r); // the haystacks
 const hens = Array.from({ length: 6 }, (_, i) => ({ ...seenAt(-20.3 + Math.cos(i * 1.3) * 1.1, -4.9 + Math.sin(i * 1.9) * .6), a: i, t: i * .7, to: null }));
 const PEOPLE = Object.keys(VILLAGERS), DRAWN = [...PEOPLE, Traveler.who]; // the traveler is drawn the same way as the neighbors
 const folk = PEOPLE.map((id) => ({ id, ...VILLAGERS[id], x: 0, y: 0, z: 0, a: 0, way: null, step: 0, slot: -1, told: 0, al: 1, talk: 0, turnTo: 0 }));
