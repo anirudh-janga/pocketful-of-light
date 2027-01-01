@@ -21,7 +21,8 @@ const MIRRORED = `
   float A=dot(d,d), B=dot(o,d);
   float shore=max(0.,(sqrt(max(B*B-A*(dot(o,o)-1.),0.))-B)/A); // from here on to the far shore
   float reach=D*shore/(shore+D);
-  vec4 m=uMirM*vec4(vP.x,uY,vP.z,1.)+uMirM*vec4(-h.y,0.,h.x,0.)*(2.*LEAN*lean.x*V.y*reach);
+  // from an older picture, what stands at the far shore is looked up where it stood, and does not slide along with the water
+  vec4 m=uMirM*vec4(vec3(vP.x,uY,vP.z)+uMirD*reach/D,1.)+uMirM*vec4(-h.y,0.,h.x,0.)*(2.*LEAN*lean.x*V.y*reach);
   vec4 up=uMirM*vec4(-h.x*V.y,length(V.xz),-h.y*V.y,0.)*reach;
   float blur=LEAN*.4*unseen, low=-.8*V.y, tall=float(textureSize(tMirror,0).y);
   float lod=max(0.,log2(max(1.,blur*.5*abs(up.y/m.w-up.w*m.y/(m.w*m.w))*tall))-.5);
@@ -63,7 +64,7 @@ const FINISH = 'c=mix(uFog,c,exp(-pow(D*uFogD,2.))); gl_FragColor=vec4(c,1.);';
 export const lakeWater = (landGlsl: string): string => `${HEAD} ${landGlsl}
   ${FINE}
   uniform float uY,uMir,uMirY,uCalm,uMoon,uIce,uSurf;
-  uniform vec3 uMoonP;
+  uniform vec3 uMoonP,uMirD;
   uniform sampler2D tMirror;
   uniform mat4 uMirM;
   uniform vec4 uLake;

@@ -4,6 +4,8 @@ import { light } from './light.ts';
 // and flowers are left out, and it rests when the lake is not in sight.
 export const reflection = {
   tMirror: { value: null as THREE.Texture | null }, uMirM: { value: new THREE.Matrix4() }, uMir: { value: 0 }, uMirY: { value: 0 },
+  /** how far you have moved since it was drawn, the other way round, as it looks from under the water */
+  uMirD: { value: new THREE.Vector3() },
   /** the lake as an oval: its middle, and how far it goes each way */
   uLake: { value: new THREE.Vector4(0, 0, 1, 1) },
 };
@@ -21,12 +23,14 @@ export class Mirror {
   /** it takes in a little more than you see, so that it can last while you turn */
   spare = false;
   private readonly r: THREE.WebGLRenderer;
-  private readonly box: THREE.Box3;
+  /** what the lake takes up */
+  readonly box: THREE.Box3;
   private readonly cam = new THREE.PerspectiveCamera();
   private to: THREE.WebGLRenderTarget | null = null;
   private readonly frustum = new THREE.Frustum();
   private readonly m = new THREE.Matrix4();
   private readonly plane = new THREE.Plane();
+  private readonly at = new THREE.Vector3();
 
   constructor(renderer: THREE.WebGLRenderer, lake: THREE.Box3) {
     this.r = renderer;
@@ -51,10 +55,13 @@ export class Mirror {
     reflection.uMir.value = 0;
     if (y === null) return;
     if (rest && had) {
+      const { position: now } = eye;
+      reflection.uMirD.value.copy(this.cam.position).sub(this.at.set(now.x, 2 * y - now.y, now.z));
       reflection.uMir.value = 1;
       return;
     }
     reflection.uMirY.value = y;
+    reflection.uMirD.value.set(0, 0, 0);
     const wide = Math.round(this.high * eye.aspect);
     if (!this.to || this.to.width !== wide || this.to.height !== this.high) {
       this.to?.dispose();

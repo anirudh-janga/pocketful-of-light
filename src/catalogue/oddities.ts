@@ -223,4 +223,12 @@ export const ODDITIES: readonly Oddity[] = [
     cure: 'The ground under a lawn is painted as cropped blades that lie every way, one over another, as in a photograph of one.',
     where: ['src/style/clippings.ts', 'src/style/shaders/turf.ts'], check: 'check/demo.cjs',
   },
+  {
+    id: 'judder', name: 'The lake jumps as you ride past', mended: true,
+    seen: 'From the train, what the lake mirrors slides along with the water and jumps back, many times a second.',
+    why: 'To spare the machine, the reflection was drawn in every second frame on a ride. In between, the old one moved with the water.',
+    cure: 'It is drawn in every frame, and only what the lake can really show you is in it. '
+      + 'On a phone, where it still rests, far things stay where they stood.',
+    where: ['src/draw/turns.ts', 'src/draw/crowd.ts', 'src/style/mirror.ts'], check: 'check/water.cjs',
+  },
 ];
