@@ -224,16 +224,19 @@ function car(name, x, front) {
   }
   if (front !== undefined) for (let i = at0 + 12; i < n; i += N) buf[i] = front;
 }
-// a wheel or a rod, seen flat and turned about its own middle
-function flatCar(name, x, y, z, turn = 0) {
-  const [a, b, w, h, , , p] = CARS.at[name], [SW, SH] = CARS.size, c = Math.cos(turn), s = Math.sin(turn), I = w / p / 2, J = h / p / 2;
+// a wheel or a rod, seen flat and turned about its pin; most: how far forward of the pin it may be seen
+function flatCar(name, x, y, z, turn = 0, most = 9) {
+  const [a, b, w, h, left, top, p] = CARS.at[name], [SW, SH] = CARS.size, c = Math.cos(turn), s = Math.sin(turn);
   if (inHill(x - .3) || !inView(U(x, y), V(x, y), 2)) return;
-  const q = (i, j, uu, vv) => { const X = i * I * c - j * J * s, Z = i * I * s + j * J * c; return [U(x + X, y), V(x + X, y, z + Z), uu / SW, vv / SH, 0]; };
-  quad([q(-1, 1, a, b), q(1, 1, a + w, b), q(1, -1, a + w, b + h), q(-1, -1, a, b + h)], 2, 1, 0, U(x, y), V(x, y));
+  const right = Math.min(left + w / p, most), low = top - h / p, far = a + (right - left) * p;
+  const q = (X, Z, uu, vv) => { const k = X * c - Z * s, l = X * s + Z * c; return [U(x + k, y), V(x + k, y, z + l), uu / SW, vv / SH, 0]; };
+  quad([q(left, top, a, b), q(right, top, far, b), q(right, low, far, b + h), q(left, low, a, b + h)], 2, 1, 0, U(x, y), V(x, y));
 }
 
 // ---------------------------------------------------------------- the train, in its own measure: x forward from the engine's middle, y away from the eye
-const ROLL = [['loco', 0], ['coach', -6.35], ['dining', -12.1], ['saloon', -17.55]], TAIL = -20.8, DECK = .62, DOOR = [-3.83, .32];
+const ROLL = [['loco', 0], ['coach', -6.35], ['dining', -12.1], ['saloon', -17.55]], CRANK = .158, TAIL = -20.8, DECK = .62, DOOR = [-3.83, .32];
+// the small wheels: under the engine's nose and its tender, and four on each car
+const SMALL = [1.66, -2.265, -3.105, ...[-6.35, -12.1].flatMap((c) => [-1.86, -1.14, 1.14, 1.86].map((q) => c + q)), ...[-1.56, -.84, .84, 1.56].map((q) => q - 17.55)];
 const AISLE = [[-20.5, 0], [-3.75, 0], [-3.3, -.28], [-1.75, -.28], [-1.35, -.05], [-.9, -.05]];
 const aisle = (x) => { let i = 0; while (i < AISLE.length - 2 && AISLE[i + 1][0] < x) i++; const [a, b] = [AISLE[i], AISLE[i + 1]]; return mix(a[1], b[1], clamp((x - a[0]) / (b[0] - a[0]), 0, 1)); };
 // where there is floor to stand on: from x, to x, from y, to y
@@ -915,13 +918,15 @@ function draw() {
   const mine = V(me.x, me.y) / SP;
   blades(mine, false);
   for (const e of all) if (e[1] > T) e[2]();
+  // the wheels stand behind the cars, whose pictures have openings for them; the rods go over both
+  const angle = t.turn / .33, pin = [.16 + Math.cos(angle) * CRANK, .53 + Math.sin(angle) * CRANK], reach = Math.sqrt(.98 ** 2 - (.56 - pin[1]) ** 2);
+  for (const o of SMALL) flatCar('wheelS', t.x + o, T - .48, .40, t.turn / .2);
+  for (const o of [-.62, .16, .94]) flatCar('wheel', t.x + o, T - .48, .53, angle);
   cars();
-  if (t.state !== 'away') {
-    for (const o of [-3.02, -2.22, ...[-6.35, -12.1].flatMap((c) => [-1.86, -1.14, 1.14, 1.86].map((q) => c + q)), -19.11, -18.39, -16.71, -15.99]) flatCar('wheelS', t.x + o, T - .62, .34, t.turn / .2);
-    for (const o of [-.62, .16, .94]) flatCar('wheel', t.x + o, T - .6, .5, t.turn / .33);
-    const q = t.turn / .33; flatCar('rod', t.x + .16 + Math.cos(q) * .158, T - .7, .5 + Math.sin(q) * .158);
-    if (aboard && !inHill(me.x - .2)) { drawMe(); const g = V(me.x, me.y) / SP; for (const [k, o] of ROLL) if (Math.abs(me.lx - o) < 4) car(k, t.x + o, g); }
-  }
+  flatCar('crosshead', t.x + pin[0] + reach, T - .625, .56, 0, 1.36 - pin[0] - reach);
+  flatCar('mainrod', t.x + pin[0], T - .572, pin[1], Math.atan2(.56 - pin[1], reach));
+  flatCar('rod', t.x + pin[0], T - .52, pin[1]);
+  if (aboard && !inHill(me.x - .2)) { drawMe(); const g = V(me.x, me.y) / SP; for (const [k, o] of ROLL) if (Math.abs(me.lx - o) < 4) car(k, t.x + o, g); }
   for (const e of all) if (e[1] <= T) e[2]();
   blades(mine, true);
   const nt = ease(dusk);
