@@ -344,7 +344,7 @@ const seenAt = (u, g, a = 0) => { const [x, y] = spot(u, g); return { x, y, a: p
 const around = (u, g, deg, r, turn = 0) => { const [x, y] = spot(u, g), t = deg + turn; return { x: x + Math.cos(t) * r, y: y + Math.sin(t) * r, a: t + Math.PI }; };
 const onBench = (u, g, r, side) => { const [x, y] = spot(u, g); return { x: x + Math.cos(r) * side, y: y + Math.sin(r) * side, a: r - Math.PI / 2, act: 'sit' }; };
 const mill = house('mill'), inn = house('inn'), boats = house('boathouse');
-const { DOORS, atDoor, home, through, shutFor, swing } = makeDoors({ bake, mill, cottage: house('chaletB'), station: { x: 0, y: T + 4.1, r: 0, s: 1 } });
+const { DOORS, atDoor, home, through, shutFor, swing } = makeDoors({ bake, mill, cottage: house('chaletB', 3), station: { x: 0, y: T + 4.1, r: 0, s: 1 } });
 const PLACES = {
   oven: { ...by(bake, -1.55, .63, 90), act: 'work' }, table: { ...by(bake, -.85, .62, -90), act: 'work' }, counter: { ...by(bake, 1.45, .28, -90), act: 'idle' },
   bedBakery: { ...by(bake, 1.8, .9, 0), act: 'in' }, shop: { ...by(bake, 1.5, -1.1, 90), act: 'idle' },
