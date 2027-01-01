@@ -105,7 +105,28 @@ test/  check/   checks without and with a browser
 - **Places, people, errands and trains are data.** One engine reads them, and knows none by name.
 - **The state** holds only what cannot be worked out again. It has a version number, and every later version reads the earlier ones.
 
+### Maps, and how to add one
+
+- **Each place is a page of its own:** `village.html`, `garden.html`. Going to another page frees all memory of the last one. No page loads another place.
+- **The curtain** (`game/maps/curtain.ts`) closes over the place you leave and opens over the next. To add a place: make its page, put `<div id="curtain">` with its title and a line
+  in it and link `game/maps/curtain.css` in the head, so that it is there from the first moment. Call `Curtain.share` as files arrive, `Curtain.open` when everything in the first
+  view is there, `freeOnLeaving` once, and `travel` to go on. Add the page to `vite.config.ts`, and to the list of pages in `public/sw.js`.
+- **What a place remembers** is in the browser's storage under a name of its own, with a version number.
+
+### The garden
+
+- `game/garden/` is the page. `home.ts` describes this garden as data: paths, beds, water, things. The other files know no garden by name.
+- It is not one big picture, because the player changes it. The ground is a map of distances to paths, beds and water (`lay.ts`), covered with painted lawn, soil, gravel
+  and pebbles in the shader. Everything that stands is a picture, drawn from far to near in one go (`draw.ts`, `atlas.ts`).
+- `flowers.json` is the one list of all flowers, for the game and the catalog. It is written by the studio: do not edit it by hand.
+- Grass and flowers part round whoever walks through (`tread.ts`). Nothing else over the land moves.
+
 ## The studio
+
+- **Flowers.** A recipe draws each flower petal by petal (`studio/flowers/recipes`), and Blender paints it. In order: `node studio/flowers/export.ts PLANTS all 1 1` writes the shapes,
+  once more with `0.6 2` into another folder for the view from above, `studio/flowers/paint.py` makes the portraits of the book and the pictures from above, and
+  `studio/garden/pack.py` packs them and writes `flowers.json`. A flower takes about 5 seconds for each. All can be taken up again where they stopped.
+- **The garden's things and ground.** `studio/garden/things.py` and `land.py`, packed by the same `pack.py`. They need the village's model kit, still in the shared files: say where with `KIT`.
 
 - Blender runs here as a Python package: `pip install bpy` in an environment of its own. No graphics chip is needed. A machine has 4 cores and 15 GB.
 - **One Blender job at a time.** A render of the land takes about 10 GB. The system ends a program that is too large without a word: look for "Killed" in its log.
@@ -131,7 +152,7 @@ test/  check/   checks without and with a browser
 | `npm run next` | The story to work on now, with its standards |
 | `npm test` | Lint, types, the plan and the rules of the project, without a browser |
 | `npm run build` | Builds the site into `dist/` |
-| `npm run check` | Plays the built game in a browser, the painted village and the old valley. `-- village` for the village alone, about 10 seconds |
+| `npm run check` | Plays the built game in a browser, the painted village and the old valley. `-- village` or `-- garden` for one of them alone, about 10 seconds |
 | `npm run verify` | All of these for a pull request. If only `POL.json` or a guide changed, it runs the tests alone |
 | `npm run art:send -- FOLDER PLACE NAME` | Puts a folder of finished art into the store |
 | `npm run sounds -- day` | Cuts a recording again from its original, by its recipe in `check/cut-sounds.cjs` |
