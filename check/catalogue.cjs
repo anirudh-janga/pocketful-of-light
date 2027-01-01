@@ -70,7 +70,7 @@ play(4320 + part, 'catalogue.html?still', 'globalThis.catalogue', async (p, must
     const { turned, moved } = await p.evaluate(flashes, tree);
     must(`no leaves of a ${tree} change in a flash as you pass it`, turned < 10, `${turned} dots`);
     must(`nor as its shadows come along with you`, moved < 10, `${moved} dots`);
-    if (part < 3) { // the needles of the other two are too thin to tell. Without what stops it: 2090 for a maple, 287 for a birch
+    if (part < 3) { // the needles of the other two are too thin to tell. Without what stops it: 2549 for a maple, 371 for a birch
       const { many, leafy } = await p.evaluate(cuts, tree);
       must(`no clump of leaves of a ${tree} cuts through another`, leafy > 50000 && many < 60, `${many} of ${leafy} dots`);
     }

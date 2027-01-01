@@ -2,7 +2,7 @@
  * Where a leaf lies over another, one of the two ends there. Where neither ends, they cut. Each card is drawn in a colour of its own,
  * with a mark wherever a leaf goes on to every side. `plain`: as it would be if leaves did not each lie whole. */
 exports.cuts = async (id, plain = false) => {
-  const WIDE = 480;
+  const WIDE = 600; // dots, whatever the size of the page, so that a leaf is many dots across
   const { stage, choose } = catalogue;
   const { renderer } = stage;
   choose(id);
@@ -39,6 +39,9 @@ exports.cuts = async (id, plain = false) => {
     }
     return marked.get(m);
   };
+  renderer.setSize(WIDE, WIDE, false);
+  stage.cam.aspect = 1;
+  stage.cam.updateProjectionMatrix();
   const back = [];
   stage.scene.traverse((o) => {
     if (o.isMesh && o.material.customProgramCacheKey?.() === 'leaf-close') {
@@ -56,17 +59,17 @@ exports.cuts = async (id, plain = false) => {
   for (let k = 0; k < 6; k++) {
     stage.turn += 1;
     stage.draw();
-    const [w, h] = [Math.min(WIDE, gl.drawingBufferWidth), Math.min(WIDE, gl.drawingBufferHeight)];
-    const all = new Uint8Array(w * h * 4);
-    gl.readPixels((gl.drawingBufferWidth - w) >> 1, (gl.drawingBufferHeight - h) >> 1, w, h, gl.RGBA, gl.UNSIGNED_BYTE, all);
+    const all = new Uint8Array(WIDE * WIDE * 4);
+    gl.readPixels(0, 0, WIDE, WIDE, gl.RGBA, gl.UNSIGNED_BYTE, all);
     const inside = (i) => all[i * 4 + 1] === 255 && Math.abs(all[i * 4 + 2] - 153) < 2;
-    for (let i = 0; i < w * (h - 1) - 1; i++) {
-      if (i % w === w - 1 || !inside(i)) continue;
+    for (let i = 0; i < WIDE * (WIDE - 1); i++) {
+      if (i % WIDE === WIDE - 1 || !inside(i)) continue;
       leafy++;
-      for (const j of [i + 1, i + w]) if (inside(j) && Math.abs(all[i * 4] - all[j * 4]) > 1) many++;
+      for (const j of [i + 1, i + WIDE]) if (inside(j) && Math.abs(all[i * 4] - all[j * 4]) > 1) many++;
     }
   }
   for (const [o, m] of back) o.material = m;
   delete stage.painter.render;
+  stage.resize();
   return { many, leafy, drawn: back.length };
 };

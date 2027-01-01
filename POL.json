@@ -3643,7 +3643,7 @@
                 "position": 1,
                 "text": "No clump of leaves cuts through another along a line, and a check fails if one does.",
                 "status": "passed",
-                "evidence": "check/cuts.cjs, run by npm run check, draws each card in its own colour from six sides of a tree. Dots along cuts, before and after: maple 2090 and 1, birch 287 and 29. Larch and spruce have thin needles, where cuts hardly show: 14 and 1 before, 2 and 0 after.",
+                "evidence": "check/cuts.cjs, run by npm run check, draws each card in its own colour from six sides of a tree. Dots along cuts, before and after: maple 2549 and 2, birch 371 and 33. Larch and spruce have thin needles, where cuts hardly show: 18 and 2 before, 2 and 0 after.",
                 "checked_by": "claude",
                 "checked_at": 1798771714882
               },
