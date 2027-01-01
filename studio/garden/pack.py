@@ -1,5 +1,5 @@
 """Packs the painted pieces of the garden for the game.
-python pack.py land|things|room|life|flowers|book FROM OUT    python pack.py list SPECIES FLOWERS LIST"""
+python pack.py land|things|room|life|built|flowers|book FROM OUT    python pack.py list SPECIES FLOWERS LIST"""
 import glob, json, os, sys
 import numpy as np
 from PIL import Image, ImageFilter
@@ -112,6 +112,31 @@ def life(src, out):
     print(sum(os.path.getsize(p) for p in glob.glob(f'{out}/*')) / 1e6, 'MB')
 
 
+def built(src, out):
+    """Turned round: a row for each way it stands, a column for each look. And a portrait of each for the book."""
+    for path in sorted(glob.glob(f'{src}/*.json')):
+        name, d = os.path.basename(path)[:-5], json.load(open(path))
+        a = Image.open(f'{src}/{name}.png').convert('RGBA')
+        w, h = d['w'], d['h']
+        im = Image.new('RGBA', (w * d['rows'], h * d['ways']))
+        for j in range(d['rows']):
+            for i in range(d['ways']):
+                im.paste(a.crop((i * w, j * h, (i + 1) * w, (j + 1) * h)), (j * w, i * h))
+        save(im, f'{out}/{name}.webp', 86)
+        if name.endswith('_back'):
+            continue
+        one = im.crop((0, 0, w, h))
+        if os.path.exists(f'{src}/{name}_back.png'):
+            one = Image.alpha_composite(Image.open(f'{src}/{name}_back.png').convert('RGBA'), one)
+        one = one.crop(one.getbbox())
+        k = min(220 / one.width, 290 / one.height, 1.6)
+        one = one.resize((round(one.width * k), round(one.height * k)), Image.LANCZOS)
+        card = Image.new('RGBA', (240, 320))
+        card.paste(one, ((240 - one.width) // 2, 305 - one.height if one.height > 200 else (320 - one.height) // 2))
+        save(card, f'{out}/{name}.book.webp', 86)
+    print(sum(os.path.getsize(p) for p in glob.glob(f'{out}/*.webp')) / 1e6, 'MB')
+
+
 def flowers(src, out):
     for path in sorted(glob.glob(f'{src}/*.json')):
         i = os.path.basename(path)[:-5]
@@ -150,4 +175,4 @@ if __name__ == '__main__':
         listing(a, b, sys.argv[4])
     else:
         os.makedirs(b, exist_ok=True)
-        dict(land=land, things=things, room=things, life=life, flowers=flowers, book=book)[what](a, b)
+        dict(land=land, things=things, room=things, life=life, built=built, flowers=flowers, book=book)[what](a, b)

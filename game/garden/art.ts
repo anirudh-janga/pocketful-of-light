@@ -28,6 +28,10 @@ export interface FlowerSheet {
   colors: number;
   looks: number;
   ppu: number;
+  /** Something that was set up, and no flower: it has no buds. What is lit has a picture by lamplight instead. */
+  built?: 'plain' | 'lit';
+  /** Comes with this one: the part of it that is drawn behind whoever stands in it. */
+  behind?: string;
 }
 
 export type Hears = (share: number) => void;
@@ -119,19 +123,27 @@ export class Flowers {
 
   private async fetch(id: string, color: number, key: string): Promise<void> {
     const s = this.sheets[id];
-    const whole = await blob(`${this.folder}/${id}.webp`);
+    if (s.behind) await this.bring(s.behind, 0);
+    const whole = await blob(`${this.folder}/${s.built ? 'built' : 'flowers'}/${id}.webp`);
     const row = Math.min(color, s.colors - 1);
-    const cells = await Promise.all(Array.from({ length: s.looks * 2 }, (_, k) => cut(whole, [k * s.w, row * s.h, s.w, s.h])));
+    const cells = await Promise.all(
+      Array.from({ length: s.built === 'plain' ? s.looks : s.looks * 2 }, (_, k) => cut(whole, [k * s.w, row * s.h, s.w, s.h])),
+    );
     const gone = (): void => {
       this.got.delete(key);
       this.asked.delete(key);
       this.onGone();
     };
     const made = cells.map((b): Picture => {
-      const cell = this.atlas.add(b, gone);
+      const cell = this.atlas.add(b, s.built ? undefined : gone);
       if (!cell) throw new Error('There is no room for more kinds of flowers');
       return { cell, x: s.x, y: s.y, ppu: s.ppu };
     });
+    if (s.built) {
+      const open = s.built === 'plain' ? made : made.filter((_, k) => k % 2 === 0).map((m, k) => ({ ...m, night: made[k * 2 + 1].cell }));
+      this.got.set(key, { open, bud: open });
+      return;
+    }
     this.got.set(key, { open: made.filter((_, k) => k % 2 === 0), bud: made.filter((_, k) => k % 2 === 1) });
   }
 }

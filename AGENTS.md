@@ -118,6 +118,7 @@ test/  check/   checks without and with a browser
 - `game/home/` is the room in the traveler's house, drawn by the garden's own engine. `room.ts` describes it, and `studio/garden/room.py` models it from the same numbers: change both. Its frames start empty; `frames.ts` knows where each hangs, `album.ts` reads the camera's album.
 - `game/garden/` is the page. `home.ts` describes this garden as data: paths, beds, water, things. The other files know no garden by name.
 - `life.ts` has the animals. `studio/garden/life.py` paints each kind on one sheet: a row for each coat and pose, a column for each way it faces.
+- `built.ts` lists what can be set up: fences, benches, a summer house. Each is kept as a flower is, with the way it is turned in place of its color. `studio/garden/built.py` paints it from every side.
 - Pictures of flowers come and go: `atlas.ts` clears the sheet that was not looked at for the longest time. A picture that must stay is added without `gone`.
 - It is not one big picture, because the player changes it. The ground is a map of distances to paths, beds and water (`lay.ts`), covered with painted lawn, soil, gravel
   and pebbles in the shader. Everything that stands is a picture, drawn from far to near in one go (`draw.ts`, `atlas.ts`).

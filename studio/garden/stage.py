@@ -102,3 +102,50 @@ def picture(cam, name, out, objects, night=True, ppu=PPU, shadow=True):
         said['shadow'] = dict(x=round(-box[0] * ppu / 3, 1), y=round(box[3] * ppu / 3, 1))
     json.dump(said, open(f'{out}/{name}.json', 'w'))
     print('DONE', name, flush=True)
+
+
+def around(cam, name, out, rows, ways, cell, ppu=PPU, turn=2 * math.pi, floats=False, nights=False):
+    """Something seen from `ways` sides, all in one picture: a row for each of `rows`, which make it, and a column for each side.
+    With `floats`, what is under the water is not seen. With `nights`, every row is followed by the same by lamplight."""
+    from PIL import Image
+    w, h, foot = cell
+    far = [max(w * 1.5, .8), max(h * 1.35, .8)]  # so far apart that none throws its shadow on another
+    s = bpy.context.scene
+    places = []
+    for j, make in enumerate(rows):
+        first = make()
+        bpy.context.view_layer.update()
+        for i in range(ways):
+            # each is as far from the eye as the others
+            to = Matrix.Translation(RIGHT * (i * far[0]) - UP * (j * far[1])) @ Matrix.Rotation(i / ways * turn, 4, 'Z')
+            if floats:
+                m = bpy.data.meshes.new('water')
+                m.from_pydata([(-.34, -.34, 0), (.34, -.34, 0), (.34, .34, 0), (-.34, .34, 0)], [], [(0, 1, 2, 3)])
+                water = bpy.data.objects.new('water', m)
+                s.collection.objects.link(water)
+                water.is_holdout, water.visible_shadow = True, False
+                places.append((water, to))
+            for o in first:
+                c = o if i == ways - 1 else o.copy()
+                if c is not o:
+                    s.collection.objects.link(c)
+                places.append((c, to @ o.matrix_world))
+    for o, m in places:
+        o.matrix_world = m
+    cw, ch = round(w * ppu), round(h * ppu)
+    times = ('day', 'night')[:1 + nights]
+    sheet = Image.new('RGBA', (cw * ways, ch * len(rows) * len(times)))
+    aim(cam, -far[0] / 2, -far[1] * (len(rows) - .5), far[0] * (ways - .5), far[1] / 2, ppu)
+    for k, when in enumerate(times):
+        light(when)
+        path = f'{out}/{name}.all.png'
+        paint.shoot(path)
+        whole = Image.open(path).convert('RGBA')
+        for j in range(len(rows)):
+            for i in range(ways):
+                x, y = (i * far[0] + far[0] / 2 - w / 2) * ppu, (far[1] / 2 + j * far[1] - (h - foot)) * ppu
+                sheet.paste(whole.crop((round(x), round(y), round(x) + cw, round(y) + ch)), (i * cw, (j * len(times) + k) * ch))
+        os.remove(path)
+    sheet.save(f'{out}/{name}.png')
+    json.dump(dict(w=cw, h=ch, x=cw / 2, y=round((h - foot) * ppu), ways=ways, rows=len(rows) * len(times), ppu=ppu), open(f'{out}/{name}.json', 'w'))
+    print('DONE', name, sheet.size, flush=True)
