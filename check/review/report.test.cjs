@@ -32,13 +32,14 @@ test('the prompt names actual views, style references and story checks', () => {
   const scenes = views(['cow'], ['check/style/summer-day.png', 'src/style/sky.ts']);
   assert.deepEqual(scenes.filter((s) => s.reference).map((s) => s.image), ['style-summer-day.png']);
   assert.equal(views(['cow']).length, 4);
-  const text = prompt({ ...run, views: scenes, checks: storyChecks('POL-204') }, 'sample');
+  const text = prompt({ ...run, views: scenes, checks: storyChecks('POL-1016') }, 'sample');
   for (const scene of scenes) {
     assert(text.includes(scene.image));
     if (scene.reference) assert(text.includes(scene.reference));
   }
-  assert.match(text, /POL-204/);
-  assert.match(text, /\(acceptance\)/);
+  assert.match(text, /POL-1016/);
+  assert.match(text, /POL-1016\.1 /);
+  assert.match(text, /\(asset\) /);
   assert.throws(() => views(['unknown-entry']), /Unknown/);
   assert.throws(() => storyChecks('POL-790'), /No active story/);
 });
