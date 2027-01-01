@@ -46,7 +46,8 @@ export class Walker {
   private frames: Frames | null = null;
   private readonly wardrobe = new Map<string, Promise<Frames>>();
 
-  private readonly floor: Floor;
+  /** Where there is room to walk. It changes when something is set up. */
+  floor: Floor;
   private readonly art: { atlas: Atlas; folder: string; people: Record<string, Record<string, Drawing>> };
 
   constructor(

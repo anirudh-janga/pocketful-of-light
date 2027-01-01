@@ -49,6 +49,21 @@ export function floorOf(p: Place, g: Ground): Floor {
   return { x0, y0, wide, high, open };
 }
 
+/** The same floor with round things on it that were set up later. */
+export function floorWith(f: Floor, solid: readonly (readonly [number, number, number])[]): Floor {
+  const open = f.open.slice();
+  for (const [x, y, r] of solid) {
+    const far = r + 0.12;
+    for (let i = Math.floor((x - far - f.x0) / CELL); i <= (x + far - f.x0) / CELL; i++)
+      for (let j = Math.floor((y - far - f.y0) / CELL); j <= (y + far - f.y0) / CELL; j++) {
+        if (i < 0 || j < 0 || i >= f.wide || j >= f.high) continue;
+        const [cx, cy] = [f.x0 + (i + 0.5) * CELL, f.y0 + (j + 0.5) * CELL];
+        if (Math.hypot(cx - x, cy - y) < far) open[j * f.wide + i] = 0;
+      }
+  }
+  return { ...f, open };
+}
+
 const cellOf = (f: Floor, x: number, y: number): number => {
   const i = Math.floor((x - f.x0) / CELL);
   const j = Math.floor((y - f.y0) / CELL);

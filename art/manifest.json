@@ -16,6 +16,13 @@
     },
     {
       "place": "home-garden",
+      "name": "built",
+      "hash": "eba53429bb4a72b227bcdb983dd0a547975a57719bd35897fc2fff9ca6648d33",
+      "size": 892660,
+      "files": 29
+    },
+    {
+      "place": "home-garden",
       "name": "flowers",
       "hash": "6c21cc3bf9656d7d06eb28b65c54bd9ed8dd2eaa4a7007db589fea6d9fcae96c",
       "size": 15416047,
