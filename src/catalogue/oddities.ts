@@ -232,12 +232,13 @@ export const ODDITIES: readonly Oddity[] = [
     where: ['src/style/surfaces.ts'], check: 'check/flash.cjs',
   },
   {
-    id: 'judder', name: 'The lake jumps as you ride past', mended: true,
-    seen: 'From the train, what the lake mirrors slides along with the water and jumps back, many times a second.',
-    why: 'To spare the machine, the reflection was drawn in every second frame on a ride. In between, the old one moved with the water.',
-    cure: 'It is drawn in every frame, and only what the lake can really show you is in it. '
+    id: 'judder', name: 'The lake trembles as you go past', mended: true,
+    seen: 'From the train, what the lake mirrors shakes and flickers. At sunset, bright patches with hard edges slide over the water.',
+    why: 'Ripples stay where they are on the water, and each tugged at what was mirrored behind it as you passed. '
+      + 'And on a ride the reflection was drawn only in every second frame.',
+    cure: 'The lake lies calm: ripples only soften what it mirrors, and the sun and the moon lie on it as soft streaks. It is drawn in every frame. '
       + 'On a phone, where it still rests, far things stay where they stood.',
-    where: ['src/draw/turns.ts', 'src/draw/crowd.ts', 'src/style/mirror.ts'], check: 'check/water.cjs',
+    where: ['src/style/shaders/water.ts', 'src/draw/turns.ts', 'src/draw/crowd.ts', 'src/style/mirror.ts'], check: 'check/water.cjs',
   },
   {
     id: 'cuts', name: 'Leaves cut through one another', mended: true,

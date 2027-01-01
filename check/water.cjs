@@ -1,6 +1,6 @@
 const { play } = require('./browser.cjs');
 // Does the lake mirror as a real one does, near and far? What it mirrors is changed for a plain picture, so that
-// it can be read off the water how much is seen of it, and how far the ripples move it.
+// it can be read off the water how much is seen of it. And is it calm: does nothing in it tremble as you go by?
 const READY = 'globalThis.demo && document.body.classList.contains("ready")';
 play(4316, '?still', READY, async (p, must) => {
   await p.evaluate(tools);
@@ -10,15 +10,19 @@ play(4316, '?still', READY, async (p, must) => {
   const said = (key) => seen.map((s) => `${s.far}: ${s[key].toFixed(3)}`).join(', ');
   must('you see into the water at your feet', feet.shine < far.shine * 0.25, said('shine'));
   must('it mirrors more the farther off it is', near.shine < middle.shine && middle.shine < far.shine, said('shine'));
-  must('ripples move what is mirrored', near.upright > 0.5 && near.aside > 0.2, `${said('upright')}; ${said('aside')}`);
-  must('far off they draw it out upright, and hardly move it aside', far.aside < far.upright * 0.15, `${said('upright')}; ${said('aside')}`);
   must('far water does not sparkle as you move', far.sparkle < 0.03, said('sparkle'));
   // by train along the shore: does the picture in the water keep up, or slide with the water and jump back?
   const mac = await p.evaluate(() => glides(1, true));
   const phone = await p.evaluate(() => glides(3, false));
   if (process.env.SAY) console.log({ mac, phone });
-  must('on a ride on a strong machine the lake mirrors what is there in every frame', mac.moved > 0.5 && mac.off < 0.05, JSON.stringify(mac));
-  must('where the reflection has to rest, what it shows hardly slides', phone.moved > 0.5 && phone.off < 1.8, JSON.stringify(phone));
+  must('on a ride on a strong machine the lake mirrors what is there in every frame', mac.moved > 0.3 && mac.off < 0.05, JSON.stringify(mac));
+  must('where the reflection has to rest, what it shows hardly slides', phone.moved > 0.3 && phone.off < 0.5, JSON.stringify(phone));
+  // a smooth ride changes each dot evenly; where it changes back and forth from one frame to the next, the lake trembles
+  for (const [when, step, hour] of [['by day', 1, 11], ['at sunset', 1, 19], ['at night', 1, 22], ['on a phone', 3, 11]]) {
+    const { shake, leaps } = await p.evaluate(([s, h]) => trembles(s, h), [step, hour]);
+    if (process.env.SAY) console.log({ when, shake, leaps });
+    must(`the lake lies calm when you ride past ${when}`, shake < 0.9 && leaps < 0.001, `${shake.toFixed(2)} of 255, ${(leaps * 1000).toFixed(1)} leaps in a thousand`);
+  }
   const foam = await p.evaluate(() => foamy());
   must('foam lies along the shore in thin broken lines, not in sheets', foam > 0.005 && foam < 0.2, `${foam.toFixed(3)} of the shallows is white`);
 });
@@ -64,41 +68,27 @@ function tools() {
   let pictures = null;
 
   const mean = (a) => a.reduce((n, v) => n + v, 0) / a.length;
-  const spread = (a) => Math.sqrt(mean(a.map((v) => (v - mean(a)) ** 2)));
   const row = (at) => Array.from({ length: PART_W }, (_, x) => at(x, PART_H / 2));
-  const column = (at) => Array.from({ length: PART_H }, (_, y) => at(PART_W / 2, y));
-  /** where a line of dots goes from dark to light: as many dots as are light, by how light each is */
-  const edge = (line, dark, light) => line.reduce((n, v, k) => n + Math.min(1, Math.max(0, (v - dark[k]) / Math.max(1, light[k] - dark[k]))), 0);
 
   globalThis.mirrored = (far) => {
     look(far); // the true one first, so that there is one to change
     const { update } = view.mirror;
     const real = uniforms.tMirror.value;
     pictures ??= {
-      dark: paint(() => false), light: paint(() => true), beside: paint((x) => x < SIZE / 2), above: paint((x, y) => y < SIZE / 2),
-      bars: paint((x, y) => y % 16 < 8),
+      dark: paint(() => false), light: paint(() => true), bars: paint((x, y) => y % 16 < 8),
     };
     view.mirror.update = () => {};
     const as = (name, step) => {
       uniforms.tMirror.value = pictures[name];
       return look(far, step);
     };
-    const { time } = world.state;
-    const edges = { beside: [], above: [] };
-    for (let k = 0; k < 6; k++) {
-      world.state.time = time + k * 1.7;
-      const [dark, light] = [as('dark'), as('light')];
-      edges.beside.push(edge(row(as('beside')), row(dark), row(light)));
-      edges.above.push(edge(column(as('above')), column(dark), column(light)));
-    }
-    world.state.time = time;
     const [dark, light] = [row(as('dark')), row(as('light'))];
     const shine = (mean(light) - mean(dark)) / 255;
     const [still, moved] = [row(as('bars')), row(as('bars', 0.03))];
     uniforms.tMirror.value = real;
     view.mirror.update = update;
     return {
-      shine, aside: spread(edges.beside), upright: spread(edges.above),
+      shine,
       sparkle: mean(still.map((v, k) => Math.abs(v - moved[k]))) / 255 / shine,
     };
   };
@@ -130,6 +120,40 @@ function tools() {
     delete view.turns.next;
     view.riding = false;
     return { off, moved: apart(ride[0], ride[3]) };
+  };
+
+  /** Rides along the shore, straight towards the sun or moon across the lake if it stands low, while time runs on. shake: how unevenly a
+   *  dot of the water changes, of 255. leaps: how often by a lot. */
+  globalThis.trembles = (step, hour) => {
+    const { time, hour: was } = world.state;
+    const { high } = view.mirror;
+    view.crowd.group.visible = true;
+    demo.pace.step = step;
+    demo.pace.apply();
+    view.mirror.high = high;
+    view.renderer.setSize(W, H, false);
+    world.state.hour = hour;
+    look(12); // so that the sun and the moon are where they belong
+    const { x, y: z, z: wide, w: deep } = uniforms.uLake.value;
+    const sun = uniforms.uSun.value.clone().setY(0).normalize();
+    const shots = [];
+    for (let k = -4; k < 10; k++) {
+      world.state.time = time + k / 60;
+      const cam = you.aim(W / H);
+      const gone = (k * 2.6) / 60;
+      if (hour > 12) cam.position.set(x - sun.x * wide * 0.85 - sun.z * gone, 1.6, z - sun.z * deep * 0.85 + sun.x * gone);
+      else cam.position.set(22 + gone, 1.6, 24);
+      const [ax, az] = hour > 12 ? [sun.x * 10, sun.z * 10] : [-5.5, -8.35];
+      cam.lookAt(cam.position.x + ax, 0.9, cam.position.z + az);
+      cam.updateMatrixWorld();
+      view.draw(cam, 1 / 60, { w: W, h: H });
+      const g = Object.assign(document.createElement('canvas'), { width: W, height: H }).getContext('2d');
+      g.drawImage(view.renderer.domElement, 0, 0);
+      if (k >= 0) shots.push(g.getImageData(0, H / 2, W, H / 2).data.filter((_, i) => i % 4 === 1));
+    }
+    Object.assign(world.state, { time, hour: was });
+    const uneven = shots.slice(2).flatMap((c, k) => Array.from(c, (v, i) => Math.abs(shots[k][i] - 2 * shots[k + 1][i] + v)));
+    return { shake: mean(uneven), leaps: uneven.filter((v) => v > 24).length / uneven.length };
   };
 
   /** How much of the first half metre of depth is white, over a few waves, from as near as you can stand. */
