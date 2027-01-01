@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Lantern Halt</title>
+<meta name="description" content="A painted village by a railway without an end. Walk about, talk to five neighbors, step inside the bakery, and ride the train.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="icon" href="./icon.svg">
+</head><body>
+<canvas id="view" tabindex="0" aria-label="A village you can walk around"></canvas>
+<div id="veil"></div>
+<header><span id="pace">Measuring</span><span class="row"><button id="who" aria-expanded="false">Neighbors</button><button id="sound" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="on" d="M15 9a4.5 4.5 0 0 1 0 6M17.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></span></header>
+<div id="say" role="status"></div>
+<button id="back" hidden>Back to you</button>
+<div id="acts" hidden></div>
+<section id="talk" hidden aria-live="polite"><img alt=""><div><h2></h2><p></p></div><span class="more" aria-hidden="true"></span></section>
+<footer><output id="hour">4:40 pm</output><input id="day" type="range" min="0" max="1439" value="1000" aria-label="Time of day"></footer>
+<section id="book" hidden aria-label="Neighbors"><div class="head"><h2>Neighbors</h2><button id="shut" aria-label="Close">Close</button></div><p class="hint">Tap someone to see what they are doing now.</p><ul></ul></section>
+<div id="load"><p>Waking the village</p><div><i id="bar"></i></div><small>Sound recordings: National Park Service,<br>Felicity Ford and Frank Schulte</small></div>
+<script type="module" src="./game/village/game.js"></script></body></html>

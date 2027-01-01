@@ -2,6 +2,7 @@ import globals from 'globals';
 import ts from 'typescript-eslint';
 // Only real mistakes: names that do not exist, things nobody uses, and types left open.
 const unused = ['error', { args: 'none', varsIgnorePattern: '^_', caughtErrors: 'none' }];
+// game/village is the trial as it was, and joins when it is made clean (POL-1014)
 export default ts.config(
   {
     files: ['src/**/*.ts', 'studio/**/*.ts', 'test/**/*.ts'], extends: [ts.configs.recommended],

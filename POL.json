@@ -371,7 +371,7 @@
           {
             "code": "POL-1001",
             "title": "A home for painted pictures, outside the history of the code",
-            "status": "in_progress",
+            "status": "done",
             "assignee": "",
             "goal": "The world can grow for years without the repository becoming too large to fetch.",
             "vision": "The map is meant to seem endless. Every remade tree and wheel is a new file, and git never forgets one. This is the quiet piece of plumbing that lets everything else be generous.",
@@ -397,8 +397,8 @@
               {
                 "id": "POL-1001.1",
                 "text": "A fresh clone builds the site with all its art, on this machine and in the deploy workflow.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027: a fresh clone built with its art here, and the deploy workflow built commit 5397d9c; the people of Lantern Halt are served from the published site."
               },
               {
                 "id": "POL-1001.2",
@@ -419,12 +419,12 @@
                 "evidence": "1 January 2027: test/art.ts adds up art/manifest.json and fails above 45 MB for a place, 300 MB for the repository or 800 MB for the game. Each limit is tried with a list that is too large."
               }
             ],
-            "summary": "1 January 2027: a release cannot be made from here. GitHub answered 403: \"Creating, editing, or deleting releases is not permitted for this session type.\" So, as the story allows, packs are committed to art/packs/, 300 MB at most; the lasting answer is POL-1214. The scripts are TypeScript, like the tests: studio/store.ts, fetch-art.ts, send-art.ts. The first pack is the six people of Lantern Halt. Left: see the deploy workflow build with it."
+            "summary": "1 January 2027: a release cannot be made from here. GitHub answered 403: \"Creating, editing, or deleting releases is not permitted for this session type.\" So, as the story allows, packs are committed to art/packs/, 300 MB at most; the lasting answer is POL-1214. The scripts are TypeScript, like the tests: studio/store.ts, fetch-art.ts, send-art.ts. The first pack is the six people of Lantern Halt."
           },
           {
             "code": "POL-1002",
             "title": "The village and the endless line, seen from above, on GitHub Pages",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "",
             "goal": "Anyone can open a page of the real site and walk about Lantern Halt, talk to its five people and ride once round the line.",
             "vision": "The painted world is the game now. This puts it where players are, exactly as Anirudh liked it, before anybody improves a thing.",
@@ -461,23 +461,23 @@
               {
                 "id": "POL-1002.2",
                 "text": "Nothing answers 404, and no other site is asked for anything.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027: `npm run check -- village` plays the village, the bakery and once round the line: nothing answers 404 and no other site is asked. The font is served from public/font/."
               },
               {
                 "id": "POL-1002.3",
                 "text": "First look: size and number of files are written down, and at most 10 MB.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027, 390 x 844: 44 files and 9.4 MB, of which the people are 4.1, the things and animals 1.5, the far land 1.4, 12 tiles 1.2 and the train 1.2. It was 11.1 MB: now only tiles in view are fetched before the first look, and the bakery's inside after it. The check fails at 10 MB."
               },
               {
                 "id": "POL-1002.4",
                 "text": "The old game at the front page is untouched.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027: index.html and src/ are not changed, and the old valley's checks and pictures pass."
               }
             ],
-            "summary": ""
+            "summary": "1 January 2027: village.html holds the trial. At ten places, by day and by lamplight, its picture is the same as the trial's, dot for dot. The check plays walking, the bakery, all five neighbors, boarding, the walk to the engine, once round the line and getting off in the land. Left: the same on the published site (1002.1)."
           },
           {
             "code": "POL-1003",

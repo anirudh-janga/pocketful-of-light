@@ -1,0 +1,109 @@
+const path = require('node:path');
+const { play } = require('./browser.cjs');
+// The painted village, played at the size of a phone held upright: what a visit loads, the bakery, every neighbor,
+// and once round the line. The game's own clock stands still and is stepped by hand, so each run takes the same steps.
+const MOST = 10e6; // bytes before the first look
+const READY = 'document.querySelector("#load")?.classList.contains("off")';
+
+/** Runs in the page: what the check does with the game's own handles. */
+const hands = () => {
+  const S = globalThis.scene;
+  const run = (seconds) => { for (let i = 0; i < seconds * 30; i++) S.live(1 / 30); };
+  const until = (done, seconds) => { for (let i = 0; i < seconds * 30 && !done(); i++) S.live(1 / 30); return done(); };
+  globalThis.requestAnimationFrame = () => 0;
+  globalThis.hands = {
+    run, until,
+    /** Brings a traveler to the platform, waits for the train and steps in. */
+    board() {
+      until(() => S.train.state === 'wait', 400);
+      Object.assign(S.me, { x: -3, y: 9.3, way: [] });
+      S.train.wait = 15;
+      S.board();
+      run(3);
+      return S.me.ride;
+    },
+    /** Rides on for so many seconds, and says how far the traveler ever jumped against the train. */
+    ride(seconds) {
+      let worst = 0;
+      for (let i = 0; i < seconds * 30; i++) {
+        const before = S.me.x - S.train.x;
+        S.live(1 / 30);
+        worst = Math.max(worst, Math.abs(S.me.x - S.train.x - before));
+      }
+      return worst;
+    },
+    press(words) { [...document.querySelectorAll('#acts button')].find((b) => words.test(b.textContent))?.click(); },
+  };
+};
+
+play(4327, 'village.html', READY, async (p, must) => {
+  const failed = [];
+  const strange = [];
+  p.on('response', (r) => r.status() >= 400 && failed.push(r.url()));
+  p.on('request', (r) => /^http/.test(r.url()) && new URL(r.url()).hostname !== 'localhost' && strange.push(r.url()));
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.reload();
+  await p.waitForFunction(READY, null, { timeout: 90000 });
+  const first = await p.evaluate(() => performance.getEntriesByType('resource').map((r) => r.encodedBodySize));
+  const sum = first.reduce((a, b) => a + b, 0);
+  console.log(`the first look at the village: ${first.length} files, ${(sum / 1e6).toFixed(1)} MB`);
+  must('the first look stays small', sum > 1e6 && sum < MOST, `${(sum / 1e6).toFixed(1)} MB`);
+
+  await p.evaluate(hands);
+  await p.addStyleTag({ content: '#load{display:none!important}' });
+  /** Waits until all that is in view has arrived, and draws it. */
+  const settle = async () => {
+    for (let i = 0; i < 200; i++) {
+      const whole = await p.evaluate(() => { const S = globalThis.scene; S.step(); const all = S.keepUp(.5); S.draw(); return all; });
+      if (whole) break;
+      await p.waitForTimeout(30);
+    }
+    return p.evaluate(() => { const S = globalThis.scene; S.keepUp(1); S.draw(); return S.keepUp(1); });
+  };
+  const shot = async (name) => {
+    must(`all of ${name} has arrived`, await settle());
+    if (process.env.REVIEW_DIR) await p.screenshot({ path: path.join(process.env.REVIEW_DIR, `${name}.png`) });
+  };
+  const ask = (what) => p.evaluate(what);
+
+  await shot('village-day');
+  await ask('scene.go(scene.PLACES.shop.x, scene.PLACES.shop.y); hands.run(14)');
+  must('you can walk into the bakery', await ask('!!scene.inHouse(scene.me.x, scene.me.y)'));
+  await settle();
+  must('the inside of the bakery is there', await p.waitForFunction('scene.step(), scene.ready', null, { timeout: 20000 }).then(() => true, () => false));
+
+  for (const [k, name] of (await ask('scene.folk.map((p) => p.id)')).entries()) {
+    await ask(`scene.meet(scene.folk[${k}]); hands.until(() => !document.querySelector('#talk').hidden, 60)`);
+    const said = await ask('[document.querySelector("#talk h2").textContent, document.querySelector("#talk p").textContent]');
+    must(`${name} talks with you`, said[0].toLowerCase().startsWith(name) && said[1].length > 5, said.join(': '));
+    await ask('for (let i = 0; i < 20 && !document.querySelector("#talk").hidden; i++) scene.next()');
+  }
+
+  await ask('scene.clock = 20.5; scene.me.x = -1.2; scene.me.y = -4.9; scene.me.z = 0; scene.me.way = []; scene.back(); scene.cam.cut = 1; hands.run(2)');
+  await shot('village-lamplight');
+
+  await ask('scene.clock = 11');
+  must('you can board the train', await ask('hands.board()'));
+  await ask('scene.train.wait = 0; scene.train.pace = 2; scene.walkTrain(-2, 0); hands.until(() => scene.me.lx > -2.1, 60)');
+  must('you can walk through to the engine', await ask('scene.me.lx > -2.1'), String(await ask('scene.me.lx')));
+  must('the train sets off', await ask('hands.until(() => scene.train.x > 60, 60)'));
+  await shot('village-line');
+  // The ring is one world long: whoever has gone past its end is set back once round, train and all.
+  let worst = 0;
+  let round = false;
+  let far = 0;
+  for (let k = 0; k < 60 && !round; k++) {
+    worst = Math.max(worst, await ask('hands.ride(5)'));
+    const at = await ask('scene.train.x');
+    far = Math.max(far, at);
+    round = at < far - 100;
+  }
+  must('the line leads once round', round, `as far as ${far.toFixed(0)}`);
+  must('nothing jumps on the way', worst < .5, worst.toFixed(2));
+
+  await ask('hands.until(() => scene.train.x > 100 && scene.train.x < 200, 200); hands.press(/Stop here/); hands.until(() => scene.train.state === "wait", 90); hands.press(/Get off/); hands.run(8)');
+  must('you can get off out in the land', await ask('!scene.me.ride && scene.me.x > 90'), String(await ask('[scene.me.ride, scene.me.x, scene.train.state]')));
+  must('and all of it has arrived', await settle());
+  must('everything asked for is there', !failed.length, failed.slice(0, 3).join());
+  must('no other site is asked for anything', !strange.length, strange.slice(0, 3).join());
+});
