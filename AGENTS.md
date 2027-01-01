@@ -1,7 +1,7 @@
 # Working on Pocketful of Light
 
-A painted world along a railway that seems endless, with a camera in your hands. You walk in it from above, raise the camera
-anywhere to stand inside the same place in true 3D, and get to know the people who live there. A web game, for the iPhone first,
+A painted world of many maps along a railway, with a camera in your hands. You walk in it from above, raise the camera
+anywhere to stand inside the same place in true 3D, get to know the people who live there, and come home to a garden of your own. A web game, for the iPhone first,
 then iPad and Mac. This file says the rules for working on it. Keep it true: change it in the same pull request as the code.
 
 - [Where we stand](#where-we-stand) · [The work](#the-work) · [The game](#the-game-in-rules-that-do-not-change) · [Based in reality](#based-in-reality)
@@ -55,13 +55,17 @@ Do it in the same pull request as the work.
 - **The scene is set before the camera view is shown.** Nothing ever pops up. Depth of field works like a real lens.
 - **It is a real camera.** F-stop, shutter time, ISO, focal length and film each do what they do in life, by the standard `lens`. Automatic is the default, so anyone can just point and shoot.
 - **True to the real world, in our own style.** How things are built, sized, move and age is accurate, falling water included. The look stays painted. The standard `real` says how.
-- **It seems endless.** One continuous land along the railway, fetched as you come near and let go behind you. Each place is its own; nothing is used again with new colors.
+- **One map at a time.** Each place along the railway is a map, a page of its own that loads on arrival behind a lovely loading screen and frees all of the last one. So each can hold the best assets. The standard `map` says how. Each place is its own; nothing is used again with new colors.
+- **The player builds only at home.** The traveler's house and its huge garden are the one place to plant, build and hang pictures. Everywhere else the world is as its people made it. The standard `garden` says how it should feel.
+- **Sunday Garden is part of this game.** Its flowers, flower book and water come here. Read that repository, never change it.
 - **People with names,** stories, homes and a day of 24 hours, drawn flat in the look of a hand-painted countryside film. Never name or copy a studio, a film or a character.
 - **Doors open and close** for whoever uses them, in both views, and nobody passes through anything solid. The standard `door` says how.
 - **The train matters.** Walk through it to the engine, sit at a window, get off anywhere.
 - **No timers, scores or failing.** Errands are offered in talk and can be ignored. Coins are a thank you; no place, story or picture is locked behind them.
 - **One hand painted everything.** Every asset has the painted look of the villagers, with natural, flowing shapes. Nothing is blocky or like a toy. The standard `look` says how, step by step.
 - **The look is a subtle painting.** Cozy and cute before realistic, animals most of all. Calm in large areas, rich when you lean in.
+- **Crisp and still from above.** No wind effect over the land in that view; leaves and blades can be told apart. Wind belongs to the camera view and to sound.
+- **The traveler is a man or a woman, with a name the player chose.** Never guess "he" or "she" in a line.
 - **Smooth before anything else.** If a thing is too heavy, make it lighter or leave it out.
 - **Sound is the real world:** recordings of water, wind, birds, animals, tools and trains. Nothing synthesized, nothing shrill.
 - **Nothing changes suddenly in view.** Light, weather, places and detail blend.

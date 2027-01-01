@@ -78,9 +78,7 @@ ${DOOR_GLSL}void main(){
  float dim=mix(1.,.62,open*(1.-lit));
  #if LAND
  {
-  gi=tile;gt=vuv;ge=texelFetch(idx,gi,0);vec3 g=rise();vec2 q=pos;float Hh=g.r*8.;
-  float leaf=g.b*min(Hh,3.);
-  q.x+=leaf*.0076*(sin(time*1.1+pos.x*.9+pos.y*.5)+.5*sin(time*2.3+pos.x*2.1));
+  gi=tile;gt=vuv;ge=texelFetch(idx,gi,0);vec3 g=rise();vec2 q=pos;
   q+=g.g*vec2(.0227*sin(pos.y*9.+time*1.6+2.*sin(pos.x*3.)),.0151*sin(pos.x*7.-time*1.2));
   vec3 d,n;int k=swung>0&&in_<.5?doorway(Hh):-1;vec2 lt=vec2(-1);float shut=1.;
   if(k>=0){vec2 t=across(pos-doA[k].xy,doA[k].zw,doB[k].xy);lt=across(pos-doA[k].xy,doB[k].zw,doB[k].xy);shut=doC[k].z;
@@ -93,9 +91,6 @@ ${DOOR_GLSL}void main(){
   vec3 c=light(d,n);
   if(g.g>0.){float gl=wave(vec2(pos.x*5.5+sin(pos.y*3.)*1.2,pos.y*15.+time*1.5))*wave(vec2(pos.x*3.-time*.5,pos.y*10.-time*.7));
    c+=g.g*smoothstep(.45,1.,gl)*mix(vec3(.42,.38,.30),vec3(.16,.22,.34),dusk);}
-  float green=clamp((c.g-max(c.r,c.b))*5.,0.,1.)*(1.-g.g);
-  c*=1.+green*.10*wave(vec2(pos.x*.55-time*.55,pos.y*.8+time*.18));
-  c*=1.-.15*(1.-dusk)*smoothstep(.1,.9,wave(vec2(pos.x*.16-time*.06,pos.y*.24)));
   if(in_>0.){vec3 a=textureLod(inside,vec3(rq,0.),0.).rgb,b=textureLod(inside,vec3(rq,1.),0.).rgb;
    float fire=.06*sin(time*9.)*sin(time*5.3)*smoothstep(.5,.9,a.r-a.b);c=mix(c,light(a,b*1.1)*(1.+fire),in_);}
   o=vec4(c*dim,1);}
@@ -344,7 +339,7 @@ const seenAt = (u, g, a = 0) => { const [x, y] = spot(u, g); return { x, y, a: p
 const around = (u, g, deg, r, turn = 0) => { const [x, y] = spot(u, g), t = deg + turn; return { x: x + Math.cos(t) * r, y: y + Math.sin(t) * r, a: t + Math.PI }; };
 const onBench = (u, g, r, side) => { const [x, y] = spot(u, g); return { x: x + Math.cos(r) * side, y: y + Math.sin(r) * side, a: r - Math.PI / 2, act: 'sit' }; };
 const mill = house('mill'), inn = house('inn'), boats = house('boathouse');
-const { DOORS, atDoor, home, through, shutFor, swing } = makeDoors({ bake, mill, cottage: house('chaletB'), station: { x: 0, y: T + 4.1, r: 0, s: 1 } });
+const { DOORS, atDoor, home, through, shutFor, swing } = makeDoors({ bake, mill, cottage: house('chaletB', 3), station: { x: 0, y: T + 4.1, r: 0, s: 1 } });
 const PLACES = {
   oven: { ...by(bake, -1.55, .63, 90), act: 'work' }, table: { ...by(bake, -.85, .62, -90), act: 'work' }, counter: { ...by(bake, 1.45, .28, -90), act: 'idle' },
   bedBakery: { ...by(bake, 1.8, .9, 0), act: 'in' }, shop: { ...by(bake, 1.5, -1.1, 90), act: 'idle' },
