@@ -2,7 +2,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { play } = require('./browser.cjs');
 // The camera in the painted village, at the size of a phone held upright: raised and lowered twenty times, a picture that
-// outlives the page, and the view from above as it was. PLACES=20 also takes that many pictures from random places.
+// outlives the page, and the view from above as it was. PLACES=20 also takes that many pictures from random places,
+// and with SELFIES=1 those are of the traveler, every other one with a neighbor.
 const READY = 'document.querySelector("#load")?.classList.contains("off")';
 const TIMES = 20;
 
@@ -66,6 +67,7 @@ play(4333, 'village.html', READY, async (p, must) => {
   await ask('hands.stand(-8.4, -9.3, 16); hands.above()');
   const before = await p.locator('#view').screenshot();
   must('the camera can be raised', await ask('hands.raise()'));
+  await p.waitForFunction('shoot.near(), shoot.gather(), shoot.myPicture()', null, { timeout: 20000, polling: 50 }); // at hand, for a selfie
   await ask('shoot.lower()');
   const first = await ask('hands.chip()');
   for (let k = 1; k < TIMES; k++) await ask('hands.raise().then(() => shoot.lower())');
@@ -76,8 +78,14 @@ play(4333, 'village.html', READY, async (p, must) => {
 
   await ask('hands.raise().then(() => { shoot.draft = 4; return shoot.take(); })');
   must('a picture goes into the album', await ask('shoot.album.length') === 1);
+  await ask('shoot.turnRound(true)');
+  must('the camera turns round to you', await p.waitForFunction('shoot.frame(.05); shoot.MODEL.busy || shoot.MODEL.ready.length ? 0 : shoot.mine.length', null, { timeout: 9000, polling: 50 }).then(() => true, () => false));
+  await ask('shoot.invite(scene.folk[0]); shoot.take()');
+  must('a picture of yourself is told apart', await ask('shoot.album[0].self?.names.length === 2 && shoot.album[0].who[0].kind === "you"'));
+  await ask('shoot.lower()');
+  must('put away, it looks forward again', await ask('!shoot.ME.on && !document.body.classList.contains("selfie")'));
   await open();
-  must('the album outlives the page', await p.waitForFunction('shoot.album.length === 1', null, { timeout: 9000 }).then(() => true, () => false));
+  must('the album outlives the page', await p.waitForFunction('shoot.album.length === 2', null, { timeout: 9000 }).then(() => true, () => false));
 
   await ask('village.back(); scene.me.x = 150; scene.live(.01); shoot.raise()');
   must('out along the line it stays down', !await ask('shoot.up'));
@@ -86,7 +94,12 @@ play(4333, 'village.html', READY, async (p, must) => {
   for (let k = 0; k < (+process.env.PLACES || 0); k++) {
     for (const hour of [13, 21]) {
       await ask(`shoot.up && shoot.lower(); hands.stand(...hands.somewhere(${k}), ${hour})`);
-      await ask(`scene.me.a = ${k * 2.4}; hands.raise().then(() => { shoot.draft = 2; return shoot.take(); })`);
+      await ask(`scene.me.a = ${k * 2.4}; hands.raise().then(() => { shoot.draft = 2; })`);
+      if (process.env.SELFIES) {
+        await ask(`shoot.turnRound(true); Object.assign(shoot.ME, { pose: ['self1', 'self2', 'self3'][${k} % 3], mood: ['smile', 'laugh', 'wink', 'calm'][${k} % 4] }); if (${k} % 2) shoot.invite(scene.folk[${k} % 5])`);
+        await p.waitForFunction('shoot.frame(.1); !shoot.MODEL.busy && !shoot.MODEL.ready.length && shoot.ME.in === (shoot.ME.friend ? 1 : 0)', null, { timeout: 30000, polling: 50 });
+      }
+      await ask('shoot.take()');
       const jpeg = await ask('btoa(new Uint8Array(shoot.album[0].print).reduce((a, x) => a + String.fromCharCode(x), ""))');
       fs.writeFileSync(path.join(process.env.REVIEW_DIR || '.', `place-${k}-${hour}.jpg`), Buffer.from(jpeg, 'base64'));
     }

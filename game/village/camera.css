@@ -82,3 +82,10 @@ body:not(.shooting) #say{bottom:calc(152px + env(safe-area-inset-bottom))}
 .two #lens,.two #turn{width:58px}
 #glass{justify-self:center;font-size:13px;font-weight:700;min-height:0;text-shadow:0 1px 5px #000c}#glass:empty{display:none}
 .low{gap:9px}#finder.exposing #frame::before{content:'Gathering light';position:absolute;inset:0;display:grid;place-items:center;background:#0d0a08c0;font-weight:700}
+
+/* the camera turned round: an arm is as long as it is, so height and numbers give way to poses */
+#flip{display:flex;align-items:center;gap:7px;padding:4px 14px 4px 10px;font-weight:700}
+#flip svg{fill:none;stroke:#3f7a7d;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}#flip circle{fill:#c9493c;stroke:none}
+#flip[aria-pressed=true]{background:#f6c65b}
+.selfie #rise,.selfie #dials :is([data-k=N],[data-k=t],[data-k=iso]),body:not(.selfie) #dials :is([data-k=pose],[data-k=mood],[data-k=friend]){display:none}
+.selfie #frame{box-shadow:0 0 0 200vmax #17120e}
