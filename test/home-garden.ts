@@ -1,8 +1,12 @@
 import fs from 'node:fs';
 import { Room } from '../game/garden/atlas.ts';
+import { Rabbit } from '../game/garden/animals.ts';
+import type { World } from '../game/garden/animals.ts';
 import { Beds, clump, firstPlants } from '../game/garden/beds.ts';
-import { asFlower, builtOf, solids } from '../game/garden/built.ts';
+import { asFlower, builtOf, decks, riseAt, solids } from '../game/garden/built.ts';
+import { Earth, diggable, dugOf } from '../game/garden/dig.ts';
 import type { Plant } from '../game/garden/beds.ts';
+import { flowerOf } from '../game/garden/flowers.ts';
 import type { Flower } from '../game/garden/flowers.ts';
 import type { Picture } from '../game/garden/art.ts';
 import type { Spot } from '../game/garden/geo.ts';
@@ -11,6 +15,7 @@ import { HOME } from '../game/garden/home.ts';
 import { layGround, measure } from '../game/garden/lay.ts';
 import { Life } from '../game/garden/life.ts';
 import { Planting } from '../game/garden/planting.ts';
+import type { Change, Choice } from '../game/garden/planting.ts';
 import { floorOf, floorWith, isOpen, wayTo } from '../game/garden/walk.ts';
 import { cornersOf, fill, frameAt, readFrames, writeFrames } from '../game/home/frames.ts';
 import { ROOM, STREET_DOOR, WALLS } from '../game/home/room.ts';
@@ -159,6 +164,85 @@ const bench2 = setUp('bench', [[-5, -6]], 2)[0];
 must('a bench can be turned', builder.turn(bench2, 8)?.put[0].color === 3);
 const copied = new Beds();
 must('it is kept with the flowers', copied.read(yard.write()) && copied.plants.length === yard.plants.length);
+
+// ---- ponds and paths somebody digs
+const laid = layGround(HOME);
+const untouched = laid.cells.slice();
+const dugYard = new Beds();
+const earth = new Earth(HOME, laid);
+const digger = new Planting(dugYard, {
+  home: (x, y) => {
+    const w = measure(HOME, laid, 'water', x, y);
+    return w < -0.16 ? 'water' : w < 0.1 || measure(HOME, laid, 'path', x, y) < 0.02 ? null : 'land';
+  },
+  bar: () => null,
+  dig: (changed) => void earth.change(dugYard.plants, changed),
+});
+const choose = (id: string, color = 0): Choice => {
+  const f = dugOf(id) ? diggable(dugOf(id)!) : builtOf(id) ? asFlower(builtOf(id)!) : flowerOf(id)!;
+  return { flower: f, color, way: 'one' };
+};
+const stroke = (c: Choice, along: Spot[]): Change[] => {
+  digger.begin();
+  const all = along.map((at) => digger.touch(at, c, along.length > 1));
+  digger.done();
+  return all;
+};
+stroke(choose('daisy'), [[-9, 4]]);
+const daisies = dugYard.plants.length;
+const dug = stroke(choose('pond'), [
+  [-11, 4],
+  [-9, 4],
+  [-7, 4],
+]);
+must(
+  'a pond follows the stroke',
+  [-11, -10, -9, -8, -7].every((x) => measure(HOME, laid, 'water', x, 4) < -0.3),
+);
+must('and is as wide as you chose', measure(HOME, laid, 'water', -9, 4.5) < 0 && measure(HOME, laid, 'water', -9, 5.2) > 0);
+must('a flower in its way is taken up', daisies === 1 && dug.flatMap((c) => c.took).length === 1);
+must('a water lily can grow in it', stroke(choose('waterlily'), [[-10, 4]])[0].put.length === 1);
+
+const across = stroke(choose('bridge', 1), [[-9, 4]])[0].put;
+must('a bridge finds its way across', across.length === 1 && across[0].color !== 1);
+const shore = floorOf(HOME, laid);
+must('nobody walks through the pond', !wayTo(shore, [-9, 2], [-9, 4]) || !isOpen(shore, -9, 4));
+const bridged = floorWith(shore, solids(dugYard.plants), decks(dugYard.plants));
+must('but over the bridge', isOpen(bridged, -9, 4) && !!wayTo(bridged, [-9, 2], [-9, 6]));
+must('which is highest in the middle', riseAt(decks(dugYard.plants)[0], -9, 4) > 0.2 && riseAt(decks(dugYard.plants)[0], -9, 2) === 0);
+const nextVisit = new Beds();
+nextVisit.read(dugYard.write());
+const same = layGround(HOME);
+new Earth(HOME, same).change(nextVisit.plants, nextVisit.plants);
+must(
+  'a garden that was dug up is the same on the next visit',
+  same.cells.every((v, k) => Math.abs(v - laid.cells[k]) < 0.05 || v > 1),
+);
+for (let c; (c = dugYard.undo());) earth.change(dugYard.plants, [...c.put, ...c.took]);
+must(
+  'all of it can be taken back',
+  laid.cells.every((v, k) => v === untouched[k]),
+);
+for (let c; (c = dugYard.redo());) earth.change(dugYard.plants, [...c.put, ...c.took]);
+must('and be done again', measure(HOME, laid, 'water', -9, 4) < -0.3);
+stroke(choose('path'), [
+  [-14, 8],
+  [-10, 8],
+]);
+must('a path is laid', measure(HOME, laid, 'path', -12, 8) < -0.2, measure(HOME, laid, 'path', -12, 8).toFixed(2));
+digger.touch([-12, 8], { ...choose('path'), way: 'take' }, false);
+must('and can be filled in where you touch it', dugYard.plants.filter((p) => p.id === 'path').length > 10);
+
+// a rabbit finds itself in the middle of a new pond
+const hopper = new Rabbit(3, [-9, 4], 0);
+const wetWorld: World = {
+  water: (x, y) => measure(HOME, laid, 'water', x, y),
+  lawn: (x, y) => measure(HOME, laid, 'water', x, y) > 0.12,
+  flower: () => null,
+  ripple: () => undefined,
+};
+for (let t = 0; t < 4 * 30; t++) hopper.live(1 / 30, wetWorld, { x: 9, y: 9 });
+must('a rabbit hops out of a new pond', wetWorld.lawn(hopper.x, hopper.y));
 
 const apart = (id: string): number | undefined => flowers.find((f) => f.id === id)?.apart;
 for (const id of new Set([...HOME.beds, ...HOME.wild].flatMap((b) => b.with ?? [])))

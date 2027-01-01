@@ -71,6 +71,28 @@ play(4329, 'garden.html', 'document.querySelector("dialog.choose")', async (p, m
   for (let n = await plants(); n > kept; n = await plants()) await p.click('.tray [aria-label=Undo]');
   await p.click('.tray .done');
 
+  const draw = async (name, across) => {
+    await p.click('#plant');
+    if (!await p.isVisible('.sets')) await p.click('.flowers .back');
+    await p.click('.sets');
+    await p.click(`.flowers .grid button:has-text("${name}")`);
+    await p.waitForTimeout(600);
+    await p.mouse.move(...across[0]);
+    await p.mouse.down();
+    await p.mouse.move(...across[1], { steps: 12 });
+    await p.mouse.up();
+    await run(1);
+    await p.click('.tray .done');
+  };
+  const own = await plants();
+  await draw('Pond', [[70, 400], [230, 430]]);
+  must('a pond can be dug', await p.evaluate(() => garden.parts.beds.plants.some((q) => q.id === 'pond')));
+  await draw('Little bridge', [[150, 415], [150, 415]]);
+  must('a bridge finds its way over it', await p.evaluate(() => garden.parts.beds.plants.some((q) => q.id === 'bridge')));
+  await shot('garden-pond');
+  await p.evaluate(() => { for (let k = 0; k < 2; k++) garden.step(garden.parts.beds.undo()); });
+  must('and both taken back', await plants() === own && !await p.evaluate(() => garden.parts.beds.plants.some((q) => q.id === 'pond')));
+
   await p.evaluate(() => { garden.hour = 21.9; run(0.1); });
   await shot('garden-lamplight');
   await p.reload();

@@ -171,6 +171,7 @@ export class Rabbit extends Animal {
       return;
     }
     this.z = 0;
+    if (!w.lawn(this.x, this.y) && this.flee(w)) return;
     this.wait -= dt * (shy ? 12 : 1);
     if (this.wait > 0) return;
     if (shy) this.way = Math.atan2(this.y - me.y, this.x - me.x) + (this.r() - 0.5) * 0.9;
@@ -186,6 +187,20 @@ export class Rabbit extends Animal {
     this.hop = 1;
     this.many = Math.max(0, this.many - 1);
     this.wait = this.many ? 0.12 : 2 + this.r() * 8;
+  }
+  /** Something was dug or set up where it sits: off to the nearest grass, hop after hop. */
+  private flee(w: World): boolean {
+    for (let far = 0.25; far < 6; far += 0.25) {
+      for (let k = 0; k < 16; k++) {
+        const a = (k / 16) * TURN;
+        if (!w.lawn(this.x + Math.cos(a) * far, this.y + Math.sin(a) * far)) continue;
+        this.way = a;
+        this.hop = 1;
+        this.wait = 0.1;
+        return true;
+      }
+    }
+    return false;
   }
   private free(w: World): boolean {
     return [0.15, 0.3, 0.45, 0.6, 0.75].every((d) => w.lawn(this.x + Math.cos(this.way) * d, this.y + Math.sin(this.way) * d));

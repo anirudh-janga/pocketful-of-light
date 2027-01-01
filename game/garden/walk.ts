@@ -1,3 +1,5 @@
+import { isOn } from './built.ts';
+import type { Deck } from './built.ts';
 import type { Spot } from './geo.ts';
 import { measure } from './lay.ts';
 import type { Ground } from './lay.ts';
@@ -49,9 +51,15 @@ export function floorOf(p: Place, g: Ground): Floor {
   return { x0, y0, wide, high, open };
 }
 
-/** The same floor with round things on it that were set up later. */
-export function floorWith(f: Floor, solid: readonly (readonly [number, number, number])[]): Floor {
+/** The same floor with what was set up later: bridges to walk on, and round things in the way. */
+export function floorWith(f: Floor, solid: readonly (readonly [number, number, number])[], bridges: readonly Deck[] = []): Floor {
   const open = f.open.slice();
+  for (const d of bridges) {
+    for (let i = 0; i < open.length; i++) {
+      const [x, y] = spotOf(f, i);
+      if (Math.abs(x - d.x) < d.along && Math.abs(y - d.y) < d.along && isOn(d, x, y)) open[i] = 1;
+    }
+  }
   for (const [x, y, r] of solid) {
     const far = r + 0.12;
     for (let i = Math.floor((x - far - f.x0) / CELL); i <= (x + far - f.x0) / CELL; i++)

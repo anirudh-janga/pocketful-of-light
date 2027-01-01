@@ -1,9 +1,10 @@
 import { COLORS, FLOWERS, OTHERS, REGIONS, tall, THANKS } from './flowers.ts';
 import type { Chapter, Flower } from './flowers.ts';
 import { BUILT, asFlower } from './built.ts';
+import { DUG, diggable } from './dig.ts';
 import { dot, make, pictureOf } from './make.ts';
 // The flower book: an atlas of every flower that can be planted, by the part of the world it comes from and by its season.
-const SETS = BUILT.map(asFlower);
+const SETS = [...DUG.map(diggable), ...BUILT.map(asFlower)];
 const plain = (s: string): string => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 export class Book {
@@ -79,7 +80,7 @@ export class Book {
     const e = make('button', { type: 'button', className: 'sets' }, make('img', { alt: '', src: pictureOf(this.folder, house) }));
     e.append(
       make('b', { textContent: 'To set up between the flowers' }),
-      make('small', { textContent: 'Fences, hedges, benches, a summer house' }),
+      make('small', { textContent: 'Ponds, paths, fences, a bridge, a summer house' }),
     );
     e.addEventListener('click', () => {
       this.show('To set up', false, this.flowers(SETS));
@@ -126,8 +127,8 @@ export class Book {
         const e = this.card(
           f,
           f.name,
-          ...(f.built
-            ? [make('small', { textContent: f.built.long ? 'Draw a line' : 'Tap where it goes' })]
+          ...(f.built || f.dug
+            ? [make('small', { textContent: f.dug || f.built?.long ? 'Draw a line' : 'Tap where it goes' })]
             : [
                 make('i', { className: 'latin', textContent: f.latin }),
                 make('small', { textContent: `${f.native}, ${tall(f.height)}` }),

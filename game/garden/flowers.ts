@@ -1,6 +1,7 @@
 import type { FlowerSheet } from './art.ts';
 import type { Home } from './beds.ts';
 import type { Built } from './built.ts';
+import type { Dug } from './dig.ts';
 import list from './flowers.json' with { type: 'json' };
 // The flower book's contents: everything known of each flower, and the parts of the world they come from.
 
@@ -23,6 +24,8 @@ export interface Flower {
   sheet: number[];
   /** Not a flower at all, but something that is set up. */
   built?: Built;
+  /** Or something that is dug. */
+  dug?: Dug;
 }
 export const FLOWERS: readonly Flower[] = list as Flower[];
 export const flowerOf = (id: string): Flower | undefined => FLOWERS.find((f) => f.id === id);

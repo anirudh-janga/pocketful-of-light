@@ -1,7 +1,10 @@
 import { Beds, clump } from './beds.ts';
 import type { Home, Plant } from './beds.ts';
-import { builtOf, reach, wayOf } from './built.ts';
+import { angleOf, builtOf, reach, wayOf } from './built.ts';
 import type { Built } from './built.ts';
+import { apartOf, dugOf, sizeOf } from './dig.ts';
+import type { Dug } from './dig.ts';
+import { flowerOf } from './flowers.ts';
 import type { Flower } from './flowers.ts';
 import type { Spot } from './geo.ts';
 import type { Way } from './tray.ts';
@@ -13,6 +16,12 @@ const MOST = 6000;
 export interface Ground {
   /** What grows at a spot: in the lawn, at the water's edge, in the water, or null where nothing can be planted. */
   home(x: number, y: number): Home | null;
+  /** Whether somebody can stand here with dry feet, on a path as well as on the lawn. */
+  dry?(x: number, y: number): boolean;
+  /** Why a patch of this size cannot be dug here, or null if it can. */
+  bar?(d: Dug, x: number, y: number, r: number): string | null;
+  /** These patches came or went, so the ground is another now. */
+  dig?(changed: readonly Plant[]): void;
 }
 export interface Choice {
   flower: Flower;
@@ -53,6 +62,7 @@ export class Planting {
 
   /** A touch, or the next spot of a drag. */
   touch(at: Spot, { flower, color, way }: Choice, dragging: boolean): Change {
+    if (flower.dug) return way === 'take' ? this.fill(at, flower.dug) : this.dig(at, flower.dug, Math.max(0, color), dragging);
     if (way === 'take') {
       const took: Plant[] = [];
       for (let p; (p = this.beds.nearest(...at, REACH)) && took.length < (dragging ? 40 : 1);) {
@@ -98,6 +108,50 @@ export class Planting {
     return { put, took: [], why: put.length || dragging ? undefined : 'There is no room left just here.' };
   }
 
+  /** Digs along the stroke. Flowers that cannot live in what is there now are taken up. */
+  private dig(at: Spot, d: Dug, size: number, dragging: boolean): Change {
+    const r = d.sizes[size];
+    const step = apartOf(r);
+    const put: Plant[] = [];
+    let why: string | undefined;
+    for (let n = 0; n < 60; n++) {
+      const left = this.last ? Math.hypot(at[0] - this.last[0], at[1] - this.last[1]) : 0;
+      if (this.last && left < step) break;
+      const k = step / left;
+      const to: Spot = this.last ? [this.last[0] + (at[0] - this.last[0]) * k, this.last[1] + (at[1] - this.last[1]) * k] : at;
+      this.last = to;
+      why = this.ground.bar?.(d, ...to, r) ?? undefined;
+      if (this.beds.plants.length >= MOST) return { ...FULL, put };
+      if (why) continue;
+      const p: Plant = { id: d.id, color: size, x: Math.round(to[0] * 100) / 100, y: Math.round(to[1] * 100) / 100, seed: this.seed++ };
+      this.beds.put(p);
+      put.push(p);
+    }
+    return { put, took: this.uproot(put), why: put.length || dragging ? undefined : why };
+  }
+  /** Fills in what was dug here. */
+  private fill(at: Spot, d: Dug): Change {
+    const p = this.beds.nearest(...at, Math.max(...d.sizes), d.id);
+    if (!p || Math.hypot(p.x - at[0], p.y - at[1]) > sizeOf(d, p))
+      return { put: [], took: [], why: this.last ? undefined : `Touch a ${d.id} that you made.` };
+    this.last = at;
+    this.beds.take(p);
+    return { put: [], took: [p, ...this.uproot([p])] };
+  }
+  /** Lays the ground anew, and takes up whatever cannot live there any more. */
+  private uproot(changed: readonly Plant[]): Plant[] {
+    if (!changed.length) return [];
+    this.ground.dig?.(changed);
+    const took = this.beds.plants.filter((q) => {
+      if (dugOf(q.id) || !changed.some((p) => Math.hypot(p.x - q.x, p.y - q.y) < sizeOf(dugOf(p.id)!, p) + 1)) return false;
+      const home = this.ground.home(q.x, q.y);
+      const b = builtOf(q.id);
+      return b ? !b.deck && home === 'water' : !home || !LIVES[flowerOf(q.id)?.home ?? 'land'].includes(home);
+    });
+    for (const q of took) this.beds.take(q);
+    return took;
+  }
+
   /** Sets something up. What comes in lengths is laid along the stroke, each length turned the way the finger went. */
   private setUp(at: Spot, b: Built, turned: number, dragging: boolean): Change {
     if (this.beds.plants.length >= MOST) return FULL;
@@ -117,8 +171,9 @@ export class Planting {
     }
     if (dragging && this.last) return { put: [], took: [] };
     this.last = at;
-    const p = this.stand(at, b, turned);
-    return p ? { put: [p], took: [] } : { put: [], took: [], why: 'There is no room for it just here.' };
+    const p = b.deck ? this.cross(at, b, turned) : this.stand(at, b, turned);
+    const why = b.deck ? 'The water is too wide for it here. Try where it is narrow.' : 'There is no room for it just here.';
+    return p ? { put: [p], took: [] } : { put: [], took: [], why };
   }
   private stand(at: Spot, b: Built, color: number): Plant | null {
     const near = (p: Plant): boolean => {
@@ -126,10 +181,29 @@ export class Planting {
       const room = other && (b.long && other.long ? Math.min(b.long, other.long) * 0.55 : (reach(b) + reach(other)) * 0.8);
       return !!room && Math.hypot(p.x - at[0], p.y - at[1]) < room;
     };
-    if (this.ground.home(...at) === 'water' || !this.ground.home(...at) || this.beds.plants.some(near)) return null;
+    if (b.deck ? !this.spans(at, b, color) : !this.ground.home(...at) || this.ground.home(...at) === 'water') return null;
+    if (this.beds.plants.some(near)) return null;
     const p: Plant = { id: b.id, color, x: Math.round(at[0] * 100) / 100, y: Math.round(at[1] * 100) / 100, seed: this.seed++ };
     this.beds.put(p);
     return p;
+  }
+  /** Whether a bridge would have both its ends on dry ground. */
+  private spans([x, y]: Spot, b: Built, way: number): boolean {
+    const a = angleOf(b, way);
+    const dry = this.ground.dry ?? ((u, v) => ![null, 'water'].includes(this.ground.home(u, v)));
+    return [-1, 1].every((k) => dry(x + Math.cos(a) * b.deck![0] * k, y + Math.sin(a) * b.deck![0] * k));
+  }
+  /** A bridge finds its own way over the water: turned as you chose if that fits, or else the nearest way that does. */
+  private cross(at: Spot, b: Built, turned: number): Plant | null {
+    for (const slide of [0, 0.3, -0.3, 0.6, -0.6]) {
+      for (let k = 0; k < b.ways; k++) {
+        const way = (turned + k) % b.ways;
+        const a = angleOf(b, way);
+        const p = this.stand([at[0] + Math.cos(a) * slide, at[1] + Math.sin(a) * slide], b, way);
+        if (p) return p;
+      }
+    }
+    return null;
   }
   /** Turns what was set up last a little further, or says null when it is gone. */
   turn(p: Plant, ways: number): Change | null {
