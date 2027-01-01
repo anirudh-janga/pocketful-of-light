@@ -3,7 +3,7 @@ import { between, must } from './say.ts';
 // The doors of the village: nobody is in a doorway before its door is open, and it shuts behind them.
 const house = (x: number, y: number, r: number, s = 1): { x: number; y: number; r: number; s: number } => ({ x, y, r, s });
 const { DOORS, atDoor, ofDoor, through, shutFor, swing } = makeDoors({
-  bake: { ...house(-9, -4, .3, 1.1), door: -.9 }, mill: house(8, -11, -.2), cottage: house(0, -12, .35, 1.15), station: house(0, 11, 0),
+  bake: { ...house(-9, -4, .3, 1.1), door: -.9 }, mill: house(8, -11, -.2), cottage: house(0, -12, .35, 1.15), station: house(0, 11, 0), own: house(9, 9, -.3, 1.15),
 });
 const [shop] = DOORS;
 for (const d of DOORS) {
@@ -40,3 +40,12 @@ between('nobody waits long at a door', waited, 0, 20);
 between('it swings no further than it can', widest, .9, 1.02);
 must('it shuts behind them, with one sound each way', shop.open === 0 && heard.join() === 'open,shut', heard.join());
 must('the other doors stay shut', DOORS.slice(1).every((d) => d.open === 0));
+
+// the traveler's own door minds only the traveler, and only when they mean to go in
+const own = DOORS[4];
+const stands = { ...atDoor(own, 0, -.6), ride: false, step: 0, way: null, goingIn: false };
+for (let t = 0; t < 30; t++) swing(1 / 30, [], stands, () => {});
+must('your own door stays shut as you pass', own.open === 0);
+stands.goingIn = true;
+for (let t = 0; t < 30; t++) swing(1 / 30, [], stands, () => {});
+between('and opens when you mean to go in', own.open, .9, 1.02);

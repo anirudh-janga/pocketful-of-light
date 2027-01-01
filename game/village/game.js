@@ -6,6 +6,8 @@ import { DATA } from './data.js';
 import { DOOR_GLSL, makeDoors } from './doors.js';
 import { VILLAGERS } from './villagers.js';
 import { WORLD } from './world.js';
+import { Curtain, freeOnLeaving, travel } from '../maps/curtain.ts';
+import { keepHour, keptHour } from '../garden/hour.ts';
 import { Traveler } from '../people/traveler.ts';
 import './look.css';
 
@@ -340,7 +342,8 @@ const seenAt = (u, g, a = 0) => { const [x, y] = spot(u, g); return { x, y, a: p
 const around = (u, g, deg, r, turn = 0) => { const [x, y] = spot(u, g), t = deg + turn; return { x: x + Math.cos(t) * r, y: y + Math.sin(t) * r, a: t + Math.PI }; };
 const onBench = (u, g, r, side) => { const [x, y] = spot(u, g); return { x: x + Math.cos(r) * side, y: y + Math.sin(r) * side, a: r - Math.PI / 2, act: 'sit' }; };
 const mill = house('mill'), inn = house('inn'), boats = house('boathouse');
-const { DOORS, atDoor, home, through, shutFor, swing } = makeDoors({ bake, mill, cottage: house('chaletB', 3), station: { x: 0, y: T + 4.1, r: 0, s: 1 } });
+const { DOORS, atDoor, home, through, shutFor, swing } = makeDoors({ bake, mill, cottage: house('chaletB', 3), station: { x: 0, y: T + 4.1, r: 0, s: 1 }, own: house('chaletB') });
+const FRONT = DOORS[4], STEP = atDoor(FRONT, 0, -.9);
 const PLACES = {
   oven: { ...by(bake, -1.55, .63, 90), act: 'work' }, table: { ...by(bake, -.85, .62, -90), act: 'work' }, counter: { ...by(bake, 1.45, .28, -90), act: 'idle' },
   bedBakery: { ...by(bake, 1.8, .9, 0), act: 'in' }, shop: { ...by(bake, 1.5, -1.1, 90), act: 'idle' },
@@ -412,7 +415,7 @@ const near = (x, y, r) => clamp(1 - Math.hypot(U(x, y) - cam.u, V(x, y) - cam.v)
 const say = (t, s = 4) => { const e = $('#say'); e.textContent = t; e.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(() => e.classList.remove('on'), s * 1000); };
 const back = () => { cam.free = 0; cam.follow = null; $('#back').hidden = true; };
 function go(x, y, then) {
-  if (me.ride) return;
+  if (me.ride || me.goingIn) return;
   me.pet = 0;
   me.way = now(seek(me.x, me.y, x, y, false));
   if (me.way.length && open(x, y)) me.way[me.way.length - 1] = [x, y];
@@ -423,6 +426,19 @@ function go(x, y, then) {
   if (e) bits.push({ k: 10, x: e[0], y: e[1], z: floor(...e), s: .3, l: .7, t: 0, vx: 0, g: 0 });
   else if (then) { me.then = null; then(); }
 }
+// your own house: you walk up to the door, it opens, and behind it lies another place
+const awayFrom = (d) => Math.hypot(me.x - STEP.x, me.y - STEP.y) > d;
+function goHome() {
+  if (me.ride) return say('Your home is in the village. Get off at Lantern Halt.');
+  go(STEP.x, STEP.y, () => {
+    if (awayFrom(.5)) return;
+    const in_ = atDoor(FRONT, 0, .3);
+    me.goingIn = true; me.way = [[in_.x, in_.y]];
+    me.then = () => { keepHour(clock); travel({ page: './home.html', title: 'Your home', words: 'Somebody left the fire on for you' }); };
+  });
+}
+/** True where the tapped thing stands on your own house. */
+const onHome = (x, y) => { const h = FRONT.h, a = x - h.x, b = y - h.y, c = Math.cos(h.r), s = Math.sin(h.r); return Math.abs(a * c + b * s) < 1.9 * h.s && Math.abs(b * c - a * s) < 1.5 * h.s; };
 function pet(c, cow) {
   const s = cow ? [1.2, -.75] : [.2, -.95];
   go(c.x + s[0], c.y + s[1], () => {
@@ -462,10 +478,10 @@ function whistle() {
 // the few things you can do where you stand on the train
 const acts = $('#acts');
 function offer() {
-  const cab = me.ride && !me.hop && me.lx > -2.1, w = train.state === 'wait', k = !me.ride || me.hop ? '' : `${w ? 'w' : ''}${train.halt ? 'h' : ''}${cab ? 'c' : ''}${train.pace}`;
-  if (offer.k === k) return;
-  offer.k = k;
-  const L = !k ? [] : [...(w ? [['Get off', getOff], ['Depart', () => { train.wait = 0; }]] : []), ...(cab ? [['Whistle', whistle], ...(w ? [] : [['Slower', () => { train.pace = Math.max(0, train.pace - 1); }], ['Faster', () => { train.pace = Math.min(2, train.pace + 1); }]])] : w ? [] : [['To the engine', () => walkTrain(-1.25, -.1)]]), ...(w || train.halt ? [] : [['Stop here', halt]])];
+  const cab = me.ride && !me.hop && me.lx > -2.1, w = train.state === 'wait', k = !me.ride || me.hop ? '' : `${w ? 'w' : ''}${train.halt ? 'h' : ''}${cab ? 'c' : ''}${train.pace}`, door = !me.ride && !me.hop && !me.goingIn && !awayFrom(1.8);
+  if (offer.k === k + door) return;
+  offer.k = k + door;
+  const L = door ? [['Go inside', goHome]] : !k ? [] : [...(w ? [['Get off', getOff], ['Depart', () => { train.wait = 0; }]] : []), ...(cab ? [['Whistle', whistle], ...(w ? [] : [['Slower', () => { train.pace = Math.max(0, train.pace - 1); }], ['Faster', () => { train.pace = Math.min(2, train.pace + 1); }]])] : w ? [] : [['To the engine', () => walkTrain(-1.25, -.1)]]), ...(w || train.halt ? [] : [['Stop here', halt]])];
   acts.replaceChildren(...L.map(([t, f]) => { const b = document.createElement('button'); b.textContent = t; b.addEventListener('click', () => { wake(); f(); }); return b; }));
   acts.hidden = !L.length;
 }
@@ -509,12 +525,13 @@ $('#talk').addEventListener('click', next);
 function book(show) {
   $('#book').hidden = !show; $('#who').setAttribute('aria-expanded', show);
   if (!show) return;
+  const own = entry('home', 'Your home', 'The house behind the square', 'Walk there, and go in', () => { book(false); goHome(); });
   const you = entry(Traveler.who, Traveler.name, 'You', 'Change your name or your looks', () => { book(false); Traveler.choose(); });
-  $('#book ul').replaceChildren(you, ...folk.map((p) => entry(p.id, p.name, p.role, `Now: ${doing(p).replace(/^./, (c) => c.toLowerCase())}`, () => { book(false); watch(p); })));
+  $('#book ul').replaceChildren(you, own, ...folk.map((p) => entry(p.id, p.name, p.role, `Now: ${doing(p).replace(/^./, (c) => c.toLowerCase())}`, () => { book(false); watch(p); })));
 }
 function entry(id, name, role, more, then) {
   const li = document.createElement('li'), b = document.createElement('button'), i = document.createElement('img'), d = document.createElement('span');
-  i.src = `${HERE}/people/${id}-face.webp`; i.alt = '';
+  i.src = id === 'home' ? 'art/maps/curtain/home.webp' : `${HERE}/people/${id}-face.webp`; i.alt = '';
   const nm = document.createElement('b'), r = document.createElement('small'), w = document.createElement('small');
   nm.textContent = name; r.textContent = role; w.textContent = more;
   d.append(nm, r, w); b.append(i, d); li.append(b);
@@ -559,6 +576,7 @@ function tap(px, py) {
   const z = heightAt(u, v), [gx, gy] = ground(u, v - z * CP), [hx, hy] = ground(u, v - .12 * CP);
   if (inNow && inHouse(hx, hy, .1)) return go(hx, hy);
   if (!inNow && z > .5 && inHouse(gx, gy, .5)) { const d = by(bake, -.95, -1.25); return go(d.x, d.y); }
+  if (z > .3 && onHome(gx, gy)) return goHome();
   go(gx, gy);
 }
 let hm = null;
@@ -593,6 +611,7 @@ addEventListener('keydown', (e) => {
     e.preventDefault(); wake();
     if (talk.who) return next();
     if (me.ride) return train.state === 'wait' ? getOff() : whistle();
+    if (!awayFrom(1.8)) return goHome();
     const d = (c) => Math.hypot(c.x - me.x, c.y - me.y), c = [...cows, ...sheep, ...folk.filter((p) => !p.hidden)].sort((a, b) => d(a) - d(b))[0];
     if (d(c) < 3) { if (c.story) meet(c); else pet(c, cows.includes(c)); } else if (Math.abs(me.y - T) < 4) board();
     return;
@@ -735,7 +754,7 @@ function live(dt) {
   else {
     const kx = (keys.has('d') || keys.has('arrowright')) - (keys.has('a') || keys.has('arrowleft')), ky = (keys.has('w') || keys.has('arrowup')) - (keys.has('s') || keys.has('arrowdown'));
     let dx = 0, dy = 0;
-    if (kx || ky) { me.way = []; me.then = null; me.pet = 0; if (cam.free || cam.follow) back(); dx = kx * rx + ky * fx; dy = kx * ry + ky * fy; const l = Math.hypot(dx, dy); dx /= l; dy /= l; wake(); if (talk.who) { talk.pages = []; page(); } }
+    if ((kx || ky) && !me.goingIn) { me.way = []; me.then = null; me.pet = 0; if (cam.free || cam.follow) back(); dx = kx * rx + ky * fx; dy = kx * ry + ky * fy; const l = Math.hypot(dx, dy); dx /= l; dy /= l; wake(); if (talk.who) { talk.pages = []; page(); } }
     else if (me.way.length) {
       const [a, b] = me.way[0]; dx = a - me.x; dy = b - me.y; const l = Math.hypot(dx, dy);
       if (l < .06) { me.way.shift(); if (!me.way.length && me.then) { const f = me.then; me.then = null; f(); } dx = dy = 0; } else { dx /= l; dy /= l; }
@@ -915,7 +934,7 @@ async function fetched(f, count) {
   const r = await fetch(f);
   if (!r.ok) throw Error(f);
   const b = await r.blob();
-  if (count) { got[f] = 1; $('#bar').style.transform = `scaleX(${Object.keys(got).length / FIRST})`; }
+  if (count) { got[f] = 1; Curtain.share(Object.keys(got).length / FIRST); }
   return b;
 }
 const bitmap = async (f, count) => createImageBitmap(await fetched(f, count), RAW);
@@ -1041,6 +1060,9 @@ addEventListener('resize', fit);
 new ResizeObserver(fit).observe(cv);
 document.addEventListener('visibilitychange', () => { log.length = 0; if (ac) document.hidden ? ac.suspend() : ac.resume(); });
 const FIRST = 10 + DRAWN.length;
+freeOnLeaving(gl); Curtain.share(0);
+// whoever comes out of their own house stands before its door, at the hour it was inside
+if (location.hash === '#home') { Object.assign(me, { x: STEP.x, y: STEP.y, a: FRONT.h.r - Math.PI / 2 }); clock = keptHour(); history.replaceState(null, '', './village.html'); }
 fit();
 (async () => {
   for (const p of folk) folkLive(p, .001);
@@ -1056,11 +1078,11 @@ fit();
   // until the bakery has come, a single grey dot stands in for it
   gl.activeTexture(gl.TEXTURE0 + UNIT.inside); if (!roomReady) shelf('inside', 1, 1, 3);
   for (let k = 0; k < 200 && !keepUp(.02, true); k++) await new Promise((r) => setTimeout(r, 30));
-  fit(); draw(); $('#load').classList.add('off');
+  fit(); draw(); Curtain.open();
   Traveler.on(dress); dress();
-  Traveler.ready.then(() => say(`Welcome, ${Traveler.said}. Tap to walk. Tap a neighbor to talk. Tap the train to ride out into the land.`, 7));
+  if (awayFrom(.1)) Traveler.ready.then(() => say(`Welcome, ${Traveler.said}. Tap to walk. Tap a neighbor to talk. Tap the train to ride out into the land.`, 7));
   requestAnimationFrame((t) => { started = last = t; requestAnimationFrame(frame); });
-})().catch((e) => { $('#load p').textContent = 'The pictures did not arrive. Please reload the page.'; console.error(e); });
+})().catch((e) => { Curtain.trouble('The village did not load. Check your connection, and try once more.'); console.error(e); });
 cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); location.reload(); });
 // what the camera (camera.js) needs to know about the village
 window.village = {
