@@ -815,7 +815,7 @@ tabs.replaceChildren(...Object.entries(DIALS).map(([k, d]) => { const b = docume
 chips();
 addEventListener('resize', () => window.shoot.up && layout());
 setTimeout(function quiet() {
-  if (!window.shoot.up && A.isHere() && $('#load').classList.contains('off')) {
+  if (!window.shoot.up && A.isHere() && $('#curtain').classList.contains('up')) {
     if (!P) setUp();
     const ok = prepared();
     if (raise.wait) { label.textContent = `Getting ready ${Math.round(raise.part * 100)}%`; if (raise.part !== raise.was) { raise.was = raise.part; raise.wait = performance.now(); } if (ok || performance.now() - raise.wait > 20000) { if (!A.talking && !me.hop) open(); } }

@@ -5,15 +5,16 @@
  * The houses come as they stand in the village: x, y, r (turned) and s (size).
  * In a door's own measure x runs across it from its middle, and y goes into the house from its face.
  */
-export function makeDoors({ bake, mill, cottage, station }) {
+export function makeDoors({ bake, mill, cottage, station, own }) {
   // c: the middle on its wall. w: how wide. f: how far the face lies before the middle of the house. z0, z1: its feet and its top
   const DOORS = [
     { h: bake, c: bake.door, w: .76, f: -2.24, z0: .09, z1: 1.47 },
     { h: mill, c: 0, w: .60, f: -1.3, z0: .02, z1: 1.22 },
     { h: station, c: 0, w: .72, f: -1.0, z0: .475, z1: 1.825 },
     { h: cottage, c: 0, w: .5, f: -1.1, z0: .325, z1: 1.275 },
+    { h: own, c: 0, w: .5, f: -1.1, z0: .325, z1: 1.275 }, // the traveler's own
   ].map((d) => ({ ...d, s: d.h.s, open: 0, a: 0, v: 0, hold: 0 }));
-  const shop = DOORS[0];
+  const shop = DOORS[0], front = DOORS[4];
 
   /** A place at a door, in the village. */
   const atDoor = (d, x, y) => {
@@ -59,7 +60,7 @@ export function makeDoors({ bake, mill, cottage, station }) {
   function swing(dt, folk, me, sound) {
     for (const d of DOORS) {
       const isAt = (p, r) => { const q = ofDoor(d, p.x, p.y); return Math.hypot(q[0], q[1] * .8) < r && Math.abs(q[0]) < .75; };
-      const mine = d === shop && !me.ride && isAt(me, me.step || me.way.length ? 1.15 : .55);
+      const mine = d === shop && !me.ride && isAt(me, me.step || me.way.length ? 1.15 : .55) || d === front && me.goingIn && isAt(me, 1.3);
       const wanted = mine || folk.some((p) => !p.hidden && (p.way?.length || p.fade) && isAt(p, 1.15));
       d.hold = wanted ? .35 : Math.max(0, d.hold - dt);
       const to = d.hold > 0 ? 1 : 0, t = Math.min(dt, .04);

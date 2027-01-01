@@ -5,7 +5,7 @@ import { Indoors } from './indoors.ts';
 // The page of the traveler's own room.
 const DOORS = {
   garden: { page: './garden.html', title: 'Your garden', words: 'The grass is still wet from the morning' },
-  village: { page: './village.html', title: 'Lantern Halt', words: 'Down the path and over the rails' },
+  village: { page: './village.html#home', title: 'Lantern Halt', words: 'Down the path and over the rails' },
 };
 const byId = (id: string): HTMLElement => document.getElementById(id)!;
 

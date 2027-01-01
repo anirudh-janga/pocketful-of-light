@@ -113,6 +113,8 @@ test/  check/   checks without and with a browser
 - **The curtain** (`game/maps/curtain.ts`) closes over the place you leave and opens over the next. To add a place: make its page, put `<div id="curtain">` with its title and a line
   in it and link `game/maps/curtain.css` in the head, so that it is there from the first moment. Call `Curtain.share` as files arrive, `Curtain.open` when everything in the first
   view is there, `freeOnLeaving` once, and `travel` to go on. Add the page to `vite.config.ts`, and to the list of pages in `public/sw.js`.
+- **The traveler's own door** in the village (`goHome` in `game/village/game.js`) is the pattern for a way into another map: walk up, the door opens, step over the sill, then `travel`.
+  The hour goes along (`game/garden/hour.ts`), and an address such as `village.html#home` says where you come out.
 - **What a place remembers** is in the browser's storage under a name of its own, with a version number.
 
 ### The garden

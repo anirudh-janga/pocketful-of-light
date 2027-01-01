@@ -5,7 +5,7 @@ export interface Door {
 }
 export type Spot = [x: number, y: number];
 interface Walker { x: number; y: number; way: Spot[] | null }
-export function makeDoors(houses: { bake: House & { door: number }; mill: House; cottage: House; station: House }): {
+export function makeDoors(houses: { bake: House & { door: number }; mill: House; cottage: House; station: House; own: House }): {
   DOORS: Door[];
   atDoor(d: Door, x: number, y: number): { x: number; y: number };
   ofDoor(d: Door, x: number, y: number): Spot;
@@ -13,7 +13,7 @@ export function makeDoors(houses: { bake: House & { door: number }; mill: House;
   through(way: Spot[], x: number, y: number): Spot[];
   shutFor(x: number, y: number, nx: number, ny: number): boolean;
   swing(
-    dt: number, folk: (Walker & { hidden: boolean; fade: number })[], me: Walker & { ride: boolean; step: number },
+    dt: number, folk: (Walker & { hidden: boolean; fade: number })[], me: Walker & { ride: boolean; step: number; goingIn?: boolean },
     sound: (d: Door, loud: number, high: number) => void,
   ): void;
 };

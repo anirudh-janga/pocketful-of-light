@@ -36,9 +36,5 @@ h2{margin:0;font-size:17px;font-weight:700}p{margin:0}
 #book img{width:58px;height:58px;border-radius:10px;background:#dcc79a;flex:none}
 #book b{display:block;font-weight:700}#book small{display:block;font-size:14px;color:#6d5543;line-height:1.3}
 #veil{position:fixed;inset:0;background:#15211a;opacity:0;pointer-events:none;transition:opacity 1s}#veil.on{opacity:1}
-#load{position:fixed;inset:0;display:grid;place-content:center;gap:14px;background:#24382c;color:#fbf1dc;text-align:center;transition:opacity .7s}
-#load.off{opacity:0;pointer-events:none}#load p{font-size:22px}#load small{font-size:14px;opacity:.75}
-#load div{width:220px;height:8px;border-radius:4px;background:#ffffff26;overflow:hidden;justify-self:center}
-#bar{display:block;height:100%;background:#f4b95c;transform:scaleX(0);transform-origin:left;transition:transform .2s}
 @media(prefers-reduced-motion:reduce){#talk .more{animation:none}}
 #acts{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:8px;width:max-content;max-width:calc(100vw - 24px)}#acts button{white-space:nowrap}#acts:not([hidden])~#none{}body:has(#acts:not([hidden])) #say{bottom:calc(144px + env(safe-area-inset-bottom))}
