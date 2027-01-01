@@ -7,8 +7,9 @@ import { firnmere } from '../src/map/firnmere.ts';
 import { coverOf } from '../src/map/colours.ts';
 import { Land } from '../src/map/land.ts';
 import { MOST, grown, thick } from '../src/style/shaders/grass.ts';
+import { HALF } from '../src/things/garden.ts';
 import { NEAR_MARKS } from '../src/style/shaders/land.ts';
-import { CLIPPED, SPARSE, TURF_ENDS, TURF_MOST, turfThick } from '../src/style/shaders/turf.ts';
+import { CLIPPED, TURF_ENDS, TURF_WIDE, turfThick } from '../src/style/shaders/turf.ts';
 import { apply, bent } from '../src/lib/matrix.ts';
 import { along } from '../src/map/railway.ts';
 import { curveOf } from '../src/things/bridges.ts';
@@ -198,6 +199,16 @@ must('the lawn by their holes is short', holes.every((h) => w.land.cropped(h.at[
     const [x, , z] = apply(b.at, [0, 0, 3]);
     must(`there is a lawn before the ${b.thing.id} at ${x.toFixed(0)}, ${z.toFixed(0)}`, at(x, z) < 0.4, at(x, z).toFixed(2));
   }
+  for (const { at } of w.beings.filter((b) => b.thing.id === 'garden')) {
+    const gap = (x: number, z: number): number => { const [u, , v] = apply(at, [x, 0, z]); return Math.min(w.land.toFloor(u, v), w.land.gap(w.land.toHome, u, v)); };
+    const out = HALF + 0.15;
+    const sides = [[out, 0], [-out, 0], [0, out], [0, -out]].map(([x, z]) => gap(x, z));
+    const floor = Math.min(...[[out, 0], [-out, 0], [0, out], [0, -out]].map(([x, z]) => { const [u, , v] = apply(at, [x, 0, z]); return w.land.toFloor(u, v); }));
+    // one side may lie against its own farmhouse, which keeps the grass off there itself
+    must('grass grows up to the fence of a garden', sides.filter((g) => g > 0.1).length >= 3 && floor > 0.1, sides.map((g) => g.toFixed(2)).join(' '));
+    const inside = [-0.95, -0.5, 0, 0.5, 0.95].flatMap((x) => [-0.95, 0, 0.95].map((z) => gap(x * HALF, z * HALF)));
+    must('and none within', Math.max(...inside) < 0.04, `${Math.max(...inside)}`);
+  }
   for (const [x, z] of PASTURES) must(`the herd keeps its pasture at ${x}, ${z} short, and no lawn`, at(x, z) < 0.6 && !w.site.mown(x + 5, z));
   const houses = w.beings.filter((b) => b.thing.id === 'farmhouse');
   const picked = w.beings.filter((b) => b.thing.group === 'Flowers'
@@ -206,9 +217,11 @@ must('the lawn by their holes is short', holes.every((h) => w.land.cropped(h.at[
   const open = Array.from(w.land.kept, (k, i) => (k === 1 && w.land.shade[i] === 0 && w.land.toWater[i] > 1 ? long[i * 4 + 3] : 0)).filter((v) => v > 170);
   const spread = Math.max(...open.slice(0, 50000)) - Math.min(...open.slice(0, 50000));
   must('the meadow is not all one height', spread > 40, `${spread}`);
-  must('a lawn at your feet is as thick as it can be', turfThick(0) === TURF_MOST && turfThick(1) === TURF_MOST);
+  // Anirudh, 2027-01-01: "grass is too wide, they have to be short and more dense". A blade was 19 mm wide, and there were 700 to a square metre.
   const BLADES = 9; // to a clump, in src/style/turf.ts
-  for (let far = 0; far < 3; far += 0.5) must(`blades are packed closer on a lawn than in the meadow, ${far} away`, turfThick(far) * BLADES * SPARSE > thick(far, 0) * 1.5);
+  between('how wide a blade of short grass is at your feet, in mm', TURF_WIDE * 2 * 3000, 3, 8);
+  between('how many there are to a square metre', (turfThick(0.7) * BLADES) / 9, 5000, 12000);
+  for (let far = 0; far < 3; far += 0.5) must(`blades are packed closer on a lawn than in the meadow, ${far} away`, turfThick(far) * BLADES > thick(far, 0) * 1.5);
   must('and the meadow has enough where it takes over', thick(TURF_ENDS[0], 0) > 300, `${thick(TURF_ENDS[0], 0)}`);
   const cut = (x: number, z: number): boolean => at(x, z) < CLIPPED;
   must('only what is mown is clipped', w.beings.every((b) => !['rabbit', 'fox', 'sheep', 'cow'].includes(b.thing.id) || !cut(b.at[12], b.at[14])

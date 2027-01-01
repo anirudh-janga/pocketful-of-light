@@ -7,7 +7,7 @@ import type { Field, FieldPictures } from './field.ts';
 import { GUST, PARTED, TUFTED } from './shaders/wind.ts';
 import { BLADE, BLADE_COLOUR, LEAVES, LENGTH, MOST, TINT, thick } from './shaders/grass.ts';
 import { LAWN, TURF_ENDS, turfBlade } from './shaders/turf.ts';
-import { TURF_CELL, Turf } from './turf.ts';
+import { TURF_CELL, TURF_SHARES, Turf } from './turf.ts';
 import { veins } from './veins.ts';
 // The meadow follows you. The ground is divided into squares; every square in view draws
 // the same handful of blades, which look up their own height, colour and length from the
@@ -63,7 +63,7 @@ export class Meadow {
     });
     this.shapes = [5, 3, 2].map(blade);
     this.materials = SIZES.map((size) => bladeMaterial(size, CELL, field, pictures));
-    this.turf = new Turf(parent, field, [TURF_CELL, TURF_CELL * 2].map((size) => bladeMaterial(size, TURF_CELL, field, pictures, true)));
+    this.turf = new Turf(parent, field, TURF_SHARES.map((share) => bladeMaterial(share * TURF_CELL, TURF_CELL, field, pictures, true)));
   }
 
   /** How full it is, 0 to 1. It gets there over a few seconds, so it is not seen; before the first picture, at once. */
@@ -195,8 +195,8 @@ const CLUMP = 'float ca=cos(aP.w*6.2832),sa=sin(aP.w*6.2832); xz+=vec2(aB.x*ca-a
 function bladeMaterial(size: number, cell: number, field: Field, pictures: FieldPictures, short = false): THREE.Material {
   const across = size / cell;
   const place = `int part=gl_InstanceID%${across * across};
-    vec2 org=vec2(modelMatrix[3].x,modelMatrix[3].z)+${cell}.*vec2(float(part%${across}),float(part/${across}));
-    vec2 xz=org+fract(aP.xy+vec2(hs(org),hs(org+7.)))*${cell}.;
+    vec2 org=vec2(modelMatrix[3].x,modelMatrix[3].z)+${cell.toFixed(1)}*vec2(float(part%${across}),float(part/${across}));
+    vec2 xz=org+fract(aP.xy+vec2(hs(org),hs(org+7.)))*${cell.toFixed(1)};
     ${short ? CLUMP : ''}float G=gust(xz); vec3 objectNormal; ${short ? turfBlade(LENGTH, TINT, LEAVES) : BLADE}`;
   const uniforms = {
     ...pictures, uTime: light.uTime, uWide: light.uWide, uFeet: light.uFeet, uThick: light.uThick, uLamp: light.uLamp, uHomes: light.uHomes,
