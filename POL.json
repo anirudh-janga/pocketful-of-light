@@ -3495,6 +3495,73 @@
               "date": "2026-12-31",
               "by": "agent"
             }
+          },
+          {
+            "id": 984000,
+            "wave_id": 1002,
+            "position": 29,
+            "title": "Real leaves on the trees, that do not flash",
+            "goal": "You can tell a maple, a birch, a larch and a spruce by their leaves, and they hold their colour as you pass.",
+            "details": "Anirudh asked on 2026-12-31 for structure in the leaves of trees, as the grass was given from photographs, and saw leaves change colour in a flash as the train moves. Each tree was drawn with the same plain leaves or star-shaped clumps.",
+            "status": "done",
+            "assignee": "Give tree leaves real structure",
+            "blocked_reason": "",
+            "summary": "A bough of each tree is drawn from its photographs (src/style/boughs.ts): toothed lobes with veins, small leaves on hanging twigs, needles set along their shoots, soft tufts. They hang, and lean out from the trunk. The cards lie a little the way the crown faces and are lit as a round piece of it, so none changes at once. The sheet of leaves grew from 1024 by 320 dots to 2048 by 768.",
+            "started_at": 1798751760000,
+            "completed_at": 1798769000000,
+            "code": "POL-990",
+            "worked_by": [],
+            "tasks": [],
+            "checks": [
+              {
+                "id": 984001,
+                "story_id": 984000,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "Each of the four trees has leaves drawn from its own photographs.",
+                "status": "passed",
+                "evidence": "references/plants: maple-2, birch-2, spruce-2, larch-3. Held beside them in the catalogue from far, near and arm's length, in summer, autumn and winter.",
+                "checked_by": "claude",
+                "checked_at": 1798769000000
+              },
+              {
+                "id": 984002,
+                "story_id": 984000,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "No leaves change in a flash as you pass, or as the shadows come along with you, and a check fails if they do.",
+                "status": "passed",
+                "evidence": "check/flash.cjs, run by npm run check. Each of the four fails it without the cure, with patches of 28 to 565 dots, and has none with it. On a stretch of the train ride, a patch changed at once before, and none after.",
+                "checked_by": "claude",
+                "checked_at": 1798769000000
+              },
+              {
+                "id": 984003,
+                "story_id": 984000,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "A tree costs no more triangles than before.",
+                "status": "passed",
+                "evidence": "The same number of cards. Three views in the game count the same triangles and calls before and after.",
+                "checked_by": "claude",
+                "checked_at": 1798769000000
+              },
+              {
+                "id": 984004,
+                "story_id": 984000,
+                "kind": "acceptance",
+                "position": 4,
+                "text": "Frame time on a real iPhone.",
+                "status": "pending",
+                "evidence": "Needs the phone: open the game with ?pace in the address.",
+                "checked_by": "",
+                "checked_at": null
+              }
+            ],
+            "added": {
+              "date": "2026-12-31",
+              "by": "Anirudh"
+            }
           }
         ],
         "agent_checks": []

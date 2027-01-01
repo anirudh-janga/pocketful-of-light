@@ -131,6 +131,10 @@ export function workings(things: Registry): Entry[] {
       acts: [['pass', 'Come near and go away'], ['', 'Look round by yourself']],
       make: () => driven(shown('farmhouse'), (t) => ({ at: [3, 3, 4 + (4 - thereAndBack(t, 18)) * 14], to: [0, 1.4, 0] })),
     },
+    flash: {
+      looks: ['Mountain maple', 'Spruce'], acts: PASS,
+      make: (k) => driven(shown(k ? 'spruce' : 'maple'), (t) => ({ at: [Math.sin(t * 0.3) * 6, 1.4, 5], to: [Math.sin(t * 0.3) * 4, 2.2, 0] })),
+    },
     feet: { looks: ['Cow', 'Fox'], from: [1.57, 0.08], make: (k) => walking(shown(k ? 'fox' : 'cow')) },
     flat: { hour: 17.5, from: [0.9, 0.12], make: () => shown('bridge') },
     lamps: { hour: 22, from: [0.5, 0.1], make: () => shown('farmhouse') },

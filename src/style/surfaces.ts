@@ -122,7 +122,8 @@ export function solidMaterial(room?: readonly [V3, V3]): THREE.MeshLambertMateri
 /** `finest`: the finest level it may be drawn at. */
 const leafHead = (finest: string): string => `#include <common>\n${GUST}
   uniform float uFine;
-  attribute vec3 grow; attribute vec4 card; attribute vec2 aNow; uniform float uAutumn,uSpring,uSnow,uFall; varying vec2 vLeaf; varying vec3 vYear; varying float vUp;
+  attribute vec3 grow; attribute vec4 card; attribute vec2 aNow;
+  uniform float uAutumn,uSpring,uSnow,uFall; varying vec2 vLeaf; varying vec3 vYear; varying float vUp;
   float fine(){ return min(aNow.x,${finest}); }
   bool of(float year){ return abs(grow.z-year)<.5; }
   float grown(float level){ return level<1.5?1.:smoothstep(level-1.,level,fine()); }`;
@@ -178,13 +179,16 @@ export function leafMaterial(): THREE.MeshLambertMaterial {
       ...leafPlaces('uFine', true),
       ...leafShade(),
       ['fragmentShader', '#include <common>', `#include <common>
-        uniform sampler2D tLeaf; uniform vec3 uSunC,uSun; uniform float uAutumn,uSpring,uSnow; varying vec2 vLeaf; varying vec3 vYear; varying float vUp;${LEAF_EDGE}`],
+        uniform sampler2D tLeaf; uniform vec3 uSunC,uSun; uniform float uAutumn,uSpring,uSnow;
+        varying vec2 vLeaf; varying vec3 vYear; varying float vUp;${LEAF_EDGE}`],
       ['fragmentShader', '#include <color_fragment>', `#include <color_fragment>
-        vec4 leaf=texture2D(tLeaf,vLeaf); if(leaf.a<leafEdge()) discard; leaf.rgb/=leaf.a; float woody=1.-leaf.g/max(leaf.r,.01); float falling=step(2.5,vYear.x)*step(vYear.x,3.5);
+        vec4 leaf=texture2D(tLeaf,vLeaf); if(leaf.a<leafEdge()) discard; leaf.rgb/=leaf.a;
+        float woody=1.-leaf.g/max(leaf.r,.01), falling=step(2.5,vYear.x)*step(vYear.x,3.5);
         float turning=step(.5,vYear.x)*step(vYear.x,1.5)+falling; vec3 c=diffuseColor.rgb;
         vec3 gold=mix(vec3(.75,.42,.07),vec3(.62,.16,.05),step(.6,vYear.y))*(.7+.6*vYear.y);
           c=mix(c,gold*mix(.7,1.15,vUp*.5+.5),turning*smoothstep(vYear.y*.6,vYear.y*.6+.4,uAutumn));
-        c=mix(c,c*vec3(1.12,1.14,.8),uSpring*turning*.7); float snow=uSnow*vYear.z*smoothstep(.1,.75,vUp+(leaf.r-.8))*.85; c=mix(c,vec3(.93,.95,1.),snow);
+        c=mix(c,c*vec3(1.12,1.14,.8),uSpring*turning*.7);
+        float snow=uSnow*vYear.z*smoothstep(.1,.75,vUp+(leaf.r-.8))*.85; c=mix(c,vec3(.93,.95,1.),snow);
           diffuseColor.rgb=mix(c*mix(.36+.76*leaf.r,.72+.36*leaf.r,snow),vec3(.17,.1,.06)*leaf.r,woody*(1.-snow));`],
       // both sides are lit alike: by which way the crown faces, not the card
       ['fragmentShader', '#include <normal_fragment_begin>', 'vec3 normal=normalize(vNormal); vec3 nonPerturbedNormal=normal;'],

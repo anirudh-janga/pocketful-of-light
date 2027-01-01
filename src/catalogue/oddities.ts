@@ -223,4 +223,12 @@ export const ODDITIES: readonly Oddity[] = [
     cure: 'The ground under a lawn is painted as cropped blades that lie every way, one over another, as in a photograph of one.',
     where: ['src/style/clippings.ts', 'src/style/shaders/turf.ts'], check: 'check/demo.cjs',
   },
+  {
+    id: 'flash', name: 'Leaves change colour in a flash', mended: true,
+    seen: 'From the train, whole clumps of leaves turn lighter or darker at once as you go by.',
+    why: 'Leaves are drawn on flat cards that face you. Each took its light from one spot, and asked the fine picture of the shadows, which comes '
+      + 'along with you. And where two cards crossed, one came out before the other all at once.',
+    cure: 'A card lies a little the way its crown faces, and is lit and shaded as a round piece of it. Leaves ask only the wide picture of the shadows.',
+    where: ['src/style/surfaces.ts'], check: 'check/flash.cjs',
+  },
 ];

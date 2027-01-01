@@ -1,8 +1,7 @@
 import type { Site } from '../world/site.ts';
 import type { Thing } from '../core/thing.ts';
 import { Shaper } from '../core/shape.ts';
-import type { LeafLook, Paint } from '../core/shape.ts';
-import type { Leaf } from '../style/paint.ts';
+import type { Leaf, LeafLook, Paint } from '../core/shape.ts';
 import type { Dice } from '../lib/dice.ts';
 import type { V3 } from '../lib/matrix.ts';
 import { TAU, hills, mix, smooth } from '../lib/numbers.ts';
@@ -119,11 +118,14 @@ function conifer(kind: 'spruce' | 'larch') {
           const spread = d.between(-0.3, 0.3) * (1.1 - f * 0.4);
           const at: V3 = [Math.cos(a + spread) * long * f, y - droop * f * f + d.between(-0.04, 0.06), Math.sin(a + spread) * long * f];
           const n: V3 = [Math.cos(a + spread) * 0.8, 0.6, Math.sin(a + spread) * 0.8];
-          foliage(s, k + b + j, at, n, crown, crown.size * mix(1.1, 0.55, t) * d.between(0.8, 1.15), mix(0.72, 1.1, f), d.pick(crown.colors), d.between(-HANG, HANG));
+          const size = crown.size * mix(1.1, 0.55, t) * d.between(0.8, 1.15);
+          foliage(s, k + b + j, at, n, crown, size, mix(0.72, 1.1, f), d.pick(crown.colors), d.between(-HANG, HANG));
         }
       }
     }
-    s.leaf([0, tall * 0.985, 0], 0.16, [0, 1, 0], crown.single, { color: crown.colors[1], level: 1, year: crown.year }, TAU / 4);
+    s.leaf([0, tall * 0.985, 0], 0.16, [0, 1, 0], crown.single, {
+      color: crown.colors[1], level: 1, year: crown.year,
+    }, TAU / 4);
     if (larch) {
       falling(s, 10, crown, (f) => {
         const [a, up] = [f.next() * TAU, f.next()];
