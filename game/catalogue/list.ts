@@ -1,0 +1,139 @@
+import { COLORS, FLOWERS, REGIONS } from '../garden/flowers.ts';
+import type { Flower } from '../garden/flowers.ts';
+// Everything the catalogue shows, in order. A new asset is one entry here; the page, its address, the search and the
+// checks follow by themselves. Its model is named as the camera names it in the art store. Flowers come from the garden's own list.
+
+/** How a thing is made, and so how it is read and drawn. */
+export type Made =
+  | { as: 'house'; model: string }
+  | { as: 'tree'; model: string }
+  | { as: 'plant'; model: string }
+  | { as: 'animal' }
+  | { as: 'train'; cars: readonly string[] }
+  | { as: 'wheel'; model: string }
+  | { as: 'person'; id: string }
+  | Drawn;
+/** Painted from above for the garden, and not a model yet: shown as pictures. */
+export type Drawn = { as: 'flower'; flower: Flower } | { as: 'thing'; thing: string; on: 'things' | 'room' };
+
+/** A way the thing can stand: another pose, or wheels that turn. */
+export interface Look { name: string; model?: string; rolling?: true; pose?: 'idle' | 'talk' | 'sit' | 'sig' }
+
+export interface Item {
+  id: string;
+  name: string;
+  group: Group;
+  /** What it is, in one sentence. */
+  about: string;
+  made: Made;
+  looks?: readonly Look[];
+  /** From which side it is first seen, in degrees round it. */
+  from?: number;
+  /** Other names that a search should find it by. */
+  also?: string;
+  /** Why it is not up to our standard yet. Whatever has none is finished. */
+  left?: string;
+}
+
+const MADE = ['Neighbors', 'Houses', 'The train', 'Animals', 'Trees and plants', 'The garden', 'The room'] as const;
+type Group = (typeof MADE)[number] | `Flowers from ${string}`;
+const from = (region: string): Group => `Flowers from ${region.replace(/^Med/, 'the Med')}`;
+export const GROUPS: readonly Group[] = [...MADE, ...REGIONS.map((r) => from(r.name))];
+/** The groups to jump to from the top of the list. All flowers are one, and first, as they are the most and come last. */
+export const JUMPS: readonly (readonly [string, Group])[] = [['Flowers', from(REGIONS[0].name)], ...MADE.map((g) => [g, g] as const)];
+
+const POSES: readonly Look[] = [
+  { name: 'Standing', pose: 'idle' }, { name: 'Waving', pose: 'talk' }, { name: 'Sitting', pose: 'sit' }, { name: 'For the camera', pose: 'sig' },
+];
+const ROLL: readonly Look[] = [{ name: 'Standing still' }, { name: 'Rolling', rolling: true }];
+const OLDER = 'Older than the new trees: its leaves are still to be drawn one by one.';
+
+const neighbor = (id: string, name: string, about: string): Item => (
+  { id, name, group: 'Neighbors', about, made: { as: 'person', id }, looks: POSES });
+const car = (id: string, name: string, about: string, model: string): Item => (
+  { id, name, group: 'The train', about, made: { as: 'train', cars: [model] }, looks: ROLL });
+const plant = (id: string, name: string, about: string, model: string): Item => (
+  { id, name, group: 'Trees and plants', about, made: { as: 'plant', model }, left: OLDER });
+const inGarden = (id: string, name: string, about: string, thing = id): Item => (
+  { id: `garden-${id}`, name, group: 'The garden', about, made: { as: 'thing', thing, on: 'things' } });
+const inRoom = (id: string, name: string, about: string, thing = id): Item => (
+  { id, name, group: 'The room', about, made: { as: 'thing', thing, on: 'room' } });
+
+const SEASON: Record<string, string> = { spring: 'spring', summer: 'summer', autumn: 'fall', winter: 'winter' };
+const PLACE = { land: 'in a bed', edge: 'at the edge of the pond', water: 'on the pond' } as const;
+const and = (all: readonly string[]): string => all.join(', ').replace(/, ([^,]*)$/, ' and $1');
+const flower = (f: Flower): Item => ({
+  id: f.id, name: f.name, group: from(REGIONS.find((r) => r.id === f.region)!.name), also: `${f.latin} ${f.native} ${f.seasons.join(' ')} ${COLORS.filter((c) => c.has(f)).map((c) => c.id).join(' ')}`,
+  about: `Blooms in ${f.seasons.length > 3 ? 'every season' : and(f.seasons.map((s) => SEASON[s]))}, ${PLACE[f.home]}.`, made: { as: 'flower', flower: f },
+});
+
+export const ITEMS: readonly Item[] = [
+  neighbor('marta', 'Marta', 'The baker. She came for one night, thirty-one winters ago.'),
+  neighbor('juna', 'Juna', 'Nine years old, maker of maps, and friend of every hen.'),
+  neighbor('anselm', 'Anselm', 'The station keeper, who meets every train and paints them afterwards.'),
+  neighbor('teodor', 'Teodor', 'The miller, who also keeps the bees.'),
+  neighbor('pia', 'Pia', 'The boat builder, down by the lake.'),
+
+  { id: 'bakery', name: 'Bakery', group: 'Houses', about: 'Marta’s shop, with loaves in the window.', made: { as: 'house', model: 'bakery' } },
+  { id: 'chalet', name: 'Log chalet', group: 'Houses', about: 'Notched logs on a stone foot, and a balcony under a deep roof.', made: { as: 'house', model: 'chalet' } },
+  { id: 'second-chalet', name: 'Second chalet', group: 'Houses', about: 'Honey-colored logs, cream shutters, and a blanket airing on the balcony.', made: { as: 'house', model: 'chalet2' } },
+
+  { id: 'train', name: 'The whole train', group: 'The train', about: 'The engine and its three carriages, coupled.',
+    made: { as: 'train', cars: ['loco', 'coach', 'dining', 'saloon'] }, looks: ROLL, from: -42 },
+  car('engine', 'Engine', 'Six driving wheels, joined by rods that go round with them.', 'loco'),
+  car('coach', 'Coach', 'Seats by the window, for short rides and long ones.', 'coach'),
+  car('dining-car', 'Dining car', 'Tables laid for lunch, with a lamp on each.', 'dining'),
+  car('saloon', 'Saloon', 'The last carriage, with a platform at its end.', 'saloon'),
+  { id: 'driving-wheel', name: 'Driving wheel', group: 'The train', about: 'One of the engine’s six: spokes, a steel tire, and a weight against the rod.',
+    made: { as: 'wheel', model: 'driver' } },
+
+  { id: 'cow', name: 'Cow', group: 'Animals', about: 'One of the two on the pasture.', made: { as: 'animal' },
+    looks: [{ name: 'Looking at you', model: 'cow0' }, { name: 'Standing', model: 'cow1' }, { name: 'Happy', model: 'cow2' }] },
+  { id: 'sheep', name: 'Sheep', group: 'Animals', about: 'She lives in the pen by the lake path.', made: { as: 'animal' },
+    looks: [{ name: 'Looking', model: 'sheep0' }, { name: 'Grazing', model: 'sheep1' }] },
+  { id: 'white-hen', name: 'White hen', group: 'Animals', about: 'One of the flock that Juna feeds.', made: { as: 'animal' },
+    looks: [{ name: 'Looking', model: 'hen00' }, { name: 'Pecking', model: 'hen01' }] },
+  { id: 'brown-hen', name: 'Brown hen', group: 'Animals', about: 'Another of the flock, each feather drawn.', made: { as: 'animal' },
+    looks: [{ name: 'Looking', model: 'hen10' }, { name: 'Pecking', model: 'hen11' }] },
+  { id: 'duck', name: 'Duck', group: 'Animals', about: 'She swims on the lake with three ducklings behind her.', made: { as: 'animal' }, looks: [{ name: 'Swimming', model: 'duck' }] },
+
+  { id: 'oak', name: 'Oak', group: 'Trees and plants', about: 'Grown branch by branch, each leaf with its lobes and veins.', made: { as: 'tree', model: 'oak' } },
+  { id: 'birch', name: 'Birch', group: 'Trees and plants', about: 'White bark that peels in bands, and small toothed leaves.', made: { as: 'tree', model: 'birch' } },
+  { id: 'spruce', name: 'Old spruce', group: 'Trees and plants', about: 'Its boughs sink with age and lift again at the tips.', made: { as: 'tree', model: 'pA' } },
+  { id: 'young-spruce', name: 'Young spruce', group: 'Trees and plants', about: 'Narrower, with this year’s light green tips.', made: { as: 'tree', model: 'pB' } },
+  plant('willow', 'Willow', 'It hangs over the water by the boathouse.', 'willow0'),
+  plant('bush', 'Bush', 'It fills the gaps between houses and paths.', 'bush0'),
+  plant('reeds', 'Reeds', 'They stand along the shore.', 'reed0'),
+
+  inGarden('home', 'The traveler’s house', 'Your own front door, with firewood stacked along the side.'),
+  inGarden('well', 'Well', 'Round stones, a shingled roof and a bucket.'),
+  inGarden('arch', 'Rose arch', 'White wood, with roses climbing one side.'),
+  inGarden('bench', 'Bench', 'A place to sit and look at what you planted.'),
+  inGarden('hive', 'Beehive', 'Painted boards on four short legs.'),
+  inGarden('lamp', 'Lamp post', 'A lantern on a crooked post, lit when evening comes.'),
+  inGarden('jetty', 'Jetty', 'Planks over the pond, down by the water lilies.'),
+  inGarden('fence', 'Picket fence', 'It goes round the whole garden.', 'fence_x'),
+  inGarden('pots', 'Geraniums in pots', 'Three of them, by the steps.'),
+  inGarden('apple-tree', 'Apple tree', 'A young one, with a round crown.', 'appletree'),
+  inGarden('oak', 'Garden oak', 'It gives the garden its shade.', 'oak'),
+  inGarden('birch', 'Garden birch', 'Thin twigs that hang down to the grass.', 'birch'),
+  inGarden('fir', 'Garden fir', 'It stands behind the fence.', 'fir'),
+
+  inRoom('room', 'Your room', 'A fire, a quilt, and empty frames for your own pictures.'),
+  inRoom('armchair', 'Armchair', 'Soft and deep, with a yellow cushion.'),
+  inRoom('tea-table', 'Tea table', 'Laid for tea, with an orange beside the pot.', 'table'),
+  inRoom('chair', 'Chair', 'Turned legs, and a red seat to match the quilt.'),
+
+  ...FLOWERS.map(flower).sort((a, b) => a.name.localeCompare(b.name)),
+];
+export const isDrawn = (made: Made): made is Drawn => made.as === 'flower' || made.as === 'thing';
+
+/** The entry an address names, or the first. */
+export const itemOf = (id: string): Item => ITEMS.find((i) => i.id === id) ?? ITEMS[0];
+
+const plain = (s: string): string => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+/** What a search finds: every word must be somewhere in the name, the group or the sentence. */
+export function find(words: string): readonly Item[] {
+  const all = plain(words).split(/\s+/).filter(Boolean);
+  return ITEMS.filter((i) => { const text = plain(`${i.name} ${i.group} ${i.about} ${i.also ?? ''}`); return all.every((w) => text.includes(w)); });
+}

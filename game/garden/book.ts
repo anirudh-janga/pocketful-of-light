@@ -1,18 +1,10 @@
-import { COLORS, FLOWERS, OTHERS, REGIONS } from './flowers.ts';
+import { COLORS, FLOWERS, OTHERS, REGIONS, tall, THANKS } from './flowers.ts';
 import type { Chapter, Flower } from './flowers.ts';
 import { BUILT, asFlower } from './built.ts';
 import { dot, make, pictureOf } from './make.ts';
 // The flower book: an atlas of every flower that can be planted, by the part of the world it comes from and by its season.
-// Petals in the pictures come from their photographs, and CC BY asks that they are named. All of them: studio/flowers/draw/CREDITS.md.
-const THANKS =
-  'Some petals come from photographs by Gianni Del Bufalo, Hibiki Katayama, Sandy Wolkenberg, udcmrk and greenjay6 on iNaturalist (CC BY 4.0), cut out and repainted.';
 const SETS = BUILT.map(asFlower);
 const plain = (s: string): string => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-
-const tall = ([a, b]: readonly number[]): string => {
-  const cm = (m: number): number => Math.round(m * 100);
-  return b < 1 ? `${cm(a)} to ${cm(b)} cm` : `${a.toFixed(1)} to ${b.toFixed(1)} m`;
-};
 
 export class Book {
   private readonly box: HTMLDialogElement;

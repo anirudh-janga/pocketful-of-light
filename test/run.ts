@@ -34,6 +34,7 @@ const PARTS = [
   'stick',
   'style',
   'catalogue',
+  'things',
   'art',
   'traveler',
   'home-garden',

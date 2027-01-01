@@ -12,6 +12,7 @@
     "verify:podman": "node check/review/verify.cjs --podman",
     "check": "node check/run.cjs",
     "watch": "node check/watch.cjs",
+    "thumbs": "node check/thumbs.cjs",
     "film": "node check/film.cjs",
     "shapes": "node blender/make.cjs",
     "shadows": "node check/shadows.cjs",
