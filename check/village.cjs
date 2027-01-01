@@ -128,6 +128,11 @@ play(4327, 'village.html', READY, async (p, must) => {
   must('you can walk through to the engine', await ask('scene.me.lx > -2.1'), String(await ask('scene.me.lx')));
   must('the train sets off', await ask('hands.until(() => scene.train.x > 60, 60)'));
   await shot('village-line');
+  const over = await p.evaluate(() => {
+    const seen = [...document.querySelectorAll('button, #say')].map((b) => [b.textContent.trim(), b.getBoundingClientRect()]).filter(([, r]) => r.width && r.height);
+    return seen.flatMap(([a, r], i) => seen.slice(0, i).filter(([, q]) => r.left < q.right && q.left < r.right && r.top < q.bottom && q.top < r.bottom).map(([b]) => `${a} over ${b}`));
+  });
+  must('no button lies over another, or over what is said', !over.length, over.join());
   // The ring is one world long: whoever has gone past its end is set back once round, train and all.
   let worst = 0;
   let round = false;

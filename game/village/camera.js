@@ -119,10 +119,13 @@ function depthAt(s, x, y) { gl.bindFramebuffer(gl.FRAMEBUFFER, s.one); gl.readPi
 
 // ---------------------------------------------------------------- the village's own models, fetched as you come near
 const MODEL = { list: null, parts: new Map(), trees: new Map(), cars: new Map(), soil: new Map(), busy: 0, ready: [] };
+// a page that is being left stops what it was fetching, and that is no trouble
+let leaving = false; addEventListener('pagehide', () => { leaving = true; }); addEventListener('pageshow', () => { leaving = false; }); addEventListener('beforeunload', () => { leaving = true; setTimeout(() => { leaving = false; }, 3000); });
+const trouble = (e) => { if (!leaving) console.error(e); };
 const bytes = async (f) => open_(await part(f, 'solid/'));
 const { solidOf, floraOf, homeOf, carOf, pictureOf } = makeReaders(gl);
 const pic = async (f) => createImageBitmap(await (await fetch(artOf('solid/' + f))).blob(), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
-const job = (into, key, get, make) => { if (into.has(key) || MODEL.busy > 5) return false; into.set(key, null); MODEL.busy++; get().then((d) => { MODEL.ready.push(() => into.set(key, make(d))); }).catch((e) => { console.error(e); setTimeout(() => into.delete(key), 3000); }).finally(() => { MODEL.busy--; }); return true; };
+const job = (into, key, get, make) => { if (into.has(key) || MODEL.busy > 5) return false; into.set(key, null); MODEL.busy++; get().then((d) => { MODEL.ready.push(() => into.set(key, make(d))); }).catch((e) => { trouble(e); setTimeout(() => into.delete(key), 3000); }).finally(() => { MODEL.busy--; }); return true; };
 async function begin() {
   if (begin.on) return; begin.on = 1;
   try {
@@ -133,7 +136,7 @@ async function begin() {
     const rnd = (() => { let q = 7; return () => (q = (q * 16807) % 2147483647) / 2147483647; })(), kinds = ['pA', 'pA', 'pB', 'pB', 'oak', 'birch'], ring = [];
     for (let i = 0; i < 2600 && ring.length < 760; i++) { const u = rnd() * 96 - 48, g = rnd() * 112 - 55, e = Math.max(Math.abs(u) - 32.5, g - 41, -38.5 - g); if (e < 0 || e > 14) continue; const [x, y] = A.spot(u, g); if (Math.abs(y - T) < 2 && x > 0) continue; ring.push([kinds[Math.floor(rnd() * 6)], x, y, 0, rnd() * 6.28, .8 + rnd() * .5]); }
     MODEL.stand = [...MODEL.list.stand, ...ring].map(([k, x, y, z, a, s]) => ({ k, x, y, z, s, t: Math.round(a / (Math.PI * 2 / 3)) % 3, u: U(x, y), g: away(x, y) })).filter((q) => Math.hypot(q.u + 21.11, q.g + 4.76) > .2);   // one fir grows where Juna feeds the hens
-  } catch (e) { begin.on = 0; console.error(e); }
+  } catch (e) { begin.on = 0; trouble(e); }
 }
 // how far each spot of water is from its bank, and which way it runs: the brook comes down into the lake
 function riverOf(im) {
@@ -308,7 +311,7 @@ function fineOf(p, q, pose, turn) {
   const want = (o) => {
     const v = q.fine[`${k}_${o}`]; if (!v) return null;
     const key = v.file; let f = FINE.get(key);
-    if (!f) { if (MODEL.busy > 5) return null; FINE.set(key, f = { v, t: null }); MODEL.busy++; part(key, 'folk/').then((b) => createImageBitmap(new Blob([b], { type: 'image/webp' }), { premultiplyAlpha: 'premultiply', colorSpaceConversion: 'none' })).then((im) => MODEL.ready.push(() => { f.t = pictureOf(im, 11, true); gl.bindTexture(gl.TEXTURE_2D, null); })).catch((e) => { console.error(e); setTimeout(() => FINE.delete(key), 4000); }).finally(() => { MODEL.busy--; }); }
+    if (!f) { if (MODEL.busy > 5) return null; FINE.set(key, f = { v, t: null }); MODEL.busy++; part(key, 'folk/').then((b) => createImageBitmap(new Blob([b], { type: 'image/webp' }), { premultiplyAlpha: 'premultiply', colorSpaceConversion: 'none' })).then((im) => MODEL.ready.push(() => { f.t = pictureOf(im, 11, true); gl.bindTexture(gl.TEXTURE_2D, null); })).catch((e) => { trouble(e); setTimeout(() => FINE.delete(key), 4000); }).finally(() => { MODEL.busy--; }); }
     f.used = performance.now(); return f.t ? f : null;
   };
   if (FINE.size > 5) { const old = [...FINE].filter(([, f]) => f.t).sort((a, b) => a[1].used - b[1].used)[0]; if (old && performance.now() - old[1].used > 1500) { gl.deleteTexture(old[1].t); FINE.delete(old[0]); } }
@@ -351,7 +354,7 @@ function bringFolk() {
         q.J ??= await (await fetch(artOf(`folk/${p.id}.json`))).json(); q.B ??= await (await fetch(artOf(`folk/${p.id}.webp`))).blob();
         const o = { premultiplyAlpha: 'premultiply', colorSpaceConversion: 'none' }; if (scale < 1) Object.assign(o, { resizeWidth: q.J.size[0] * scale, resizeHeight: q.J.size[1] * scale, resizeQuality: 'high' });
         const im = await createImageBitmap(q.B, o); MODEL.ready.push(() => { q[key] = pictureOf(im, 11, true); q['b' + key] = 0; gl.bindTexture(gl.TEXTURE_2D, null); });
-      })().catch((e) => { console.error(e); setTimeout(() => { q['b' + key] = 0; }, 4000); });
+      })().catch((e) => { trouble(e); setTimeout(() => { q['b' + key] = 0; }, 4000); });
     };
     get('small', .45);
     if (d < 7 && i < 1) { get('large', 1); if (!q.large) all = false; } else if (q.large && d > 9) { gl.deleteTexture(q.large); q.large = null; }
@@ -695,7 +698,7 @@ async function take() {
     p.title = titleOf(p);
     await store(p); album.unshift(p); thumb();
     const c = $('#caption'); c.textContent = p.title; clearTimeout(take.t); take.t = setTimeout(() => { c.textContent = ''; }, 2600);
-  } catch (e) { console.error(e); window.shoot.exposing = false; $('#finder').classList.remove('exposing'); giveBack(); A.say('That picture did not come out. Try once more.'); }
+  } catch (e) { trouble(e); window.shoot.exposing = false; $('#finder').classList.remove('exposing'); giveBack(); A.say('That picture did not come out. Try once more.'); }
   busy = false;
 }
 
