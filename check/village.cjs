@@ -49,6 +49,34 @@ play(4327, 'village.html', READY, async (p, must) => {
   console.log(`the first look at the village: ${first.length} files, ${(sum / 1e6).toFixed(1)} MB`);
   must('the first look stays small', sum > 1e6 && sum < MOST, `${(sum / 1e6).toFixed(1)} MB`);
 
+  // ---- you choose who you are and give a name, and can change both later
+  const you = () => p.evaluate(() => [...document.querySelectorAll('#book li:first-child :is(b, small)')].map((e) => e.textContent).join(', '));
+  must('the first visit asks who you are', await p.isVisible('dialog.choose'));
+  await p.keyboard.press('Escape');
+  must('and waits for an answer', await p.isVisible('dialog.choose'));
+  await p.click('.choose .both label:nth-child(2)');
+  await p.fill('#your-name', '  Kaya  Lind ');
+  if (process.env.REVIEW_DIR) await p.screenshot({ path: path.join(process.env.REVIEW_DIR, 'village-choose.png') });
+  const drawn = p.waitForResponse(/people\/wayfarer\.webp/);
+  await p.click('.choose [type=submit]');
+  must('the other traveler is fetched', (await drawn).ok());
+  must('the village greets you by name', await p.waitForFunction('/Kaya Lind/.test(document.querySelector("#say").textContent)', null, { timeout: 5000 }).then(() => true, () => false));
+  await p.reload();
+  await p.waitForFunction(READY, null, { timeout: 90000 });
+  must('a second visit does not ask again', !await p.isVisible('dialog.choose'));
+  await p.click('#who');
+  must('you are first in the book', (await you()).startsWith('Kaya Lind, You'), await you());
+  await p.click('#book li:first-child button');
+  await p.keyboard.press('Escape');
+  must('a change can be called off', !await p.isVisible('dialog.choose'));
+  await p.click('#who');
+  await p.click('#book li:first-child button');
+  await p.fill('#your-name', '');
+  await p.click('.choose [type=submit]');
+  await p.click('#who');
+  must('without a name you are lent one', (await you()).startsWith('Ren, You'), await you());
+  await p.click('#shut');
+
   await p.evaluate(hands);
   await p.addStyleTag({ content: '#load{display:none!important}' });
   /** Waits until all that is in view has arrived, and draws it. */
@@ -78,6 +106,16 @@ play(4327, 'village.html', READY, async (p, must) => {
     must(`${name} talks with you`, said[0].toLowerCase().startsWith(name) && said[1].length > 5, said.join(': '));
     await ask('for (let i = 0; i < 20 && !document.querySelector("#talk").hidden; i++) scene.next()');
   }
+
+  // Everybody knows your name by the end of their story, and no gap in a line is ever left unfilled.
+  const lines = await ask(`scene.folk.map((p) => p.story.flat().map((text) => {
+    Object.assign(scene.talk, { who: p, pages: [text], k: -1 });
+    scene.next();
+    return document.querySelector('#talk p').textContent;
+  }))`);
+  must('each neighbor uses your name', lines.every((l) => l.some((text) => /\bRen\b/.test(text))));
+  must('no line shows a gap', !lines.flat().some((text) => /[{}]/.test(text)));
+  await ask('scene.next()');
 
   await ask('scene.clock = 20.5; scene.me.x = -1.2; scene.me.y = -4.9; scene.me.z = 0; scene.me.way = []; scene.back(); scene.cam.cut = 1; hands.run(2)');
   await shot('village-lamplight');

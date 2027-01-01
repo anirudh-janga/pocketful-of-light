@@ -17,9 +17,9 @@
     {
       "place": "lantern-halt",
       "name": "people",
-      "hash": "c233c91932058370859fb794c6447b16deeab9d1204b958d0ef0d480cb193c6d",
-      "size": 4176662,
-      "files": 12
+      "hash": "b5f9501339f1cb7259c6c7c2ec975d4b8e525fb0f278382b33e46cdfc1eab09c",
+      "size": 4756729,
+      "files": 14
     },
     {
       "place": "lantern-halt",
@@ -69,6 +69,13 @@
       "hash": "df8fca83e90f22917f4cb8f3cc99ca3e7b50913179ed4d9289ffb03c1802a21d",
       "size": 10295032,
       "files": 22
+    },
+    {
+      "place": "travelers",
+      "name": "choose",
+      "hash": "9be4138e550ab585993b0d751a8e834f5421248582254e45cb1a83325d644826",
+      "size": 145812,
+      "files": 4
     }
   ]
 }
