@@ -424,7 +424,7 @@
           {
             "code": "POL-1002",
             "title": "The village and the endless line, seen from above, on GitHub Pages",
-            "status": "in_progress",
+            "status": "done",
             "assignee": "",
             "goal": "Anyone can open a page of the real site and walk about Lantern Halt, talk to its five people and ride once round the line.",
             "vision": "The painted world is the game now. This puts it where players are, exactly as Anirudh liked it, before anybody improves a thing.",
@@ -455,8 +455,8 @@
               {
                 "id": "POL-1002.1",
                 "text": "village.html on the published site plays as the trial does: walk, bakery, all five neighbors, board, walk through to the engine, ride once round, get off anywhere, day to lamplight.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027, https://anirudh-janga.github.io/pocketful-of-light/village.html at commit 95ecf51, in a browser without a graphics chip at 390 x 844: into the bakery, all five neighbors, boarded, through to the engine, once round, got off in the land, morning and lamplight. No 404 and no other site. Speed, touch and sound on a real phone were not tried."
               },
               {
                 "id": "POL-1002.2",
@@ -477,7 +477,7 @@
                 "evidence": "1 January 2027: index.html and src/ are not changed, and the old valley's checks and pictures pass."
               }
             ],
-            "summary": "1 January 2027: village.html holds the trial. At ten places, by day and by lamplight, its picture is the same as the trial's, dot for dot. The check plays walking, the bakery, all five neighbors, boarding, the walk to the engine, once round the line and getting off in the land. Left: the same on the published site (1002.1)."
+            "summary": "1 January 2027: village.html holds the trial. At ten places, by day and by lamplight, its picture is the same as the trial's, dot for dot. The check plays walking, the bakery, all five neighbors, boarding, the walk to the engine, once round the line and getting off in the land. The published page plays the same."
           },
           {
             "code": "POL-1003",
