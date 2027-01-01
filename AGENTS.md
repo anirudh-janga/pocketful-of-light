@@ -34,7 +34,8 @@ and `npm run next -- POL-1016` prints that one. The plan is `POL.json`; read `pl
 Do it in the same pull request as the work.
 
 - `status` is `todo`, `in_progress`, `blocked`, `done` or `wont_do`. A check is `pending` or `passed`, and `passed` needs a line of `evidence`. Never invent a result.
-- A story can be `done` with a check open that only a real device or Anirudh can answer, if nothing else depends on it. Say so in `summary`.
+- A story is `done` when everything that can be checked here has passed. A check that only a real device or Anirudh can answer stays `pending`, is named in `summary`,
+  and holds up no other story. Anirudh gives feedback once the plan is built, so do not ask for it along the way. What they or a real device find later goes first.
 - `assignee` names a thread that is doing it. Leave such a story to that thread. `after` lists the stories that must be closed first.
 - **Never delete a story.** One that will not be done gets `wont_do` and a `decision` with the date and why.
 - A new idea starts as a story with a goal, a vision, steps and checks, numbered on from the highest code, with `added` saying whose it is.
