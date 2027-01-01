@@ -6,6 +6,7 @@ import { TAU } from '../lib/numbers.ts';
 import type { Registry } from '../core/registry.ts';
 import { SEASONS } from '../world/state.ts';
 import type { Drawn } from '../draw/crowd.ts';
+import { Smoke } from '../draw/smoke.ts';
 import { crowdOf, rowOf } from './crowded.ts';
 import type { Act, Entry, Made } from './entry.ts';
 // Light, sky and seasons, each by itself. They have no shape of their own, so they are
@@ -55,14 +56,32 @@ function year(things: Registry): Made {
   };
 }
 
-/** Eight homes on a slope of nothing, as evening comes and goes. */
+/** Homes with a fire in their stoves, by the hour or for ever. */
+function smoking(list: readonly Drawn[], always = (): boolean => false): Made {
+  const made = crowdOf(() => list);
+  const smoke = new Smoke(list.map(({ thing, seed, at }, index) => ({ thing, seed, at, index })));
+  const stage = new THREE.Group().add(made.object, smoke.mesh);
+  return {
+    ...made, object: stage,
+    view: (seen) => {
+      made.view!(seen);
+      smoke.update(always() ? 17.9 : seen.hour, Math.round(seen.season) % 4, seen.dt);
+    },
+    forget: () => {
+      made.crowd.forget();
+      smoke.forget();
+    },
+  };
+}
+
+/** Eight homes on a level floor, as evening comes and goes. */
 function street(things: Registry, season: number): Made {
   let act = '';
   const list = Array.from({ length: 8 }, (_, k): Drawn => (
     { thing: things.get('farmhouse'), look: k % 4, seed: (k % 2) + 1, at: stand((k % 4) * 6 - 9, 0, k < 4 ? 0 : -8, 0.1 * (k % 3) - 0.1), pose: null }));
-  const made = crowdOf(() => list);
+  const made = smoking(list);
   return {
-    ...made, size: [22, 3.6, 12], told: [0, 0, 0], act: (id) => { act = id; }, forget: () => made.crowd.forget(),
+    ...made, size: [22, 3.6, 12], told: [0, 0, 0], act: (id) => { act = id; },
     light: (t) => (act ? { season } : { season, hour: sweep(17, 26, 30)(t) % 24 }),
   };
 }
@@ -102,5 +121,12 @@ export const skies = (things: Registry): Entry[] => [
     acts: [['', 'From five until two in half a minute'], ['still', 'By the hour you choose']],
     about: 'Each home keeps its own hours: the kitchen first, then the parlour, then upstairs. Late at night one is still awake.',
     make: (k) => street(things, k) },
+  { id: 'smoke', name: 'Chimney smoke', group: GROUP, from: [0.35, 0.2], ground: false, hour: 20.6, acts: [['', 'Always burning'], ['hour', 'By the hour']],
+    about: 'It rises fast while it is hot, then slower, and drifts away with the wind that bends the grass.',
+    make: () => {
+      let act = '';
+      const made = smoking([{ thing: things.get('farmhouse'), look: 0, seed: 1, at: stand(0, 0, 0), pose: null }], () => !act);
+      return { ...made, size: [5, 5, 4], told: [0, 0, 0], act: (id) => { act = id; } };
+    } },
   { id: 'seasons', name: 'The year', group: GROUP, from: [0.3, 0.12], acts: seasonActs, make: () => year(things) },
 ];

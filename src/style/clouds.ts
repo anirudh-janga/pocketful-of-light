@@ -4,7 +4,10 @@ import { TAU } from '../lib/numbers.ts';
 import { light } from './light.ts';
 import type { Puff } from './sky.ts';
 // Clouds: soft drawn cards that always face you, with one lit side and one in shade.
-function puffPicture(): THREE.Texture {
+let kept: THREE.Texture | null = null;
+/** One soft puff, for clouds and for smoke. */
+export const puffPicture = (): THREE.Texture => (kept ??= painted());
+function painted(): THREE.Texture {
   const c = document.createElement('canvas');
   c.width = c.height = 256;
   const g = c.getContext('2d')!;

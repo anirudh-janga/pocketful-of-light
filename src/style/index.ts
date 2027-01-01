@@ -3,6 +3,7 @@ export { Sky, closeBy, shadesNear } from './sky.ts';
 export { Painter } from './painter.ts';
 export type { Finish } from './painter.ts';
 export { plainRenderer } from './renderer.ts';
+export { smokeCards } from './smoke.ts';
 export { light } from './light.ts';
 export { setSeason } from './year.ts';
 export { hue } from './paint.ts';

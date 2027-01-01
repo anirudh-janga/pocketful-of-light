@@ -10,6 +10,7 @@ import type { FieldPictures } from '../style/index.ts';
 import { iceOn, towards } from '../world/weather.ts';
 import { CALM } from '../core/thing.ts';
 import type { Year } from '../core/thing.ts';
+import { Smoke } from './smoke.ts';
 import { Turns } from './turns.ts';
 import { waterOf } from './water.ts';
 const PASSING = 25; // units
@@ -35,6 +36,8 @@ export class View {
   /** parts left out, to find out what each costs (trial.ts) */
   readonly without = new Set<'grass' | 'things' | 'shadows' | 'water'>();
   private readonly world: World;
+  /** over the chimneys */
+  smoke: Smoke;
   private readonly store: Store;
   private ground: THREE.Group;
   private pictures: FieldPictures;
@@ -56,11 +59,20 @@ export class View {
     this.meadow = new Meadow(this.scene, fieldOf(world.land), this.pictures);
     this.mirror = new Mirror(this.renderer, water.box);
     this.scene.add(this.ground, mountainMesh(world.land), water.group, this.crowd.group);
+    this.smoke = this.kindle();
+  }
+
+  private kindle(): Smoke {
+    const smoke = new Smoke(this.world.beings.map(({ thing, placement }) => ({ ...placement, thing })));
+    this.scene.add(smoke.mesh);
+    return smoke;
   }
 
   /** After something was let in that levels the ground it stands on. */
   relay(): void {
     this.meadow.relay();
+    this.smoke.forget();
+    this.smoke = this.kindle();
     const cover = coverOf(this.world.land);
     const next = fieldPictures(fieldOf(this.world.land), cover);
     for (const k of ['tH', 'tCol', 'tMap', 'tEdge', 'tKept'] as const) {
@@ -112,6 +124,7 @@ export class View {
     this.crowd.speck = (SMALLEST * size.h) / this.mirror.high;
     this.crowd.draw(drawn(beings, year, state), cam, size.h, dt);
     light.uHomes.value = this.crowd.homely;
+    this.smoke.update(state.hour, state.season, dt);
     this.meadow.update(cam);
     const { without } = this;
     if (without.has('grass')) this.meadow.hide();
