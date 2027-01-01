@@ -90,3 +90,15 @@ export class Sheet {
     gl.clear(gl.COLOR_BUFFER_BIT);
   }
 }
+
+/** The corners of a shape, for a program's `p`. */
+export function corners(gl: GL, data: number[], id: WebGLProgram): WebGLVertexArrayObject {
+  const v = gl.createVertexArray();
+  gl.bindVertexArray(v);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+  const at = gl.getAttribLocation(id, 'p');
+  gl.enableVertexAttribArray(at);
+  gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+  return v;
+}

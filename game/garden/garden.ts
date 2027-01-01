@@ -10,10 +10,12 @@ import type { Ring } from './draw.ts';
 import { SHEETS, flowerOf } from './flowers.ts';
 import type { Flower } from './flowers.ts';
 import type { Spot } from './geo.ts';
+import { uOf, vOf } from './geo.ts';
 import { tiles } from './gpu.ts';
 import type { GL } from './gpu.ts';
 import { Hands } from './hands.ts';
-import { lightAt } from './hour.ts';
+import { HOURS_A_SECOND, keepHour, keptHour, lightAt } from './hour.ts';
+import { Keys } from './keys.ts';
 import { layGround, measure } from './lay.ts';
 import type { Ground } from './lay.ts';
 import type { Place } from './place.ts';
@@ -28,13 +30,13 @@ import { floorOf } from './walk.ts';
 import { Walker } from './walker.ts';
 // The garden as somebody plays it: walking, looking about, planting. What each of these does is in its own file.
 const KEY = 'lantern-halt-garden';
-const HOUR_KEY = 'lantern-halt-hour';
-const HOURS_A_SECOND = 1 / 150; // an hour there is two and a half minutes
 const LAYERS = 10;
 const TENDED_ALONE = 7; // seconds until flowers grow even if nobody comes to tend them
 const LAND = ['lawn', 'soil', 'path', 'bed'] as const;
 
 export interface Needs {
+  /** Goes into the house. */
+  inside: () => void;
   gl: GL;
   view: HTMLCanvasElement;
   place: Place;
@@ -66,14 +68,16 @@ const write = (key: string, text: string): void => {
 };
 
 export class Garden {
-  hour = Number(read(HOUR_KEY) ?? 10) % 24 || 10;
+  hour = keptHour();
   readonly sound: Sound;
   readonly sight: Sight;
   private readonly tread = new Tread();
   private readonly tray: Tray;
   private readonly book: Book;
   private readonly planting: Planting;
-  private readonly keys = new Set<string>();
+  private readonly keys = new Keys(() => {
+    this.sight.free = false;
+  });
   private rings: (Ring & { age: number })[] = [];
   private time = 0;
   private quietIn = 0;
@@ -162,25 +166,6 @@ export class Garden {
 
   private listen(): void {
     const el = (id: string): HTMLElement => document.getElementById(id)!;
-    const names: Record<string, string> = {
-      ArrowUp: 'w',
-      ArrowLeft: 'a',
-      ArrowDown: 's',
-      ArrowRight: 'd',
-      KeyW: 'w',
-      KeyA: 'a',
-      KeyS: 's',
-      KeyD: 'd',
-    };
-    addEventListener('keydown', (e) => {
-      const k = names[e.code];
-      if (!k || e.metaKey || e.ctrlKey || e.target instanceof HTMLInputElement) return;
-      e.preventDefault();
-      this.keys.add(k);
-      this.sight.free = false;
-    });
-    addEventListener('keyup', (e) => this.keys.delete(names[e.code]));
-    addEventListener('blur', () => this.keys.clear());
     addEventListener('pointerdown', () => this.sound.wake(), { capture: true });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) this.keep();
@@ -248,8 +233,24 @@ export class Garden {
     }
     const { me } = this.parts;
     this.sight.free = false;
+    const { door } = this.needs.place;
+    const up = vOf(...at) - vOf(...door.at); // the leaf of the door is seen above its step
+    if (Math.abs(uOf(...at) - uOf(...door.at)) < 0.45 && up > 0 && up < 1.5) {
+      this.goIn();
+      return;
+    }
     if (measure(this.needs.place, this.parts.ground, 'water', ...at) < 0) this.ripple(at[0], at[1], 0.7);
     if (!me.go(...at)) this.say('There is no way over there.');
+  }
+
+  /** Walks to the door of the house, and in. */
+  goIn(): void {
+    const inside = (): void => {
+      this.keep();
+      this.sound.play('knock', 0.3);
+      this.needs.inside();
+    };
+    if (!this.parts.me.go(...this.needs.place.door.at, inside)) inside();
   }
 
   private plant(at: Spot, dragging: boolean): void {
@@ -301,15 +302,14 @@ export class Garden {
   }
   keep(): void {
     write(KEY, this.parts.beds.write());
-    write(HOUR_KEY, this.hour.toFixed(3));
+    keepHour(this.hour);
   }
 
   live(dt: number): void {
     const { me, scene, ground } = this.parts;
     this.time += dt;
     this.hour = (this.hour + dt * HOURS_A_SECOND) % 24;
-    const key = (a: string, b: string): number => Number(this.keys.has(a)) - Number(this.keys.has(b));
-    const steer = [key('d', 'a'), key('w', 's')] as const;
+    const { steer } = this.keys;
     me.live(dt, steer);
     this.tread.live(dt, me.x, me.y, me.walking || !!steer[0] || !!steer[1]);
     scene.live(dt, me.drawn());

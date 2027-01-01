@@ -33,7 +33,7 @@ export class Tread {
     this.prints.length = Math.min(this.prints.length, KEPT);
   }
   /** As the graphics chip wants it. */
-  get numbers(): Float32Array {
+  get numbers(): Float32Array<ArrayBuffer> {
     const out = new Float32Array(KEPT * 3).fill(-1);
     this.prints.forEach((p, k) => out.set([p.x, p.y, p.age], k * 3));
     return out;

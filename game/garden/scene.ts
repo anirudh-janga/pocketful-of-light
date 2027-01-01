@@ -1,8 +1,8 @@
 import type { Flowers, Picture } from './art.ts';
 import { looks } from './beds.ts';
 import type { Plant } from './beds.ts';
-import { stand } from './draw.ts';
-import type { Lamp, Standing } from './draw.ts';
+import { stand } from './pictures.ts';
+import type { Lamp, Standing } from './pictures.ts';
 import { clamp, ease, farOf, mix } from './geo.ts';
 import type { Place } from './place.ts';
 // Everything that stands in a garden, in the order it is drawn: what lies flat first, then from the farthest to the nearest.

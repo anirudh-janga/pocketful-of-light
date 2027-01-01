@@ -8,6 +8,8 @@ import { HOME } from '../game/garden/home.ts';
 import { layGround, measure } from '../game/garden/lay.ts';
 import { Planting } from '../game/garden/planting.ts';
 import { floorOf, isOpen, wayTo } from '../game/garden/walk.ts';
+import { cornersOf, fill, frameAt, readFrames, writeFrames } from '../game/home/frames.ts';
+import { ROOM, STREET_DOOR, WALLS } from '../game/home/room.ts';
 import { must } from './say.ts';
 // The garden behind the traveler's house: you can get about in it, flowers go in where you touch, and nothing planted is ever lost.
 const flowers = JSON.parse(fs.readFileSync('game/garden/flowers.json', 'utf8')) as Flower[];
@@ -43,6 +45,22 @@ for (const to of [over, [x0 + 1, y0 + 1], [x1 - 1, y0 + 1], [x0 + 1, y1 - 3], [x
   }
   must('and it goes through nothing solid', dry);
 }
+
+// ---- the room
+const inRoom = floorOf(ROOM, layGround(ROOM));
+for (const t of ROOM.things) must(`the room knows what a ${t.is} is`, t.is in ROOM.kinds);
+must('you come into the room where you can stand', isOpen(inRoom, ...ROOM.start.at));
+must('the bed is not walked through', !isOpen(inRoom, -2.4, 1.2));
+for (const door of [ROOM.door.at, STREET_DOOR.at]) must('there is a way from the chair by the window to each door', !!wayTo(inRoom, [-2, 0], door));
+WALLS.frames.forEach((f, k) => {
+  const [a, , , d] = cornersOf(WALLS, f);
+  must(`a tap on frame ${k} finds it`, frameAt(WALLS, (a[0] + d[0]) / 2, (a[1] + d[1]) / 2) === k);
+  const [x, y, w, h] = fill(1600, 900, f);
+  must('a picture fills its frame and is not squeezed', Math.abs((w * 1600) / (h * 900) - f.w / f.h) < 1e-9 && x >= 0 && y >= 0 && x + w < 1.0001 && y + h < 1.0001);
+});
+const hung = [7, null, 1767300000000, null, null, null, null];
+must('what hangs on the walls is kept', JSON.stringify(readFrames(writeFrames(hung), 7)) === JSON.stringify(hung));
+must('and spoiled notes leave the frames empty', [null, '', '{', '[]', '{"version":1,"pictures":["a"]}'].every((t) => readFrames(t, 7).every((id) => id === null)));
 
 // ---- planting
 const beds = new Beds();

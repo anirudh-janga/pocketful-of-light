@@ -6,6 +6,7 @@ import { HOME } from './home.ts';
 import { hourInWords } from './hour.ts';
 // The page of the garden behind the house: brings everything in behind the curtain, and then lets time run.
 const byId = <T extends HTMLElement>(id: string): T => document.getElementById(id) as T;
+const ROOM = { page: './home.html', title: 'Your home', words: 'Somebody left the fire on for you' };
 const VILLAGE = { page: './village.html', title: 'Lantern Halt', words: 'Down the path and over the rails' };
 
 async function begin(): Promise<void> {
@@ -19,6 +20,7 @@ async function begin(): Promise<void> {
     gl,
     view,
     place: HOME,
+    inside: () => travel(ROOM),
     people: DATA.people,
     hear: Curtain.share.bind(Curtain),
     folders: { garden: 'art/home-garden', people: 'art/lantern-halt/people', sound: 'sound' },
@@ -30,6 +32,7 @@ async function begin(): Promise<void> {
     travel(VILLAGE);
   };
   byId('leave').addEventListener('click', leave);
+  byId('inside').addEventListener('click', () => garden.goIn());
   const sound = byId('sound');
   const pressed = (): void => sound.setAttribute('aria-pressed', String(!garden.sound.quiet));
   sound.addEventListener('click', () => {
