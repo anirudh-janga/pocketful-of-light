@@ -3618,6 +3618,62 @@
               "date": "2026-12-31",
               "by": "Anirudh"
             }
+          },
+          {
+            "id": 986000,
+            "wave_id": 1002,
+            "position": 31,
+            "title": "Leaves that do not cut through one another",
+            "goal": "Close to a tree, each leaf lies whole over or under the next.",
+            "details": "Anirudh on 2027-01-01, on the new leaves of POL-991: \"Leaves are intersecting with one other other than that this looks great!\"",
+            "status": "done",
+            "assignee": "Give tree leaves real structure",
+            "blocked_reason": "",
+            "summary": "Cards of leaves that slant cross along straight lines. From the last level of detail on, each leaf on a card is drawn as far off as its middle, read from a second picture of the sheet that says where the middle of each leaf lies. Loose ends of twigs on the maple's picture are gone.",
+            "started_at": 1798768714882,
+            "completed_at": 1798771714882,
+            "code": "POL-992",
+            "worked_by": [],
+            "tasks": [],
+            "checks": [
+              {
+                "id": 986001,
+                "story_id": 986000,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "No clump of leaves cuts through another along a line, and a check fails if one does.",
+                "status": "passed",
+                "evidence": "check/cuts.cjs, run by npm run check, draws each card in its own colour from six sides of a tree. Dots along cuts, before and after: maple 2090 and 1, birch 287 and 29. Larch and spruce have thin needles, where cuts hardly show: 14 and 1 before, 2 and 0 after.",
+                "checked_by": "claude",
+                "checked_at": 1798771714882
+              },
+              {
+                "id": 986002,
+                "story_id": 986000,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "Leaves still do not flash as you pass.",
+                "status": "passed",
+                "evidence": "check/flash.cjs: 0 dots for all four trees.",
+                "checked_by": "claude",
+                "checked_at": 1798771714882
+              },
+              {
+                "id": 986003,
+                "story_id": 986000,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "Frame time on a real Mac, close to trees.",
+                "status": "pending",
+                "evidence": "Open the game with ?pace in the address and stand by a maple.",
+                "checked_by": "",
+                "checked_at": null
+              }
+            ],
+            "added": {
+              "date": "2027-01-01",
+              "by": "Anirudh"
+            }
           }
         ],
         "agent_checks": []

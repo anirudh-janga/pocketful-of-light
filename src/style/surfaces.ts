@@ -3,7 +3,7 @@ import { KIND, ROOM_STEP, SHEET, YEAR } from './paint.ts';
 import type { V3 } from '../lib/matrix.ts';
 import { adapt, light } from './light.ts';
 import type { Change } from './light.ts';
-import { leafSheet } from './leaves.ts';
+import { leafMiddles, leafSheet } from './leaves.ts';
 import { FINE, GUST, PARTED } from './shaders/wind.ts';
 // The two materials every new thing is drawn with: one for solid shapes, whose marks are
 // chosen by what they are made of, and one for leaves. Both grow finer detail out of its
@@ -177,11 +177,27 @@ const leafShade = (): readonly Change[] => [
   ['vertexShader', '#include <shadowmap_vertex>', '#ifdef USE_SHADOWMAP\nworldPosition=vec4(leafSpot,1.);\n#endif\n#include <shadowmap_vertex>'],
   ['fragmentShader', '#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replace('sunShade()', 'wideShade()')],
 ];
-export function leafMaterial(): THREE.MeshLambertMaterial {
-  return adapt(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), 'leaf',
-    { ...shared, tLeaf: { value: leafSheet() }, uSunC: light.uSunC, uSun: light.uSun, uFine: light.uFine }, [
+/**
+ * Flat cards that lie at a slant cut through one another along straight lines, right across their leaves. So close by, each leaf
+ * on a card is as far from you all over as its middle is: it lies whole over the next one, or whole under it.
+ */
+const LEAF_WHOLE = `vec4 mid=texture2D(tMiddle,vLeaf); gl_FragDepth=gl_FragCoord.z;
+  { vec2 a=dFdx(vLeaf), b=dFdy(vLeaf), to=vec2(mid.r,1.-mid.g)-vLeaf; float d=a.x*b.y-a.y*b.x, far=vViewPosition.z;
+    if(mid.a>.5&&abs(d)>1e-12){ // how far off the card is changes evenly across its picture
+      far+=dot(vec2(dFdx(far),dFdy(far)),vec2(to.x*b.y-to.y*b.x,to.y*a.x-to.x*a.y)/d)*vWhole.x;
+      gl_FragDepth=clamp((vWhole.z/far-vWhole.y)*.5+.5,0.,1.); } }`;
+/** `close`: for trees large enough to tell their leaves apart. */
+export function leafMaterial(close = false): THREE.MeshLambertMaterial {
+  const whole: readonly Change[] = close ? [
+    ['vertexShader', 'void main() {',
+      'varying vec3 vWhole;\nvoid main() { vWhole=vec3(smoothstep(3.,3.3,aNow.x),projectionMatrix[2][2],projectionMatrix[3][2]);'],
+    ['fragmentShader', 'void main() {', `uniform sampler2D tMiddle; varying vec3 vWhole;\nvoid main() {\n${LEAF_WHOLE}`],
+  ] : [];
+  return adapt(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), close ? 'leaf-close' : 'leaf',
+    { ...shared, tMiddle: { value: leafMiddles() }, tLeaf: { value: leafSheet() }, uSunC: light.uSunC, uSun: light.uSun, uFine: light.uFine }, [
       ...leafPlaces('uFine', true),
       ...leafShade(),
+      ...whole,
       ['fragmentShader', '#include <common>', `#include <common>
         uniform sampler2D tLeaf; uniform vec3 uSunC,uSun; uniform float uAutumn,uSpring,uSnow;
         varying vec2 vLeaf; varying vec3 vYear; varying float vUp;${LEAF_EDGE}`],

@@ -42,7 +42,7 @@ export function foliage(cards: readonly Card[], color: string, picture: Leaf = '
   g.setAttribute('card', list(4, (c, x, y) => [x * c.size, y * c.size, 1, HANGS.has(picture) ? 1 : 0]));
   g.setAttribute('grow', list(3, () => [1, 1, YEAR[year]]));
   g.setAttribute('aNow', list(2, () => [4, 1]));
-  const m = new THREE.Mesh(g, (leaf ??= leafMaterial()));
+  const m = new THREE.Mesh(g, (leaf ??= leafMaterial(true)));
   m.customDepthMaterial = (leafy ??= leafShadow());
   m.castShadow = m.receiveShadow = true;
   m.frustumCulled = false;

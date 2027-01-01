@@ -259,6 +259,7 @@ export class Crowd {
   private readonly families = new Map<string, Family>();
   private readonly solid = solidMaterial();
   private readonly leaf = leafMaterial();
+  private readonly leafClose = leafMaterial(true);
   private readonly shadows = { solid: solidShadow(), leaves: leafShadow() };
   private readonly rooms = new Map<string, THREE.Material>();
   private readonly homes = new Set<string>();
@@ -361,9 +362,9 @@ export class Crowd {
         const s = shape[kind];
         if (!s) return [];
         const all = ready.get(s)!;
-        const material = kind === 'leaves' ? this.leaf : (this.rooms.get(thing) ?? this.solid);
+        const material = (l: number): THREE.Material => (kind === 'solid' ? this.rooms.get(thing) ?? this.solid : l === 3 ? this.leafClose : this.leaf);
         return Array.from({ length: made.level }, (_, l) => (s.upTo[l]
-          ? new Batch(upTo(all, s.upTo[l]), material, this.shadows[kind], f.tall, this.group,
+          ? new Batch(upTo(all, s.upTo[l]), material(l), this.shadows[kind], f.tall, this.group,
             s.upTo, () => this, kind === 'solid' && this.homes.has(thing)) : null));
       }));
     }
@@ -409,7 +410,7 @@ export class Crowd {
    * the thing, in the middle of a picture, which Safari then has to put away and take up again.
    */
   send(renderer: THREE.WebGLRenderer, cam: THREE.Camera): void {
-    const materials = [this.solid, this.leaf, ...this.rooms.values()];
+    const materials = [this.solid, this.leaf, this.leafClose, ...this.rooms.values()];
     for (const m of materials) m.visible = false; // nothing is drawn, but every list is looked at
     renderer.setRenderTarget(this.nowhere);
     renderer.render(this.group, cam);
