@@ -78,7 +78,7 @@ ${DOOR_GLSL}void main(){
  float dim=mix(1.,.62,open*(1.-lit));
  #if LAND
  {
-  gi=tile;gt=vuv;ge=texelFetch(idx,gi,0);vec3 g=rise();vec2 q=pos;
+  gi=tile;gt=vuv;ge=texelFetch(idx,gi,0);vec3 g=rise();vec2 q=pos;float Hh=g.r*8.;
   q+=g.g*vec2(.0227*sin(pos.y*9.+time*1.6+2.*sin(pos.x*3.)),.0151*sin(pos.x*7.-time*1.2));
   vec3 d,n;int k=swung>0&&in_<.5?doorway(Hh):-1;vec2 lt=vec2(-1);float shut=1.;
   if(k>=0){vec2 t=across(pos-doA[k].xy,doA[k].zw,doB[k].xy);lt=across(pos-doA[k].xy,doB[k].zw,doB[k].xy);shut=doC[k].z;
