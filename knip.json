@@ -1,5 +1,5 @@
 {
   "exclude": ["types"],
-  "entry": ["src/main.ts", "src/catalogue/page.ts", "src/style/page.ts", "src/style/index.ts", "src/detail/maker.ts", "test/*.ts", "studio/*.ts", "check/**/*.cjs"],
-  "project": ["src/**/*.ts", "test/**/*.ts", "studio/**/*.ts", "check/**/*.cjs"]
+  "entry": ["src/main.ts", "src/catalogue/page.ts", "src/style/page.ts", "src/style/index.ts", "src/detail/maker.ts", "test/*.ts", "studio/*.ts", "studio/flowers/export.ts", "game/*/page.ts", "check/**/*.cjs"],
+  "project": ["src/**/*.ts", "test/**/*.ts", "studio/**/*.ts", "game/**/*.ts", "check/**/*.cjs"]
 }

@@ -1283,7 +1283,7 @@
           {
             "code": "POL-1215",
             "title": "One map at a time",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "thread \"Bring Sunday Garden into the game\"",
             "goal": "Step through a door or ride through a tunnel, and a whole new place stands ready, as rich as the last.",
             "vision": "Only one place is in your hands at a time. That is why each of them can be looked at so closely.",
@@ -1326,12 +1326,12 @@
               }
             ],
             "added": "Anirudh, 2027-01-01: \"we divide into maps and load when character arrives there\"",
-            "summary": ""
+            "summary": "Pull request 209, 1 January 2027, live at garden.html. There: garden.html as the first map that is a page of its own, the curtain that closes over one and opens over the next (game/maps/curtain.ts), graphics memory given back on leaving, and in AGENTS.md how to add a map. Left: the way in from the village, what goes along (hour, place at the door), twenty trips there and back with memory counted, closing in the middle, and a test map from data."
           },
           {
             "code": "POL-1216",
             "title": "The lovely moment between two maps",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "thread \"Bring Sunday Garden into the game\"",
             "goal": "The way there is a small pleasure of its own.",
             "vision": "A journey needs its in-between: the dark of a tunnel, a hand on a door, the smell of earth before you see the garden.",
@@ -1377,12 +1377,12 @@
               }
             ],
             "added": "Anirudh, 2027-01-01: \"we divide into maps and load when character arrives there\", \"prepare a nice loading screen while we transition maps\"",
-            "summary": ""
+            "summary": "Pull request 209, 1 January 2027, live at garden.html. There: the curtain with seven flowers that come up as the map loads, and a kind word with \"Try again\" when something is missing. Left: a film on a slow connection, the time until it appears, a missing file on purpose, a way back out of trouble, and the forms for train and path (with POL-1227)."
           },
           {
             "code": "POL-1217",
             "title": "A front door of your own",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "thread \"Bring Sunday Garden into the game\"",
             "goal": "One of the doors at Lantern Halt is yours, and behind it are rooms, and a garden you did not expect.",
             "vision": "The traveler has been passing through for a long time. Now there is somewhere to come home to.",
@@ -1432,7 +1432,7 @@
           {
             "code": "POL-1218",
             "title": "A huge garden behind the house",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "thread \"Bring Sunday Garden into the game\"",
             "goal": "You open the garden door, and it goes on much farther than you thought.",
             "vision": "An old, big garden waiting for somebody is the best present a house can give.",
@@ -1479,12 +1479,12 @@
               }
             ],
             "added": "Anirudh, 2027-01-01: \"completely adopt all the flowers in sunday garden, create a home for the main character and a huge garden space\"",
-            "summary": ""
+            "summary": "Pull request 209, 1 January 2027, live at garden.html. There: house, lawn, beds, paths, pond, trees, lamps, by day and by lamplight, and tests that every corner can be reached and nothing solid is walked through. The first look is 8.3 MB. Left: the camera does not work in the garden yet; much of the lawn has nothing to find; triangles and memory are not counted. Speed on a real iPhone is not measured."
           },
           {
             "code": "POL-1219",
             "title": "Water in the garden",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "thread \"Bring Sunday Garden into the game\"",
             "goal": "A pond with clear shallows, and something moving in it.",
             "vision": "Water brings the sky into a garden.",
@@ -1532,12 +1532,12 @@
               }
             ],
             "added": "Anirudh, 2027-01-01: \"completely adopt all the flowers in sunday garden, create a home for the main character and a huge garden space\", \"adopt the water body as well\"",
-            "summary": ""
+            "summary": "Pull request 209, 1 January 2027, live at garden.html. There: a pond that mirrors what stands beside it, with water flowers, which grow in water only. Left: water beside photographs, a film of a minute, fish, planting by depth (now a flower is for land, edge or water), and the view through the camera."
           },
           {
             "code": "POL-1220",
             "title": "The flower kit, and the first dozen",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "thread \"Bring Sunday Garden into the game\"",
             "goal": "Lie down in front of a poppy and count the folds in its petals.",
             "vision": "Flowers are the collection of this game. If one is worth a whole film, all of them will be.",
@@ -1591,12 +1591,12 @@
               }
             ],
             "added": "Anirudh, 2027-01-01: \"completely adopt all the flowers in sunday garden, create a home for the main character and a huge garden space\", \"use very detailed blender assets for the flowers\"",
-            "summary": ""
+            "summary": "Pull request 209, 1 January 2027, live at garden.html. There: the kit in studio/flowers/, with Sunday Garden's recipes and photo credits, about 5 seconds for each flower. It makes a portrait for the book, and bud and bloom seen from above. Left: the flowers as real models for the camera, sheets at 12, 3 and 0.6 m beside the photographs, figures for one plant and a bed of fifty, and the catalog page."
           },
           {
             "code": "POL-1221",
             "title": "All 230 flowers, from nine parts of the world",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "thread \"Bring Sunday Garden into the game\"",
             "goal": "There is always one you have never seen.",
             "vision": "A garden where a poppy from a cornfield stands beside a protea from the Cape is a small world by itself.",
@@ -1638,17 +1638,17 @@
               {
                 "id": "POL-1221.3",
                 "text": "The whole collection keeps within the size of a map in the standard `place`, or the reason and the figure are written down; the garden fetches only what is planted or shown.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027: everything of the garden is 21.6 MB of packs (flowers 15.4, book 3.8, land 1.6, things 0.8), against 45 MB for a map. A first visit fetched 8.3 MB in `npm run check -- garden`. Camera models will add to this and are to be counted with POL-1220."
               }
             ],
             "added": "Anirudh, 2027-01-01: \"completely adopt all the flowers in sunday garden, create a home for the main character and a huge garden space\"",
-            "summary": ""
+            "summary": "Pull request 209, 1 January 2027, live at garden.html. All 230 are in the book and can be planted. Left: a look at each beside its photograph with the weak ones named, real models for the camera (with POL-1220), a line in the test that holds the number, and the catalog page."
           },
           {
             "code": "POL-1222",
             "title": "The flower book, and planting",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "thread \"Bring Sunday Garden into the game\"",
             "goal": "Leaf through the book, choose a flower, and it grows where you touch the ground.",
             "vision": "This is the only place in the world that the player makes. It has to feel like putting your hands in soil.",
@@ -1700,15 +1700,21 @@
                 "text": "Anybody finds a flower by name, by color or by region in under ten seconds.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1222.5",
+                "text": "Every one of the 230 flowers in every color is planted in one garden, and all are seen, now and on the next visit.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "added": "Anirudh, 2027-01-01: \"completely adopt all the flowers in sunday garden, create a home for the main character and a huge garden space\", \"adopt the flower catalog and let character build the flowers in backyard\"",
-            "summary": ""
+            "summary": "Pull request 209, 1 January 2027, live at garden.html. There: the book by region and season with a search by name and homeland, every color, one, a clump or a line, taking out, undo, and saving on the device. Left: redo, finding a flower by color, moving one that stands, a garden of 2,000 plants, and touch at every zoom and with a mouse. Found while reading the code: the ten sheets in graphics memory hold about 420 of the 757 pairs of flower and color (counted with the sheets' own class, before people and things take their share). After that a flower is planted but not seen, and the player is told to check the connection. Let go of pictures that are far away, or make room by need."
           },
           {
             "code": "POL-1223",
             "title": "Empty frames on the wall",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "thread \"Bring Sunday Garden into the game\"",
             "goal": "The wall has frames and no pictures. Then it has yours.",
             "vision": "A picture you took, in a frame, on your own wall: that is what the whole camera was for.",
@@ -1806,7 +1812,7 @@
               }
             ],
             "added": "Anirudh, 2027-01-01: \"can you also create a male character, current character is female, and allow naming the character\"",
-            "summary": "State of 1 January 2027, in pull request 206. There: a man with every pose and the 16 directions the woman has from above, his sheet at eye level, 25 portraits, and 9 selfie views for each traveler. The choice is made on a lit platform at the first visit and can be changed from the first entry of the Neighbors book. The name is used in the greeting and in one story line of each neighbor, and is kept on the device. An empty name is lent Hana or Ren.\nStill to build: the mirror at home (with POL-1217), and poses for planting and for holding the camera, for both travelers.\nSeen so far, with the checks still pending: POL-1228.1, from above and in the large drawings, but not through the game's camera. POL-1228.2, sixteen wide letters, an accented, an Arabic, a Japanese and an empty name in the greeting, the book, the talk box and the choosing screen; the camera and the home do not show names yet. POL-1228.3, a change touches nothing of album, garden or friendships, but these are not in the game yet."
+            "summary": "State of 1 January 2027, merged with pull request 206. There: a man with every pose and the 16 directions the woman has from above, his sheet at eye level, 25 portraits, and 9 selfie views for each traveler. The choice is made on a lit platform at the first visit and can be changed from the first entry of the Neighbors book. The name is used in the greeting and in one story line of each neighbor, and is kept on the device. An empty name is lent Hana or Ren.\nStill to build: the mirror at home (with POL-1217), and poses for planting and for holding the camera, for both travelers.\nSeen so far, with the checks still pending: POL-1228.1, from above and in the large drawings, but not through the game's camera. POL-1228.2, sixteen wide letters, an accented, an Arabic, a Japanese and an empty name in the greeting, the book, the talk box and the choosing screen; the camera and the home do not show names yet. POL-1228.3, a change touches nothing of album, garden or friendships, but these are not in the game yet."
           },
           {
             "code": "POL-1224",
