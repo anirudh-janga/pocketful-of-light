@@ -78,6 +78,20 @@
           "What is seen through the window is what is really outside."
         ]
       },
+      "door": {
+        "title": "Doors, and everything solid",
+        "about": "Anirudh saw characters going through a door. A house is only believed in when its door has to be opened.",
+        "points": [
+          "Nobody passes through anything solid: no villager, passenger, animal or player goes through a door, wall, window, counter, table, fence, tree or another person. This holds in the view from above and in the camera alike.",
+          "Every door that somebody uses is its own moving piece, on real hinges or rails, with its edge, its inner side and the frame behind it modeled. It is never painted onto the wall. Gates, half-doors, shutters over a counter, barn doors and carriage doors count as doors.",
+          "Whoever uses a door opens it: they stop a step short, a hand goes to the handle, the door swings clear of them, they walk through the opening, and it closes behind them. Somebody carrying a tray pushes it with a shoulder. A door never opens by itself, unless the wind is the story.",
+          "The opening fits the people. The tallest person of that place goes through with hat and load, the leaf has room to swing, and the path leads straight through the middle of the opening. Two people at one door wait for each other.",
+          "Both views show the same door at the same angle at the same moment. Raising the camera while somebody is in the doorway shows them in the doorway, with the door open.",
+          "Light goes with the door: lamplight falls out over the step when it opens in the evening, the shadow of the leaf turns with it, and neither jumps.",
+          "Each door has its own sound, from a recording: a latch, a bell on a spring, a creak, a sliding rail. Doors stand as their people would leave them: open on a warm morning, shut in rain and at night.",
+          "A door that cannot be opened looks shut and says so kindly when it is tried. The player is never caught in a closing door, and never shut in or out."
+        ]
+      },
       "place": {
         "title": "A place along the line",
         "about": "What makes ten places, not one place ten times.",
@@ -254,6 +268,12 @@
         "by": "claude",
         "what": "The thread that runs through the world is a cupboard of lost umbrellas, and the people of Lantern Halt whose stories lead along the line.",
         "why": "A vast map needs a reason to be crossed. Marta's ticket, Anselm's lighthouse, Pia's boat and Juna's aunts were already in their stories."
+      },
+      {
+        "date": "2027-01-01",
+        "by": "Anirudh",
+        "what": "Doors open and close for whoever uses them, in both views, and nobody passes through anything solid.",
+        "why": "\"Doors need to open and close, characters are going through the door\". It is the standard `door`, carried by every story about homes, buildings, people and trains."
       }
     ],
     "waves": [
@@ -539,6 +559,77 @@
             "summary": ""
           },
           {
+            "code": "POL-1207",
+            "title": "Doors that open and close",
+            "status": "in_progress",
+            "assignee": "thread \"Take pictures in the village\"",
+            "goal": "Whoever goes in or out opens a door and closes it again, and nobody in the village passes through anything solid.",
+            "vision": "Marta comes out with a tray, pushes the bakery door with her shoulder, the bell on its spring rings, and warm light falls over the step before the door falls shut. It lasts two seconds. Without it she is a picture sliding through a wall. With it there is somebody living there, and a picture worth waiting for.",
+            "build": [
+              "Write down every door of Lantern Halt and of the train as data: place, hinge side, direction, width, height, sound, who uses it, and when it stands open.",
+              "Cut each leaf out of its house as a model of its own, with the frame and the dark or the room behind it. Bake it shut and open, by day and by lamplight, and blend between them.",
+              "From above, draw the leaf as a small set of pictures from shut to open, with heights, so that people are hidden by it and by the frame correctly.",
+              "One door has one state, kept by the game and not by a view. Both views draw from it.",
+              "Teach the villagers' days to use doors: stop, reach, wait for the leaf, go through, close. The player opens a door by walking up to it. Two people take turns.",
+              "Lay the paths again wherever they cut through a wall, a corner, furniture or a fence. Solid things stop people in the rooms and in the train too.",
+              "Write the check part `doors`: live a whole day, and at each step compare everybody's outline with what is solid and with the state of each door."
+            ],
+            "watch_out": [
+              "The thread \"Take pictures in the village\" mends this in the trial first. Bring its work over, then add the check.",
+              "The light of a house is baked with its door shut. An open leaf needs the light behind it baked too, or it opens onto black.",
+              "After heights or the layout change, render heights, room and tiles again and pack them together.",
+              "A villager standing in a doorway when the player leaves or the hour is moved must not be caught in the closed door."
+            ],
+            "standards": [
+              "door",
+              "camera",
+              "painting",
+              "smooth",
+              "sound",
+              "ship"
+            ],
+            "after": [
+              "POL-1003",
+              "POL-1006"
+            ],
+            "carries": [],
+            "checks": [
+              {
+                "id": "POL-1207.1",
+                "text": "The check `doors` lives a whole day: nobody is ever inside a closed door, a wall, furniture or another person. It was shown to fail with a door held shut and with a path laid through a wall.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1207.2",
+                "text": "Three pictures of the bakery door, shut, half open with Marta in it, and open, from above and from the same moment in the camera. Both views agree.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1207.3",
+                "text": "The same for a chalet door by lamplight, with light on the step, and for a carriage door at the station.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1207.4",
+                "text": "The player goes in and out of the bakery and through the whole train twenty times without being stuck, and no door jumps.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1207.5",
+                "text": "Each door is heard once when it opens and once when it closes, and quietly from far off.",
+                "status": "pending",
+                "evidence": ""
+              }
+            ],
+            "summary": "",
+            "study": "Film of people using real doors of this kind: a plank door with a thumb latch, a shop half-door, a barn door on a rail, the door of an old railway carriage. Write down how far before the door they slow, which hand, how long the leaf moves, how it settles. Measure what a door, its frame and its step are on real houses of this age, and compare with our tallest villager.",
+            "added": "Anirudh, 2027-01-01: \"Doors need to open and close, characters are going through the door\""
+          },
+          {
             "code": "POL-1006",
             "title": "Checks that live in the village",
             "status": "todo",
@@ -599,7 +690,8 @@
               "ship"
             ],
             "after": [
-              "POL-1003"
+              "POL-1003",
+              "POL-1207"
             ],
             "carries": [],
             "checks": [
@@ -1175,6 +1267,7 @@
             ],
             "standards": [
               "asset",
+              "door",
               "ship"
             ],
             "after": [
@@ -1191,6 +1284,12 @@
               {
                 "id": "POL-1019.2",
                 "text": "Triangles, download, baking time and the cost in the finder are written down.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1019.3",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -1215,6 +1314,7 @@
             ],
             "standards": [
               "asset",
+              "door",
               "ship"
             ],
             "after": [
@@ -1238,6 +1338,12 @@
               {
                 "id": "POL-1020.2",
                 "text": "Triangles, download, baking time and the cost in the finder are written down.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1020.3",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -1611,6 +1717,7 @@
               "asset",
               "interior",
               "smooth",
+              "door",
               "ship"
             ],
             "after": [
@@ -1646,6 +1753,12 @@
               {
                 "id": "POL-1027.3",
                 "text": "Triangles, download, baking time and the cost in the finder are written down.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1027.4",
+                "text": "Carriage doors, the doors between carriages and the cab door open and close for whoever uses them. Nobody passes through a door, a seat or another person, standing or moving.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -1724,6 +1837,7 @@
             ],
             "standards": [
               "asset",
+              "door",
               "ship"
             ],
             "after": [
@@ -1751,6 +1865,12 @@
                 "text": "Triangles, download, baking time and the cost in the finder are written down.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1029.3",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -1770,6 +1890,7 @@
             ],
             "standards": [
               "asset",
+              "door",
               "ship"
             ],
             "after": [
@@ -1793,6 +1914,12 @@
                 "text": "Triangles, download, baking time and the cost in the finder are written down.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1030.3",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -1811,6 +1938,7 @@
             ],
             "standards": [
               "asset",
+              "door",
               "ship"
             ],
             "after": [
@@ -1835,6 +1963,12 @@
                 "text": "Triangles, download, baking time and the cost in the finder are written down.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1031.3",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -1854,6 +1988,7 @@
             ],
             "standards": [
               "asset",
+              "door",
               "ship"
             ],
             "after": [
@@ -1881,6 +2016,12 @@
                 "text": "Triangles, download, baking time and the cost in the finder are written down.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1032.3",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -1904,6 +2045,7 @@
             ],
             "standards": [
               "asset",
+              "door",
               "ship"
             ],
             "after": [
@@ -1927,6 +2069,12 @@
               {
                 "id": "POL-1033.2",
                 "text": "Triangles, download, baking time and the cost in the finder are written down.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1033.3",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -2335,6 +2483,7 @@
             "standards": [
               "person",
               "mission",
+              "door",
               "ship"
             ],
             "after": [
@@ -2479,6 +2628,7 @@
               "interior",
               "person",
               "mission",
+              "door",
               "ship"
             ],
             "after": [
@@ -2508,6 +2658,12 @@
               {
                 "id": "POL-1044.4",
                 "text": "Three postcards have come back with notes that mention what is in the picture.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1044.5",
+                "text": "The player and whoever lives here go in and out by a door that opens and closes, and walk round the furniture, never through it. The same holds on stairs and between rooms.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -2629,6 +2785,7 @@
             "standards": [
               "person",
               "camera",
+              "door",
               "ship"
             ],
             "after": [
@@ -2653,6 +2810,12 @@
                 "text": "Nobody freezes, slides or looks through the player.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1047.4",
+                "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -2673,6 +2836,7 @@
             "vision": "Anirudh: \"if player character goes inside a home, other unique characters with names, backstories and routines etc\".",
             "build": [
               "Make what the bakery does into something any house can have, described in data: footprint, floors, where the door is, the picture of the room with its mask, models for the camera, lamps, who lives there.",
+              "The door is part of that data: which door of POL-1207 (\"Doors that open and close\"), where its hinges are, which way it swings, its sound, and when its people leave it open.",
               "Stairs: an upper floor is a second room that opens in the same way.",
               "Rooms are fetched when the player comes near the door. The knock, the bell or the creak belongs to each door.",
               "If somebody is asleep the door stays shut, and a line says so kindly. If nobody is home the player may look in where it suits the person."
@@ -2684,10 +2848,12 @@
             "standards": [
               "interior",
               "smooth",
+              "door",
               "ship"
             ],
             "after": [
-              "POL-1014"
+              "POL-1014",
+              "POL-1207"
             ],
             "carries": [],
             "checks": [
@@ -2706,6 +2872,12 @@
               {
                 "id": "POL-1048.3",
                 "text": "Going in and out twenty times leaves memory where it was.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1048.4",
+                "text": "The player and whoever lives here go in and out by a door that opens and closes, and walk round the furniture, never through it. The same holds on stairs and between rooms.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -2728,6 +2900,7 @@
             "standards": [
               "interior",
               "asset",
+              "door",
               "ship",
               "person"
             ],
@@ -2747,6 +2920,12 @@
               {
                 "id": "POL-1049.2",
                 "text": "From the room alone, somebody who has not read this can say what kind of person lives there.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1049.3",
+                "text": "The player and whoever lives here go in and out by a door that opens and closes, and walk round the furniture, never through it. The same holds on stairs and between rooms.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -2769,6 +2948,7 @@
             "standards": [
               "interior",
               "asset",
+              "door",
               "ship",
               "person"
             ],
@@ -2786,6 +2966,12 @@
               {
                 "id": "POL-1050.2",
                 "text": "From the room alone, somebody who has not read this can say what kind of person lives there.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1050.3",
+                "text": "The player and whoever lives here go in and out by a door that opens and closes, and walk round the furniture, never through it. The same holds on stairs and between rooms.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -2808,6 +2994,7 @@
             "standards": [
               "interior",
               "asset",
+              "door",
               "ship",
               "person"
             ],
@@ -2833,6 +3020,12 @@
                 "text": "At the full hour the clocks strike one after the other, in real recordings, and it is lovely.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1051.4",
+                "text": "The player and whoever lives here go in and out by a door that opens and closes, and walk round the furniture, never through it. The same holds on stairs and between rooms.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -2853,6 +3046,7 @@
             "standards": [
               "interior",
               "asset",
+              "door",
               "ship",
               "person"
             ],
@@ -2870,6 +3064,12 @@
               {
                 "id": "POL-1052.2",
                 "text": "From the room alone, somebody who has not read this can say what kind of person lives there.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1052.3",
+                "text": "The player and whoever lives here go in and out by a door that opens and closes, and walk round the furniture, never through it. The same holds on stairs and between rooms.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -2892,6 +3092,7 @@
             "standards": [
               "interior",
               "asset",
+              "door",
               "ship",
               "person"
             ],
@@ -2914,6 +3115,12 @@
                 "text": "From the room alone, somebody who has not read this can say what kind of person lives there.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1053.3",
+                "text": "The player and whoever lives here go in and out by a door that opens and closes, and walk round the furniture, never through it. The same holds on stairs and between rooms.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -2933,6 +3140,7 @@
             "standards": [
               "interior",
               "asset",
+              "door",
               "ship"
             ],
             "after": [
@@ -2957,6 +3165,12 @@
                 "text": "The gears turn by their true ratio with the wheel outside.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1054.4",
+                "text": "The player and whoever lives here go in and out by a door that opens and closes, and walk round the furniture, never through it. The same holds on stairs and between rooms.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -2976,6 +3190,7 @@
             "standards": [
               "interior",
               "asset",
+              "door",
               "ship"
             ],
             "after": [
@@ -2992,6 +3207,12 @@
               {
                 "id": "POL-1055.2",
                 "text": "From the room alone, somebody who has not read this can say what kind of person lives there.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1055.3",
+                "text": "The player and whoever lives here go in and out by a door that opens and closes, and walk round the furniture, never through it. The same holds on stairs and between rooms.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -3013,6 +3234,7 @@
             "standards": [
               "interior",
               "asset",
+              "door",
               "ship"
             ],
             "after": [
@@ -3037,6 +3259,12 @@
                 "text": "In rain, in the evening, a real cello is heard from the lake path, and stops when somebody knocks.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1056.4",
+                "text": "The player and whoever lives here go in and out by a door that opens and closes, and walk round the furniture, never through it. The same holds on stairs and between rooms.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -3056,6 +3284,7 @@
             "standards": [
               "interior",
               "asset",
+              "door",
               "ship"
             ],
             "after": [
@@ -3087,6 +3316,12 @@
                 "text": "Friends come by, look at the wall, and say something about a picture that fits it.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1057.5",
+                "text": "The player and whoever lives here go in and out by a door that opens and closes, and walk round the furniture, never through it. The same holds on stairs and between rooms.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -3106,6 +3341,7 @@
             "standards": [
               "interior",
               "asset",
+              "door",
               "ship"
             ],
             "after": [
@@ -3124,6 +3360,12 @@
               {
                 "id": "POL-1058.2",
                 "text": "From the room alone, somebody who has not read this can say what kind of person lives there.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1058.3",
+                "text": "The player and whoever lives here go in and out by a door that opens and closes, and walk round the furniture, never through it. The same holds on stairs and between rooms.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -3292,6 +3534,7 @@
             "standards": [
               "painting",
               "smooth",
+              "door",
               "ship"
             ],
             "after": [
@@ -3313,6 +3556,12 @@
               {
                 "id": "POL-1062.2",
                 "text": "Walking from the last carriage to the engine has no step where the player floats, sinks or is hidden.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1062.3",
+                "text": "Carriage doors, the doors between carriages and the cab door open and close for whoever uses them. Nobody passes through a door, a seat or another person, standing or moving.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -3384,6 +3633,7 @@
               "person",
               "asset",
               "sound",
+              "door",
               "ship"
             ],
             "after": [
@@ -3429,6 +3679,7 @@
             "standards": [
               "person",
               "mission",
+              "door",
               "ship"
             ],
             "after": [
@@ -3454,6 +3705,12 @@
                 "text": "Nobody sits inside another person, and nobody walks through a closed door.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1065.4",
+                "text": "Carriage doors, the doors between carriages and the cab door open and close for whoever uses them. Nobody passes through a door, a seat or another person, standing or moving.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -3471,6 +3728,7 @@
               "Small halts: wave, and the train stops."
             ],
             "standards": [
+              "door",
               "ship"
             ],
             "after": [
@@ -3500,6 +3758,12 @@
               {
                 "id": "POL-1066.3",
                 "text": "A player who falls asleep past the stop is woken kindly by the conductor.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1066.4",
+                "text": "Carriage doors, the doors between carriages and the cab door open and close for whoever uses them. Nobody passes through a door, a seat or another person, standing or moving.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -3578,6 +3842,7 @@
             "standards": [
               "person",
               "smooth",
+              "door",
               "ship"
             ],
             "after": [
@@ -3600,6 +3865,12 @@
               {
                 "id": "POL-1068.3",
                 "text": "Anirudh has said which pace should be the first.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1068.4",
+                "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -3770,6 +4041,7 @@
               "asset",
               "person",
               "camera",
+              "door",
               "ship"
             ],
             "after": [
@@ -3826,6 +4098,7 @@
               "person",
               "camera",
               "smooth",
+              "door",
               "ship"
             ],
             "after": [
@@ -3858,6 +4131,12 @@
                 "text": "It is possible to miss it, and hear about it next morning.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1073.5",
+                "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -3880,12 +4159,13 @@
             "build": [
               "Write studio/places/firnmere/STUDY.md: at least eight views from three real places, from far off, arriving, in the street, at a doorstep, from behind, and at night; what was learned from each; three true measures.",
               "Lay it out: a curved shore with a promenade under clipped plane trees, steamer pier in the middle, a faded grand hotel above, boatyard to the west, lanes climbing to a chapel on a rock, vineyards on terraces behind, a bathing hut on stilts. maps/ holds the shape of the old valley to look at.",
-              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work.",
+              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
               "place",
               "painting",
+              "door",
               "ship"
             ],
             "after": [
@@ -4029,6 +4309,7 @@
               "asset",
               "camera",
               "smooth",
+              "door",
               "ship"
             ],
             "after": [
@@ -4055,6 +4336,12 @@
                 "text": "What moves in it moves as the real one does, from a study of film.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1077.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -4074,6 +4361,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -4098,6 +4386,12 @@
                 "text": "The close-up sheet meets the standard.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1078.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -4117,6 +4411,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -4143,6 +4438,12 @@
                 "text": "Doors, steps and windows fit the people who use them.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1079.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -4162,6 +4463,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -4191,6 +4493,12 @@
                 "text": "Doors, steps and windows fit the people who use them.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1080.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -4210,6 +4518,7 @@
             "standards": [
               "asset",
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -4255,6 +4564,7 @@
             ],
             "standards": [
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -4285,6 +4595,12 @@
                 "text": "Portraits hold up from 0.8 m.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1082.5",
+                "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -4303,6 +4619,7 @@
             "standards": [
               "interior",
               "asset",
+              "door",
               "ship"
             ],
             "after": [
@@ -4319,6 +4636,12 @@
               {
                 "id": "POL-1083.2",
                 "text": "From the room alone one can tell who lives there and what they are in the middle of.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1083.3",
+                "text": "The player and whoever lives here go in and out by a door that opens and closes, and walk round the furniture, never through it. The same holds on stairs and between rooms.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -4340,6 +4663,7 @@
             "standards": [
               "mission",
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -4388,6 +4712,7 @@
               "camera",
               "sound",
               "smooth",
+              "door",
               "ship"
             ],
             "after": [
@@ -4427,6 +4752,12 @@
                 "text": "Anirudh has been there.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1085.5",
+                "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -4449,12 +4780,13 @@
             "build": [
               "Write studio/places/edelbrook/STUDY.md: at least eight views from three real places, from far off, arriving, in the street, at a doorstep, from behind, and at night; what was learned from each; three true measures.",
               "Lay it out: a bowl of contour-planted tea terraces, village of 46 houses on both sides of a fast stream, water mill and drying house by the falls, tea house on a spur with the best view, red halt at the top reached by a stair through the rows, the viaduct across all of it.",
-              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work.",
+              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
               "place",
               "painting",
+              "door",
               "ship"
             ],
             "after": [
@@ -4600,6 +4932,7 @@
               "asset",
               "camera",
               "smooth",
+              "door",
               "ship"
             ],
             "after": [
@@ -4626,6 +4959,12 @@
                 "text": "What moves in it moves as the real one does, from a study of film.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1089.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -4645,6 +4984,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -4671,6 +5011,12 @@
                 "text": "The close-up sheet meets the standard.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1090.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -4690,6 +5036,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -4719,6 +5066,12 @@
                 "text": "Doors, steps and windows fit the people who use them.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1091.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -4738,6 +5091,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -4765,6 +5119,12 @@
                 "text": "Doors, steps and windows fit the people who use them.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1092.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -4784,6 +5144,7 @@
             "standards": [
               "asset",
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -4828,6 +5189,7 @@
             ],
             "standards": [
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -4858,6 +5220,12 @@
                 "text": "Portraits hold up from 0.8 m.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1094.5",
+                "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -4876,6 +5244,7 @@
             "standards": [
               "interior",
               "asset",
+              "door",
               "ship"
             ],
             "after": [
@@ -4892,6 +5261,12 @@
               {
                 "id": "POL-1095.2",
                 "text": "From the room alone one can tell who lives there and what they are in the middle of.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1095.3",
+                "text": "The player and whoever lives here go in and out by a door that opens and closes, and walk round the furniture, never through it. The same holds on stairs and between rooms.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -4913,6 +5288,7 @@
             "standards": [
               "mission",
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -4960,6 +5336,7 @@
               "camera",
               "sound",
               "smooth",
+              "door",
               "ship"
             ],
             "after": [
@@ -5002,6 +5379,12 @@
                 "text": "Anirudh has been there.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1097.5",
+                "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -5024,12 +5407,13 @@
             "build": [
               "Write studio/places/lavender/STUDY.md: at least eight views from three real places, from far off, arriving, in the street, at a doorstep, from behind, and at night; what was learned from each; three true measures.",
               "Lay it out: a village on a hill, houses joined into a wall, one gate, stair streets, bell tower of iron, square with one plane tree and a fountain; fields in lines toward it, still house and farm below, wisteria halt at the foot.",
-              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work.",
+              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
               "place",
               "painting",
+              "door",
               "ship"
             ],
             "after": [
@@ -5174,6 +5558,7 @@
               "asset",
               "camera",
               "smooth",
+              "door",
               "ship"
             ],
             "after": [
@@ -5200,6 +5585,12 @@
                 "text": "What moves in it moves as the real one does, from a study of film.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1101.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -5219,6 +5610,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -5245,6 +5637,12 @@
                 "text": "The close-up sheet meets the standard.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1102.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -5264,6 +5662,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -5291,6 +5690,12 @@
                 "text": "Doors, steps and windows fit the people who use them.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1103.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -5310,6 +5715,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -5339,6 +5745,12 @@
                 "text": "Doors, steps and windows fit the people who use them.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1104.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -5358,6 +5770,7 @@
             "standards": [
               "asset",
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -5402,6 +5815,7 @@
             ],
             "standards": [
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -5432,6 +5846,12 @@
                 "text": "Portraits hold up from 0.8 m.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1106.5",
+                "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -5450,6 +5870,7 @@
             "standards": [
               "interior",
               "asset",
+              "door",
               "ship"
             ],
             "after": [
@@ -5466,6 +5887,12 @@
               {
                 "id": "POL-1107.2",
                 "text": "From the room alone one can tell who lives there and what they are in the middle of.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1107.3",
+                "text": "The player and whoever lives here go in and out by a door that opens and closes, and walk round the furniture, never through it. The same holds on stairs and between rooms.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -5487,6 +5914,7 @@
             "standards": [
               "mission",
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -5534,6 +5962,7 @@
               "camera",
               "sound",
               "smooth",
+              "door",
               "ship"
             ],
             "after": [
@@ -5576,6 +6005,12 @@
                 "text": "Anirudh has been there.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1109.5",
+                "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -5598,12 +6033,13 @@
             "build": [
               "Write studio/places/windmere/STUDY.md: at least eight views from three real places, from far off, arriving, in the street, at a doorstep, from behind, and at night; what was learned from each; three true measures.",
               "Lay it out: a town on two long straight canals with 72 houses, drawbridge in the middle, weigh house on the square, a row of five mills on the dike, tulip fields in stripes beyond, canal-side station; water stands higher than the fields.",
-              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work.",
+              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
               "place",
               "painting",
+              "door",
               "ship"
             ],
             "after": [
@@ -5745,6 +6181,7 @@
               "asset",
               "camera",
               "smooth",
+              "door",
               "ship"
             ],
             "after": [
@@ -5772,6 +6209,12 @@
                 "text": "What moves in it moves as the real one does, from a study of film.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1113.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -5791,6 +6234,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -5818,6 +6262,12 @@
                 "text": "The close-up sheet meets the standard.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1114.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -5837,6 +6287,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -5864,6 +6315,12 @@
                 "text": "Doors, steps and windows fit the people who use them.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1115.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -5883,6 +6340,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -5913,6 +6371,12 @@
                 "text": "Doors, steps and windows fit the people who use them.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1116.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -5932,6 +6396,7 @@
             "standards": [
               "asset",
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -5977,6 +6442,7 @@
             ],
             "standards": [
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -6007,6 +6473,12 @@
                 "text": "Portraits hold up from 0.8 m.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1118.5",
+                "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -6025,6 +6497,7 @@
             "standards": [
               "interior",
               "asset",
+              "door",
               "ship"
             ],
             "after": [
@@ -6041,6 +6514,12 @@
               {
                 "id": "POL-1119.2",
                 "text": "From the room alone one can tell who lives there and what they are in the middle of.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1119.3",
+                "text": "The player and whoever lives here go in and out by a door that opens and closes, and walk round the furniture, never through it. The same holds on stairs and between rooms.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -6062,6 +6541,7 @@
             "standards": [
               "mission",
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -6109,6 +6589,7 @@
               "camera",
               "sound",
               "smooth",
+              "door",
               "ship"
             ],
             "after": [
@@ -6151,6 +6632,12 @@
                 "text": "Anirudh has been there.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1121.5",
+                "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -6173,12 +6660,13 @@
             "build": [
               "Write studio/places/marigold/STUDY.md: at least eight views from three real places, from far off, arriving, in the street, at a doorstep, from behind, and at night; what was learned from each; three true measures.",
               "Lay it out: an amphitheatre of tall houses in warm colors round a harbor, mole with a lighthouse, fish market with iron columns, church with a tiled dome above, customs house, stair streets with washing across, sea bridge with the line coming in over the water to Marigold Central.",
-              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work.",
+              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
               "place",
               "painting",
+              "door",
               "ship"
             ],
             "after": [
@@ -6325,6 +6813,7 @@
               "asset",
               "camera",
               "smooth",
+              "door",
               "ship"
             ],
             "after": [
@@ -6352,6 +6841,12 @@
                 "text": "What moves in it moves as the real one does, from a study of film.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1125.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -6371,6 +6866,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -6397,6 +6893,12 @@
                 "text": "The close-up sheet meets the standard.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1126.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -6416,6 +6918,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -6443,6 +6946,12 @@
                 "text": "Doors, steps and windows fit the people who use them.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1127.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -6462,6 +6971,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -6491,6 +7001,12 @@
                 "text": "Doors, steps and windows fit the people who use them.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1128.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -6510,6 +7026,7 @@
             "standards": [
               "asset",
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -6555,6 +7072,7 @@
             ],
             "standards": [
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -6585,6 +7103,12 @@
                 "text": "Portraits hold up from 0.8 m.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1130.5",
+                "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -6603,6 +7127,7 @@
             "standards": [
               "interior",
               "asset",
+              "door",
               "ship"
             ],
             "after": [
@@ -6619,6 +7144,12 @@
               {
                 "id": "POL-1131.2",
                 "text": "From the room alone one can tell who lives there and what they are in the middle of.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1131.3",
+                "text": "The player and whoever lives here go in and out by a door that opens and closes, and walk round the furniture, never through it. The same holds on stairs and between rooms.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -6640,6 +7171,7 @@
             "standards": [
               "mission",
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -6687,6 +7219,7 @@
               "camera",
               "sound",
               "smooth",
+              "door",
               "ship"
             ],
             "after": [
@@ -6729,6 +7262,12 @@
                 "text": "Anirudh has been there.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1133.5",
+                "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -6751,12 +7290,13 @@
             "build": [
               "Write studio/places/saltwhistle/STUDY.md: at least eight views from three real places, from far off, arriving, in the street, at a doorstep, from behind, and at night; what was learned from each; three true measures.",
               "Lay it out: a bay between two headlands, wooden pier with the terminus at its end, 64 houses on stilts and behind dunes, whistling arch on the north head, sea stack with birds, bandstand, beach huts, tide pools that appear at low water.",
-              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work.",
+              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
               "place",
               "painting",
+              "door",
               "ship"
             ],
             "after": [
@@ -6948,6 +7488,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -6974,6 +7515,12 @@
                 "text": "The close-up sheet meets the standard.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1138.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -6993,6 +7540,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -7021,6 +7569,12 @@
                 "text": "Doors, steps and windows fit the people who use them.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1139.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -7040,6 +7594,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -7068,6 +7623,12 @@
                 "text": "Doors, steps and windows fit the people who use them.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1140.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -7087,6 +7648,7 @@
             "standards": [
               "asset",
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -7132,6 +7694,7 @@
             ],
             "standards": [
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -7162,6 +7725,12 @@
                 "text": "Portraits hold up from 0.8 m.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1142.5",
+                "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -7180,6 +7749,7 @@
             "standards": [
               "interior",
               "asset",
+              "door",
               "ship"
             ],
             "after": [
@@ -7196,6 +7766,12 @@
               {
                 "id": "POL-1143.2",
                 "text": "From the room alone one can tell who lives there and what they are in the middle of.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1143.3",
+                "text": "The player and whoever lives here go in and out by a door that opens and closes, and walk round the furniture, never through it. The same holds on stairs and between rooms.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -7217,6 +7793,7 @@
             "standards": [
               "mission",
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -7264,6 +7841,7 @@
               "camera",
               "sound",
               "smooth",
+              "door",
               "ship"
             ],
             "after": [
@@ -7306,6 +7884,12 @@
                 "text": "Anirudh has been there.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1145.5",
+                "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -7328,12 +7912,13 @@
             "build": [
               "Write studio/places/coppermill/STUDY.md: at least eight views from three real places, from far off, arriving, in the street, at a doorstep, from behind, and at night; what was learned from each; three true measures.",
               "Lay it out: a narrow valley with 62 houses, great wheel driving copper works and sawmill by a long race, winding river with a beaver pond above, woodcutters' cottages uphill, station with a copper dome, green with age.",
-              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work.",
+              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
               "place",
               "painting",
+              "door",
               "ship"
             ],
             "after": [
@@ -7475,6 +8060,7 @@
               "asset",
               "camera",
               "smooth",
+              "door",
               "ship"
             ],
             "after": [
@@ -7501,6 +8087,12 @@
                 "text": "What moves in it moves as the real one does, from a study of film.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1149.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -7520,6 +8112,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -7546,6 +8139,12 @@
                 "text": "The close-up sheet meets the standard.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1150.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -7565,6 +8164,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -7592,6 +8192,12 @@
                 "text": "Doors, steps and windows fit the people who use them.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1151.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -7611,6 +8217,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -7640,6 +8247,12 @@
                 "text": "Doors, steps and windows fit the people who use them.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1152.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -7659,6 +8272,7 @@
             "standards": [
               "asset",
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -7705,6 +8319,7 @@
             ],
             "standards": [
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -7735,6 +8350,12 @@
                 "text": "Portraits hold up from 0.8 m.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1154.5",
+                "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -7753,6 +8374,7 @@
             "standards": [
               "interior",
               "asset",
+              "door",
               "ship"
             ],
             "after": [
@@ -7769,6 +8391,12 @@
               {
                 "id": "POL-1155.2",
                 "text": "From the room alone one can tell who lives there and what they are in the middle of.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1155.3",
+                "text": "The player and whoever lives here go in and out by a door that opens and closes, and walk round the furniture, never through it. The same holds on stairs and between rooms.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -7790,6 +8418,7 @@
             "standards": [
               "mission",
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -7837,6 +8466,7 @@
               "camera",
               "sound",
               "smooth",
+              "door",
               "ship"
             ],
             "after": [
@@ -7879,6 +8509,12 @@
                 "text": "Anirudh has been there.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1157.5",
+                "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -7901,12 +8537,13 @@
             "build": [
               "Write studio/places/highcrown/STUDY.md: at least eight views from three real places, from far off, arriving, in the street, at a doorstep, from behind, and at night; what was learned from each; three true measures.",
               "Lay it out: ramparts with towers you can walk on, covered bridge gate, lanes that wind up through arches to a market hall, church with two unequal spires, terrace gardens, and the blue-roofed castle 30 to 66 m above it all, every one of its courtyards open.",
-              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work.",
+              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
               "place",
               "painting",
+              "door",
               "ship"
             ],
             "after": [
@@ -8048,6 +8685,7 @@
               "asset",
               "camera",
               "smooth",
+              "door",
               "ship"
             ],
             "after": [
@@ -8074,6 +8712,12 @@
                 "text": "What moves in it moves as the real one does, from a study of film.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1161.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -8093,6 +8737,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -8119,6 +8764,12 @@
                 "text": "The close-up sheet meets the standard.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1162.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -8138,6 +8789,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -8165,6 +8817,12 @@
                 "text": "Doors, steps and windows fit the people who use them.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1163.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -8184,6 +8842,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -8213,6 +8872,12 @@
                 "text": "Doors, steps and windows fit the people who use them.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1164.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -8232,6 +8897,7 @@
             "standards": [
               "asset",
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -8276,6 +8942,7 @@
             ],
             "standards": [
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -8306,6 +8973,12 @@
                 "text": "Portraits hold up from 0.8 m.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1166.5",
+                "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -8324,6 +8997,7 @@
             "standards": [
               "interior",
               "asset",
+              "door",
               "ship"
             ],
             "after": [
@@ -8340,6 +9014,12 @@
               {
                 "id": "POL-1167.2",
                 "text": "From the room alone one can tell who lives there and what they are in the middle of.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1167.3",
+                "text": "The player and whoever lives here go in and out by a door that opens and closes, and walk round the furniture, never through it. The same holds on stairs and between rooms.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -8361,6 +9041,7 @@
             "standards": [
               "mission",
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -8408,6 +9089,7 @@
               "camera",
               "sound",
               "smooth",
+              "door",
               "ship"
             ],
             "after": [
@@ -8450,6 +9132,12 @@
                 "text": "Anirudh has been there.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1169.5",
+                "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -8472,12 +9160,13 @@
             "build": [
               "Write studio/places/lanternfall/STUDY.md: at least eight views from three real places, from far off, arriving, in the street, at a doorstep, from behind, and at night; what was learned from each; three true measures.",
               "Lay it out: ledges on both sides of a gorge joined by stairs and a bridge station across it, at least 40 houses of seven kinds, pagoda on a rock tower, two falls (one wide as a veil, one thin as a ribbon), pool below on which lamps float, two paths out on foot.",
-              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work.",
+              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
               "place",
               "painting",
+              "door",
               "ship"
             ],
             "after": [
@@ -8623,6 +9312,7 @@
               "asset",
               "camera",
               "smooth",
+              "door",
               "ship"
             ],
             "after": [
@@ -8650,6 +9340,12 @@
                 "text": "What moves in it moves as the real one does, from a study of film.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1173.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -8669,6 +9365,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -8695,6 +9392,12 @@
                 "text": "The close-up sheet meets the standard.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1174.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -8714,6 +9417,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -8740,6 +9444,12 @@
                 "text": "Doors, steps and windows fit the people who use them.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1175.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -8759,6 +9469,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -8787,6 +9498,12 @@
                 "text": "Doors, steps and windows fit the people who use them.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1176.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -8806,6 +9523,7 @@
             "standards": [
               "asset",
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -8853,6 +9571,7 @@
             ],
             "standards": [
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -8883,6 +9602,12 @@
                 "text": "Portraits hold up from 0.8 m.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1178.5",
+                "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -8901,6 +9626,7 @@
             "standards": [
               "interior",
               "asset",
+              "door",
               "ship"
             ],
             "after": [
@@ -8917,6 +9643,12 @@
               {
                 "id": "POL-1179.2",
                 "text": "From the room alone one can tell who lives there and what they are in the middle of.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1179.3",
+                "text": "The player and whoever lives here go in and out by a door that opens and closes, and walk round the furniture, never through it. The same holds on stairs and between rooms.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -8938,6 +9670,7 @@
             "standards": [
               "mission",
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -8988,6 +9721,7 @@
               "camera",
               "sound",
               "smooth",
+              "door",
               "ship"
             ],
             "after": [
@@ -9030,6 +9764,12 @@
                 "text": "Anirudh has been there.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1181.5",
+                "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -9052,12 +9792,13 @@
             "build": [
               "Write studio/places/snowbell/STUDY.md: at least eight views from three real places, from far off, arriving, in the street, at a doorstep, from behind, and at night; what was learned from each; three true measures.",
               "Lay it out: a high bowl with 55 houses under deep snow below two hairpins, paths dug between walls of snow, stave church on a rise, inn with a long roof, frozen lake with a cleared rink, ice cave at the glacier's foot, station in a snow shed.",
-              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work.",
+              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
               "place",
               "painting",
+              "door",
               "ship"
             ],
             "after": [
@@ -9201,6 +9942,7 @@
               "asset",
               "camera",
               "smooth",
+              "door",
               "ship"
             ],
             "after": [
@@ -9227,6 +9969,12 @@
                 "text": "What moves in it moves as the real one does, from a study of film.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1185.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -9246,6 +9994,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -9272,6 +10021,12 @@
                 "text": "The close-up sheet meets the standard.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1186.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -9291,6 +10046,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -9317,6 +10073,12 @@
                 "text": "Doors, steps and windows fit the people who use them.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1187.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -9336,6 +10098,7 @@
             "standards": [
               "asset",
               "place",
+              "door",
               "ship"
             ],
             "after": [
@@ -9364,6 +10127,12 @@
                 "text": "Doors, steps and windows fit the people who use them.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1188.4",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -9383,6 +10152,7 @@
             "standards": [
               "asset",
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -9430,6 +10200,7 @@
             ],
             "standards": [
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -9460,6 +10231,12 @@
                 "text": "Portraits hold up from 0.8 m.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1190.5",
+                "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -9478,6 +10255,7 @@
             "standards": [
               "interior",
               "asset",
+              "door",
               "ship"
             ],
             "after": [
@@ -9496,6 +10274,12 @@
               {
                 "id": "POL-1191.2",
                 "text": "From the room alone one can tell who lives there and what they are in the middle of.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1191.3",
+                "text": "The player and whoever lives here go in and out by a door that opens and closes, and walk round the furniture, never through it. The same holds on stairs and between rooms.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -9517,6 +10301,7 @@
             "standards": [
               "mission",
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -9565,6 +10350,7 @@
               "camera",
               "sound",
               "smooth",
+              "door",
               "ship"
             ],
             "after": [
@@ -9606,6 +10392,12 @@
               {
                 "id": "POL-1193.4",
                 "text": "Anirudh has been there.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1193.5",
+                "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -9684,6 +10476,7 @@
               "place",
               "asset",
               "camera",
+              "door",
               "ship"
             ],
             "after": [
@@ -9700,6 +10493,12 @@
               {
                 "id": "POL-1195.2",
                 "text": "Each makes at least one picture that no other place can.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1195.3",
+                "text": "Every door somebody uses here opens and closes for them, seen from above and through the camera, and the opening fits the tallest person of the place. Pictures of one shut, half open and open are in the pull request.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -9724,6 +10523,7 @@
               "person",
               "sound",
               "smooth",
+              "door",
               "ship"
             ],
             "after": [
@@ -9768,6 +10568,12 @@
                 "text": "Frame time stays as it was with one train.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1196.5",
+                "text": "Carriage doors, the doors between carriages and the cab door open and close for whoever uses them. Nobody passes through a door, a seat or another person, standing or moving.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -9790,6 +10596,7 @@
               "person",
               "sound",
               "smooth",
+              "door",
               "ship"
             ],
             "after": [
@@ -9832,6 +10639,12 @@
                 "text": "Frame time stays as it was with one train.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1197.5",
+                "text": "Carriage doors, the doors between carriages and the cab door open and close for whoever uses them. Nobody passes through a door, a seat or another person, standing or moving.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -9854,6 +10667,7 @@
               "person",
               "sound",
               "smooth",
+              "door",
               "ship"
             ],
             "after": [
@@ -9892,6 +10706,12 @@
                 "text": "Frame time stays as it was with one train.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1198.5",
+                "text": "Carriage doors, the doors between carriages and the cab door open and close for whoever uses them. Nobody passes through a door, a seat or another person, standing or moving.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -9914,6 +10734,7 @@
               "person",
               "sound",
               "smooth",
+              "door",
               "ship"
             ],
             "after": [
@@ -9956,6 +10777,12 @@
               {
                 "id": "POL-1199.4",
                 "text": "Frame time stays as it was with one train.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1199.5",
+                "text": "Carriage doors, the doors between carriages and the cab door open and close for whoever uses them. Nobody passes through a door, a seat or another person, standing or moving.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -10031,6 +10858,7 @@
               "person",
               "mission",
               "camera",
+              "door",
               "ship"
             ],
             "after": [
@@ -10074,6 +10902,7 @@
             "standards": [
               "mission",
               "person",
+              "door",
               "ship"
             ],
             "after": [
@@ -10119,6 +10948,7 @@
               "camera",
               "interior",
               "smooth",
+              "door",
               "ship"
             ],
             "after": [
@@ -10142,6 +10972,12 @@
               {
                 "id": "POL-1203.3",
                 "text": "It can be held again whenever the player likes.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1203.4",
+                "text": "The player and whoever lives here go in and out by a door that opens and closes, and walk round the furniture, never through it. The same holds on stairs and between rooms.",
                 "status": "pending",
                 "evidence": ""
               }
