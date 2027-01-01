@@ -51,6 +51,7 @@ Do it in the same pull request as the work.
 - **The scene is set before the camera view is shown.** Nothing ever pops up. Depth of field works like a real lens.
 - **It seems endless.** One continuous land along the railway, fetched as you come near and let go behind you. Each place is its own; nothing is used again with new colors.
 - **People with names,** stories, homes and a day of 24 hours, drawn flat in the look of a hand-painted countryside film. Never name or copy a studio, a film or a character.
+- **Doors open and close** for whoever uses them, in both views, and nobody passes through anything solid. The standard `door` says how.
 - **The train matters.** Walk through it to the engine, sit at a window, get off anywhere.
 - **No timers, scores or failing.** Errands are offered in talk and can be ignored. Coins are a thank you; no place, story or picture is locked behind them.
 - **The look is a subtle painting.** Cozy and cute before realistic, animals most of all. Calm in large areas, rich when you lean in.
