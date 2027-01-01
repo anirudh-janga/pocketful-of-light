@@ -1,5 +1,6 @@
 node_modules
 dist
+/public/art/
 .DS_Store
 dist-studio
 check/style/now

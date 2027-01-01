@@ -34,10 +34,11 @@ const PARTS = [
   'stick',
   'style',
   'catalogue',
+  'art',
   'plan',
   'project',
 ];
-const reading = [['lint', 'npx eslint src legacy test'], ['types', 'npx tsc -p .']].map(async ([what, how]) => {
+const reading = [['lint', 'npx eslint src studio legacy test'], ['types', 'npx tsc -p .']].map(async ([what, how]) => {
   const said = await promisify(exec)(how).then(() => '', (e: { stdout: string; message: string }) => e.stdout || e.message);
   return [what, said];
 });
