@@ -62,8 +62,9 @@ function tile(land: Land, shared: Record<string, THREE.BufferAttribute>, a: numb
 
 const ROUND = 760;
 const RINGS = 120;
+const SLICES = 20; // cut like a cake, so that what is behind you costs nothing
 /** The mountains all round: the same land carried on outwards, in rings. */
-export function mountainMesh(land: Land): THREE.Mesh {
+export function mountainMesh(land: Land): THREE.Group {
   const { map } = land;
   const half = map.wide / 2;
   const position = new Float32Array((RINGS + 1) * ROUND * 3);
@@ -82,8 +83,8 @@ export function mountainMesh(land: Land): THREE.Mesh {
     }
   }
   const index: number[] = [];
-  for (let r = 0; r < RINGS; r++) {
-    for (let a = 0; a < ROUND; a++) {
+  for (let a = 0; a < ROUND; a++) {
+    for (let r = 0; r < RINGS; r++) {
       const p = r * ROUND + a;
       const q = r * ROUND + ((a + 1) % ROUND);
       index.push(p, q, p + ROUND, q, q + ROUND, p + ROUND);
@@ -98,8 +99,22 @@ export function mountainMesh(land: Land): THREE.Mesh {
     g.setIndex(index.map((_, i) => index[i - (i % 3) + [0, 2, 1][i % 3]]));
     g.computeVertexNormals();
   }
-  const m = new THREE.Mesh(g, mountainMaterial());
-  m.frustumCulled = false;
-  m.layers.enable(1);
-  return m;
+  const material = mountainMaterial();
+  const group = new THREE.Group();
+  const all = g.getIndex()!.array;
+  const each = all.length / SLICES;
+  for (let k = 0; k < SLICES; k++) {
+    const slice = new THREE.BufferGeometry();
+    for (const [name, list] of Object.entries(g.attributes)) slice.setAttribute(name, list);
+    const own = all.slice(k * each, (k + 1) * each);
+    slice.setIndex(new THREE.BufferAttribute(own, 1));
+    const box = new THREE.Box3();
+    const at = new THREE.Vector3();
+    for (const i of own) box.expandByPoint(at.fromArray(position, i * 3));
+    slice.boundingSphere = box.getBoundingSphere(new THREE.Sphere());
+    const m = new THREE.Mesh(slice, material);
+    m.layers.enable(1);
+    group.add(m);
+  }
+  return group;
 }

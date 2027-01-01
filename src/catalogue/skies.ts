@@ -5,6 +5,8 @@ import type { V3 } from '../lib/matrix.ts';
 import { TAU } from '../lib/numbers.ts';
 import type { Registry } from '../core/registry.ts';
 import { SEASONS } from '../world/state.ts';
+import type { Drawn } from '../draw/crowd.ts';
+import { Smoke } from '../draw/smoke.ts';
 import { crowdOf, rowOf } from './crowded.ts';
 import type { Act, Entry, Made } from './entry.ts';
 // Light, sky and seasons, each by itself. They have no shape of their own, so they are
@@ -14,7 +16,7 @@ const GROUP = 'Light, sky and seasons';
 /** Plain white things for light to fall on. */
 export function whites(): THREE.Group {
   const g = new THREE.Group();
-  const m = new THREE.MeshLambertMaterial({ color: '#e9e4da' });
+  const m = new THREE.MeshLambertMaterial({ color: '#e9e4da', shadowSide: THREE.FrontSide });
   const add = (shape: THREE.BufferGeometry, x: number, y: number, z: number): void => {
     const mesh = new THREE.Mesh(shape, m);
     mesh.position.set(x, y, z);
@@ -54,6 +56,36 @@ function year(things: Registry): Made {
   };
 }
 
+/** Homes with a fire in their stoves, by the hour or for ever. */
+function smoking(list: readonly Drawn[], always = (): boolean => false): Made {
+  const made = crowdOf(() => list);
+  const smoke = new Smoke(list.map(({ thing, seed, at }, index) => ({ thing, seed, at, index })));
+  const stage = new THREE.Group().add(made.object, smoke.mesh);
+  return {
+    ...made, object: stage,
+    view: (seen) => {
+      made.view!(seen);
+      smoke.update(always() ? 17.9 : seen.hour, Math.round(seen.season) % 4, seen.dt);
+    },
+    forget: () => {
+      made.crowd.forget();
+      smoke.forget();
+    },
+  };
+}
+
+/** Eight homes on a level floor, as evening comes and goes. */
+function street(things: Registry, season: number): Made {
+  let act = '';
+  const list = Array.from({ length: 8 }, (_, k): Drawn => (
+    { thing: things.get('farmhouse'), look: k % 4, seed: (k % 2) + 1, at: stand((k % 4) * 6 - 9, 0, k < 4 ? 0 : -8, 0.1 * (k % 3) - 0.1), pose: null }));
+  const made = smoking(list);
+  return {
+    ...made, size: [22, 3.6, 12], told: [0, 0, 0], act: (id) => { act = id; },
+    light: (t) => (act ? { season } : { season, hour: sweep(17, 26, 30)(t) % 24 }),
+  };
+}
+
 export const skies = (things: Registry): Entry[] => [
   { id: 'light-day', name: 'Light through the day', group: GROUP, looks: SEASONS, from: [0.3, 0.35], ground: false,
     about: 'One day in twenty seconds. In winter the sun stays low and the day is short.',
@@ -84,6 +116,17 @@ export const skies = (things: Registry): Entry[] => [
       ];
       const made = crowdOf(() => list);
       return { ...made, size: [7, 3.6, 5], told: [0, 0, 0], forget: () => made.crowd.forget() };
+    } },
+  { id: 'light-homes', name: 'Evening comes home', group: GROUP, looks: SEASONS, from: [0.25, 0.3], hour: 19,
+    acts: [['', 'From five until two in half a minute'], ['still', 'By the hour you choose']],
+    about: 'Each home keeps its own hours: the kitchen first, then the parlour, then upstairs. Late at night one is still awake.',
+    make: (k) => street(things, k) },
+  { id: 'smoke', name: 'Chimney smoke', group: GROUP, from: [0.35, 0.2], ground: false, hour: 20.6, acts: [['', 'Always burning'], ['hour', 'By the hour']],
+    about: 'It rises fast while it is hot, then slower, and drifts away with the wind that bends the grass.',
+    make: () => {
+      let act = '';
+      const made = smoking([{ thing: things.get('farmhouse'), look: 0, seed: 1, at: stand(0, 0, 0), pose: null }], () => !act);
+      return { ...made, size: [5, 5, 4], told: [0, 0, 0], act: (id) => { act = id; } };
     } },
   { id: 'seasons', name: 'The year', group: GROUP, from: [0.3, 0.12], acts: seasonActs, make: () => year(things) },
 ];

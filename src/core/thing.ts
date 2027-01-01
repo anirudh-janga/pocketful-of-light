@@ -11,6 +11,8 @@ export const METRES = 3; // one unit is about this many
 export type Parts = Record<string, Shape>;
 export type Pose = Record<string, readonly Mat4[]>;
 
+export type Rooms = readonly [number, number, number, number];
+
 /** The time of year: the season, which may be in between two (2.5 is late autumn), and how much of the lake is ice. */
 export interface Year { season: number; ice: number }
 
@@ -126,6 +128,13 @@ export interface Thing<State = unknown> {
 
   /** how much of it there is at this time of year, from 0 to 1. Things without it are always there */
   about?(look: number, year: Year): number;
+
+  /** for a home: how far the lamp in each of its rooms is turned up at an hour, 0 or 1. `index` is which home it is.
+   * The windows of a room are marked with `pane` (src/style/paint.ts), and the crowd turns a lamp up little by little */
+  lights?(index: number, hour: number, season: number): Rooms;
+
+  /** a chimney: where the smoke comes out of it, and how strongly the fire below burns at an hour, 0 to 1 */
+  hearth?: { at(seed: number): V3; burns(index: number, hour: number, season: number): number };
 
   /** where it belongs: it asks to be told as the world is built */
   joins?: Hooks;

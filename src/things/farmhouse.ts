@@ -1,8 +1,11 @@
 import type { Thing } from '../core/thing.ts';
+import { dice } from '../lib/dice.ts';
+import type { Dice } from '../lib/dice.ts';
 import { Shaper } from '../core/shape.ts';
 import type { Paint } from '../core/shape.ts';
 import { mix } from '../lib/numbers.ts';
 import { door, roof, tint, window } from './joinery.ts';
+import { ROOM, homeLights, stove } from './home-lights.ts';
 import { flowerBox } from './window-box.ts';
 import type { WindowLook } from './joinery.ts';
 // An Alpine farmhouse: a stone ground floor for the cold, timber above it for the
@@ -14,17 +17,29 @@ const LOOKS = [
   { name: 'All timber', wall: '#a6764c', wood: '#7c5236', roof: '#6f6a69', shutter: '#d9b25c', flowers: ['#d8433f', '#f5f0e2'] },
 ] as const;
 
+const [WIDE, EAVES] = [3, 1.72];
+const BESIDE = 0.5; // the chimney, from the ridge
+/** What differs from one home to the next, and has to be known from outside. */
+const built = (pick: Dice): { long: number; ridge: number; chimneyAt: number } => (
+  { long: pick.between(3, 3.3), ridge: EAVES + WIDE * 0.36, chimneyAt: pick.chance(0.5) ? 0.7 : -0.7 });
 const YARD = 5.5; // units from the middle of the house to where its lawn ends
 
 export const farmhouse: Thing = {
   id: 'farmhouse', name: 'Farmhouse', group: 'Homes and buildings', place: 'Firnmere', looks: LOOKS.map((l) => l.name), variants: 2, solid: 2.2,
-  size: { wide: 11.7, long: 12, high: 9 },
+  size: { wide: 11.7, long: 12, high: 9 }, lights: homeLights,
+  hearth: {
+    at: (seed) => {
+      const { chimneyAt, ridge } = built(dice(seed).part('choices'));
+      return [BESIDE, ridge + 0.46, chimneyAt]; // from under the lid
+    },
+    burns: stove,
+  },
   recipe(look, seed, level) {
     const c = LOOKS[look % LOOKS.length];
     const s = new Shaper(seed, level);
     const pick = s.dice('choices');
-    const [wide, long, floor, eaves] = [3, pick.between(3, 3.3), 0.92, 1.72];
-    const ridge = eaves + wide * 0.36;
+    const { long, ridge, chimneyAt } = built(pick);
+    const [wide, floor, eaves] = [WIDE, 0.92, EAVES];
     const wood: Paint = { color: c.wood, kind: 'boards' };
     const wall: Paint = { color: c.wall, kind: look === 3 ? 'boards' : 'plaster' };
     const stone: Paint = { color: '#b3aa9b', kind: 'stone' };
@@ -36,7 +51,7 @@ export const farmhouse: Thing = {
     const h = wide / 2 + 0.03;
     s.slab([[-h, eaves], [h, eaves], [0, ridge - 0.01]], -front - 0.03, front + 0.03, wood);
     roof(s, { wide, long, eaves, ridge, side: 0.42, gable: 0.45, tiles: { color: c.roof, kind: 'shingle' }, wood });
-    chimney(s, pick.chance(0.5) ? 0.7 : -0.7, ridge);
+    chimney(s, chimneyAt, ridge);
 
     const frame: Paint = { color: '#f4eedf' };
     const shutters: Paint = { color: c.shutter, kind: 'boards' };
@@ -44,15 +59,16 @@ export const farmhouse: Thing = {
     const plain: WindowLook = { frame, shutters };
     const doorAt = pick.chance(0.5) ? 0.62 : -0.62;
     const face = front + 0.01;
-    door(s, [doorAt, 0.24, face], 0.33, 0.62, { color: tint(c.shutter, -0.12), kind: 'boards' }, wood);
-    window(s, [-doorAt, 0.6, face], 0.3, 0.34, dressed);
-    window(s, [doorAt > 0 ? 1.12 : -1.12, 0.6, face], 0.24, 0.3, plain);
-    for (const x of [-0.8, 0, 0.8]) window(s, [x, 1.33, front + 0.04], 0.28, 0.36, plain);
-    window(s, [0, 2.02, front + 0.04], 0.24, 0.26, plain);
-    for (const [turn, reach] of [[1, wide / 2], [2, front], [3, wide / 2]] as const) {
+    door(s, [doorAt, 0.24, face], 0.33, 0.62, { color: tint(c.shutter, -0.12), kind: 'boards' }, wood, ROOM.kitchen);
+    window(s, [-doorAt, 0.6, face], 0.3, 0.34, { ...dressed, room: ROOM.kitchen });
+    window(s, [doorAt > 0 ? 1.12 : -1.12, 0.6, face], 0.24, 0.3, { ...plain, room: ROOM.kitchen });
+    for (const x of [-0.8, 0, 0.8]) window(s, [x, 1.33, front + 0.04], 0.28, 0.36, { ...plain, room: ROOM.bedroom });
+    window(s, [0, 2.02, front + 0.04], 0.24, 0.26, { ...plain, room: ROOM.loft });
+    for (const [turn, reach, low, high] of [ // the kitchen and the bedroom have a corner each
+      [1, wide / 2, ROOM.kitchen, ROOM.bedroom], [2, front, ROOM.parlour, ROOM.loft], [3, wide / 2, ROOM.parlour, ROOM.loft]] as const) {
       s.frame(quarter(turn), () => {
-        for (const x of [-0.85, 0.05, 0.9]) window(s, [x, 0.6, reach + 0.01], 0.25, 0.3, plain);
-        for (const x of [-0.6, 0.6]) window(s, [x, 1.33, reach + 0.04], 0.25, 0.32, plain);
+        for (const x of [-0.85, 0.05, 0.9]) window(s, [x, 0.6, reach + 0.01], 0.25, 0.3, { ...plain, room: low });
+        for (const x of [-0.6, 0.6]) window(s, [x, 1.33, reach + 0.04], 0.25, 0.32, { ...plain, room: high });
       });
     }
     balcony(s, front, floor, wide, wood, c.flowers);
@@ -66,7 +82,7 @@ export const farmhouse: Thing = {
       site.plots(1.95).forEach((p, i) => {
         const y = site.land.level(p.x, p.z, 2.05) - 0.02;
         site.mow(p.x, p.z, YARD);
-        site.put({ x: p.x, z: p.z, turn: p.turn, y, look: i % LOOKS.length, seed: (i % 2) + 1 });
+        site.put({ x: p.x, z: p.z, turn: p.turn, y, look: i % LOOKS.length, seed: (i % 2) + 1, index: i });
       });
     },
   },
@@ -79,11 +95,11 @@ const quarter = (k: number): readonly number[] => {
 
 function chimney(s: Shaper, z: number, ridge: number): void {
   const stone: Paint = { color: '#a59b8d', kind: 'stone' };
-  s.box([0.5, ridge - 0.05, z], [0.28, 0.75, 0.34], stone);
-  s.level(2, () => s.box([0.5, ridge + 0.35, z], [0.36, 0.06, 0.42], { color: '#8f877c', kind: 'rock' }));
+  s.box([BESIDE, ridge - 0.05, z], [0.28, 0.75, 0.34], stone);
+  s.level(2, () => s.box([BESIDE, ridge + 0.35, z], [0.36, 0.06, 0.42], { color: '#8f877c', kind: 'rock' }));
   s.level(3, () => {
-    for (const m of [-1, 1]) s.box([0.5 + m * 0.1, ridge + 0.428, z], [0.05, 0.1, 0.05], stone);
-    s.box([0.5, ridge + 0.494, z], [0.4, 0.035, 0.4], { color: '#7f7a75', kind: 'rock' });
+    for (const m of [-1, 1]) s.box([BESIDE + m * 0.1, ridge + 0.428, z], [0.05, 0.1, 0.05], stone);
+    s.box([BESIDE, ridge + 0.494, z], [0.4, 0.035, 0.4], { color: '#7f7a75', kind: 'rock' });
   });
 }
 

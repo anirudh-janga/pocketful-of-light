@@ -41,7 +41,7 @@ play(4311, '?still', READY, async (p, must) => {
 
   await screenshot(p, 'valley');
 
-  // What a phone has to draw here, counted over two frames, as it draws some things by turns. How fast cannot be told without one.
+  // What a phone has to draw here, counted over four frames, as it draws some things by turns. How fast cannot be told without one.
   const cost = await see(async () => {
     const { view, you, pace, store } = demo;
     const [before, size] = [pace.step, { w: 780, h: 1688 }];
@@ -59,15 +59,94 @@ play(4311, '?still', READY, async (p, must) => {
     draw();
     info.autoReset = false;
     info.reset();
-    draw();
-    draw();
+    for (let k = 0; k < 4; k++) draw();
     const { triangles, calls } = info.render;
     info.autoReset = true;
     use(before);
-    return { triangles: triangles / 2, calls: calls / 2 };
+    return { triangles: triangles / 4, calls: calls / 4 };
   });
   console.log(`a phone: ${(cost.triangles / 1e6).toFixed(1)} million triangles and ${cost.calls.toFixed(0)} calls to a frame`);
-  must('a phone is not given too much to draw', cost.triangles < 3.4e6 && cost.calls < 900, JSON.stringify(cost));
+  must('a phone is not given too much to draw', cost.triangles < 2.7e6 && cost.calls < 900, JSON.stringify(cost));
+
+  // A lawn at your feet, on a phone at its lightest and on a Mac at its best. Upright pegs once stood there in rows: edges that run up the
+  // picture were then twice as strong as those across. In a photograph of a lawn (references/plants/lawn-1.jpg) they are about even.
+  const lawn = ([step, w, h]) => see(async ([step, w, h]) => {
+    const { world, you, view, pace, store } = demo;
+    const [me, before] = [world.state.you, pace.step];
+    const was = { ...me };
+    const home = world.beings.filter((b) => b.thing.id === 'farmhouse')[1].at;
+    const from = (x, z) => [home[0] * x + home[8] * z + home[12], home[2] * x + home[10] * z + home[14]];
+    const [[x, z], [lx, lz]] = [from(5, 9), from(9, 16)];
+    Object.assign(me, { x, z, turn: Math.atan2(x - lx, z - lz), pitch: -0.75 });
+    you.y = you.seen = world.land.at(x, z);
+    pace.step = step;
+    pace.apply();
+    view.meadow.fill(view.meadow.goal);
+    const draw = () => view.draw(you.aim(w / h), 0, { w, h });
+    draw();
+    await store.settled();
+    view.crowd.welcome();
+    draw();
+    const c = Object.assign(document.createElement('canvas'), { width: w, height: h });
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(view.renderer.domElement, 0, 0, w, h);
+    const d = g.getImageData(0, 0, w, h).data;
+    const light = (a, b) => { const k = (b * w + a) * 4; return 0.3 * d[k] + 0.59 * d[k + 1] + 0.11 * d[k + 2]; };
+    let [up, across] = [0, 0];
+    for (let b = Math.round(h * 0.45); b < h * 0.95; b++) for (let a = 0; a < w - 1; a++) {
+      up += (light(a + 1, b) - light(a, b)) ** 2;
+      across += (light(a, b + 1) - light(a, b)) ** 2;
+    }
+    const out = { ratio: up / across, fine: (up + across) / (w * h), grass: view.meadow.density };
+    pace.step = before;
+    pace.apply();
+    view.meadow.fill(view.meadow.goal);
+    Object.assign(me, was);
+    you.y = you.seen = world.land.at(me.x, me.z);
+    return out;
+  }, [step, w, h]);
+  for (const [who, how] of [['a phone', [5, 581, 1032]], ['a Mac', [0, 1200, 1000]]]) {
+    const seen = await lawn(how);
+    if (process.env.SAY) console.log('lawn', who, JSON.stringify(seen));
+    must(`a mown lawn is grass on ${who}, and no board of pegs`, seen.ratio < 1.5 && seen.fine > 18, JSON.stringify(seen));
+  }
+
+  // A house that gains detail once came to the graphics chip all at once, 6.6 MB of it, and held up the picture on a phone.
+  const parcels = await see(async () => {
+    const { view: { crowd, renderer }, you, store } = demo;
+    await store.settled();
+    crowd.welcome();
+    const [key, f] = [...crowd.families].filter(([k, g]) => store.made(k)?.level === g.level && g.level > 1)
+      .sort(([a], [b]) => size(b) - size(a))[0];
+    function size(k) {
+      return Object.values(store.made(k).parts).flatMap((q) => Object.values(q.solid ?? {})).reduce((n, l) => n + (l.byteLength ?? 0), 0);
+    }
+    const gl = renderer.getContext();
+    const real = gl.bufferData;
+    let sent = 0;
+    gl.bufferData = function data(...a) {
+      sent += a[1].byteLength ?? a[1];
+      return real.apply(this, a);
+    };
+    const { rough } = crowd;
+    crowd.rough = true;
+    crowd.send(renderer, you.camera);
+    const all = f.level;
+    f.level = 1;
+    crowd.hear(store.made(key));
+    const each = [];
+    while (crowd.waiting && each.length < 60) {
+      sent = 0;
+      crowd.load();
+      crowd.send(renderer, you.camera);
+      each.push(sent);
+    }
+    crowd.rough = rough;
+    delete gl.bufferData;
+    return { key, whole: size(key), most: Math.max(...each), frames: each.length, back: f.level === all };
+  });
+  must('a new shape comes in small parcels', parcels.back && parcels.frames > 1 && parcels.most < 2e6 && parcels.most < parcels.whole / 2, JSON.stringify(parcels));
+  if (process.env.SAY) console.log('parcels', JSON.stringify(parcels));
 
   // Drag to look, tap to touch, and never both. The mouse is never taken away.
   const facing = () => see(() => [demo.world.state.you.turn, demo.world.state.you.pitch]);
@@ -307,6 +386,72 @@ play(4311, '?still', READY, async (p, must) => {
     for (let k = 0; k < 40; k++) demo.live(0.1);
     return from < 12 && soon < 0.1 && Math.abs(state.hour - 13) < 0.05;
   }), await see(() => `${demo.world.state.hour}`));
+  const lamps = await see(() => {
+    const { world, view, frame } = demo;
+    const { hour } = world.state;
+    const shown = () => { // how far each lamp is turned up that the graphics chip is told of
+      frame(0.01);
+      const all = [];
+      view.crowd.group.traverse((o) => {
+        const lit = o.geometry?.attributes.aLit;
+        if (lit && o.visible) all.push(...lit.array.slice(0, o.count * 4));
+      });
+      return Math.max(0, ...all);
+    };
+    const day = shown();
+    world.state.hour = 22.5;
+    const [first, second] = [shown(), shown()];
+    for (let k = 0; k < 20; k++) view.draw(demo.you.camera, 0.1, { w: 96, h: 60 });
+    const full = shown();
+    world.state.hour = hour;
+    for (let k = 0; k < 20; k++) view.draw(demo.you.camera, 0.1, { w: 96, h: 60 });
+    return { day, first, second, full, after: shown() };
+  });
+  must('lamps in the homes are turned up little by little, and down again', lamps.day === 0 && lamps.first < 0.1
+    && lamps.second > lamps.first && lamps.second < 0.1 && lamps.full === 1 && lamps.after === 0, JSON.stringify(lamps));
+  const smoke = await see(() => { // alone against nothing, from the south: how far east of its chimney it is, low down and high up
+    const { view, world, frame } = demo;
+    const { renderer: r, smoke: { mesh } } = view;
+    const { hour } = world.state;
+    world.state.hour = 18.9;
+    for (let k = 0; k < 9; k++) view.draw(demo.you.camera, 1, { w: 96, h: 60 });
+    const at = mesh.geometry.attributes.iAt;
+    const [x, y, z] = [at.getX(0), at.getY(0), at.getZ(0)];
+    const cam = demo.you.camera.clone();
+    Object.assign(cam, { fov: 30, aspect: 1, near: 0.1, far: 12 }); // far enough for this one alone
+    cam.position.set(x + 0.8, y + 1, z + 8);
+    cam.lookAt(x + 0.8, y + 1, z);
+    cam.updateProjectionMatrix();
+    cam.updateMatrixWorld();
+    const [wide, parent, auto] = [120, mesh.parent, r.autoClear];
+    r.setRenderTarget(null);
+    r.setSize(wide, wide, false);
+    r.setClearColor(0, 1);
+    r.autoClear = true;
+    const rows = Array.from({ length: wide }, () => [0, 0]);
+    for (let t = 0; t < 12; t += 0.5) {
+      mesh.material.uniforms.uTime.value = 500 + t;
+      r.render(mesh, cam);
+      const gl = r.getContext();
+      const d = new Uint8Array(wide * wide * 4);
+      gl.readPixels(0, 0, wide, wide, gl.RGBA, gl.UNSIGNED_BYTE, d);
+      for (let i = 0; i < wide * wide; i++) {
+        const row = rows[Math.floor(i / wide)];
+        row[0] += d[i * 4];
+        row[1] += d[i * 4] * (i % wide);
+      }
+    }
+    parent.add(mesh);
+    r.autoClear = auto;
+    world.state.hour = hour;
+    frame(0.01);
+    const middle = (from, to) => { // of all the smoke between two heights, in dots
+      const some = rows.slice(from, to);
+      return some.reduce((n, v) => n + v[1], 0) / some.reduce((n, v) => n + v[0], 0);
+    };
+    return { low: middle(35, 50), high: middle(70, 90) };
+  });
+  must('smoke rises from a chimney and leans the way the wind blows, to the east', smoke.high - smoke.low > 8, JSON.stringify(smoke));
   must('beside the weather house, the next season is offered', await beside('weather-house') === 'Bring in autumn');
   await p.keyboard.press('e');
   must('it brings the season in, and offers the one after', await see(() => {
@@ -447,6 +592,26 @@ play(4311, '?still', READY, async (p, must) => {
     demo.frame(0.01);
   });
   await screenshot(p, 'winter');
+  // Edges thinner than a dot once left single brown dots all over a snowy roof, where edges are smoothed afterwards.
+  const specks = await see(() => {
+    demo.frame(0.01);
+    const from = demo.view.renderer.domElement;
+    const c = document.createElement('canvas');
+    const [w, h] = [c.width, c.height] = [from.width, from.height];
+    const g = c.getContext('2d', { willReadFrequently: true });
+    g.drawImage(from, 0, 0);
+    const d = g.getImageData(0, 0, w, h).data;
+    const light = (k) => 0.3 * d[k * 4] + 0.59 * d[k * 4 + 1] + 0.11 * d[k * 4 + 2];
+    let n = 0;
+    for (let y = Math.round(h * 0.48); y < h * 0.58; y++) for (let x = Math.round(w * 0.64); x < w * 0.86; x++) { // on the nearest roof
+      const k = y * w + x;
+      const round = [-w - 1, -w, -w + 1, -1, 1, w - 1, w, w + 1].map((by) => light(k + by));
+      if (Math.min(...round) > 180 && round.reduce((a, b) => a + b) / 8 - light(k) > 4) n++;
+    }
+    return { n, w, h, smoothed: demo.view.painter.whole };
+  });
+  must('no specks on the snow', specks.n < 12, JSON.stringify(specks));
+  if (process.env.SAY) console.log('specks', JSON.stringify(specks));
   const cold = await see(() => { // it is winter now
     const { view, world } = demo;
     const drawn = [...view.crowd.families].filter(([key, f]) => /^(cow|flowers)\|/.test(key)

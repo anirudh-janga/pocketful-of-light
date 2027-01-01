@@ -84,6 +84,7 @@ export function workings(things: Registry): Entry[] {
       looks: ['Mountain maple', 'Birch', 'Larch'], from: [0.6, 0.1],
       make: (k) => ({ ...shown((['maple', 'birch', 'larch'] as const)[k]), light: (t) => ({ season: 1 + (thereAndBack(t, 18) - 1) * (2 / 3) }) }),
     },
+    pegs: { ground: false, sky: true, from: [0, 0.9], make: () => piece(-59.6, -9, 1.6, 0.4) },
     boxes: {
       looks: ['On the platform', 'Under a window'], from: [0.8, 0.5],
       make: (k) => (k ? shown('station') : showThing(things.get('platform'), 0, 2)),
@@ -137,6 +138,17 @@ export function workings(things: Registry): Entry[] {
     bridge: { looks: things.get('bridge').looks, from: [0.4, 0.8], make: (k) => shown('bridge', k) },
     hanging: { looks: ['Engine', 'Carriage'], from: [2.4, 0.3], make: (k) => shown(k ? 'coach' : 'engine') },
     water: { ground: false, sky: true, from: [0.3, 0.7], make: () => piece(0, 0, 130, 10) },
+    foam: { // as you see it standing there
+      ground: false, sky: true, acts: [['pass', 'Stand by the water'], ['', 'Look round by yourself']],
+      make: () => driven(piece(22, 24, 6, 1), (t) => ({ at: [22 + Math.sin(t * 0.1), 0.65, 25.5], to: [21.4 + Math.sin(t * 0.1), 0, 23.6] })),
+    },
+    mirror: { // from the water at your feet to the far shore
+      ground: false, sky: true, acts: [['pass', 'Look from near to far'], ['', 'Look round by yourself']],
+      make: () => driven(piece(6, 0, 60, 4), (t) => {
+        const far = 3 + 11 * thereAndBack(t + 9, 18);
+        return { at: [22, 2, 22], to: [22 - far * 0.55, 0, 22 - far * 0.835] };
+      }),
+    },
   };
   return ODDITIES.map((o) => ({
     ...all[o.id], id: `odd-${o.id}`, name: o.name, group: 'Oddities, and what stops them',

@@ -209,4 +209,8 @@ export const ALONE: readonly ((g: Pen) => void)[] = [
   (g) => mapleLeaf(g, [12, 64], 0, 92, 0.92),
   (g) => birchLeaf(g, [10, 64], 0, 108, 0.92),
   (g) => larchTuft(g, [22, 64], 0, 88, 0.92),
+  (g) => { // the top of a spruce
+    for (const m of [-1, 1]) spruceShoot(g, [8, 64], m * 0.5, 62, 0.8);
+    spruceShoot(g, [4, 64], 0, 112, 0.95);
+  },
 ];

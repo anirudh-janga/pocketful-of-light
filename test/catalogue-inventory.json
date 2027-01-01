@@ -1,6 +1,6 @@
 {
  "about": "Every entry of the catalogue, one row each. npm run inventory writes it again from the catalogue; stories, defects and changes are written by hand. study, drawing, check and the story of a defect are in agenda.",
- "revision": "c69be0a",
+ "revision": "2ff7ed5",
  "since": "e29820d",
  "changes": [
   {"id":"odd-sundial","how":"added","pull":"#81","why":"A new oddity"},
@@ -40,7 +40,12 @@
   {"id":"halt","how":"added","pull":"#164","why":"Two smaller stops on the line, each with a shelter"},
   {"id":"garden","how":"added","pull":"#169","why":"A garden for every home: the fence, the paths and the beds"},
   {"id":"garden-bed","how":"added","pull":"#169","why":"What grows in it"},
-  {"id":"garden-planted","how":"added","pull":"#169","why":"The two together, through the year"}
+  {"id":"garden-planted","how":"added","pull":"#169","why":"The two together, through the year"},
+  {"id":"odd-mirror","how":"added","pull":"#173","why":"A new oddity"},
+  {"id":"odd-foam","how":"added","pull":"#178","why":"A new oddity"},
+  {"id":"odd-pegs","how":"added","pull":"#180","why":"A new oddity"},
+  {"id":"light-homes","how":"added","pull":"#182","why":"Homes light their lamps one after the other"},
+  {"id":"smoke","how":"added","pull":"#183","why":"Smoke from the chimneys"}
  ],
  "rows": [
   {"id":"train-express","name":"Lakeside Express","group":"Trains","kind":"sketch","stands":"sketch","looks":[],"acts":["","slow","stand"],"links":["old-train-express"],"study":"POL-457","drawing":"POL-463"},
@@ -284,6 +289,8 @@
   {"id":"sky-dome","name":"The sky through the day","group":"Light, sky and seasons","kind":"sky","stands":null,"looks":[],"acts":[],"links":[],"inPlace":"src/catalogue/skies.ts","study":"POL-32","drawing":"POL-43"},
   {"id":"light-mist","name":"Mist and distance","group":"Light, sky and seasons","kind":"sky","stands":null,"looks":[],"acts":[],"links":[],"inPlace":"src/catalogue/skies.ts","study":"POL-33","drawing":"POL-44"},
   {"id":"light-lamps","name":"Lamplight","group":"Light, sky and seasons","kind":"sky","stands":null,"looks":[],"acts":[],"links":[],"inPlace":"src/catalogue/skies.ts","study":"POL-34","drawing":"POL-45"},
+  {"id":"light-homes","name":"Evening comes home","group":"Light, sky and seasons","kind":"sky","stands":null,"looks":["Spring","Summer","Autumn","Winter"],"acts":["","still"],"links":[],"inPlace":"src/catalogue/skies.ts","study":"POL-924","drawing":"POL-924"},
+  {"id":"smoke","name":"Chimney smoke","group":"Light, sky and seasons","kind":"sky","stands":null,"looks":[],"acts":["","hour"],"links":[],"inPlace":"src/catalogue/skies.ts","study":"POL-924","drawing":"POL-924"},
   {"id":"seasons","name":"The year","group":"Light, sky and seasons","kind":"sky","stands":null,"looks":[],"acts":["","0","1","2","3"],"links":[],"inPlace":"src/catalogue/skies.ts","study":"POL-35","drawing":"POL-46"},
   {"id":"odd-swap","name":"Things change shape as you come near","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["Farmhouse","Spruce","Mountain maple","Balcony carriage","Alpine cow"],"acts":["","1","2","3","4"],"links":[],"check":"POL-18"},
   {"id":"odd-dice","name":"Fine detail moves the rough parts","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["Spruce","Farmhouse"],"acts":["1","2","3","4"],"links":[],"check":"POL-19"},
@@ -305,12 +312,15 @@
   {"id":"odd-ride","name":"The train ride jerks","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-316"},
   {"id":"odd-bridge","name":"A straight bridge under a curved line","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["Wide","Narrow","Wide, curving left","Narrow, curving left","Wide, curving right","Narrow, curving right"],"acts":[],"links":[],"check":"POL-317"},
   {"id":"odd-water","name":"Water in the wrong place","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":[],"links":[],"check":"POL-287"},
+  {"id":"odd-mirror","name":"The lake breaks into specks far off","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-984"},
+  {"id":"odd-foam","name":"White sheets along the shore","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-987"},
   {"id":"odd-blades","name":"Black grass at your feet","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-812"},
   {"id":"odd-paving","name":"Grass through the platform","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":[],"links":[],"check":"POL-821"},
   {"id":"odd-bare","name":"Bare green between the blades","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-813"},
   {"id":"odd-sprouting","name":"Grass grows as you walk","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-814"},
   {"id":"odd-crossing","name":"Blades cut through each other","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-815"},
   {"id":"odd-hanging","name":"Pieces that hang in the air","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["Engine","Carriage"],"acts":[],"links":[],"check":"POL-960"},
-  {"id":"odd-boxes","name":"Green boxes among the flowers","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["On the platform","Under a window"],"acts":[],"links":[],"check":"POL-953"}
+  {"id":"odd-boxes","name":"Green boxes among the flowers","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["On the platform","Under a window"],"acts":[],"links":[],"check":"POL-953"},
+  {"id":"odd-pegs","name":"A lawn like a board of pegs","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":[],"links":[],"check":"POL-989"}
  ]
 }

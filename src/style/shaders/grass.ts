@@ -27,12 +27,14 @@ export const LENGTH = `
   float len=map.a*step(0.385,ed.x)*step(.035,ed.y)*mix(.4,1.,smoothstep(0.,.5,ed.y))*step(1.02,rl)*
     step(.03,hm)*mix(.45,1.,smoothstep(0.,1.1,hm));
   len*=1.-smoothstep(.1,.8,uSnow); // snow buries it, and what is buried does not wave
-  float kept=textureLod(tKept,landUv(xz),0.).r;`;
+  float kept=textureLod(tKept,landUv(xz),0.).r;
+  // towards sand and rock there are fewer and fewer, and none cut down to a stub on bare ground
+  float rooted=smoothstep(.2,.55,map.a/max(kept,.24));`;
 /** Its colour, where `v` is a number of its own from 0 to 1 and `cl` one for the few round it. */
 export const TINT = `
   vec4 own=textureLod(tCol,landUv(xz),0.);
   vTint=own.rgb*mix(.72,1.2,v)*mix(.88,1.08,cl)*vec3(1.+(v-.5)*.12,1.,1.)*mix(vec3(1.),vec3(1.5,1.,.62),
-    uAutumn*.8*(.6+.6*v))*(1.+vec3(1.9,1.05,.35)*uLamp*pow(smoothstep(3.4,0.,hm),2.));`;
+    uAutumn*.8*(.6+.6*v))*(1.+vec3(1.9,1.05,.35)*uLamp*uHomes*pow(smoothstep(3.4,0.,hm),2.));`;
 
 /** Fallen leaves, caught in the grass under the trees they came from. */
 export const LEAVES = `
@@ -44,7 +46,8 @@ export const BLADE = `${LENGTH}
   float brief=1.-smoothstep(${LAWN},.8,kept); // a lawn: close by, the blades of shaders/turf.ts stand here instead
   float beside=1.-smoothstep(1.2,2.6,ed.x), rim=1.-smoothstep(.38,.7,ed.x); // close to a lane; and the last before it
   float R=distance(xz,cameraPosition.xz), want=min(3700.,6800.*pow(max(R,1.),-1.43))*
-    mix(1.+.3*rim,1.,smoothstep(1.,5.,R))*(1.-smoothstep(48.,60.,R))*uThick*(1.-brief*(1.-smoothstep(${TURF_ENDS[0]}.,${TURF_ENDS[1]}.,R))), rank=aP.z*MOST;
+    mix(1.+.3*rim,1.,smoothstep(1.,5.,R))*(1.-smoothstep(48.,60.,R))*uThick*rooted*
+    (1.-brief*(1.-smoothstep(${TURF_ENDS[0]}.,${TURF_ENDS[1]}.,R))), rank=aP.z*MOST;
   float t=position.y, leaves=0.;
   vec3 P;
   if(rank>want||len<.06){
@@ -99,7 +102,7 @@ export const BLADE = `${LENGTH}
   ${TINT}
   leaves=(1.-own.a)*uAutumn;
   }
-  if(len>=.06&&leaves>0.){${LEAVES}
+  if(len>=.06&&leaves>.01){${LEAVES}
   }
   vTint=mix(vTint,vec3(.9,.92,.95),uSnow*.55);
   objectNormal=vec3(0.,1.,0.);`;

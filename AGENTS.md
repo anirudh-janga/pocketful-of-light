@@ -11,7 +11,7 @@ This file says how the game is built and the rules for working on it. Keep it tr
 
 ## The work
 
-**What to build next is in `POL.json`**: the first open story, in order. It is the plan of record since 30 December 2026.
+**What to build next is in `POL.json`**: the first open story, in order. Read the last of `plan.decisions` first: since 31 December 2026 the map does not grow until Anirudh says so. It is the plan of record since 30 December 2026.
 Read `plan.context` in it first. It holds the direction Anirudh set, which wins over any older brief:
 
 - **Learn from real things.** Pictures, film, and how they work: the rods of an engine, the flow of a river.
@@ -102,7 +102,8 @@ These are the owner's decisions. Keep them fixed when choosing among proposals.
 - **Grass and cozy homes matter most.** Small things matter, because you see them from close by.
 - **Five trains**, each with its own body, interior and moving parts, and a room in every carriage. They travel between towns on different routes. Make one better before suggesting a sixth, and add nothing that only works on a loop, or for one train.
 - **Every place has its own** buildings, station, colours, landmark and animal. Nothing is reused with a new coat of paint.
-- **Sound is the world outside:** real recordings of water, wind, birds and animals, and a chapel bell that only you ring. No horns, tones or generated effects. The train is quieter than the nature round it.
+- **Sound is the world outside:** real recordings of water, wind, birds and animals, and a chapel bell that only you ring. No horns, tones or generated effects. The train is quieter than the nature round it:
+  soft wheels, steam and an engine at rest, never a whistle.
 - **Nothing changes suddenly in view:** trees, light and places blend. The world answers gently: grass leans, animals look up, nothing startles.
 - **Everything is seen from arm's length,** from any side, at any hour. There is no back that nobody sees.
 - **Better before more.** Between two pieces of work, or two ways to do one, prefer the one that gives a better picture. The game stays playable on `main` at all times.
@@ -167,7 +168,11 @@ Every object, from a lantern to a train, is described in the same way: a `Thing`
   what E, the button and a tap mean; a fixed spot that is not a thing can be added there too.
 - `voice` names its recording in `public/sound/`, single calls with silence between, and whom it answers. `src/sound/calls.ts` lets one
   near you call now and then, from where it stands, and when you pet it. With `rung` it is a bell: heard only when used, stroke by stroke.
+- The train is heard through `src/player/riding.ts`: a knock for each wheel at a joint of the rails, a puff for each quarter turn (`src/sound/wheels.ts`).
 - `solid` says how near its middle you can come, and `walls` where its fences run, for whoever walks (`src/player/walk.ts`).
+- `lights` says which rooms of a home have a lamp lit at an hour. Mark the windows of a room with `room` in `window()`; the crowd turns each lamp
+  up or down little by little, so a thing only says on or off.
+- `hearth` says where smoke comes out of its chimney, and how strongly the fire burns at an hour. `src/draw/smoke.ts` draws all smoke at once.
 - `about` says how much of it there is at a time of year, 0 to 1. Without it, a thing is always there.
 - `joins` says where it belongs in the world. It reads the land only through the `site` it is given.
 - `recipe`, `step`, `where` and `pose` are **pure**: same in, same out. All that a thing can notice comes in as `senses`.
@@ -328,7 +333,7 @@ materials of its own would lose our pencil lines, snow and wind.
 |---|---|---|
 | `npm test` | Lint, types, the map, every shape, the world walked on foot, and the rules of the project | 20 seconds |
 | `npm run build` | Builds the site into `dist/` | seconds |
-| `npm run check` | Plays the built game in a browser, opens the whole catalogue, listens to every sound, and compares the art style with its kept pictures. Measures what a first visit loads, and starts the game again with no connection. Add `-- demo`, `-- load`, `-- sound`, `-- catalogue` or `-- style` for one part | about 90 seconds |
+| `npm run check` | Plays the built game in a browser, opens the whole catalogue, listens to every sound, and compares the art style with its kept pictures. Measures what a first visit loads, and starts the game again with no connection. Reads off the lake how it mirrors, near and far. Holds the train's sound against the valley's (`SAVE=folder` keeps it, to listen to). Add `-- demo`, `-- water`, `-- load`, `-- sound`, `-- train`, `-- catalogue` or `-- style` for one part | about 90 seconds |
 | `npm run dev` | Serves the game while you work | |
 | `npm run watch -- fox` | After a build: follows one thing in the catalogue over flat, sloping and uneven ground and a shore, saves strips of pictures in `visual-review/watch-fox/`, and measures feet that slide, float or sink, and sudden moves. `-- fox sit 12` asks for another act and time. `--world` does it in the open world, `--prove` shows that each fault is found | 10 seconds |
 | `npm run film -- cow` | After a build: lays frames of a real film above ours, at the same part of a stride or of a second, in `visual-review/films/`, and says in what order the feet land in each. `-- stream` is the other one. The films and what they taught us are in `references/films.json`. Needs `ffmpeg` | 15 seconds, and a minute the first time |
@@ -374,9 +379,10 @@ code finds the story that absorbed it.
   neither moves nor lasts is a tap, and never also a look.
 - Buttons are at least 44 px for touch, and stay clear of rounded corners.
 - `src/draw/pace.ts` starts from what the machine says it is, and lowers quality step by step if frames are late.
-  On a phone the wide shadows and the reflection are drawn by turns, with less detail (`src/draw/turns.ts`). `npm run check -- demo` counts what a phone has
-  to draw and fails if it grows past its limit. For real speed, add `?pace` to the address on the device: it shows how many frames a second,
-  and how many of them are late.
+  On a phone, and on any machine while you ride, the wide shadows and the reflection are drawn by turns (`src/draw/turns.ts`), and edges are smoothed afterwards (`src/style/shaders/finish.ts`):
+  Safari on an iPhone slows down badly when it smooths many triangles as it draws. Send lists to the graphics chip before a picture is begun, never in the middle.
+  `npm run check -- demo` counts what a phone has to draw and fails if it grows past its limit. For real speed, add `?pace` to the address on the
+  device: it shows how many frames a second, and how many of them are late. `?trial` leaves out one part after the other and says what each costs.
 - No random grain fixed to the screen, and no pattern finer than a dot of it: both crawl as you move. In ground colours, fade fine marks with `fine()`.
 
 ## Pull requests

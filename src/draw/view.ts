@@ -10,8 +10,11 @@ import type { FieldPictures } from '../style/index.ts';
 import { iceOn, towards } from '../world/weather.ts';
 import { CALM } from '../core/thing.ts';
 import type { Year } from '../core/thing.ts';
+import { Smoke } from './smoke.ts';
 import { Turns } from './turns.ts';
 import { waterOf } from './water.ts';
+const PASSING = 25; // units
+const SMALLEST = 1.75; // dots a thing has to have in the lake's picture
 // Draws the world. It reads the world and never changes it.
 export class View {
   readonly renderer: THREE.WebGLRenderer;
@@ -23,7 +26,18 @@ export class View {
   readonly mirror: Mirror;
   /** whether the wide shadows and the reflection are drawn by turns */
   readonly turns = new Turns();
+  /** what the last frame had to draw beside the view itself: for `?pace` */
+  extra: 'shadows' | 'lake' | 'both' | 'a new shape' | 'nothing' = 'nothing';
+  /** whether you look out of the train from within */
+  inside = false;
+  /** whether you are on the train at all */
+  riding = false;
+  private spares = false;
+  /** parts left out, to find out what each costs (trial.ts) */
+  readonly without = new Set<'grass' | 'things' | 'shadows' | 'water'>();
   private readonly world: World;
+  /** over the chimneys */
+  smoke: Smoke;
   private readonly store: Store;
   private ground: THREE.Group;
   private pictures: FieldPictures;
@@ -45,11 +59,20 @@ export class View {
     this.meadow = new Meadow(this.scene, fieldOf(world.land), this.pictures);
     this.mirror = new Mirror(this.renderer, water.box);
     this.scene.add(this.ground, mountainMesh(world.land), water.group, this.crowd.group);
+    this.smoke = this.kindle();
+  }
+
+  private kindle(): Smoke {
+    const smoke = new Smoke(this.world.beings.map(({ thing, placement }) => ({ ...placement, thing })));
+    this.scene.add(smoke.mesh);
+    return smoke;
   }
 
   /** After something was let in that levels the ground it stands on. */
   relay(): void {
     this.meadow.relay();
+    this.smoke.forget();
+    this.smoke = this.kindle();
     const cover = coverOf(this.world.land);
     const next = fieldPictures(fieldOf(this.world.land), cover);
     for (const k of ['tH', 'tCol', 'tMap', 'tEdge', 'tKept'] as const) {
@@ -64,7 +87,8 @@ export class View {
 
   /** Spares a machine with less to give: far shadows and reflections are drawn with less detail, and by turns. */
   spare(on: boolean): void {
-    this.turns.on = this.crowd.rough = this.mirror.rough = this.mirror.spare = on;
+    this.spares = this.crowd.rough = this.mirror.rough = on;
+    this.painter.whole = !on;
     light.uShadeFine.value = on ? 2 : 4;
   }
 
@@ -83,17 +107,34 @@ export class View {
     setSeason(year.season, year.ice);
   }
 
+  /** Whether a train goes by so near that you see its shadow run. From a seat inside, it lies beside you, in the fine picture. */
+  private rolling(cam: THREE.PerspectiveCamera): boolean {
+    const { x, z, speed } = this.world.senses().rail(0);
+    return speed > 0 && !this.inside && Math.hypot(x - cam.position.x, z - cam.position.z) < PASSING;
+  }
+
   draw(cam: THREE.PerspectiveCamera, dt: number, size: { w: number; h: number }): void {
     const { year, world: { state, beings } } = this;
     light.uTime.value = state.time;
     this.turnYear(dt);
     this.sky.set(state.hour, year.season);
     this.sky.follow(cam.position);
-    this.crowd.draw(drawn(beings, year), cam, size.h, dt);
+    this.turns.on = this.mirror.spare = this.spares || this.riding; // on a ride the whole valley goes by, which is the most there is to draw
+    this.crowd.lake = this.mirror.level(cam);
+    this.crowd.speck = (SMALLEST * size.h) / this.mirror.high;
+    this.crowd.draw(drawn(beings, year, state), cam, size.h, dt);
+    light.uHomes.value = this.crowd.homely;
+    this.smoke.update(state.hour, state.season, dt);
     this.meadow.update(cam);
-    const due = this.turns.next(cam, light.uSun.value);
-    this.sky.rest(!due.shade);
-    this.mirror.update(this.scene, cam, !due.water);
+    const { without } = this;
+    if (without.has('grass')) this.meadow.hide();
+    this.crowd.group.visible = !without.has('things');
+    if ((this.turns.on || this.crowd.sending) && this.crowd.group.visible) this.crowd.send(this.renderer, cam);
+    const due = this.turns.next(cam, light.uSun.value, this.rolling(cam));
+    const lake = due.water && this.crowd.lake !== null;
+    this.extra = this.crowd.busy ? 'a new shape' : due.shade ? (lake ? 'both' : 'shadows') : lake ? 'lake' : 'nothing';
+    this.sky.due(due.shade && !without.has('shadows'), !without.has('shadows'));
+    if (!without.has('water')) this.mirror.update(this.scene, cam, !due.water);
     this.painter.render(this.scene, cam, { ...size, lamp: this.sky.now.lamp });
   }
 
@@ -104,13 +145,13 @@ export class View {
   }
 }
 
-function* drawn(beings: World['beings'], year: Year): Generator<Drawn> {
+function* drawn(beings: World['beings'], year: Year, { hour, season }: World['state']): Generator<Drawn> {
   for (const b of beings) {
-    const { look, seed } = b.placement;
+    const { look, seed, index } = b.placement;
     const about = b.thing.about?.(look, year);
     if (about === 0) continue;
     if (b.thing.pose && !b.pose) b.pose = restPose(b);
-    yield { thing: b.thing, look, seed, at: b.at, pose: b.pose, about };
+    yield { thing: b.thing, look, seed, at: b.at, pose: b.pose, about, lights: b.thing.lights?.(index, hour, season) };
   }
 }
 /** How a sleeping animal is held: as it would be on waking. */

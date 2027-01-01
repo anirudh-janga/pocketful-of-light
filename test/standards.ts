@@ -22,6 +22,10 @@ export const STANDARDS: Readonly<Record<string, Standard>> = {
   duck: { long: [0.5, 0.65], source: 'Mallard, 50 to 65 cm. https://en.wikipedia.org/wiki/Mallard' },
   rabbit: { long: [0.38, 0.5], source: 'European rabbit, 38 to 50 cm. https://animaldiversity.org/accounts/Oryctolagus_cuniculus/' },
 };
+/** How long one rail is on a line laid with joints, and how often a steam engine with two cylinders puffs. */
+export const JOINTS = { metres: [9.1, 18.3], source: 'Rails grew from 30 to 60 feet long. https://en.wikipedia.org/wiki/History_of_the_railway_track' } as const;
+export const PUFFS = { inATurn: 4, source: 'Each of two cylinders is pushed from both ends, so four in one turn of the wheels. https://trains.com/?p=39527'
+  + '; no two of them are quite as loud, https://cs.trains.com/trn/f/111/t/169345.aspx' } as const;
 /** Months in which each is heard, and the warmth, in degrees Celsius, below which it calls less. */
 export const CALLS = {
   thrush: { months: [4, 8], source: 'Hermit thrush, sings from April to late August, mostly at dawn and dusk. '
@@ -43,7 +47,7 @@ export const FLOWERS: Readonly<Record<string, { tallest: number; on?: number; mo
   'flower-gentian': { tallest: 0.1, on: 0.42, months: [4, 8], source: 'Gentiana acaulis, to 10 cm, spring and summer. https://www.rhs.org.uk/plants/7756/wd/details' },
   'flower-edelweiss': { tallest: 0.2, on: 0.42, months: [6, 8], source: 'Leontopodium nivale alpinum, 8 to 20 cm, on rocks and steep slopes at 2,200 m, '
     + 'in flower in mid-July. https://doc.rero.ch/record/332981/files/35_2014_Article_142.pdf' },
-  'flower-crocus': { tallest: 0.15, on: 0.4, months: [3, 6], source: 'Crocus vernus, 10 to 15 cm. https://www.gardenia.net/plant/crocus_vernus; '
+  'flower-crocus': { tallest: 0.15, months: [3, 6], source: 'Crocus vernus, 10 to 15 cm. https://www.gardenia.net/plant/crocus_vernus; '
     + 'March to June. https://naturblick.museumfuernaturkunde.berlin/species/portrait/573?lang=en' },
   'flower-forget-me-not': { tallest: 0.5, months: [4, 6], source: 'Myosotis sylvatica, to 50 cm, April to June. https://wildlifetrusts.org/node/470' },
 };

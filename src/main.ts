@@ -7,6 +7,7 @@ import { Land } from './map/land.ts';
 import type { MapPage } from './atlas/page.ts';
 import { Explorer } from './player/explorer.ts';
 import { Hands } from './player/hands.ts';
+import { riding } from './player/riding.ts';
 import { keepForNextTime } from './page/keep.ts';
 import { showGate } from './page/sheets.ts';
 import { Tag } from './page/tag.ts';
@@ -33,12 +34,15 @@ async function begin(): Promise<void> {
   const world = new World(land, things(), new Gate(ADMITTED), state).build();
   const canvas = $<HTMLCanvasElement>('view');
   const view = new View(canvas, world, store);
+  const trying = asked.has('trial'); // what each part of a frame costs, always from the same spot
+  if (trying) Object.assign(state.you, { aboard: false, x: at[0], z: at[1], turn: Math.atan2(at[0] - look[0], at[1] - look[1]), pitch: -0.1 });
   const you = new Explorer(world);
   state.time = opening(land.railway);
-  you.board(); // every visit begins by the window
+  if (!trying) you.board(); // every visit begins by the window
   const speaker = new Speaker(land.streams, firnmere.lake, () => world.treetops(), () => world.callers(view.year));
   world.life.register('page-voices', { used: ({ being }) => speaker.used(callerOf(being)) });
-  const pace = new Pace(view);
+  const pace = new Pace(view, keeper);
+  const trial = trying ? new (await import('./draw/trial.ts')).Trial(view, (text) => ($('pace').textContent = text)) : null;
 
   let map: MapPage | null = null;
   const openMap = async (): Promise<void> => {
@@ -68,7 +72,7 @@ async function begin(): Promise<void> {
   $<HTMLDialogElement>('map').onclose = () => canvas.focus();
   // for whoever is working on the game: ?gate in the address shows what is let in to the world
   $('gate').hidden = !asked.has('gate');
-  $('pace').hidden = !asked.has('pace'); // and ?pace, how smoothly it runs
+  $('pace').hidden = !asked.has('pace') && !trying; // and ?pace, how smoothly it runs
   $('gate').onclick = () => showGate(world);
   $('shut').onclick = () => $<HTMLDialogElement>('sheet').close();
   speaker.listen(state.sound);
@@ -99,34 +103,41 @@ async function begin(): Promise<void> {
     world.step(dt, [state.you.x, state.you.z]);
   };
   const frame = (dt: number): void => {
-    const size = pace.size();
+    const size = pace.size(trial?.less);
     if (canvas.width !== size.w || canvas.height !== size.h) view.renderer.setSize(size.w, size.h, false);
     live(dt);
     const cam = you.aim(size.w / size.h);
+    view.riding = state.you.aboard;
+    view.inside = state.you.aboard && you.way === 'eyes';
     if (map?.open) map.draw(performance.now()); // it covers the valley, which rests its picture meanwhile
-    else view.draw(cam, dt, size);
+    else if (trial?.draws ?? true) view.draw(cam, dt, size);
     tag.show(you.offer(), (spot) => you.onPicture(spot));
     const { x, y: high, z } = cam.position;
     const way = cam.matrixWorld.elements;
     speaker.update({ x, z, high, ahead: [-way[8], -way[10]] }, {
       hour: state.hour, stars: view.sky.now.star, time: state.time,
       year: yearOf(state.season, warmth(state.season, state.day + state.hour / 24), view.year.ice),
-      inside: state.you.aboard && you.way === 'eyes', still: you.still,
+      inside: view.inside, still: you.still, train: riding(world, view.inside),
     }, dt);
   };
-  Object.assign(globalThis, { demo: { world, view, you, store, live, frame, pace, orders, speaker } });
+  Object.assign(globalThis, { demo: { world, view, you, store, live, frame, pace, orders, speaker, riding } });
   let last = performance.now();
   let shown = 0;
+  let worked = 0;
   const still = asked.has('still');
   const tick = (now: number): void => {
     const gone = (now - last) / 1000;
     last = now;
+    const from = performance.now();
+    if (!document.hidden && !map?.open && !trial) pace.learn(gone, worked); // how the frame before this one went
     frame(Math.min(0.1, gone));
-    if (!document.hidden && !map?.open) pace.learn(gone);
+    worked = (performance.now() - from) / 1000;
+    trial?.learn(gone, worked);
     if (now - shown > 200) {
       shown = now;
       words();
-      if (asked.has('pace')) $('pace').textContent = pace.say();
+      const told = asked.has('pace') ? pace.say() : '';
+      if (told && told !== $('pace').textContent) $('pace').textContent = told; // or writing it would itself hold up the picture
     }
     if (!still) requestAnimationFrame(tick);
   };

@@ -1,7 +1,7 @@
 import * as THREE from 'three';
-import { KIND, SHEET, YEAR } from './paint.ts';
+import { KIND, ROOM_STEP, SHEET, YEAR } from './paint.ts';
 import type { V3 } from '../lib/matrix.ts';
-import { adapt, light, shadeIn } from './light.ts';
+import { adapt, light } from './light.ts';
 import type { Change } from './light.ts';
 import { leafSheet } from './leaves.ts';
 import { FINE, GUST, PARTED } from './shaders/wind.ts';
@@ -9,14 +9,18 @@ import { FINE, GUST, PARTED } from './shaders/wind.ts';
 // chosen by what they are made of, and one for leaves. Both grow finer detail out of its
 // root by how near you are, so nothing is ever swapped.
 //
-// aNow, for each one drawn: how much detail, whether snow settles on it, which leaves fall.
-const GROW = `attribute vec4 grow; attribute vec2 aNow; uniform float uFall;
+// aNow, for each one drawn: how much detail, and whether snow settles on it.
+// aLit, for each home: how far the lamp in each of its rooms is turned up.
+const GROW = `attribute vec4 grow; attribute vec2 aNow; uniform float uFall,uSnow;
   float grown(float level){ return level<1.5?1.:smoothstep(level-1.,level,aNow.x); }`;
 const is = (kind: keyof typeof KIND): string => `abs(kind-${KIND[kind]}.)<.5`;
 const STEM = `(${is('stem')}||${is('flower')})`;
 
-const SOLID_PLACE = `vec3 transformed=mix(grow.xyz,position,grown(grow.w)*(${is('leafy')}?1.-smoothstep(.05,.5,uFall):1.));
+const SOLID_PLACE = `vec3 transformed=mix(grow.xyz,position,grown(grow.w)*(${is('leafy')}?1.-smoothstep(.05,.5,uFall):1.)
+    *(${is('boards')}&&kind>${KIND.boards}.2?1.-smoothstep(.6,.95,uSnow*aNow.y):1.)); // shingles are buried once the roof is white
   vLocal=position; vKind=kind; vSnowy=aNow.y;
+  float room=floor((kind-floor(kind+.5))/${ROOM_STEP}+.5);
+  vRoom=room<.5?-1.:dot(aLit,vec4(equal(vec4(room),vec4(1.,2.,3.,4.))));
   vec4 wp=vec4(transformed,1.), wn=vec4(normal,0.);
   #ifdef USE_INSTANCING
   wp=instanceMatrix*wp; wn=instanceMatrix*wn;
@@ -79,7 +83,9 @@ const FINISH = `{ vec3 own=diffuseColor.rgb, V=normalize(vViewPosition), Vw=inve
     outgoingLight+=lift*mix(vec3(.16),vec3(.3,.29,.33),nt)*(.55+.45*(N2.y*.5+.5)); outgoingLight+=uSky*fr*(.1+.16*(N2.y*.5+.5));
     float up=smoothstep(.62,.72,N2.y)*(1.-smoothstep(.9,.97,N2.y)); outgoingLight+=(lift*.5+.05)*uSky*up*.7;
       outgoingLight+=uSunC*.12*smoothstep(.9,.97,max(dot(r,uSun),0.)); }
-  if(${is('glass')}){ float on=smoothstep(.25,1.5,uLamp); vec3 sky=mix(uHor,uZen,pow(clamp(r.y,0.,1.),.55)); vec3 dark=own*(uSky*.22+uSunC*.03);
+  if(${is('glass')}){
+    float on=vRoom<0.?smoothstep(.25,1.5,uLamp):vRoom*mix(.55,1.,smoothstep(.3,1.5,uLamp));
+    vec3 sky=mix(uHor,uZen,pow(clamp(r.y,0.,1.),.55)); vec3 dark=own*(uSky*.22+uSunC*.03);
     outgoingLight=mix(dark,vec3(1.,.66,.3)*(.75+.4*gn(vLocal.xy*7.)),on); outgoingLight=mix(outgoingLight,sky,(.16+.6*fr)*mix(.8,.25,on)); }
   if(${is('lamp')}) outgoingLight=mix(own*(uSky*.5+uSunC*.2),own*vec3(1.6,1.25,.8),smoothstep(0.,1.,uLamp));
   if(${is('flame')}) outgoingLight=own*mix(vec3(1.12,.95,.62),vec3(1.6,1.25,.8),smoothstep(0.,1.,uLamp));
@@ -88,9 +94,9 @@ const FINISH = `{ vec3 own=diffuseColor.rgb, V=normalize(vViewPosition), Vw=inve
   #include <opaque_fragment>
   if(abs(vKind-${KIND.stem}.)<.5||abs(vKind-${KIND.leafy}.)<.5||abs(vKind-${KIND.flower}.)<.5) gl_FragColor.a=0.; // no pencil line on thin stems`;
 
-const VARY = 'varying vec3 vLocal,vWorld,vWn,vLn; varying float vKind,vSnowy;';
+const VARY = 'varying vec3 vLocal,vWorld,vWn,vLn; varying float vKind,vSnowy,vRoom;';
 const solidChanges: readonly Change[] = [
-  ['vertexShader', '#include <common>', `#include <common>\n${GUST}\n${PARTED}\n${GROW}\nattribute float kind; ${VARY}`],
+  ['vertexShader', '#include <common>', `#include <common>\n${GUST}\n${PARTED}\n${GROW}\nattribute float kind; attribute vec4 aLit; ${VARY}`],
   ['vertexShader', '#include <begin_vertex>', SOLID_PLACE],
 ];
 const shared = { uTime: light.uTime, uSnow: light.uSnow, uAutumn: light.uAutumn, uSpring: light.uSpring, uFall: light.uFall, uFeet: light.uFeet };
@@ -102,7 +108,8 @@ export function solidMaterial(room?: readonly [V3, V3]): THREE.MeshLambertMateri
     ...shared, uSun: light.uSun, uSunC: light.uSunC, uSky: light.uSky, uMoon: light.uMoon, uLamp: light.uLamp, uHor: light.uHor,
     uZen: light.uZen, uRoomLow: { value: new THREE.Vector3(...low) }, uRoomHigh: { value: new THREE.Vector3(...high) },
   };
-  return adapt(new THREE.MeshLambertMaterial({ vertexColors: true }), 'solid', uniforms, [
+  // Shadows are thrown by the side towards the sun. Thrown by the far side, light leaked in where a thing meets the ground.
+  return adapt(new THREE.MeshLambertMaterial({ vertexColors: true, shadowSide: THREE.FrontSide }), 'solid', uniforms, [
     ...solidChanges,
     ['fragmentShader', '#include <common>', `#include <common>\n${GUST}\n${FINE}\n${VARY}
       uniform vec3 uSun,uSunC,uSky,uHor,uZen,uRoomLow,uRoomHigh; uniform float uMoon,uLamp,uSnow,uAutumn;`],
@@ -159,16 +166,11 @@ const LEAF_EDGE = `
   float leafEdge(){ vec2 a=dFdx(vLeaf)*vec2(${SHEET.join('.,')}.), b=dFdy(vLeaf)*vec2(${SHEET.join('.,')}.);
     return clamp(.5-.035*log2(max(max(dot(a,a),dot(b,b)),1.)),.2,.5); }`;
 // A crown is made of flat cards, and shadows of cards on cards would flicker as the fine picture of the shadows comes and
-// goes with you. So leaves read the wide one alone, and a good way round.
-const LEAF_SOFT = '4.0';
+// goes with you. So leaves read the wide one alone.
 const leafShade = (): readonly Change[] => [
   ['vertexShader', 'void main() {', 'vec3 leafSpot;\nvoid main() {'],
   ['vertexShader', '#include <shadowmap_vertex>', '#ifdef USE_SHADOWMAP\nworldPosition=vec4(leafSpot,1.);\n#endif\n#include <shadowmap_vertex>'],
-  ['fragmentShader', '#include <shadowmap_pars_fragment>', `#include <shadowmap_pars_fragment>
-    #if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
-    float leafShade() { return mix( 1.0, ${shadeIn(0, LEAF_SOFT)}, within( vDirectionalShadowCoord[ 0 ].xy, 0.16 ) ); }
-    #endif`],
-  ['fragmentShader', '#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replace('sunShade()', 'leafShade()')],
+  ['fragmentShader', '#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replace('sunShade()', 'wideShade()')],
 ];
 export function leafMaterial(): THREE.MeshLambertMaterial {
   return adapt(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), 'leaf',
@@ -182,8 +184,8 @@ export function leafMaterial(): THREE.MeshLambertMaterial {
         float turning=step(.5,vYear.x)*step(vYear.x,1.5)+falling; vec3 c=diffuseColor.rgb;
         vec3 gold=mix(vec3(.75,.42,.07),vec3(.62,.16,.05),step(.6,vYear.y))*(.7+.6*vYear.y);
           c=mix(c,gold*mix(.7,1.15,vUp*.5+.5),turning*smoothstep(vYear.y*.6,vYear.y*.6+.4,uAutumn));
-        c=mix(c,c*vec3(1.12,1.14,.8),uSpring*turning*.7); c=mix(c,vec3(.93,.95,1.),uSnow*vYear.z*smoothstep(.1,.75,vUp+(leaf.r-.8))*.85);
-          diffuseColor.rgb=mix(c*(.36+.76*leaf.r),vec3(.17,.1,.06)*leaf.r,woody);`],
+        c=mix(c,c*vec3(1.12,1.14,.8),uSpring*turning*.7); float snow=uSnow*vYear.z*smoothstep(.1,.75,vUp+(leaf.r-.8))*.85; c=mix(c,vec3(.93,.95,1.),snow);
+          diffuseColor.rgb=mix(c*mix(.36+.76*leaf.r,.72+.36*leaf.r,snow),vec3(.17,.1,.06)*leaf.r,woody*(1.-snow));`],
       // both sides are lit alike: by which way the crown faces, not the card
       ['fragmentShader', '#include <normal_fragment_begin>', 'vec3 normal=normalize(vNormal); vec3 nonPerturbedNormal=normal;'],
       ['fragmentShader', '#include <opaque_fragment>', `{ vec3 Vw=inverseTransformDirection(normalize(vViewPosition),viewMatrix);

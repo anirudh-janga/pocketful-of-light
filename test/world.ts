@@ -1,3 +1,4 @@
+import * as THREE from 'three';
 import { BUILDING, Lifecycle } from '../src/core/lifecycle.ts';
 import { Gate, Registry } from '../src/core/registry.ts';
 import type { Thing } from '../src/core/thing.ts';
@@ -6,12 +7,13 @@ import { firnmere } from '../src/map/firnmere.ts';
 import { coverOf } from '../src/map/colours.ts';
 import { Land } from '../src/map/land.ts';
 import { MOST, grown, thick } from '../src/style/shaders/grass.ts';
-import { TURF_ENDS, TURF_MOST, turfThick } from '../src/style/shaders/turf.ts';
+import { NEAR_MARKS } from '../src/style/shaders/land.ts';
+import { CLIPPED, SPARSE, TURF_ENDS, TURF_MOST, turfThick } from '../src/style/shaders/turf.ts';
 import { apply, bent } from '../src/lib/matrix.ts';
 import { along } from '../src/map/railway.ts';
 import { curveOf } from '../src/things/bridges.ts';
-import { firstStep, highest, patience, stepAfter, usual } from '../src/draw/pace.ts';
-import { shadeOld, waterOld } from '../src/draw/turns.ts';
+import { firstStep, highest, patience, recall, remember, stepAfter, usual } from '../src/draw/pace.ts';
+import { Turns, shadeOld, waterOld } from '../src/draw/turns.ts';
 import type { Hopping } from '../src/abilities/hop.ts';
 import { swimmer, trail } from '../src/abilities/swim.ts';
 import { Paths } from '../src/player/walk.ts';
@@ -90,6 +92,14 @@ must('leaving one thing out moves no house', JSON.stringify(without.map((b) => b
     const { toWater, toLane, toRail, toHome } = w.land;
     const nearest = Math.min(...[toWater, toLane, toRail, toHome].map((list) => Math.min(...spots.map(([x, z]) => w.land.gap(list, x, z)))));
     must(`${id} keep out of water, lanes, rails and homes`, nearest > 0.5, nearest.toFixed(2));
+  }
+  // what is lower than the grass stands on a stone, or where the grass is short: never on a mound of its own
+  for (const id of Object.keys(FLOWERS)) {
+    const { size: { high = 0 } } = things().get(id);
+    if (high > 0.5) continue; // metres. The short blades of a meadow are about 0.25
+    const low = flowers.filter((b) => b.thing.id === id);
+    const hidden = low.filter(({ at }) => w.land.cropped(at[12], at[14]) > 0.6 || Math.abs(at[13] - w.land.at(at[12], at[14])) > 0.001);
+    must(`${id} stand on the ground, in short grass`, low.length > 0 && !hidden.length, `${hidden.length} of ${low.length} do not`);
   }
   must('no flower stands on a built floor', flowers.every((b) => w.land.toFloor(b.at[12], b.at[14]) > 0.5));
   between('blades beside you at the edge of a lane, for each there can be', thick(0, 1) / MOST, 0.99, 1.001);
@@ -197,8 +207,12 @@ must('the lawn by their holes is short', holes.every((h) => w.land.cropped(h.at[
   must('the meadow is not all one height', spread > 40, `${spread}`);
   must('a lawn at your feet is as thick as it can be', turfThick(0) === TURF_MOST && turfThick(1) === TURF_MOST);
   const BLADES = 9; // to a clump, in src/style/turf.ts
-  for (let far = 0; far < 3; far += 0.5) must(`blades are packed closer on a lawn than in the meadow, ${far} away`, turfThick(far) * BLADES > thick(far, 0) * 1.5);
+  for (let far = 0; far < 3; far += 0.5) must(`blades are packed closer on a lawn than in the meadow, ${far} away`, turfThick(far) * BLADES * SPARSE > thick(far, 0) * 1.5);
   must('and the meadow has enough where it takes over', thick(TURF_ENDS[0], 0) > 300, `${thick(TURF_ENDS[0], 0)}`);
+  const cut = (x: number, z: number): boolean => at(x, z) < CLIPPED;
+  must('only what is mown is clipped', w.beings.every((b) => !['rabbit', 'fox', 'sheep', 'cow'].includes(b.thing.id) || !cut(b.at[12], b.at[14])
+    || houses.some((h) => Math.hypot(h.at[12] - b.at[12], h.at[14] - b.at[14]) < 6)));
+  must('the marks of fallen leaves are skipped where none have come down', /if\(under>\.01\)\{[^}]*floor\(X\*9/.test(NEAR_MARKS));
   must('and most of the land is still meadow', w.land.kept.filter((k) => k === 1).length > w.land.kept.length * 0.85);
 }
 let nearest = Infinity;
@@ -288,5 +302,23 @@ const turned = { ...seen, way: [Math.sin(0.5), 0, Math.cos(0.5)] };
 must('shadows last while you turn, and the reflection does not', !shadeOld(seen, turned) && waterOld(seen, turned));
 must('neither lasts when you are carried off', shadeOld(seen, { ...seen, at: [3, 0, 0] }) && waterOld(seen, { ...seen, at: [3, 0, 0] }));
 must('a step at walking pace lets both last', !shadeOld(seen, { ...seen, at: [0.05, 0, 0] }) && !waterOld(seen, { ...seen, at: [0.05, 0, 0] }));
-must('slow frames bring any machine down', climb(0, 1 / 30) === 4);
+{
+  const eye = new THREE.PerspectiveCamera();
+  const [turns, noon] = [new Turns(), new THREE.Vector3(0, 1, 0)];
+  turns.on = true;
+  const drawn = (rolling: boolean): number => Array.from({ length: 10 }, () => turns.next(eye, noon, rolling)).filter((d) => d.shade).length;
+  must('far shadows rest every second frame, but not while a train goes by', drawn(false) === 5 && drawn(true) === 10);
+  const lake = Array.from({ length: 12 }, () => turns.next(eye, noon, true)).filter((d) => d.water).length;
+  must('and then the lake waits longer, so that both seldom come together', lake === 4, `${lake}`);
+}
+{
+  const kept = new Map<string, string>();
+  const keeper = { getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => void kept.set(k, v) };
+  const [now, day] = [1e12, 24 * 3600 * 1000];
+  must('a first visit knows nothing', recall(keeper, now) === 0);
+  remember(keeper, 1, now);
+  must('what was too much on the last visit is not tried on the next, but is after some time', recall(keeper, now + day) === 1 && recall(keeper, now + 8 * day) === 0);
+  must('nonsense that was kept does no harm', recall({ getItem: () => '{"best":99,"when":1e12}' }, now) === 0 && recall({ getItem: () => '?' }, now) === 0);
+}
+must('slow frames bring any machine down', climb(0, 1 / 30) === 5);
 must('what was once too much is not tried again', stepAfter(2, 1 / 60, 0, true) === 2);

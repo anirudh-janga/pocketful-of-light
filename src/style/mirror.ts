@@ -4,6 +4,8 @@ import { light } from './light.ts';
 // and flowers are left out, and it rests when the lake is not in sight.
 export const reflection = {
   tMirror: { value: null as THREE.Texture | null }, uMirM: { value: new THREE.Matrix4() }, uMir: { value: 0 }, uMirY: { value: 0 },
+  /** the lake as an oval: its middle, and how far it goes each way */
+  uLake: { value: new THREE.Vector4(0, 0, 1, 1) },
 };
 
 const UNDER = 'under water';
@@ -29,17 +31,25 @@ export class Mirror {
   constructor(renderer: THREE.WebGLRenderer, lake: THREE.Box3) {
     this.r = renderer;
     this.box = lake;
+    const [middle, size] = [lake.getCenter(new THREE.Vector3()), lake.getSize(new THREE.Vector3())];
+    reflection.uLake.value.set(middle.x, middle.z, size.x / 2, size.z / 2);
     this.cam.layers.set(1);
     this.cam.name = UNDER;
+  }
+
+  /** How high the lake lies, if you can see it from there. */
+  level(eye: THREE.PerspectiveCamera): number | null {
+    this.frustum.setFromProjectionMatrix(this.m.multiplyMatrices(eye.projectionMatrix, eye.matrixWorldInverse));
+    const { y } = this.box.max;
+    return this.high < 1 || eye.position.y < y + 0.05 || !this.frustum.intersectsBox(this.box) ? null : y;
   }
 
   /** `rest`: the last one will do, if there is one. */
   update(scene: THREE.Scene, eye: THREE.PerspectiveCamera, rest = false): void {
     const had = reflection.uMir.value === 1;
-    this.frustum.setFromProjectionMatrix(this.m.multiplyMatrices(eye.projectionMatrix, eye.matrixWorldInverse));
-    const y = this.box.max.y;
+    const y = this.level(eye);
     reflection.uMir.value = 0;
-    if (this.high < 1 || eye.position.y < y + 0.05 || !this.frustum.intersectsBox(this.box)) return;
+    if (y === null) return;
     if (rest && had) {
       reflection.uMir.value = 1;
       return;
@@ -48,7 +58,9 @@ export class Mirror {
     const wide = Math.round(this.high * eye.aspect);
     if (!this.to || this.to.width !== wide || this.to.height !== this.high) {
       this.to?.dispose();
-      this.to = new THREE.WebGLRenderTarget(wide, this.high, { type: THREE.HalfFloatType });
+      this.to = new THREE.WebGLRenderTarget(wide, this.high, {
+        type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter,
+      });
       reflection.tMirror.value = this.to.texture;
     }
     this.look(eye, y);

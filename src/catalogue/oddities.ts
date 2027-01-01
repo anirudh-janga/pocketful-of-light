@@ -52,9 +52,10 @@ export const ODDITIES: readonly Oddity[] = [
   },
   {
     id: 'shadows', name: 'The edges of shadows crawl', mended: true,
-    seen: 'The edge of a shadow boils as you walk past.',
-    why: 'The picture of the shadows slid along with you, by less than one of its dots.',
-    cure: 'It moves in whole dots, and never goes by which way you look.', where: ['src/style/sky.ts'], check: 'check/demo.cjs',
+    seen: 'The edge of a shadow boils as you walk past, or is cut in ledges like a stair.',
+    why: 'The picture of the shadows slid along with you, by less than one of its dots. And each edge was drawn sharp, dot by dot.',
+    cure: 'It moves in whole dots, and never goes by which way you look. Each spot asks five by five dots, and the edge stays as soft as they say.',
+    where: ['src/style/sky.ts', 'src/style/light.ts'], check: 'check/catalogue.cjs',
   },
   {
     id: 'hearts', name: 'Green blobs in winter trees', mended: true,
@@ -153,6 +154,20 @@ export const ODDITIES: readonly Oddity[] = [
     check: 'test/map.ts',
   },
   {
+    id: 'mirror', name: 'The lake breaks into specks far off', mended: true,
+    seen: 'What the lake mirrors is torn into dark and pale specks at the far shore, and lies as thickly on the water at your feet.',
+    why: 'Far ripples are smaller than a dot of the screen, and each dot picked one of them by chance. They moved things aside as much as up and down.',
+    cure: 'Ripples too small to draw make soft upright streaks instead. You see into near water, and far water mirrors more.',
+    where: ['src/style/shaders/water.ts'], check: 'check/water.cjs',
+  },
+  {
+    id: 'foam', name: 'White sheets along the shore', mended: true,
+    seen: 'Stand by the lake, and flat white shapes as wide as a door lie on the edge of the water. A few more float off it, like planks.',
+    why: 'All water less than half a metre deep was foam, cut out in large round pieces.',
+    cure: 'Shallow water is clear, with the sand and the stones of the bed under it. Foam is a thin broken line where small waves lap.',
+    where: ['src/style/shaders/water.ts'], check: 'check/water.cjs',
+  },
+  {
     id: 'blades', name: 'Black grass at your feet', mended: true,
     seen: 'Look down, and some of the blades around your feet are black.',
     why: 'Blades turn to face you, but not those right below you. The backs of those were lit as if they faced into the ground.',
@@ -200,5 +215,12 @@ export const ODDITIES: readonly Oddity[] = [
     why: 'A block stood in for all the leaves. That is enough from across the lane, but it was still there when you bent over it.',
     cure: 'A box is open, with soil in it, and its plants are leaves and blossom all through. In winter only the soil is left.',
     where: ['src/things/window-box.ts'], check: 'test/shapes.ts',
+  },
+  {
+    id: 'pegs', name: 'A lawn like a board of pegs', mended: true,
+    seen: 'Look down at a mown lawn on a phone: round pegs stand in rows where soft grass should be.',
+    why: 'The thickness of a lawn was worked out as one upright blade to each square of a grid. On a phone too few real blades stood over it to hide that.',
+    cure: 'The ground under a lawn is painted as cropped blades that lie every way, one over another, as in a photograph of one.',
+    where: ['src/style/clippings.ts', 'src/style/shaders/turf.ts'], check: 'check/demo.cjs',
   },
 ];

@@ -6,7 +6,7 @@ export type Act = readonly [id: string, name: string];
 export type Numbers = readonly [x: number, y: number, z: number];
 
 /** What the camera and the light of the stage are doing, for things that care. */
-export interface Seen { cam: PerspectiveCamera; high: number; dt: number; t: number; season: number; scene: Scene; renderer: WebGLRenderer }
+export interface Seen { cam: PerspectiveCamera; high: number; dt: number; t: number; hour: number; season: number; scene: Scene; renderer: WebGLRenderer }
 
 export interface Made {
   object: Object3D;
