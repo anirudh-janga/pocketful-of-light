@@ -76,9 +76,9 @@ export function makeDoors({ bake, mill, cottage, station }) {
 }
 
 /** For the picture from above: an open door lies over its doorway, and behind it shows the dark of the house. Kept beside its numbers. */
-export const DOOR_GLSL = `uniform vec4 doA[4],doB[4],doC[4];uniform int swung;
+export const DOOR_GLSL = `uniform vec4 doA[6],doB[6],doC[6];uniform int swung;
 vec2 across(vec2 q,vec2 e,vec2 f){float k=e.x*f.y-e.y*f.x;return vec2(q.x*f.y-q.y*f.x,e.x*q.y-e.y*q.x)/k;}
 bool within01(vec2 t){return t.x>0.&&t.x<1.&&t.y>0.&&t.y<1.;}
-int doorway(float H){for(int i=0;i<4;i++){if((swung>>i&1)==0)continue;vec2 t=across(pos-doA[i].xy,doA[i].zw,doB[i].xy);
+int doorway(float H){for(int i=0;i<6;i++){if((swung>>i&1)==0)continue;vec2 t=across(pos-doA[i].xy,doA[i].zw,doB[i].xy);
  if(within01(t)&&abs(H-mix(doC[i].x,doC[i].y,t.y))<.22)return i;}return -1;}
 `;
