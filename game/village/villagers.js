@@ -1,4 +1,5 @@
 // Who lives in Lantern Halt: where each one comes from, and how each day goes.
+// {you} is the name the player gave.
 // A day is a list of [hour, place, what they do there, what they say about it]. Places are in game.js.
 export const VILLAGERS = {
   marta: {
@@ -8,7 +9,7 @@ export const VILLAGERS = {
       ['There was an oven in this house, and no baker. So I lit it.', 'By morning every passenger had eaten. By spring the train had gone without me eleven times.'],
       ['Have you met Otto? He lives in the blue bowl. He’s my sourdough, and older than Juna.', 'I feed him before I feed myself. He sulks otherwise.'],
       ['See the picture over the dresser? That’s the train in the snow. Anselm painted it.', 'He got the number of carriages wrong. I have never told him.'],
-      ['I still have my ticket. One way, to the coast. I’ve never seen the sea.', 'Some evenings I think I might use it. Then I smell the morning dough, and stay.'],
+      ['I still have my ticket, {you}. One way, to the coast. I’ve never seen the sea.', 'Some evenings I think I might use it. Then I smell the morning dough, and stay.'],
     ],
     day: [
       [4.2, 'oven', 'Lighting the oven', 'Shh. The fire is still waking up.'],
@@ -32,7 +33,7 @@ export const VILLAGERS = {
       ['Welcome to Lantern Halt. Population: enough.', 'The timetable says the train stops for one minute. I’ve never managed to make it leave before three.'],
       ['I used to keep a lighthouse. Nineteen years of waving at ships that couldn’t see me.', 'Here people wave back. It took me a month to get used to it.'],
       ['I keep the lost property. Forty-two umbrellas, a tuba, and one left boot.', 'I write a letter for every umbrella. Six have come home so far.'],
-      ['The chapel clock is four minutes slow. I could mend it in an afternoon.', 'But everyone here is four minutes late, so it’s right.'],
+      ['Between us, {you}: the chapel clock is four minutes slow. I could mend it in an afternoon.', 'But everyone here is four minutes late, so it’s right.'],
       ['I painted Marta a picture of the night she came. I put in one carriage too many, on purpose.', 'I’m waiting for her to mention it. It’s been nine years.'],
     ],
     day: [
@@ -58,7 +59,7 @@ export const VILLAGERS = {
       ['My maps have things grown-up maps forget. Where the cat sleeps. Which step creaks.', 'There’s a red cross where Grandpa hides the good biscuits.'],
       ['I live at the mill with Grandpa, because Mama drives the night train. She’s the best driver there is.', 'She blinks the front lamp twice when she goes through. That’s for me.'],
       ['I counted the frogs. Thirty-one. Then one jumped, so maybe thirty.', 'Maps are hard when the things on them have legs.'],
-      ['I’m making you a map. It starts where you got off the train.', 'I left the rest white. You have to walk on it first.'],
+      ['I’m making you a map. It says {you} on the back. It starts where you got off the train.', 'I left the rest white. You have to walk on it first.'],
     ],
     day: [
       [7, 'millDoor', 'Looking for her other boot', 'It’s not lost. It’s just not on the map yet.'],
@@ -81,7 +82,7 @@ export const VILLAGERS = {
       ['Hm. Mind the sacks.', 'That’s a hello, by the way. Juna says I have to tell people.'],
       ['The wheel stood still for two years after my wife died. I didn’t see the point of flour.', 'Then Juna came to live here. She was four. She asked why the big circle was sad.'],
       ['My Elsbeth painted the bee house. Every door is different, so each bee knows its own home.', 'I repaint them every spring. I’m not as good. The bees are polite about it.'],
-      ['When something happens in the village, somebody has to tell the bees. That’s an old rule.', 'I told them you were here. They seemed fine about it.'],
+      ['When something happens in the village, somebody has to tell the bees. That’s an old rule.', 'I told them {you} was here. They seemed fine about it.'],
       ['Pia beats me at chess. I could stop her, in four moves.', 'But then she wouldn’t stay for tea.'],
     ],
     day: [
@@ -103,7 +104,7 @@ export const VILLAGERS = {
       ['I’ve been saying “soon” for eleven years. The ribs are right. I keep changing my mind about the planks.', 'You only get to build your first boat once.'],
       ['I was a cellist, in a city where nobody opened their windows.', 'One day I looked at my cello and thought: that would float. That’s how it started.'],
       ['The cello’s in the boathouse. I play when it rains, because then nobody can tell me from the rain.', 'Marta can. She leaves a loaf at the door.'],
-      ['The boat’s called Almost. Juna named it.', 'When it’s done I’ll take Marta down the river, all the way to the sea. She doesn’t know yet. You didn’t hear that.'],
+      ['The boat’s called Almost. Juna named it.', 'When it’s done I’ll take Marta down the river, all the way to the sea. She doesn’t know yet. You didn’t hear that, {you}.'],
     ],
     day: [
       [6.2, 'pierEnd', 'Watching the mist lift off the lake', 'Early is the only time the lake tells the truth.'],
