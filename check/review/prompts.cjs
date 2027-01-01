@@ -6,12 +6,15 @@ const closed = (s) => s.status === 'cancelled' || s.status === 'wont_do';
 function storyChecks(code) {
   if (!code) return [];
   const { plan } = require('../../POL.json');
-  const story = plan.waves.flatMap((w) => w.stories).find((s) => (s.code === code && !closed(s)) || s.absorbs?.includes(code));
+  const story = plan.waves.flatMap((w) => w.stories).find((s) => s.code === code);
   if (!story || closed(story)) throw Error('No active story in POL.json for ' + code);
   return [
     '## ' + code + ' — ' + story.title,
     'Use these as test requirements. For each, report expected and observed results or missing evidence.',
-    ...story.checks.map((c) => '- ' + c.id + ' (' + c.kind + ') ' + c.text),
+    ...story.checks.map((c) => '- ' + c.id + ' ' + c.text),
+    '',
+    'Standards it must meet as well:',
+    ...story.standards.flatMap((k) => plan.standards[k].points.map((p) => '- (' + k + ') ' + p)),
     '',
   ];
 }

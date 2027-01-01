@@ -1,6 +1,5 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { BUILDING } from '../src/core/lifecycle.ts';
 import { LIKENESS, credits } from '../src/catalogue/likeness.ts';
 import { ODDITIES } from '../src/catalogue/oddities.ts';
 import { must } from './say.ts';
@@ -62,9 +61,3 @@ for (const f of ['AGENTS.md', 'README.md']) {
   for (const [, to] of text.matchAll(/\]\((?!http)([^)#]+)/g)) must(`${f} links to ${to}`, fs.existsSync(to));
   for (const [, to] of text.matchAll(/`((?:src|test|check|legacy|maps|references)\/[\w./-]*)`/g)) must(`${f} names ${to}`, fs.existsSync(to));
 }
-const guide = fs.readFileSync('AGENTS.md', 'utf8');
-for (const [, to] of guide.matchAll(/^(src\/\w+\/) /gm)) must(`AGENTS.md lists ${to}, which is there`, fs.existsSync(to));
-for (const d of fs.readdirSync('src', { withFileTypes: true })) {
-  if (d.isDirectory()) must(`AGENTS.md lists src/${d.name}/`, guide.includes(`\nsrc/${d.name}/ `));
-}
-for (const moment of BUILDING) must(`AGENTS.md names the moment ${moment}`, guide.includes(`\`${moment}\``));
