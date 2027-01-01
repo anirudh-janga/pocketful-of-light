@@ -1,7 +1,7 @@
 import './page.css';
 import { pictures, portrait } from './drawn.ts';
 import { handle } from './hands.ts';
-import { find, GROUPS, isDrawn, itemOf, ITEMS, JUMPS } from './list.ts';
+import { find, GROUPS, isDrawn, itemOf, ITEMS, JUMPS, onWater } from './list.ts';
 import type { Drawn, Item } from './list.ts';
 import { leaned, LIGHTS, nearer, readAddress, spot, whole, writeAddress } from './look.ts';
 import type { Box, Eye } from './look.ts';
@@ -36,7 +36,7 @@ function row(id: string, names: readonly string[], now: number, pick: (k: number
   }));
 }
 const mark = (id: string, now: number): void => [...$(id).children].forEach((b, k) => b.setAttribute('aria-pressed', String(k === now)));
-const thumb = (i: Item): string => i.made.as === 'flower' ? portrait(i.id) : `art/catalogue/thumbs/${i.id}.webp`;
+const thumb = (i: Item): string => portrait(i.made) ?? `art/catalogue/thumbs/${i.id}.webp`;
 
 function shelves(words: string): void {
   const found = find(words);
@@ -45,7 +45,7 @@ function shelves(words: string): void {
     const head = document.createElement('h3'), shelf = document.createElement('div');
     head.textContent = g;
     head.dataset.group = g;
-    shelf.className = g.startsWith('Flowers') ? 'shelf flowers' : 'shelf';
+    shelf.className = /^Flowers|^To set up/.test(g) ? 'shelf flowers' : 'shelf';
     shelf.append(...found.filter((i) => i.group === g).map((i) => {
       const a = document.createElement('a'), img = document.createElement('img');
       a.href = writeAddress({ id: i.id, light: 'day', look: 0 });
@@ -79,7 +79,7 @@ let asked = 0;
 async function lay(made: Drawn, mine: number): Promise<void> {
   word('Fetching the pictures');
   try {
-    const all = await pictures(made);
+    const all = await pictures(made, () => still || calm.matches);
     if (mine !== asked) return;
     $('drawn').replaceChildren(...all);
     $('drawn').scrollTop = 0;
@@ -111,7 +111,7 @@ async function open(): Promise<void> {
   const mine = ++asked;
   document.body.classList.toggle('flat', isDrawn(item.made));
   $('drawn').replaceChildren();
-  $('drawn').classList.toggle('pond', item.made.as === 'flower' && item.made.flower.home === 'water');
+  $('drawn').classList.toggle('pond', onWater(item.made));
   if (isDrawn(item.made)) return lay(item.made, mine);
   word(`Fetching the ${item.made.as === 'person' ? 'drawings' : 'model'}`);
   if (other) eye = first();

@@ -72,6 +72,15 @@ play(4340 + part, 'catalogue.html?still', HERE, async (p, must) => {
     await p.evaluate(async () => { history.replaceState(null, '', '#train'); const late = catalogue.open(); history.replaceState(null, '', '#hydrangea'); await catalogue.open(); await late; });
     must('the last one asked for is the one shown', await painted() && await p.evaluate('catalogue.here && !document.querySelector("#cost").textContent.trim() && !document.querySelector("#word").textContent'));
   }
+  if (part === 2) {
+    // without ?still, the animals of the garden go round on the spot
+    await p.goto(p.url().replace(/\?still.*/, '#garden-ducks'));
+    await p.waitForFunction(HERE, null, { timeout: 60000 });
+    const seen = () => p.evaluate('document.querySelector("#drawn canvas").toDataURL()');
+    const one = await seen();
+    await p.waitForTimeout(700);
+    must('the ducks turn round', await seen() !== one);
+  }
   if (part === parts) {
     // whatever was shown before is given back: on a phone, memory is short
     await open('#cow');
