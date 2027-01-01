@@ -1,5 +1,6 @@
 const { play, tools } = require('./browser.cjs');
 const { lines } = require('./lines.cjs');
+const { flashes } = require('./flash.cjs');
 const { edges } = require('./shadows/edges.cjs');
 const { ours, shaded, REACH } = require('./shadows/page.cjs');
 const { screenshot, selected } = require('./review/capture.cjs');
@@ -62,6 +63,12 @@ play(4320 + part, 'catalogue.html?still', 'globalThis.catalogue', async (p, must
     });
     must('what walks can be tried on other ground, and stays on it', grounds.walkers.includes('cow') && !grounds.off.length, JSON.stringify(grounds));
     must('what swims is not put on a slope', !grounds.duck);
+  }
+  { // without what stops it in src/style/surfaces.ts, each of the four has one of these above 100
+    const tree = ['maple', 'birch', 'larch', 'spruce'][(part - 1) % 4];
+    const { turned, moved } = await p.evaluate(flashes, tree);
+    must(`no leaves of a ${tree} change in a flash as you pass it`, turned < 10, `${turned} dots`);
+    must(`nor as its shadows come along with you`, moved < 10, `${moved} dots`);
   }
   const long = [];
   for (const id of ids.filter((_, k) => k % parts === part - 1)) {

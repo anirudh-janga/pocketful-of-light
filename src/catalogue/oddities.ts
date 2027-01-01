@@ -224,6 +224,14 @@ export const ODDITIES: readonly Oddity[] = [
     where: ['src/style/clippings.ts', 'src/style/shaders/turf.ts'], check: 'check/demo.cjs',
   },
   {
+    id: 'flash', name: 'Leaves change colour in a flash', mended: true,
+    seen: 'From the train, whole clumps of leaves turn lighter or darker at once as you go by.',
+    why: 'Leaves are drawn on flat cards that face you. Each took its light from one spot, and asked the fine picture of the shadows, which comes '
+      + 'along with you. And where two cards crossed, one came out before the other all at once.',
+    cure: 'A card lies a little the way its crown faces, and is lit and shaded as a round piece of it. Leaves ask only the wide picture of the shadows.',
+    where: ['src/style/surfaces.ts'], check: 'check/flash.cjs',
+  },
+  {
     id: 'judder', name: 'The lake jumps as you ride past', mended: true,
     seen: 'From the train, what the lake mirrors slides along with the water and jumps back, many times a second.',
     why: 'To spare the machine, the reflection was drawn in every second frame on a ride. In between, the old one moved with the water.',

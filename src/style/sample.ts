@@ -50,7 +50,7 @@ const COLOUR: Record<Exclude<Kind, 'leafy' | 'pied' | 'flower' | 'flame'>, strin
   plain: '#c8553d', stone: '#b5aa9a', boards: '#93704e', plaster: '#efe4cf', shingle: '#8a5a44', glass: '#7fa6b8', metal: '#3b5b4c',
   lamp: '#ffd89a', fur: '#c77a43', stem: '#5f8f3e', rock: '#8f8a86',
 };
-const BUSHES: readonly (readonly [Leaf, string])[] = [['round', '#5d9440'], ['needle', '#3c7a5a'], ['strand', '#8fb356'], ['blossom', '#f3c6cf']];
+const BUSHES: readonly (readonly [Leaf, string])[] = [['maple', '#5d9440'], ['spruce', '#3c7a5a'], ['birch', '#8fb356'], ['blossom', '#f3c6cf']];
 function bush(x: number, z: number, seed: number): Card[] {
   const d = dice(seed);
   return Array.from({ length: 70 }, () => {

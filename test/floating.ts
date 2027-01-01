@@ -25,7 +25,7 @@ function heapOf(parts: Parts, pose: Pose | null, level: Level): Heap {
         const [, far, year] = leaves.grow.subarray(i * 3, i * 3 + 3);
         if (year === YEAR.falling) continue; // on its way down from the tree
         const large = mix(far, 1, smooth(1, 3, level)); // from afar a few stand in for all, as in the leaf shader
-        heap.cards.push({ at: apply(m, [x, y, z]), size: (large * Math.hypot(leaves.card[i * 3], leaves.card[i * 3 + 1])) / Math.SQRT2 });
+        heap.cards.push({ at: apply(m, [x, y, z]), size: (large * Math.hypot(leaves.card[i * 4], leaves.card[i * 4 + 1])) / Math.SQRT2 });
       }
     }
   }

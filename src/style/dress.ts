@@ -28,6 +28,8 @@ export function dressed(shape: THREE.BufferGeometry, { color, kind = 'plain' }: 
 /** One drawn card: where, how large, and which way its part of the crown faces. */
 export interface Card { at: readonly [number, number, number]; size: number; faces: readonly [number, number, number] }
 const CORNERS = [[-1, -1], [1, -1], [1, 1], [-1, -1], [1, 1], [-1, 1]] as const;
+/** Boughs that hang, and so lean out from the middle of the crown. */
+const HANGS: ReadonlySet<Leaf> = new Set(['maple', 'birch', 'spruce', 'larch']);
 /** A crown of leaves, or a bush, or blossom: cards that always turn to you. */
 export function foliage(cards: readonly Card[], color: string, picture: Leaf = 'round', year: keyof typeof YEAR = 'turning'): THREE.Mesh {
   const g = new THREE.BufferGeometry();
@@ -37,7 +39,7 @@ export function foliage(cards: readonly Card[], color: string, picture: Leaf = '
   g.setAttribute('normal', list(3, (c) => c.faces));
   g.setAttribute('color', list(3, () => hue(color)));
   g.setAttribute('uv', list(2, (_, x, y) => leafUv(LEAF[picture], x, y)));
-  g.setAttribute('card', list(3, (c, x, y) => [x * c.size, y * c.size, 1]));
+  g.setAttribute('card', list(4, (c, x, y) => [x * c.size, y * c.size, 1, HANGS.has(picture) ? 1 : 0]));
   g.setAttribute('grow', list(3, () => [1, 1, YEAR[year]]));
   g.setAttribute('aNow', list(2, () => [4, 1]));
   const m = new THREE.Mesh(g, (leaf ??= leafMaterial()));

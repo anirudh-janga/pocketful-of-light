@@ -20,9 +20,15 @@ const sharedMakers = (): Plugin => {
   };
 };
 
+/** What is written for the graphics chip is text, so its comments would be sent to every player. They stay here instead. */
+const bareShaders = (): Plugin => ({
+  name: 'bare-shaders', apply: 'build', enforce: 'pre',
+  transform: (code, id) => (id.includes('/src/style/') ? { code: code.replace(/(^|[ \t])\/\/[^\n`]*$/gm, '$1'), map: null } : null),
+});
+
 export default defineConfig({
   base: './',
-  plugins: [sharedMakers()],
+  plugins: [sharedMakers(), bareShaders()],
   worker: { format: 'es' },
   build: {
     outDir: 'dist', emptyOutDir: true, target: 'es2022', chunkSizeWarningLimit: 1500,

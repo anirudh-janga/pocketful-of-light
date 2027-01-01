@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { KIND, ROOM_STEP, YEAR } from './paint.ts';
+import { KIND, ROOM_STEP, SHEET, YEAR } from './paint.ts';
 import type { V3 } from '../lib/matrix.ts';
 import { adapt, light } from './light.ts';
 import type { Change } from './light.ts';
@@ -122,7 +122,8 @@ export function solidMaterial(room?: readonly [V3, V3]): THREE.MeshLambertMateri
 /** `finest`: the finest level it may be drawn at. */
 const leafHead = (finest: string): string => `#include <common>\n${GUST}
   uniform float uFine;
-  attribute vec3 grow,card; attribute vec2 aNow; uniform float uAutumn,uSpring,uSnow,uFall; varying vec2 vLeaf; varying vec3 vYear; varying float vUp;
+  attribute vec3 grow; attribute vec4 card; attribute vec2 aNow;
+  uniform float uAutumn,uSpring,uSnow,uFall; varying vec2 vLeaf; varying vec3 vYear; varying float vUp;
   float fine(){ return min(aNow.x,${finest}); }
   bool of(float year){ return abs(grow.z-year)<.5; }
   float grown(float level){ return level<1.5?1.:smoothstep(level-1.,level,fine()); }`;
@@ -130,7 +131,11 @@ const LEAF_PLACE = `vec3 transformed=position; vLeaf=uv; vec4 wAt=vec4(position,
   #ifdef USE_INSTANCING
   wAt=instanceMatrix*wAt; big=length(instanceMatrix[0].xyz);
   #endif
-  wAt=modelMatrix*wAt; vUp=normal.y; vYear=vec3(grow.z,gh(position.xz*3.7+position.y),aNow.y);
+  wAt=modelMatrix*wAt; vUp=normal.y; vec3 faces=normal;
+  #ifdef USE_INSTANCING
+  faces=mat3(instanceMatrix)*faces;
+  #endif
+  faces=normalize(mat3(viewMatrix)*mat3(modelMatrix)*faces); vYear=vec3(grow.z,gh(position.xz*3.7+position.y),aNow.y);
   float there=1.;
   if(of(${YEAR.turning}.)) there=1.-smoothstep(vYear.y-.06,vYear.y+.02,uFall*1.1-.08); // each in its own time
   if(of(${YEAR.summer}.)) there=1.-smoothstep(.1,.7,uSnow);
@@ -141,28 +146,54 @@ const LEAF_PLACE = `vec3 transformed=position; vLeaf=uv; vec4 wAt=vec4(position,
   float size=big*grown(grow.x)*mix(grow.y,1.,smoothstep(1.,3.,fine()))*there;`;
 const LEAF_FACE = `vec4 mvPosition=viewMatrix*wAt; { float g=gust(wAt.xz), a=(sin(uTime*(1.1+vYear.y)+wAt.x*1.7+wAt.y)*.05+g*.11)*card.z;
   if(of(${YEAR.falling}.)) a+=uTime*(1.+vYear.y)+vYear.y*6.;
+  a+=card.w*faces.x*.8; // boughs lean out, away from the trunk
   vec2 e=mat2(cos(a),sin(a),-sin(a),cos(a))*card.xy;
   if(of(${YEAR.falling}.)) e.x*=.35+.65*abs(sin(uTime*2.+vYear.y*9.));
-  mvPosition.xy+=e*size; mvPosition.x+=g*.03*card.z; }
+  if(viewMatrix[1][1]<0.) e.y=-e.y; // in the lake the view is upside down, but leaves still hang towards the ground
+  mvPosition.x+=g*.03*card.z;
+  // Each lies a little the way its crown faces, so two that cross do so along a line, and never change places all at once.
+  // It is lit and shaded as a piece of the crown, too, so that neighbours agree where they meet.
+  vec3 on=vec3(e*size,0.); if(!of(${YEAR.falling}.)) on.z=-dot(e,faces.xy)/max(faces.z,.6)*.7*size;
+  mvPosition.xyz+=on; LEAF_LIT }
   gl_Position=projectionMatrix*mvPosition;`;
-const leafPlaces = (finest: string): readonly Change[] => [
+const ROUND = '.9'; // units: how round a piece of a crown is
+const lit = `vNormal=normalize(faces+on/(${ROUND}*big)*card.w); leafSpot=wAt.xyz+on*mat3(viewMatrix);`;
+const leafPlaces = (finest: string, picture: boolean): readonly Change[] => [
   ['vertexShader', '#include <common>', leafHead(finest)],
   ['vertexShader', '#include <begin_vertex>', LEAF_PLACE],
-  ['vertexShader', '#include <project_vertex>', LEAF_FACE],
+  ['vertexShader', '#include <project_vertex>', LEAF_FACE.replace('LEAF_LIT', picture ? lit : '')],
+];
+/** From afar the picture is read small, and thin leaves are washed out: less is asked of them there, so that a crown stays full. */
+const LEAF_EDGE = `
+  float leafEdge(){ vec2 a=dFdx(vLeaf)*vec2(${SHEET.join('.,')}.), b=dFdy(vLeaf)*vec2(${SHEET.join('.,')}.);
+    return clamp(.5-.035*log2(max(max(dot(a,a),dot(b,b)),1.)),.2,.5); }`;
+// A crown is made of flat cards, and shadows of cards on cards would flicker as the fine picture of the shadows comes and
+// goes with you. So leaves read the wide one alone. Hedges and window boxes do the same.
+if (!THREE.ShaderChunk.lights_fragment_begin.includes('sunShade()')) {
+  throw new Error('light.ts no longer shades with sunShade()');
+}
+const leafShade = (): readonly Change[] => [
+  ['vertexShader', 'void main() {', 'vec3 leafSpot;\nvoid main() {'],
+  ['vertexShader', '#include <shadowmap_vertex>', '#ifdef USE_SHADOWMAP\nworldPosition=vec4(leafSpot,1.);\n#endif\n#include <shadowmap_vertex>'],
+  ['fragmentShader', '#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replace('sunShade()', 'wideShade()')],
 ];
 export function leafMaterial(): THREE.MeshLambertMaterial {
   return adapt(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), 'leaf',
     { ...shared, tLeaf: { value: leafSheet() }, uSunC: light.uSunC, uSun: light.uSun, uFine: light.uFine }, [
-      ...leafPlaces('uFine'),
+      ...leafPlaces('uFine', true),
+      ...leafShade(),
       ['fragmentShader', '#include <common>', `#include <common>
-        uniform sampler2D tLeaf; uniform vec3 uSunC,uSun; uniform float uAutumn,uSpring,uSnow; varying vec2 vLeaf; varying vec3 vYear; varying float vUp;`],
+        uniform sampler2D tLeaf; uniform vec3 uSunC,uSun; uniform float uAutumn,uSpring,uSnow;
+        varying vec2 vLeaf; varying vec3 vYear; varying float vUp;${LEAF_EDGE}`],
       ['fragmentShader', '#include <color_fragment>', `#include <color_fragment>
-        vec4 leaf=texture2D(tLeaf,vLeaf); if(leaf.a<.5) discard; float falling=step(2.5,vYear.x)*step(vYear.x,3.5);
+        vec4 leaf=texture2D(tLeaf,vLeaf); if(leaf.a<leafEdge()) discard; leaf.rgb/=leaf.a;
+        float woody=1.-leaf.g/max(leaf.r,.01), falling=step(2.5,vYear.x)*step(vYear.x,3.5);
         float turning=step(.5,vYear.x)*step(vYear.x,1.5)+falling; vec3 c=diffuseColor.rgb;
         vec3 gold=mix(vec3(.75,.42,.07),vec3(.62,.16,.05),step(.6,vYear.y))*(.7+.6*vYear.y);
           c=mix(c,gold*mix(.7,1.15,vUp*.5+.5),turning*smoothstep(vYear.y*.6,vYear.y*.6+.4,uAutumn));
-        c=mix(c,c*vec3(1.12,1.14,.8),uSpring*turning*.7); c=mix(c,vec3(.93,.95,1.),uSnow*vYear.z*smoothstep(.1,.75,vUp+(leaf.r-.8))*.85);
-          diffuseColor.rgb=c*(.68+.4*leaf.r);`],
+        c=mix(c,c*vec3(1.12,1.14,.8),uSpring*turning*.7);
+        float snow=uSnow*vYear.z*smoothstep(.1,.75,vUp+(leaf.r-.8))*.85; c=mix(c,vec3(.93,.95,1.),snow);
+          diffuseColor.rgb=mix(c*mix(.36+.76*leaf.r,.72+.36*leaf.r,snow),vec3(.17,.1,.06)*leaf.r,woody*(1.-snow));`],
       // both sides are lit alike: by which way the crown faces, not the card
       ['fragmentShader', '#include <normal_fragment_begin>', 'vec3 normal=normalize(vNormal); vec3 nonPerturbedNormal=normal;'],
       ['fragmentShader', '#include <opaque_fragment>', `{ vec3 Vw=inverseTransformDirection(normalize(vViewPosition),viewMatrix);
@@ -180,10 +211,10 @@ const LEAF_GAP = 0.16; // units
 export function leafShadow(): THREE.MeshDepthMaterial {
   const m = new THREE.MeshDepthMaterial({ side: THREE.DoubleSide });
   return adapt(m, 'leaf-shadow', { ...shared, tLeaf: { value: leafSheet() }, uFine: light.uShadeFine }, [
-    ...leafPlaces('(projectionMatrix[0][0]<.05?uFine:4.)'), // less in the wide picture, all in the fine one (sky.ts)
+    ...leafPlaces('(projectionMatrix[0][0]<.05?uFine:4.)', false), // less in the wide picture, all in the fine one (sky.ts)
     ['vertexShader', '#include <clipping_planes_vertex>',
       `gl_Position.z-=${LEAF_GAP}*projectionMatrix[2][2];\n#include <clipping_planes_vertex>`],
-    ['fragmentShader', '#include <common>', '#include <common>\nuniform sampler2D tLeaf; varying vec2 vLeaf;'],
-    ['fragmentShader', '#include <map_fragment>', 'if(texture2D(tLeaf,vLeaf).a<.5) discard;'],
+    ['fragmentShader', '#include <common>', '#include <common>\nuniform sampler2D tLeaf; varying vec2 vLeaf;' + LEAF_EDGE],
+    ['fragmentShader', '#include <map_fragment>', 'if(texture2D(tLeaf,vLeaf).a<leafEdge()) discard;'],
   ]);
 }
