@@ -49,6 +49,8 @@ Do it in the same pull request as the work.
 - **Every asset holds up at half a metre.** Anirudh asked for the highest quality Blender can give, down to leaves and engine wheels. The standard `asset` says what that means.
 - **Pictures can be taken from anywhere,** at any angle and hour. No fixed spots, and no place that says "not here".
 - **The scene is set before the camera view is shown.** Nothing ever pops up. Depth of field works like a real lens.
+- **It is a real camera.** F-stop, shutter time, ISO, focal length and film each do what they do in life, by the standard `lens`. Automatic is the default, so anyone can just point and shoot.
+- **True to the real world, in our own style.** How things are built, sized, move and age is accurate, falling water included. The look stays painted. The standard `real` says how.
 - **It seems endless.** One continuous land along the railway, fetched as you come near and let go behind you. Each place is its own; nothing is used again with new colors.
 - **People with names,** stories, homes and a day of 24 hours, drawn flat in the look of a hand-painted countryside film. Never name or copy a studio, a film or a character.
 - **Doors open and close** for whoever uses them, in both views, and nobody passes through anything solid. The standard `door` says how.
