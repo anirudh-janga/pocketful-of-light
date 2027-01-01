@@ -168,6 +168,14 @@ export const ODDITIES: readonly Oddity[] = [
     where: ['src/style/shaders/water.ts'], check: 'check/water.cjs',
   },
   {
+    id: 'brook', name: 'White cut-outs on the streams', mended: true,
+    seen: 'Flat white shapes with hard edges slide down the streams, all at one speed. Where it is steep they break up into flickering stripes.',
+    why: 'Foam was cut out with a hard edge. Its speed changed from spot to spot, so the pattern was pulled out further with every minute, until it was '
+      + 'finer than a dot.',
+    cure: 'White water stays in its place and swells, and only thin soft glints travel. The water is clear, and thins out over its stones.',
+    where: ['src/style/shaders/water.ts', 'src/style/water.ts', 'src/draw/water.ts'], check: 'check/water.cjs',
+  },
+  {
     id: 'blades', name: 'Black grass at your feet', mended: true,
     seen: 'Look down, and some of the blades around your feet are black.',
     why: 'Blades turn to face you, but not those right below you. The backs of those were lit as if they faced into the ground.',

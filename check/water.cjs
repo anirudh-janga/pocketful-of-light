@@ -25,6 +25,12 @@ play(4316, '?still', READY, async (p, must) => {
   }
   const foam = await p.evaluate(() => foamy());
   must('foam lies along the shore in thin broken lines, not in sheets', foam > 0.005 && foam < 0.2, `${foam.toFixed(3)} of the shallows is white`);
+  for (const [where, k, spot, way, high] of [['down a slope', 1, 52, -9, 0.9], ['on the level', 3, 30, 3, 1.2]]) {
+    const { cut, shake } = await p.evaluate((a) => runs(...a), [k, spot, way, high]);
+    if (process.env.SAY) console.log({ where, cut, shake });
+    must(`foam on a stream ${where} is soft, with no cut-out shapes`, cut < 0.01, `${(cut * 100).toFixed(1)}% of its dots lie on a hard edge`);
+    must(`a stream ${where} flows and does not flicker`, shake < 0.5, `${shake.toFixed(2)} of 255`);
+  }
 });
 
 /** Runs in the page. */
@@ -186,5 +192,44 @@ function tools() {
     world.state.time = time;
     if (globalThis.sayFoam) console.log(white.join(' '), dots.length);
     return mean(white);
+  };
+
+  /** A piece of a stream, seen from the spot `way` units above it (or below, if less than 0). cut: how much of the water lies on a hard edge
+   *  between light and dark. shake: how unevenly a dot of it changes from frame to frame, of 255, while you stand still. */
+  globalThis.runs = (k, spot, way, high) => {
+    const [w, h] = [640, 400];
+    view.renderer.setSize(w, h, false);
+    Object.assign(world.state, { hour: 11 });
+    const { spots } = world.land.streams[k];
+    const [a, b] = [spots[spot], spots[spot + 6]];
+    const long = Math.hypot(b.x - a.x, b.z - a.z);
+    const [dx, dz] = [(b.x - a.x) / long, (b.z - a.z) / long];
+    const cam = you.aim(w / h);
+    const [x, z] = [a.x - dx * way - dz * 1.5, a.z - dz * way + dx * 1.5];
+    cam.position.set(x, Math.max(world.land.at(x, z), a.y) + high, z);
+    cam.lookAt(a.x + dx * 1.5, a.y, a.z + dz * 1.5);
+    cam.updateMatrixWorld();
+    const dots = new Set();
+    for (const s of spots.slice(spot - 6, spot + 10)) {
+      for (let side = -0.6; side <= 0.6; side += 0.05) {
+        const at = cam.position.clone().set(s.x - dz * side * s.half, s.y, s.z + dx * side * s.half).project(cam);
+        const [px, py] = [Math.round(((at.x + 1) * w) / 2), Math.round(((1 - at.y) * h) / 2)];
+        if (at.z < 1 && px > 1 && px < w - 2 && py > 1 && py < h - 2) for (let n = -1; n < 2; n++) dots.add(py * w + px + n);
+      }
+    }
+    const { time } = world.state;
+    const shots = Array.from({ length: 6 }, (_, n) => {
+      world.state.time = time + n / 60;
+      view.draw(cam, 0, { w, h });
+      const g = Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d');
+      g.drawImage(view.renderer.domElement, 0, 0);
+      return g.getImageData(0, 0, w, h).data.filter((_, i) => i % 4 === 0); // red: most of it is in the white
+    });
+    world.state.time = time;
+    const all = [...dots];
+    const [one] = shots;
+    const hard = (d) => Math.abs(one[d + 1] - one[d - 1]) > 30; // sideways only: seen flat, even a soft edge is steep upright
+    const uneven = shots.slice(2).flatMap((c, n) => all.map((d) => Math.abs(shots[n][d] - 2 * shots[n + 1][d] + c[d])));
+    return { cut: all.filter(hard).length / all.length, shake: mean(uneven) };
   };
 }

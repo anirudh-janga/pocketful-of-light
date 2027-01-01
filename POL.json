@@ -3741,6 +3741,62 @@
               "date": "2027-01-01",
               "by": "Anirudh"
             }
+          },
+          {
+            "id": 989000,
+            "wave_id": 1002,
+            "position": 33,
+            "title": "Soft foam on the streams",
+            "goal": "A stream you like to sit beside.",
+            "details": "Follows POL-994. The streams had flat white foam with hard edges. Anirudh on 2027-01-01: \"continue with the water work\". The speed of the water from slope, width and depth stays with POL-906.",
+            "status": "done",
+            "assignee": "Correct water reflections with distance",
+            "blocked_reason": "",
+            "summary": "White water has its place and swells there, and only thin soft glints travel with the stream, as in the film. The water is clear and thins out over its stones. Patterns keep one speed, so they are no longer pulled out into flickering stripes. Streams run into the lake without a jagged edge.",
+            "started_at": 1798779285111,
+            "completed_at": 1798781685111,
+            "code": "POL-995",
+            "worked_by": [],
+            "tasks": [],
+            "checks": [
+              {
+                "id": 989001,
+                "story_id": 989000,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "Foam has no cut-out shapes, and a stream does not flicker while you stand still. A check fails if either returns.",
+                "status": "passed",
+                "evidence": "check/water.cjs, a stream down a slope, before and after: how unevenly a dot changes from frame to frame, 2.6 and 0.4 of 255. The limit is 0.5.",
+                "checked_by": "claude",
+                "checked_at": 1798781685111
+              },
+              {
+                "id": 989002,
+                "story_id": 989000,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "White water stays in its place, and only glints travel.",
+                "status": "passed",
+                "evidence": "npm run film -- stream: ours beside eight frames of a real stream.",
+                "checked_by": "claude",
+                "checked_at": 1798781685111
+              },
+              {
+                "id": 989003,
+                "story_id": 989000,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "It looks right by day, at sunset, at night, in winter, from the train and at phone quality.",
+                "status": "passed",
+                "evidence": "Pictures of five places on the streams and one from the train, before and after.",
+                "checked_by": "claude",
+                "checked_at": 1798781685111
+              }
+            ],
+            "added": {
+              "date": "2027-01-01",
+              "by": "an agent"
+            }
           }
         ],
         "agent_checks": []
@@ -3821,7 +3877,7 @@
             "position": 2,
             "title": "Let the river flow like a river",
             "goal": "You could watch it for an hour.",
-            "details": "Water runs quicker in the middle and where it is steep or narrow, turns behind a stone, breaks white over a drop, and slows into the lake. Work out the speed from the slope, width and depth of the bed the map already has, and draw foam and ripples from that speed. Film of a real stream (npm run film -- stream) shows that white water stays in one place, swelling and dying down, while only small flecks travel. In ours every white patch slides along at one speed.",
+            "details": "Water runs quicker in the middle and where it is steep or narrow, turns behind a stone, breaks white over a drop, and slows into the lake. Work out the speed from the slope, width and depth of the bed the map already has, and draw foam and ripples from that speed. Film of a real stream (npm run film -- stream) shows that white water stays in one place, swelling and dying down, while only small flecks travel. Since POL-995 ours does so too; what is left is to work out the speed from the bed.",
             "status": "todo",
             "assignee": "",
             "blocked_reason": "",
