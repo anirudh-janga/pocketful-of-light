@@ -16,6 +16,8 @@ import type { GL } from './gpu.ts';
 import { Hands } from './hands.ts';
 import { HOURS_A_SECOND, keepHour, keptHour, lightAt } from './hour.ts';
 import { Keys } from './keys.ts';
+import { Life, bringLife } from './life.ts';
+import type { World } from './animals.ts';
 import { layGround, measure } from './lay.ts';
 import type { Ground } from './lay.ts';
 import type { Place } from './place.ts';
@@ -45,6 +47,7 @@ export interface Needs {
   hear: (share: number) => void;
 }
 interface Parts {
+  life: (world: World) => Life;
   painter: Painter;
   scene: Scene;
   me: Walker;
@@ -67,6 +70,9 @@ const write = (key: string, text: string): void => {
   }
 };
 
+/** Whether a spot, seen from the middle of the picture, is in it or soon will be. */
+const nearby = (u: number, v: number): boolean => Math.abs(u) < 9 && Math.abs(v) < 10;
+
 export class Garden {
   hour = keptHour();
   readonly sound: Sound;
@@ -81,9 +87,11 @@ export class Garden {
   private rings: (Ring & { age: number })[] = [];
   private time = 0;
   private quietIn = 0;
+  private lookIn = 0;
 
   private readonly needs: Needs;
   readonly parts: Parts;
+  readonly life: Life;
 
   private constructor(needs: Needs, parts: Parts) {
     this.needs = needs;
@@ -93,10 +101,21 @@ export class Garden {
     this.sound = new Sound(folders.sound);
     this.sight = new Sight(view, place);
     this.sight.follow(parts.me.x, parts.me.y, 1);
+    this.life = parts.life({
+      water: (x, y) => measure(place, parts.ground, 'water', x, y),
+      lawn: (x, y) => this.homeAt(x, y) === 'land',
+      flower: (pick) => {
+        const all = parts.beds.plants;
+        const p = all[Math.floor(pick * all.length)];
+        return p ? [p.x, p.y] : null;
+      },
+      ripple: (x, y, strong) => this.ripple(x, y, strong),
+    });
     this.planting = new Planting(parts.beds, { home: (x, y) => this.homeAt(x, y) });
     this.tray = new Tray(pictures, {
       book: () => this.book.open(),
-      undo: () => this.undo(),
+      undo: () => this.step(this.parts.beds.undo()),
+      redo: () => this.step(this.parts.beds.redo()),
       done: () => this.choose(null),
       changed: () => this.fetchChosen(),
     });
@@ -128,13 +147,16 @@ export class Garden {
     if (!beds.read(read(KEY))) beds.start(firstPlants([...place.beds, ...place.wild], (id) => flowerOf(id)?.apart));
     const me = new Walker(floorOf(place, ground), place.start, { atlas, folder: folders.people, people });
     let done = 0;
-    const wanted = new Map(beds.plants.filter((p) => flowers.has(p.id)).map((p) => [`${p.id} ${p.color}`, p]));
+    // what is seen first has to be here; the rest comes while you walk
+    const [u, v] = [uOf(...place.start.at), vOf(...place.start.at)];
+    const first = beds.plants.filter((p) => flowers.has(p.id) && nearby(uOf(p.x, p.y) - u, vOf(p.x, p.y) - v));
+    const wanted = new Map(first.map((p) => [`${p.id} ${p.color}`, p]));
     const all = LAND.length + wanted.size + 6;
     const step = (by = 1): void => {
       done += by;
       hear(done / all);
     };
-    const [land, things] = await Promise.all([
+    const [land, things, animals] = await Promise.all([
       Promise.all(
         LAND.map(async (name) => {
           const b = await bitmap(`${folders.garden}/land/${name}.webp`);
@@ -143,6 +165,7 @@ export class Garden {
         }),
       ),
       bringThings(`${folders.garden}/things`, atlas, () => step()),
+      bringLife(`${folders.garden}/life`, atlas),
       me.dressed().then(() => step()),
       ...[...wanted.values()].map((p) =>
         flowers
@@ -153,6 +176,7 @@ export class Garden {
     ]);
     const scene = new Scene(place, things, flowers);
     for (const p of beds.plants) scene.add(p);
+    flowers.onGone = () => scene.refresh();
     const painter = new Painter(
       gl,
       place,
@@ -161,7 +185,8 @@ export class Garden {
       atlas,
       scene.lamps,
     );
-    return new Garden(needs, { painter, scene, me, flowers, beds, ground });
+    const life = (world: World): Life => new Life(animals, world, place.water[0].at, place.rabbits ?? []);
+    return new Garden(needs, { painter, scene, me, flowers, beds, ground, life });
   }
 
   private listen(): void {
@@ -257,13 +282,13 @@ export class Garden {
     const { flower, color, way } = this.tray;
     if (!flower) return;
     const c = this.planting.touch(at, { flower, color, way }, dragging);
-    this.show(c, TENDED_ALONE);
+    this.show(c, way === 'move' ? -1 : TENDED_ALONE);
     if (c.why) this.say(c.why);
-    if (c.put.length) this.tend(c.put, at, flower.home === 'water');
+    if (c.put.length && way !== 'move') this.tend(c.put, at, flower.home === 'water');
   }
   private planted(): void {
     this.planting.done();
-    this.tray.canUndo = this.parts.beds.canUndo;
+    this.tray.steps(this.parts.beds.canUndo, this.parts.beds.canRedo);
     this.keep();
   }
   /** The traveler goes to what was just planted, kneels, and it grows. */
@@ -288,12 +313,25 @@ export class Garden {
     for (const p of c.put) this.parts.scene.add(p, wait);
     for (const p of c.took) this.parts.scene.remove(p);
   }
-  private undo(): void {
-    const c = this.parts.beds.undo();
+  /** Something was taken back, or done again. */
+  private step(c: Change | null): void {
     if (!c) return;
     this.show(c, 0);
-    this.tray.canUndo = this.parts.beds.canUndo;
+    this.tray.steps(this.parts.beds.canUndo, this.parts.beds.canRedo);
     this.keep();
+  }
+
+  /** Fetches the flowers about the traveler and in the picture that are not here yet. One that did not arrive is asked for again a little later. */
+  private gather(): void {
+    const { scene, flowers } = this.parts;
+    const { u, v } = this.sight.eye;
+    for (const p of scene.missing((q) => nearby(uOf(q.x, q.y) - u, vOf(q.x, q.y) - v)).slice(0, 8)) {
+      if (!flowers.has(p.id)) continue;
+      flowers.bring(p.id, p.color).then(
+        () => scene.refresh(),
+        () => undefined,
+      );
+    }
   }
 
   ripple(x: number, y: number, strong: number): void {
@@ -313,6 +351,7 @@ export class Garden {
     me.live(dt, steer);
     this.tread.live(dt, me.x, me.y, me.walking || !!steer[0] || !!steer[1]);
     scene.live(dt, me.drawn());
+    this.life.live(dt, me, lightAt(this.hour).dusk);
     for (const r of this.rings) {
       r.age += dt;
       r.r += dt * 0.55;
@@ -320,6 +359,10 @@ export class Garden {
     }
     this.rings = this.rings.filter((r) => r.age < 3);
     this.sight.live(dt, me.x, me.y);
+    if ((this.lookIn -= dt) <= 0) {
+      this.lookIn = 0.4;
+      this.gather();
+    }
     document.getElementById('back')!.hidden = !this.sight.free || this.sight.near(me.x, me.y);
     if (this.quietIn > 0 && (this.quietIn -= dt) <= 0) document.getElementById('say')!.classList.remove('on');
     this.sound.live(lightAt(this.hour).dusk, measure(this.needs.place, ground, 'water', me.x, me.y));
@@ -328,7 +371,7 @@ export class Garden {
   draw(): void {
     const me = this.parts.me.drawn();
     this.parts.painter.frame(
-      this.parts.scene.list(me ? [me] : []),
+      this.parts.scene.list([...(me ? [me] : []), ...this.life.draw(lightAt(this.hour).dusk)]),
       this.sight.fit(),
       lightAt(this.hour),
       this.rings,

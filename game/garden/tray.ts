@@ -1,16 +1,21 @@
 import type { Flower } from './flowers.ts';
 import { dot, make } from './make.ts';
 // What lies ready while you plant: the flower you chose, its colors, how many go in at once, and the way back.
-export type Way = 'one' | 'clump' | 'take';
+export type Way = 'one' | 'clump' | 'move' | 'take';
 const WAYS: readonly [Way, string][] = [
   ['one', 'One'],
   ['clump', 'Clump'],
-  ['take', 'Take out'],
+  ['move', 'Move'],
+  ['take', 'Remove'],
 ];
+
+const ARROW =
+  '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8.5 4.5 4 9l4.5 4.5M4.5 9H14a5.5 5.5 0 0 1 0 11h-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 export interface Hears {
   book(): void;
   undo(): void;
+  redo(): void;
   done(): void;
   changed(): void;
 }
@@ -21,7 +26,15 @@ export class Tray {
   /** Which color, or -1 for a mixture of all of them. */
   color = -1;
   flower: Flower | null = null;
-  private readonly undo = make('button', { type: 'button', textContent: 'Undo', disabled: true });
+  private readonly undo = make('button', { type: 'button', ariaLabel: 'Undo', title: 'Undo', innerHTML: ARROW, disabled: true });
+  private readonly redo = make('button', {
+    type: 'button',
+    className: 'redo',
+    ariaLabel: 'Do it again',
+    title: 'Do it again',
+    innerHTML: ARROW,
+    disabled: true,
+  });
 
   private readonly pictures: string;
   private readonly hears: Hears;
@@ -30,18 +43,21 @@ export class Tray {
     this.pictures = pictures;
     this.hears = hears;
     this.undo.addEventListener('click', () => hears.undo());
+    this.redo.addEventListener('click', () => hears.redo());
   }
   get open(): boolean {
     return !this.el.hidden;
   }
-  set canUndo(can: boolean) {
-    this.undo.disabled = !can;
+  /** Whether there is anything to take back, or to do again. */
+  steps(back: boolean, on: boolean): void {
+    this.undo.disabled = !back;
+    this.redo.disabled = !on;
   }
 
   show(flower: Flower): void {
     this.flower = flower;
     this.color = flower.colors.length > 1 ? -1 : 0;
-    if (this.way === 'take') this.way = 'clump';
+    if (this.way === 'take' || this.way === 'move') this.way = 'clump';
     this.fill();
     this.el.hidden = false;
   }
@@ -112,6 +128,12 @@ export class Tray {
         ),
       ),
     );
-    this.el.replaceChildren(other, make('div', { className: 'about' }, make('b', { textContent: f.name }), colors), done, ways, this.undo);
+    this.el.replaceChildren(
+      other,
+      make('div', { className: 'about' }, make('b', { textContent: f.name }), colors),
+      done,
+      ways,
+      make('div', { className: 'steps' }, this.undo, this.redo),
+    );
   }
 }

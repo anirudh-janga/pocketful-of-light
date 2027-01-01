@@ -81,13 +81,15 @@ export interface Bloom {
   bud: Picture[];
 }
 
-/** Brings in flowers when they are first needed, each color by itself. */
+/** Brings in flowers when they are first needed, each color by itself. Those not looked at for long may go again when others need their room. */
 export class Flowers {
   private readonly got = new Map<string, Bloom>();
   private readonly asked = new Map<string, Promise<void>>();
   private readonly folder: string;
   private readonly atlas: Atlas;
   private readonly sheets: Record<string, FlowerSheet>;
+  /** Hears when some had to go. */
+  onGone: () => void = () => undefined;
 
   constructor(folder: string, atlas: Atlas, sheets: Record<string, FlowerSheet>) {
     this.folder = folder;
@@ -120,8 +122,13 @@ export class Flowers {
     const whole = await blob(`${this.folder}/${id}.webp`);
     const row = Math.min(color, s.colors - 1);
     const cells = await Promise.all(Array.from({ length: s.looks * 2 }, (_, k) => cut(whole, [k * s.w, row * s.h, s.w, s.h])));
+    const gone = (): void => {
+      this.got.delete(key);
+      this.asked.delete(key);
+      this.onGone();
+    };
     const made = cells.map((b): Picture => {
-      const cell = this.atlas.add(b);
+      const cell = this.atlas.add(b, gone);
       if (!cell) throw new Error('There is no room for more kinds of flowers');
       return { cell, x: s.x, y: s.y, ppu: s.ppu };
     });

@@ -68,7 +68,16 @@ export class Scene {
       if (g) g.wait = Math.min(g.wait, k * 0.12);
     });
   }
-  /** Pictures of flowers came in. */
+  /** Flowers whose pictures are not here, if they are near enough to a spot. */
+  missing(near: (p: Plant) => boolean): Plant[] {
+    const out = new Map<string, Plant>();
+    for (const p of this.plants.keys()) {
+      const key = `${p.id} ${p.color}`;
+      if (!out.has(key) && !this.flowers.get(p.id, p.color) && near(p)) out.set(key, p);
+    }
+    return [...out.values()];
+  }
+  /** Pictures of flowers came in, or had to go. */
   refresh(): void {
     this.stale = true;
   }
@@ -119,8 +128,8 @@ export class Scene {
       this.grown = [...this.plants.values()].filter((g) => !this.young.has(g)).flatMap((g) => this.drawn(g));
       this.fixed = [...this.things, ...this.grown].sort(byFar);
     }
-    const moving = [...movers, ...[...this.young].flatMap((g) => this.drawn(g))].sort(byFar);
-    const out = [...this.flat];
+    const moving = [...movers.filter((s) => !s.flat), ...[...this.young].flatMap((g) => this.drawn(g))].sort(byFar);
+    const out = [...movers.filter((s) => s.flat), ...this.flat];
     let k = 0;
     for (const s of this.fixed) {
       while (k < moving.length && moving[k].far > s.far) out.push(moving[k++]);

@@ -13,6 +13,8 @@ export interface Round {
 /** A bed, and the flowers that stand in it when you first come. */
 export interface Bed extends Round {
   with?: string[];
+  /** How much of it is filled, from 0 to 1: all of it if left out. */
+  thin?: number;
 }
 export interface Thing {
   /** Names its picture. */
@@ -54,6 +56,8 @@ export interface Place {
   wild: Bed[];
   /** Indoors: how far the picture of the room reaches, as the eye sees it: left, bottom, right, top. */
   seen?: readonly [number, number, number, number];
+  /** Where rabbits live. */
+  rabbits?: readonly Spot[];
   kinds: Record<string, Kind>;
   /** Boxes nobody walks into, besides the things: left, front, right, back. */
   solid?: readonly (readonly [number, number, number, number])[];
