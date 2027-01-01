@@ -2,6 +2,9 @@ import { FLOWERS, OTHERS, REGIONS } from './flowers.ts';
 import type { Chapter, Flower } from './flowers.ts';
 import { dot, make } from './make.ts';
 // The flower book: an atlas of every flower that can be planted, by the part of the world it comes from and by its season.
+// Petals in the pictures come from their photographs, and CC BY asks that they are named. All of them: studio/flowers/draw/CREDITS.md.
+const THANKS =
+  'Some petals come from photographs by Gianni Del Bufalo, Hibiki Katayama, Sandy Wolkenberg, udcmrk and greenjay6 on iNaturalist (CC BY 4.0), cut out and repainted.';
 const plain = (s: string): string => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 const tall = ([a, b]: readonly number[]): string => {
@@ -69,6 +72,7 @@ export class Book {
       grid(REGIONS),
       make('h3', { textContent: 'When they bloom, and where they live' }),
       grid(OTHERS),
+      make('p', { className: 'thanks', textContent: THANKS }),
     );
   }
 

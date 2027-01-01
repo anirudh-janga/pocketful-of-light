@@ -61,3 +61,4 @@ dialog.flowers::backdrop{background:#15211aaa}
 .dots{display:flex;gap:4px;margin-top:auto;padding-top:8px}.dots .dot{width:18px;height:18px}
 @media(hover:hover){.grid button:hover{background:#efdcb2}}
 @media(prefers-reduced-motion:reduce){#say{transition:none}}
+.flowers .thanks{margin:22px 4px 4px;font-size:12px;opacity:.75;text-wrap:pretty}
