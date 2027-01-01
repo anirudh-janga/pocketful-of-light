@@ -1,6 +1,13 @@
 {
   "packs": [
     {
+      "place": "catalogue",
+      "name": "thumbs",
+      "hash": "f00da79ce7e6c16363b098abe1dc6a09bc8801b3c2a99f696bc9a30295cbb07f",
+      "size": 408508,
+      "files": 25
+    },
+    {
       "place": "lantern-halt",
       "name": "joins",
       "hash": "8b3d89e0946f304ea8e738ce50ae251fb679ba3523ed60df9e2fda3f18a6be31",

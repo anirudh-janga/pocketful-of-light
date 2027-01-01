@@ -15,5 +15,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "studio", "test", "legacy/**/*.d.ts"]
+  "include": ["src", "studio", "test", "game/**/*.ts", "legacy/**/*.d.ts"]
 }

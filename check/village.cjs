@@ -39,6 +39,8 @@ const hands = () => {
 play(4327, 'village.html', READY, async (p, must) => {
   const failed = [];
   const strange = [];
+  const asked = [];
+  p.on('request', (r) => asked.push(r.url()));
   p.on('response', (r) => r.status() >= 400 && failed.push(r.url()));
   p.on('request', (r) => /^http/.test(r.url()) && new URL(r.url()).hostname !== 'localhost' && strange.push(r.url()));
   await p.setViewportSize({ width: 390, height: 844 });
@@ -104,6 +106,7 @@ play(4327, 'village.html', READY, async (p, must) => {
   await ask('hands.until(() => scene.train.x > 100 && scene.train.x < 200, 200); hands.press(/Stop here/); hands.until(() => scene.train.state === "wait", 90); hands.press(/Get off/); hands.run(8)');
   must('you can get off out in the land', await ask('!scene.me.ride && scene.me.x > 90'), String(await ask('[scene.me.ride, scene.me.x, scene.train.state]')));
   must('and all of it has arrived', await settle());
+  must('the catalog costs the game nothing', !asked.some((u) => /catalogue/.test(u)), asked.filter((u) => /catalogue/.test(u)).join());
   must('everything asked for is there', !failed.length, failed.slice(0, 3).join());
   must('no other site is asked for anything', !strange.length, strange.slice(0, 3).join());
 });
