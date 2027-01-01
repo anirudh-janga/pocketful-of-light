@@ -150,8 +150,8 @@ export const BOUGHS: readonly ((g: Pen, d: Dice) => void)[] = [
     for (let k = 0; k < 5; k++) wood(g, { from: [256, 210], by: polarFrom([256, 210], k * 72 + 20, 90), to: polarFrom([256, 210], k * 72 + 8, 190) }, 7);
     for (let k = 0; k < many; k++) {
       const t = 1 - k / many;
-      const [a, r] = [k * 2.39996, Math.sqrt(t) * 158];
-      const spot: Spot = [256 + Math.cos(a) * r, 238 + Math.sin(a) * r * 0.95];
+      const [a, r] = [k * 2.39996, Math.sqrt(t) * 148];
+      const spot: Spot = [250 + Math.cos(a) * r, 250 + Math.sin(a) * r * 0.95];
       const out = Math.atan2(Math.sin(a) * r + 70, Math.cos(a) * r); // away from the middle, and drooping
       mapleLeaf(g, spot, out + d.between(-0.45, 0.45), d.between(72, 100), mix(0.92, 0.58, t) * d.between(0.9, 1.08));
     }
@@ -169,7 +169,7 @@ export const BOUGHS: readonly ((g: Pen, d: Dice) => void)[] = [
     }
   },
   (g, d) => { // spruce: a flat spray, its side shoots set forward like the bones of a fish, and all of it sinking under its weight
-    const ends: readonly Spot[] = [[44, 214], [470, 236], [120, 372], [402, 352], [250, 440]];
+    const ends: readonly Spot[] = [[74, 214], [440, 236], [120, 372], [402, 352], [250, 440]];
     ends.forEach((to, i) => {
       const limb: Limb = { from: [256, 92], by: [mix(256, to[0], 0.6), mix(92, to[1], 0.22)], to };
       const light = mix(0.6, 0.92, i / 4);
@@ -185,7 +185,7 @@ export const BOUGHS: readonly ((g: Pen, d: Dice) => void)[] = [
     });
   },
   (g, d) => { // larch: long drooping twigs, set with tufts like small brushes
-    const ends: readonly Spot[] = [[52, 240], [118, 392], [232, 462], [352, 420], [452, 268], [170, 300], [330, 300]];
+    const ends: readonly Spot[] = [[58, 240], [118, 392], [232, 454], [352, 416], [450, 268], [170, 300], [330, 300]];
     ends.forEach((to, i) => {
       const limb: Limb = { from: [256, 76], by: [mix(256, to[0], 0.75), mix(76, to[1], 0.12)], to };
       wood(g, limb, 6);
@@ -206,9 +206,9 @@ function polarFrom([x, y]: Spot, deg: number, r: number): Spot {
 }
 /** Each kind of leaf by itself, in a square 128 dots wide. */
 export const ALONE: readonly ((g: Pen) => void)[] = [
-  (g) => mapleLeaf(g, [12, 64], 0, 92, 0.92),
+  (g) => mapleLeaf(g, [14, 64], 0, 86, 0.92),
   (g) => birchLeaf(g, [10, 64], 0, 108, 0.92),
-  (g) => larchTuft(g, [22, 64], 0, 88, 0.92),
+  (g) => larchTuft(g, [34, 64], 0, 60, 0.92),
   (g) => { // the top of a spruce
     for (const m of [-1, 1]) spruceShoot(g, [8, 64], m * 0.5, 62, 0.8);
     spruceShoot(g, [4, 64], 0, 112, 0.95);

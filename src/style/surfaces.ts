@@ -149,6 +149,7 @@ const LEAF_FACE = `vec4 mvPosition=viewMatrix*wAt; { float g=gust(wAt.xz), a=(si
   a+=card.w*faces.x*.8; // boughs lean out, away from the trunk
   vec2 e=mat2(cos(a),sin(a),-sin(a),cos(a))*card.xy;
   if(of(${YEAR.falling}.)) e.x*=.35+.65*abs(sin(uTime*2.+vYear.y*9.));
+  if(viewMatrix[1][1]<0.) e.y=-e.y; // in the lake the view is upside down, but leaves still hang towards the ground
   mvPosition.x+=g*.03*card.z;
   // Each lies a little the way its crown faces, so two that cross do so along a line, and never change places all at once.
   // It is lit and shaded as a piece of the crown, too, so that neighbours agree where they meet.
@@ -166,8 +167,9 @@ const leafPlaces = (finest: string, picture: boolean): readonly Change[] => [
 const LEAF_EDGE = `
   float leafEdge(){ vec2 a=dFdx(vLeaf)*vec2(${SHEET.join('.,')}.), b=dFdy(vLeaf)*vec2(${SHEET.join('.,')}.);
     return clamp(.5-.035*log2(max(max(dot(a,a),dot(b,b)),1.)),.2,.5); }`;
-// A crown is made of flat cards, and shadows of cards on cards would flicker as the fine picture of the shadows comes and
+// Hedges and window boxes do as crowns do. A crown is made of flat cards, and shadows of cards on cards would flicker as the fine picture of the shadows comes and
 // goes with you. So leaves read the wide one alone.
+if (!THREE.ShaderChunk.lights_fragment_begin.includes('sunShade()')) throw new Error('light.ts no longer shades with sunShade()');
 const leafShade = (): readonly Change[] => [
   ['vertexShader', 'void main() {', 'vec3 leafSpot;\nvoid main() {'],
   ['vertexShader', '#include <shadowmap_vertex>', '#ifdef USE_SHADOWMAP\nworldPosition=vec4(leafSpot,1.);\n#endif\n#include <shadowmap_vertex>'],
