@@ -1,4 +1,4 @@
-import type { Eye } from './draw.ts';
+import type { Eye } from './pictures.ts';
 import { clamp, groundAt } from './geo.ts';
 import type { Spot } from './geo.ts';
 // Fingers and mouse on the picture. One finger taps, or drags: what a drag does is up to whoever listens. Two fingers move and zoom.

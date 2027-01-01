@@ -1,4 +1,4 @@
-import type { Eye } from './draw.ts';
+import type { Eye } from './pictures.ts';
 import { clamp, groundAt, mix, uOf, vOf } from './geo.ts';
 import type { Place } from './place.ts';
 // What part of the garden is seen: it follows the traveler softly, or looks wherever a finger drags it, and never past the wood.
@@ -12,7 +12,7 @@ export class Sight {
   free = false;
   private u = 0;
   private v = 0;
-  private want = 1;
+  private want: number;
   private zoom = 0;
   private step = 0;
   private late = 0;
@@ -20,7 +20,9 @@ export class Sight {
   private readonly view: HTMLCanvasElement;
   private readonly place: Place;
 
-  constructor(view: HTMLCanvasElement, place: Place) {
+  /** `want` is how near it looks at first: 1 is as near as in the village. */
+  constructor(view: HTMLCanvasElement, place: Place, want = 1) {
+    this.want = want;
     this.view = view;
     this.place = place;
   }
@@ -61,10 +63,17 @@ export class Sight {
 
   /** Keeps every corner of the picture on painted land. */
   private hold(): void {
-    const { from, to } = this.place;
+    const { from, to, seen } = this.place;
     const zoom = this.zoom || this.base;
     const hw = this.view.clientWidth / zoom / 2;
     const hh = this.view.clientHeight / zoom / 2;
+    if (seen) {
+      // a room smaller than the picture stays in its middle
+      const within = (at: number, low: number, high: number): number => (low > high ? (low + high) / 2 : clamp(at, low, high));
+      this.u = within(this.u, seen[0] + hw, seen[2] - hw);
+      this.v = within(this.v, seen[1] + hh, seen[3] - hh);
+      return;
+    }
     const corners = [
       [-hw, -hh],
       [hw, -hh],
