@@ -1,5 +1,7 @@
+import { FLOWERS, REGIONS } from '../garden/flowers.ts';
+import type { Flower } from '../garden/flowers.ts';
 // Everything the catalogue shows, in order. A new asset is one entry here; the page, its address, the search and the
-// checks follow by themselves. Its model is named as the camera names it in the art store.
+// checks follow by themselves. Its model is named as the camera names it in the art store. Flowers come from the garden's own list.
 
 /** How a thing is made, and so how it is read and drawn. */
 export type Made =
@@ -9,7 +11,10 @@ export type Made =
   | { as: 'animal' }
   | { as: 'train'; cars: readonly string[] }
   | { as: 'wheel'; model: string }
-  | { as: 'person'; id: string };
+  | { as: 'person'; id: string }
+  | Drawn;
+/** Painted from above for the garden, and not a model yet: shown as pictures. */
+export type Drawn = { as: 'flower'; flower: Flower } | { as: 'thing'; thing: string };
 
 /** A way the thing can stand: another pose, or wheels that turn. */
 export interface Look { name: string; model?: string; rolling?: true; pose?: 'idle' | 'talk' | 'sit' | 'sig' }
@@ -24,12 +29,18 @@ export interface Item {
   looks?: readonly Look[];
   /** From which side it is first seen, in degrees round it. */
   from?: number;
+  /** Other names that a search should find it by. */
+  also?: string;
   /** Why it is not up to our standard yet. Whatever has none is finished. */
   left?: string;
 }
 
-export const GROUPS = ['Neighbors', 'Houses', 'The train', 'Animals', 'Trees and plants'] as const;
-export type Group = (typeof GROUPS)[number];
+const MADE = ['Neighbors', 'Houses', 'The train', 'Animals', 'Trees and plants', 'The garden'] as const;
+type Group = (typeof MADE)[number] | `Flowers from ${string}`;
+const from = (region: string): Group => `Flowers from ${region.replace(/^Med/, 'the Med')}`;
+export const GROUPS: readonly Group[] = [...MADE, ...REGIONS.map((r) => from(r.name))];
+/** The groups to jump to from the top of the list. All flowers are one, and first, as they are the most and come last. */
+export const JUMPS: readonly (readonly [string, Group])[] = [['Flowers', from(REGIONS[0].name)], ...MADE.map((g) => [g, g] as const)];
 
 const POSES: readonly Look[] = [
   { name: 'Standing', pose: 'idle' }, { name: 'Waving', pose: 'talk' }, { name: 'Sitting', pose: 'sit' }, { name: 'For the camera', pose: 'sig' },
@@ -43,6 +54,16 @@ const car = (id: string, name: string, about: string, model: string): Item => (
   { id, name, group: 'The train', about, made: { as: 'train', cars: [model] }, looks: ROLL });
 const plant = (id: string, name: string, about: string, model: string): Item => (
   { id, name, group: 'Trees and plants', about, made: { as: 'plant', model }, left: OLDER });
+const inGarden = (id: string, name: string, about: string, thing = id): Item => (
+  { id: `garden-${id}`, name, group: 'The garden', about, made: { as: 'thing', thing } });
+
+const SEASON: Record<string, string> = { spring: 'spring', summer: 'summer', autumn: 'fall', winter: 'winter' };
+const PLACE = { land: 'in a bed', edge: 'at the edge of the pond', water: 'on the pond' } as const;
+const and = (all: readonly string[]): string => all.join(', ').replace(/, ([^,]*)$/, ' and $1');
+const flower = (f: Flower): Item => ({
+  id: f.id, name: f.name, group: from(REGIONS.find((r) => r.id === f.region)!.name), also: `${f.latin} ${f.native} ${f.seasons.join(' ')}`,
+  about: `Blooms in ${f.seasons.length > 3 ? 'every season' : and(f.seasons.map((s) => SEASON[s]))}, ${PLACE[f.home]}.`, made: { as: 'flower', flower: f },
+});
 
 export const ITEMS: readonly Item[] = [
   neighbor('marta', 'Marta', 'The baker. She came for one night, thirty-one winters ago.'),
@@ -80,13 +101,31 @@ export const ITEMS: readonly Item[] = [
   plant('willow', 'Willow', 'It hangs over the water by the boathouse.', 'willow0'),
   plant('bush', 'Bush', 'It fills the gaps between houses and paths.', 'bush0'),
   plant('reeds', 'Reeds', 'They stand along the shore.', 'reed0'),
+
+  inGarden('home', 'The traveler’s house', 'Your own front door, with firewood stacked along the side.'),
+  inGarden('well', 'Well', 'Round stones, a shingled roof and a bucket.'),
+  inGarden('arch', 'Rose arch', 'White wood, with roses climbing one side.'),
+  inGarden('bench', 'Bench', 'A place to sit and look at what you planted.'),
+  inGarden('hive', 'Beehive', 'Painted boards on four short legs.'),
+  inGarden('lamp', 'Lamp post', 'A lantern on a crooked post, lit when evening comes.'),
+  inGarden('jetty', 'Jetty', 'Planks over the pond, down by the water lilies.'),
+  inGarden('fence', 'Picket fence', 'It goes round the whole garden.', 'fence_x'),
+  inGarden('pots', 'Geraniums in pots', 'Three of them, by the steps.'),
+  inGarden('apple-tree', 'Apple tree', 'A young one, with a round crown.', 'appletree'),
+  inGarden('oak', 'Garden oak', 'It gives the garden its shade.', 'oak'),
+  inGarden('birch', 'Garden birch', 'Thin twigs that hang down to the grass.', 'birch'),
+  inGarden('fir', 'Garden fir', 'It stands behind the fence.', 'fir'),
+
+  ...FLOWERS.map(flower).sort((a, b) => a.name.localeCompare(b.name)),
 ];
+export const isDrawn = (made: Made): made is Drawn => made.as === 'flower' || made.as === 'thing';
 
 /** The entry an address names, or the first. */
 export const itemOf = (id: string): Item => ITEMS.find((i) => i.id === id) ?? ITEMS[0];
 
+const plain = (s: string): string => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 /** What a search finds: every word must be somewhere in the name, the group or the sentence. */
 export function find(words: string): readonly Item[] {
-  const all = words.toLowerCase().split(/\s+/).filter(Boolean);
-  return ITEMS.filter((i) => { const text = `${i.name} ${i.group} ${i.about}`.toLowerCase(); return all.every((w) => text.includes(w)); });
+  const all = plain(words).split(/\s+/).filter(Boolean);
+  return ITEMS.filter((i) => { const text = plain(`${i.name} ${i.group} ${i.about} ${i.also ?? ''}`); return all.every((w) => text.includes(w)); });
 }

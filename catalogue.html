@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <title>Catalog · Pocketful of Light</title>
-<meta name="description" content="Everything made for Lantern Halt, one thing at a time, to turn round and look at closely.">
+<meta name="description" content="Everything made for Lantern Halt and the garden at home, one thing at a time, to look at closely.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="./icon.svg">
 </head>
 <body>
 <main>
   <canvas id="view" tabindex="0" aria-label="Drag to turn it round. Tap a spot to lean in. The arrow keys, plus and minus do the same."></canvas>
+  <div id="drawn" tabindex="0" role="group" aria-label="How it was painted"></div>
   <div id="name" aria-live="polite"><h1></h1><p id="about"></p><p id="left"></p></div>
   <button id="all" type="button" aria-expanded="false" aria-controls="list">All things</button>
   <p id="word" role="status"></p>
@@ -23,7 +24,7 @@
   <p id="cost"></p>
 </div>
 <nav id="list" aria-label="Everything in the catalog">
-  <header><h2>Catalog</h2><button id="shut" type="button">Close</button><input id="search" type="search" placeholder="Find something" aria-label="Find something" autocomplete="off"></header>
+  <header><h2>Catalog</h2><button id="shut" type="button">Close</button><input id="search" type="search" placeholder="Find something" aria-label="Find something" autocomplete="off"><div id="jumps" role="group" aria-label="Go to"></div></header>
   <div id="shelves"></div>
   <p id="none" hidden>Nothing here has that name. Try a shorter word.</p>
   <footer><a href="./village.html">Walk in the village</a><a href="./valley-catalogue.html">The old valley’s catalog</a></footer>

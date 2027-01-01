@@ -1,6 +1,6 @@
 import type { FlowerSheet } from './art.ts';
 import type { Home } from './beds.ts';
-import list from './flowers.json';
+import list from './flowers.json' with { type: 'json' };
 // The flower book's contents: everything known of each flower, and the parts of the world they come from.
 
 export interface Flower {
@@ -23,6 +23,14 @@ export interface Flower {
 }
 export const FLOWERS: readonly Flower[] = list as Flower[];
 export const flowerOf = (id: string): Flower | undefined => FLOWERS.find((f) => f.id === id);
+// Petals in the pictures come from their photographs, and CC BY asks that they are named. All of them: studio/flowers/draw/CREDITS.md.
+export const THANKS =
+  'Some petals come from photographs by Gianni Del Bufalo, Hibiki Katayama, Sandy Wolkenberg, udcmrk and greenjay6 on iNaturalist (CC BY 4.0), cut out and repainted.';
+/** How tall the real one grows, in words. */
+export const tall = ([a, b]: readonly number[]): string => {
+  const cm = (m: number): number => Math.round(m * 100);
+  return b < 1 ? `${cm(a)} to ${cm(b)} cm` : `${a.toFixed(1)} to ${b.toFixed(1)} m`;
+};
 const PPU = 220;
 export const SHEETS: Record<string, FlowerSheet> = Object.fromEntries(
   FLOWERS.map(({ id, sheet: [w, h, x, y, colors, looks] }) => [id, { w, h, x, y, colors, looks, ppu: PPU }]),

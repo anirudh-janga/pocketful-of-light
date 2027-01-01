@@ -154,7 +154,7 @@ export function makePieces(gl: GL): (item: Item, look: Look | undefined) => Prom
       case 'tree': return tree(made.model, t);
       case 'wheel': return (await wagon(made.model, t)).map((p): Piece => ({ ...p, at: [0, 0, .335] }));
       case 'train': return [...await train(made.cars, t), { ...still, kind: 'solid', scale: 1024, model: t.own(rails(gl)) }];
-      case 'person': return [];
+      default: return []; // drawn by others, without a model
     }
   }
 

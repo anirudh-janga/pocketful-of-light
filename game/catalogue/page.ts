@@ -1,7 +1,8 @@
 import './page.css';
+import { pictures, portrait } from './drawn.ts';
 import { handle } from './hands.ts';
-import { find, GROUPS, itemOf, ITEMS } from './list.ts';
-import type { Item } from './list.ts';
+import { find, GROUPS, isDrawn, itemOf, ITEMS, JUMPS } from './list.ts';
+import type { Drawn, Item } from './list.ts';
 import { leaned, LIGHTS, nearer, readAddress, spot, whole, writeAddress } from './look.ts';
 import type { Box, Eye } from './look.ts';
 import { MOODS } from './person.ts';
@@ -12,7 +13,7 @@ const $ = <T extends HTMLElement>(id: string): T => document.querySelector<T>(`#
 const view = $<HTMLCanvasElement>('view');
 const still = new URLSearchParams(location.search).has('still'), calm = matchMedia('(prefers-reduced-motion: reduce)');
 const CLOSE = [['Whole', 0], ['Near', 3], ['Close up', .6]] as const;
-const HINT = 'Tap a spot to lean in';
+const HINT = 'Tap a spot to lean in', LOST = 'This one did not arrive. Check the connection, then pick it again.';
 
 let item: Item = itemOf(''), look = 0, box: Box = { low: [-1, -1, 0], high: [1, 1, 2] };
 let eye: Eye = whole(box, 0, 1), goal: Eye | null = null, sharp = 1, dirty = true, hinted = false, here = false;
@@ -35,7 +36,7 @@ function row(id: string, names: readonly string[], now: number, pick: (k: number
   }));
 }
 const mark = (id: string, now: number): void => [...$(id).children].forEach((b, k) => b.setAttribute('aria-pressed', String(k === now)));
-const thumb = (i: Item): string => `art/catalogue/thumbs/${i.id}.webp`;
+const thumb = (i: Item): string => i.made.as === 'flower' ? portrait(i.id) : `art/catalogue/thumbs/${i.id}.webp`;
 
 function shelves(words: string): void {
   const found = find(words);
@@ -43,7 +44,8 @@ function shelves(words: string): void {
   $('shelves').replaceChildren(...GROUPS.filter((g) => found.some((i) => i.group === g)).flatMap((g) => {
     const head = document.createElement('h3'), shelf = document.createElement('div');
     head.textContent = g;
-    shelf.className = 'shelf';
+    head.dataset.group = g;
+    shelf.className = g.startsWith('Flowers') ? 'shelf flowers' : 'shelf';
     shelf.append(...found.filter((i) => i.group === g).map((i) => {
       const a = document.createElement('a'), img = document.createElement('img');
       a.href = writeAddress({ id: i.id, light: 'day', look: 0 });
@@ -56,6 +58,11 @@ function shelves(words: string): void {
     return [head, shelf];
   }));
 }
+function jump(to: string): void {
+  const search = $<HTMLInputElement>('search');
+  if (search.value) { search.value = ''; shelves(''); }
+  $('shelves').querySelector(`[data-group="${CSS.escape(to)}"]`)?.scrollIntoView({ block: 'start', behavior: 'instant' });
+}
 function list(open: boolean): void {
   document.body.classList.toggle('listing', open);
   $('all').setAttribute('aria-expanded', String(open));
@@ -66,6 +73,22 @@ const address = (): string => writeAddress({ id: item.id, light: stage.state.lig
 function go(id: string): void {
   history.pushState(null, '', writeAddress({ id, light: stage.state.light.id, look: 0 }));
   void open();
+}
+let asked = 0;
+/** Shows what has no model as it was painted, over the meadow. */
+async function lay(made: Drawn, mine: number): Promise<void> {
+  word('Fetching the pictures');
+  try {
+    const all = await pictures(made);
+    if (mine !== asked) return;
+    $('drawn').replaceChildren(...all);
+    $('drawn').scrollTop = 0;
+    word('');
+    here = true;
+  } catch (e) {
+    console.error(e);
+    if (mine === asked) word(LOST);
+  }
 }
 /** Shows what the address names. */
 async function open(): Promise<void> {
@@ -85,11 +108,16 @@ async function open(): Promise<void> {
   $('cost').textContent = '\u00a0'; // its line stays, so that the picture keeps its size
   shelves($<HTMLInputElement>('search').value);
   here = false;
+  const mine = ++asked;
+  document.body.classList.toggle('flat', isDrawn(item.made));
+  $('drawn').replaceChildren();
+  $('drawn').classList.toggle('pond', item.made.as === 'flower' && item.made.flower.home === 'water');
+  if (isDrawn(item.made)) return lay(item.made, mine);
   word(`Fetching the ${item.made.as === 'person' ? 'drawings' : 'model'}`);
   if (other) eye = first();
   try {
     const shown = await stage.show(item, looks[look], eye);
-    if (!shown) return;
+    if (!shown || mine !== asked) return;
     box = shown.box;
     if (other) { eye = first(); goal = null; mark('far', 0); }
     $('cost').textContent = item.made.as === 'person' ? 'Drawn from up to 25 sides'
@@ -98,7 +126,7 @@ async function open(): Promise<void> {
     here = dirty = true;
   } catch (e) {
     console.error(e);
-    word('This one did not arrive. Check the connection, then pick it again.');
+    if (mine === asked) word(LOST);
   }
 }
 
@@ -152,7 +180,7 @@ function frame(now: number): void {
   // grass and leaves move in the wind, unless calm was asked for
   const wind = !calm.matches;
   if (wind) stage.state.time += dt;
-  if (here && (wind || rolling || goal || dirty || stage.changed())) { dirty = false; stage.draw(eye); measure(now); }
+  if (here && !isDrawn(item.made) && (wind || rolling || goal || dirty || stage.changed())) { dirty = false; stage.draw(eye); measure(now); }
   requestAnimationFrame(frame);
 }
 
@@ -167,6 +195,7 @@ try {
     set: (e) => { eye = e; goal = null; dirty = true; mark('far', -1); },
     tap: (x, y) => { if (here && lean(x, y, Math.max(.6, Math.min(eye.far * .45, 3)))) mark('far', -1); },
   });
+  $('jumps').append(...JUMPS.map(([name, to]) => Object.assign(document.createElement('button'), { type: 'button', textContent: name, onclick: () => jump(to) })));
   $('all').onclick = () => list(true);
   $('shut').onclick = () => { list(false); $('all').focus(); };
   $('search').oninput = (e) => shelves((e.target as HTMLInputElement).value);
@@ -185,7 +214,7 @@ try {
   Object.assign(globalThis, { catalogue: {
     stage, open, close, lean, all: ITEMS,
     get item() { return item; },
-    get here() { return here && stage.whole(eye); },
+    get here() { return here && (isDrawn(item.made) || stage.whole(eye)); },
     get eye() { return eye; },
     set eye(e: Eye) { eye = e; },
     draw: () => { size(); stage.draw(eye); },

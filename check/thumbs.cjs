@@ -3,7 +3,7 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { play } = require('./browser.cjs');
-// npm run thumbs: after a build, takes the small picture of everything in the catalogue and puts them into the art store.
+// npm run thumbs: after a build, takes the small picture of everything in the catalogue (a flower has its portrait) and puts them into the art store.
 // `-- FOLDER` keeps them in a folder instead, to look at first.
 const folder = process.argv[2] || fs.mkdtempSync(path.join(os.tmpdir(), 'thumbs-'));
 fs.mkdirSync(folder, { recursive: true });
@@ -16,16 +16,24 @@ process.on('exit', (code) => {
 play(4329, 'catalogue.html?still', 'globalThis.catalogue?.here', async (p, must) => {
   await p.setViewportSize({ width: 240, height: 240 });
   await p.addStyleTag({ content: '#name,#all,#word,#hands,#list{display:none!important}body{display:block!important}main{height:100%}' });
-  for (const id of (process.env.ONLY?.split(',') ?? await p.evaluate('catalogue.all.map((i) => i.id)'))) {
+  for (const id of (process.env.ONLY?.split(',') ?? await p.evaluate('catalogue.all.filter((i) => i.made.as !== "flower").map((i) => i.id)'))) {
     const picture = await p.evaluate(async (id) => {
       const c = globalThis.catalogue;
       history.replaceState(null, '', `#${id}`);
       await c.open();
       if (c.item.made.as === 'person') c.eye = { at: [0, 0, .76], far: 1.05, yaw: 0, pitch: 0 };
       while (!c.here) await new Promise((ok) => setTimeout(ok, 30));
-      c.draw();
+      const thing = document.querySelector('#drawn canvas');
+      if (!thing) c.draw();
       const small = Object.assign(document.createElement('canvas'), { width: 240, height: 240 });
-      small.getContext('2d').drawImage(document.querySelector('#view'), 0, 0, 240, 240);
+      const g = small.getContext('2d');
+      if (thing) {
+        const k = Math.min(1, 216 / Math.max(thing.width, thing.height)), [w, h] = [thing.width * k, thing.height * k];
+        g.fillStyle = '#84aa60';
+        g.fillRect(0, 0, 240, 240);
+        g.imageSmoothingQuality = 'high';
+        g.drawImage(thing, 120 - w / 2, 120 - h / 2, w, h);
+      } else g.drawImage(document.querySelector('#view'), 0, 0, 240, 240);
       return small.toDataURL('image/webp', .82);
     }, id);
     must(`${id} has a small picture`, picture.length > 2000);

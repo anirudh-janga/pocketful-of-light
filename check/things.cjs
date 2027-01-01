@@ -21,12 +21,18 @@ play(4330 + part, 'catalogue.html?still', HERE, async (p, must) => {
     for (let y = -.55; y <= .55; y += .1) for (let x = -.9; x <= .9; x += .15) { const d = stage.deep(x, y); if (d && d < eye.far * 1.6 && d > eye.far * .3) n++; }
     return n / 156;
   });
+  /** Whether what is only painted is there, and fits. */
+  const painted = () => p.evaluate(() => {
+    const all = [...document.querySelectorAll('#drawn :is(img, canvas)')];
+    return all.length > 0 && all.every((i) => i.offsetWidth > 20 && i.offsetWidth <= innerWidth - 32 && (i.naturalWidth ?? i.width) > 20);
+  });
   await p.setViewportSize({ width: 300, height: 560 });
-  const all = await p.evaluate('catalogue.all.flatMap((i) => (i.looks ?? [0]).map((_, k) => [i.id, k]))');
+  const all = await p.evaluate('catalogue.all.filter((i) => i.made.as !== "flower").flatMap((i) => (i.looks ?? [0]).map((_, k) => [i.id, k]))');
   for (const [id, look] of all.filter((_, k) => k % parts === part - 1)) {
     await open(look ? `#${id}/day/${look}` : `#${id}`);
     must(`${id} is what its address names`, await p.evaluate('catalogue.item.id') === id);
-    must(`${id} ${look} stands in the picture`, await filled() > .12, (await filled()).toFixed(2));
+    if (await p.evaluate('document.body.classList.contains("flat")')) must(`${id} has its pictures`, await painted());
+    else must(`${id} ${look} stands in the picture`, await filled() > .12, (await filled()).toFixed(2));
     must(`${id} ${look} arrived without a word of trouble`, !/did not/.test(await p.textContent('#word')));
   }
 
@@ -46,6 +52,25 @@ play(4330 + part, 'catalogue.html?still', HERE, async (p, must) => {
     must('and the whole again', Math.abs(await p.evaluate('catalogue.eye.far') - before) < .01);
     await p.mouse.move(100, 400); await p.mouse.down(); await p.mouse.move(150, 400); await p.mouse.move(200, 400); await p.mouse.up();
     must('a finger turns it', Math.abs(await p.evaluate('catalogue.eye.yaw')) > .2);
+  }
+  if (part === 2) {
+    // every flower has its pictures, and a few of them are opened
+    const flowers = await p.evaluate('catalogue.all.filter((i) => i.made.as === "flower").map((i) => i.id)');
+    const there = await p.evaluate(async (ids) => {
+      const ok = await Promise.all(ids.flatMap((id) => ['book', 'flowers'].map(async (f) => (await fetch(`art/home-garden/${f}/${id}.webp`, { method: 'HEAD' })).headers.get('content-type') === 'image/webp')));
+      return ok.filter((v) => !v).length;
+    }, flowers);
+    must(`all ${flowers.length} flowers have their pictures`, flowers.length > 200 && there === 0, `${there} missing`);
+    for (const id of ['hydrangea', 'waterlily', flowers[0], flowers.at(-1)]) { await open(`#${id}`); must(`${id} is shown`, await painted()); }
+    await open('#hydrangea');
+    await shot('things-hydrangea');
+    await p.click('#all');
+    await p.click('#jumps button');
+    must('the list goes to the flowers', await p.evaluate(() => { const y = document.querySelector('[data-group^="Flowers"]').getBoundingClientRect().top; return y > 60 && y < 400; }));
+    await p.click('#shut');
+    // a model that arrives late does not cover the flower that was asked for after it
+    await p.evaluate(async () => { history.replaceState(null, '', '#train'); const late = catalogue.open(); history.replaceState(null, '', '#hydrangea'); await catalogue.open(); await late; });
+    must('the last one asked for is the one shown', await painted() && await p.evaluate('catalogue.here && !document.querySelector("#cost").textContent.trim() && !document.querySelector("#word").textContent'));
   }
   if (part === parts) {
     // whatever was shown before is given back: on a phone, memory is short

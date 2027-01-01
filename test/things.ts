@@ -9,15 +9,19 @@ import { between, must } from './say.ts';
 const gap = (a: V3, b: V3): number => Math.hypot(...a.map((v, k) => v - b[k]));
 
 // ---- the list
+const SHEET = 'public/art/home-garden/things/things.json';
+const things = fs.existsSync(SHEET) && (JSON.parse(fs.readFileSync(SHEET, 'utf8')) as { things: object }).things;
 must('no two entries share an address', new Set(ITEMS.map((i) => i.id)).size === ITEMS.length);
 for (const i of ITEMS) {
   must(`${i.id} can stand in an address`, /^[a-z]+(-[a-z]+)*$/.test(i.id));
   must(`${i.name} says what it is, in a sentence or two`, /^[A-Z].{8,110}\.$/.test(i.about), i.about);
   if (i.made.as === 'animal') must(`${i.id} names a model for each way it stands`, !!i.looks?.length && i.looks.every((l) => l.model));
+  if (i.made.as === 'thing') must(`${i.id} is on the garden’s sheets`, !things || i.made.thing in things);
   if (i.made.as === 'person') must(`${i.id} has a pose for each look`, !!i.looks?.length && i.looks.every((l) => l.pose));
 }
 for (const g of GROUPS) must(`there is something under ${g}`, ITEMS.some((i) => i.group === g));
 must('a search looks at names, groups and sentences', find('chalet').length === 1 && find('the train wheel').length > 0 && find('  ').length === ITEMS.length);
+must('a flower is found by its botanical name, its country and its season', ['hibiscus rosa', 'new england aster', 'flowers japan spring'].every((w) => find(w).length > 0));
 must('a search for nothing we have finds nothing', find('submarine').length === 0);
 must('an address nobody knows shows the first thing', itemOf('submarine') === ITEMS[0]);
 
