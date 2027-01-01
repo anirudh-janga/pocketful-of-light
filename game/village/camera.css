@@ -1,5 +1,8 @@
 #raise{position:fixed;right:max(12px,calc(50vw - 210px));bottom:calc(84px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;min-height:56px;padding:6px 18px 6px 14px;font-weight:700;background:#c9493c;color:#fff6e4;box-shadow:0 2px 0 #7f2a27,0 6px 18px #1a120a55}
 #raise circle:first-of-type{fill:#c9493c}
+/* what you can do on the train has the lower row: the camera steps up */
+#acts:not([hidden])~#raise{bottom:calc(146px + env(safe-area-inset-bottom))}
+body:not(.shooting):has(#acts:not([hidden])) #say{bottom:calc(214px + env(safe-area-inset-bottom))}
 .talking #raise,.shooting #raise,.shooting header,.shooting footer,.shooting #book,.shooting #talk,.shooting #back{display:none!important}
 .shooting #say{bottom:calc(200px + env(safe-area-inset-bottom))}
 #finder{position:fixed;inset:0;pointer-events:none;color:#fbf1dc}
