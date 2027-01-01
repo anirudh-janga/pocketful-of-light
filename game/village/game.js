@@ -3,6 +3,7 @@
 // Every dot of ground knows how high the thing shown there stands, so that people pass behind and in front of things.
 import { CARS } from './cars.js';
 import { DATA } from './data.js';
+import { DOOR_GLSL, makeDoors } from './doors.js';
 import { VILLAGERS } from './villagers.js';
 import { WORLD } from './world.js';
 import './look.css';
@@ -65,7 +66,7 @@ void look(vec2 q,out vec3 d,out vec3 n){
 vec3 rise(){if(ge.g>0u)return textureLod(hgt,vec3((gt*252.+2.)/256.,float(ge.r)),0.).rgb;int k=gi.x*9+gi.y;return textureLod(ovH,(vec2(k%32,k/32)*64.+clamp(gt*64.,.5,63.5))/vec2(textureSize(ovH,0)),0.).rgb;}
 // down in a gorge: marked by a middle value, so it must be read without blending
 bool deep(){return ge.g>0u&&abs(texelFetch(hgt,ivec3(ivec2(gt*252.+2.),int(ge.r)),0).b-.5)<.02;}
-void main(){
+${DOOR_GLSL}void main(){
  #if !LAND
  if(kind==4){float r=length(vuv),f=max(0.,1.-r);o=vec4(vec3(1.,.72,.36)*f*f*al,0);return;}
  if(kind==5){vec2 q=vuv*1.25;q.y-=.15;float a=atan(q.x,q.y)/3.14159,r=length(q),e=abs(a),d=(13.*e-22.*e*e+10.*e*e*e)/(6.-5.*e);o=vec4(vec3(.95,.36,.42),1)*smoothstep(.06,-.06,r-d)*al;return;}
@@ -81,7 +82,15 @@ void main(){
   float leaf=g.b*min(Hh,3.);
   q.x+=leaf*.0076*(sin(time*1.1+pos.x*.9+pos.y*.5)+.5*sin(time*2.3+pos.x*2.1));
   q+=g.g*vec2(.0227*sin(pos.y*9.+time*1.6+2.*sin(pos.x*3.)),.0151*sin(pos.x*7.-time*1.2));
-  vec3 d,n;look(q,d,n);vec3 c=light(d,n);
+  vec3 d,n;int k=swung>0&&in_<.5?doorway(Hh):-1;vec2 lt=vec2(-1);float shut=1.;
+  if(k>=0){vec2 t=across(pos-doA[k].xy,doA[k].zw,doB[k].xy);lt=across(pos-doA[k].xy,doB[k].zw,doB[k].xy);shut=doC[k].z;
+   // the leaf shows its own boards, turned with it, even where they lie on the next tile; beside it you see into the hallway
+   if(within01(lt)){at(doA[k].xy+doA[k].zw*lt.x+doB[k].xy*lt.y,gi,gt);ge=texelFetch(idx,gi,0);q=pos;}
+   else{float f=smoothstep(0.,.55,t.y),e=min(t.x,1.-t.x);
+    d=mix(vec3(.50,.34,.20),vec3(.15,.095,.065),f)*(.7+.3*smoothstep(0.,.14,e));
+    n=mix(vec3(.95,.62,.30),vec3(.62,.34,.15),f)*(.72+.28*smoothstep(0.,.14,e));}}
+  if(k<0||within01(lt)){look(q,d,n);if(k>=0){d*=mix(1.,.62,shut);n*=mix(1.,.80,shut);}}
+  vec3 c=light(d,n);
   if(g.g>0.){float gl=wave(vec2(pos.x*5.5+sin(pos.y*3.)*1.2,pos.y*15.+time*1.5))*wave(vec2(pos.x*3.-time*.5,pos.y*10.-time*.7));
    c+=g.g*smoothstep(.45,1.,gl)*mix(vec3(.42,.38,.30),vec3(.16,.22,.34),dusk);}
   float green=clamp((c.g-max(c.r,c.b))*5.,0.,1.)*(1.-g.g);
@@ -93,6 +102,7 @@ void main(){
  #else
  vec4 c;float z=h,raw=1.;
  here();vec3 Gm=rise();float Hm=(in_>.5?rh.r:Gm.r)*8.;
+ if(swung>0&&(kind==7||kind==8)&&in_<.5&&doorway(Hm)>=0)Hm=0.;
  if(kind==8){ // the shadow of a person, cast along the ground from their own outline
   float s=0.;vec2 e=vec2(.0022,.0044);s+=texture(people,vec3(vuv,ghost)).a*2.;s+=texture(people,vec3(vuv+e,ghost)).a+texture(people,vec3(vuv-e,ghost)).a+texture(people,vec3(vuv+vec2(e.x,-e.y),ghost)).a+texture(people,vec3(vuv-vec2(e.x,-e.y),ghost)).a;
   float hid=smoothstep(.35,.7,Hm-foot);o=vec4(0,0,0,s/6.*al*(1.-hid)*(1.-.75*dusk*dusk)*(1.-.5*in_));return;}
@@ -333,23 +343,24 @@ const by = (h, lx, ly, a = -90) => { const c = Math.cos(h.r), s = Math.sin(h.r);
 const seenAt = (u, g, a = 0) => { const [x, y] = spot(u, g); return { x, y, a: psi + a * Math.PI / 180 }; };
 const around = (u, g, deg, r, turn = 0) => { const [x, y] = spot(u, g), t = deg + turn; return { x: x + Math.cos(t) * r, y: y + Math.sin(t) * r, a: t + Math.PI }; };
 const onBench = (u, g, r, side) => { const [x, y] = spot(u, g); return { x: x + Math.cos(r) * side, y: y + Math.sin(r) * side, a: r - Math.PI / 2, act: 'sit' }; };
-const mill = house('mill'), inn = house('inn'), boats = house('boathouse'), home = (h) => ({ ...by(h, h.door, -h.hd - .45, 90), act: 'in' });
+const mill = house('mill'), inn = house('inn'), boats = house('boathouse');
+const { DOORS, atDoor, home, through, shutFor, swing } = makeDoors({ bake, mill, cottage: house('chaletB'), station: { x: 0, y: T + 4.1, r: 0, s: 1 } });
 const PLACES = {
   oven: { ...by(bake, -1.55, .63, 90), act: 'work' }, table: { ...by(bake, -.85, .62, -90), act: 'work' }, counter: { ...by(bake, 1.45, .28, -90), act: 'idle' },
   bedBakery: { ...by(bake, 1.8, .9, 0), act: 'in' }, shop: { ...by(bake, 1.5, -1.1, 90), act: 'idle' },
   platform: { x: 1.6, y: T + 1.75, a: -Math.PI / 2, act: 'idle' }, platformBread: { x: .7, y: T + 1.8, a: 0, act: 'talk' }, stationBench: { x: -1.45, y: T + 2.62, a: -Math.PI / 2, act: 'sit' },
-  bedStation: { x: 0, y: T + 2.95, a: Math.PI / 2, act: 'in' }, chapel: { ...by(house('chapel'), -.85, -1.0, 90), act: 'work' },
+  bedStation: home(DOORS[2]), chapel: { ...by(house('chapel'), -.85, -1.0, 90), act: 'work' },
   lampA: { ...seenAt(-8.0, -7.3, 90), act: 'talk' }, lampB: { ...seenAt(-13.0, -1.3, 90), act: 'talk' }, lampC: { ...seenAt(-2.9, -5.5, 90), act: 'talk' },
   benchA: onBench(-2.4, -6.1, 2.6, -.3), benchB: onBench(-2.4, -6.1, 2.6, .32),
   innA: { ...around(-15.0, .9, .4, .62, 2.4), act: 'sit' }, innA2: { ...around(-15.0, .9, .4, .62, .3), act: 'sit' }, innB: { ...around(-14.2, 2.6, .4, .62, 4.4), act: 'sit' },
   chessA: { ...around(-15.0, .9, .4, .62, 2.4), act: 'sit' }, chessB: { ...around(-15.0, .9, .4, .62, .3), act: 'sit' },
   shore: { ...seenAt(3.3, -29.0, -20), act: 'idle' }, pierEnd: { x: PX + PL - .6, y: PY, a: -.2, act: 'idle' },
-  millDoor: { ...by(mill, .25, -2.0, -90), act: 'idle' }, millDoorB: { ...by(mill, -.35, -2.0, -70), act: 'idle' }, millSacks: { ...by(mill, -.95, -2.15, 90), act: 'work' }, bedMill: home(mill),
+  millDoor: { ...by(mill, .25, -2.0, -90), act: 'idle' }, millDoorB: { ...by(mill, -.35, -2.0, -70), act: 'idle' }, millSacks: { ...by(mill, -.95, -2.15, 90), act: 'work' }, bedMill: home(DOORS[1]),
   bees: { ...seenAt(20.4, -18.6, 90), act: 'talk' }, beesB: { ...seenAt(21.3, -18.7, 90), act: 'work' },
   greenhouse: { ...seenAt(-11.5, -12.9, 80), act: 'idle' }, hay: { ...seenAt(-27.3, -7.9, -60), act: 'talk' }, hens: { ...seenAt(-20.6, -5.0, 60), act: 'idle' },
   bridge: { x: DATA.fb[0] + .1, y: DATA.fb[1] - .1, a: psi - Math.PI / 2, act: 'idle' },
   garden: { ...seenAt(-18.9, -14.0, 90), act: 'work' }, boat: { ...seenAt(-4.2, -31.0, 80), act: 'work' }, lakeBench: onBench(11.4, -10.6, 1.2, 0), woodpile: { ...seenAt(-3.0, -26.4, 90), act: 'work' },
-  bedBoat: { ...by(boats, .1, -boats.hd - .3, 90), act: 'in' },
+  bedBoat: home(DOORS[3]),
   fireA: { ...around(-7.3, -23.6, .6, 1.13), act: 'sit' }, fireB: { ...around(-7.3, -23.6, 2.5, 1.13), act: 'sit' }, fireC: { ...around(-7.3, -23.6, 4.3, 1.13), act: 'sit' },
 };
 
@@ -409,6 +420,7 @@ function go(x, y, then) {
   me.pet = 0;
   me.way = now(seek(me.x, me.y, x, y, false));
   if (me.way.length && open(x, y)) me.way[me.way.length - 1] = [x, y];
+  me.way = through(me.way, me.x, me.y);
   me.then = then || null;
   back();
   const e = me.way.at(-1);
@@ -599,7 +611,7 @@ function lightAt(h) { let i = 0; while (HOURS[i + 1][0] <= h && i < HOURS.length
 // ---------------------------------------------------------------- a villager's moment
 const busy = (x = 3.2) => train.x + TAIL < x + 1 && train.x + 2.6 + train.v * 2.6 > x - 1;
 const onTrack = (y) => Math.abs(y - T) < 1.3;
-function place(p, s) { p.x = s.x; p.y = s.y; p.a = p.turnTo = s.a; p.z = floor(s.x, s.y); p.way = null; p.act = s.act; p.hidden = s.act === 'in'; p.al = p.hidden ? 0 : 1; p.seek = null; }
+function place(p, s) { p.x = s.x; p.y = s.y; p.a = p.turnTo = s.a; p.z = floor(s.x, s.y); p.way = null; p.act = s.act; p.out = s.step || null; p.hidden = s.act === 'in'; p.al = p.hidden ? 0 : 1; p.seek = null; }
 let busySeeker = null;
 function folkLive(p, dt) {
   const k = slotAt(p, clock), s = PLACES[p.day[k][1]];
@@ -617,21 +629,23 @@ function folkLive(p, dt) {
   if (p.hold > 0) p.hold -= dt;
   let sp = 0;
   if (p.todo && !p.talk) {
-    if (p.hidden) { p.hidden = false; p.z = floor(p.x, p.y); }
-    p.al = Math.min(1, p.al + dt * 3);
+    if (p.hidden && p.way) { p.hidden = false; p.z = floor(p.x, p.y); }
+    if (!p.hidden) p.al = Math.min(1, p.al + dt * 3);
     if (!p.way) {
-      if (!p.seek && !busySeeker) { p.seek = seek(p.x, p.y, p.todo.x, p.todo.y, true); busySeeker = p; }
-      if (p.seek && busySeeker === p) { const r = p.seek.next(); if (r.done) { p.way = [...r.value, [p.todo.x, p.todo.y]]; p.seek = null; busySeeker = null; } }
+      // whoever sleeps behind a door starts from its step, and ends by going in over it
+      const from = p.out || [p.x, p.y], to = [p.todo.x, p.todo.y], step = p.todo.step;
+      if (!p.seek && !busySeeker) { p.seek = seek(...from, ...(step || to), true); busySeeker = p; }
+      if (p.seek && busySeeker === p) { const r = p.seek.next(); if (r.done) { p.way = [...(p.out ? [from] : []), ...through(r.value, ...from), ...(step ? [step] : []), to]; p.seek = null; busySeeker = null; } }
     } else if (p.way.length && !(p.hold > 0 && Math.hypot(p.x - me.x, p.y - me.y) < 4)) {
       const [a, b] = p.way[0], dx = a - p.x, dy = b - p.y, l = Math.hypot(dx, dy);
       if (l < .05) p.way.shift();
       else {
         const S = Math.min(l, p.speed * p.hurry * dt), ny = p.y + dy / l * S;
         p.turnTo = Math.atan2(dy, dx);
-        if (!(onTrack(ny) && !onTrack(p.y) && busy())) { p.x += dx / l * S; p.y = ny; sp = S / dt; }
+        if (!(onTrack(ny) && !onTrack(p.y) && busy()) && !shutFor(p.x, p.y, p.x + dx / l * S, ny)) { p.x += dx / l * S; p.y = ny; sp = S / dt; }
       }
     }
-    if (p.way && !p.way.length) { const t = p.todo; p.todo = null; p.way = null; p.act = t.act; p.turnTo = p.seat = t.a; if (t.act === 'in') p.fade = 1; }
+    if (p.way && !p.way.length) { const t = p.todo; p.todo = null; p.way = null; p.out = t.step || null; p.act = t.act; p.turnTo = p.seat = t.a; if (t.act === 'in') p.fade = 1; }
     else p.act = 'walk';
   }
   if (p.fade) { p.al -= dt * 2.5; if (p.al <= 0) { p.al = 0; p.fade = 0; p.hidden = true; } }
@@ -724,7 +738,8 @@ function live(dt) {
     }
     if (dx || dy) {
       const S = 2.5 * dt; let nx = me.x + dx * S, ny = me.y + dy * S;
-      if (onTrack(ny) && !onTrack(me.y) && busy(me.x)) { if (!me.told) say('Wait for the train.', 2); me.told = 1; me.turnTo = Math.atan2(dy, dx); }
+      if (shutFor(me.x, me.y, nx, ny)) me.turnTo = Math.atan2(dy, dx);
+      else if (onTrack(ny) && !onTrack(me.y) && busy(me.x)) { if (!me.told) say('Wait for the train.', 2); me.told = 1; me.turnTo = Math.atan2(dy, dx); }
       else {
         me.told = 0;
         if ((kx || ky) && !open(nx, ny)) { if (open(nx, me.y)) ny = me.y; else if (open(me.x, ny)) nx = me.x; else { nx = me.x; ny = me.y; } }
@@ -737,6 +752,7 @@ function live(dt) {
   me.step = sp > .2 ? me.step + sp * dt / .76 : 0;
   if (me.pet > 0) me.pet -= dt;
   for (const p of folk) folkLive(p, dt);
+  swing(dt, folk, me, (d, loud, high) => play('knock', loud * near(d.h.x, d.h.y, 9), high));
   lift = clamp(lift + (me.ride || me.hop?.to ? 1 : -1) * dt * 2.2, 0, 1); offer();
   // the bakery lifts its roof for whoever is inside, or for whoever you follow in there
   const see = cam.follow && !cam.follow.hidden ? cam.follow : me, wantOpen = roomReady && !cam.free && inHouse(see.x, see.y) || roomReady && cam.free && inHouse(me.x, me.y) ? 1 : 0;
@@ -772,6 +788,19 @@ function live(dt) {
     g('stream', .5 * Math.max(near(...spot(7.3, -14), 12), near(...spot(11.6, 2), 10), near(...spot(13, 13), 10), near(...spot(10, -22), 9), near(WORLD.off[0] + 41, T, 13), WORLD.off[1] ? near(WORLD.off[1] + 74.5, T, 13) : 0));
     g('rolling', .55 * Math.min(1, t.v / 3) * near(t.x - 3, T, 15));
   }
+}
+
+// where the open doors stand, for the picture: each one's hinge corner and width, its height and its leaf, its feet, its top and how far it is open
+function doorsToChip() {
+  let swung = 0;
+  DOORS.forEach((d, i) => {
+    if (d.open < .004) return;
+    swung |= 1 << i;
+    const c = d.w / 2, z0 = d.z0 * d.s, z1 = d.z1 * d.s, at3 = (x, y, z) => { const p = atDoor(d, x, y); return [U(p.x, p.y), V(p.x, p.y, z)]; };
+    const [u, v] = at3(-c, -.065, z0), q = at3(c, -.065, z0), top = at3(-c, -.065, z1), leaf = at3(-c + d.w * Math.cos(d.a), -.065 + d.w * Math.sin(d.a), z0);
+    uni('4f', `doA[${i}]`, u, v, q[0] - u, q[1] - v); uni('4f', `doB[${i}]`, 0, top[1] - v, leaf[0] - u, leaf[1] - v); uni('4f', `doC[${i}]`, z0, z1, Math.min(1, d.open), 0);
+  });
+  uni('1i', 'swung', swung);
 }
 
 // ---------------------------------------------------------------- one picture
@@ -849,6 +878,7 @@ function draw() {
   uni('1f', 'dusk', dusk); uni('1f', 'time', time % 3600); uni('1f', 'open', ease(roomOpen));
   uni('1f', 'lod', clamp(Math.log2(PPU / (cam.z * cv.width / cv.clientWidth)), 0, 1));
   uni('1f', 'lift', ease(lift)); uni('3f', 'day', ...light); uni('3f', 'roomLamp', .78, .56, .40);
+  doorsToChip();
   gl.bufferSubData(gl.ARRAY_BUFFER, 0, buf.subarray(0, n));
   gl.useProgram(landP.q); gl.drawArrays(gl.TRIANGLES, 0, landN);
   gl.useProgram(restP.q); gl.drawArrays(gl.TRIANGLES, landN, n / N - landN);
@@ -981,13 +1011,16 @@ function fit() { const w = Math.round(cv.clientWidth * sharp), h = Math.round(cv
 // ---------------------------------------------------------------- how smooth it really is, over the last five seconds
 const log = [];
 let last = 0, shown = 0, bad = 0, started = 0;
+// the view from above, or the one through the camera while it is raised
+const paint = (dt) => (window.shoot?.up ? window.shoot.frame(dt) : draw());
 function frame(t) {
   requestAnimationFrame(frame);
   const ms = t - last; last = t;
-  if (ms > 400) { live(.016); keepUp(.016); draw(); return; }
+  if (window.shoot?.exposing) return; // the shutter is open: time moves with the picture
+  if (ms > 400) { live(.016); keepUp(.016); paint(.016); return; }
   if (ms > 0) { const q = train.v > .5 ? (frame.rail ??= []) : null; if (q) { q.push(ms); if (q.length > 300) q.shift(); } log.push(ms); while (log.length > 620) log.shift(); }
   const dt = Math.min(.05, Math.max(.001, ms / 1000));
-  live(dt); keepUp(dt); bringRoom.step?.(); draw();
+  live(dt); keepUp(dt); bringRoom.step?.(); paint(dt);
   if (t - shown > 700 && log.length > 40) {
     shown = t;
     const s = [...log].sort((a, b) => a - b), tick = s[s.length >> 1];
@@ -1024,5 +1057,13 @@ fit();
   requestAnimationFrame((t) => { started = last = t; requestAnimationFrame(frame); });
 })().catch((e) => { $('#load p').textContent = 'The pictures did not arrive. Please reload the page.'; console.error(e); });
 cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); location.reload(); });
+// what the camera (camera.js) needs to know about the village
+window.village = {
+  DOORS, atDoor, gl, cv, UNIT, W, H, T, TX, SP, CP, psi, rx, ry, fx, fy, U, V, spot, me, folk, cows, sheep, hens, flies, bits, train, fire, PEOPLE, PLACES,
+  floor, inHouse, words, say, play, wake, back, book, doing, seenAt, keys, light,
+  // the camera knows the village and not yet the land along the line
+  isHere: () => !me.ride && !me.hop && Math.abs(U(me.x, me.y)) < WORLD.cw * 6,
+  get clock() { return clock; }, get dusk() { return dusk; }, get time() { return time; }, get talking() { return !!talk.who; },
+};
 window.scene = { halt, getOffAt: landing, packs, seen: tilesNeeded, LX, walkTrain, board, getOff, whistle, get lift() { return lift; }, step() { bringRoom.step?.(); }, me, cam, train, folk, cows, go, tap, meet, next, watch, back, talk, live, draw, keepUp, count, shelfOf, PLACES, open, inHouse, zoom, seek, now, get clock() { return clock; }, set clock(h) { folk.forEach((p) => { p.leap = 1; }); clock = h; }, get room() { return roomOpen; }, get ready() { return roomReady; } };
 }
