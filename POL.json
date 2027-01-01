@@ -24,12 +24,13 @@
           "Nothing is repeated like bricks from a mold. Neighboring boards, stones, leaves, petals and animals differ in size, lean, color and wear.",
           "Wood is seen to be wood from across the lane and from half a metre: grain that follows each board and bends round its knots, end grain on the cut, boards of different tone, cracks, silver where rain reaches, dark where hands do. Painted, not a photograph, and never one brown with lines on it.",
           "Walls are seen to be made: lime plaster with the sweep of the trowel, patches, hairline cracks, damp at the foot, stains under sills, stone that shows at a corner; stones each with their own face, set in mortar that sits back. Never one flat color, never a pattern that repeats.",
-          "HOW IT IS MADE, found by the camera thread on 1 January 2027. The villagers have four things: a dark plum line round every shape, clean color, one soft shade that leans to violet, and patterns drawn on each piece. Everything else gets the same four, by the steps below. Use them, and do not invent a second way. The full text is village-camera/PAINTED-LOOK.md in the project files, with the scripts named here beside it. Before and after from the same spots are pictures/20 and 21 beside it: look at them before you begin.",
+          "HOW IT IS MADE, found by the camera thread on 1 January 2027. The villagers have four things: a dark plum line round every shape, clean color, one soft shade that leans to violet, and patterns drawn on each piece. Everything else gets the same four, by the steps below. Use them, and do not invent a second way. The full text is village-camera/PAINTED-LOOK.md in the project files, with the scripts named here beside it. Before and after from the same spots are pictures/20, 21 and 22 beside it: look at them before you begin.",
           "1. Lines. The camera draws them itself (`ink()` and `INK_F` in camera.js): after houses, train, animals and small things, before trees, grass and people, one pass reads 1/distance. Its second difference is zero on any flat wall and rises at outlines, corners and gaps. Outlines are strong and fade by 55 m, corners and gaps are softer and gone by 15 m, and the width varies slowly like a hand's pressure. By day the line multiplies the color below by (.34, .22, .24). An asset gets its lines for free if its edges are real geometry and its round shapes are round. Never paint outlines into a texture.",
           "2. Surfaces (`drawn()` in src/finepack.py). Start from a CC0 photograph (Poly Haven), lay its tone in 3 or 4 clear steps with soft borders, and turn its dark hollows into drawn lines. Wood: grain lines that swing round knots, a few splits, laid along the longest side of each board, with rings on the ends. Plaster: nearly flat, with hairline cracks. Stone: tone steps and chips. Fur: short strokes. Feathers: rows. The pattern moves with its door or animal. A new surface is one photograph in `skin()` and one line in `drawn()`; making them all takes seconds. Less photograph, more drawing: strokes taken from the photograph at a weight of .13 in wood; feathers small and pale, 22 rows to a sheet with lines at .87. Anything stronger reads as noise or as fish scales.",
           "3. Shapes (src/painted.py). Join the parts of an animal into one body with `melt()` (voxel remesh at 1 cm, then smoothing), and paint stripes and patches with `marks()`; eyes, beak and whiskers stay separate. A petal or leaf is a small card of 2 triangles out of which the shader cuts the shape, so that it is smooth at any distance; a geranium head is 15 florets, a tuft 13 leaves. Round things have at least 16 sides above 3 cm and 26 above 13 cm. Turn pieces that are built inside out before baking, or they come out black. Small stones need 12 corners or more, because the line shows each one.",
           "4. Color and light. Keep mottling of the material at 30 percent, or the corners of a mesh look stained. Even out the baked light between neighbors on a face (`even()` in solidpack.py) and keep real shadow borders. Multiply shade by about (.93, .86, 1.10) and sunlit places by (1.03, 1.0, .96).",
           "5. Faults to look for before baking. Two walls in one plane leave torn black patches: look at every side of a house first (walls.py can mend a finished picture). A step, a pot or a post must stand on the ground: the dark line makes every gap below it visible.",
+          "6. Firs, water and ground. A fir (`flora.py`) grows boughs in whorls that sink with age and lift their tips, with branchlets hanging like a comb, from cards cut out of four drawn cells; a dark line goes round each needle. Water (in SOIL_F of camera.js) shows the bed with pebbles through the shallows and fades to blue-green with depth, each color at its own rate; it mirrors what stands at the bank, and has foam only where it meets bank or stone. Never leave the ground under a house black (`bury.py`): a gap would show it.",
           "Before an asset counts as done: photograph it beside a villager at 2 m and at 0.7 m, by day and by lamplight. No corners in a round outline, no stains, a line on every edge, a pattern that follows the piece, and the right pattern for the material: plaster must not look like bark, nor feathers like scales."
         ]
       },
@@ -47,7 +48,7 @@
           "What moves, moves as the real one does, about its real pivot. Every part that shows while it moves is modeled, the back included.",
           "Outer size and footprint are those of the view from above, so that walking and pictures agree.",
           "Cozy and gently painted. Rounder and kinder than life, calm in large areas, never noisy and never photographic. The standard `look` says how.",
-          "Costs, measured by the camera thread on 1 January 2027 (4 cores, baking included). Bakery: 254,464 triangles, 2.9 MB of shape, 1.5 MB of pictures, 46 minutes. Chalet: 147,206 triangles, 2.0 and 1.2 MB, 24 minutes, loaded within 34 m. Oak: 73,540 triangles close by, 18,376 and 5,726 farther off, 1.25 MB, 3.5 minutes. Birch: 48,438, 12,050 and 2,440, 0.95 MB, under 3 minutes. A railway carriage: about 100,000. Drawn surfaces: 1.04 MB, once for the whole world. The whole village bakes in 30 minutes. Plan a house at 150,000 triangles and 3.5 MB; only the one house a place is known for may cost as much as the bakery. Write down what each asset costs, and give it a lighter level for farther off."
+          "Costs, measured by the camera thread on 1 January 2027 (4 cores, baking included). Bakery: 254,464 triangles, 2.9 MB of shape, 1.5 MB of pictures, 46 minutes. Chalet: 286,906 triangles with curtains and balcony flowers, 5.0 MB with its far version, 26 minutes (147,206 triangles and 3.2 MB before those were added), loaded within 34 m. Far versions, used beyond 15 m: bakery 44,851 triangles, chalet 48,261. Oak: 73,540 triangles close by, 18,376 and 5,726 farther off, 1.25 MB, 3.5 minutes. Birch: 48,438, 12,050 and 2,440, 0.95 MB, under 3 minutes. Tall fir: 12,000, 2,970 and 310, 1 minute. A railway carriage: about 100,000. Drawn surfaces: 1.04 MB, once for the whole world. The whole village bakes in 30 minutes. Plan a house at 150,000 triangles and 3.5 MB, with a far version of about a fifth (`fine_far.py`). Only the one or two houses a place is known for may cost as much as the bakery or the chalet. Write down what each asset costs, and give it a lighter level for farther off."
         ]
       },
       "real": {
@@ -153,7 +154,7 @@
           "It has a reason to be there: water, trade, weather and slope explain where every house and path lies.",
           "The season belongs to the place, not to the clock: winter is somewhere you travel to. That keeps one set of pictures for each place.",
           "It works as a picture from far off (a skyline), from the street and from half a metre away.",
-          "At most 45 MB for everything in it, its people included. The whole published game stays under 800 MB, because GitHub Pages allows 1 GB. Lantern Halt is the one exception: what the camera needs there is 81 MB, 33 of them portraits, and a visitor fetches only what is near."
+          "At most 45 MB for everything in it, its people included. The whole published game stays under 800 MB, because GitHub Pages allows 1 GB. Lantern Halt is the one exception: what the camera needs there is 85 MB, 33 of them portraits, and a visitor fetches only what is near."
         ]
       },
       "smooth": {
@@ -164,7 +165,7 @@
           "One thing is made ready per frame: one tile, or one picture, or one model. Large pictures are sent to the graphics chip in slices.",
           "First look at most 10 MB. Nothing large is fetched before it is about to be needed.",
           "A phone keeps about 36 tiles however long the world is. What is behind you is let go. Memory after a whole round is what it was after the first minute.",
-          "Through the camera at most 1.2 million triangles in a frame. The painted look draws 1.0 to 1.6 million in 82 to 130 calls (measured on 1 January 2027), which is over this limit in the densest views. Nobody knows yet what a real iPhone makes of it. POL-1017 (\"Finest close by, lighter far away, and never a visible swap\") brings it under, and POL-1012 (\"Know the real speed, on the real phone\") says whether the limit is right.",
+          "Through the camera at most 1.2 million triangles in a frame. This is not met yet near the two fine houses. Of 36 views counted in the trial on 1 January 2027 (six places, six directions), 29 draw under 1.4 million and most about 1 million; the worst, right in front of the bakery, draws 2.0 million. Nobody knows yet what a real iPhone makes of it. POL-1017 (\"Finest close by, lighter far away, and never a visible swap\") brings it under, and POL-1012 (\"Know the real speed, on the real phone\") says whether the limit is right.",
           "Speed is never claimed from a machine without a graphics chip. Say what was counted, and leave the check for a real phone pending until Anirudh or a real device has shown it."
         ]
       },
@@ -488,13 +489,13 @@
             "goal": "In the published village, raise the camera anywhere, stand inside the picture, and keep what you take.",
             "vision": "This is the heart of the game: paying attention to something, and keeping it.",
             "build": [
-              "Take the camera from the project files: site-out.tgz in village-camera/ holds all of it (275 files, 81 MB), and its index.html and game.js lie beside it. HANDOVER.md there says what is final and what still changes; read it on the day.",
+              "Take the camera from the project files: site-out.tgz in village-camera/ holds all of it (275 files, 85 MB), and its index.html and game.js lie beside it. HANDOVER.md there says what is final and what still changes; read it on the day.",
               "Lay it over village.html. The camera's game.js is the older village without the ring, with about two dozen changed lines for the camera; those lines are what the ring game needs too. The ring game is the base.",
               "In the ring the village lies where WORLD says. Turn between the two systems of coordinates in one place, with a test.",
               "Along the line, where no models exist yet, the camera button says in a few words that the camera wakes at Lantern Halt for now. POL-1059 (\"The camera along the line: gorge, lake and lavender\") ends that."
             ],
             "watch_out": [
-              "On 1 January 2027 the art of chalets, other houses, firs and water was still changing. git keeps every pack for ever, so send each folder once, when HANDOVER.md calls it final. Until then build and check with the files from site-out.tgz on this machine, and keep the pull request a draft.",
+              "On 1 January 2027 the second chalet, inn, mill, station and other houses were still changing. git keeps every pack for ever, so send each folder once, when HANDOVER.md calls it final. Until then build and check with the files from site-out.tgz on this machine, and keep the pull request a draft.",
               "The portraits (folk/, 33 MB) are a pack of their own.",
               "Both games draw in the same WebGL2 context. What the camera changes, it must give back (giveBack in camera.js).",
               "Packs hold many small files because an artifact could carry only 512. Here they may be plain files if that loads faster."
@@ -1276,7 +1277,7 @@
               }
             ],
             "added": "Anirudh, 2027-01-01: \"we have to apply the same character painting style to every asset ... feels like a lego world\"",
-            "summary": "1 January 2027: the painted look is in the trial, with before and after pictures (village-camera/pictures/20 and 21) and measured costs in the standards. Nothing popped in at three spots; focus, door and album checks pass in a software browser. Still to come: chalets, other houses, firs and water, the bakery's floating doorstep, the speed on a real iPhone, and the village in this repository (POL-1003)."
+            "summary": "1 January 2027: the painted look is in the trial, with before and after pictures (village-camera/pictures/20 to 22) and measured costs in the standards: bakery, one chalet, trees, firs, water, flowers and animals. Focus, door and album checks pass in a software browser. Still to come: the second chalet, inn, mill, station and other houses, the speed on a real iPhone, and the village in this repository (POL-1003)."
           },
           {
             "code": "POL-1016",
@@ -1353,7 +1354,8 @@
               "Three levels for each object: far (the present model), near (within about 25 m), close (the surfaces, within a few metres). Each keeps the outline and the mean color of the one before.",
               "A planner decides from place, direction of walking and budget what to fetch next and what to let go. It is pure and tested.",
               "The coarse model is never shown where the fine one is meant to be: see POL-1004 (\"The scene is set before the curtain opens\").",
-              "A tool prints, for a place and a view, what each object costs in triangles, memory and download."
+              "A tool prints, for a place and a view, what each object costs in triangles, memory and download.",
+              "The trial has a far version of the bakery and of one chalet, used beyond 15 m, and lighter trees beyond 5.5 m (`fine_far.py`, `flora.py`). Begin there. The densest view, right in front of the bakery, draws 2.0 million triangles and has to come down to the limit in the standard `smooth`."
             ],
             "standards": [
               "camera",
@@ -2419,6 +2421,7 @@
             "vision": "The lake tells the truth only early in the morning, Pia says.",
             "study": "references/water: clear shores, calm reflections with soft upright streaks, becks over stones, foam.",
             "build": [
+              "Begin with the water of the trial, as the standard `look` describes it. What it lacks is listed below.",
               "Name and model its parts: clear shallows with stones, sticks and a few small fish; a shore line that is wet; reeds and lilies with stalks under water; stream with real flow round each stone, small falls, foam that fades; rings where something touched it.",
               "Through the camera the lake mirrors hills, houses and lamps, soft and still.",
               "From above it stays calm: slow light, no flicker.",
@@ -4418,7 +4421,7 @@
             "goal": "The line can go on past the third or fourth place without the repository growing too large to fetch.",
             "vision": "The land is meant to seem endless, and every place brings its own pictures. The shelf they stand on has to be as long as the railway.",
             "build": [
-              "Add up where things stand: the size of art/packs/, and what the history of git holds of packs that were replaced. The camera's art adds 81 MB.",
+              "Add up where things stand: the size of art/packs/, and what the history of git holds of packs that were replaced. The camera's art adds 85 MB.",
               "Choose where the packs go from now on. They were meant to be files of a GitHub Release, and POL-1001 was refused that from here. Try once whether it is allowed now. If not, the likely answer is a repository of its own for packs, which only Anirudh can agree to: ask, with the sizes, and do not look for a way round the refusal.",
               "Teach studio/store.ts to fetch a pack that is not on this machine from its public address, and to keep it. The list, the names and the checks stay as they are.",
               "Move the packs, and take art/packs/ out of the newest version. Old versions find theirs in the history."
