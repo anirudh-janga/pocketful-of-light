@@ -115,7 +115,7 @@ export const VILLAGERS = {
       [16.4, 'chessB', 'Winning at chess', 'He lets me win. I let him think I don’t know.'],
       [18.4, 'fireC', 'Sitting by the campfire', 'Sit. There’s always one more place on the log.'],
       [20.8, 'pierEnd', 'Saying good night to the lake', 'Listen. That’s the boats knocking. They do it all night.'],
-      [22.4, 'bedBoat', 'Asleep in the boathouse', ''],
+      [22.4, 'bedBoat', 'Asleep at home', ''],
     ],
   },
 };
