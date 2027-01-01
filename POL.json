@@ -1762,7 +1762,7 @@
           {
             "code": "POL-1228",
             "title": "Who you are: a man or a woman, and your name",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "thread \"Explore Japanese character art styles\"",
             "goal": "Choose who steps off the train, and what people call you.",
             "vision": "When Marta says your name over the counter, you live here.",
@@ -1806,7 +1806,7 @@
               }
             ],
             "added": "Anirudh, 2027-01-01: \"can you also create a male character, current character is female, and allow naming the character\"",
-            "summary": ""
+            "summary": "State of 1 January 2027, in pull request 206. There: a man with every pose and the 16 directions the woman has from above, his sheet at eye level, 25 portraits, and 9 selfie views for each traveler. The choice is made on a lit platform at the first visit and can be changed from the first entry of the Neighbors book. The name is used in the greeting and in one story line of each neighbor, and is kept on the device. An empty name is lent Hana or Ren.\nStill to build: the mirror at home (with POL-1217), and poses for planting and for holding the camera, for both travelers.\nSeen so far, with the checks still pending: POL-1228.1, from above and in the large drawings, but not through the game's camera. POL-1228.2, sixteen wide letters, an accented, an Arabic, a Japanese and an empty name in the greeting, the book, the talk box and the choosing screen; the camera and the home do not show names yet. POL-1228.3, a change touches nothing of album, garden or friendships, but these are not in the game yet."
           },
           {
             "code": "POL-1224",
@@ -1995,7 +1995,7 @@
           {
             "code": "POL-1226",
             "title": "A crisp view from above",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "thread \"Build a detailed village full of life\"",
             "goal": "Seen from above, every leaf has an edge.",
             "vision": "This is the picture the player looks at most of the time. It has to be as fine as what the camera shows.",
@@ -2040,7 +2040,7 @@
               }
             ],
             "added": "Anirudh, 2027-01-01: \"in the map view, the wind effect is weird, turn it off, there is no detail in trees or leaves, its all blurry, even the grass\"",
-            "summary": ""
+            "summary": "The first step is merged (pull request 204, 1 January 2027): the land seen from above stands still. The sharper map is being worked on."
           },
           {
             "code": "POL-1016",
