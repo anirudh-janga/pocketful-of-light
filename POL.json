@@ -3674,6 +3674,73 @@
               "date": "2027-01-01",
               "by": "Anirudh"
             }
+          },
+          {
+            "id": 988000,
+            "wave_id": 1002,
+            "position": 32,
+            "title": "A lake that lies calm as you go past",
+            "goal": "The lake is a calm thing to look at, on foot and from the train.",
+            "details": "Anirudh on 2027-01-01: \"the water reflection is still jittery and breaks the serene scene, can you take a look? If water reflection is not possible and hard you can leave it as a story for later, we don’t want jittery experience\"",
+            "status": "done",
+            "assignee": "Correct water reflections with distance",
+            "blocked_reason": "",
+            "summary": "Each small ripple tugged at the reflection, so the lake trembled from the train and on foot. Ripples now only soften what it mirrors, and a broad slow swell is all that moves it. The low sun and the moon lie on the water as soft streaks, without hard edges.",
+            "started_at": 1798776663000,
+            "completed_at": 1798779982530,
+            "code": "POL-994",
+            "worked_by": [],
+            "tasks": [],
+            "checks": [
+              {
+                "id": 988001,
+                "story_id": 988000,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "Riding along the shore by day, at sunset, at night and as a phone draws it, no part of the lake trembles, and a check fails if it does.",
+                "status": "passed",
+                "evidence": "check/water.cjs rides along the shore with time running. Unevenness from frame to frame, of 255, before and after: by day 2.0 and 0.5, at sunset 1.9 and 0.5, at night 2.3 and 0.3, as on a phone 1.9 and 0.5.",
+                "checked_by": "claude",
+                "checked_at": 1798779663000
+              },
+              {
+                "id": 988002,
+                "story_id": 988000,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "The lake still mirrors the far shore, and you still see into the water at your feet.",
+                "status": "passed",
+                "evidence": "check/water.cjs: 1% of the mirrored light is seen at your feet, 68% at 30 units.",
+                "checked_by": "claude",
+                "checked_at": 1798779663000
+              },
+              {
+                "id": 988003,
+                "story_id": 988000,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "A phone draws no more than before.",
+                "status": "passed",
+                "evidence": "npm run check -- demo: 1.9 million triangles and 570 calls to a frame, under the limits of 2.7 million and 900.",
+                "checked_by": "claude",
+                "checked_at": 1798779982530
+              },
+              {
+                "id": 988004,
+                "story_id": 988000,
+                "kind": "acceptance",
+                "position": 4,
+                "text": "Anirudh finds the lake calm on a real Mac and iPhone.",
+                "status": "pending",
+                "evidence": "Ride past the lake, and walk along its shore.",
+                "checked_by": "",
+                "checked_at": null
+              }
+            ],
+            "added": {
+              "date": "2027-01-01",
+              "by": "Anirudh"
+            }
           }
         ],
         "agent_checks": []
