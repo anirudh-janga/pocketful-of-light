@@ -45,9 +45,4 @@ export const LIKENESS: Readonly<Record<string, readonly string[]>> = {
 };
 export const likenessOf = (id: string, look = 0): readonly string[] => LIKENESS[`${id}/${look}`] ?? LIKENESS[id] ?? [];
 
-export interface Credit { what: string; by: string; licence: string; page: string }
-/** Reads the tables of references/README.md: a credit for each picture, by its name. */
-export function credits(readme: string): ReadonlyMap<string, Credit> {
-  const row = /^\| \[[^\]]+\]\(([\w/-]+)\.jpg\) \| (.+?) \| (.+?) \| (.+?) \| \[page\]\((\S+)\) \|$/gm;
-  return new Map([...readme.matchAll(row)].map(([, name, what, by, licence, page]) => [name, { what: what.replaceAll('*', ''), by, licence, page }]));
-}
+export { credits } from '../../game/catalogue/likeness.ts';

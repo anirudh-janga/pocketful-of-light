@@ -52,6 +52,22 @@ play(4340 + part, 'catalogue.html?still', HERE, async (p, must) => {
     must('and the whole again', Math.abs(await p.evaluate('catalogue.eye.far') - before) < .01);
     await p.mouse.move(100, 400); await p.mouse.down(); await p.mouse.move(150, 400); await p.mouse.move(200, 400); await p.mouse.up();
     must('a finger turns it', Math.abs(await p.evaluate('catalogue.eye.yaw')) > .2);
+    // photographs of the real thing beside it
+    await p.click('#real');
+    await p.waitForFunction(() => { const all = [...document.querySelectorAll('.photo img')]; return all.length === 3 && all[0].naturalWidth > 300; }, null, { timeout: 15000 });
+    await p.evaluate('catalogue.draw()');
+    must('ours and the photographs share the picture', await p.evaluate(() => {
+      const [a, b] = ['#view', '#photos'].map((q) => document.querySelector(q).getBoundingClientRect());
+      return a.height > 200 && b.height > 150 && a.bottom <= b.top + 1;
+    }));
+    await shot('things-photographs');
+    await open('#juna');
+    must('who has no photographs has the whole picture again', !await p.isVisible('#photos') && !await p.isVisible('#real'));
+    await open('#poppy');
+    must('a flower has its photographs after it', await p.evaluate('document.querySelectorAll("#drawn .photo").length') === 2);
+    await open('#chalet');
+    await p.click('#real');
+    must('and they go away again', !await p.isVisible('#photos'));
   }
   if (part === 2) {
     // every flower has its pictures, and a few of them are opened

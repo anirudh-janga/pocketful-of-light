@@ -3,7 +3,7 @@
 Photographs of real things, kept so that what we draw is right. **They are for
 looking at only.** None is in the game. The catalogue shows them beside our own
 drawings, with their credits, so that what is missing can be seen; which picture
-belongs to which thing is in `src/catalogue/likeness.ts`. Study the shapes and
+belongs to which thing is in `game/catalogue/likeness.ts` (for the old valley in `src/catalogue/likeness.ts`). Study the shapes and
 details, then draw your own.
 
 ## Rules for adding one
@@ -105,6 +105,9 @@ How a farmhouse garden is laid out, from the Swiss Federal Office for Civil Prot
 | [lamb-1.jpg](wildlife/lamb-1.jpg) | Young sheep at Beckenried: short tight wool, long legs, large ears out to the sides, all in one close bunch | codrin_bucur | CC BY 4.0 | [page](https://www.inaturalist.org/observations/100322998) |
 | [duck-1.jpg](wildlife/duck-1.jpg) | Drake: green head with a sheen, thin white collar, chestnut breast, pale grey sides, black curled tail feathers, how deep it sits in the water. *Anas platyrhynchos* | Ben | CC0 | [page](https://www.inaturalist.org/observations/409758570) |
 | [duck-2.jpg](wildlife/duck-2.jpg) | Duck: every feather brown with a pale edge, dark line through the eye, blue patch edged with white on the wing, orange legs and webbed feet | Sean B | CC0 | [page](https://www.inaturalist.org/observations/77299726) |
+| [hen-1.jpg](wildlife/hen-1.jpg) | Three hens, rust, buff and black: one round line from neck to tail, each feather a scale with a paler edge, fluff under the tail, scaly legs. *Gallus gallus domesticus* | Jenny Christianson | CC0 | [page](https://www.inaturalist.org/observations/177951886) |
+| [hen-2.jpg](wildlife/hen-2.jpg) | A brown hen walks with her chicks: tail held up like a fan, darker than the back, the neck striped, one foot lifted with its toes closed. *Gallus gallus domesticus* | natalie | CC0 | [page](https://www.inaturalist.org/observations/260453285) |
+| [hen-3.jpg](wildlife/hen-3.jpg) | A white rooster: white is cream in the shade and yellow on the neck, where long thin feathers hang over the breast; comb and wattles deep red. *Gallus gallus domesticus* | Mirko Ubović | CC0 | [page](https://www.inaturalist.org/observations/367716551) |
 
 ## Plants
 
@@ -113,6 +116,10 @@ How a farmhouse garden is laid out, from the Swiss Federal Office for Civil Prot
 | [maple-1.jpg](plants/maple-1.jpg) | Sycamore maple, whole tree: a tall egg of leaves in lumps, with gaps where the sky shows, on a short trunk. *Acer pseudoplatanus* | Andrew Smith | CC0 | [page](https://www.inaturalist.org/observations/164031202) |
 | [maple-2.jpg](plants/maple-2.jpg) | Its leaf: five toothed lobes, veins fanning from the stalk | Mirko Ubović | CC0 | [page](https://www.inaturalist.org/observations/119879420) |
 | [maple-3.jpg](plants/maple-3.jpg) | Its leaves in autumn: orange to red, with darker veins, never all one colour | Stephen James McWilliam | CC0 | [page](https://www.inaturalist.org/observations/159284480) |
+| [oak-1.jpg](plants/oak-1.jpg) | Oak leaves in a tuft at the end of a twig: four or five round lobes a side, no two alike, a pale yellow rib, small acorns on a long stalk. *Quercus robur* | Rod | CC0 | [page](https://www.inaturalist.org/observations/28030761) |
+| [oak-2.jpg](plants/oak-2.jpg) | The trunk of a young oak: grey and nearly smooth, with pale dots and rings where branches were; light comes green through the leaves. *Quercus robur* | Daryl Nolan | CC0 | [page](https://www.inaturalist.org/observations/122982135) |
+| [reed-1.jpg](plants/reed-1.jpg) | Where a reed leaf meets its stem: the leaf wraps round, with a dark purple collar and fine hairs; straight veins, blue-green. *Phragmites australis* | insiderelic | CC0 | [page](https://www.inaturalist.org/observations/67443817) |
+| [reed-2.jpg](plants/reed-2.jpg) | Reeds against the sky: stems closely together, leaves that all bend to one side, plumes only on some. *Phragmites australis* | M. B. | CC0 | [page](https://www.inaturalist.org/observations/298257355) |
 | [birch-1.jpg](plants/birch-1.jpg) | Silver birches standing in a group: thin white trunks, several from one root, light crowns that hang at the ends. *Betula pendula* | Татьяна Горбушина | CC0 | [page](https://www.inaturalist.org/observations/146126284) |
 | [birch-2.jpg](plants/birch-2.jpg) | Its bark, pale with dark cracks and rings, and small yellow leaves in autumn | Jesse Rorabaugh | CC0 | [page](https://www.inaturalist.org/observations/145615830) |
 | [birch-3.jpg](plants/birch-3.jpg) | Its bare twigs: very thin, hanging, with catkins | Svetlana Polevova | CC0 | [page](https://www.inaturalist.org/observations/358844814) |
