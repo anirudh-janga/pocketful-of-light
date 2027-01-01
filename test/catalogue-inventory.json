@@ -1,6 +1,6 @@
 {
  "about": "Every entry of the catalogue, one row each. npm run inventory writes it again from the catalogue; stories, defects and changes are written by hand. study, drawing, check and the story of a defect are in agenda.",
- "revision": "3df8b58",
+ "revision": "d8517a7",
  "since": "e29820d",
  "changes": [
   {"id":"odd-sundial","how":"added","pull":"#81","why":"A new oddity"},
@@ -326,7 +326,7 @@
   {"id":"odd-boxes","name":"Green boxes among the flowers","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["On the platform","Under a window"],"acts":[],"links":[],"check":"POL-953"},
   {"id":"odd-pegs","name":"A lawn like a board of pegs","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":[],"links":[],"check":"POL-989"},
   {"id":"odd-flash","name":"Leaves change colour in a flash","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["Mountain maple","Spruce"],"acts":["pass",""],"links":[],"check":"POL-991"},
-  {"id":"odd-judder","name":"The lake jumps as you ride past","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-990"},
+  {"id":"odd-judder","name":"The lake trembles as you go past","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-990"},
   {"id":"odd-cuts","name":"Leaves cut through one another","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["Mountain maple","Birch"],"acts":["pass",""],"links":[],"check":"POL-993"}
  ]
 }
