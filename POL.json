@@ -484,8 +484,8 @@
           {
             "code": "POL-1003",
             "title": "The camera comes home",
-            "status": "todo",
-            "assignee": "",
+            "status": "in_progress",
+            "assignee": "Take pictures in the village",
             "goal": "In the published village, raise the camera anywhere, stand inside the picture, and keep what you take.",
             "vision": "This is the heart of the game: paying attention to something, and keeping it.",
             "build": [
