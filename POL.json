@@ -561,8 +561,8 @@
           {
             "code": "POL-1003",
             "title": "The camera comes home",
-            "status": "in_progress",
-            "assignee": "Take pictures in the village",
+            "status": "done",
+            "assignee": "",
             "goal": "In the published village, raise the camera anywhere, stand inside the picture, and keep what you take.",
             "vision": "This is the heart of the game: paying attention to something, and keeping it.",
             "build": [
@@ -590,29 +590,29 @@
               {
                 "id": "POL-1003.1",
                 "text": "From twenty random walkable places in the village, by day and by lamplight, pictures come out whole. They are in the pull request.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027: `PLACES=20 npm run check -- camera` took 40 pictures of 20 random places at 1 in the afternoon and 9 in the evening, in a browser without a graphics chip at 390 x 844. Each was looked at and is whole. Three stand very close to a wall, a stone or a branch, as a person could. They are in pull request 203."
               },
               {
                 "id": "POL-1003.2",
                 "text": "Raise, lower and raise again twenty times: no error, and memory as after the first.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027: `npm run check -- camera` raises and lowers it 20 times. No error, and as many textures, buffers and programs on the graphics chip as after the first time. Counted, not measured on a phone."
               },
               {
                 "id": "POL-1003.3",
                 "text": "The album survives closing the page.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027: the same check takes a picture, loads the page anew and finds it in the album."
               },
               {
                 "id": "POL-1003.4",
                 "text": "The view from above is unchanged after the camera is lowered.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027: the same check compares the view from above before raising and after lowering, dot for dot: no difference."
               }
             ],
-            "summary": ""
+            "summary": "The camera is in the village: lens, f-stop, shutter, ISO, light, six films, focus by touch, and an album kept on the device. The land, the train, the portraits, the bakery and three chalets are in fine detail. The other houses are still the plain models: each finer one comes as a pack of its own under POL-1213 (\"One painted look for everything\"). Along the line the button says that the camera wakes at Lantern Halt for now. Speed, memory, touch and Safari on a real iPhone were not tried. Seen on the way: at night a neighbor before a lit wall stays as dark as the sky, so lamplight on people belongs to POL-1229."
           },
           {
             "code": "POL-1004",

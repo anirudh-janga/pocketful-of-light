@@ -43,6 +43,62 @@
       "files": 2
     },
     {
+      "place": "lantern-halt-faces",
+      "name": "folk",
+      "hash": "3f43510dce84c2a30afadc08c997da8bda2908588a32f525ec4f9218c3edca2c",
+      "size": 32944766,
+      "files": 140
+    },
+    {
+      "place": "lantern-halt-houses",
+      "name": "bakery",
+      "hash": "59161a1c0d9360b8a31ad46d8015d03d7db98e0d4e4e94a8efe4191a8e1a7ba4",
+      "size": 5501815,
+      "files": 1
+    },
+    {
+      "place": "lantern-halt-houses",
+      "name": "chalet",
+      "hash": "5869086bfae3d9a3fd3cc5fbdcccc931d66f302649b350ad3c6c1ad8aa68be5c",
+      "size": 6326356,
+      "files": 1
+    },
+    {
+      "place": "lantern-halt-houses",
+      "name": "chalet2",
+      "hash": "04b0ffe675f60476029a490e40547d8e6a5a55b8b8ec5505c419c8164b4ccadb",
+      "size": 5200248,
+      "files": 1
+    },
+    {
+      "place": "lantern-halt-houses",
+      "name": "index",
+      "hash": "8cae1467e6a52f5b9b730e2a10f8ad32132c9bb2630b331f3c738c0f31ccb962",
+      "size": 752,
+      "files": 1
+    },
+    {
+      "place": "lantern-halt-houses",
+      "name": "skin",
+      "hash": "1a36ffc69818c4451e16f39fddd45c43188c43464b0e2d34741f35be83f43af1",
+      "size": 1037870,
+      "files": 1
+    },
+    {
+      "place": "lantern-halt-land",
+      "name": "solid",
+      "hash": "f4a0e2acb63dc9cc83476cf3dc32340eac87bfb300d5afd73fb70e171031dffb",
+      "size": 26533821,
+      "files": 72
+    },
+    {
+      "place": "lantern-halt-land",
+      "name": "train",
+      "hash": "a5a0a142497e9c952fd460ebd47d91aa3ee8dba6d332e017d96c90bb422f87b9",
+      "size": 8448694,
+      "files": 37
+    },
+    {
       "place": "lantern-halt",
       "name": "joins",
       "hash": "8b3d89e0946f304ea8e738ce50ae251fb679ba3523ed60df9e2fda3f18a6be31",

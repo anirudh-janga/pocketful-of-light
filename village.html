@@ -13,5 +13,16 @@
 <section id="talk" hidden aria-live="polite"><img alt=""><div><h2></h2><p></p></div><span class="more" aria-hidden="true"></span></section>
 <footer><output id="hour">4:40 pm</output><input id="day" type="range" min="0" max="1439" value="1000" aria-label="Time of day"></footer>
 <section id="book" hidden aria-label="Neighbors"><div class="head"><h2>Neighbors</h2><button id="shut" aria-label="Close">Close</button></div><p class="hint">Tap someone to see what they are doing now.</p><ul></ul></section>
+<button id="raise"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M5 10h5l2.4-3.6h7.2L22 10h5a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2z" fill="currentColor"/><circle cx="16" cy="17.6" r="5.6" fill="#fbf1dc"/><circle cx="16" cy="17.6" r="3.2" fill="currentColor"/></svg><span>Camera</span></button>
+<div id="finder" hidden>
+<div id="frame"><i></i><i></i><i></i><i></i><b id="focus"></b><span id="caption"></span></div>
+<div class="top"><button id="lower">Put away</button><span class="mid"><span id="fhour"></span><small id="fpace"></small></span></div>
+<label id="rise"><span>High</span><input id="height" type="range" min="0" max="100" value="26" aria-label="How high you hold the camera"><span>Low</span></label>
+<div class="low"><span id="glass"></span><div id="films" role="radiogroup" aria-label="Film"></div>
+<div id="dials"></div>
+<div class="works"><button id="album" aria-label="Open the album"><img alt="" hidden><span>Album</span></button><button id="shutter" aria-label="Take the picture"></button><div class="two"><button id="lens" aria-label="Change the lens, in millimeters"><b>35</b><small>mm</small></button><button id="turn" aria-label="Turn the camera">Wide</button></div></div></div>
+</div><div id="blink"></div><div id="iris"></div>
+<section id="prints" hidden aria-label="Album"><div class="head"><h2>Album</h2><button id="closeprints">Close</button></div><p id="noprints">No pictures yet. Raise the camera and take your first one.</p><div id="sheet"></div></section>
+<section id="print" hidden aria-label="Picture"><figure><img alt=""><figcaption><b></b><small></small></figcaption></figure><div class="row"><button id="older">Older</button><button id="keep" hidden>Save a copy</button><button id="bin">Throw away</button><button id="newer">Newer</button></div><button id="done">Back to the album</button></section>
 <div id="load"><p>Waking the village</p><div><i id="bar"></i></div><small>Sound recordings: National Park Service,<br>Felicity Ford and Frank Schulte</small></div>
-<script type="module" src="./game/village/game.js"></script></body></html>
+<script type="module" src="./game/village/game.js"></script><script type="module" src="./game/village/camera.js"></script></body></html>
