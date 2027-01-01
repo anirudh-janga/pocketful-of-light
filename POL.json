@@ -11,22 +11,36 @@
       "The time is about 1930, and never named: steam, letters, lamps and gramophones, no war and no news.",
       "Real things, gently painted. Shape, joints, movement and wear come from real ones. Color and light are those of a quiet, hand-painted countryside film."
     ],
-    "context": "READ THIS FIRST. This plan is for the agents who build the game, not for Anirudh to read. It was written afresh on 1 January 2027, when the game turned from a live 3D valley into a painted world seen from above, with a camera that puts you inside it. The plan before it is kept whole in archive/valley-plan.json, with the reason each of its stories closed and where its idea went.\n\nANIRUDH'S WORDS, newest first. They win over everything else here.\n- 1 January 2027, the bar for the whole game: \"Here is what i expect: a very high quality game with real camera controls like f stop, real film simulations etc, use real world pictures and recreate in blender with our visual and art style, give depth to characters, give attention to minute details, water falls [etc] everything should be accurate to real world\"\n- 1 January 2027: \"Doors need to open and close, characters are going through the door\"\n- 1 January 2027: \"We also need to first setup scene before camera view is displayed, right now i see the trees pop up for example, for every asset we need the highest quality blender asset, extremely detailed, like the tree leaves for example, engine wheels etc, we also need depth of field effect, write the pol json for this direction and rewrite everything, remove dead 3d code we can always restore from git history\"\n- 1 January 2027, on the camera: \"This looks great, overall i think the quality of blender assets in photo view needs much more detail but thus is great\"\n- \"Pol.json is not for me, it's for you and future agents, details with instructions, carry the vision and theme of the game in every story, each story as a shippable pr, capturing every detail and working progressively towards a highly complex and incredibly vast map with visually stunning details inspired by real world, modelled after real world in blender and stitched together in our game and story\"\n- \"I want detailed maps which can seem endless, lazy loaded, want to [shock] players with detail, depth, vastness of the map\"\n- On pictures: \"they should be able to take from anywhere\". Fixed photo spots were turned down.\n- On the villagers and the camera: the player can show people the album, or complete small missions for them to earn coins to spend. Maybe a photo shop that develops prints. Film simulations that change the tone. A control to change the perspective.\n- On the train: \"riding the train was one of the important parts of the gameplay\". Walk through it, the engine included, with beautiful details outside.\n- On the characters, shown six ways to draw them: \"Yes go with countryside film\".\n- On inside: \"if player character goes inside a home, other unique characters with names, backstories and routines etc\".\n- On speed, on an iPhone: \"Performance is butter smooth, with the train moving its 29 fps but 60 otherwise\".\n- Earlier, and still true: cute and cozy before realistic; base everything on real things; perfectly tuned natural sound; no choppiness and no jank; agents decide by themselves and Anirudh gives feedback now and then; small pull requests, merged often; never delete a story.\n\nWHAT THE GAME IS\n- From above: the world is a painting made in Blender, cut into tiles that are fetched as you come near. You walk in it, people pass behind and in front of things, and day turns to lamplight.\n- Through the camera: raise it anywhere and the same place stands around you in true 3D, made from the same Blender models with their light baked in. Frame, focus, choose a film, take the picture.\n- On the train: board, walk through the carriages to the engine, sit at a window, get off anywhere along the line.\n- The people: flat, hand-drawn figures with names, stories and a day of 24 hours.\n\nWHERE THINGS STAND on 1 January 2027. Everything works, in separate trials, and none of it is in this repository yet. The project files (/mnt/project-files/, shared by every thread of the project) hold the sources:\n- village-camera/ : the newest village and the camera. site-out.tgz is what the camera adds; HANDOVER.md, src/README.md say how it is made.\n- village-2d-big/ : Blender scripts of the village (art.py, more.py, big.py, world.py), the detailed train (train3d.py, cars3d.py), the land along the line (journey.py), packing (pack2.py, pack3.py, pack4.py, patch4.py), and site-train/, the game on the endless ring.\n- character-styles/ : the people. rig/ draws them, cast/NOTE.md says how.\nThe links to play the trials are in the project memory (photography, train-and-endless-land). The first wave brings everything together here as one game.\n\nHOW TO WORK\n- `npm run next` prints the next open story with its standards in full. Take it, unless its assignee names a thread, or a story in `after` is still open.\n- One story is one pull request that leaves the game better and playable. If it grows past that, ship the first useful part, and write the rest as a new story.\n- Each story has: goal (what the player gets), vision (why it belongs in this game; keep it in mind for every small choice), study (what to look at in the real world first), build (the steps), watch_out (what has gone wrong before), standards (names from plan.standards that it must meet), checks (how we know it is done), carries (ideas taken over from the old plan; their briefs are in archive/valley-plan.json).\n- Rough first, then fine. Put a quick, playable version in the player's hands before the long renders, but never publish it in place of something better.\n- Anirudh tries the game on an iPhone, held upright. Judge it there first, then iPad and Mac.\n- Never invent a result. A check nobody could do stays pending, with what is missing. It holds up no other story when only Anirudh or a real phone could answer it.\n- Anything Anirudh says looks odd goes ahead of the next story.\n- A machine here has 4 cores, 15 GB of memory and no graphics chip. Run one Blender job at a time. Split long renders into parts that can be resumed, and keep unfinished parts under /mnt/project-files/studio/, because a run may end before they do.",
+    "context": "READ THIS FIRST. This plan is for the agents who build the game, not for Anirudh to read. It was written afresh on 1 January 2027, when the game turned from a live 3D valley into a painted world seen from above, with a camera that puts you inside it. The plan before it is kept whole in archive/valley-plan.json, with the reason each of its stories closed and where its idea went.\n\nANIRUDH'S WORDS, newest first. They win over everything else here.\n- 1 January 2027, after the camera version: \"we have to apply the same character painting style to every asset, for example cat looks blocky, the flowers are blocky ... feels like a lego world\", and \"the quality of wood, the texture of walls, these need to be improved\"\n- 1 January 2027, the bar for the whole game: \"Here is what i expect: a very high quality game with real camera controls like f stop, real film simulations etc, use real world pictures and recreate in blender with our visual and art style, give depth to characters, give attention to minute details, water falls [etc] everything should be accurate to real world\"\n- 1 January 2027: \"Doors need to open and close, characters are going through the door\"\n- 1 January 2027: \"We also need to first setup scene before camera view is displayed, right now i see the trees pop up for example, for every asset we need the highest quality blender asset, extremely detailed, like the tree leaves for example, engine wheels etc, we also need depth of field effect, write the pol json for this direction and rewrite everything, remove dead 3d code we can always restore from git history\"\n- 1 January 2027, on the camera: \"This looks great, overall i think the quality of blender assets in photo view needs much more detail but thus is great\"\n- \"Pol.json is not for me, it's for you and future agents, details with instructions, carry the vision and theme of the game in every story, each story as a shippable pr, capturing every detail and working progressively towards a highly complex and incredibly vast map with visually stunning details inspired by real world, modelled after real world in blender and stitched together in our game and story\"\n- \"I want detailed maps which can seem endless, lazy loaded, want to [shock] players with detail, depth, vastness of the map\"\n- On pictures: \"they should be able to take from anywhere\". Fixed photo spots were turned down.\n- On the villagers and the camera: the player can show people the album, or complete small missions for them to earn coins to spend. Maybe a photo shop that develops prints. Film simulations that change the tone. A control to change the perspective.\n- On the train: \"riding the train was one of the important parts of the gameplay\". Walk through it, the engine included, with beautiful details outside.\n- On the characters, shown six ways to draw them: \"Yes go with countryside film\".\n- On inside: \"if player character goes inside a home, other unique characters with names, backstories and routines etc\".\n- On speed, on an iPhone: \"Performance is butter smooth, with the train moving its 29 fps but 60 otherwise\".\n- Earlier, and still true: cute and cozy before realistic; base everything on real things; perfectly tuned natural sound; no choppiness and no jank; agents decide by themselves and Anirudh gives feedback now and then; small pull requests, merged often; never delete a story.\n\nWHAT THE GAME IS\n- From above: the world is a painting made in Blender, cut into tiles that are fetched as you come near. You walk in it, people pass behind and in front of things, and day turns to lamplight.\n- Through the camera: raise it anywhere and the same place stands around you in true 3D, made from the same Blender models with their light baked in. Frame, focus, choose a film, take the picture.\n- On the train: board, walk through the carriages to the engine, sit at a window, get off anywhere along the line.\n- The people: flat, hand-drawn figures with names, stories and a day of 24 hours.\n\nWHERE THINGS STAND on 1 January 2027. Everything works, in separate trials, and none of it is in this repository yet. The project files (/mnt/project-files/, shared by every thread of the project) hold the sources:\n- village-camera/ : the newest village and the camera. site-out.tgz is what the camera adds; HANDOVER.md, src/README.md say how it is made.\n- village-2d-big/ : Blender scripts of the village (art.py, more.py, big.py, world.py), the detailed train (train3d.py, cars3d.py), the land along the line (journey.py), packing (pack2.py, pack3.py, pack4.py, patch4.py), and site-train/, the game on the endless ring.\n- character-styles/ : the people. rig/ draws them, cast/NOTE.md says how.\nThe links to play the trials are in the project memory (photography, train-and-endless-land). The first wave brings everything together here as one game.\n\nHOW TO WORK\n- `npm run next` prints the next open story with its standards in full. Take it, unless its assignee names a thread, or a story in `after` is still open.\n- One story is one pull request that leaves the game better and playable. If it grows past that, ship the first useful part, and write the rest as a new story.\n- Each story has: goal (what the player gets), vision (why it belongs in this game; keep it in mind for every small choice), study (what to look at in the real world first), build (the steps), watch_out (what has gone wrong before), standards (names from plan.standards that it must meet), checks (how we know it is done), carries (ideas taken over from the old plan; their briefs are in archive/valley-plan.json).\n- Rough first, then fine. Put a quick, playable version in the player's hands before the long renders, but never publish it in place of something better.\n- Anirudh tries the game on an iPhone, held upright. Judge it there first, then iPad and Mac.\n- Never invent a result. A check nobody could do stays pending, with what is missing. It holds up no other story when only Anirudh or a real phone could answer it.\n- Anything Anirudh says looks odd goes ahead of the next story.\n- A machine here has 4 cores, 15 GB of memory and no graphics chip. Run one Blender job at a time. Split long renders into parts that can be resumed, and keep unfinished parts under /mnt/project-files/studio/, because a run may end before they do.",
     "standards": {
+      "look": {
+        "title": "Painted by one hand",
+        "about": "Anirudh, looking through the camera: \"we have to apply the same character painting style to every asset, for example cat looks blocky, the flowers are blocky ... feels like a lego world\", and \"the quality of wood, the texture of walls, these need to be improved\". It holds for everything: people, animals, flowers, leaves, wood, walls, metal, water, sky.",
+        "points": [
+          "Person and thing look painted by the same hand. Put a villager beside the object in the camera: if one of them seems to come from another picture, the object is not finished. The look is the countryside film look of the villagers that Anirudh chose: clear shapes, soft shade in a few calm tones, warm colors, fine lines where a painter would draw one.",
+          "Shape from life, paint from the film. What the thing is, how it is built and how big it is comes from real photographs (standard `real`). How its color, light and surface are put down comes from the painting. Neither excuses leaving out the other.",
+          "Nothing looks like a toy or a building block. Living things are one flowing form, not balls, boxes and tubes pushed together: a cat's neck runs into its shoulder, a petal is thin, curved and a little torn, a stem bends. Hard things have softened, worn edges, and no board, stone or tile is a perfect box.",
+          "Curves stay curves. At the closest distance the player can reach, in a 1440 x 1920 picture, no outline that is round in life shows corners or straight pieces. Spend triangles on outlines first.",
+          "Nothing is repeated like bricks from a mold. Neighboring boards, stones, leaves, petals and animals differ in size, lean, color and wear.",
+          "Wood is seen to be wood from across the lane and from half a metre: grain that follows each board and bends round its knots, end grain on the cut, boards of different tone, cracks, silver where rain reaches, dark where hands do. Painted, not a photograph, and never one brown with lines on it.",
+          "Walls are seen to be made: lime plaster with the sweep of the trowel, patches, hairline cracks, damp at the foot, stains under sills, stone that shows at a corner; stones each with their own face, set in mortar that sits back. Never one flat color, never a pattern that repeats.",
+          "How it is made is being worked out by the camera thread and comes from POL-1213 (\"One painted look for everything\"). Use the method written there, and do not invent a second one. If its text is still missing here, do not start an asset."
+        ]
+      },
       "asset": {
         "title": "Every object, close up",
         "about": "Agreed with the camera thread on 1 January 2027. It holds for every object a player can come near, without exception: a house, a leaf, an engine wheel, a loaf. Judge it in the camera at 1440 x 1920, unretouched, by day and by lamplight, beside photographs of the real thing.",
         "points": [
           "Study first: at least three real ones from different sides, one of them very close. Write down five things the real one has that ours would otherwise miss.",
           "From 12 m the silhouette and the big shapes are true. From 3 m every part a builder, gardener or engineer would name is modeled: frame, hinge, latch, sill, glazing bar; spoke, rim, crank pin, bolt; stem, vein, bud. From 0.6 m the material reads: grain follows the board and differs at its end, mortar sits back, edges are worn where hands and rain reach.",
-          "Three layers make the detail. Geometry for everything that has a name. One baked picture for the object's light, shadow and color, by day and by lamplight. A small shared set of surfaces (wood, painted wood, plaster, stone, clay, bark, metal, cloth) that the shader lays on within a few metres, so that no object pays for its own fine grain.",
+          "Three layers make the detail. Geometry for everything that has a name. One baked picture for the object's light, shadow and color, by day and by lamplight. A small shared set of surfaces (wood, painted wood, plaster, stone, clay, bark, metal, cloth), painted in the look of the standard `look`, that the shader lays on within a few metres, so that no object pays for its own fine grain.",
           "Nothing bigger than a hand is a bare box, a plain ball or an empty face when seen from 0.6 m. No picture is stretched or blurred. No two neighbors are the same.",
           "Windows have depth: glazing bars, a reveal, a curtain, something of the room behind. Never a flat glowing pane.",
           "Plants are leaves, petals and stems with their real shape, edge and veins. Never balls or blobs.",
           "Joins are real: stones sit in the wall, a roof meets its wall with flashing, a post goes into the ground. Nothing floats, sinks or passes through.",
           "What moves, moves as the real one does, about its real pivot. Every part that shows while it moves is modeled, the back included.",
           "Outer size and footprint are those of the view from above, so that walking and pictures agree.",
-          "Cozy and gently painted. Rounder and kinder than life, calm in large areas, never noisy and never photographic.",
+          "Cozy and gently painted. Rounder and kinder than life, calm in large areas, never noisy and never photographic. The standard `look` says how.",
           "Costs, for now: a house 60,000 to 90,000 triangles, day and lamplight pictures of 2048, 1.5 to 2.5 MB, about 10 minutes to bake. A railway carriage about 100,000 triangles (measured). The shared surfaces 2 to 4 MB, once for the whole world. The house figures are aims until POL-1019 (\"The bakery front\") has measured them; put the measured ones here then. First finished house, the chalet of POL-1020, measured on 1 January 2027: 147,000 triangles, two pictures of 2048 (620 KB by day, 770 KB by lamplight), 2.0 MB of shape, 24 minutes to bake on 4 busy cores, loaded within 34 m; the shared surfaces 2.6 MB. So the aims above are too low for triangles and time. Final numbers follow with the whole set."
         ]
       },
@@ -329,6 +343,12 @@
         "by": "claude",
         "what": "A check that only Anirudh or a real phone can answer stays pending and holds up no other story.",
         "why": "Anirudh: \"I will let you finish the plan before feedback\". Otherwise everything after POL-1007 (\"The front door opens on Lantern Halt\") would stand still. Agents check more closely instead: a second look by another agent, counts of what is drawn, and a phone-sized browser."
+      },
+      {
+        "date": "2027-01-01",
+        "by": "Anirudh",
+        "what": "Every asset is painted in the style of the characters, and nothing looks blocky or like a toy. Wood and walls get better.",
+        "why": "\"feels like a lego world\". It is the standard `look`; the method comes from POL-1213, and assets wait for it so that none is made twice."
       }
     ],
     "waves": [
@@ -1170,26 +1190,104 @@
         "goal": "Every object in Lantern Halt and on its train is remade until it holds up at half a metre. This is the bar for the whole world.",
         "stories": [
           {
+            "code": "POL-1213",
+            "title": "One painted look for everything",
+            "status": "in_progress",
+            "assignee": "thread \"Take pictures in the village\"",
+            "goal": "Juna, the cat, the geraniums and the bakery wall all belong to one painting.",
+            "vision": "Anirudh saw a cat made of blocks beside a girl painted by hand, and said it feels like a lego world. A world is believed in when nothing in it seems to come from another box.",
+            "study": "How the villagers are painted: character-styles/rig in the project files and the lessons in the project memory (flat shapes, lines drawn afterwards, a few soft tones, detail from each piece's own coordinates). How painters of countryside scenes put down wood, plaster, petals and fur: what they draw, what they only hint at, where they leave it calm. Beside that, photographs of the same things.",
+            "build": [
+              "Paint one corner as a trial: a villager, the cat, a window box, a plank door and a plastered wall in one picture, by day and by lamplight.",
+              "Find the way of painting that makes them one picture: how many tones, how soft their borders, where lines go and how thick, how color shifts from light to shade, how much of the surface shows at 12, 3 and 0.6 m.",
+              "Make it a tool that any asset goes through, in the bake, the shared surfaces or the shader, so that the look can be tuned in one place for everything.",
+              "Model the cat and the geraniums again as flowing natural forms, as the first proof. Their full stories are POL-1037 (\"Animals with fur, feathers and opinions\") and POL-1024 (\"Flowers in boxes, beds and baskets\").",
+              "Write the method into the standard `look` in place of its last point: the steps, the tool, its settings, a good and a bad example, and what it costs. The next agent must be able to follow it without asking."
+            ],
+            "watch_out": [
+              "Flattening everything can wipe out the detail Anirudh asked for. Detail stays; it is painted.",
+              "Lines along every edge look like a comic. Lines along depth jumps must be compared with the neighbors' depth change, or round edges get dashes.",
+              "Lines and grain that stay fixed to the screen crawl when the camera turns. They belong to the thing.",
+              "The view from above and the camera have to show the same colors."
+            ],
+            "standards": [
+              "look",
+              "real",
+              "asset",
+              "camera",
+              "painting",
+              "smooth",
+              "ship"
+            ],
+            "after": [
+              "POL-1003"
+            ],
+            "carries": [],
+            "checks": [
+              {
+                "id": "POL-1213.1",
+                "text": "The corner with villager, cat, flowers, door and wall, by day and by lamplight, at three distances: a second agent, asked which thing comes from another picture, finds none.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1213.2",
+                "text": "Cat and geraniums at 0.6 m show no block, no ball and no corner in a round outline, beside photographs of real ones.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1213.3",
+                "text": "The wood and the wall at 3 and 0.6 m, before and after, beside photographs: both read as what they are, and as painted.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1213.4",
+                "text": "Nothing crawls, shimmers or flickers in a slow pan, and the cost in the finder is counted.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1213.5",
+                "text": "An agent who has only read the standard made one more object that fits in.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1213.6",
+                "text": "Anirudh has seen it.",
+                "status": "pending",
+                "evidence": ""
+              }
+            ],
+            "added": "Anirudh, 2027-01-01: \"we have to apply the same character painting style to every asset ... feels like a lego world\"",
+            "summary": ""
+          },
+          {
             "code": "POL-1016",
             "title": "Real wood, plaster, stone and bark under your nose",
             "status": "todo",
-            "assignee": "",
+            "assignee": "thread \"Take pictures in the village\"",
             "goal": "Lean in to any wall, and it is a wall.",
-            "vision": "Anirudh: \"extremely detailed, like the tree leaves for example, engine wheels etc\". Most of what the eye meets up close is material.",
+            "vision": "Anirudh: \"extremely detailed, like the tree leaves for example, engine wheels etc\". Most of what the eye meets up close is material. After seeing the first set Anirudh said: \"the quality of wood, the texture of walls, these need to be improved\". Wood and walls come first.",
             "build": [
               "Collect a small shared set from photo scans that are free to use (CC0): new and weathered wood, painted wood, end grain, lime plaster, rough and cut stone, clay tile, slate, bark of fir, birch and oak, cast iron, polished steel, brass, enamel, woven cloth, leather, straw, earth, gravel.",
-              "Take the photographic noise out: a light brush pass, fewer colors, calm large areas, so that they belong to the painted world.",
+              "Begin with wood and walls, the two Anirudh named: logs, sawn boards, painted boards and end grain; lime plaster new, old and patched; field stone and cut stone. Each comes in several pieces, so that no two boards or stones show the same spot.",
+              "Repaint them in the look of POL-1213 (\"One painted look for everything\"): the structure comes from the photograph, the color and the strokes from the painting. Calm large areas, no photographic noise.",
               "The shader lays them on within a few metres by the kind of material, in real size, over the object's own baked light, with height for small shadows. They fade out with distance before they could shimmer.",
               "Grain runs along the board and round a turned post; end grain on cut ends."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "smooth",
               "ship"
             ],
             "after": [
-              "POL-1003"
+              "POL-1003",
+              "POL-1213"
             ],
             "carries": [
               "POL-21",
@@ -1218,6 +1316,12 @@
               {
                 "id": "POL-1016.4",
                 "text": "The cost in the finder is counted before and after.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1016.4",
+                "text": "A chalet wall, a plank door, the bakery's plaster and a stone plinth at 3 and 0.6 m, before and after, by day and lamplight, meet the points on wood and walls in the standard `look`. No repeat can be found.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -1329,6 +1433,7 @@
               "Bake day and lamplight, look at it on the bench of POL-1018 (\"A bench to look at each model on\"), mend what looks weakest, twice. Then render the tiles of the view from above again where it stands, so that both views show the same thing."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "door",
@@ -1377,6 +1482,7 @@
               "In the first version the door was one plain board, the windows glowed flat, the stones lay on the wall and the geraniums were balls (pictures/14-chalet-at-dusk.jpg)."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "door",
@@ -1430,6 +1536,7 @@
               "Bake day and lamplight, look at it on the bench of POL-1018 (\"A bench to look at each model on\"), mend what looks weakest, twice. Then render the tiles of the view from above again where it stands, so that both views show the same thing."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "ship"
@@ -1461,6 +1568,112 @@
             "summary": ""
           },
           {
+            "code": "POL-1024",
+            "title": "Flowers in boxes, beds and baskets",
+            "status": "todo",
+            "assignee": "",
+            "goal": "Petals, not pom-poms.",
+            "vision": "Every window box in this village is a small argument between neighbors about whose is nicest. Anirudh found the first ones blocky.",
+            "study": "Balcony geraniums, petunias, lobelia, lavender, cottage beds: how they hang, how they grow out of the soil, wilted heads among fresh ones.",
+            "build": [
+              "Name and model its parts: geranium heads of many five-petaled flowers on long stalks with round, zoned leaves; trailing petunias; soil, roots and a drip line on the box; brackets and a saucer; hanging baskets of moss.",
+              "Each house has its own mix, and says something about who lives there.",
+              "Bake day and lamplight, look at it on the bench of POL-1018 (\"A bench to look at each model on\"), mend what looks weakest, twice. Then render the tiles of the view from above again where it stands, so that both views show the same thing."
+            ],
+            "standards": [
+              "look",
+              "asset",
+              "real",
+              "ship"
+            ],
+            "after": [
+              "POL-1016",
+              "POL-1017",
+              "POL-1018"
+            ],
+            "carries": [
+              "POL-124",
+              "POL-173"
+            ],
+            "checks": [
+              {
+                "id": "POL-1024.1",
+                "text": "The sheet of 12, 3 and 0.6 m pictures, day and lamplight, beside the photographs, meets every point of the standard \"asset\". Another agent, or this one after a pause, names the weakest spot, and it is mended.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1024.2",
+                "text": "Triangles, download, baking time and the cost in the finder are written down.",
+                "status": "pending",
+                "evidence": ""
+              }
+            ],
+            "summary": ""
+          },
+          {
+            "code": "POL-1037",
+            "title": "Animals with fur, feathers and opinions",
+            "status": "todo",
+            "assignee": "",
+            "goal": "Cute enough to spend a whole film on.",
+            "vision": "Animals come first in cuteness: round, with large heads and kind eyes, and real markings.",
+            "study": "Cows, sheep, hens, ducks and a cat: coat, feet, face, how each walks, rests and looks up. Film for the walks.",
+            "build": [
+              "Name and model its parts: eyes with a wet light and lashes, coat with tufts and a parting along the back, hooves with mud, ears that turn, feathers in layers with the right number of toes, wool with straw in it.",
+              "The cat first, the one that sleeps where Juna's map says: Anirudh found it blocky. Then hens with ducks and ducklings, then cows with sheep.",
+              "Each body is one flowing skin over a real skeleton's proportions, with the fur, wool or feathers breaking its outline.",
+              "They notice the camera: one looks, one comes closer, one ignores you. You can pet them, as in the old game.",
+              "Bake day and lamplight, look at it on the bench of POL-1018 (\"A bench to look at each model on\"), mend what looks weakest, twice. Then render the tiles of the view from above again where it stands, so that both views show the same thing."
+            ],
+            "watch_out": [
+              "A body modeled inside out bakes black and was dropped as \"never lit\": hens lost their necks."
+            ],
+            "standards": [
+              "look",
+              "asset",
+              "real",
+              "ship"
+            ],
+            "after": [
+              "POL-1016",
+              "POL-1017",
+              "POL-1018"
+            ],
+            "carries": [
+              "POL-202",
+              "POL-206",
+              "POL-213",
+              "POL-214",
+              "POL-222",
+              "POL-224",
+              "POL-807",
+              "POL-820",
+              "POL-921"
+            ],
+            "checks": [
+              {
+                "id": "POL-1037.1",
+                "text": "The sheet of 12, 3 and 0.6 m pictures, day and lamplight, beside the photographs, meets every point of the standard \"asset\". Another agent, or this one after a pause, names the weakest spot, and it is mended.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1037.2",
+                "text": "Feet do not slide, measured on flat ground and on a slope.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1037.3",
+                "text": "Triangles, download, baking time and the cost in the finder are written down.",
+                "status": "pending",
+                "evidence": ""
+              }
+            ],
+            "summary": ""
+          },
+          {
             "code": "POL-1022",
             "title": "The trees of the valley: fir, spruce, birch, larch, oak, apple, willow",
             "status": "todo",
@@ -1478,13 +1691,15 @@
               "Under dense trees pictures came out nearly black. The light under the crowns needs its own care."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "smooth",
               "ship"
             ],
             "after": [
-              "POL-1021"
+              "POL-1021",
+              "POL-1016"
             ],
             "carries": [
               "POL-251",
@@ -1545,6 +1760,7 @@
               "Grass that turned flat ten metres away was the weakest spot of the first version."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "smooth",
@@ -1599,49 +1815,6 @@
             "summary": ""
           },
           {
-            "code": "POL-1024",
-            "title": "Flowers in boxes, beds and baskets",
-            "status": "todo",
-            "assignee": "",
-            "goal": "Petals, not pom-poms.",
-            "vision": "Every window box in this village is a small argument between neighbors about whose is nicest.",
-            "study": "Balcony geraniums, petunias, lobelia, lavender, cottage beds: how they hang, how they grow out of the soil, wilted heads among fresh ones.",
-            "build": [
-              "Name and model its parts: geranium heads of many five-petaled flowers on long stalks with round, zoned leaves; trailing petunias; soil, roots and a drip line on the box; brackets and a saucer; hanging baskets of moss.",
-              "Each house has its own mix, and says something about who lives there.",
-              "Bake day and lamplight, look at it on the bench of POL-1018 (\"A bench to look at each model on\"), mend what looks weakest, twice. Then render the tiles of the view from above again where it stands, so that both views show the same thing."
-            ],
-            "standards": [
-              "asset",
-              "real",
-              "ship"
-            ],
-            "after": [
-              "POL-1016",
-              "POL-1017",
-              "POL-1018"
-            ],
-            "carries": [
-              "POL-124",
-              "POL-173"
-            ],
-            "checks": [
-              {
-                "id": "POL-1024.1",
-                "text": "The sheet of 12, 3 and 0.6 m pictures, day and lamplight, beside the photographs, meets every point of the standard \"asset\". Another agent, or this one after a pause, names the weakest spot, and it is mended.",
-                "status": "pending",
-                "evidence": ""
-              },
-              {
-                "id": "POL-1024.2",
-                "text": "Triangles, download, baking time and the cost in the finder are written down.",
-                "status": "pending",
-                "evidence": ""
-              }
-            ],
-            "summary": ""
-          },
-          {
             "code": "POL-1025",
             "title": "Wild flowers where they would grow",
             "status": "todo",
@@ -1656,6 +1829,7 @@
               "Bake day and lamplight, look at it on the bench of POL-1018 (\"A bench to look at each model on\"), mend what looks weakest, twice. Then render the tiles of the view from above again where it stands, so that both views show the same thing."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -1733,6 +1907,7 @@
               "The present engine has wheels and rods in train.json with origin, radius and phase. Keep that form and add the valve gear."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "smooth",
@@ -1785,6 +1960,7 @@
               "Bake day and lamplight, look at it on the bench of POL-1018 (\"A bench to look at each model on\"), mend what looks weakest, twice. Then render the tiles of the view from above again where it stands, so that both views show the same thing."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "interior",
@@ -1851,6 +2027,7 @@
               "Bake day and lamplight, look at it on the bench of POL-1018 (\"A bench to look at each model on\"), mend what looks weakest, twice. Then render the tiles of the view from above again where it stands, so that both views show the same thing."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "ship"
@@ -1909,6 +2086,7 @@
               "Bake day and lamplight, look at it on the bench of POL-1018 (\"A bench to look at each model on\"), mend what looks weakest, twice. Then render the tiles of the view from above again where it stands, so that both views show the same thing."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "door",
@@ -1963,6 +2141,7 @@
               "Bake day and lamplight, look at it on the bench of POL-1018 (\"A bench to look at each model on\"), mend what looks weakest, twice. Then render the tiles of the view from above again where it stands, so that both views show the same thing."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "door",
@@ -2012,6 +2191,7 @@
               "Bake day and lamplight, look at it on the bench of POL-1018 (\"A bench to look at each model on\"), mend what looks weakest, twice. Then render the tiles of the view from above again where it stands, so that both views show the same thing."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "door",
@@ -2063,6 +2243,7 @@
               "Bake day and lamplight, look at it on the bench of POL-1018 (\"A bench to look at each model on\"), mend what looks weakest, twice. Then render the tiles of the view from above again where it stands, so that both views show the same thing."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "door",
@@ -2121,6 +2302,7 @@
               "Anirudh wants one clock on the chapel, very vintage."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "door",
@@ -2173,6 +2355,7 @@
               "Bake day and lamplight, look at it on the bench of POL-1018 (\"A bench to look at each model on\"), mend what looks weakest, twice. Then render the tiles of the view from above again where it stands, so that both views show the same thing."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "ship"
@@ -2231,6 +2414,7 @@
               "Anirudh: \"we don't want jittery experience\". Four rounds of live reflection failed in the old game. Calm comes before reflection."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "camera",
@@ -2300,6 +2484,7 @@
               "Thousands of see-through layers are slow on a phone. Few layers, well drawn, and count what they cost."
             ],
             "standards": [
+              "look",
               "real",
               "asset",
               "camera",
@@ -2365,6 +2550,7 @@
               "Things that move with one rhythm look like machines. Let weight and delay differ."
             ],
             "standards": [
+              "look",
               "real",
               "painting",
               "camera",
@@ -2421,6 +2607,7 @@
               "Bake day and lamplight, look at it on the bench of POL-1018 (\"A bench to look at each model on\"), mend what looks weakest, twice. Then render the tiles of the view from above again where it stands, so that both views show the same thing."
             ],
             "standards": [
+              "look",
               "real",
               "camera",
               "ship"
@@ -2464,66 +2651,6 @@
               },
               {
                 "id": "POL-1036.3",
-                "text": "Triangles, download, baking time and the cost in the finder are written down.",
-                "status": "pending",
-                "evidence": ""
-              }
-            ],
-            "summary": ""
-          },
-          {
-            "code": "POL-1037",
-            "title": "Animals with fur, feathers and opinions",
-            "status": "todo",
-            "assignee": "",
-            "goal": "Cute enough to spend a whole film on.",
-            "vision": "Animals come first in cuteness: round, with large heads and kind eyes, and real markings.",
-            "study": "Cows, sheep, hens, ducks and a cat: coat, feet, face, how each walks, rests and looks up. Film for the walks.",
-            "build": [
-              "Name and model its parts: eyes with a wet light and lashes, coat with tufts and a parting along the back, hooves with mud, ears that turn, feathers in layers with the right number of toes, wool with straw in it.",
-              "Cows with sheep, then hens with ducks and ducklings, then the cat that sleeps where Juna's map says.",
-              "They notice the camera: one looks, one comes closer, one ignores you. You can pet them, as in the old game.",
-              "Bake day and lamplight, look at it on the bench of POL-1018 (\"A bench to look at each model on\"), mend what looks weakest, twice. Then render the tiles of the view from above again where it stands, so that both views show the same thing."
-            ],
-            "watch_out": [
-              "A body modeled inside out bakes black and was dropped as \"never lit\": hens lost their necks."
-            ],
-            "standards": [
-              "asset",
-              "real",
-              "ship"
-            ],
-            "after": [
-              "POL-1016",
-              "POL-1017",
-              "POL-1018"
-            ],
-            "carries": [
-              "POL-202",
-              "POL-206",
-              "POL-213",
-              "POL-214",
-              "POL-222",
-              "POL-224",
-              "POL-807",
-              "POL-820",
-              "POL-921"
-            ],
-            "checks": [
-              {
-                "id": "POL-1037.1",
-                "text": "The sheet of 12, 3 and 0.6 m pictures, day and lamplight, beside the photographs, meets every point of the standard \"asset\". Another agent, or this one after a pause, names the weakest spot, and it is mended.",
-                "status": "pending",
-                "evidence": ""
-              },
-              {
-                "id": "POL-1037.2",
-                "text": "Feet do not slide, measured on flat ground and on a slope.",
-                "status": "pending",
-                "evidence": ""
-              },
-              {
-                "id": "POL-1037.3",
                 "text": "Triangles, download, baking time and the cost in the finder are written down.",
                 "status": "pending",
                 "evidence": ""
@@ -2715,6 +2842,7 @@
               "POL-1004 (\"The scene is set before the curtain opens\") decides what is fetched by distance. With a long lens it must ask for the finer level before the lens is on, or trees will pop again."
             ],
             "standards": [
+              "look",
               "lens",
               "camera",
               "asset",
@@ -2818,6 +2946,7 @@
               "They remember. Shown the same one twice, they say so. Some ask to keep a print."
             ],
             "standards": [
+              "look",
               "person",
               "mission",
               "door",
@@ -2875,6 +3004,7 @@
               "Lines stay short. What can be seen should not be said."
             ],
             "standards": [
+              "look",
               "person",
               "door",
               "ship"
@@ -3018,6 +3148,7 @@
               "She sells film, frames and paper, and buys prints for the postcard stand. Passengers pick postcards, and sometimes one comes back from far down the line with a note."
             ],
             "standards": [
+              "look",
               "lens",
               "asset",
               "real",
@@ -3029,7 +3160,8 @@
             ],
             "after": [
               "POL-1040",
-              "POL-1043"
+              "POL-1043",
+              "POL-1016"
             ],
             "carries": [],
             "checks": [
@@ -3130,13 +3262,15 @@
               "Only two can be returned at first, both near Lantern Halt: the postman's left boot, which is not an umbrella but counts, and the cook's green one. The rest say, in their clue, which way to travel."
             ],
             "standards": [
+              "look",
               "mission",
               "asset",
               "real",
               "ship"
             ],
             "after": [
-              "POL-1042"
+              "POL-1042",
+              "POL-1016"
             ],
             "carries": [],
             "checks": [
@@ -3180,6 +3314,7 @@
               "Light, hour and what they are doing change the face: tired by the oven, squinting in the sun."
             ],
             "standards": [
+              "look",
               "person",
               "camera",
               "door",
@@ -3243,6 +3378,7 @@
               "The picture of a room must reach above the chimney."
             ],
             "standards": [
+              "look",
               "real",
               "interior",
               "smooth",
@@ -3296,6 +3432,7 @@
               "Rough room and day first, played through; then the models at full detail; then the final pictures."
             ],
             "standards": [
+              "look",
               "interior",
               "asset",
               "real",
@@ -3304,7 +3441,8 @@
               "person"
             ],
             "after": [
-              "POL-1048"
+              "POL-1048",
+              "POL-1016"
             ],
             "carries": [
               "POL-478"
@@ -3345,6 +3483,7 @@
               "Rough room and day first, played through; then the models at full detail; then the final pictures."
             ],
             "standards": [
+              "look",
               "interior",
               "asset",
               "real",
@@ -3353,7 +3492,8 @@
               "person"
             ],
             "after": [
-              "POL-1048"
+              "POL-1048",
+              "POL-1016"
             ],
             "carries": [],
             "checks": [
@@ -3392,6 +3532,7 @@
               "Rough room and day first, played through; then the models at full detail; then the final pictures."
             ],
             "standards": [
+              "look",
               "interior",
               "asset",
               "real",
@@ -3400,7 +3541,8 @@
               "person"
             ],
             "after": [
-              "POL-1048"
+              "POL-1048",
+              "POL-1016"
             ],
             "carries": [],
             "checks": [
@@ -3445,6 +3587,7 @@
               "Rough room and day first, played through; then the models at full detail; then the final pictures."
             ],
             "standards": [
+              "look",
               "interior",
               "asset",
               "real",
@@ -3453,7 +3596,8 @@
               "person"
             ],
             "after": [
-              "POL-1048"
+              "POL-1048",
+              "POL-1016"
             ],
             "carries": [],
             "checks": [
@@ -3492,6 +3636,7 @@
               "Rough room and day first, played through; then the models at full detail; then the final pictures."
             ],
             "standards": [
+              "look",
               "interior",
               "asset",
               "real",
@@ -3500,7 +3645,8 @@
               "person"
             ],
             "after": [
-              "POL-1048"
+              "POL-1048",
+              "POL-1016"
             ],
             "carries": [
               "POL-134",
@@ -3541,6 +3687,7 @@
               "Rough room and day first, played through; then the models at full detail; then the final pictures."
             ],
             "standards": [
+              "look",
               "interior",
               "asset",
               "real",
@@ -3548,7 +3695,8 @@
               "ship"
             ],
             "after": [
-              "POL-1048"
+              "POL-1048",
+              "POL-1016"
             ],
             "carries": [],
             "checks": [
@@ -3592,6 +3740,7 @@
               "Rough room and day first, played through; then the models at full detail; then the final pictures."
             ],
             "standards": [
+              "look",
               "interior",
               "asset",
               "real",
@@ -3599,7 +3748,8 @@
               "ship"
             ],
             "after": [
-              "POL-1048"
+              "POL-1048",
+              "POL-1016"
             ],
             "carries": [],
             "checks": [
@@ -3637,6 +3787,7 @@
               "Rough room and day first, played through; then the models at full detail; then the final pictures."
             ],
             "standards": [
+              "look",
               "interior",
               "asset",
               "real",
@@ -3644,7 +3795,8 @@
               "ship"
             ],
             "after": [
-              "POL-1048"
+              "POL-1048",
+              "POL-1016"
             ],
             "carries": [],
             "checks": [
@@ -3688,6 +3840,7 @@
               "Rough room and day first, played through; then the models at full detail; then the final pictures."
             ],
             "standards": [
+              "look",
               "interior",
               "asset",
               "real",
@@ -3746,6 +3899,7 @@
               "Rough room and day first, played through; then the models at full detail; then the final pictures."
             ],
             "standards": [
+              "look",
               "interior",
               "asset",
               "real",
@@ -3753,7 +3907,8 @@
               "ship"
             ],
             "after": [
-              "POL-1048"
+              "POL-1048",
+              "POL-1016"
             ],
             "carries": [
               "POL-147"
@@ -3802,6 +3957,7 @@
               "Raising the camera in the moving train works for a whole ride. Load ahead by the train's speed."
             ],
             "standards": [
+              "look",
               "camera",
               "asset",
               "real",
@@ -3861,6 +4017,7 @@
               "Take out the sentence that says the camera sleeps here."
             ],
             "standards": [
+              "look",
               "camera",
               "asset",
               "real",
@@ -3904,11 +4061,13 @@
               "A land render takes about 10 GB of memory. Run nothing heavy beside it."
             ],
             "standards": [
+              "look",
               "painting",
               "ship"
             ],
             "after": [
-              "POL-1010"
+              "POL-1010",
+              "POL-1016"
             ],
             "carries": [
               "POL-161",
@@ -3944,6 +4103,7 @@
               "People can sit in every seat, and shadows from the windows pass over them."
             ],
             "standards": [
+              "look",
               "painting",
               "smooth",
               "door",
@@ -4042,6 +4202,7 @@
               "Past the mill at night she says \"Now\", and lets you blink the lamp. On the next morning Juna tells you about it."
             ],
             "standards": [
+              "look",
               "person",
               "asset",
               "real",
@@ -4090,6 +4251,7 @@
               "Two of them have an umbrella in Anselm's cupboard."
             ],
             "standards": [
+              "look",
               "person",
               "mission",
               "door",
@@ -4306,6 +4468,7 @@
               "After it: steam from the roofs, snails, and seldom a rainbow where one can really be."
             ],
             "standards": [
+              "look",
               "real",
               "painting",
               "camera",
@@ -4459,6 +4622,7 @@
               "Noor keeps a list on her wall, and is beside herself about the otter."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "person",
@@ -4517,6 +4681,7 @@
               "It comes back each game month, a little different."
             ],
             "standards": [
+              "look",
               "person",
               "camera",
               "smooth",
@@ -4585,6 +4750,7 @@
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
+              "look",
               "real",
               "place",
               "painting",
@@ -4634,6 +4800,7 @@
               "Weather, plants and light change along it, so that nobody could say where one country ends and the next begins."
             ],
             "standards": [
+              "look",
               "place",
               "painting",
               "camera",
@@ -4684,6 +4851,7 @@
               "Give it close detail where people walk: what lies on it, what grows out of it, where it is wet, where it is worn."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -4731,6 +4899,7 @@
               "She makes her round of the lake by a timetable, and the player rides, walks the decks and looks down at the cranks. The paddles feather as real ones do."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "camera",
@@ -4785,6 +4954,7 @@
               "The steamer bell and the station clock are two minutes apart, and everyone knows which to believe."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -4836,6 +5006,7 @@
               "Each differs from its neighbor in width, age, color, repairs and in what stands at the door, because somebody else lives there."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -4889,6 +5060,7 @@
               "Each differs from its neighbor in width, age, color, repairs and in what stands at the door, because somebody else lives there."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -4945,6 +5117,7 @@
               "Small things: deck chairs in a row with one unfolded, opera glasses on a post, a fishing rod leaning on a rail, oars, postcards in a rack, a lost glove on a bollard"
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "person",
@@ -4993,6 +5166,7 @@
               "Design each in the chosen look, write their story in five pieces and their day of 24 hours, and let them meet each other on the way."
             ],
             "standards": [
+              "look",
               "person",
               "door",
               "ship"
@@ -5053,6 +5227,7 @@
               "Two rooms, one pull request each: room 12 with turned-down bed, fresh flowers, a letter on the desk and the best view in the house; the engine room of the Alma with cranks, oil, copper, and Captain Ada's secret cork vest."
             ],
             "standards": [
+              "look",
               "interior",
               "asset",
               "real",
@@ -5098,6 +5273,7 @@
               "Write how these people look at the player's pictures, as in POL-1041 (\"Show somebody a picture\")."
             ],
             "standards": [
+              "look",
               "mission",
               "person",
               "door",
@@ -5144,6 +5320,7 @@
               "Walk it for an hour at four times of day, and mend what is weakest."
             ],
             "standards": [
+              "look",
               "real",
               "place",
               "painting",
@@ -5222,6 +5399,7 @@
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
+              "look",
               "real",
               "place",
               "painting",
@@ -5272,6 +5450,7 @@
               "Weather, plants and light change along it, so that nobody could say where one country ends and the next begins."
             ],
             "standards": [
+              "look",
               "place",
               "painting",
               "camera",
@@ -5322,6 +5501,7 @@
               "Give it close detail where people walk: what lies on it, what grows out of it, where it is wet, where it is worn."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -5370,6 +5550,7 @@
               "Steam, drawers that open, wind bells that answer real gusts."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "camera",
@@ -5424,6 +5605,7 @@
               "The lift carries tea down and up, and sometimes a cat."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -5477,6 +5659,7 @@
               "Each differs from its neighbor in width, age, color, repairs and in what stands at the door, because somebody else lives there."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -5533,6 +5716,7 @@
               "Each differs from its neighbor in width, age, color, repairs and in what stands at the door, because somebody else lives there."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -5587,6 +5771,7 @@
               "Small things: baskets with head straps, a single glove, tasting spoons, a slate with the day's weight, paper packets, a swing in a tree over the gorge"
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "person",
@@ -5634,6 +5819,7 @@
               "Design each in the chosen look, write their story in five pieces and their day of 24 hours, and let them meet each other on the way."
             ],
             "standards": [
+              "look",
               "person",
               "door",
               "ship"
@@ -5694,6 +5880,7 @@
               "Two rooms, one pull request each: the tasting room behind the tea house with cups in rows, notes of thirty years and one page left blank; Lotte's tree house with a telescope, flags, and a log in which your train is entered with the minute."
             ],
             "standards": [
+              "look",
               "interior",
               "asset",
               "real",
@@ -5739,6 +5926,7 @@
               "Write how these people look at the player's pictures, as in POL-1041 (\"Show somebody a picture\")."
             ],
             "standards": [
+              "look",
               "mission",
               "person",
               "door",
@@ -5784,6 +5972,7 @@
               "Walk it for an hour at four times of day, and mend what is weakest."
             ],
             "standards": [
+              "look",
               "real",
               "place",
               "painting",
@@ -5865,6 +6054,7 @@
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
+              "look",
               "real",
               "place",
               "painting",
@@ -5915,6 +6105,7 @@
               "Weather, plants and light change along it, so that nobody could say where one country ends and the next begins."
             ],
             "standards": [
+              "look",
               "place",
               "painting",
               "camera",
@@ -5962,6 +6153,7 @@
               "Give it close detail where people walk: what lies on it, what grows out of it, where it is wet, where it is worn."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -6012,6 +6204,7 @@
               "Doves leave at dawn in one cloud and come back in ones and twos."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "camera",
@@ -6066,6 +6259,7 @@
               "Petals fall on the train's roof and travel on to the next place."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -6119,6 +6313,7 @@
               "Each differs from its neighbor in width, age, color, repairs and in what stands at the door, because somebody else lives there."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -6173,6 +6368,7 @@
               "Each differs from its neighbor in width, age, color, repairs and in what stands at the door, because somebody else lives there."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -6229,6 +6425,7 @@
               "Small things: straw hats on a nail, sickles, a bowls game left in mid-throw, melon rinds, a letter under a stone, blue bottles in a window"
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "person",
@@ -6276,6 +6473,7 @@
               "Design each in the chosen look, write their story in five pieces and their day of 24 hours, and let them meet each other on the way."
             ],
             "standards": [
+              "look",
               "person",
               "door",
               "ship"
@@ -6336,6 +6534,7 @@
               "Two rooms, one pull request each: the blue shop with two counters, two tills, two doors and one cat that belongs to both; the loft over the still with drying bundles to the roof, and Odile's collection of smells in jars."
             ],
             "standards": [
+              "look",
               "interior",
               "asset",
               "real",
@@ -6381,6 +6580,7 @@
               "Write how these people look at the player's pictures, as in POL-1041 (\"Show somebody a picture\")."
             ],
             "standards": [
+              "look",
               "mission",
               "person",
               "door",
@@ -6426,6 +6626,7 @@
               "Walk it for an hour at four times of day, and mend what is weakest."
             ],
             "standards": [
+              "look",
               "real",
               "place",
               "painting",
@@ -6507,6 +6708,7 @@
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
+              "look",
               "real",
               "place",
               "painting",
@@ -6557,6 +6759,7 @@
               "Weather, plants and light change along it, so that nobody could say where one country ends and the next begins."
             ],
             "standards": [
+              "look",
               "place",
               "painting",
               "camera",
@@ -6604,6 +6807,7 @@
               "Give it close detail where people walk: what lies on it, what grows out of it, where it is wet, where it is worn."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -6651,6 +6855,7 @@
               "They turn into the wind, each at its own speed. When the sails stand still, how they stand says something: joy, mourning, rest."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "camera",
@@ -6706,6 +6911,7 @@
               "The swing bridge opens for a tall boat, and the train waits politely."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -6760,6 +6966,7 @@
               "Each differs from its neighbor in width, age, color, repairs and in what stands at the door, because somebody else lives there."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -6814,6 +7021,7 @@
               "Each differs from its neighbor in width, age, color, repairs and in what stands at the door, because somebody else lives there."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -6871,6 +7079,7 @@
               "Small things: clogs on a stoop, skates on a nail for a winter that may come, a bulb catalogue, a boat hook, a kite, buckets, eel baskets"
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "person",
@@ -6919,6 +7128,7 @@
               "Design each in the chosen look, write their story in five pieces and their day of 24 hours, and let them meet each other on the way."
             ],
             "standards": [
+              "look",
               "person",
               "door",
               "ship"
@@ -6979,6 +7189,7 @@
               "Two rooms, one pull request each: the mill's round kitchen with a box bed, clogs in sizes and the great upright shaft turning through the middle of the room; Jasper's glasshouse with a hundred almost black tulips and one pot under a cloth."
             ],
             "standards": [
+              "look",
               "interior",
               "asset",
               "real",
@@ -7024,6 +7235,7 @@
               "Write how these people look at the player's pictures, as in POL-1041 (\"Show somebody a picture\")."
             ],
             "standards": [
+              "look",
               "mission",
               "person",
               "door",
@@ -7069,6 +7281,7 @@
               "Walk it for an hour at four times of day, and mend what is weakest."
             ],
             "standards": [
+              "look",
               "real",
               "place",
               "painting",
@@ -7150,6 +7363,7 @@
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
+              "look",
               "real",
               "place",
               "painting",
@@ -7200,6 +7414,7 @@
               "Weather, plants and light change along it, so that nobody could say where one country ends and the next begins."
             ],
             "standards": [
+              "look",
               "place",
               "painting",
               "camera",
@@ -7249,6 +7464,7 @@
               "Give it close detail where people walk: what lies on it, what grows out of it, where it is wet, where it is worn."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -7299,6 +7515,7 @@
               "The lens turns on mercury and throws spokes of light into haze. Inside the lens the world is upside down. The player may light it."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "camera",
@@ -7354,6 +7571,7 @@
               "The tiled pictures show places the player has been to, and some not yet."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -7407,6 +7625,7 @@
               "Each differs from its neighbor in width, age, color, repairs and in what stands at the door, because somebody else lives there."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -7461,6 +7680,7 @@
               "Each differs from its neighbor in width, age, color, repairs and in what stands at the door, because somebody else lives there."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -7517,6 +7737,7 @@
               "Small things: nets being mended, floats of glass, crab pots, a marigold in every buttonhole, chess with fish bones, a bicycle with a basket of lemons"
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "person",
@@ -7565,6 +7786,7 @@
               "Design each in the chosen look, write their story in five pieces and their day of 24 hours, and let them meet each other on the way."
             ],
             "standards": [
+              "look",
               "person",
               "door",
               "ship"
@@ -7625,6 +7847,7 @@
               "Two rooms, one pull request each: the keeper's round kitchen with curved shelves, log with Anselm's notes and Ruth's answers; the Salgado house, one room to each floor, from the nets at the bottom to the grandmother at the top, who sees everything."
             ],
             "standards": [
+              "look",
               "interior",
               "asset",
               "real",
@@ -7670,6 +7893,7 @@
               "Write how these people look at the player's pictures, as in POL-1041 (\"Show somebody a picture\")."
             ],
             "standards": [
+              "look",
               "mission",
               "person",
               "door",
@@ -7715,6 +7939,7 @@
               "Walk it for an hour at four times of day, and mend what is weakest."
             ],
             "standards": [
+              "look",
               "real",
               "place",
               "painting",
@@ -7796,6 +8021,7 @@
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
+              "look",
               "real",
               "place",
               "painting",
@@ -7846,6 +8072,7 @@
               "Weather, plants and light change along it, so that nobody could say where one country ends and the next begins."
             ],
             "standards": [
+              "look",
               "place",
               "painting",
               "camera",
@@ -7893,6 +8120,7 @@
               "Give it close detail where people walk: what lies on it, what grows out of it, where it is wet, where it is worn."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -7944,6 +8172,7 @@
               "Its real sound comes from recordings of wind in rock and wood, never from a synthesizer, and follows the strength of the wind."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "camera",
@@ -7992,6 +8221,7 @@
               "In a swell the lamps sway. In a storm the train stops one station before."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -8045,6 +8275,7 @@
               "Each differs from its neighbor in width, age, color, repairs and in what stands at the door, because somebody else lives there."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -8100,6 +8331,7 @@
               "Each differs from its neighbor in width, age, color, repairs and in what stands at the door, because somebody else lives there."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -8155,6 +8387,7 @@
               "Small things: a message in a bottle, one swimming shoe, a kite, sea glass sorted by color, a barometer that is always right, buckets"
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "person",
@@ -8203,6 +8436,7 @@
               "Design each in the chosen look, write their story in five pieces and their day of 24 hours, and let them meet each other on the way."
             ],
             "standards": [
+              "look",
               "person",
               "door",
               "ship"
@@ -8263,6 +8497,7 @@
               "Two rooms, one pull request each: Halvard's hut with nets on the ceiling, a tuned row of bottles, and a model of a boat he does not explain; the parlor with lights off, its gramophone, and Morwenna dancing alone."
             ],
             "standards": [
+              "look",
               "interior",
               "asset",
               "real",
@@ -8308,6 +8543,7 @@
               "Write how these people look at the player's pictures, as in POL-1041 (\"Show somebody a picture\")."
             ],
             "standards": [
+              "look",
               "mission",
               "person",
               "door",
@@ -8353,6 +8589,7 @@
               "Walk it for an hour at four times of day, and mend what is weakest."
             ],
             "standards": [
+              "look",
               "real",
               "place",
               "painting",
@@ -8434,6 +8671,7 @@
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
+              "look",
               "real",
               "place",
               "painting",
@@ -8484,6 +8722,7 @@
               "Weather, plants and light change along it, so that nobody could say where one country ends and the next begins."
             ],
             "standards": [
+              "look",
               "place",
               "painting",
               "camera",
@@ -8531,6 +8770,7 @@
               "Give it close detail where people walk: what lies on it, what grows out of it, where it is wet, where it is worn."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -8578,6 +8818,7 @@
               "Water fills each bucket and leaves it where it should. The flat rods swing across the valley."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "camera",
@@ -8632,6 +8873,7 @@
               "Light comes through a round eye in the dome and crosses the floor in a day."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -8685,6 +8927,7 @@
               "Each differs from its neighbor in width, age, color, repairs and in what stands at the door, because somebody else lives there."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -8739,6 +8982,7 @@
               "Each differs from its neighbor in width, age, color, repairs and in what stands at the door, because somebody else lives there."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -8795,6 +9039,7 @@
               "Small things: rakes, a leaf pile with somebody's shape in it, cider press, a mitten on a fence post, copper pots set out to catch rain, acorn men"
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "person",
@@ -8844,6 +9089,7 @@
               "Design each in the chosen look, write their story in five pieces and their day of 24 hours, and let them meet each other on the way."
             ],
             "standards": [
+              "look",
               "person",
               "door",
               "ship"
@@ -8904,6 +9150,7 @@
               "Two rooms, one pull request each: Casimir's workshop with a wall of hammers worn to his grip, and this year's pot under a cloth; Pascal's bunk in the wheel house with the axle turning at the foot of the bed."
             ],
             "standards": [
+              "look",
               "interior",
               "asset",
               "real",
@@ -8949,6 +9196,7 @@
               "Write how these people look at the player's pictures, as in POL-1041 (\"Show somebody a picture\")."
             ],
             "standards": [
+              "look",
               "mission",
               "person",
               "door",
@@ -8994,6 +9242,7 @@
               "Walk it for an hour at four times of day, and mend what is weakest."
             ],
             "standards": [
+              "look",
               "real",
               "place",
               "painting",
@@ -9075,6 +9324,7 @@
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
+              "look",
               "real",
               "place",
               "painting",
@@ -9125,6 +9375,7 @@
               "Weather, plants and light change along it, so that nobody could say where one country ends and the next begins."
             ],
             "standards": [
+              "look",
               "place",
               "painting",
               "camera",
@@ -9172,6 +9423,7 @@
               "Give it close detail where people walk: what lies on it, what grows out of it, where it is wet, where it is worn."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -9219,6 +9471,7 @@
               "Several pull requests: outside, courts, towers and stairs, hall and kitchens. From the top the player sees the line in both directions."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "camera",
@@ -9273,6 +9526,7 @@
               "The lift man tells one floor of a story each time."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -9326,6 +9580,7 @@
               "Each differs from its neighbor in width, age, color, repairs and in what stands at the door, because somebody else lives there."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -9380,6 +9635,7 @@
               "Each differs from its neighbor in width, age, color, repairs and in what stands at the door, because somebody else lives there."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -9436,6 +9692,7 @@
               "Small things: a chess table under an arch, violin cases, a fallen crown of paper, chalk games, apples in a fountain, a key on a string"
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "person",
@@ -9483,6 +9740,7 @@
               "Design each in the chosen look, write their story in five pieces and their day of 24 hours, and let them meet each other on the way."
             ],
             "standards": [
+              "look",
               "person",
               "door",
               "ship"
@@ -9543,6 +9801,7 @@
               "Two rooms, one pull request each: the attic with violins in every stage hanging like hams, varnish, a north light; the countess's rooms behind the ticket desk with one good chair, one portrait turned to the wall, and a stove she feeds with old crowns, or says so."
             ],
             "standards": [
+              "look",
               "interior",
               "asset",
               "real",
@@ -9588,6 +9847,7 @@
               "Write how these people look at the player's pictures, as in POL-1041 (\"Show somebody a picture\")."
             ],
             "standards": [
+              "look",
               "mission",
               "person",
               "door",
@@ -9633,6 +9893,7 @@
               "Walk it for an hour at four times of day, and mend what is weakest."
             ],
             "standards": [
+              "look",
               "real",
               "place",
               "painting",
@@ -9714,6 +9975,7 @@
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
+              "look",
               "real",
               "place",
               "painting",
@@ -9764,6 +10026,7 @@
               "Weather, plants and light change along it, so that nobody could say where one country ends and the next begins."
             ],
             "standards": [
+              "look",
               "place",
               "painting",
               "camera",
@@ -9812,6 +10075,7 @@
               "Give it close detail where people walk: what lies on it, what grows out of it, where it is wet, where it is worn."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -9864,6 +10128,7 @@
               "Each evening somebody climbs it with a lamp, and window after window lights up."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "camera",
@@ -9919,6 +10184,7 @@
               "Steam from the engine and from the noodle hatch mix under the roof."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -9972,6 +10238,7 @@
               "Each differs from its neighbor in width, age, color, repairs and in what stands at the door, because somebody else lives there."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -10025,6 +10292,7 @@
               "Each differs from its neighbor in width, age, color, repairs and in what stands at the door, because somebody else lives there."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -10080,6 +10348,7 @@
               "Small things: paper boats, wooden clogs in a shoe rack, wishes on paper strips, a go game waiting for one stone, a fan, brushes drying"
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "person",
@@ -10130,6 +10399,7 @@
               "Design each in the chosen look, write their story in five pieces and their day of 24 hours, and let them meet each other on the way."
             ],
             "standards": [
+              "look",
               "person",
               "door",
               "ship"
@@ -10190,6 +10460,7 @@
               "Two rooms, one pull request each: the workshop at night, with a hundred lamps glowing at once and Hanako among them; the kitchen with forty years of bowls, each with a name on its foot, yours too if you have eaten here."
             ],
             "standards": [
+              "look",
               "interior",
               "asset",
               "real",
@@ -10235,6 +10506,7 @@
               "Write how these people look at the player's pictures, as in POL-1041 (\"Show somebody a picture\")."
             ],
             "standards": [
+              "look",
               "mission",
               "person",
               "door",
@@ -10283,6 +10555,7 @@
               "Many lights are easy to overdo: no glare, no white blobs, and dark between them."
             ],
             "standards": [
+              "look",
               "real",
               "place",
               "painting",
@@ -10364,6 +10637,7 @@
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
+              "look",
               "real",
               "place",
               "painting",
@@ -10414,6 +10688,7 @@
               "Weather, plants and light change along it, so that nobody could say where one country ends and the next begins."
             ],
             "standards": [
+              "look",
               "place",
               "painting",
               "camera",
@@ -10461,6 +10736,7 @@
               "Give it close detail where people walk: what lies on it, what grows out of it, where it is wet, where it is worn."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -10510,6 +10786,7 @@
               "Snow slides from its roofs now and then, in tiers."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "camera",
@@ -10564,6 +10841,7 @@
               "After a heavy snowfall the plough goes out, and the player may ride on it."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -10617,6 +10895,7 @@
               "Each differs from its neighbor in width, age, color, repairs and in what stands at the door, because somebody else lives there."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -10670,6 +10949,7 @@
               "Each differs from its neighbor in width, age, color, repairs and in what stands at the door, because somebody else lives there."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "place",
@@ -10725,6 +11005,7 @@
               "Small things: a snowman with somebody's good hat, skates, a shovel left in a hurry, candles, mittens on strings, tracks that end at a tree"
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "person",
@@ -10775,6 +11056,7 @@
               "Design each in the chosen look, write their story in five pieces and their day of 24 hours, and let them meet each other on the way."
             ],
             "standards": [
+              "look",
               "person",
               "door",
               "ship"
@@ -10835,6 +11117,7 @@
               "Two rooms, one pull request each: the aunts' kitchen with a painted clock, knitting for somebody nine years old who keeps growing, and all of Juna's maps on the wall; the ice cave with blue light, trapped bubbles, and candles set there by Eirik."
             ],
             "standards": [
+              "look",
               "interior",
               "asset",
               "real",
@@ -10882,6 +11165,7 @@
               "Write how these people look at the player's pictures, as in POL-1041 (\"Show somebody a picture\")."
             ],
             "standards": [
+              "look",
               "mission",
               "person",
               "door",
@@ -10928,6 +11212,7 @@
               "Walk it for an hour at four times of day, and mend what is weakest."
             ],
             "standards": [
+              "look",
               "real",
               "place",
               "painting",
@@ -11009,6 +11294,7 @@
               "Write how further valleys are added, as data alone."
             ],
             "standards": [
+              "look",
               "real",
               "place",
               "painting",
@@ -11058,6 +11344,7 @@
               "Each tells a story without a word, and two people between the places live near them, with their umbrellas."
             ],
             "standards": [
+              "look",
               "place",
               "asset",
               "real",
@@ -11104,6 +11391,7 @@
               "Study real ones, then one pull request for each car, outside and in, as in POL-1026 (\"The engine, down to the last bolt\") and POL-1027 (\"The carriages, outside and in\"), with its view from above. Then its timetable and its sound."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "interior",
@@ -11178,6 +11466,7 @@
               "Study real ones, then one pull request for each car, outside and in, as in POL-1026 (\"The engine, down to the last bolt\") and POL-1027 (\"The carriages, outside and in\"), with its view from above. Then its timetable and its sound."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "interior",
@@ -11250,6 +11539,7 @@
               "Study real ones, then one pull request for each car, outside and in, as in POL-1026 (\"The engine, down to the last bolt\") and POL-1027 (\"The carriages, outside and in\"), with its view from above. Then its timetable and its sound."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "interior",
@@ -11318,6 +11608,7 @@
               "Study real ones, then one pull request for each car, outside and in, as in POL-1026 (\"The engine, down to the last bolt\") and POL-1027 (\"The carriages, outside and in\"), with its view from above. Then its timetable and its sound."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "interior",
@@ -11391,6 +11682,7 @@
               "The camera works from a boat, close to the water."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "camera",
@@ -11446,6 +11738,7 @@
               "The player may come along on the first trip and take the picture that hangs in the inn afterward."
             ],
             "standards": [
+              "look",
               "person",
               "mission",
               "camera",
@@ -11491,6 +11784,7 @@
               "The empty cupboard gets a new use, which he asks the player about."
             ],
             "standards": [
+              "look",
               "mission",
               "person",
               "door",
@@ -11535,6 +11829,7 @@
               "Each says one thing. Marta stands for a long time before the sea."
             ],
             "standards": [
+              "look",
               "real",
               "person",
               "camera",
@@ -11634,6 +11929,7 @@
               "Do a small round of this after every place, and the large one here."
             ],
             "standards": [
+              "look",
               "asset",
               "real",
               "camera",
