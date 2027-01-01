@@ -82,7 +82,7 @@ What the first wave brings here, and where it goes:
 ```
 game/           the painted game: a page, WebGL2 and no drawing library
 studio/         Blender and painting scripts that make every picture and model, and the scripts that send and fetch art
-art/            manifest.json: the name, hash, size and place of each pack of art. The packs are kept outside the git history
+art/            manifest.json: the name, hash, size and place of each pack of art. packs/: the packs themselves, for now
 public/         sounds and the service worker
 references/     photographs to learn from. Never in the game
 archive/        the plan of the 3D valley. Never changed
@@ -94,6 +94,9 @@ test/  check/   checks without and with a browser
 - **Through the camera:** the same context draws the real models. Light is baked for day and for lamplight, and mixed by the hour; nothing is lit live. People are flat drawings that turn to face you.
 - **Three layers of detail:** geometry for what has a name, a baked picture for light, and a small shared set of surfaces that the shader lays on close by.
 - **Coordinates:** x along the rails, y away from the viewer, z up. The view from above looks down 40 degrees, turned by 30, at 96 dots a unit.
+- **Finished art goes through the store.** `npm run art:send -- FOLDER PLACE NAME` packs a folder, and the game finds it at `art/PLACE/NAME/`.
+  Every build checks the packs and lays them out in `public/art/`. Never work in there: whatever is not in a pack is taken away. Send art when it is
+  finished, not at each try, as git keeps every pack for good.
 - **Places, people, errands and trains are data.** One engine reads them, and knows none by name.
 - **The state** holds only what cannot be worked out again. It has a version number, and every later version reads the earlier ones.
 
@@ -125,6 +128,7 @@ test/  check/   checks without and with a browser
 | `npm run build` | Builds the site into `dist/` |
 | `npm run check` | Plays the built game in a browser. Until the first wave brings checks for the painted game, this plays the old valley |
 | `npm run verify` | All of these for a pull request. If only `POL.json` or a guide changed, it runs the tests alone |
+| `npm run art:send -- FOLDER PLACE NAME` | Puts a folder of finished art into the store |
 | `npm run sounds -- day` | Cuts a recording again from its original, by its recipe in `check/cut-sounds.cjs` |
 
 - **Look at pictures.** Checks do not see ugliness. Look at iPhone size, upright (390 x 844), then iPad and Mac, by day and by lamplight: three places you chose, and three you did not.

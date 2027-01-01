@@ -354,6 +354,12 @@
         "by": "Anirudh",
         "what": "Every asset is painted in the style of the characters, and nothing looks blocky or like a toy. Wood and walls get better.",
         "why": "\"feels like a lego world\". It is the standard `look`; the method comes from POL-1213, and assets wait for it so that none is made twice."
+      },
+      {
+        "date": "2027-01-01",
+        "by": "claude",
+        "what": "For now the packs of art are in the repository, in art/packs/, 300 MB at most. Somewhere of their own is POL-1214 (\"Room for a world of pictures\").",
+        "why": "GitHub refuses releases to the sessions that build this game. 300 MB is enough for the first places, and the scripts stay the same when the packs move."
       }
     ],
     "waves": [
@@ -365,7 +371,7 @@
           {
             "code": "POL-1001",
             "title": "A home for painted pictures, outside the history of the code",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "",
             "goal": "The world can grow for years without the repository becoming too large to fetch.",
             "vision": "The map is meant to seem endless. Every remade tree and wheel is a new file, and git never forgets one. This is the quiet piece of plumbing that lets everything else be generous.",
@@ -397,23 +403,23 @@
               {
                 "id": "POL-1001.2",
                 "text": "A pack with one wrong byte is refused, with its name.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027: test/art.ts changes one bit in a pack. It is refused as \"The pack meadow/oak is damaged\", and nothing that was laid out before is touched."
               },
               {
                 "id": "POL-1001.3",
                 "text": "Building twice downloads nothing the second time.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027: `npm run art` twice: 12 files written, then 0. test/art.ts holds it to that. Nothing is downloaded at all, as the packs are in the repository for now."
               },
               {
                 "id": "POL-1001.4",
                 "text": "A test adds up the manifest, and fails above 45 MB for a place or 800 MB for the game.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027: test/art.ts adds up art/manifest.json and fails above 45 MB for a place, 300 MB for the repository or 800 MB for the game. Each limit is tried with a list that is too large."
               }
             ],
-            "summary": ""
+            "summary": "1 January 2027: a release cannot be made from here. GitHub answered 403: \"Creating, editing, or deleting releases is not permitted for this session type.\" So, as the story allows, packs are committed to art/packs/, 300 MB at most; the lasting answer is POL-1214. The scripts are TypeScript, like the tests: studio/store.ts, fetch-art.ts, send-art.ts. The first pack is the six people of Lantern Halt. Left: see the deploy workflow build with it."
           },
           {
             "code": "POL-1002",
@@ -4399,6 +4405,54 @@
                 "evidence": ""
               }
             ],
+            "summary": ""
+          },
+          {
+            "code": "POL-1214",
+            "title": "Room for a world of pictures",
+            "status": "todo",
+            "assignee": "",
+            "goal": "The line can go on past the third or fourth place without the repository growing too large to fetch.",
+            "vision": "The land is meant to seem endless, and every place brings its own pictures. The shelf they stand on has to be as long as the railway.",
+            "build": [
+              "Add up where things stand: the size of art/packs/, and what the history of git holds of packs that were replaced.",
+              "Choose where the packs go from now on. They were meant to be files of a GitHub Release, and POL-1001 was refused that from here. Try once whether it is allowed now. If not, the likely answer is a repository of its own for packs, which only Anirudh can agree to: ask, with the sizes, and do not look for a way round the refusal.",
+              "Teach studio/store.ts to fetch a pack that is not on this machine from its public address, and to keep it. The list, the names and the checks stay as they are.",
+              "Move the packs, and take art/packs/ out of the newest version. Old versions find theirs in the history."
+            ],
+            "watch_out": [
+              "GitHub asks for repositories below 1 GB and the history already holds about 235 MB. A pack that is replaced stays in the history for good, so large packs should be sent when they are finished, not at each try.",
+              "The limit of 300 MB in studio/store.ts is there to bring somebody to this story. Do not raise it instead."
+            ],
+            "standards": [
+              "smooth",
+              "ship"
+            ],
+            "after": [
+              "POL-1001"
+            ],
+            "carries": [],
+            "checks": [
+              {
+                "id": "POL-1214.1",
+                "text": "A fresh clone is smaller than before and builds the site with all its art, here and in the deploy workflow.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1214.2",
+                "text": "A pack that arrives damaged is refused, with its name, and one that is already here is not fetched again.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1214.3",
+                "text": "The commit before the move still builds with its art.",
+                "status": "pending",
+                "evidence": ""
+              }
+            ],
+            "added": "claude, 2027-01-01: POL-1001 was refused a GitHub Release, so its packs are in the repository for now.",
             "summary": ""
           }
         ]

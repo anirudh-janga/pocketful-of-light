@@ -4,7 +4,7 @@ import ts from 'typescript-eslint';
 const unused = ['error', { args: 'none', varsIgnorePattern: '^_', caughtErrors: 'none' }];
 export default ts.config(
   {
-    files: ['src/**/*.ts', 'test/**/*.ts'], extends: [ts.configs.recommended],
+    files: ['src/**/*.ts', 'studio/**/*.ts', 'test/**/*.ts'], extends: [ts.configs.recommended],
     rules: { '@typescript-eslint/no-unused-vars': unused, '@typescript-eslint/no-non-null-assertion': 'off' },
   },
   {
