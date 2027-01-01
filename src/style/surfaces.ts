@@ -167,9 +167,11 @@ const leafPlaces = (finest: string, picture: boolean): readonly Change[] => [
 const LEAF_EDGE = `
   float leafEdge(){ vec2 a=dFdx(vLeaf)*vec2(${SHEET.join('.,')}.), b=dFdy(vLeaf)*vec2(${SHEET.join('.,')}.);
     return clamp(.5-.035*log2(max(max(dot(a,a),dot(b,b)),1.)),.2,.5); }`;
-// Hedges and window boxes do as crowns do. A crown is made of flat cards, and shadows of cards on cards would flicker as the fine picture of the shadows comes and
-// goes with you. So leaves read the wide one alone.
-if (!THREE.ShaderChunk.lights_fragment_begin.includes('sunShade()')) throw new Error('light.ts no longer shades with sunShade()');
+// A crown is made of flat cards, and shadows of cards on cards would flicker as the fine picture of the shadows comes and
+// goes with you. So leaves read the wide one alone. Hedges and window boxes do the same.
+if (!THREE.ShaderChunk.lights_fragment_begin.includes('sunShade()')) {
+  throw new Error('light.ts no longer shades with sunShade()');
+}
 const leafShade = (): readonly Change[] => [
   ['vertexShader', 'void main() {', 'vec3 leafSpot;\nvoid main() {'],
   ['vertexShader', '#include <shadowmap_vertex>', '#ifdef USE_SHADOWMAP\nworldPosition=vec4(leafSpot,1.);\n#endif\n#include <shadowmap_vertex>'],
