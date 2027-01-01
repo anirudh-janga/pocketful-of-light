@@ -5,7 +5,7 @@ const { play } = require('./browser.cjs');
 const [part, parts] = (process.env.PART || '1/1').split('/').map(Number);
 const HERE = 'globalThis.catalogue?.here';
 
-play(4330 + part, 'catalogue.html?still', HERE, async (p, must) => {
+play(4340 + part, 'catalogue.html?still', HERE, async (p, must) => {
   const failed = [];
   p.on('response', (r) => r.status() >= 400 && failed.push(r.url()));
   const shot = async (name) => { if (process.env.REVIEW_DIR) await p.screenshot({ path: path.join(process.env.REVIEW_DIR, `${name}.png`) }); };
