@@ -133,6 +133,9 @@ export interface Thing<State = unknown> {
    * The windows of a room are marked with `pane` (src/style/paint.ts), and the crowd turns a lamp up little by little */
   lights?(index: number, hour: number, season: number): Rooms;
 
+  /** a chimney: where the smoke comes out of it, and how strongly the fire below burns at an hour, 0 to 1 */
+  hearth?: { at(seed: number): V3; burns(index: number, hour: number, season: number): number };
+
   /** where it belongs: it asks to be told as the world is built */
   joins?: Hooks;
   /** a room lit by its own lamps, from one corner to the other, in units */

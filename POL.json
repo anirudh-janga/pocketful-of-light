@@ -2397,10 +2397,10 @@
             "title": "Evening comes home",
             "goal": "Windows light one by one, and the chimneys begin to smoke.",
             "details": "An idea of ours. No two homes light up in the same minute. A warm window falls on the grass outside. Smoke drifts with the one wind.",
-            "status": "in_progress",
-            "assignee": "thread \"Build the next piece of the valley\" (31 December 2026)",
+            "status": "done",
+            "assignee": "",
             "blocked_reason": "",
-            "summary": "Live: every home in Firnmere lights its own rooms in its own time, and goes to bed. Left: smoke from the chimneys, and light that falls on the grass from each window by itself.",
+            "summary": "Live: every home in Firnmere lights its own rooms in its own time and goes to bed, and its chimney smokes when its stove burns. Light that falls on the grass from each window by itself is check 5 of POL-923.",
             "started_at": null,
             "completed_at": null,
             "code": "POL-924",
@@ -2424,10 +2424,10 @@
                 "kind": "acceptance",
                 "position": 2,
                 "text": "Smoke leans the way the grass does.",
-                "status": "pending",
-                "evidence": "",
-                "checked_by": "",
-                "checked_at": null
+                "status": "passed",
+                "evidence": "Smoke and grass read the same wind and the same gusts (src/style/shaders/wind.ts). npm run check -- demo draws one plume by itself: its upper part lies downwind of its lower part. Seen in the game in summer and winter. No free film of a chimney could be found; how it rises follows G. A. Briggs, Plume Rise (1969).",
+                "checked_by": "claude",
+                "checked_at": "2026-12-31"
               },
               {
                 "id": 95072,

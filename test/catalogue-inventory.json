@@ -1,6 +1,6 @@
 {
  "about": "Every entry of the catalogue, one row each. npm run inventory writes it again from the catalogue; stories, defects and changes are written by hand. study, drawing, check and the story of a defect are in agenda.",
- "revision": "3bbea27",
+ "revision": "2ff7ed5",
  "since": "e29820d",
  "changes": [
   {"id":"odd-sundial","how":"added","pull":"#81","why":"A new oddity"},
@@ -44,7 +44,8 @@
   {"id":"odd-mirror","how":"added","pull":"#173","why":"A new oddity"},
   {"id":"odd-foam","how":"added","pull":"#178","why":"A new oddity"},
   {"id":"odd-pegs","how":"added","pull":"#180","why":"A new oddity"},
-  {"id":"light-homes","how":"added","pull":"#182","why":"Homes light their lamps one after the other"}
+  {"id":"light-homes","how":"added","pull":"#182","why":"Homes light their lamps one after the other"},
+  {"id":"smoke","how":"added","pull":"#183","why":"Smoke from the chimneys"}
  ],
  "rows": [
   {"id":"train-express","name":"Lakeside Express","group":"Trains","kind":"sketch","stands":"sketch","looks":[],"acts":["","slow","stand"],"links":["old-train-express"],"study":"POL-457","drawing":"POL-463"},
@@ -289,6 +290,7 @@
   {"id":"light-mist","name":"Mist and distance","group":"Light, sky and seasons","kind":"sky","stands":null,"looks":[],"acts":[],"links":[],"inPlace":"src/catalogue/skies.ts","study":"POL-33","drawing":"POL-44"},
   {"id":"light-lamps","name":"Lamplight","group":"Light, sky and seasons","kind":"sky","stands":null,"looks":[],"acts":[],"links":[],"inPlace":"src/catalogue/skies.ts","study":"POL-34","drawing":"POL-45"},
   {"id":"light-homes","name":"Evening comes home","group":"Light, sky and seasons","kind":"sky","stands":null,"looks":["Spring","Summer","Autumn","Winter"],"acts":["","still"],"links":[],"inPlace":"src/catalogue/skies.ts","study":"POL-924","drawing":"POL-924"},
+  {"id":"smoke","name":"Chimney smoke","group":"Light, sky and seasons","kind":"sky","stands":null,"looks":[],"acts":["","hour"],"links":[],"inPlace":"src/catalogue/skies.ts","study":"POL-924","drawing":"POL-924"},
   {"id":"seasons","name":"The year","group":"Light, sky and seasons","kind":"sky","stands":null,"looks":[],"acts":["","0","1","2","3"],"links":[],"inPlace":"src/catalogue/skies.ts","study":"POL-35","drawing":"POL-46"},
   {"id":"odd-swap","name":"Things change shape as you come near","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["Farmhouse","Spruce","Mountain maple","Balcony carriage","Alpine cow"],"acts":["","1","2","3","4"],"links":[],"check":"POL-18"},
   {"id":"odd-dice","name":"Fine detail moves the rough parts","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["Spruce","Farmhouse"],"acts":["1","2","3","4"],"links":[],"check":"POL-19"},

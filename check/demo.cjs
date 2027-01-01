@@ -409,6 +409,49 @@ play(4311, '?still', READY, async (p, must) => {
   });
   must('lamps in the homes are turned up little by little, and down again', lamps.day === 0 && lamps.first < 0.1
     && lamps.second > lamps.first && lamps.second < 0.1 && lamps.full === 1 && lamps.after === 0, JSON.stringify(lamps));
+  const smoke = await see(() => { // alone against nothing, from the south: how far east of its chimney it is, low down and high up
+    const { view, world, frame } = demo;
+    const { renderer: r, smoke: { mesh } } = view;
+    const { hour } = world.state;
+    world.state.hour = 18.9;
+    for (let k = 0; k < 9; k++) view.draw(demo.you.camera, 1, { w: 96, h: 60 });
+    const at = mesh.geometry.attributes.iAt;
+    const [x, y, z] = [at.getX(0), at.getY(0), at.getZ(0)];
+    const cam = demo.you.camera.clone();
+    Object.assign(cam, { fov: 30, aspect: 1, near: 0.1, far: 12 }); // far enough for this one alone
+    cam.position.set(x + 0.8, y + 1, z + 8);
+    cam.lookAt(x + 0.8, y + 1, z);
+    cam.updateProjectionMatrix();
+    cam.updateMatrixWorld();
+    const [wide, parent, auto] = [120, mesh.parent, r.autoClear];
+    r.setRenderTarget(null);
+    r.setSize(wide, wide, false);
+    r.setClearColor(0, 1);
+    r.autoClear = true;
+    const rows = Array.from({ length: wide }, () => [0, 0]);
+    for (let t = 0; t < 12; t += 0.5) {
+      mesh.material.uniforms.uTime.value = 500 + t;
+      r.render(mesh, cam);
+      const gl = r.getContext();
+      const d = new Uint8Array(wide * wide * 4);
+      gl.readPixels(0, 0, wide, wide, gl.RGBA, gl.UNSIGNED_BYTE, d);
+      for (let i = 0; i < wide * wide; i++) {
+        const row = rows[Math.floor(i / wide)];
+        row[0] += d[i * 4];
+        row[1] += d[i * 4] * (i % wide);
+      }
+    }
+    parent.add(mesh);
+    r.autoClear = auto;
+    world.state.hour = hour;
+    frame(0.01);
+    const middle = (from, to) => { // of all the smoke between two heights, in dots
+      const some = rows.slice(from, to);
+      return some.reduce((n, v) => n + v[1], 0) / some.reduce((n, v) => n + v[0], 0);
+    };
+    return { low: middle(35, 50), high: middle(70, 90) };
+  });
+  must('smoke rises from a chimney and leans the way the wind blows, to the east', smoke.high - smoke.low > 8, JSON.stringify(smoke));
   must('beside the weather house, the next season is offered', await beside('weather-house') === 'Bring in autumn');
   await p.keyboard.press('e');
   must('it brings the season in, and offers the one after', await see(() => {
