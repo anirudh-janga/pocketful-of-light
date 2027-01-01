@@ -1,5 +1,5 @@
 """Packs the painted pieces of the garden for the game.
-python pack.py land|things|room|flowers|book FROM OUT    python pack.py list SPECIES FLOWERS LIST"""
+python pack.py land|things|room|life|flowers|book FROM OUT    python pack.py list SPECIES FLOWERS LIST"""
 import glob, json, os, sys
 import numpy as np
 from PIL import Image, ImageFilter
@@ -102,6 +102,16 @@ def room(shelves, sizes):
     return spots
 
 
+def life(src, out):
+    said = {}
+    for path in sorted(glob.glob(f'{src}/*.json')):
+        name = os.path.basename(path)[:-5]
+        said[name] = json.load(open(path))
+        save(Image.open(f'{src}/{name}.png').convert('RGBA'), f'{out}/{name}.webp', 88)
+    json.dump(said, open(f'{out}/life.json', 'w'))
+    print(sum(os.path.getsize(p) for p in glob.glob(f'{out}/*')) / 1e6, 'MB')
+
+
 def flowers(src, out):
     for path in sorted(glob.glob(f'{src}/*.json')):
         i = os.path.basename(path)[:-5]
@@ -140,4 +150,4 @@ if __name__ == '__main__':
         listing(a, b, sys.argv[4])
     else:
         os.makedirs(b, exist_ok=True)
-        dict(land=land, things=things, room=things, flowers=flowers, book=book)[what](a, b)
+        dict(land=land, things=things, room=things, life=life, flowers=flowers, book=book)[what](a, b)

@@ -2,10 +2,12 @@ import fs from 'node:fs';
 import { Room } from '../game/garden/atlas.ts';
 import { Beds, clump, firstPlants } from '../game/garden/beds.ts';
 import type { Flower } from '../game/garden/flowers.ts';
+import type { Picture } from '../game/garden/art.ts';
 import type { Spot } from '../game/garden/geo.ts';
 import { groundAt, uOf, vOf } from '../game/garden/geo.ts';
 import { HOME } from '../game/garden/home.ts';
 import { layGround, measure } from '../game/garden/lay.ts';
+import { Life } from '../game/garden/life.ts';
 import { Planting } from '../game/garden/planting.ts';
 import { floorOf, isOpen, wayTo } from '../game/garden/walk.ts';
 import { cornersOf, fill, frameAt, readFrames, writeFrames } from '../game/home/frames.ts';
@@ -16,6 +18,7 @@ const flowers = JSON.parse(fs.readFileSync('game/garden/flowers.json', 'utf8')) 
 const flower = (home: string): Flower => flowers.find((f) => f.home === home)!;
 
 // ---- the book
+must('all 230 flowers of Sunday Garden are here', flowers.length === 230);
 must('no flower is listed twice', new Set(flowers.map((f) => f.id)).size === flowers.length);
 for (const f of flowers) {
   must(`${f.id} has a name, a botanical name and a place it comes from`, !!f.name && !!f.latin && !!f.native && !!f.region);
@@ -51,22 +54,29 @@ const inRoom = floorOf(ROOM, layGround(ROOM));
 for (const t of ROOM.things) must(`the room knows what a ${t.is} is`, t.is in ROOM.kinds);
 must('you come into the room where you can stand', isOpen(inRoom, ...ROOM.start.at));
 must('the bed is not walked through', !isOpen(inRoom, -2.4, 1.2));
-for (const door of [ROOM.door.at, STREET_DOOR.at]) must('there is a way from the chair by the window to each door', !!wayTo(inRoom, [-2, 0], door));
+for (const door of [ROOM.door.at, STREET_DOOR.at])
+  must('there is a way from the chair by the window to each door', !!wayTo(inRoom, [-2, 0], door));
 WALLS.frames.forEach((f, k) => {
   const [a, , , d] = cornersOf(WALLS, f);
   must(`a tap on frame ${k} finds it`, frameAt(WALLS, (a[0] + d[0]) / 2, (a[1] + d[1]) / 2) === k);
   const [x, y, w, h] = fill(1600, 900, f);
-  must('a picture fills its frame and is not squeezed', Math.abs((w * 1600) / (h * 900) - f.w / f.h) < 1e-9 && x >= 0 && y >= 0 && x + w < 1.0001 && y + h < 1.0001);
+  must(
+    'a picture fills its frame and is not squeezed',
+    Math.abs((w * 1600) / (h * 900) - f.w / f.h) < 1e-9 && x >= 0 && y >= 0 && x + w < 1.0001 && y + h < 1.0001,
+  );
 });
 const hung = [7, null, 1767300000000, null, null, null, null];
 must('what hangs on the walls is kept', JSON.stringify(readFrames(writeFrames(hung), 7)) === JSON.stringify(hung));
-must('and spoiled notes leave the frames empty', [null, '', '{', '[]', '{"version":1,"pictures":["a"]}'].every((t) => readFrames(t, 7).every((id) => id === null)));
+must(
+  'and spoiled notes leave the frames empty',
+  [null, '', '{', '[]', '{"version":1,"pictures":["a"]}'].every((t) => readFrames(t, 7).every((id) => id === null)),
+);
 
 // ---- planting
 const beds = new Beds();
 const planting = new Planting(beds, { home: (x, y) => (wet(x, y) ? 'water' : 'land') });
 const pond = HOME.water[0].at;
-const act = (at: Spot, f: Flower, way: 'one' | 'clump' | 'take', dragging = false): ReturnType<Planting['touch']> => {
+const act = (at: Spot, f: Flower, way: 'one' | 'clump' | 'move' | 'take', dragging = false): ReturnType<Planting['touch']> => {
   planting.begin();
   const c = planting.touch(at, { flower: f, color: -1, way }, dragging);
   planting.done();
@@ -85,6 +95,26 @@ must('the garden is kept and comes back', again.read(beds.write()) && JSON.strin
 must('one is taken out', act([-9, 3], flower('land'), 'take').took.length === 1 && beds.plants.length === many - 1);
 beds.undo();
 must('and is there again after undo', beds.plants.length === many && !!beds.nearest(-9, 3, 0.1));
+const before = beds.write();
+planting.begin();
+const choice = { flower: flower('land'), color: 0, way: 'move' } as const;
+for (const x of [-9, -8.5, -8, -7]) planting.touch([x, 3], choice, true);
+planting.touch(pond, choice, true);
+planting.done();
+must('a flower moves with the finger, and not into the pond', !!beds.nearest(-7, 3, 0.01) && !beds.nearest(-9, 3, 0.1));
+must('and there are as many as before', beds.plants.length === many);
+beds.undo();
+must('moving is undone in one step', beds.write().length === before.length && !!beds.nearest(-9, 3, 0.01));
+beds.redo();
+must('and done again', !!beds.nearest(-7, 3, 0.01));
+beds.undo();
+for (let k = 0; k < 20; k++) act([-20 + k * 0.9, -2], flower('land'), 'one');
+const all = beds.write();
+for (let k = 0; k < 20; k++) beds.undo();
+must('twenty steps back', beds.plants.length === many);
+for (let k = 0; k < 20; k++) beds.redo();
+must('and twenty forward leave everything as it was', beds.write() === all);
+must('something new ends what could be done again', (beds.undo(), act([-9, 5], flower('land'), 'one'), !beds.canRedo));
 while (beds.canUndo) beds.undo();
 must('everything can be undone', beds.plants.length === 0);
 for (const odd of [null, '', '[]', '{"version":1}', '{"version":1,"names":["a"],"plants":[[0],[3,0,0,0,0],"x",null]}']) {
@@ -96,7 +126,43 @@ const apart = (id: string): number | undefined => flowers.find((f) => f.id === i
 for (const id of new Set([...HOME.beds, ...HOME.wild].flatMap((b) => b.with ?? [])))
   must(`${id}, which stands in a bed at first, is in the book`, !!apart(id));
 must('flowers stand in the beds when you first come', firstPlants(HOME.beds, apart).length > 40);
+const wildOnes = firstPlants(HOME.wild, apart);
+must('the lawn has flowers all over', HOME.wild.length > 30);
+must(
+  'no wild flower grows on a path',
+  wildOnes.every((p) => measure(HOME, ground, 'path', p.x, p.y) > 0),
+);
+for (const at of HOME.rabbits ?? []) must(`a rabbit can sit at ${at.join(', ')}`, isOpen(floor, ...at));
 must('a clump has as many spots as asked for', clump([0, 0], 0.2, 6, 1).length === 6);
+
+// ---- the animals, for ten minutes
+const picture = (kind: string): Picture => ({ cell: { layer: 0, x: 0, y: 0, w: kind.length, h: 1 }, x: 0, y: 0, ppu: 1 });
+const kinds = ['ducks', 'rabbits', 'fishes', 'butterflies', 'bees'];
+const world = {
+  water: (x: number, y: number) => measure(HOME, ground, 'water', x, y),
+  lawn: (x: number, y: number) => isOpen(floor, x, y) && !wet(x, y),
+  flower: (pick: number): Spot => [wildOnes[Math.floor(pick * wildOnes.length)].x, wildOnes[Math.floor(pick * wildOnes.length)].y],
+  ripple: () => undefined,
+};
+const life = new Life(picture, world, HOME.water[0].at, HOME.rabbits ?? []);
+const about = (kind: string, dusk = 0): { x: number; y: number }[] =>
+  life.draw(dusk).filter((s) => kinds.find((k) => k.length === s.picture.cell.w) === kind);
+const swum = new Set<string>();
+let allIn = true;
+let onLawn = true;
+for (let k = 0; k < 600 * 20; k++) {
+  const me = { x: Math.sin(k / 900) * 12, y: Math.cos(k / 700) * 9 };
+  life.live(1 / 20, me, 0);
+  if (k % 20) continue;
+  const inWater = [...about('ducks'), ...about('fishes')];
+  allIn &&= inWater.every((a) => world.water(a.x, a.y) < 0);
+  onLawn &&= about('rabbits').every((a) => world.lawn(a.x, a.y));
+  swum.add(`${Math.round(inWater[0].x)} ${Math.round(inWater[0].y)}`);
+}
+must('ducks and fish stay in the water', allIn);
+must('rabbits stay on dry, open ground', onLawn);
+must('the ducks get about', swum.size > 15, `${swum.size}`);
+must('bees and butterflies sleep at night', about('bees').length > 5 && !about('bees', 1).length && !about('butterflies', 1).length);
 
 // ---- the sheets
 const room = new Room(2);
@@ -108,3 +174,9 @@ must(
     cells.every((b, k) => i === k || a.layer !== b.layer || a.x + a.w <= b.x || b.x + b.w <= a.x || a.y + a.h <= b.y || b.y + b.h <= a.y),
   ),
 );
+must(
+  'and each begins where its smaller copies do',
+  cells.every((c) => c.x % 8 === 0 && c.y % 8 === 0),
+);
+room.clear(1);
+must('a sheet that was cleared can be used again', room.find(200, 300)?.layer === 1);

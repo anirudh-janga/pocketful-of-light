@@ -38,12 +38,15 @@ export function clump([x, y]: Spot, apart: number, many: number, seed: number): 
 }
 
 /** Fills round beds with flowers, as somebody did before you came. `apart` says how far apart a flower is planted, or nothing if there is no such flower. */
-export function firstPlants(beds: readonly { at: Spot; r: number; with?: string[] }[], apart: (id: string) => number | undefined): Plant[] {
+export function firstPlants(
+  beds: readonly { at: Spot; r: number; with?: string[]; thin?: number }[],
+  apart: (id: string) => number | undefined,
+): Plant[] {
   const out: Plant[] = [];
   const r = chance(5);
   for (const bed of beds) {
     const all = (bed.with ?? []).filter((id) => apart(id));
-    for (let i = 0; all.length && i < 40 + 60 * bed.r * bed.r; i++) {
+    for (let i = 0; all.length && i < (40 + 60 * bed.r * bed.r) * (bed.thin ?? 1); i++) {
       const id = all[i % all.length];
       const a = r() * 6.283;
       const d = Math.sqrt(r()) * (bed.r - 0.06);
@@ -58,6 +61,7 @@ export function firstPlants(beds: readonly { at: Spot; r: number; with?: string[
 export class Beds {
   private all: Plant[] = [];
   private readonly deeds: Deed[] = [];
+  private readonly undone: Deed[] = [];
   private open: Deed | null = null;
 
   get plants(): readonly Plant[] {
@@ -66,13 +70,19 @@ export class Beds {
   get canUndo(): boolean {
     return this.deeds.length > 0;
   }
+  get canRedo(): boolean {
+    return this.undone.length > 0;
+  }
 
   /** Whatever is done until `done` is undone together. */
   begin(): void {
     this.open = { put: [], took: [] };
   }
   done(): void {
-    if (this.open && (this.open.put.length || this.open.took.length)) this.deeds.push(this.open);
+    if (this.open && (this.open.put.length || this.open.took.length)) {
+      this.deeds.push(this.open);
+      this.undone.length = 0;
+    }
     if (this.deeds.length > MOST_UNDO) this.deeds.shift();
     this.open = null;
   }
@@ -91,7 +101,11 @@ export class Beds {
   }
   take(p: Plant): void {
     this.all = this.all.filter((q) => q !== p);
-    this.open?.took.push(p);
+    if (!this.open) return;
+    // what came and went again in one go never was
+    const fresh = this.open.put.indexOf(p);
+    if (fresh < 0) this.open.took.push(p);
+    else this.open.put.splice(fresh, 1);
   }
   /** The flower nearest to a spot, if one is within reach. */
   nearest(x: number, y: number, reach: number): Plant | null {
@@ -110,9 +124,20 @@ export class Beds {
   undo(): Deed | null {
     const d = this.deeds.pop();
     if (!d) return null;
-    const gone = new Set(d.put);
-    this.all = [...this.all.filter((p) => !gone.has(p)), ...d.took];
-    return { put: d.took, took: d.put };
+    this.undone.push(d);
+    return this.change({ put: d.took, took: d.put });
+  }
+  /** Does again what was taken back last. */
+  redo(): Deed | null {
+    const d = this.undone.pop();
+    if (!d) return null;
+    this.deeds.push(d);
+    return this.change(d);
+  }
+  private change(d: Deed): Deed {
+    const gone = new Set(d.took);
+    this.all = [...this.all.filter((p) => !gone.has(p)), ...d.put];
+    return d;
   }
 
   /** Short enough to keep thousands: flowers are named once, places are whole numbers. */

@@ -41,7 +41,8 @@ footer{display:flex;align-items:center;gap:12px;padding:6px 16px 6px 6px}
 .ways{grid-column:1/3;display:flex;background:var(--wash);border-radius:12px;padding:3px}
 .ways label{flex:1;display:grid;place-items:center;min-height:40px;border-radius:10px;cursor:pointer;white-space:nowrap}
 .ways label:has(:checked){background:var(--paper);box-shadow:0 1px 4px #3b2a1f40;font-weight:700}
-.tray>button:last-child{background:var(--wash)}
+.ways label{padding:0 4px;font-size:15px}
+.steps{display:flex;gap:4px}.steps button{width:44px;padding:0;display:grid;place-items:center;background:var(--wash)}.steps button:disabled{opacity:.4}.steps .redo svg{transform:scaleX(-1)}
 
 dialog.flowers{border:0;padding:0;margin:auto;width:min(760px,calc(100vw - 20px));max-width:none;height:min(860px,calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom)));max-height:none;
   border-radius:20px;background:var(--paper);color:inherit;box-shadow:0 20px 60px #0008;overflow:hidden}
@@ -62,3 +63,4 @@ dialog.flowers::backdrop{background:#15211aaa}
 @media(hover:hover){.grid button:hover{background:#efdcb2}}
 @media(prefers-reduced-motion:reduce){#say{transition:none}}
 .flowers .thanks{margin:22px 4px 4px;font-size:12px;opacity:.75;text-wrap:pretty}
+.bycolor{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 10px}.bycolor button{display:grid;place-items:center;width:48px;height:48px;padding:0;background:none}.bycolor .dot{width:34px;height:34px}

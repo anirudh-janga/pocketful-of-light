@@ -27,6 +27,8 @@ const LIVES: Record<Home, readonly Home[]> = { land: ['land', 'edge'], edge: ['e
 
 export class Planting {
   private last: Spot | null = null;
+  /** The flower in your hand, while you move it. */
+  private held: Plant | null = null;
   private seed = Math.floor(Math.random() * 1e9);
   readonly beds: Beds;
   private readonly ground: Ground;
@@ -39,6 +41,7 @@ export class Planting {
   begin(): void {
     this.beds.begin();
     this.last = null;
+    this.held = null;
   }
   done(): void {
     this.beds.done();
@@ -55,6 +58,7 @@ export class Planting {
       }
       return { put: [], took };
     }
+    if (way === 'move') return this.move(at);
     const apart = flower.apart;
     const step = way === 'clump' ? apart * 1.5 : apart;
     if (this.last && Math.hypot(at[0] - this.last[0], at[1] - this.last[1]) < step) return { put: [], took: [] };
@@ -88,5 +92,23 @@ export class Planting {
       put.push(p);
     }
     return { put, took: [], why: put.length || dragging ? undefined : 'There is no room left just here.' };
+  }
+
+  /** Takes up the flower that is touched, and carries it along wherever it can grow. */
+  private move(at: Spot): Change {
+    const p = this.held ?? this.beds.nearest(...at, REACH);
+    if (!p) return { put: [], took: [], why: this.last ? undefined : 'Touch a flower, and pull it to its new place.' };
+    const first = !this.held;
+    this.held = p;
+    this.last = at;
+    const home = this.ground.home(...at);
+    // it can go wherever it stands now, and wherever its kind is at home
+    const now = this.ground.home(p.x, p.y);
+    if (first || !home || (now === 'water') !== (home === 'water')) return { put: [], took: [] };
+    const moved = { ...p, x: Math.round(at[0] * 100) / 100, y: Math.round(at[1] * 100) / 100 };
+    this.beds.take(p);
+    this.beds.put(moved);
+    this.held = moved;
+    return { put: [moved], took: [p] };
   }
 }

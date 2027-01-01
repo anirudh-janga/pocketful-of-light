@@ -1,4 +1,4 @@
-import { FLOWERS, OTHERS, REGIONS } from './flowers.ts';
+import { COLORS, FLOWERS, OTHERS, REGIONS } from './flowers.ts';
 import type { Chapter, Flower } from './flowers.ts';
 import { dot, make } from './make.ts';
 // The flower book: an atlas of every flower that can be planted, by the part of the world it comes from and by its season.
@@ -68,12 +68,25 @@ export class Book {
     this.show(
       'The flower book',
       true,
+      make('h3', { textContent: 'By color' }),
+      make('div', { className: 'bycolor' }, ...COLORS.map((c) => this.color(c))),
       make('h3', { textContent: 'Where they come from' }),
       grid(REGIONS),
       make('h3', { textContent: 'When they bloom, and where they live' }),
       grid(OTHERS),
       make('p', { className: 'thanks', textContent: THANKS }),
     );
+  }
+
+  private color(c: (typeof COLORS)[number]): HTMLButtonElement {
+    const e = make('button', { type: 'button', ariaLabel: c.name, title: c.name }, dot(c.paint));
+    e.addEventListener('click', () => this.leaf(c));
+    return e;
+  }
+  /** Opens the book at a chapter. */
+  private leaf(c: Chapter): void {
+    this.show(c.name, false, this.flowers(FLOWERS.filter((f) => c.has(f))));
+    this.title.focus();
   }
 
   private chapter(c: Chapter): HTMLElement | null {
@@ -84,10 +97,7 @@ export class Book {
       c.name,
       make('small', { textContent: `${all.length} flower${all.length > 1 ? 's' : ''}` }),
     );
-    e.addEventListener('click', () => {
-      this.show(c.name, false, this.flowers(all));
-      this.title.focus();
-    });
+    e.addEventListener('click', () => this.leaf(c));
     return e;
   }
 
@@ -125,7 +135,13 @@ export class Book {
       this.contents();
       return;
     }
-    const all = FLOWERS.filter((f) => plain(`${f.name} ${f.latin} ${f.native}`).includes(words));
+    const colors = COLORS.filter((c) => words.split(' ').includes(c.id));
+    const rest = words
+      .split(' ')
+      .filter((w) => !COLORS.some((c) => c.id === w))
+      .join(' ');
+    const named = (f: Flower, w: string): boolean => plain(`${f.name} ${f.latin} ${f.native}`).includes(w);
+    const all = FLOWERS.filter((f) => named(f, words) || (colors.length > 0 && colors.every((c) => c.has(f)) && named(f, rest)));
     this.show(
       'Found',
       false,
