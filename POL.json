@@ -24,7 +24,12 @@
           "Nothing is repeated like bricks from a mold. Neighboring boards, stones, leaves, petals and animals differ in size, lean, color and wear.",
           "Wood is seen to be wood from across the lane and from half a metre: grain that follows each board and bends round its knots, end grain on the cut, boards of different tone, cracks, silver where rain reaches, dark where hands do. Painted, not a photograph, and never one brown with lines on it.",
           "Walls are seen to be made: lime plaster with the sweep of the trowel, patches, hairline cracks, damp at the foot, stains under sills, stone that shows at a corner; stones each with their own face, set in mortar that sits back. Never one flat color, never a pattern that repeats.",
-          "How it is made is being worked out by the camera thread and comes from POL-1213 (\"One painted look for everything\"). Use the method written there, and do not invent a second one. If its text is still missing here, do not start an asset."
+          "HOW IT IS MADE, found by the camera thread on 1 January 2027. The villagers have four things: a dark plum line round every shape, clean color, one soft shade that leans to violet, and patterns drawn on each piece. Everything else gets the same four, by the steps below. Use them, and do not invent a second way. The full text is village-camera/PAINTED-LOOK.md in the project files, with the scripts named here beside it. Numbers are not final until POL-1213 (\"One painted look for everything\") is done.",
+          "1. Lines. The camera draws them itself (`ink()` and `INK_F` in camera.js): after houses, train, animals and small things, before trees, grass and people, one pass reads 1/distance. Its second difference is zero on any flat wall and rises at outlines, corners and gaps. Outlines are strong and fade by 55 m, corners and gaps are softer and gone by 15 m, and the width varies slowly like a hand's pressure. By day the line multiplies the color below by (.34, .22, .24). An asset gets its lines for free if its edges are real geometry and its round shapes are round. Never paint outlines into a texture.",
+          "2. Surfaces (`drawn()` in src/finepack.py). Start from a CC0 photograph (Poly Haven), lay its tone in 3 or 4 clear steps with soft borders, and turn its dark hollows into drawn lines. Wood: grain lines that swing round knots, a few splits, laid along the longest side of each board, with rings on the ends. Plaster: nearly flat, with hairline cracks. Stone: tone steps and chips. Fur: short strokes. Feathers: rows. The pattern moves with its door or animal. A new surface is one photograph in `skin()` and one line in `drawn()`; making them all takes seconds.",
+          "3. Shapes (src/painted.py). Join the parts of an animal into one body with `melt()` (voxel remesh at 1 cm, then smoothing), and paint stripes and patches with `marks()`; eyes, beak and whiskers stay separate. A petal or leaf is a small card of 2 triangles out of which the shader cuts the shape, so that it is smooth at any distance; a geranium head is 15 florets, a tuft 13 leaves. Round things have at least 16 sides above 3 cm and 26 above 13 cm. Turn pieces that are built inside out before baking, or they come out black.",
+          "4. Color and light. Keep mottling of the material at 30 percent, or the corners of a mesh look stained. Even out the baked light between neighbors on a face (`even()` in solidpack.py) and keep real shadow borders. Multiply shade by about (.93, .86, 1.10) and sunlit places by (1.03, 1.0, .96).",
+          "Before an asset counts as done: photograph it beside a villager at 2 m and at 0.7 m, by day and by lamplight. No corners in a round outline, no stains, a line on every edge, a pattern that follows the piece, and the right pattern for the material: plaster must not look like bark, nor feathers like scales."
         ]
       },
       "asset": {
@@ -1202,7 +1207,7 @@
               "Find the way of painting that makes them one picture: how many tones, how soft their borders, where lines go and how thick, how color shifts from light to shade, how much of the surface shows at 12, 3 and 0.6 m.",
               "Make it a tool that any asset goes through, in the bake, the shared surfaces or the shader, so that the look can be tuned in one place for everything.",
               "Model the cat and the geraniums again as flowing natural forms, as the first proof. Their full stories are POL-1037 (\"Animals with fur, feathers and opinions\") and POL-1024 (\"Flowers in boxes, beds and baskets\").",
-              "Write the method into the standard `look` in place of its last point: the steps, the tool, its settings, a good and a bad example, and what it costs. The next agent must be able to follow it without asking."
+              "The first method is in the standard `look`. Put the final numbers, the costs and a good and a bad example there when the new light is baked. The next agent must be able to follow it without asking."
             ],
             "watch_out": [
               "Flattening everything can wipe out the detail Anirudh asked for. Detail stays; it is painted.",
@@ -1262,7 +1267,7 @@
               }
             ],
             "added": "Anirudh, 2027-01-01: \"we have to apply the same character painting style to every asset ... feels like a lego world\"",
-            "summary": ""
+            "summary": "1 January 2027: the method works and is written into the standard `look`. Still to come: the village's new light, before and after pictures, and costs, also on a real phone."
           },
           {
             "code": "POL-1016",

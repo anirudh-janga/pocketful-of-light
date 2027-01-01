@@ -57,7 +57,7 @@ Do it in the same pull request as the work.
 - **Doors open and close** for whoever uses them, in both views, and nobody passes through anything solid. The standard `door` says how.
 - **The train matters.** Walk through it to the engine, sit at a window, get off anywhere.
 - **No timers, scores or failing.** Errands are offered in talk and can be ignored. Coins are a thank you; no place, story or picture is locked behind them.
-- **One hand painted everything.** Every asset has the painted look of the villagers, with natural, flowing shapes. Nothing is blocky or like a toy. The standard `look` says how; no asset is begun before its method is written there.
+- **One hand painted everything.** Every asset has the painted look of the villagers, with natural, flowing shapes. Nothing is blocky or like a toy. The standard `look` says how, step by step.
 - **The look is a subtle painting.** Cozy and cute before realistic, animals most of all. Calm in large areas, rich when you lean in.
 - **Smooth before anything else.** If a thing is too heavy, make it lighter or leave it out.
 - **Sound is the real world:** recordings of water, wind, birds, animals, tools and trains. Nothing synthesized, nothing shrill.
