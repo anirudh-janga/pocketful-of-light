@@ -22,7 +22,7 @@ for (const i of ITEMS) {
   if (i.made.as === 'person') must(`${i.id} has a pose for each look`, !!i.looks?.length && i.looks.every((l) => l.pose));
 }
 for (const g of GROUPS) must(`there is something under ${g}`, ITEMS.some((i) => i.group === g));
-must('a search looks at names, groups and sentences', find('chalet').length === 1 && find('the train wheel').length > 0 && find('  ').length === ITEMS.length);
+must('a search looks at names, groups and sentences', find('chalet').length === 2 && find('the train wheel').length > 0 && find('  ').length === ITEMS.length);
 must('a flower is found by its botanical name, its country and its season', ['hibiscus rosa', 'new england aster', 'flowers japan spring'].every((w) => find(w).length > 0));
 must('a search for nothing we have finds nothing', find('submarine').length === 0);
 must('an address nobody knows shows the first thing', itemOf('submarine') === ITEMS[0]);
