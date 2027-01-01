@@ -1,7 +1,7 @@
 import type { Picture } from './art.ts';
 import { SHEET } from './atlas.ts';
 import type { Atlas } from './atlas.ts';
-import { farOf, uOf, vOf } from './geo.ts';
+import { RISE, farOf, uOf, vOf } from './geo.ts';
 import { corners, program } from './gpu.ts';
 import type { GL, Program } from './gpu.ts';
 import { SPRITE_F, SPRITE_V } from './shaders.ts';
@@ -143,11 +143,13 @@ export class Pictures {
     return this.lamps.reduce((sum, l) => sum + Math.max(0, 1 - ((x - l.x) ** 2 + (y - l.y) ** 2) / l.far ** 2) ** 2 * l.strong, 0);
   }
 
-  private put(s: Standing, shadow: boolean): void {
+  private put(s: Standing, mode: number): void {
+    const shadow = mode === SHADE && !!s.picture.shadow;
     const p = shadow ? s.picture.shadow! : s.picture;
     const k = s.size / p.ppu;
     const { cell } = p;
     const night = shadow ? undefined : s.picture.night;
+    this.atlas.look(cell.layer);
     if ((this.count + 1) * PER > this.data.length) {
       const more = new Float32Array(this.data.length * 2);
       more.set(this.data);
@@ -158,7 +160,8 @@ export class Pictures {
     const wide = cell.w * k;
     const flip = s.other && !shadow;
     d[i] = s.u;
-    d[i + 1] = s.v;
+    // the shadow of what is in the air lies on the ground, and its likeness is as deep in the water
+    d[i + 1] = s.v - (s.z ?? 0) * RISE * (mode === SHADE ? 1 : mode === MIRROR ? 2 : 0);
     d[i + 2] = s.bends ? s.x : 1e5;
     d[i + 3] = s.y;
     d[i + 4] = flip ? p.x * k : -p.x * k;
@@ -185,9 +188,8 @@ export class Pictures {
 
   private draw(what: readonly Standing[], mode: number, eye: Eye, hour: Hour, darken = false): void {
     const { gl, how } = this;
-    this.atlas.settle();
     this.count = 0;
-    for (const s of what) this.put(s, mode === SHADE && !!s.picture.shadow);
+    for (const s of what) this.put(s, mode);
     if (!this.count) return;
     gl.bindVertexArray(this.shape);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);

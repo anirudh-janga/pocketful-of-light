@@ -1,4 +1,4 @@
-import { chance, mix } from './geo.ts';
+import { chance, clamp, mix } from './geo.ts';
 import type { Spot } from './geo.ts';
 import type { Kind, Place, Thing } from './place.ts';
 // The traveler's own garden behind the house: a lawn to fill with flowers, a gravel path, and a pond with a landing.
@@ -153,65 +153,103 @@ const FURNITURE: Thing[] = [
   ).map((at, k): Thing => ({ is: 'step', at, other: k % 2 > 0, size: 0.9 + (k % 3) * 0.08 })),
 ];
 
+const PATHS: Place['paths'] = [
+  {
+    along: [
+      [-3, 12.2],
+      [-3.05, 9.6],
+      [-3, 6.2],
+      [-2.8, 3.4],
+      [-3.4, 0.4],
+      [-3.2, -3],
+      [-1.6, -6.2],
+      [1.6, -8.6],
+      [6, -9.6],
+      [11, -9],
+    ],
+    wide: 0.44,
+  },
+  {
+    along: [
+      [-2.9, 4.4],
+      [-0.6, 5.2],
+      [1.8, 6.2],
+      [5.2, 6.5],
+    ],
+    wide: 0.3,
+  },
+  {
+    along: [
+      [-3.05, 9.9],
+      [-5.6, 10.4],
+      [-9.3, 10.9],
+    ],
+    wide: 0.28,
+  },
+  {
+    along: [
+      [-3.05, 9.7],
+      [0, 10.6],
+      [3.2, 11.4],
+      [5.2, 11.6],
+    ],
+    wide: 0.28,
+  },
+  {
+    along: [
+      [-3.3, -2],
+      [-7, -3],
+      [-11, -2.4],
+      [-14.6, 0.6],
+      [-15.6, 4.6],
+      [-13.4, 8.4],
+      [-9.6, 10.7],
+    ],
+    wide: 0.3,
+  },
+];
+
+/** Small flowers that came up in the lawn by themselves, in loose drifts clear of the paths and the water, so that there is something to find wherever you walk. */
+function lawnFlowers(): Place['wild'] {
+  const r = chance(41);
+  const all: Place['wild'] = [];
+  const kinds = [
+    ['daisy'],
+    ['cowslip', 'daisy'],
+    ['harebell', 'daisy'],
+    ['crocus'],
+    ['poppy', 'cornflower'],
+    ['windflower', 'sweet-violet'],
+  ];
+  const walked = ([x, y]: Spot): number =>
+    Math.min(
+      ...PATHS.flatMap(({ along }) =>
+        along.slice(1).map(([bx, by], k) => {
+          const [ax, ay] = along[k];
+          const t = clamp(((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2), 0, 1);
+          return Math.hypot(x - mix(ax, bx, t), y - mix(ay, by, t));
+        }),
+      ),
+    );
+  for (let k = 0; k < 700 && all.length < 34; k++) {
+    const at: Spot = [(r() * 2 - 1) * (W - 2), mix(FRONT + 2, BACK - 2, r())];
+    const wide = 0.7 + r() * 0.9;
+    const clear =
+      walked(at) > wide + 0.45 &&
+      WATER.every((w) => Math.hypot(at[0] - w.at[0], at[1] - w.at[1]) > w.r + wide + 0.9) &&
+      Math.hypot(at[0] - HOUSE[0], at[1] - HOUSE[1]) > 3.6 + wide &&
+      FURNITURE.every((t) => Math.hypot(at[0] - t.at[0], at[1] - t.at[1]) > wide + 0.5) &&
+      all.every((o) => Math.hypot(at[0] - o.at[0], at[1] - o.at[1]) > 4);
+    if (clear) all.push({ at, r: wide, with: kinds[all.length % kinds.length], thin: 0.16 });
+  }
+  return all;
+}
+
 export const HOME: Place = {
   from: [-W - 15, FRONT - 14],
   to: [W + 15, BACK + 14],
   inner: [-W + 0.35, FRONT + 0.35, W - 0.35, BACK - 0.35],
-  paths: [
-    {
-      along: [
-        [-3, 12.2],
-        [-3.05, 9.6],
-        [-3, 6.2],
-        [-2.8, 3.4],
-        [-3.4, 0.4],
-        [-3.2, -3],
-        [-1.6, -6.2],
-        [1.6, -8.6],
-        [6, -9.6],
-        [11, -9],
-      ],
-      wide: 0.44,
-    },
-    {
-      along: [
-        [-2.9, 4.4],
-        [-0.6, 5.2],
-        [1.8, 6.2],
-        [5.2, 6.5],
-      ],
-      wide: 0.3,
-    },
-    {
-      along: [
-        [-3.05, 9.9],
-        [-5.6, 10.4],
-        [-9.3, 10.9],
-      ],
-      wide: 0.28,
-    },
-    {
-      along: [
-        [-3.05, 9.7],
-        [0, 10.6],
-        [3.2, 11.4],
-        [5.2, 11.6],
-      ],
-      wide: 0.28,
-    },
-    {
-      along: [
-        [-3.3, -2],
-        [-7, -3],
-        [-11, -2.4],
-        [-14.6, 0.6],
-        [-15.6, 4.6],
-        [-13.4, 8.4],
-        [-9.6, 10.7],
-      ],
-      wide: 0.3,
-    },
-  ],
+  paths: PATHS,
   beds: [
     { at: [-5.3, 11.9], r: 0.42, with: ['lavender'] },
     { at: [-5.9, 12], r: 0.4, with: ['lavender'] },
@@ -243,9 +281,17 @@ export const HOME: Place = {
     { at: [20, -12.2], r: 2.3, with: ['rudbeckia', 'echinacea', 'grass'] },
     { at: [23.2, -9.6], r: 1.6, with: ['goldenrod', 'echinacea', 'grass'] },
     { at: [17.4, 15.6], r: 1.8, with: ['cosmos', 'scabious', 'grass'] },
+    ...lawnFlowers(),
   ],
   kinds: KINDS,
   things: [...FURNITURE, ...TREES, ...SHORE, ...fences(), ...longGrass([...TREES, ...SHORE]), ...wood()],
   start: { at: [-3, 11.3], way: -Math.PI / 2 },
   door: { at: [-3, 11.6], near: 0.8 },
+  rabbits: [
+    [-10, 4],
+    [-11.2, 3],
+    [6.5, 8.5],
+    [-16, -8],
+    [16, -10],
+  ],
 };

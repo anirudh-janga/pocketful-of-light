@@ -48,7 +48,7 @@ play(4329, 'garden.html', 'document.querySelector("dialog.choose")', async (p, m
   must('two fingers or a drag while planting do not move the view', await p.evaluate(() => !garden.sight.free));
   await run(12);
   await shot('garden-planted');
-  await p.click('.tray > button:last-child');
+  await p.click('.tray [aria-label=Undo]');
   must('undo takes the whole line back', await plants() === had);
   await p.mouse.click(120, 320);
   const kept = await plants();
