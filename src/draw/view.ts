@@ -119,8 +119,9 @@ export class View {
     this.turnYear(dt);
     this.sky.set(state.hour, year.season);
     this.sky.follow(cam.position);
-    this.turns.on = this.mirror.spare = this.spares || this.riding; // on a ride the whole valley goes by, which is the most there is to draw
-    this.crowd.lake = this.mirror.level(cam);
+    this.turns.lake = this.mirror.spare = this.spares;
+    this.turns.shades = this.spares || this.riding; // on a ride the whole valley goes by, which is the most there is to draw
+    this.crowd.lake = this.mirror.level(cam) === null ? null : this.mirror.box;
     this.crowd.speck = (SMALLEST * size.h) / this.mirror.high;
     this.crowd.draw(drawn(beings, year, state), cam, size.h, dt);
     light.uHomes.value = this.crowd.homely;
@@ -129,7 +130,7 @@ export class View {
     const { without } = this;
     if (without.has('grass')) this.meadow.hide();
     this.crowd.group.visible = !without.has('things');
-    if ((this.turns.on || this.crowd.sending) && this.crowd.group.visible) this.crowd.send(this.renderer, cam);
+    if ((this.turns.shades || this.crowd.sending) && this.crowd.group.visible) this.crowd.send(this.renderer, cam);
     const due = this.turns.next(cam, light.uSun.value, this.rolling(cam));
     const lake = due.water && this.crowd.lake !== null;
     this.extra = this.crowd.busy ? 'a new shape' : due.shade ? (lake ? 'both' : 'shadows') : lake ? 'lake' : 'nothing';
