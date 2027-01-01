@@ -131,7 +131,7 @@ export const lakeWater = (landGlsl: string): string => `${HEAD} ${landGlsl}
   }
   ${FINISH} }`;
 /**
- * Running water, after film of a mountain stream (references/films.json). White water stays where it is, over a stone or a drop:
+ * Running water, after film of a mountain stream. White water stays where it is, over a stone or a drop:
  * it swells and dies down again. Only thin glints travel with the stream. Between them it is clear.
  * What travels has one speed in each layer, and the two layers are mixed by how steep it is. With a speed that changes from spot to
  * spot, a pattern is pulled out further with every minute, until it is finer than a dot and flickers.
