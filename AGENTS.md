@@ -12,9 +12,10 @@ then iPad and Mac. This file says the rules for working on it. Keep it true: cha
 
 On 1 January 2027 the game turned from a live 3D valley into this painted world. Until the first wave of the plan is done:
 
-- **The painted game is not in this repository yet.** Its sources are in the project's shared files, `/mnt/project-files/`. `plan.context` in
-  `POL.json` says which folder holds what. Bringing them here is the first work.
-- **`src/`, `legacy/` and the pages `index.html`, `catalogue.html` and `style.html` are the old 3D valley.** It stays online only until the painted
+- **The painted game is moving in.** `village.html` with `game/village/` is the village and the endless line seen from above, as in the trial, line for line:
+  it is left out of lint until it is made clean. The camera and the studio's scripts are still in the project's shared files, `/mnt/project-files/`.
+  `plan.context` in `POL.json` says which folder holds what.
+- **`src/`, `legacy/` and the other pages, that is `index.html`, `catalogue.html` and `style.html` are the old 3D valley.** It stays online only until the painted
   game is at the front door, and is then removed. Do not add to it, mend it or tidy it.
 
 ## The work
@@ -77,7 +78,7 @@ The world and its names are made up. What is in it is learned from real things, 
 
 ## How it is built
 
-What the first wave brings here, and where it goes:
+What the first wave brings here, and where it goes. `studio/` holds only the store so far:
 
 ```
 game/           the painted game: a page, WebGL2 and no drawing library
@@ -126,7 +127,7 @@ test/  check/   checks without and with a browser
 | `npm run next` | The story to work on now, with its standards |
 | `npm test` | Lint, types, the plan and the rules of the project, without a browser |
 | `npm run build` | Builds the site into `dist/` |
-| `npm run check` | Plays the built game in a browser. Until the first wave brings checks for the painted game, this plays the old valley |
+| `npm run check` | Plays the built game in a browser, the painted village and the old valley. `-- village` for the village alone, about 10 seconds |
 | `npm run verify` | All of these for a pull request. If only `POL.json` or a guide changed, it runs the tests alone |
 | `npm run art:send -- FOLDER PLACE NAME` | Puts a folder of finished art into the store |
 | `npm run sounds -- day` | Cuts a recording again from its original, by its recipe in `check/cut-sounds.cjs` |
@@ -141,7 +142,7 @@ test/  check/   checks without and with a browser
 
 `npm run verify` keeps the pictures of a run in a fresh folder under `visual-review/`, with a `prompt.md` that says what to look for. `REVIEW_STORY=POL-1016` adds that
 story's checks and standards. Look at each picture, write an honest finding for each in `report.json`, and run `npm run review`. A green automated run alone is never a visual approval.
-It only knows the old valley until its checks are rewritten in the first wave. Until then, a pull request for the painted game shows its own pictures, before and after, from the same spot.
+Of the painted game it knows three views so far. A pull request for the painted game also shows its own pictures, before and after, from the same spot.
 
 ## Pull requests
 

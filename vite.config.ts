@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 import type { Plugin } from 'vite';
-// Three pages: the demo world, the catalogue of everything in it, and the art style by itself.
+// The painted village, and the three pages of the old valley: its world, the catalogue of everything in it, and the art style by itself.
 
 /**
  * The page and its makers (src/detail/maker.ts) need the same drawings of things. Left alone, Vite packs a worker
@@ -35,7 +35,7 @@ export default defineConfig({
     // a maker has no document to put a preload in, so only the pages name theirs
     modulePreload: { resolveDependencies: (_file, needs, { hostType }) => (hostType === 'html' ? needs : []) },
     rolldownOptions: {
-      input: ['index.html', 'catalogue.html', 'style.html'],
+      input: ['index.html', 'village.html', 'catalogue.html', 'style.html'],
       // the drawing library is most of the download and seldom changes, so whoever comes back keeps the one they have
       output: { codeSplitting: { groups: [{ name: 'three', test: /node_modules[\\/]three[\\/]/ }] } },
     },

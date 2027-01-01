@@ -50,6 +50,10 @@ Published on radio aporee with the Public Domain Mark 1.0: https://archive.org/d
 Published on radio aporee with the Public Domain Mark 1.0: https://archive.org/details/aporee_53305_60903 and
 https://archive.org/details/aporee_58159_66684. The game plays one knock for each wheel at a joint of the rails, and one puff for each quarter turn of the engine's wheels.
 
+## The painted village
+
+The pack `lantern-halt/sound` in the store of art holds smaller copies of bell, day, duck, knock, night, puff, rolling, sheep and stream.
+
 ## What was done with them
 
 They were shortened, filtered, levelled and joined into loops for this game. How dawn, day, the animals, the bell and the train were cut is in `check/cut-sounds.cjs`.
