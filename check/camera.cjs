@@ -53,7 +53,7 @@ const hands = () => {
   };
 };
 
-play(4331, 'village.html', READY, async (p, must) => {
+play(4333, 'village.html', READY, async (p, must) => {
   const failed = [];
   p.on('response', (r) => r.status() >= 400 && failed.push(r.url()));
   await p.setViewportSize({ width: 390, height: 844 });

@@ -30,6 +30,13 @@
     },
     {
       "place": "home-garden",
+      "name": "life",
+      "hash": "8f4fb6e24856a972706d79b88e3e3a86f2eea5b48ccea913a4f9ea70110771ea",
+      "size": 446613,
+      "files": 6
+    },
+    {
+      "place": "home-garden",
       "name": "room",
       "hash": "ebf70d7faa1ada04617cd0f07c20873e2125d02095fe10bd90ebf8687a8d3a6f",
       "size": 335541,

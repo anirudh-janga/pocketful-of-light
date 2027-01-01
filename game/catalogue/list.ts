@@ -1,4 +1,4 @@
-import { FLOWERS, REGIONS } from '../garden/flowers.ts';
+import { COLORS, FLOWERS, REGIONS } from '../garden/flowers.ts';
 import type { Flower } from '../garden/flowers.ts';
 // Everything the catalogue shows, in order. A new asset is one entry here; the page, its address, the search and the
 // checks follow by themselves. Its model is named as the camera names it in the art store. Flowers come from the garden's own list.
@@ -63,7 +63,7 @@ const SEASON: Record<string, string> = { spring: 'spring', summer: 'summer', aut
 const PLACE = { land: 'in a bed', edge: 'at the edge of the pond', water: 'on the pond' } as const;
 const and = (all: readonly string[]): string => all.join(', ').replace(/, ([^,]*)$/, ' and $1');
 const flower = (f: Flower): Item => ({
-  id: f.id, name: f.name, group: from(REGIONS.find((r) => r.id === f.region)!.name), also: `${f.latin} ${f.native} ${f.seasons.join(' ')}`,
+  id: f.id, name: f.name, group: from(REGIONS.find((r) => r.id === f.region)!.name), also: `${f.latin} ${f.native} ${f.seasons.join(' ')} ${COLORS.filter((c) => c.has(f)).map((c) => c.id).join(' ')}`,
   about: `Blooms in ${f.seasons.length > 3 ? 'every season' : and(f.seasons.map((s) => SEASON[s]))}, ${PLACE[f.home]}.`, made: { as: 'flower', flower: f },
 });
 
