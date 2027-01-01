@@ -11,7 +11,7 @@
       "The time is about 1930, and never named: steam, letters, lamps and gramophones, no war and no news.",
       "Real things, gently painted. Shape, joints, movement and wear come from real ones. Color and light are those of a quiet, hand-painted countryside film."
     ],
-    "context": "READ THIS FIRST. This plan is for the agents who build the game, not for Anirudh to read. It was written afresh on 1 January 2027, when the game turned from a live 3D valley into a painted world seen from above, with a camera that puts you inside it. The plan before it is kept whole in archive/valley-plan.json, with the reason each of its stories closed and where its idea went.\n\nANIRUDH'S WORDS, newest first. They win over everything else here.\n- 1 January 2027: \"We also need to first setup scene before camera view is displayed, right now i see the trees pop up for example, for every asset we need the highest quality blender asset, extremely detailed, like the tree leaves for example, engine wheels etc, we also need depth of field effect, write the pol json for this direction and rewrite everything, remove dead 3d code we can always restore from git history\"\n- 1 January 2027, on the camera: \"This looks great, overall i think the quality of blender assets in photo view needs much more detail but thus is great\"\n- \"Pol.json is not for me, it's for you and future agents, details with instructions, carry the vision and theme of the game in every story, each story as a shippable pr, capturing every detail and working progressively towards a highly complex and incredibly vast map with visually stunning details inspired by real world, modelled after real world in blender and stitched together in our game and story\"\n- \"I want detailed maps which can seem endless, lazy loaded, want to [shock] players with detail, depth, vastness of the map\"\n- On pictures: \"they should be able to take from anywhere\". Fixed photo spots were turned down.\n- On the villagers and the camera: the player can show people the album, or complete small missions for them to earn coins to spend. Maybe a photo shop that develops prints. Film simulations that change the tone. A control to change the perspective.\n- On the train: \"riding the train was one of the important parts of the gameplay\". Walk through it, the engine included, with beautiful details outside.\n- On the characters, shown six ways to draw them: \"Yes go with countryside film\".\n- On inside: \"if player character goes inside a home, other unique characters with names, backstories and routines etc\".\n- On speed, on an iPhone: \"Performance is butter smooth, with the train moving its 29 fps but 60 otherwise\".\n- Earlier, and still true: cute and cozy before realistic; base everything on real things; perfectly tuned natural sound; no choppiness and no jank; agents decide by themselves and Anirudh gives feedback now and then; small pull requests, merged often; never delete a story.\n\nWHAT THE GAME IS\n- From above: the world is a painting made in Blender, cut into tiles that are fetched as you come near. You walk in it, people pass behind and in front of things, and day turns to lamplight.\n- Through the camera: raise it anywhere and the same place stands around you in true 3D, made from the same Blender models with their light baked in. Frame, focus, choose a film, take the picture.\n- On the train: board, walk through the carriages to the engine, sit at a window, get off anywhere along the line.\n- The people: flat, hand-drawn figures with names, stories and a day of 24 hours.\n\nWHERE THINGS STAND on 1 January 2027. Everything works, in separate trials, and none of it is in this repository yet. The project files (/mnt/project-files/, shared by every thread of the project) hold the sources:\n- village-camera/ : the newest village and the camera. site-out.tgz is what the camera adds; HANDOVER.md, src/README.md say how it is made.\n- village-2d-big/ : Blender scripts of the village (art.py, more.py, big.py, world.py), the detailed train (train3d.py, cars3d.py), the land along the line (journey.py), packing (pack2.py, pack3.py, pack4.py, patch4.py), and site-train/, the game on the endless ring.\n- character-styles/ : the people. rig/ draws them, cast/NOTE.md says how.\nThe links to play the trials are in the project memory (photography, train-and-endless-land). The first wave brings everything together here as one game.\n\nHOW TO WORK\n- `npm run next` prints the next open story with its standards in full. Take it, unless its assignee names a thread, or a story in `after` is still open.\n- One story is one pull request that leaves the game better and playable. If it grows past that, ship the first useful part, and write the rest as a new story.\n- Each story has: goal (what the player gets), vision (why it belongs in this game; keep it in mind for every small choice), study (what to look at in the real world first), build (the steps), watch_out (what has gone wrong before), standards (names from plan.standards that it must meet), checks (how we know it is done), carries (ideas taken over from the old plan; their briefs are in archive/valley-plan.json).\n- Rough first, then fine. Put a quick, playable version in the player's hands before the long renders, but never publish it in place of something better.\n- Anirudh tries the game on an iPhone, held upright. Judge it there first, then iPad and Mac.\n- Never invent a result. A check nobody could do stays pending, with what is missing.\n- Anything Anirudh says looks odd goes ahead of the next story.\n- A machine here has 4 cores, 15 GB of memory and no graphics chip. Run one Blender job at a time. Split long renders into parts that can be resumed, and keep unfinished parts under /mnt/project-files/studio/, because a run may end before they do.",
+    "context": "READ THIS FIRST. This plan is for the agents who build the game, not for Anirudh to read. It was written afresh on 1 January 2027, when the game turned from a live 3D valley into a painted world seen from above, with a camera that puts you inside it. The plan before it is kept whole in archive/valley-plan.json, with the reason each of its stories closed and where its idea went.\n\nANIRUDH'S WORDS, newest first. They win over everything else here.\n- 1 January 2027, the bar for the whole game: \"Here is what i expect: a very high quality game with real camera controls like f stop, real film simulations etc, use real world pictures and recreate in blender with our visual and art style, give depth to characters, give attention to minute details, water falls [etc] everything should be accurate to real world\"\n- 1 January 2027: \"Doors need to open and close, characters are going through the door\"\n- 1 January 2027: \"We also need to first setup scene before camera view is displayed, right now i see the trees pop up for example, for every asset we need the highest quality blender asset, extremely detailed, like the tree leaves for example, engine wheels etc, we also need depth of field effect, write the pol json for this direction and rewrite everything, remove dead 3d code we can always restore from git history\"\n- 1 January 2027, on the camera: \"This looks great, overall i think the quality of blender assets in photo view needs much more detail but thus is great\"\n- \"Pol.json is not for me, it's for you and future agents, details with instructions, carry the vision and theme of the game in every story, each story as a shippable pr, capturing every detail and working progressively towards a highly complex and incredibly vast map with visually stunning details inspired by real world, modelled after real world in blender and stitched together in our game and story\"\n- \"I want detailed maps which can seem endless, lazy loaded, want to [shock] players with detail, depth, vastness of the map\"\n- On pictures: \"they should be able to take from anywhere\". Fixed photo spots were turned down.\n- On the villagers and the camera: the player can show people the album, or complete small missions for them to earn coins to spend. Maybe a photo shop that develops prints. Film simulations that change the tone. A control to change the perspective.\n- On the train: \"riding the train was one of the important parts of the gameplay\". Walk through it, the engine included, with beautiful details outside.\n- On the characters, shown six ways to draw them: \"Yes go with countryside film\".\n- On inside: \"if player character goes inside a home, other unique characters with names, backstories and routines etc\".\n- On speed, on an iPhone: \"Performance is butter smooth, with the train moving its 29 fps but 60 otherwise\".\n- Earlier, and still true: cute and cozy before realistic; base everything on real things; perfectly tuned natural sound; no choppiness and no jank; agents decide by themselves and Anirudh gives feedback now and then; small pull requests, merged often; never delete a story.\n\nWHAT THE GAME IS\n- From above: the world is a painting made in Blender, cut into tiles that are fetched as you come near. You walk in it, people pass behind and in front of things, and day turns to lamplight.\n- Through the camera: raise it anywhere and the same place stands around you in true 3D, made from the same Blender models with their light baked in. Frame, focus, choose a film, take the picture.\n- On the train: board, walk through the carriages to the engine, sit at a window, get off anywhere along the line.\n- The people: flat, hand-drawn figures with names, stories and a day of 24 hours.\n\nWHERE THINGS STAND on 1 January 2027. Everything works, in separate trials, and none of it is in this repository yet. The project files (/mnt/project-files/, shared by every thread of the project) hold the sources:\n- village-camera/ : the newest village and the camera. site-out.tgz is what the camera adds; HANDOVER.md, src/README.md say how it is made.\n- village-2d-big/ : Blender scripts of the village (art.py, more.py, big.py, world.py), the detailed train (train3d.py, cars3d.py), the land along the line (journey.py), packing (pack2.py, pack3.py, pack4.py, patch4.py), and site-train/, the game on the endless ring.\n- character-styles/ : the people. rig/ draws them, cast/NOTE.md says how.\nThe links to play the trials are in the project memory (photography, train-and-endless-land). The first wave brings everything together here as one game.\n\nHOW TO WORK\n- `npm run next` prints the next open story with its standards in full. Take it, unless its assignee names a thread, or a story in `after` is still open.\n- One story is one pull request that leaves the game better and playable. If it grows past that, ship the first useful part, and write the rest as a new story.\n- Each story has: goal (what the player gets), vision (why it belongs in this game; keep it in mind for every small choice), study (what to look at in the real world first), build (the steps), watch_out (what has gone wrong before), standards (names from plan.standards that it must meet), checks (how we know it is done), carries (ideas taken over from the old plan; their briefs are in archive/valley-plan.json).\n- Rough first, then fine. Put a quick, playable version in the player's hands before the long renders, but never publish it in place of something better.\n- Anirudh tries the game on an iPhone, held upright. Judge it there first, then iPad and Mac.\n- Never invent a result. A check nobody could do stays pending, with what is missing.\n- Anything Anirudh says looks odd goes ahead of the next story.\n- A machine here has 4 cores, 15 GB of memory and no graphics chip. Run one Blender job at a time. Split long renders into parts that can be resumed, and keep unfinished parts under /mnt/project-files/studio/, because a run may end before they do.",
     "standards": {
       "asset": {
         "title": "Every object, close up",
@@ -27,7 +27,20 @@
           "What moves, moves as the real one does, about its real pivot. Every part that shows while it moves is modeled, the back included.",
           "Outer size and footprint are those of the view from above, so that walking and pictures agree.",
           "Cozy and gently painted. Rounder and kinder than life, calm in large areas, never noisy and never photographic.",
-          "Costs, for now: a house 60,000 to 90,000 triangles, day and lamplight pictures of 2048, 1.5 to 2.5 MB, about 10 minutes to bake. A railway carriage about 100,000 triangles (measured). The shared surfaces 2 to 4 MB, once for the whole world. The house figures are aims until POL-1019 (\"The bakery front\") has measured them; put the measured ones here then."
+          "Costs, for now: a house 60,000 to 90,000 triangles, day and lamplight pictures of 2048, 1.5 to 2.5 MB, about 10 minutes to bake. A railway carriage about 100,000 triangles (measured). The shared surfaces 2 to 4 MB, once for the whole world. The house figures are aims until POL-1019 (\"The bakery front\") has measured them; put the measured ones here then. First finished house, the chalet of POL-1020, measured on 1 January 2027: 147,000 triangles, two pictures of 2048 (620 KB by day, 770 KB by lamplight), 2.0 MB of shape, 24 minutes to bake on 4 busy cores, loaded within 34 m; the shared surfaces 2.6 MB. So the aims above are too low for triangles and time. Final numbers follow with the whole set."
+        ]
+      },
+      "real": {
+        "title": "True to the real world",
+        "about": "Anirudh: \"everything should be accurate to real world\", \"give attention to minute details\", \"with our visual and art style\". Accurate means how a thing is built, how big it is, how it moves, sounds and ages. The look stays ours: a subtle painting, cozy before realistic.",
+        "points": [
+          "Real pictures first. Gather at least three photographs of real ones from different sides, one of them very close, and film if it moves. Use what may be used, credited as references/README.md says, and only look at the rest. The Blender model is built beside them, and the pull request shows them together.",
+          "Measure. Write down three true sizes or times (a step is 17 cm high, water falls 5 m in one second, a cow walks about 1 m a second), and hold the model and its movement to them within a tenth. Where the painted world is rounder on purpose, say so.",
+          "It works as the real one works. Water runs downhill and comes from somewhere, smoke leaves by a flue, a hinge carries its door, a rod drives its wheel, a plant grows in the soil and light it needs, a shadow falls from the light that is there.",
+          "Name ten minute details that only somebody who knows the thing would miss, and make them: the drip under a sill, the polish on a handrail, the string round a parcel, the one slate that was replaced.",
+          "Things age by use, weather and care: worn where feet and hands go, green where it stays wet, pale where sun falls, mended by somebody with what they had.",
+          "A mistake in how the world works is a fault like a broken picture, and is mended first. If the truth and calm play cannot both be had, calm wins, and the story says what was changed.",
+          "Inspired, not copied: several real examples mixed, no real town, brand, sign or person."
         ]
       },
       "camera": {
@@ -37,10 +50,24 @@
           "The scene is set before the curtain opens. Nothing is shown until everything in view is there, at the level of detail that belongs to its distance, all the way round, with its light and its people. Until then the player sees a short, pretty wait, such as the camera being lifted and the finder clearing, never a half-built place.",
           "Nothing appears, disappears or changes shape while the camera is up. Turning round shows a finished world. Walking with the camera brings finer detail in unseen: made ready first, then blended so that no one could point to the moment.",
           "Most of it is already there. What is near is fetched quietly while the player walks, so that raising the camera usually takes well under a second.",
-          "Depth of field like a real lens. The subject is sharp; what is nearer and farther softens with distance from it, more with a longer lens, a wider aperture and a closer subject. Lights out of focus become soft round discs. No halos, no grainy fringe and no sharp cut-out edges around a near post or a head.",
+          "Depth of field like a real lens. It is driven by the f-stop and the focal length, as the standard `lens` says. The subject is sharp; what is nearer and farther softens with distance from it, more with a longer lens, a wider aperture and a closer subject. Lights out of focus become soft round discs. No halos, no grainy fringe and no sharp cut-out edges around a near post or a head.",
           "Tap to focus. Focus glides, as a hand turns a ring. Faces are found first, the nearer eye sharp. A wide landscape can be sharp from front to back.",
           "The picture that is kept is at full quality, whatever the finder had to do to stay smooth, and shows exactly what was framed.",
           "Any place, any angle, any hour. A player who lies down in the grass, or looks straight up into a tree, finds something worth a picture."
+        ]
+      },
+      "lens": {
+        "title": "A real camera in the hands",
+        "about": "Anirudh: \"real camera controls like f stop, real film simulations\". Every control does to the picture what it does on a real camera, and nobody has to touch one.",
+        "points": [
+          "The camera is a full-frame one held upright: 24 x 36 mm, cut to 24 x 32 for our 3:4 picture. All figures come from that one size, kept in one place in the code.",
+          "Aperture in real stops: f/1.4, 2, 2.8, 4, 5.6, 8, 11, 16. Blur follows the lens formula. For opening N, focal length f, subject at s and a thing at d, the blur disc on the film is f² / (N (s - f)) times |d - s| / d. Two values to test with: 50 mm, f/1.8, subject at 2 m, far background gives 0.71 mm, which is 43 dots of a 1440 wide picture; at f/8 it gives 0.16 mm, 10 dots.",
+          "Focal length is the true angle of view. Upright and 32 mm high: 24 mm sees 67 degrees from top to bottom, 35 mm 49, 50 mm 35, 85 mm 21, 135 mm 13.5. A long lens brings things near and stacks the hills; it does not change where the player stands.",
+          "Shutter time decides movement: 1/1000 freezes a splash, 1/30 softens a walker, 1 second turns a waterfall to silk and a train to a ribbon. Only what moves is smeared, along its real path. A long time in the hand shakes; resting the camera on something, as POL-1039 (\"A better hold on the camera\") allows, holds it still.",
+          "ISO decides grain. Each film has a speed of its own; pushing it gives more grain and more contrast, as in a real darkroom.",
+          "Aperture, shutter and ISO are tied by exposure: one stop of one is one stop of another. A small meter shows over and under. The same scene at f/2 and 1/500 is as bright as at f/8 and 1/30, only its softness and movement differ.",
+          "Point and shoot always works. Automatic is where everyone starts: it finds the face, sets the exposure and picks sensible values. Any one setting can be held while the others follow. The numbers stay small and out of the way until they are touched.",
+          "The finder shows what the picture will be, except that it can only hint at long times. The picture keeps its numbers: lens, f-stop, time, ISO, film. They are printed on the back, and errands can ask for them in plain words (\"the water like silk\")."
         ]
       },
       "painting": {
@@ -62,6 +89,10 @@
           "Drawn in the countryside film look that Anirudh chose: flat shapes, soft shade, drawn lines, faces drawn in 2D. Use character-styles/rig: a costume in WHO, a photo pose in SIG, colors in PAL and FILM.",
           "Real clothes for the work they do, worn where that work wears them. No two people share a silhouette.",
           "A name, a trade, a home, a way of talking, a small secret, and somebody they care about. Five pieces of story, told over several visits. Short lines, dry and kind. Nobody explains the game.",
+          "Depth, written down before anything is drawn: what they want, what they are afraid of, what they believe that is not true, what they would never say aloud, and one thing about them that does not fit the rest. Trade and time are studied from real lives of that work, never from a type.",
+          "Shown before told. At least three habits of the body that are theirs alone (how they hold a cup, where they put their hat, what they do when they think nobody looks), two things they always carry, and hands that show their work. Their room, their clothes and their walk agree with their story.",
+          "They know each other. Each has an opinion of at least three others, and it is not the same as what those think of them. They talk together when the player is not part of it.",
+          "They remember and change. What the player said, showed or did comes up again days later. Over the five pieces of story something in their life moves on, and it can be seen in their day, their face or their room.",
           "A day of 24 hours in places that suit them, with a line for each. They walk there on real paths, and the day still makes sense if the player follows them all through it.",
           "Sheets for the view from above (16 directions; walk, stand, work, sit, talk, blink), for the camera at eye level (8 directions), and close portraits with five moods.",
           "Size: the five of Lantern Halt have 25 portrait views, about 6.6 MB each. Everyone else has 9 views and at most 2.5 MB."
@@ -274,6 +305,24 @@
         "by": "Anirudh",
         "what": "Doors open and close for whoever uses them, in both views, and nobody passes through anything solid.",
         "why": "\"Doors need to open and close, characters are going through the door\". It is the standard `door`, carried by every story about homes, buildings, people and trains."
+      },
+      {
+        "date": "2027-01-01",
+        "by": "Anirudh",
+        "what": "A very high quality game: real camera controls, real film simulations, real pictures rebuilt in Blender in our own style, deep characters, minute details, and a world that works as the real one does.",
+        "why": "Anirudh's own bar for the whole game. It is carried by the standards `real`, `lens`, `asset` and `person`."
+      },
+      {
+        "date": "2027-01-01",
+        "by": "claude",
+        "what": "\"Accurate\" is read as how things are built, sized, move, sound and age. The look stays a subtle painting, and people stay in the countryside film look.",
+        "why": "Anirudh asks for real accuracy and for our art style in one sentence, and chose both looks before."
+      },
+      {
+        "date": "2027-01-01",
+        "by": "claude",
+        "what": "The camera has true f-stops, times, ISO and focal lengths, and an automatic mode that everyone starts with.",
+        "why": "Real controls were asked for, and the game stays one that a first-time player can simply point and shoot."
       }
     ],
     "waves": [
@@ -516,7 +565,8 @@
               "Compute the circle of confusion from the real depth of each dot. Blur near and far apart from each other, near over far, so that a near post spreads softly over the scene and a sharp head has no glow around it.",
               "Out of focus, lamps and glints become round soft discs, a little brighter at night.",
               "A lighter version for the finder and a fine one for the picture that is kept, which must look the same.",
-              "Aperture is one small control, with words instead of numbers: \"one face\", \"a few friends\", \"everything\"."
+              "Aperture is a ring of real stops, f/1.4 to f/16, in place of Sharp, Soft and Dreamy. The blur comes from the formula and the test values in the standard `lens`, with the focal length of the finder.",
+              "Automatic picks a stop that suits the subject: wide for one face, closed down for a group or a view. Whoever never touches the ring still gets a good picture."
             ],
             "watch_out": [
               "The first version left a grainy fringe around near posts and hanging lights (see pictures/12-the-square.jpg in village-camera/)."
@@ -552,6 +602,12 @@
               {
                 "id": "POL-1005.4",
                 "text": "The finder stays within the budget, and the kept picture looks as the finder promised.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1005.5",
+                "text": "The two test values of the standard `lens` are met within a tenth, and a strip of one portrait at all eight stops is in the pull request.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -1122,6 +1178,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "smooth",
               "ship"
             ],
@@ -1267,6 +1324,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "door",
               "ship"
             ],
@@ -1314,6 +1372,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "door",
               "ship"
             ],
@@ -1366,6 +1425,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "ship"
             ],
             "after": [
@@ -1413,6 +1473,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "smooth",
               "ship"
             ],
@@ -1479,6 +1540,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "smooth",
               "ship"
             ],
@@ -1545,6 +1607,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "ship"
             ],
             "after": [
@@ -1588,6 +1651,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "ship"
             ],
@@ -1664,6 +1728,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "smooth",
               "ship"
             ],
@@ -1715,6 +1780,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "interior",
               "smooth",
               "door",
@@ -1780,6 +1846,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "ship"
             ],
             "after": [
@@ -1837,6 +1904,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "door",
               "ship"
             ],
@@ -1890,6 +1958,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "door",
               "ship"
             ],
@@ -1938,6 +2007,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "door",
               "ship"
             ],
@@ -1988,6 +2058,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "door",
               "ship"
             ],
@@ -2045,6 +2116,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "door",
               "ship"
             ],
@@ -2096,6 +2168,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "ship"
             ],
             "after": [
@@ -2153,6 +2226,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "camera",
               "smooth",
               "ship"
@@ -2198,6 +2272,135 @@
             "summary": ""
           },
           {
+            "code": "POL-1210",
+            "title": "Falling water",
+            "status": "todo",
+            "assignee": "",
+            "goal": "Stand by the fall, and feel that it weighs something.",
+            "vision": "Anirudh named waterfalls. Painted water that slides down like a cloth is the quickest way to lose somebody's trust. Real falling water is heavy, late and never the same twice.",
+            "study": "Film and photographs of at least three real falls: a thin one from a high ledge, a broad one over steps, a mill race. Watch one clump of water from lip to pool and time it. Look at the lip, the middle, the foot, the rock beside it and the stream below.",
+            "build": [
+              "Get the time right first. Water leaves the lip with the speed of its stream and then falls: 1 m takes 0.45 seconds, 5 m takes 1.0, 20 m takes 2.0 or a little longer, since spray is held back by air. It speeds up on the way, so it stretches, thins and tears.",
+              "Build it in parts, in Blender and in the shader: smooth glassy lip where the rock shows through; a sheet that breaks into ropes; arrowheads of white that overtake each other; mist that drifts with the wind; a boil at the foot, rings and foam that travel out and fade; a stream that carries them off.",
+              "Water touches rock: it splits on ledges, clings, drips late. The rock beside it is dark, wet and green with moss and ferns; farther off it is dry.",
+              "Amount follows weather: more and browner after rain, thin after dry days, icicles in Snowbell.",
+              "Light: white against shade, clear at the lip, a rainbow in the mist only when the sun is behind the viewer and low enough (42 degrees round the point opposite the sun).",
+              "From above it is the same fall, calmer, moving at the same speed. Its sound is a recording of a fall of its size, deeper when near, hushed behind a rock.",
+              "Put it to work in the gorge beyond the village and at the mill race; POL-1172 (\"Ledges, ferns and two falls\") and every later stream use it."
+            ],
+            "watch_out": [
+              "A picture that scrolls downward at one speed is what we do not want.",
+              "Anirudh: \"we don't want jittery experience\". It moves without trembling, also from far off and while riding past.",
+              "Thousands of see-through layers are slow on a phone. Few layers, well drawn, and count what they cost."
+            ],
+            "standards": [
+              "real",
+              "asset",
+              "camera",
+              "sound",
+              "smooth",
+              "ship"
+            ],
+            "after": [
+              "POL-1035"
+            ],
+            "carries": [],
+            "checks": [
+              {
+                "id": "POL-1210.1",
+                "text": "A clump followed by a check from lip to pool takes the real time, within a tenth, for falls of 1, 5 and 20 m.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1210.2",
+                "text": "Beside film of a real fall of that height, a second agent finds no part that moves wrongly.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1210.3",
+                "text": "Pictures at 1/1000 and at 1 second look like real ones at those times, once POL-1208 (\"Shutter, ISO and exposure\") is there. Until then this stays pending.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1210.4",
+                "text": "Water comes from somewhere and goes somewhere, and can be followed on foot from spring to lake.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1210.5",
+                "text": "Its cost in the finder and from above is counted and within the standard `smooth`.",
+                "status": "pending",
+                "evidence": ""
+              }
+            ],
+            "added": "Anirudh, 2027-01-01: \"give depth to characters, give attention to minute details, water falls wtc everything should be accurate to real world\"",
+            "summary": ""
+          },
+          {
+            "code": "POL-1211",
+            "title": "One wind for the whole valley",
+            "status": "todo",
+            "assignee": "",
+            "goal": "Smoke leans, washing lifts, and the grass answers a moment later.",
+            "vision": "You cannot see wind, only everything it touches. When all of it agrees, the valley feels like one place.",
+            "study": "The Beaufort scale, which says what leaves, smoke, flags and water do at each strength. Film of smoke from chimneys on a still morning and in a breeze, washing on a line, barley in gusts, steam from an engine standing and running.",
+            "build": [
+              "One wind for the world: direction, strength and gusts that travel across the land, by hour, weather and place. Mornings are still, afternoons draw up the valley, evenings down.",
+              "Everything asks the same wind, each by its weight: smoke and steam, grass and barley in waves, leaves from the twig outward, flags, washing, hair and hat ribbons, lamp flames, ripples, falling petals, mist at the falls.",
+              "Smoke rises because it is warm, slows, spreads and leans; steam from the engine fades as it cools, sooner on a dry day. Smoke comes only from a chimney with a fire under it.",
+              "Both views show the same gust at the same moment, and the sound of the trees follows it."
+            ],
+            "watch_out": [
+              "Anirudh likes calm. Most of the time it is hardly a breeze.",
+              "Things that move with one rhythm look like machines. Let weight and delay differ."
+            ],
+            "standards": [
+              "real",
+              "painting",
+              "camera",
+              "sound",
+              "smooth",
+              "ship"
+            ],
+            "after": [
+              "POL-1021",
+              "POL-1023"
+            ],
+            "carries": [],
+            "checks": [
+              {
+                "id": "POL-1211.1",
+                "text": "In ten random pictures, everything the wind touches leans the same way.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1211.2",
+                "text": "A gust can be seen crossing the meadow and then reaching the trees.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1211.3",
+                "text": "At each strength used, smoke, leaves and water do what the Beaufort scale says.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1211.4",
+                "text": "The cost in the finder and from above is counted and within the standard `smooth`.",
+                "status": "pending",
+                "evidence": ""
+              }
+            ],
+            "added": "Anirudh, 2027-01-01: \"give depth to characters, give attention to minute details, water falls wtc everything should be accurate to real world\"",
+            "summary": ""
+          },
+          {
             "code": "POL-1036",
             "title": "Sky, mountains and light",
             "status": "todo",
@@ -2212,6 +2415,7 @@
               "Bake day and lamplight, look at it on the bench of POL-1018 (\"A bench to look at each model on\"), mend what looks weakest, twice. Then render the tiles of the view from above again where it stands, so that both views show the same thing."
             ],
             "standards": [
+              "real",
               "camera",
               "ship"
             ],
@@ -2280,6 +2484,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "ship"
             ],
             "after": [
@@ -2384,12 +2589,13 @@
             "goal": "Kneel, stretch, lean and turn until the picture is right.",
             "vision": "Anirudh asked for a control to change the perspective: \"take pictures from unique angles\" was the first idea of this game.",
             "build": [
-              "One thumb looks around, the other has a small wheel for height (lying, kneeling, standing, arms up, on a wall) and one for the lens. Upright and wide. Everything else stays out of the way.",
+              "One thumb looks around, the other has a small wheel for height (lying, kneeling, standing, arms up, on a wall) and one for the lens. Upright and wide. Everything else stays out of the way. The rings for f-stop, time and ISO fold out from the lens when wanted, and fold away again.",
               "A faint line shows when the horizon is level. A grid for those who like it.",
               "Step softly left, right, nearer and farther without lowering the camera.",
               "Lean on what is there: on a bridge wall, a table, a window sill, the camera rests and can go lower."
             ],
             "standards": [
+              "lens",
               "camera",
               "smooth",
               "ship"
@@ -2421,17 +2627,136 @@
             "summary": ""
           },
           {
+            "code": "POL-1208",
+            "title": "Shutter, ISO and exposure",
+            "status": "todo",
+            "assignee": "thread \"Take pictures in the village\"",
+            "goal": "Freeze a drop of water, or let the whole fall turn to silk.",
+            "vision": "A picture is made of time as well as light. A player who learns that on the mill race will look at real water differently for the rest of their life.",
+            "study": "How a real camera ties aperture, time and ISO. Pictures of one waterfall at 1/1000, 1/60, 1/8 and 2 seconds; a train passing at 1/30; people walking at dusk.",
+            "build": [
+              "Give each scene a true brightness in stops, by hour, weather and lamp: bright sun about 15, open shade 12, a lamplit room 5 or 6, a street by night 3 or 4 (ISO 100). Keep them as data.",
+              "Automatic exposure reads the finder, a face first. Hold any of aperture, time or ISO and the rest follow. Exposure compensation is a small wheel of thirds of a stop, with a meter beside it.",
+              "Time: draw the kept picture as the sum of many moments between opening and closing, moving only what moves (people, animals, water, smoke, train, leaves, stars). More moments for longer times, spread so that no steps show. Sixteen to 48 drawn moments are expected to be enough. The finder cannot do this live: it hints at the movement, and the picture appears after a short, pretty wait, like a print coming up.",
+              "Times from 1/1000 to 4 seconds. Held in the hand, anything slower than one over the focal length shakes a little. Rested on something it is still.",
+              "ISO 100 to 3200 sets the grain of the film in it. Bright and dark parts are lost the way POL-1040 (\"Films with a character of their own\") says."
+            ],
+            "watch_out": [
+              "Our light is baked and already looks well exposed at every hour. The true brightness must drive the camera's numbers without making evenings black in automatic.",
+              "Summing moments costs time. The camera thread expects a few seconds on a phone, not measured yet. Do it after the shutter sound, in slices, so that the game goes on smoothly.",
+              "Do not smear the whole picture: a still house behind silk water has to stay sharp."
+            ],
+            "standards": [
+              "lens",
+              "camera",
+              "smooth",
+              "ship"
+            ],
+            "after": [
+              "POL-1005"
+            ],
+            "carries": [],
+            "checks": [
+              {
+                "id": "POL-1208.1",
+                "text": "Equal exposures are equally bright: eight pairs of aperture and time differ by less than a tenth of a stop.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1208.2",
+                "text": "Water, a walking villager and the passing train at 1/1000, 1/60, 1/8 and 1 second are on one sheet, beside real photographs at those times.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1208.3",
+                "text": "Automatic gives a well exposed picture in forty random places and hours, without a touch.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1208.4",
+                "text": "The player can hold one setting and understands what the others do, without reading anything. Written down from what Anirudh says.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1208.5",
+                "text": "Making a picture of 2 seconds leaves the game smooth on the phone, and how long it takes is written down.",
+                "status": "pending",
+                "evidence": ""
+              }
+            ],
+            "added": "Anirudh, 2027-01-01: \"a very high quality game with real camera controls like f stop, real film simulations etc\"",
+            "summary": ""
+          },
+          {
+            "code": "POL-1209",
+            "title": "Lenses with a real focal length",
+            "status": "todo",
+            "assignee": "thread \"Take pictures in the village\"",
+            "goal": "Put on the long lens, and the mountain steps up behind the chapel.",
+            "vision": "Choosing a lens is choosing how close to stand to somebody. Ines will say it better in the darkroom van.",
+            "study": "One scene taken with 24, 35, 50, 85 and 135 mm from one spot, and one face kept at the same size with each.",
+            "build": [
+              "Five lenses, 24, 35, 50, 85 and 135 mm, in place of a free zoom from nowhere. A pinch still glides between them and comes to rest softly on each.",
+              "Each has its true angle of view, its widest stop (f/2.8, 2, 1.4, 1.4, 2), its nearest focus, and a little of its own character: darker corners wide open, a soft bend in straight lines at 24 mm, blur discs that turn to lemons near the edge.",
+              "Make sure the land holds up at 135 mm: what is far off is now looked at as if from a fifth of the distance, so the level of detail has to follow the focal length and not only the distance.",
+              "All five are there from the start. The look of each on the camera is modeled, with its rings and engraved numbers."
+            ],
+            "watch_out": [
+              "POL-1004 (\"The scene is set before the curtain opens\") decides what is fetched by distance. With a long lens it must ask for the finer level before the lens is on, or trees will pop again."
+            ],
+            "standards": [
+              "lens",
+              "camera",
+              "asset",
+              "real",
+              "smooth",
+              "ship"
+            ],
+            "after": [
+              "POL-1005",
+              "POL-1017"
+            ],
+            "carries": [],
+            "checks": [
+              {
+                "id": "POL-1209.1",
+                "text": "Angles of view measured in the game are within half a degree of the standard `lens`.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1209.2",
+                "text": "Five pictures of one face at the same size show the background change as in the real series.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1209.3",
+                "text": "At 135 mm, thirty random far views show no coarse model, and nothing changes shape while the lens turns.",
+                "status": "pending",
+                "evidence": ""
+              }
+            ],
+            "added": "Anirudh, 2027-01-01: \"a very high quality game with real camera controls like f stop, real film simulations etc\"",
+            "summary": ""
+          },
+          {
             "code": "POL-1040",
             "title": "Films with a character of their own",
             "status": "todo",
-            "assignee": "",
+            "assignee": "thread \"Take pictures in the village\"",
             "goal": "Choosing a film is choosing a mood.",
             "vision": "Film simulations were Anirudh's wish. A film says how you felt, where the plain picture says what was there.",
-            "study": "The look of slide film, faded prints, silver prints and hand-tinted postcards. Library of Congress photochroms are free to look at.",
+            "study": "How real film answers light: characteristic curves, spectral sensitivity and grain in the makers' published data sheets for slide film, color negative, black and white and instant film. Then the look of slides, faded prints, silver prints and hand-tinted postcards; Library of Congress photochroms are free to look at.",
             "build": [
-              "Tune the six there are (Plain, Alpine, Honey, Old station, Night train, Ink) from real behavior: how film rolls off in bright places, holds color in shadow, glows round lamps, and shows grain.",
+              "Build a film the way film works, in this order: light in stops, a curve for each color layer with its toe and shoulder, colors of one layer leaking into another, red glow where bright light bounces back through the film, and grain that is strongest in the middle tones and grows with the film's speed.",
+              "Lay the six there are (Plain, Alpine, Honey, Old station, Night train, Ink) on it, each following one real kind: Alpine a fine-grained slide film, Honey a warm portrait negative, Old station a faded print, Night train a fast tungsten film, Ink a classic silver film, with a yellow, orange or red filter to darken the sky.",
               "Add four, each with somebody who loves it: Snowlight for winter, Harbor for blue evenings, Tea garden for soft greens, First color, like hand-tinted postcards of 1900.",
-              "Each film is a small data file: curve, color mix, glow, grain. Invented names only.",
+              "Each film is a small data file: speed, curves, color mix, glow, grain, and the real kind it was learned from. Invented names only.",
               "The finder shows the film live, and the negative stays plain, so a picture can be printed again on another film."
             ],
             "watch_out": [
@@ -2461,6 +2786,12 @@
               {
                 "id": "POL-1040.3",
                 "text": "Grain sits in the picture, not on the screen, and does not crawl in the finder.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1040.4",
+                "text": "A gray scale of eleven stops and a card of 24 colors through each film are in the pull request, beside the published curve of the kind it follows. Over and underexposed by two stops, each film fails the way that kind does.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -2516,6 +2847,63 @@
                 "evidence": ""
               }
             ],
+            "summary": ""
+          },
+          {
+            "code": "POL-1212",
+            "title": "Five neighbors, known for years",
+            "status": "todo",
+            "assignee": "",
+            "goal": "The longer you stay, the less you are a guest.",
+            "vision": "Anirudh: \"give depth to characters\". Marta, Anselm, Juna, Teodor and Pia are the first people anyone meets. They set how much everyone else along the line will be worth knowing.",
+            "study": "Real lives of village bakers, station masters, millers and boat builders of 1900 to 1930, told by themselves: oral histories, letters, diaries. What they ate, feared, sang, mended and kept.",
+            "build": [
+              "For each of the five write a life on two pages, kept with the game's words: the points on depth in the standard `person`, ten dates, what they lost, what they are proud of, what they think of each of the other four.",
+              "Keep everything that is already told about them, and let it deepen: the thirty-one winters of Marta, the clock of Anselm, Juna's white map, the bee doors of Teodor, Pia's boat Almost.",
+              "Give each three habits of the body of their own, drawn for both views, two things they always carry, and hands that show their work.",
+              "Let their days touch: Juna brings flour dust home, Anselm buys one roll too many, two of them do not speak on Tuesdays. Ten small scenes between them happen whether or not the player is there.",
+              "They remember: ten kinds of thing the player can do that somebody mentions days later. After each piece of story something stays changed in their day or their room."
+            ],
+            "watch_out": [
+              "Depth is not sadness. Dry, kind and funny comes first, and nobody explains themselves.",
+              "Lines stay short. What can be seen should not be said."
+            ],
+            "standards": [
+              "person",
+              "door",
+              "ship"
+            ],
+            "after": [
+              "POL-1007"
+            ],
+            "carries": [],
+            "checks": [
+              {
+                "id": "POL-1212.1",
+                "text": "Lines with the names taken away: a second agent says who speaks in nine of ten.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1212.2",
+                "text": "Watched for one day without talking, each of the five can be described by what they want.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1212.3",
+                "text": "The ten scenes happen over a week, from above and through the camera, and nobody is in two places.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1212.4",
+                "text": "Something the player did on the first day comes up again on a later one, for each of the five.",
+                "status": "pending",
+                "evidence": ""
+              }
+            ],
+            "added": "Anirudh, 2027-01-01: \"give depth to characters, give attention to minute details, water falls wtc everything should be accurate to real world\"",
             "summary": ""
           },
           {
@@ -2624,7 +3012,9 @@
               "She sells film, frames and paper, and buys prints for the postcard stand. Passengers pick postcards, and sometimes one comes back from far down the line with a note."
             ],
             "standards": [
+              "lens",
               "asset",
+              "real",
               "interior",
               "person",
               "mission",
@@ -2736,6 +3126,7 @@
             "standards": [
               "mission",
               "asset",
+              "real",
               "ship"
             ],
             "after": [
@@ -2846,6 +3237,7 @@
               "The picture of a room must reach above the chimney."
             ],
             "standards": [
+              "real",
               "interior",
               "smooth",
               "door",
@@ -2900,6 +3292,7 @@
             "standards": [
               "interior",
               "asset",
+              "real",
               "door",
               "ship",
               "person"
@@ -2948,6 +3341,7 @@
             "standards": [
               "interior",
               "asset",
+              "real",
               "door",
               "ship",
               "person"
@@ -2994,6 +3388,7 @@
             "standards": [
               "interior",
               "asset",
+              "real",
               "door",
               "ship",
               "person"
@@ -3046,6 +3441,7 @@
             "standards": [
               "interior",
               "asset",
+              "real",
               "door",
               "ship",
               "person"
@@ -3092,6 +3488,7 @@
             "standards": [
               "interior",
               "asset",
+              "real",
               "door",
               "ship",
               "person"
@@ -3140,6 +3537,7 @@
             "standards": [
               "interior",
               "asset",
+              "real",
               "door",
               "ship"
             ],
@@ -3190,6 +3588,7 @@
             "standards": [
               "interior",
               "asset",
+              "real",
               "door",
               "ship"
             ],
@@ -3234,6 +3633,7 @@
             "standards": [
               "interior",
               "asset",
+              "real",
               "door",
               "ship"
             ],
@@ -3284,6 +3684,7 @@
             "standards": [
               "interior",
               "asset",
+              "real",
               "door",
               "ship"
             ],
@@ -3341,6 +3742,7 @@
             "standards": [
               "interior",
               "asset",
+              "real",
               "door",
               "ship"
             ],
@@ -3388,6 +3790,7 @@
             "vision": "\"They should be able to take from anywhere.\" Anywhere includes a viaduct at sunset.",
             "build": [
               "Make the first stretch beyond the village (pasture, gorge with viaduct and fall, lake, hamlet, lavender, woods) into models with baked light, as solid.py does for the village, tile by tile.",
+              "The fall in the gorge is that of POL-1210 (\"Falling water\").",
               "Landscape has its own rule of detail: what is beside the line and where one can walk meets the standard for objects; what is across the gorge needs the right shapes and light.",
               "Hills and sky change along the way: near ridges are models, far ones a picture for each stretch, blended as you travel.",
               "Raising the camera in the moving train works for a whole ride. Load ahead by the train's speed."
@@ -3395,13 +3798,15 @@
             "standards": [
               "camera",
               "asset",
+              "real",
               "smooth",
               "ship"
             ],
             "after": [
               "POL-1004",
               "POL-1022",
-              "POL-1023"
+              "POL-1023",
+              "POL-1210"
             ],
             "carries": [
               "POL-283",
@@ -3452,6 +3857,7 @@
             "standards": [
               "camera",
               "asset",
+              "real",
               "smooth",
               "ship"
             ],
@@ -3632,6 +4038,7 @@
             "standards": [
               "person",
               "asset",
+              "real",
               "sound",
               "door",
               "ship"
@@ -3783,6 +4190,7 @@
               "Rain on the roof. The dining car's glasses, very faintly."
             ],
             "standards": [
+              "real",
               "sound",
               "ship"
             ],
@@ -3887,10 +4295,12 @@
             "study": "Rain on lakes, stone, thatch and cloth; where a rainbow stands; people sheltering.",
             "build": [
               "Weather drawn as layers over the same pictures, so that no second set is needed: cloud shadow, mist in the valley, soft rain, heavy rain, clearing. Wet ground darkens and shines; drips from eaves; rings on water; drops on the finder's glass.",
+              "Rain falls and leans with the wind of POL-1211 (\"One wind for the whole valley\"): large drops at about 8 m a second, drizzle at 2. Streams and falls swell afterwards.",
               "People change their day: umbrellas, a shared doorway, washing brought in late.",
               "After it: steam from the roofs, snails, and seldom a rainbow where one can really be."
             ],
             "standards": [
+              "real",
               "painting",
               "camera",
               "sound",
@@ -3898,7 +4308,8 @@
               "ship"
             ],
             "after": [
-              "POL-1060"
+              "POL-1060",
+              "POL-1211"
             ],
             "carries": [
               "POL-926"
@@ -3945,6 +4356,7 @@
               "Gentle music is a question for Anirudh. Until they want it there is none, except what people here really play."
             ],
             "standards": [
+              "real",
               "sound",
               "ship"
             ],
@@ -3986,15 +4398,18 @@
             "build": [
               "Fireflies over the long grass in the right hours, moths round lamps, bats, glow of a late window with somebody's shadow passing.",
               "Real stars turning slowly, now and then a falling one, moonlight that changes with the phase.",
-              "Long exposure: rest the camera on something, and light draws lines, such as the night train crossing the viaduct."
+              "Long exposure, by POL-1208 (\"Shutter, ISO and exposure\"): rest the camera on something, and light draws lines, such as the night train crossing the viaduct."
             ],
             "standards": [
+              "real",
+              "lens",
               "camera",
               "sound",
               "ship"
             ],
             "after": [
-              "POL-1005"
+              "POL-1005",
+              "POL-1208"
             ],
             "carries": [
               "POL-168",
@@ -4039,6 +4454,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "person",
               "camera",
               "door",
@@ -4163,6 +4579,7 @@
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
+              "real",
               "place",
               "painting",
               "door",
@@ -4215,6 +4632,7 @@
               "painting",
               "camera",
               "asset",
+              "real",
               "smooth",
               "ship"
             ],
@@ -4261,6 +4679,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "smooth",
               "ship"
@@ -4307,6 +4726,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "camera",
               "smooth",
               "door",
@@ -4360,6 +4780,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -4410,6 +4831,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -4462,6 +4884,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -4517,6 +4940,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "person",
               "door",
               "ship"
@@ -4601,6 +5025,12 @@
                 "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1082.6",
+                "text": "Each has the depth the standard asks for, written down before drawing: want, fear, mistaken belief, what goes unsaid, and what does not fit. Somebody who only watches for a day can name the want.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -4619,6 +5049,7 @@
             "standards": [
               "interior",
               "asset",
+              "real",
               "door",
               "ship"
             ],
@@ -4707,6 +5138,7 @@
               "Walk it for an hour at four times of day, and mend what is weakest."
             ],
             "standards": [
+              "real",
               "place",
               "painting",
               "camera",
@@ -4784,6 +5216,7 @@
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
+              "real",
               "place",
               "painting",
               "door",
@@ -4837,6 +5270,7 @@
               "painting",
               "camera",
               "asset",
+              "real",
               "smooth",
               "ship"
             ],
@@ -4883,6 +5317,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "smooth",
               "ship"
@@ -4930,6 +5365,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "camera",
               "smooth",
               "door",
@@ -4983,6 +5419,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -5035,6 +5472,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -5090,6 +5528,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -5143,6 +5582,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "person",
               "door",
               "ship"
@@ -5226,6 +5666,12 @@
                 "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1094.6",
+                "text": "Each has the depth the standard asks for, written down before drawing: want, fear, mistaken belief, what goes unsaid, and what does not fit. Somebody who only watches for a day can name the want.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -5244,6 +5690,7 @@
             "standards": [
               "interior",
               "asset",
+              "real",
               "door",
               "ship"
             ],
@@ -5331,6 +5778,7 @@
               "Walk it for an hour at four times of day, and mend what is weakest."
             ],
             "standards": [
+              "real",
               "place",
               "painting",
               "camera",
@@ -5411,6 +5859,7 @@
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
+              "real",
               "place",
               "painting",
               "door",
@@ -5464,6 +5913,7 @@
               "painting",
               "camera",
               "asset",
+              "real",
               "smooth",
               "ship"
             ],
@@ -5507,6 +5957,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "smooth",
               "ship"
@@ -5556,6 +6007,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "camera",
               "smooth",
               "door",
@@ -5609,6 +6061,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -5661,6 +6114,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -5714,6 +6168,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -5769,6 +6224,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "person",
               "door",
               "ship"
@@ -5852,6 +6308,12 @@
                 "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1106.6",
+                "text": "Each has the depth the standard asks for, written down before drawing: want, fear, mistaken belief, what goes unsaid, and what does not fit. Somebody who only watches for a day can name the want.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -5870,6 +6332,7 @@
             "standards": [
               "interior",
               "asset",
+              "real",
               "door",
               "ship"
             ],
@@ -5957,6 +6420,7 @@
               "Walk it for an hour at four times of day, and mend what is weakest."
             ],
             "standards": [
+              "real",
               "place",
               "painting",
               "camera",
@@ -6037,6 +6501,7 @@
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
+              "real",
               "place",
               "painting",
               "door",
@@ -6090,6 +6555,7 @@
               "painting",
               "camera",
               "asset",
+              "real",
               "smooth",
               "ship"
             ],
@@ -6133,6 +6599,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "smooth",
               "ship"
@@ -6179,6 +6646,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "camera",
               "smooth",
               "door",
@@ -6233,6 +6701,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -6286,6 +6755,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -6339,6 +6809,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -6395,6 +6866,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "person",
               "door",
               "ship"
@@ -6479,6 +6951,12 @@
                 "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1118.6",
+                "text": "Each has the depth the standard asks for, written down before drawing: want, fear, mistaken belief, what goes unsaid, and what does not fit. Somebody who only watches for a day can name the want.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -6497,6 +6975,7 @@
             "standards": [
               "interior",
               "asset",
+              "real",
               "door",
               "ship"
             ],
@@ -6584,6 +7063,7 @@
               "Walk it for an hour at four times of day, and mend what is weakest."
             ],
             "standards": [
+              "real",
               "place",
               "painting",
               "camera",
@@ -6664,6 +7144,7 @@
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
+              "real",
               "place",
               "painting",
               "door",
@@ -6717,6 +7198,7 @@
               "painting",
               "camera",
               "asset",
+              "real",
               "smooth",
               "ship"
             ],
@@ -6762,6 +7244,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "smooth",
               "ship"
@@ -6811,6 +7294,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "camera",
               "smooth",
               "door",
@@ -6865,6 +7349,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -6917,6 +7402,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -6970,6 +7456,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -7025,6 +7512,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "person",
               "door",
               "ship"
@@ -7109,6 +7597,12 @@
                 "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1130.6",
+                "text": "Each has the depth the standard asks for, written down before drawing: want, fear, mistaken belief, what goes unsaid, and what does not fit. Somebody who only watches for a day can name the want.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -7127,6 +7621,7 @@
             "standards": [
               "interior",
               "asset",
+              "real",
               "door",
               "ship"
             ],
@@ -7214,6 +7709,7 @@
               "Walk it for an hour at four times of day, and mend what is weakest."
             ],
             "standards": [
+              "real",
               "place",
               "painting",
               "camera",
@@ -7294,6 +7790,7 @@
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
+              "real",
               "place",
               "painting",
               "door",
@@ -7347,6 +7844,7 @@
               "painting",
               "camera",
               "asset",
+              "real",
               "smooth",
               "ship"
             ],
@@ -7390,6 +7888,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "smooth",
               "ship"
@@ -7440,6 +7939,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "camera",
               "smooth",
               "ship"
@@ -7487,6 +7987,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -7539,6 +8040,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -7593,6 +8095,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -7647,6 +8150,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "person",
               "door",
               "ship"
@@ -7731,6 +8235,12 @@
                 "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1142.6",
+                "text": "Each has the depth the standard asks for, written down before drawing: want, fear, mistaken belief, what goes unsaid, and what does not fit. Somebody who only watches for a day can name the want.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -7749,6 +8259,7 @@
             "standards": [
               "interior",
               "asset",
+              "real",
               "door",
               "ship"
             ],
@@ -7836,6 +8347,7 @@
               "Walk it for an hour at four times of day, and mend what is weakest."
             ],
             "standards": [
+              "real",
               "place",
               "painting",
               "camera",
@@ -7916,6 +8428,7 @@
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
+              "real",
               "place",
               "painting",
               "door",
@@ -7969,6 +8482,7 @@
               "painting",
               "camera",
               "asset",
+              "real",
               "smooth",
               "ship"
             ],
@@ -8012,6 +8526,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "smooth",
               "ship"
@@ -8058,6 +8573,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "camera",
               "smooth",
               "door",
@@ -8111,6 +8627,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -8163,6 +8680,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -8216,6 +8734,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -8271,6 +8790,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "person",
               "door",
               "ship"
@@ -8356,6 +8876,12 @@
                 "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1154.6",
+                "text": "Each has the depth the standard asks for, written down before drawing: want, fear, mistaken belief, what goes unsaid, and what does not fit. Somebody who only watches for a day can name the want.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -8374,6 +8900,7 @@
             "standards": [
               "interior",
               "asset",
+              "real",
               "door",
               "ship"
             ],
@@ -8461,6 +8988,7 @@
               "Walk it for an hour at four times of day, and mend what is weakest."
             ],
             "standards": [
+              "real",
               "place",
               "painting",
               "camera",
@@ -8541,6 +9069,7 @@
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
+              "real",
               "place",
               "painting",
               "door",
@@ -8594,6 +9123,7 @@
               "painting",
               "camera",
               "asset",
+              "real",
               "smooth",
               "ship"
             ],
@@ -8637,6 +9167,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "smooth",
               "ship"
@@ -8683,6 +9214,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "camera",
               "smooth",
               "door",
@@ -8736,6 +9268,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -8788,6 +9321,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -8841,6 +9375,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -8896,6 +9431,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "person",
               "door",
               "ship"
@@ -8979,6 +9515,12 @@
                 "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1166.6",
+                "text": "Each has the depth the standard asks for, written down before drawing: want, fear, mistaken belief, what goes unsaid, and what does not fit. Somebody who only watches for a day can name the want.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -8997,6 +9539,7 @@
             "standards": [
               "interior",
               "asset",
+              "real",
               "door",
               "ship"
             ],
@@ -9084,6 +9627,7 @@
               "Walk it for an hour at four times of day, and mend what is weakest."
             ],
             "standards": [
+              "real",
               "place",
               "painting",
               "camera",
@@ -9164,6 +9708,7 @@
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
+              "real",
               "place",
               "painting",
               "door",
@@ -9217,6 +9762,7 @@
               "painting",
               "camera",
               "asset",
+              "real",
               "smooth",
               "ship"
             ],
@@ -9255,17 +9801,20 @@
             "vision": "Wet stone, and light from inside it.",
             "study": "Falls seen from behind; ferns unrolling; bamboo stems close up.",
             "build": [
+              "Falls are those of POL-1210 (\"Falling water\"), given these two shapes and heights, and seen from behind as well.",
               "Falls with real threads of water that part and join, spray that wets leaves, moss, ferns unrolling, bamboo stems with rings and bloom, worn steps with puddles, koi.",
               "Give it close detail where people walk: what lies on it, what grows out of it, where it is wet, where it is worn."
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "smooth",
               "ship"
             ],
             "after": [
-              "POL-1170"
+              "POL-1170",
+              "POL-1210"
             ],
             "carries": [
               "POL-717",
@@ -9310,6 +9859,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "camera",
               "smooth",
               "door",
@@ -9364,6 +9914,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -9416,6 +9967,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -9468,6 +10020,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -9522,6 +10075,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "person",
               "door",
               "ship"
@@ -9608,6 +10162,12 @@
                 "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1178.6",
+                "text": "Each has the depth the standard asks for, written down before drawing: want, fear, mistaken belief, what goes unsaid, and what does not fit. Somebody who only watches for a day can name the want.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -9626,6 +10186,7 @@
             "standards": [
               "interior",
               "asset",
+              "real",
               "door",
               "ship"
             ],
@@ -9716,6 +10277,7 @@
               "Many lights are easy to overdo: no glare, no white blobs, and dark between them."
             ],
             "standards": [
+              "real",
               "place",
               "painting",
               "camera",
@@ -9796,6 +10358,7 @@
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
+              "real",
               "place",
               "painting",
               "door",
@@ -9849,6 +10412,7 @@
               "painting",
               "camera",
               "asset",
+              "real",
               "smooth",
               "ship"
             ],
@@ -9892,6 +10456,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "smooth",
               "ship"
@@ -9940,6 +10505,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "camera",
               "smooth",
               "door",
@@ -9993,6 +10559,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -10045,6 +10612,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -10097,6 +10665,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "place",
               "door",
               "ship"
@@ -10151,6 +10720,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "person",
               "door",
               "ship"
@@ -10237,6 +10807,12 @@
                 "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1190.6",
+                "text": "Each has the depth the standard asks for, written down before drawing: want, fear, mistaken belief, what goes unsaid, and what does not fit. Somebody who only watches for a day can name the want.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -10255,6 +10831,7 @@
             "standards": [
               "interior",
               "asset",
+              "real",
               "door",
               "ship"
             ],
@@ -10345,6 +10922,7 @@
               "Walk it for an hour at four times of day, and mend what is weakest."
             ],
             "standards": [
+              "real",
               "place",
               "painting",
               "camera",
@@ -10425,6 +11003,7 @@
               "Write how further valleys are added, as data alone."
             ],
             "standards": [
+              "real",
               "place",
               "painting",
               "camera",
@@ -10475,6 +11054,7 @@
             "standards": [
               "place",
               "asset",
+              "real",
               "camera",
               "door",
               "ship"
@@ -10519,6 +11099,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "interior",
               "person",
               "sound",
@@ -10592,6 +11173,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "interior",
               "person",
               "sound",
@@ -10663,6 +11245,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "interior",
               "person",
               "sound",
@@ -10730,6 +11313,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "interior",
               "person",
               "sound",
@@ -10802,6 +11386,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "camera",
               "smooth",
               "ship"
@@ -10944,6 +11529,7 @@
               "Each says one thing. Marta stands for a long time before the sea."
             ],
             "standards": [
+              "real",
               "person",
               "camera",
               "interior",
@@ -11043,6 +11629,7 @@
             ],
             "standards": [
               "asset",
+              "real",
               "camera",
               "ship"
             ],
