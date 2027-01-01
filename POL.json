@@ -1,17 +1,18 @@
 {
   "plan": {
     "title": "Pocketful of Light",
-    "goal": "A painted world along a railway that seems endless, with a camera in your hands. Everything in it holds up at half a metre, everyone in it has a name, and it is calm and smooth on a phone.",
-    "vision": "You step off a small train at Lantern Halt with a camera around your neck. The valley is painted, warm and unhurried. People here have names, work, habits and small secrets, and they go about their day whether you are there or not. You walk, you look, you ride on, and wherever you are you can raise the camera and stand inside the picture, close enough to count the stitches on a cushion or the spokes of an engine wheel. What you photograph matters to somebody: a baker who has never seen the sea, a station keeper with a cupboard of lost umbrellas, a girl who draws maps and has left the page white for you to fill.\n\nThe world goes on and on along the railway. Each place is its own, learned from real places, modeled in Blender, painted, and joined to the next without a seam. The more you look, the more there is.",
+    "goal": "A painted world of many detailed maps along a railway, with a camera in your hands and a garden of your own to come home to. Everything in it holds up at half a metre, everyone in it has a name, and it is calm and smooth on a phone.",
+    "vision": "You step off a small train at Lantern Halt with a camera around your neck. The valley is painted, warm and unhurried. People here have names, work, habits and small secrets, and they go about their day whether you are there or not. You walk, you look, you ride on, and wherever you are you can raise the camera and stand inside the picture, close enough to count the stitches on a cushion or the spokes of an engine wheel. What you photograph matters to somebody: a baker who has never seen the sea, a station keeper with a cupboard of lost umbrellas, a girl who draws maps and has left the page white for you to fill.\n\nAt Lantern Halt one front door is yours. Behind it are a few quiet rooms, frames waiting for your pictures, and a huge garden where you plant flowers from all over the world. It is the one place you shape with your own hands.\n\nThe world goes on along the railway, place after place. Each is a map of its own, learned from real places, modeled in Blender and painted, and it is made ready behind a lovely moment of travel before you step out. Because only one is held at a time, each can be as rich as we can make it. The more you look, the more there is.",
     "theme": [
       "Looking closely is a kindness. The camera is how the player pays attention, and attention is what the people of the valley need most.",
       "Everything leads somewhere. The railway joins every place, and so do the stories: an umbrella left on a train in one chapter finds its owner in another.",
       "Nobody hurries you. No timers, no failing, no scolding. What you miss today comes by again tomorrow.",
       "Made by hand. Every board, loaf and leaf looks as if somebody made it, used it and mended it.",
       "The time is about 1930, and never named: steam, letters, lamps and gramophones, no war and no news.",
+      "Somewhere to come home to. The world belongs to its people and is not yours to rearrange. The garden is: what you plant there stays, and grows.",
       "Real things, gently painted. Shape, joints, movement and wear come from real ones. Color and light are those of a quiet, hand-painted countryside film."
     ],
-    "context": "READ THIS FIRST. This plan is for the agents who build the game, not for Anirudh to read. It was written afresh on 1 January 2027, when the game turned from a live 3D valley into a painted world seen from above, with a camera that puts you inside it. The plan before it is kept whole in archive/valley-plan.json, with the reason each of its stories closed and where its idea went.\n\nANIRUDH'S WORDS, newest first. They win over everything else here.\n- 1 January 2027, after the camera version: \"we have to apply the same character painting style to every asset, for example cat looks blocky, the flowers are blocky ... feels like a lego world\", and \"the quality of wood, the texture of walls, these need to be improved\"\n- 1 January 2027, the bar for the whole game: \"Here is what i expect: a very high quality game with real camera controls like f stop, real film simulations etc, use real world pictures and recreate in blender with our visual and art style, give depth to characters, give attention to minute details, water falls [etc] everything should be accurate to real world\"\n- 1 January 2027: \"Doors need to open and close, characters are going through the door\"\n- 1 January 2027: \"We also need to first setup scene before camera view is displayed, right now i see the trees pop up for example, for every asset we need the highest quality blender asset, extremely detailed, like the tree leaves for example, engine wheels etc, we also need depth of field effect, write the pol json for this direction and rewrite everything, remove dead 3d code we can always restore from git history\"\n- 1 January 2027, on the camera: \"This looks great, overall i think the quality of blender assets in photo view needs much more detail but thus is great\"\n- \"Pol.json is not for me, it's for you and future agents, details with instructions, carry the vision and theme of the game in every story, each story as a shippable pr, capturing every detail and working progressively towards a highly complex and incredibly vast map with visually stunning details inspired by real world, modelled after real world in blender and stitched together in our game and story\"\n- \"I want detailed maps which can seem endless, lazy loaded, want to [shock] players with detail, depth, vastness of the map\"\n- On pictures: \"they should be able to take from anywhere\". Fixed photo spots were turned down.\n- On the villagers and the camera: the player can show people the album, or complete small missions for them to earn coins to spend. Maybe a photo shop that develops prints. Film simulations that change the tone. A control to change the perspective.\n- On the train: \"riding the train was one of the important parts of the gameplay\". Walk through it, the engine included, with beautiful details outside.\n- On the characters, shown six ways to draw them: \"Yes go with countryside film\".\n- On inside: \"if player character goes inside a home, other unique characters with names, backstories and routines etc\".\n- On speed, on an iPhone: \"Performance is butter smooth, with the train moving its 29 fps but 60 otherwise\".\n- Earlier, and still true: cute and cozy before realistic; base everything on real things; perfectly tuned natural sound; no choppiness and no jank; agents decide by themselves and Anirudh gives feedback now and then; small pull requests, merged often; never delete a story.\n\nWHAT THE GAME IS\n- From above: the world is a painting made in Blender, cut into tiles that are fetched as you come near. You walk in it, people pass behind and in front of things, and day turns to lamplight.\n- Through the camera: raise it anywhere and the same place stands around you in true 3D, made from the same Blender models with their light baked in. Frame, focus, choose a film, take the picture.\n- On the train: board, walk through the carriages to the engine, sit at a window, get off anywhere along the line.\n- The people: flat, hand-drawn figures with names, stories and a day of 24 hours.\n\nWHERE THINGS STAND on 1 January 2027. Everything works, in separate trials, and none of it is in this repository yet. The project files (/mnt/project-files/, shared by every thread of the project) hold the sources:\n- village-camera/ : the newest village and the camera. site-out.tgz is what the camera adds; HANDOVER.md, src/README.md say how it is made.\n- village-2d-big/ : Blender scripts of the village (art.py, more.py, big.py, world.py), the detailed train (train3d.py, cars3d.py), the land along the line (journey.py), packing (pack2.py, pack3.py, pack4.py, patch4.py), and site-train/, the game on the endless ring.\n- character-styles/ : the people. rig/ draws them, cast/NOTE.md says how.\nThe links to play the trials are in the project memory (photography, train-and-endless-land). The first wave brings everything together here as one game.\n\nHOW TO WORK\n- `npm run next` prints the next open story with its standards in full. Take it, unless its assignee names a thread, or a story in `after` is still open.\n- One story is one pull request that leaves the game better and playable. If it grows past that, ship the first useful part, and write the rest as a new story.\n- Each story has: goal (what the player gets), vision (why it belongs in this game; keep it in mind for every small choice), study (what to look at in the real world first), build (the steps), watch_out (what has gone wrong before), standards (names from plan.standards that it must meet), checks (how we know it is done), carries (ideas taken over from the old plan; their briefs are in archive/valley-plan.json).\n- Rough first, then fine. Put a quick, playable version in the player's hands before the long renders, but never publish it in place of something better.\n- Anirudh tries the game on an iPhone, held upright. Judge it there first, then iPad and Mac.\n- Never invent a result. A check nobody could do stays pending, with what is missing. It holds up no other story when only Anirudh or a real phone could answer it.\n- Anything Anirudh says looks odd goes ahead of the next story.\n- A machine here has 4 cores, 15 GB of memory and no graphics chip. Run one Blender job at a time. Split long renders into parts that can be resumed, and keep unfinished parts under /mnt/project-files/studio/, because a run may end before they do.",
+    "context": "READ THIS FIRST. This plan is for the agents who build the game, not for Anirudh to read. It was written afresh on 1 January 2027, when the game turned from a live 3D valley into a painted world seen from above, with a camera that puts you inside it. The plan before it is kept whole in archive/valley-plan.json, with the reason each of its stories closed and where its idea went.\n\nANIRUDH'S WORDS, newest first. They win over everything else here.\n- 1 January 2027: \"in the home, we will have walls that display pictures in picture frame, start with empty and allow me to select a picture for the frame, and prepare a selfie mode as well, can you also create a male character, current character is female, and allow naming the character\"\n- 1 January 2027, on the home and the garden: \"this is the only space in the game we allow character to build, when character enters their home, we load a different map and then allow building, we will use the same strategy to keep the game lean, we divide into maps and load when character arrives there? this allows us to keep using high quality assets in the rendered view, prepare a nice loading screen while we transition maps etc, also update our catalog page with the new assets\"\n- 1 January 2027: \"can you completely adopt all the flowers in sunday garden, create a home for the main character and a huge garden space, adopt the flower catalog and let character build the flowers in backyard? adopt the water body as well, use very detailed blender assets for the flowers, i am going to [archive] the other game so from now on we have a single game\"\n- 1 January 2027, on the view from above: \"in the map view, the wind effect is weird, turn it off, there is no detail in trees or leaves, its all blurry, even the grass\"\n- 1 January 2027, after the camera version: \"we have to apply the same character painting style to every asset, for example cat looks blocky, the flowers are blocky ... feels like a lego world\", and \"the quality of wood, the texture of walls, these need to be improved\"\n- 1 January 2027, the bar for the whole game: \"Here is what i expect: a very high quality game with real camera controls like f stop, real film simulations etc, use real world pictures and recreate in blender with our visual and art style, give depth to characters, give attention to minute details, water falls [etc] everything should be accurate to real world\"\n- 1 January 2027: \"Doors need to open and close, characters are going through the door\"\n- 1 January 2027: \"We also need to first setup scene before camera view is displayed, right now i see the trees pop up for example, for every asset we need the highest quality blender asset, extremely detailed, like the tree leaves for example, engine wheels etc, we also need depth of field effect, write the pol json for this direction and rewrite everything, remove dead 3d code we can always restore from git history\"\n- 1 January 2027, on the camera: \"This looks great, overall i think the quality of blender assets in photo view needs much more detail but thus is great\"\n- \"Pol.json is not for me, it's for you and future agents, details with instructions, carry the vision and theme of the game in every story, each story as a shippable pr, capturing every detail and working progressively towards a highly complex and incredibly vast map with visually stunning details inspired by real world, modelled after real world in blender and stitched together in our game and story\"\n- Before the maps were divided, and still the wish for their size: \"I want detailed maps which can seem endless, lazy loaded, want to [shock] players with detail, depth, vastness of the map\"\n- On pictures: \"they should be able to take from anywhere\". Fixed photo spots were turned down.\n- On the villagers and the camera: the player can show people the album, or complete small missions for them to earn coins to spend. Maybe a photo shop that develops prints. Film simulations that change the tone. A control to change the perspective.\n- On the train: \"riding the train was one of the important parts of the gameplay\". Walk through it, the engine included, with beautiful details outside.\n- On the characters, shown six ways to draw them: \"Yes go with countryside film\".\n- On inside: \"if player character goes inside a home, other unique characters with names, backstories and routines etc\".\n- On speed, on an iPhone: \"Performance is butter smooth, with the train moving its 29 fps but 60 otherwise\".\n- Earlier, and still true: cute and cozy before realistic; base everything on real things; perfectly tuned natural sound; no choppiness and no jank; agents decide by themselves and Anirudh gives feedback now and then; small pull requests, merged often; never delete a story.\n\nWHAT THE GAME IS\n- Maps: the world is divided into places, and each is a page of its own that loads when you arrive, behind a loading screen. The standard `map` says how.\n- Home: a house and a huge garden that belong to the player, a map of its own, and the only place where anything can be built or planted. Its flowers, flower book and water come from Anirudh's other game, Sunday Garden (repository anirudh-janga/sunday-garden, read at commit d854e81; its PLAN.md lists all 325 objects). Read that repository, never change it.\n- From above: each map is a painting made in Blender, cut into tiles that are fetched as you come near. You walk in it, people pass behind and in front of things, and day turns to lamplight.\n- Through the camera: raise it anywhere and the same place stands around you in true 3D, made from the same Blender models with their light baked in. Frame, focus, choose a film, take the picture.\n- On the train: board, walk through the carriages to the engine, sit at a window, get off anywhere along the line.\n- The people: flat, hand-drawn figures with names, stories and a day of 24 hours.\n\nWHERE THINGS STAND on 1 January 2027. The village seen from above is published from this repository (POL-1002). The camera, the studio's scripts and the newest models are still on their way here. The project files (/mnt/project-files/, shared by every thread of the project) hold the sources:\n- village-camera/ : the newest village and the camera. site-out.tgz is what the camera adds; HANDOVER.md, src/README.md say how it is made.\n- village-2d-big/ : Blender scripts of the village (art.py, more.py, big.py, world.py), the detailed train (train3d.py, cars3d.py), the land along the line (journey.py), packing (pack2.py, pack3.py, pack4.py, patch4.py), and site-train/, the game as one ring of land. That ring is what is published now; POL-1227 (\"The ring becomes maps\") divides it.\n- character-styles/ : the people. rig/ draws them, cast/NOTE.md says how.\nThe links to play the trials are in the project memory (photography, train-and-endless-land). The first wave brings everything together here as one game.\n\nHOW TO WORK\n- `npm run next` prints the next open story with its standards in full. Take it, unless its assignee names a thread, or a story in `after` is still open.\n- One story is one pull request that leaves the game better and playable. If it grows past that, ship the first useful part, and write the rest as a new story.\n- Each story has: goal (what the player gets), vision (why it belongs in this game; keep it in mind for every small choice), study (what to look at in the real world first), build (the steps), watch_out (what has gone wrong before), standards (names from plan.standards that it must meet), checks (how we know it is done), carries (ideas taken over from the old plan; their briefs are in archive/valley-plan.json).\n- Rough first, then fine. Put a quick, playable version in the player's hands before the long renders, but never publish it in place of something better.\n- Anirudh tries the game on an iPhone, held upright. Judge it there first, then iPad and Mac.\n- Never invent a result. A check nobody could do stays pending, with what is missing. It holds up no other story when only Anirudh or a real phone could answer it.\n- Anything Anirudh says looks odd goes ahead of the next story.\n- A machine here has 4 cores, 15 GB of memory and no graphics chip. Run one Blender job at a time. Split long renders into parts that can be resumed, and keep unfinished parts under /mnt/project-files/studio/, because a run may end before they do.",
     "standards": {
       "look": {
         "title": "Painted by one hand",
@@ -99,8 +100,10 @@
           "Each tile has a picture by day, one by lamplight, and a height for every dot, which says who stands in front of whom.",
           "Walking is never blocked by something unseen, and nobody walks through a wall, a table or water.",
           "Poses blend dot by dot in the shader. Never fade one see-through picture over another: shadows add up and flash.",
-          "Neighboring stretches overlap by one column of tiles and are joined where the two pictures differ least. No seam can be found by looking.",
-          "Every screenful has something to find: a tool left out, a cat, a path that goes somewhere."
+          "Inside a map the land is one picture: where parts were rendered apart they overlap by one column of tiles and are joined where they differ least, so that no seam can be found. Between maps nothing has to meet; the loading screen stands between them.",
+          "Every screenful has something to find: a tool left out, a cat, a path that goes somewhere.",
+          "Crisp on the screen it is seen on, a Mac and an iPad included, and when zoomed in: leaves, blades and roof tiles can be told apart. Judge a picture at its real size, not shrunk.",
+          "No wind over the land seen from above: no swaying leaves, no bands of light over the grass, no drifting cloud shade. It looked weird and blurred the picture. Water, smoke, people, animals and trains do move."
         ]
       },
       "person": {
@@ -116,7 +119,8 @@
           "They remember and change. What the player said, showed or did comes up again days later. Over the five pieces of story something in their life moves on, and it can be seen in their day, their face or their room.",
           "A day of 24 hours in places that suit them, with a line for each. They walk there on real paths, and the day still makes sense if the player follows them all through it.",
           "Sheets for the view from above (16 directions; walk, stand, work, sit, talk, blink), for the camera at eye level (8 directions), and close portraits with five moods.",
-          "Size: the five of Lantern Halt have 25 portrait views, about 6.6 MB each. Everyone else has 9 views and at most 2.5 MB."
+          "Size: the five of Lantern Halt have 25 portrait views, about 6.6 MB each. Everyone else has 9 views and at most 2.5 MB.",
+          "The player may be a man or a woman with a name of their choice. Nothing anyone says guesses at it: no \"he\" or \"she\" for the traveler, and every line still reads well with a very long name."
         ]
       },
       "interior": {
@@ -154,7 +158,8 @@
           "It has a reason to be there: water, trade, weather and slope explain where every house and path lies.",
           "The season belongs to the place, not to the clock: winter is somewhere you travel to. That keeps one set of pictures for each place.",
           "It works as a picture from far off (a skyline), from the street and from half a metre away.",
-          "At most 45 MB for everything in it, its people included. The whole published game stays under 800 MB, because GitHub Pages allows 1 GB. Lantern Halt is the one exception: what the camera needs there is 85 MB, 33 of them portraits, and a visitor fetches only what is near."
+          "Each place is a map of its own, with the land around it and its piece of the railway, by the standard `map`.",
+          "At most 45 MB for everything in a map, its people included. The whole published game stays under 800 MB, because GitHub Pages allows 1 GB. Lantern Halt is the one exception: what the camera needs there is 85 MB, 33 of them portraits, and a visitor fetches only what is near."
         ]
       },
       "smooth": {
@@ -164,7 +169,7 @@
           "On Anirudh's iPhone: 60 frames a second walking and riding. Through the camera 60 is the aim and 30 the least; the finder lowers its own resolution first, never the kept picture.",
           "One thing is made ready per frame: one tile, or one picture, or one model. Large pictures are sent to the graphics chip in slices.",
           "First look at most 10 MB. Nothing large is fetched before it is about to be needed.",
-          "A phone keeps about 36 tiles however long the world is. What is behind you is let go. Memory after a whole round is what it was after the first minute.",
+          "One map is held at a time, and inside it a phone keeps about 36 tiles. What is behind you is let go. Memory after going to another map and back is what it was before.",
           "Through the camera at most 1.2 million triangles in a frame. This is not met yet near the two fine houses. Of 36 views counted in the trial on 1 January 2027 (six places, six directions), 29 draw under 1.4 million and most about 1 million; the worst, right in front of the bakery, draws 2.0 million. Nobody knows yet what a real iPhone makes of it. POL-1017 (\"Finest close by, lighter far away, and never a visible swap\") brings it under, and POL-1012 (\"Know the real speed, on the real phone\") says whether the limit is right.",
           "Speed is never claimed from a machine without a graphics chip. Say what was counted, and leave the check for a real phone pending until Anirudh or a real device has shown it."
         ]
@@ -198,7 +203,37 @@
           "Before and after pictures from the same spot go into the pull request.",
           "The checks that existed still pass, and a fault that was mended has a check that would find it again.",
           "Scripts that made the pictures are in the repository, so that another agent can make them again.",
+          "An asset is finished only when it is in the catalog page, by adding one entry (POL-1018, \"A bench to look at each model on\").",
           "POL.json says what is done, with evidence, and what is not."
+        ]
+      },
+      "map": {
+        "title": "One map at a time",
+        "about": "How the world is divided, so that every map can hold the best assets we can make. Asked for by Anirudh on 1 January 2027.",
+        "points": [
+          "A place is a map: its streets and homes, the land around it, and its piece of the railway. It loads when the player arrives there, by train, on foot or through a door.",
+          "Each map is a page of its own, such as village.html and garden.html. Going to another leaves the page, so the browser frees everything the last one held. One engine serves them all; a map is data.",
+          "What goes along is small and saved on the device before leaving: who the player is, the hour, where they come from and where they arrive, whether they sit in the train, the garden. Albums and garden stay where they are saved.",
+          "Between two maps stands the loading screen of POL-1216. It is a lovely moment of travel, never a bare bar or a white page. It lifts only when the map can be walked and everything in view is there.",
+          "The next map's first pictures are fetched quietly once the player is likely to go there, such as when the train has left the last halt. A first arrival fetches at most 10 MB before it opens.",
+          "The edge of a map is something real: a tunnel, a wood, a bend, a garden wall, a door. Nobody walks into an unseen wall, and nobody sees the land end.",
+          "Arriving fits leaving: same hour, same light, same seat, the train at the speed it had.",
+          "Inside a map there is no loading screen. Tiles and models are still fetched as the player comes near, unseen.",
+          "Homes of the villagers are rooms inside their map. Only the player's own home is a map apart.",
+          "Only in the player's home and garden can anything be built, planted or moved. Everywhere else the world is as its people made it."
+        ]
+      },
+      "garden": {
+        "title": "The garden that is yours",
+        "about": "Anirudh's Sunday Garden, brought home and painted like everything else.",
+        "points": [
+          "It is relaxing above all: no tasks, no costs, no withering as a punishment. Every touch gives something lovely back. All flowers are free from the start.",
+          "Predictable: what is planted appears under the finger, exactly where it is touched. Anything can be undone.",
+          "Each flower is the real plant, known at a glance by its outline, leaves and the way it carries its flowers, and checked against its photograph before its color. No two plants of a kind are alike.",
+          "Flowers meet the standards `look` and `asset` at half a metre: fine petals with veins and curled edges, real leaves and stems, nothing blocky. From above they are seen in the same light as the rest of the painting.",
+          "A garden planted full stays smooth on a phone, by the standard `smooth`. Say how many plants were tested.",
+          "Nothing the player made is ever lost. It is saved on the device moments after each touch, every later version can read it, and it can be kept as a file.",
+          "Nothing comes back that Anirudh had taken out of Sunday Garden: mulch, edging round the beds, winter."
         ]
       }
     },
@@ -288,7 +323,7 @@
       {
         "date": "2027-01-01",
         "by": "claude",
-        "what": "One ring of land along the railway, grown stretch by stretch. The ten places of the old game return on it: Firnmere, Edelbrook, Lavender End, Windmere, Port Marigold, Saltwhistle, Coppermill, Highcrown, Lanternfall, Snowbell, and back to Lantern Halt.",
+        "what": "One ring of land along the railway, grown stretch by stretch. The ten places of the old game return on it: Firnmere, Edelbrook, Lavender End, Windmere, Port Marigold, Saltwhistle, Coppermill, Highcrown, Lanternfall, Snowbell, and back to Lantern Halt. (Replaced the same day: each place is now a map that loads on arrival. The order of the places stays.)",
         "why": "It can seem endless while a phone holds only what is near. The order makes sense as a journey: mountains, warm hills, flat land, sea, autumn, a city, lamplight, winter, home."
       },
       {
@@ -362,6 +397,48 @@
         "by": "claude",
         "what": "For now the packs of art are in the repository, in art/packs/, 300 MB at most. Somewhere of their own is POL-1214 (\"Room for a world of pictures\").",
         "why": "GitHub refuses releases to the sessions that build this game. 300 MB is enough for the first places, and the scripts stay the same when the packs move."
+      },
+      {
+        "date": "2027-01-01",
+        "by": "Anirudh",
+        "what": "Sunday Garden becomes part of this game: all its flowers, its flower book and its water, at a home with a huge garden for the traveler.",
+        "why": "\"from now on we have a single game\". Anirudh archives the other repository themselves, after POL-1225 (\"Everything safely across\")."
+      },
+      {
+        "date": "2027-01-01",
+        "by": "Anirudh",
+        "what": "The home and its garden are the only place where the player builds.",
+        "why": "\"this is the only space in the game we allow character to build\"."
+      },
+      {
+        "date": "2027-01-01",
+        "by": "Anirudh",
+        "what": "The world is divided into maps. Each loads on arrival, behind a nice loading screen.",
+        "why": "It keeps the game lean and lets each map use high quality assets. It replaces one continuous ring of land. It is the standard `map`."
+      },
+      {
+        "date": "2027-01-01",
+        "by": "claude",
+        "what": "Each place along the railway is a map, with the land around it, and the ride leads from one to the next.",
+        "why": "This is our reading of \"load when character arrives there\". The railway stays the thread through the world, and the wish for a vast one is met by many rich maps."
+      },
+      {
+        "date": "2027-01-01",
+        "by": "claude",
+        "what": "Each map is a page of its own; only a little saved state goes along.",
+        "why": "Leaving a page is the one sure way to make a phone free all memory of the last map."
+      },
+      {
+        "date": "2027-01-01",
+        "by": "Anirudh",
+        "what": "No wind effect in the view from above, and that view must be crisp.",
+        "why": "It looked weird, and trees, leaves and grass were blurry."
+      },
+      {
+        "date": "2027-01-01",
+        "by": "Anirudh",
+        "what": "Empty picture frames at home that the player fills, a selfie mode, a man or a woman as the traveler, and a name of the player's choice.",
+        "why": "Anirudh's wishes of 1 January 2027, in POL-1223, POL-1229 and POL-1228."
       }
     ],
     "waves": [
@@ -484,8 +561,8 @@
           {
             "code": "POL-1003",
             "title": "The camera comes home",
-            "status": "todo",
-            "assignee": "",
+            "status": "in_progress",
+            "assignee": "Take pictures in the village",
             "goal": "In the published village, raise the camera anywhere, stand inside the picture, and keep what you take.",
             "vision": "This is the heart of the game: paying attention to something, and keeping it.",
             "build": [
@@ -734,7 +811,7 @@
             "goal": "A fault that Anirudh has seen once never comes back unnoticed.",
             "vision": "The peace of this place depends on nothing flickering, jumping or getting stuck.",
             "build": [
-              "Bring the scripts of the trials together as `npm run check -- <part>`: a whole day lived fast, in which everybody must arrive (t3.js); the bakery; each neighbor; once round the ring (w1.js); sudden jumps in light and shadow (flash2.js); random places in the camera (rand.js); what a frame draws (fps.js).",
+              "Bring the scripts of the trials together as `npm run check -- <part>`: a whole day lived fast, in which everybody must arrive (t3.js); the bakery; each neighbor; a whole ride (w1.js); sudden jumps in light and shadow (flash2.js); random places in the camera (rand.js); what a frame draws (fps.js).",
               "They stop the game's own clock and step it by hand, so that every run takes the same steps.",
               "Add one picture sheet of the run to look at, at iPhone size.",
               "Each check has a way to prove that it sees its fault."
@@ -762,7 +839,7 @@
               },
               {
                 "id": "POL-1006.3",
-                "text": "Memory after one round of the ring is within a few per cent of that after the first minute.",
+                "text": "Memory after a whole ride, and after going to another map and back, is within a few per cent of that after the first minute.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -823,7 +900,7 @@
             "build": [
               "Write the commit of the last version with the 3D game into AGENTS.md and plan.decisions, and how to bring it back. If tags can be pushed from here, name it valley-3d.",
               "Look first for what the new game wants to keep: recordings in public/sound/ and check/cut-sounds.cjs, references/ with its README and films.json, sizes and sources in test/standards.ts, maps/ (the shapes of seven places). Move what is useful to where the new game will look for it.",
-              "Then remove src/, legacy/, catalogue.html, style.html and the packages only they use, Three.js among them."
+              "Then remove src/, legacy/, the old valley's catalog (catalogue.html itself is the new painted catalog by then, see POL-1018, and stays), style.html and the packages only they use, Three.js among them."
             ],
             "watch_out": [
               "Only after POL-1007 (\"The front door opens on Lantern Halt\") is live and has been played. The site must never be empty.",
@@ -874,7 +951,7 @@
             "goal": "Checks say something about the game we have, and take a minute instead of four.",
             "vision": "A check that guards something gone teaches people to ignore checks.",
             "build": [
-              "Take out tests and checks that only know the 3D game: shapes, style pictures, shadows, catalogue, inventory, watch. Keep the useful tools by rewriting them for the new game in POL-1006 (\"Checks that live in the village\"), such as sudden jumps, loading and sound.",
+              "Take out tests and checks that only know the 3D game: shapes, style pictures, shadows, the old catalogue, inventory, watch. Keep the useful tools by rewriting them for the new game in POL-1006 (\"Checks that live in the village\"), such as sudden jumps, loading and sound.",
               "Remove archive/POL-6 (116 MB of old pictures) and the Blender scripts in blender/ that made shapes for the 3D game.",
               "Bring MAINTENANCE.md in line: its measures, its list of what stays, its figures."
             ],
@@ -1087,7 +1164,7 @@
               },
               {
                 "id": "POL-1013.2",
-                "text": "Once round the ring at full speed, no frame does more than one upload.",
+                "text": "On a whole ride at full speed, no frame does more than one upload.",
                 "status": "pending",
                 "evidence": ""
               },
@@ -1200,6 +1277,642 @@
         ]
       },
       {
+        "title": "A home and a garden",
+        "goal": "The traveler has a front door, empty frames, and a huge garden to plant with flowers from all over the world. It is the first map that loads on arrival.",
+        "stories": [
+          {
+            "code": "POL-1215",
+            "title": "One map at a time",
+            "status": "todo",
+            "assignee": "thread \"Bring Sunday Garden into the game\"",
+            "goal": "Step through a door or ride through a tunnel, and a whole new place stands ready, as rich as the last.",
+            "vision": "Only one place is in your hands at a time. That is why each of them can be looked at so closely.",
+            "study": "How browsers on the iPhone free memory when a page is left, and what stays in their page cache. What the game holds now: tiles, models, people, sound.",
+            "build": [
+              "What a map is, as data: its page, its pictures, its ways in and out, where you stand on arriving by each, its air. The garden (garden.html) is the first, and every later place uses the same.",
+              "Leaving: save what goes along, stop sound and drawing, and go. Arriving: read it, and stand where that way in leads.",
+              "Write it into AGENTS.md so that another agent can add a map from data alone."
+            ],
+            "watch_out": [
+              "On the iPhone sound starts only after a touch, and a new page may need one again. Try it, and let the touch that opens the map start the sound.",
+              "A browser can bring a left page back from its cache when the player swipes back. Make that arrive properly too.",
+              "public/sw.js keeps pages for use without a connection: every map has to be known to it."
+            ],
+            "standards": [
+              "map",
+              "smooth",
+              "ship"
+            ],
+            "after": [],
+            "carries": [],
+            "checks": [
+              {
+                "id": "POL-1215.1",
+                "text": "From the village to the garden and back twenty times: no error, the same hour, the same place at the door, and memory as after the first time.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1215.2",
+                "text": "Closing the page in the middle of a change of maps loses nothing.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1215.3",
+                "text": "A test map is added with data alone, in a test.",
+                "status": "pending",
+                "evidence": ""
+              }
+            ],
+            "added": "Anirudh, 2027-01-01: \"we divide into maps and load when character arrives there\"",
+            "summary": ""
+          },
+          {
+            "code": "POL-1216",
+            "title": "The lovely moment between two maps",
+            "status": "todo",
+            "assignee": "thread \"Bring Sunday Garden into the game\"",
+            "goal": "The way there is a small pleasure of its own.",
+            "vision": "A journey needs its in-between: the dark of a tunnel, a hand on a door, the smell of earth before you see the garden.",
+            "study": "Titles and page turns in hand-painted films and picture books; the light in a carriage window in a tunnel.",
+            "build": [
+              "A loading screen in the painted look, by the way you travel: through your own door a seed that sprouts as the garden gets ready, on the train a carriage window in a tunnel or a wood, on foot a path. The place is named in quiet lettering.",
+              "Its progress is the picture itself, and it is true. It is there at once, because it is small and already fetched.",
+              "It gives way softly, and only when the map is ready. If it was quick, it is not held up for show longer than a second or so.",
+              "Without a connection, or when something is missing, it says so kindly, and offers to try again or go back."
+            ],
+            "watch_out": [
+              "Never a white flash between the two pages: give both the same color from the first moment."
+            ],
+            "standards": [
+              "look",
+              "map",
+              "smooth",
+              "sound",
+              "ship"
+            ],
+            "after": [
+              "POL-1215"
+            ],
+            "carries": [],
+            "checks": [
+              {
+                "id": "POL-1216.1",
+                "text": "Filmed on a slow connection, going both ways: no white frame, no half-built place, no jump.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1216.2",
+                "text": "It appears within a fifth of a second of the touch.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1216.3",
+                "text": "With a file missing on purpose the player is never stuck.",
+                "status": "pending",
+                "evidence": ""
+              }
+            ],
+            "added": "Anirudh, 2027-01-01: \"we divide into maps and load when character arrives there\", \"prepare a nice loading screen while we transition maps\"",
+            "summary": ""
+          },
+          {
+            "code": "POL-1217",
+            "title": "A front door of your own",
+            "status": "todo",
+            "assignee": "thread \"Bring Sunday Garden into the game\"",
+            "goal": "One of the doors at Lantern Halt is yours, and behind it are rooms, and a garden you did not expect.",
+            "vision": "The traveler has been passing through for a long time. Now there is somewhere to come home to.",
+            "study": "Small chalets of about 1930: entry, kitchen, one good room, a bed under the roof, a garden door. Cozy rooms of people who own little and love it.",
+            "build": [
+              "The front door is the small chalet behind the square that nobody lives in (third house, chaletB at x -0.31, y -11.26). It opens by the standard `door`, and leads to the map of the home.",
+              "The rooms: simple, warm and a little empty, with walls left free for pictures (POL-1223), a mirror (POL-1228), a desk for the album, and a garden door with light in it.",
+              "A few things that were there before you, and a note from whoever left them."
+            ],
+            "watch_out": [],
+            "standards": [
+              "look",
+              "interior",
+              "asset",
+              "real",
+              "door",
+              "map",
+              "ship"
+            ],
+            "after": [
+              "POL-1216"
+            ],
+            "carries": [],
+            "checks": [
+              {
+                "id": "POL-1217.1",
+                "text": "The rooms meet every point of the standard `interior` in a picture from each corner, by day and by lamplight. What is personal here may come from the player.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1217.2",
+                "text": "In from the village, out to the garden and back: every door opens and closes, and the hour stays.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1217.3",
+                "text": "Camera and view from above both work in every room.",
+                "status": "pending",
+                "evidence": ""
+              }
+            ],
+            "added": "Anirudh, 2027-01-01: \"completely adopt all the flowers in sunday garden, create a home for the main character and a huge garden space\"",
+            "summary": ""
+          },
+          {
+            "code": "POL-1218",
+            "title": "A huge garden behind the house",
+            "status": "todo",
+            "assignee": "thread \"Bring Sunday Garden into the game\"",
+            "goal": "You open the garden door, and it goes on much farther than you thought.",
+            "vision": "An old, big garden waiting for somebody is the best present a house can give.",
+            "study": "Large country gardens from several countries: how paths, trees, slopes and walls make rooms of them. Sunday Garden at commit d854e81: the clearing in the wood, and PLAN.md.",
+            "build": [
+              "Lay out the land: a broad lawn to plant, gentle slopes, old trees at its edge, a wall with a gate, a bench, a shed, mountains behind. Full of life before anything is planted, and with plenty of room.",
+              "From above as a painting by day and by lamplight, and in true 3D through the camera, like every map.",
+              "Say where can be planted and where not by what is there: path, water, tree root, wall."
+            ],
+            "watch_out": [],
+            "standards": [
+              "look",
+              "garden",
+              "painting",
+              "camera",
+              "asset",
+              "real",
+              "map",
+              "smooth",
+              "ship"
+            ],
+            "after": [
+              "POL-1215"
+            ],
+            "carries": [],
+            "checks": [
+              {
+                "id": "POL-1218.1",
+                "text": "It takes more than a minute to walk round it, and every screenful has something to find before one flower is planted.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1218.2",
+                "text": "Ten random pictures with the camera, by day and by lamplight, are whole.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1218.3",
+                "text": "Triangles, memory and download are written down, for the empty garden.",
+                "status": "pending",
+                "evidence": ""
+              }
+            ],
+            "added": "Anirudh, 2027-01-01: \"completely adopt all the flowers in sunday garden, create a home for the main character and a huge garden space\"",
+            "summary": ""
+          },
+          {
+            "code": "POL-1219",
+            "title": "Water in the garden",
+            "status": "todo",
+            "assignee": "thread \"Bring Sunday Garden into the game\"",
+            "goal": "A pond with clear shallows, and something moving in it.",
+            "vision": "Water brings the sky into a garden.",
+            "study": "Sunday Garden at commit d854e81: src/world/pond.ts, pondPlants.ts, fish.ts, splash.ts, and what its PLAN.md says of ponds. Real garden ponds: banks, clear edges, dark middle.",
+            "build": [
+              "Bring the pond over as a real piece of water: shallow clear rim, darker deep, soft bank, mirrored sky, rings where something touches it. The clear water the camera already has is the base.",
+              "Fish as Sunday Garden has them, in the painted look.",
+              "Water flowers grow in it by depth: floating ones in the deep, reeds at the rim."
+            ],
+            "watch_out": [
+              "The old game had a mirror on its lake that flickered, and Anirudh asked for calm before reflections."
+            ],
+            "standards": [
+              "look",
+              "garden",
+              "real",
+              "asset",
+              "painting",
+              "camera",
+              "smooth",
+              "ship"
+            ],
+            "after": [
+              "POL-1218"
+            ],
+            "carries": [],
+            "checks": [
+              {
+                "id": "POL-1219.1",
+                "text": "Beside photographs of garden ponds, seen from above, from the bank and from close to the surface.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1219.2",
+                "text": "Nothing in the water flickers, in a film of a minute from both views.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1219.3",
+                "text": "At least six water flowers can be planted at their right depth, and nowhere else.",
+                "status": "pending",
+                "evidence": ""
+              }
+            ],
+            "added": "Anirudh, 2027-01-01: \"completely adopt all the flowers in sunday garden, create a home for the main character and a huge garden space\", \"adopt the water body as well\"",
+            "summary": ""
+          },
+          {
+            "code": "POL-1220",
+            "title": "The flower kit, and the first dozen",
+            "status": "todo",
+            "assignee": "thread \"Bring Sunday Garden into the game\"",
+            "goal": "Lie down in front of a poppy and count the folds in its petals.",
+            "vision": "Flowers are the collection of this game. If one is worth a whole film, all of them will be.",
+            "study": "Sunday Garden at commit d854e81: src/world/species/, flowerSpecies.ts, src/world/studies/, assets/petals/, references/pictures/. Each flower beside its photograph, one very close.",
+            "build": [
+              "One kit in Blender that reads Sunday Garden's own recipes for its plants (size, form, color, habit) and builds them with much finer petals, leaves, stems and hearts, in the look of POL-1213 (\"One painted look for everything\").",
+              "Seen from above in Blender's own light, and as real models through the camera, with a light form for far away.",
+              "A dozen first that are as different as can be: rose, poppy, daisy, foxglove, hydrangea, sunflower, iris, lavender, orchid, lotus, tulip, a climber.",
+              "Bring the recipes and the photographs with their makers and licences into this repository, so that it needs the other one no longer."
+            ],
+            "watch_out": [
+              "Petals built as thick pieces looked like toys; they are thin, curved and cut fine.",
+              "Sunday Garden used see-through cut-outs sparingly, because they are slow on phones."
+            ],
+            "standards": [
+              "look",
+              "asset",
+              "garden",
+              "real",
+              "painting",
+              "camera",
+              "smooth",
+              "ship"
+            ],
+            "after": [],
+            "carries": [],
+            "checks": [
+              {
+                "id": "POL-1220.1",
+                "text": "The sheet of 12, 3 and 0.6 m pictures of each beside its photograph. Somebody who knows flowers names all twelve without the label.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1220.2",
+                "text": "Three plants of one kind side by side differ in height, lean and bloom.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1220.3",
+                "text": "Triangles, memory and download for one plant and for a bed of fifty are written down.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1220.4",
+                "text": "All twelve are in the catalog page.",
+                "status": "pending",
+                "evidence": ""
+              }
+            ],
+            "added": "Anirudh, 2027-01-01: \"completely adopt all the flowers in sunday garden, create a home for the main character and a huge garden space\", \"use very detailed blender assets for the flowers\"",
+            "summary": ""
+          },
+          {
+            "code": "POL-1221",
+            "title": "All 230 flowers, from nine parts of the world",
+            "status": "todo",
+            "assignee": "thread \"Bring Sunday Garden into the game\"",
+            "goal": "There is always one you have never seen.",
+            "vision": "A garden where a poppy from a cornfield stands beside a protea from the Cape is a small world by itself.",
+            "study": "Sunday Garden at commit d854e81: docs/flower-atlas.md and PLAN.md list all 230 with their real sizes, photographs and habits.",
+            "build": [
+              "All regions in the same run of the kit: Europe, Mediterranean and Western Asia, East Asia, South and Southeast Asia, Africa, North America, Mexico with Central America and the Caribbean, South America, Australia with New Zealand and the Pacific. One or two pull requests.",
+              "Look at every single one beside its photograph, and make a list of the weakest. Mending those is the part that can become stories of its own, a handful of flowers each.",
+              "Each gets its entry in the catalog page."
+            ],
+            "watch_out": [
+              "Count the packs: every one sent stays in git for ever. Send them once, when they are final."
+            ],
+            "standards": [
+              "look",
+              "asset",
+              "garden",
+              "real",
+              "camera",
+              "smooth",
+              "ship"
+            ],
+            "after": [
+              "POL-1220"
+            ],
+            "carries": [],
+            "checks": [
+              {
+                "id": "POL-1221.1",
+                "text": "All 230 are there, counted against Sunday Garden's own list by a test.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1221.2",
+                "text": "Sheets of every region beside the photographs; each flower was looked at, and the weak ones are named.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1221.3",
+                "text": "The whole collection keeps within the size of a map in the standard `place`, or the reason and the figure are written down; the garden fetches only what is planted or shown.",
+                "status": "pending",
+                "evidence": ""
+              }
+            ],
+            "added": "Anirudh, 2027-01-01: \"completely adopt all the flowers in sunday garden, create a home for the main character and a huge garden space\"",
+            "summary": ""
+          },
+          {
+            "code": "POL-1222",
+            "title": "The flower book, and planting",
+            "status": "todo",
+            "assignee": "thread \"Bring Sunday Garden into the game\"",
+            "goal": "Leaf through the book, choose a flower, and it grows where you touch the ground.",
+            "vision": "This is the only place in the world that the player makes. It has to feel like putting your hands in soil.",
+            "study": "Sunday Garden at commit d854e81: src/ui/flowerBook.ts, flowerPicker.ts, src/game/flowerBrush.ts, eraseBrush.ts, garden.ts, src/world/mixes.ts.",
+            "build": [
+              "The flower book as a real book in the house and in the garden: the nine regions, a painted plate for each flower, its real name and where it grows, mixes, and a search.",
+              "Plant one, a clump or a drift, choose the color, take out again, and undo every step. Each touch answers with a small sound and a plant that grows in seconds.",
+              "Saved on the device moments after each touch, as strokes with a seed, so that the same garden grows again exactly.",
+              "No coins, nothing locked, nothing that wilts."
+            ],
+            "watch_out": [
+              "Undo in Sunday Garden replayed the garden from the start and had to be made faster.",
+              "Nowhere else in the game may a plant be set: see the standard `map`."
+            ],
+            "standards": [
+              "garden",
+              "look",
+              "map",
+              "smooth",
+              "sound",
+              "ship"
+            ],
+            "after": [
+              "POL-1218",
+              "POL-1220"
+            ],
+            "carries": [],
+            "checks": [
+              {
+                "id": "POL-1222.1",
+                "text": "What is planted stands exactly under the touch, at every zoom, on a phone and with a mouse.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1222.2",
+                "text": "A garden of 2,000 plants closes and opens again the same, and the time it takes is written down.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1222.3",
+                "text": "Twenty steps back and twenty forward leave everything as it was.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1222.4",
+                "text": "Anybody finds a flower by name, by color or by region in under ten seconds.",
+                "status": "pending",
+                "evidence": ""
+              }
+            ],
+            "added": "Anirudh, 2027-01-01: \"completely adopt all the flowers in sunday garden, create a home for the main character and a huge garden space\", \"adopt the flower catalog and let character build the flowers in backyard\"",
+            "summary": ""
+          },
+          {
+            "code": "POL-1223",
+            "title": "Empty frames on the wall",
+            "status": "todo",
+            "assignee": "thread \"Bring Sunday Garden into the game\"",
+            "goal": "The wall has frames and no pictures. Then it has yours.",
+            "vision": "A picture you took, in a frame, on your own wall: that is what the whole camera was for.",
+            "study": "How people hang pictures: heights, groups, wire and nail, glass, mount, worn wood. Frames of about 1930.",
+            "build": [
+              "Several frames of different sizes and woods on the walls, all empty at first. Touch one, and choose a picture from the album; choose again, or empty it, at any time.",
+              "The picture is fitted with a mount and never cut without asking; the player can move it in the frame. Upright and wide frames both.",
+              "It is seen in the frame from above, and sharp through the camera at half a metre, behind a hint of glass, in the light of the room.",
+              "Later: friends from the village come by, look at the wall, and say something about a picture that fits it."
+            ],
+            "watch_out": [
+              "A picture deleted from the album still hangs on the wall, or the player is asked first.",
+              "Keep a small copy for the wall. Many pictures at full size would fill a phone's memory."
+            ],
+            "standards": [
+              "interior",
+              "look",
+              "asset",
+              "camera",
+              "smooth",
+              "ship"
+            ],
+            "after": [
+              "POL-1217",
+              "POL-1003"
+            ],
+            "carries": [],
+            "checks": [
+              {
+                "id": "POL-1223.1",
+                "text": "Every frame starts empty, and can be filled, changed and emptied, and is the same after closing the game.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1223.2",
+                "text": "A frame photographed from half a metre shows the player's own picture, sharp.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1223.3",
+                "text": "All frames filled, the room stays within the standard `smooth`.",
+                "status": "pending",
+                "evidence": ""
+              }
+            ],
+            "added": "Anirudh, 2027-01-01: \"in the home, we will have walls that display pictures in picture frame, start with empty and allow me to select a picture for the frame\"",
+            "summary": ""
+          },
+          {
+            "code": "POL-1228",
+            "title": "Who you are: a man or a woman, and your name",
+            "status": "todo",
+            "assignee": "thread \"Explore Japanese character art styles\"",
+            "goal": "Choose who steps off the train, and what people call you.",
+            "vision": "When Marta says your name over the counter, you live here.",
+            "study": "The sheets of the five villagers and the traveler, character-styles/ in the project files; travel clothes of about 1930.",
+            "build": [
+              "A man as well as the woman there is now, in the same countryside film look, with every pose and view she has: walking, sitting, talking, holding the camera, planting, and the large portrait.",
+              "Choose on first arriving, in a picture of the carriage window or a mirror and not in a form, and change it whenever you like in the mirror at home.",
+              "Name yourself: any letters of any language, a sensible length, and a friendly name offered for those who do not want to think. People use it in talk, now and then, as real people do.",
+              "It stays on the device and goes along between maps."
+            ],
+            "watch_out": [
+              "The name is text that somebody typed: it is shown as text only, never as page code.",
+              "People's lines must not guess \"he\" or \"she\" for the traveler."
+            ],
+            "standards": [
+              "look",
+              "person",
+              "camera",
+              "ship"
+            ],
+            "after": [],
+            "carries": [],
+            "checks": [
+              {
+                "id": "POL-1228.1",
+                "text": "Both travelers side by side in all poses and directions, from above and through the camera. Neither looks like the other with new hair.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1228.2",
+                "text": "Long names, names with accents, in Arabic and in Japanese, and an empty one all look right wherever a name is shown.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1228.3",
+                "text": "Changing who you are keeps album, garden and friendships.",
+                "status": "pending",
+                "evidence": ""
+              }
+            ],
+            "added": "Anirudh, 2027-01-01: \"can you also create a male character, current character is female, and allow naming the character\"",
+            "summary": ""
+          },
+          {
+            "code": "POL-1224",
+            "title": "What else was lovely in the other garden",
+            "status": "todo",
+            "assignee": "thread \"Bring Sunday Garden into the game\"",
+            "goal": "Ducks land on the pond you have, and a robin sits on the fence you built.",
+            "vision": "Sunday Garden was loved for its small surprises. They come along.",
+            "study": "Sunday Garden at commit d854e81: PLAN.md, the sections on greenery, creatures and built things; BACKLOG.md for what Anirudh said about each.",
+            "build": [
+              "In this order, each a pull request and worth writing as a story of its own when it is begun: climbers and pond plants; butterflies, bees, dragonflies and hummingbirds; birds, ducks and bunnies; fences, hedges and dry-stone walls; bench, lantern, birdhouse, gazebo and arched bridge; stepping-stone paths and ponds that you dig yourself.",
+              "Every one painted and modeled anew by our standards, and moving as Sunday Garden's movement files say.",
+              "Keep the garden as a file, and bring it back."
+            ],
+            "watch_out": [
+              "Flowers, water and planting come first."
+            ],
+            "standards": [
+              "look",
+              "garden",
+              "asset",
+              "real",
+              "painting",
+              "camera",
+              "sound",
+              "smooth",
+              "ship"
+            ],
+            "after": [
+              "POL-1219",
+              "POL-1222"
+            ],
+            "carries": [],
+            "checks": [
+              {
+                "id": "POL-1224.1",
+                "text": "Each thing meets its standard and is in the catalog page.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1224.2",
+                "text": "Animals keep off what they cannot walk on, and nothing floats or sinks in.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1224.3",
+                "text": "What the player builds can be undone, saved and opened again like the flowers.",
+                "status": "pending",
+                "evidence": ""
+              }
+            ],
+            "added": "Anirudh, 2027-01-01: \"completely adopt all the flowers in sunday garden, create a home for the main character and a huge garden space\"",
+            "summary": ""
+          },
+          {
+            "code": "POL-1225",
+            "title": "Everything safely across",
+            "status": "todo",
+            "assignee": "thread \"Bring Sunday Garden into the game\"",
+            "goal": "Nothing that was loved is lost when the other garden closes its gate.",
+            "vision": "From now on there is one game. It should have everything worth keeping.",
+            "study": "Sunday Garden at commit d854e81: PLAN.md: 325 objects, 230 of them flowers; its tools, sounds and settings.",
+            "build": [
+              "A list in this repository with every one of the 325 objects and every feature: brought over and where, still to come and in which story, or left out and why.",
+              "Everything still to come has what it needs here: recipes, movement figures, photographs with makers and licences.",
+              "Then tell Anirudh that it can be archived. Anirudh does that, not us."
+            ],
+            "watch_out": [
+              "Gardens that were planted in the other game are saved in the browser of its own page. Say plainly whether they can be brought along."
+            ],
+            "standards": [
+              "ship"
+            ],
+            "after": [
+              "POL-1221",
+              "POL-1222"
+            ],
+            "carries": [],
+            "checks": [
+              {
+                "id": "POL-1225.1",
+                "text": "A test counts the list against Sunday Garden's: 325, none without an answer.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1225.2",
+                "text": "This repository builds and runs without the other one.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1225.3",
+                "text": "Anirudh has been told, with the list.",
+                "status": "pending",
+                "evidence": ""
+              }
+            ],
+            "added": "Anirudh, 2027-01-01: \"completely adopt all the flowers in sunday garden, create a home for the main character and a huge garden space\", \"from now on we have a single game\"",
+            "summary": ""
+          }
+        ]
+      },
+      {
         "id": 2,
         "title": "Close enough to touch",
         "goal": "Every object in Lantern Halt and on its train is remade until it holds up at half a metre. This is the bar for the whole world.",
@@ -1278,6 +1991,56 @@
             ],
             "added": "Anirudh, 2027-01-01: \"we have to apply the same character painting style to every asset ... feels like a lego world\"",
             "summary": "1 January 2027: the painted look is in the trial, with before and after pictures (village-camera/pictures/20 to 22) and measured costs in the standards: bakery, one chalet, trees, firs, water, flowers and animals. Focus, door and album checks pass in a software browser. Still to come: the second chalet, inn, mill, station and other houses, the speed on a real iPhone, and the village in this repository (POL-1003)."
+          },
+          {
+            "code": "POL-1226",
+            "title": "A crisp view from above",
+            "status": "todo",
+            "assignee": "thread \"Build a detailed village full of life\"",
+            "goal": "Seen from above, every leaf has an edge.",
+            "vision": "This is the picture the player looks at most of the time. It has to be as fine as what the camera shows.",
+            "study": "The map at the real size of a Mac, an iPad and an iPhone screen, unzoomed and zoomed in: where does sharpness get lost, in the render, the brush, the packing or the scaling?",
+            "build": [
+              "Turn the wind effect off: swaying leaves, bands of light, drifting cloud shade. Water keeps moving.",
+              "Find out why trees, leaves and grass are blurry before rendering anything again.",
+              "Draw the map again from the camera's own models: trees, grass, flowers and houses with drawn lines, sharp enough for zooming in.",
+              "Write what was chosen into the standard `painting`: dots for each unit, brush, packing, and the size of a map."
+            ],
+            "watch_out": [
+              "Doorways stay where they are: game/village/doors.js opens the painted door by its own pixels.",
+              "Two Blender jobs at once can use more memory than there is."
+            ],
+            "standards": [
+              "look",
+              "painting",
+              "asset",
+              "smooth",
+              "ship"
+            ],
+            "after": [],
+            "carries": [],
+            "checks": [
+              {
+                "id": "POL-1226.1",
+                "text": "Beside the old map at the same spots and real size, for a Mac, an iPad and an iPhone: leaves, blades and roof tiles can be told apart.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1226.2",
+                "text": "Nothing on land sways or shimmers in a film of ten seconds.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1226.3",
+                "text": "Download for a first look and memory are written down and within the standard `smooth`.",
+                "status": "pending",
+                "evidence": ""
+              }
+            ],
+            "added": "Anirudh, 2027-01-01: \"in the map view, the wind effect is weird, turn it off, there is no detail in trees or leaves, its all blurry, even the grass\"",
+            "summary": ""
           },
           {
             "code": "POL-1016",
@@ -1396,13 +2159,16 @@
             "code": "POL-1018",
             "title": "A bench to look at each model on",
             "status": "todo",
-            "assignee": "",
+            "assignee": "thread \"Update the catalog with new assets\"",
             "goal": "Any object can be turned in the hand, beside photographs of the real one.",
             "vision": "Anirudh checks things one at a time when they look odd. So do we.",
             "build": [
-              "A page models.html: every model alone, turned by finger, at 12, 3 and 0.6 m, by day and lamplight, with its reference photographs beside it and its costs below. Its address names what is shown.",
+              "The catalog page, catalogue.html, shows the new painted assets: every model alone, turned by finger, at 12, 3 and 0.6 m, by day and lamplight, with its reference photographs beside it and its costs below. Its address names what is shown.",
               "`npm run closeup -- bakery` takes the six standard pictures and lays them beside the photographs as one sheet, for the pull request.",
-              "The list of models says for each whether it meets the standard, so that what is left can be seen at a glance."
+              "The list of models says for each whether it meets the standard, so that what is left can be seen at a glance.",
+              "Entries are data in one list, grouped and searchable, so that each asset finished later appears by adding one. The 230 flowers of the garden come into it too.",
+              "The catalog of the old 3D valley moves to an address of its own until POL-1008 removes it.",
+              "Two pull requests: first the page with every finished asset, its distances, light and figures; then the photographs and the command for the sheet."
             ],
             "standards": [
               "ship"
@@ -1433,7 +2199,8 @@
                 "evidence": ""
               }
             ],
-            "summary": ""
+            "summary": "",
+            "added": "Anirudh, 2027-01-01: \"also update our catalog page with the new assets\""
           },
           {
             "code": "POL-1019",
@@ -2560,7 +3327,7 @@
               "One wind for the world: direction, strength and gusts that travel across the land, by hour, weather and place. Mornings are still, afternoons draw up the valley, evenings down.",
               "Everything asks the same wind, each by its weight: smoke and steam, grass and barley in waves, leaves from the twig outward, flags, washing, hair and hat ribbons, lamp flames, ripples, falling petals, mist at the falls.",
               "Smoke rises because it is warm, slows, spreads and leans; steam from the engine fades as it cools, sooner on a dry day. Smoke comes only from a chimney with a fire under it.",
-              "Both views show the same gust at the same moment, and the sound of the trees follows it."
+              "This is for the view through the camera and for sound. Seen from above the land stays still, because Anirudh had the wind there turned off: only smoke, steam, water and washing may lean with it. The sound of the trees follows the gust."
             ],
             "watch_out": [
               "Anirudh likes calm. Most of the time it is hardly a breeze.",
@@ -2601,7 +3368,7 @@
               },
               {
                 "id": "POL-1211.4",
-                "text": "The cost in the finder and from above is counted and within the standard `smooth`.",
+                "text": "The cost in the finder is counted and within the standard `smooth`.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -3226,7 +3993,7 @@
             "build": [
               "A large sheet in a nine-year-old's hand, with notes (\"step that creaks\", \"Grandpa's biscuits\"). Where you have walked it gets a pencil line. Where you have taken a picture it gets a small drawing and some color.",
               "Opens from a corner button and from boards at stations. It shows where you are, where the train is, people you know and when they are usually where, and small reminders of what somebody asked.",
-              "It is as endless as the world: a scroll that unrolls along the railway."
+              "One sheet for each map, glued into a scroll that unrolls along the railway. Each new place adds a sheet."
             ],
             "standards": [
               "ship"
@@ -3367,6 +4134,59 @@
                 "evidence": ""
               }
             ],
+            "summary": ""
+          },
+          {
+            "code": "POL-1229",
+            "title": "A picture with yourself in it",
+            "status": "todo",
+            "assignee": "thread \"Take pictures in the village\"",
+            "goal": "Turn the camera round, and there you are, with the valley behind you.",
+            "vision": "Somebody was here, and it was you. Those are the pictures one keeps the longest.",
+            "study": "Self-portraits of about 1930: at arm's length, in a mirror, in a shop window, with a self-timer on a wall. What a 24 to 35 mm lens does to a face that is close.",
+            "build": [
+              "A selfie mode in the finder: the camera turns round to the traveler at arm's length, face and arm in the picture, and the real place behind, at the real hour. Move to frame, look into the lens or away, and choose a mood.",
+              "Everything the camera can do works here as well: f-stop, film, light, and focus on the nearer eye.",
+              "The traveler is whoever the player chose in POL-1228, drawn as finely as the portraits.",
+              "Then: set the camera on a wall with the timer, and stand with a friend. Anybody near may be asked, and some make a face."
+            ],
+            "watch_out": [
+              "The portrait is a flat drawing that turns: find the angles at which the arm and the shoulders look right, and keep to them."
+            ],
+            "standards": [
+              "camera",
+              "lens",
+              "look",
+              "person",
+              "smooth",
+              "ship"
+            ],
+            "after": [
+              "POL-1003",
+              "POL-1228"
+            ],
+            "carries": [],
+            "checks": [
+              {
+                "id": "POL-1229.1",
+                "text": "Twenty selfies in random places, by day and by lamplight: face sharp, place right, nothing cut off or floating.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1229.2",
+                "text": "The light on the face fits the place, also under a lamp.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1229.3",
+                "text": "One can be hung in a frame at home.",
+                "status": "pending",
+                "evidence": ""
+              }
+            ],
+            "added": "Anirudh, 2027-01-01: \"prepare a selfie mode as well\"",
             "summary": ""
           }
         ]
@@ -3847,7 +4667,7 @@
           {
             "code": "POL-1057",
             "title": "A room of your own",
-            "status": "todo",
+            "status": "wont_do",
             "assignee": "",
             "goal": "A key, a bed, a bare wall for your pictures.",
             "vision": "The traveler has been passing through for a long time.",
@@ -3901,7 +4721,11 @@
                 "evidence": ""
               }
             ],
-            "summary": ""
+            "summary": "",
+            "decision": {
+              "date": "2027-01-01",
+              "why": "The traveler gets a home with a garden instead (POL-1217, \"A front door of your own\"), and the frames for pictures are POL-1223 (\"Empty frames on the wall\"). Friends who come by and speak about a picture went there too."
+            }
           },
           {
             "code": "POL-1058",
@@ -3957,8 +4781,70 @@
       {
         "id": 5,
         "title": "The long ride",
-        "goal": "The line is alive from end to end: you can look out, get off, and take a picture anywhere.",
+        "goal": "The line is alive from end to end: you can look out, get off, and take a picture on every map.",
         "stories": [
+          {
+            "code": "POL-1227",
+            "title": "The ring becomes maps",
+            "status": "todo",
+            "assignee": "",
+            "goal": "The train leaves Lantern Halt, a tunnel swallows it, and another country begins.",
+            "vision": "Each place now has the whole phone to itself. That makes room for the detail that Anirudh asks for.",
+            "study": "game/village/ as published, with WORLD and its ring of columns; the map system of POL-1215 and the garden, its first map.",
+            "build": [
+              "Divide the ring that is published into maps: Lantern Halt with the land around it; the gorge, lake, hamlet and lavender; the tulips, windmills, market town and castle. Choose the cuts where the line goes into a tunnel, a wood or a cutting, and add one where none is.",
+              "The ride leads from one to the next: same seat, hour and speed, with the loading screen for trains of POL-1216. Walking over an edge works where a path leads.",
+              "Take out what only the ring needed, such as setting the player back once round.",
+              "Each map has its name, its way in and its data, ready for the ten places that follow."
+            ],
+            "watch_out": [
+              "The train and its passengers live on a timetable over the whole line. People who travel have to be on the map where the clock says they are.",
+              "Merge with what POL-1003 and POL-1226 have changed by then; do not begin while either is half done."
+            ],
+            "standards": [
+              "map",
+              "painting",
+              "smooth",
+              "door",
+              "sound",
+              "ship"
+            ],
+            "after": [
+              "POL-1003",
+              "POL-1215",
+              "POL-1216",
+              "POL-1226"
+            ],
+            "carries": [],
+            "checks": [
+              {
+                "id": "POL-1227.1",
+                "text": "A whole journey through all maps and home again, seated, standing and in the cab: no jump in place, light or sound that the loading screen does not explain.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1227.2",
+                "text": "Memory after the whole journey is as after the first map.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1227.3",
+                "text": "Everybody in Lantern Halt still arrives everywhere in a whole day.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1227.4",
+                "text": "No map has an edge where the land is seen to end.",
+                "status": "pending",
+                "evidence": ""
+              }
+            ],
+            "added": "Anirudh, 2027-01-01: \"we divide into maps and load when character arrives there\". Dividing the published ring is our next step from it.",
+            "summary": ""
+          },
           {
             "code": "POL-1059",
             "title": "The camera along the line: gorge, lake and lavender",
@@ -3970,7 +4856,7 @@
               "Make the first stretch beyond the village (pasture, gorge with viaduct and fall, lake, hamlet, lavender, woods) into models with baked light, as solid.py does for the village, tile by tile.",
               "The fall in the gorge is that of POL-1210 (\"Falling water\").",
               "Landscape has its own rule of detail: what is beside the line and where one can walk meets the standard for objects; what is across the gorge needs the right shapes and light.",
-              "Hills and sky change along the way: near ridges are models, far ones a picture for each stretch, blended as you travel.",
+              "Hills and sky: near ridges are models, far ones a picture for each map.",
               "Raising the camera in the moving train works for a whole ride. Load ahead by the train's speed."
             ],
             "standards": [
@@ -3979,13 +4865,15 @@
               "asset",
               "real",
               "smooth",
+              "map",
               "ship"
             ],
             "after": [
               "POL-1004",
               "POL-1022",
               "POL-1023",
-              "POL-1210"
+              "POL-1210",
+              "POL-1227"
             ],
             "carries": [
               "POL-283",
@@ -4039,6 +4927,7 @@
               "asset",
               "real",
               "smooth",
+              "map",
               "ship"
             ],
             "after": [
@@ -4056,7 +4945,7 @@
               },
               {
                 "id": "POL-1060.2",
-                "text": "The camera button works in every walkable spot of the whole ring.",
+                "text": "The camera button works in every walkable spot of every map that is open.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -4072,7 +4961,7 @@
             "vision": "Everything out of the window was made in a hurry, to try it. It deserves the same care.",
             "build": [
               "Both stretches are quick renders. Look at each screenful and write down what is bare, repeated or unlikely, and mend the layout first: paths that lead somewhere, a washed shirt on a line, a fisherman's chair.",
-              "Then render at full quality in parts that can be resumed, paint, and join."
+              "Then render at full quality in parts that can be resumed, paint, and put them together as maps."
             ],
             "watch_out": [
               "A land render takes about 10 GB of memory. Run nothing heavy beside it."
@@ -4080,6 +4969,7 @@
             "standards": [
               "look",
               "painting",
+              "map",
               "ship"
             ],
             "after": [
@@ -4095,13 +4985,13 @@
             "checks": [
               {
                 "id": "POL-1061.1",
-                "text": "No seam or change of sharpness can be found between village and land.",
+                "text": "Inside a map no seam or change of sharpness can be found, and each map looks as fine as the village.",
                 "status": "pending",
                 "evidence": ""
               },
               {
                 "id": "POL-1061.2",
-                "text": "Every screenful along the ring has something worth stopping for. The list is in the pull request.",
+                "text": "Every screenful of these maps has something worth stopping for. The list is in the pull request.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -4174,6 +5064,7 @@
               "camera",
               "smooth",
               "sound",
+              "map",
               "ship"
             ],
             "after": [
@@ -4186,7 +5077,7 @@
             "checks": [
               {
                 "id": "POL-1063.1",
-                "text": "A whole round of the ring at the window, with nothing that pops up, flickers or repeats.",
+                "text": "A whole ride at the window, through every map that is open, with nothing that pops up, flickers or repeats. Between two maps the loading screen is the same window, in a tunnel or a wood.",
                 "status": "pending",
                 "evidence": ""
               },
@@ -4316,16 +5207,19 @@
             "vision": "Anirudh: the player can go to any town or station with the map, riding one of the trains. You ride there; the map never puts you down somewhere else.",
             "build": [
               "Stations have a board with Juna's map. Tap a stop: it says when the train comes and how long it takes. Aboard, somebody calls out when you are there.",
+              "The ride leads through the maps between, by the standard `map`. Nodding off may go straight to the map of the chosen stop: the sleep is its loading screen.",
               "For those in a hurry: nod off. The screen dims, the hours pass, and the player wakes one stop before.",
               "Small halts: wave, and the train stops."
             ],
             "standards": [
               "door",
+              "map",
               "ship"
             ],
             "after": [
               "POL-1045",
-              "POL-1007"
+              "POL-1007",
+              "POL-1227"
             ],
             "carries": [
               "POL-392",
@@ -4337,7 +5231,7 @@
             "checks": [
               {
                 "id": "POL-1066.1",
-                "text": "Every stop on the ring can be chosen and reached.",
+                "text": "Every stop on every map that is open can be chosen and reached.",
                 "status": "pending",
                 "evidence": ""
               },
@@ -4811,7 +5705,7 @@
             "build": [
               "Write studio/places/firnmere/STUDY.md: at least eight views from three real places, from far off, arriving, in the street, at a doorstep, from behind, and at night; what was learned from each; three true measures.",
               "Lay it out: a curved shore with a promenade under clipped plane trees, steamer pier in the middle, a faded grand hotel above, boatyard to the west, lanes climbing to a chapel on a rock, vineyards on terraces behind, a bathing hut on stilts. maps/ holds the shape of the old valley to look at.",
-              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
+              "Put simple shapes in place with the light of the world, render quickly, and make it walkable as a map of its own, with its piece of the line and edges that are something real. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
@@ -4820,10 +5714,12 @@
               "place",
               "painting",
               "door",
+              "map",
               "ship"
             ],
             "after": [
-              "POL-1060"
+              "POL-1060",
+              "POL-1227"
             ],
             "carries": [
               "POL-90",
@@ -4872,6 +5768,7 @@
               "asset",
               "real",
               "smooth",
+              "map",
               "ship"
             ],
             "after": [
@@ -4896,7 +5793,7 @@
               },
               {
                 "id": "POL-1075.3",
-                "text": "Both seams are invisible, from above and through the camera.",
+                "text": "This land is part of the map it leads to. Inside it no seam can be found, from above or through the camera, and its far edge, where the map before ends, is a tunnel, a wood or a bend where nobody sees land end.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -5380,7 +6277,7 @@
             "vision": "The player learns here that the line really goes somewhere.",
             "study": "Record of a lake shore at morning and evening.",
             "build": [
-              "Render the fine pictures, paint, join, and bake the models for the camera. Let the line stop there for everybody, and put it on Juna's map.",
+              "Render the fine pictures, paint, put the map together, bake the models for the camera, and make the picture of its loading screen. Let the line stop there for everybody, and put it on Juna's map.",
               "Its air: small waves under the boards, paddle wheels far out, rigging, gulls, a hotel piano with one key that sticks.",
               "Walk it for an hour at four times of day, and mend what is weakest."
             ],
@@ -5393,6 +6290,7 @@
               "sound",
               "smooth",
               "door",
+              "map",
               "ship"
             ],
             "after": [
@@ -5438,6 +6336,12 @@
                 "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1085.6",
+                "text": "Arriving from the map before and going on to the next, by train and back again ten times: the loading screen lifts on a finished view each time, and memory is as it was.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -5460,7 +6364,7 @@
             "build": [
               "Write studio/places/edelbrook/STUDY.md: at least eight views from three real places, from far off, arriving, in the street, at a doorstep, from behind, and at night; what was learned from each; three true measures.",
               "Lay it out: a bowl of contour-planted tea terraces, village of 46 houses on both sides of a fast stream, water mill and drying house by the falls, tea house on a spur with the best view, red halt at the top reached by a stair through the rows, the viaduct across all of it.",
-              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
+              "Put simple shapes in place with the light of the world, render quickly, and make it walkable as a map of its own, with its piece of the line and edges that are something real. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
@@ -5469,10 +6373,12 @@
               "place",
               "painting",
               "door",
+              "map",
               "ship"
             ],
             "after": [
-              "POL-1085"
+              "POL-1085",
+              "POL-1227"
             ],
             "carries": [
               "POL-382",
@@ -5522,6 +6428,7 @@
               "asset",
               "real",
               "smooth",
+              "map",
               "ship"
             ],
             "after": [
@@ -5546,7 +6453,7 @@
               },
               {
                 "id": "POL-1087.3",
-                "text": "Both seams are invisible, from above and through the camera.",
+                "text": "This land is part of the map it leads to. Inside it no seam can be found, from above or through the camera, and its far edge, where the map before ends, is a tunnel, a wood or a bend where nobody sees land end.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -6032,7 +6939,7 @@
             "goal": "A cup of tea above the clouds while your own train crosses the sky.",
             "vision": "The first place that could not exist anywhere else.",
             "build": [
-              "Render the fine pictures, paint, join, and bake the models for the camera. Let the line stop there for everybody, and put it on Juna's map.",
+              "Render the fine pictures, paint, put the map together, bake the models for the camera, and make the picture of its loading screen. Let the line stop there for everybody, and put it on Juna's map.",
               "Its air: water in channels, wind bells, ibex hooves on stone, a train that sounds on the viaduct long before it is seen.",
               "Walk it for an hour at four times of day, and mend what is weakest."
             ],
@@ -6045,6 +6952,7 @@
               "sound",
               "smooth",
               "door",
+              "map",
               "ship"
             ],
             "after": [
@@ -6093,6 +7001,12 @@
                 "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1097.6",
+                "text": "Arriving from the map before and going on to the next, by train and back again ten times: the loading screen lifts on a finished view each time, and memory is as it was.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -6115,7 +7029,7 @@
             "build": [
               "Write studio/places/lavender/STUDY.md: at least eight views from three real places, from far off, arriving, in the street, at a doorstep, from behind, and at night; what was learned from each; three true measures.",
               "Lay it out: a village on a hill, houses joined into a wall, one gate, stair streets, bell tower of iron, square with one plane tree and a fountain; fields in lines toward it, still house and farm below, wisteria halt at the foot.",
-              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
+              "Put simple shapes in place with the light of the world, render quickly, and make it walkable as a map of its own, with its piece of the line and edges that are something real. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
@@ -6124,10 +7038,12 @@
               "place",
               "painting",
               "door",
+              "map",
               "ship"
             ],
             "after": [
-              "POL-1097"
+              "POL-1097",
+              "POL-1227"
             ],
             "carries": [
               "POL-388",
@@ -6177,6 +7093,7 @@
               "asset",
               "real",
               "smooth",
+              "map",
               "ship"
             ],
             "after": [
@@ -6198,7 +7115,7 @@
               },
               {
                 "id": "POL-1099.3",
-                "text": "Both seams are invisible, from above and through the camera.",
+                "text": "This land is part of the map it leads to. Inside it no seam can be found, from above or through the camera, and its far edge, where the map before ends, is a tunnel, a wood or a bend where nobody sees land end.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -6686,7 +7603,7 @@
             "goal": "Evening light on warm stone, and the train asleep in the flowers.",
             "vision": "The player should want to sit down.",
             "build": [
-              "Render the fine pictures, paint, join, and bake the models for the camera. Let the line stop there for everybody, and put it on Juna's map.",
+              "Render the fine pictures, paint, put the map together, bake the models for the camera, and make the picture of its loading screen. Let the line stop there for everybody, and put it on Juna's map.",
               "Its air: cicadas by day that stop all at once at dusk, doves' wings, bowls touching, bees near and far, a shutter closing at noon.",
               "Walk it for an hour at four times of day, and mend what is weakest."
             ],
@@ -6699,6 +7616,7 @@
               "sound",
               "smooth",
               "door",
+              "map",
               "ship"
             ],
             "after": [
@@ -6747,6 +7665,12 @@
                 "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1109.6",
+                "text": "Arriving from the map before and going on to the next, by train and back again ten times: the loading screen lifts on a finished view each time, and memory is as it was.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -6769,7 +7693,7 @@
             "build": [
               "Write studio/places/windmere/STUDY.md: at least eight views from three real places, from far off, arriving, in the street, at a doorstep, from behind, and at night; what was learned from each; three true measures.",
               "Lay it out: a town on two long straight canals with 72 houses, drawbridge in the middle, weigh house on the square, a row of five mills on the dike, tulip fields in stripes beyond, canal-side station; water stands higher than the fields.",
-              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
+              "Put simple shapes in place with the light of the world, render quickly, and make it walkable as a map of its own, with its piece of the line and edges that are something real. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
@@ -6778,10 +7702,12 @@
               "place",
               "painting",
               "door",
+              "map",
               "ship"
             ],
             "after": [
-              "POL-1109"
+              "POL-1109",
+              "POL-1227"
             ],
             "carries": [
               "POL-384",
@@ -6831,6 +7757,7 @@
               "asset",
               "real",
               "smooth",
+              "map",
               "ship"
             ],
             "after": [
@@ -6852,7 +7779,7 @@
               },
               {
                 "id": "POL-1111.3",
-                "text": "Both seams are invisible, from above and through the camera.",
+                "text": "This land is part of the map it leads to. Inside it no seam can be found, from above or through the camera, and its far edge, where the map before ends, is a tunnel, a wood or a bend where nobody sees land end.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -7341,7 +8268,7 @@
             "goal": "Evening, five mills turning, and the sky twice.",
             "vision": "After mountains, rest for the eyes.",
             "build": [
-              "Render the fine pictures, paint, join, and bake the models for the camera. Let the line stop there for everybody, and put it on Juna's map.",
+              "Render the fine pictures, paint, put the map together, bake the models for the camera, and make the picture of its loading screen. Let the line stop there for everybody, and put it on Juna's map.",
               "Its air: sails passing, gears like slow clocks, water let through a sluice, storks, bicycle bells far off, larks.",
               "Walk it for an hour at four times of day, and mend what is weakest."
             ],
@@ -7354,6 +8281,7 @@
               "sound",
               "smooth",
               "door",
+              "map",
               "ship"
             ],
             "after": [
@@ -7402,6 +8330,12 @@
                 "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1121.6",
+                "text": "Arriving from the map before and going on to the next, by train and back again ten times: the loading screen lifts on a finished view each time, and memory is as it was.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -7424,7 +8358,7 @@
             "build": [
               "Write studio/places/marigold/STUDY.md: at least eight views from three real places, from far off, arriving, in the street, at a doorstep, from behind, and at night; what was learned from each; three true measures.",
               "Lay it out: an amphitheatre of tall houses in warm colors round a harbor, mole with a lighthouse, fish market with iron columns, church with a tiled dome above, customs house, stair streets with washing across, sea bridge with the line coming in over the water to Marigold Central.",
-              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
+              "Put simple shapes in place with the light of the world, render quickly, and make it walkable as a map of its own, with its piece of the line and edges that are something real. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
@@ -7433,10 +8367,12 @@
               "place",
               "painting",
               "door",
+              "map",
               "ship"
             ],
             "after": [
-              "POL-1121"
+              "POL-1121",
+              "POL-1227"
             ],
             "carries": [
               "POL-383",
@@ -7486,6 +8422,7 @@
               "asset",
               "real",
               "smooth",
+              "map",
               "ship"
             ],
             "after": [
@@ -7509,7 +8446,7 @@
               },
               {
                 "id": "POL-1123.3",
-                "text": "Both seams are invisible, from above and through the camera.",
+                "text": "This land is part of the map it leads to. Inside it no seam can be found, from above or through the camera, and its far edge, where the map before ends, is a tunnel, a wood or a bend where nobody sees land end.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -7999,7 +8936,7 @@
             "goal": "Marta at the end of the mole with her shoes in her hand.",
             "vision": "If one picture of this game is remembered, it is that one.",
             "build": [
-              "Render the fine pictures, paint, join, and bake the models for the camera. Let the line stop there for everybody, and put it on Juna's map.",
+              "Render the fine pictures, paint, put the map together, bake the models for the camera, and make the picture of its loading screen. Let the line stop there for everybody, and put it on Juna's map.",
               "Its air: halyards, gulls, waves on granite, the market's shouting from afar, a fog bell, a tenor two streets away.",
               "Walk it for an hour at four times of day, and mend what is weakest."
             ],
@@ -8012,6 +8949,7 @@
               "sound",
               "smooth",
               "door",
+              "map",
               "ship"
             ],
             "after": [
@@ -8060,6 +8998,12 @@
                 "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1133.6",
+                "text": "Arriving from the map before and going on to the next, by train and back again ten times: the loading screen lifts on a finished view each time, and memory is as it was.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -8082,7 +9026,7 @@
             "build": [
               "Write studio/places/saltwhistle/STUDY.md: at least eight views from three real places, from far off, arriving, in the street, at a doorstep, from behind, and at night; what was learned from each; three true measures.",
               "Lay it out: a bay between two headlands, wooden pier with the terminus at its end, 64 houses on stilts and behind dunes, whistling arch on the north head, sea stack with birds, bandstand, beach huts, tide pools that appear at low water.",
-              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
+              "Put simple shapes in place with the light of the world, render quickly, and make it walkable as a map of its own, with its piece of the line and edges that are something real. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
@@ -8091,10 +9035,12 @@
               "place",
               "painting",
               "door",
+              "map",
               "ship"
             ],
             "after": [
-              "POL-1133"
+              "POL-1133",
+              "POL-1227"
             ],
             "carries": [
               "POL-387",
@@ -8144,6 +9090,7 @@
               "asset",
               "real",
               "smooth",
+              "map",
               "ship"
             ],
             "after": [
@@ -8165,7 +9112,7 @@
               },
               {
                 "id": "POL-1135.3",
-                "text": "Both seams are invisible, from above and through the camera.",
+                "text": "This land is part of the map it leads to. Inside it no seam can be found, from above or through the camera, and its far edge, where the map before ends, is a tunnel, a wood or a bend where nobody sees land end.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -8649,7 +9596,7 @@
             "goal": "A storm outside, a light in the last house, and the arch singing.",
             "vision": "Coziness needs weather.",
             "build": [
-              "Render the fine pictures, paint, join, and bake the models for the camera. Let the line stop there for everybody, and put it on Juna's map.",
+              "Render the fine pictures, paint, put the map together, bake the models for the camera, and make the picture of its loading screen. Let the line stop there for everybody, and put it on Juna's map.",
               "Its air: the chord of the arch, surf in three distances, ropes, puffins' wings, seals singing at night, boards that creak.",
               "Walk it for an hour at four times of day, and mend what is weakest."
             ],
@@ -8662,6 +9609,7 @@
               "sound",
               "smooth",
               "door",
+              "map",
               "ship"
             ],
             "after": [
@@ -8710,6 +9658,12 @@
                 "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1145.6",
+                "text": "Arriving from the map before and going on to the next, by train and back again ten times: the loading screen lifts on a finished view each time, and memory is as it was.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -8732,7 +9686,7 @@
             "build": [
               "Write studio/places/coppermill/STUDY.md: at least eight views from three real places, from far off, arriving, in the street, at a doorstep, from behind, and at night; what was learned from each; three true measures.",
               "Lay it out: a narrow valley with 62 houses, great wheel driving copper works and sawmill by a long race, winding river with a beaver pond above, woodcutters' cottages uphill, station with a copper dome, green with age.",
-              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
+              "Put simple shapes in place with the light of the world, render quickly, and make it walkable as a map of its own, with its piece of the line and edges that are something real. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
@@ -8741,10 +9695,12 @@
               "place",
               "painting",
               "door",
+              "map",
               "ship"
             ],
             "after": [
-              "POL-1145"
+              "POL-1145",
+              "POL-1227"
             ],
             "carries": [
               "POL-385",
@@ -8794,6 +9750,7 @@
               "asset",
               "real",
               "smooth",
+              "map",
               "ship"
             ],
             "after": [
@@ -8815,7 +9772,7 @@
               },
               {
                 "id": "POL-1147.3",
-                "text": "Both seams are invisible, from above and through the camera.",
+                "text": "This land is part of the map it leads to. Inside it no seam can be found, from above or through the camera, and its far edge, where the map before ends, is a tunnel, a wood or a bend where nobody sees land end.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -9302,7 +10259,7 @@
             "goal": "Low sun through red leaves, sparks, and steam from your own breath.",
             "vision": "The most beautiful week of the year, as long as you like.",
             "build": [
-              "Render the fine pictures, paint, join, and bake the models for the camera. Let the line stop there for everybody, and put it on Juna's map.",
+              "Render the fine pictures, paint, put the map together, bake the models for the camera, and make the picture of its loading screen. Let the line stop there for everybody, and put it on Juna's map.",
               "Its air: the wheel, deep and wet, hammers in turns, leaves underfoot, an owl, the river over stones.",
               "Walk it for an hour at four times of day, and mend what is weakest."
             ],
@@ -9315,6 +10272,7 @@
               "sound",
               "smooth",
               "door",
+              "map",
               "ship"
             ],
             "after": [
@@ -9363,6 +10321,12 @@
                 "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1157.6",
+                "text": "Arriving from the map before and going on to the next, by train and back again ten times: the loading screen lifts on a finished view each time, and memory is as it was.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -9385,7 +10349,7 @@
             "build": [
               "Write studio/places/highcrown/STUDY.md: at least eight views from three real places, from far off, arriving, in the street, at a doorstep, from behind, and at night; what was learned from each; three true measures.",
               "Lay it out: ramparts with towers you can walk on, covered bridge gate, lanes that wind up through arches to a market hall, church with two unequal spires, terrace gardens, and the blue-roofed castle 30 to 66 m above it all, every one of its courtyards open.",
-              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
+              "Put simple shapes in place with the light of the world, render quickly, and make it walkable as a map of its own, with its piece of the line and edges that are something real. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
@@ -9394,10 +10358,12 @@
               "place",
               "painting",
               "door",
+              "map",
               "ship"
             ],
             "after": [
-              "POL-1157"
+              "POL-1157",
+              "POL-1227"
             ],
             "carries": [
               "POL-390",
@@ -9447,6 +10413,7 @@
               "asset",
               "real",
               "smooth",
+              "map",
               "ship"
             ],
             "after": [
@@ -9468,7 +10435,7 @@
               },
               {
                 "id": "POL-1159.3",
-                "text": "Both seams are invisible, from above and through the camera.",
+                "text": "This land is part of the map it leads to. Inside it no seam can be found, from above or through the camera, and its far edge, where the map before ends, is a tunnel, a wood or a bend where nobody sees land end.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -9953,7 +10920,7 @@
             "goal": "From the highest tower, the line lies in both directions, and you know people everywhere along it.",
             "vision": "The player looks back over the whole journey.",
             "build": [
-              "Render the fine pictures, paint, join, and bake the models for the camera. Let the line stop there for everybody, and put it on Juna's map.",
+              "Render the fine pictures, paint, put the map together, bake the models for the camera, and make the picture of its loading screen. Let the line stop there for everybody, and put it on Juna's map.",
               "Its air: bells of two churches that disagree, swifts, a violin being tuned, steps in an arcade, wind in flags.",
               "Walk it for an hour at four times of day, and mend what is weakest."
             ],
@@ -9966,6 +10933,7 @@
               "sound",
               "smooth",
               "door",
+              "map",
               "ship"
             ],
             "after": [
@@ -10014,6 +10982,12 @@
                 "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1169.6",
+                "text": "Arriving from the map before and going on to the next, by train and back again ten times: the loading screen lifts on a finished view each time, and memory is as it was.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -10036,7 +11010,7 @@
             "build": [
               "Write studio/places/lanternfall/STUDY.md: at least eight views from three real places, from far off, arriving, in the street, at a doorstep, from behind, and at night; what was learned from each; three true measures.",
               "Lay it out: ledges on both sides of a gorge joined by stairs and a bridge station across it, at least 40 houses of seven kinds, pagoda on a rock tower, two falls (one wide as a veil, one thin as a ribbon), pool below on which lamps float, two paths out on foot.",
-              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
+              "Put simple shapes in place with the light of the world, render quickly, and make it walkable as a map of its own, with its piece of the line and edges that are something real. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
@@ -10045,10 +11019,12 @@
               "place",
               "painting",
               "door",
+              "map",
               "ship"
             ],
             "after": [
-              "POL-1169"
+              "POL-1169",
+              "POL-1227"
             ],
             "carries": [
               "POL-389",
@@ -10098,6 +11074,7 @@
               "asset",
               "real",
               "smooth",
+              "map",
               "ship"
             ],
             "after": [
@@ -10119,7 +11096,7 @@
               },
               {
                 "id": "POL-1171.3",
-                "text": "Both seams are invisible, from above and through the camera.",
+                "text": "This land is part of the map it leads to. Inside it no seam can be found, from above or through the camera, and its far edge, where the map before ends, is a tunnel, a wood or a bend where nobody sees land end.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -10612,7 +11589,7 @@
             "goal": "The night when the lamps go out on the water.",
             "vision": "The most beautiful night in the game.",
             "build": [
-              "Render the fine pictures, paint, join, and bake the models for the camera. Let the line stop there for everybody, and put it on Juna's map.",
+              "Render the fine pictures, paint, put the map together, bake the models for the camera, and make the picture of its loading screen. Let the line stop there for everybody, and put it on Juna's map.",
               "Its air: two kinds of falling water, near and far, small bells in seven storeys, ladles, low voices behind paper, frogs.",
               "Walk it for an hour at four times of day, and mend what is weakest."
             ],
@@ -10628,6 +11605,7 @@
               "sound",
               "smooth",
               "door",
+              "map",
               "ship"
             ],
             "after": [
@@ -10676,6 +11654,12 @@
                 "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1181.6",
+                "text": "Arriving from the map before and going on to the next, by train and back again ten times: the loading screen lifts on a finished view each time, and memory is as it was.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -10698,7 +11682,7 @@
             "build": [
               "Write studio/places/snowbell/STUDY.md: at least eight views from three real places, from far off, arriving, in the street, at a doorstep, from behind, and at night; what was learned from each; three true measures.",
               "Lay it out: a high bowl with 55 houses under deep snow below two hairpins, paths dug between walls of snow, stave church on a rise, inn with a long roof, frozen lake with a cleared rink, ice cave at the glacier's foot, station in a snow shed.",
-              "Put simple shapes in place with the light of the world, render quickly, and make it walkable, joined to the line. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
+              "Put simple shapes in place with the light of the world, render quickly, and make it walkable as a map of its own, with its piece of the line and edges that are something real. Try it on a phone-sized screen before any fine work. Even the rough doors open and close, and paths lead through the openings.",
               "It may be on the site behind `?rough`, but not on the line for everybody yet."
             ],
             "standards": [
@@ -10707,10 +11691,12 @@
               "place",
               "painting",
               "door",
+              "map",
               "ship"
             ],
             "after": [
-              "POL-1181"
+              "POL-1181",
+              "POL-1227"
             ],
             "carries": [
               "POL-386",
@@ -10760,6 +11746,7 @@
               "asset",
               "real",
               "smooth",
+              "map",
               "ship"
             ],
             "after": [
@@ -10781,7 +11768,7 @@
               },
               {
                 "id": "POL-1183.3",
-                "text": "Both seams are invisible, from above and through the camera.",
+                "text": "This land is part of the map it leads to. Inside it no seam can be found, from above or through the camera, and its far edge, where the map before ends, is a tunnel, a wood or a bend where nobody sees land end.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -11223,7 +12210,7 @@
             "status": "todo",
             "assignee": "",
             "goal": "One picture makes two people pack a suitcase.",
-            "vision": "The ring closes here. So does something in a family.",
+            "vision": "The line comes home here. So does something in a family.",
             "build": [
               "Errands: Juna gives the player a map to carry, and the aunts answer with a pair of mittens the right size. A picture of Juna at the mill door, waiting for the lamp to blink, is what makes Solveig put on her coat. They ride home with Liv. Nils would like to be photographed being on time.",
               "Umbrellas: one never opened (Solveig, who stays in), one broken by snow (Sigrid), one turned into a sled for a cat (Nils).",
@@ -11272,7 +12259,7 @@
             "vision": "The world is round, and you come home changed.",
             "study": "Lake ice singing; the quiet after snowfall.",
             "build": [
-              "Render the fine pictures, paint, join, and bake the models for the camera. Let the line stop there for everybody, and put it on Juna's map.",
+              "Render the fine pictures, paint, put the map together, bake the models for the camera, and make the picture of its loading screen. Let the line stop there for everybody, and put it on Juna's map.",
               "Its air: almost nothing: snow falling from a branch, sleigh bells far away, a stove, the click of reindeer, ice that sings at night.",
               "Walk it for an hour at four times of day, and mend what is weakest."
             ],
@@ -11285,6 +12272,7 @@
               "sound",
               "smooth",
               "door",
+              "map",
               "ship"
             ],
             "after": [
@@ -11334,6 +12322,12 @@
                 "text": "Follow each person through a whole day, from above and with the camera: every door on their way is opened and closed, and nobody passes through anything solid.",
                 "status": "pending",
                 "evidence": ""
+              },
+              {
+                "id": "POL-1193.6",
+                "text": "Arriving from the map before and going on to the next, by train and back again ten times: the loading screen lifts on a finished view each time, and memory is as it was.",
+                "status": "pending",
+                "evidence": ""
               }
             ],
             "summary": ""
@@ -11354,7 +12348,7 @@
             "vision": "Vastness is not only how long the line is. It is also every path you have not taken.",
             "study": "Alpine paths: signposts, bridges, huts, cairns, and what grows at each height.",
             "build": [
-              "Let the land have depth: tiles beyond the strip of six rows, fetched as the player walks, in the same store and with the same budget.",
+              "Maps that are reached on foot instead of by train: a path leads over the edge of a place, and the loading screen is that path.",
               "First one: behind Lantern Halt, past the mill, up to a high pasture with a hut, a lake, and a view down on the village and the train.",
               "Write how further valleys are added, as data alone."
             ],
@@ -11365,10 +12359,12 @@
               "painting",
               "camera",
               "smooth",
+              "map",
               "ship"
             ],
             "after": [
-              "POL-1060"
+              "POL-1060",
+              "POL-1227"
             ],
             "carries": [
               "POL-180",
@@ -11390,7 +12386,7 @@
               },
               {
                 "id": "POL-1194.3",
-                "text": "Memory stays as it is on the line.",
+                "text": "The map keeps to the same budget and the same memory as one on the line.",
                 "status": "pending",
                 "evidence": ""
               }
@@ -11665,7 +12661,7 @@
             "title": "The Moonlight Sleeper",
             "status": "todo",
             "assignee": "",
-            "goal": "A bunk, a small lamp, and the whole ring going by in the dark.",
+            "goal": "A bunk, a small lamp, and the whole line going by in the dark.",
             "vision": "Falling asleep in one country and waking up in another is a kind of magic.",
             "build": [
               "The train: midnight blue engine with tender, sleeping cars with real bunks, night lounge, a last car with a glass roof for the stars.",
@@ -11681,6 +12677,7 @@
               "sound",
               "smooth",
               "door",
+              "map",
               "ship"
             ],
             "after": [
