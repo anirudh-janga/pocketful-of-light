@@ -7,8 +7,45 @@ import { mix } from '../lib/numbers.ts';
 type Pen = CanvasRenderingContext2D;
 type Spot = readonly [x: number, y: number];
 const [LEAFY, WOODY] = [1, 0];
+/** While only the middles are drawn: the one colour of the leaf in hand, which says where on the sheet its middle lies. */
+let middle: string | null = null;
+let used: Set<number> | null = null;
+/** Canvas is off by one here and there where a colour is laid over itself. So only every third is used, and the rest are set right. */
+const STEP = 3;
+const evened = (v: number): number => Math.round(v / STEP) * STEP;
+/** Before each leaf: where its middle is. */
+export function mark(g: Pen, [x, y]: Spot): void {
+  if (!used) return;
+  const p = g.getTransform().transformPoint({ x, y });
+  const [r, b] = [evened((p.x / g.canvas.width) * 255), evened((p.y / g.canvas.height) * 255)];
+  used.add(r * 256 + b);
+  middle = `rgb(${r},${b},255)`;
+}
+/** Draws leaves as flat shapes that say where their middles are, in place of what they look like. Canvas blends two that meet, which
+ * would be the middle of neither, so those dots are given to one of them. So are two dots all round, for the soft edge of a leaf. */
+export function middles(g: Pen, draw: () => void): void {
+  used = new Set();
+  draw();
+  const all = g.getImageData(0, 0, g.canvas.width, g.canvas.height);
+  const { data, width } = all;
+  const whole = new Int32Array(data.length / 4);
+  for (let k = 0; k < whole.length; k++) {
+    const key = evened(data[k * 4]) * 256 + evened(data[k * 4 + 1]);
+    whole[k] = data[k * 4 + 3] > 250 && used.has(key) ? key : -1;
+  }
+  for (let round = 0; round < 3; round++) {
+    const was = whole.slice();
+    for (let k = width; k < whole.length - width; k++) {
+      if (was[k] < 0) whole[k] = Math.max(was[k - 1], was[k + 1], was[k - width], was[k + width]);
+    }
+  }
+  whole.forEach((key, k) => data.set(key < 0 ? [0, 0, 0, 0] : [key >> 8, key & 255, 255, 255], k * 4));
+  g.putImageData(all, 0, 0);
+  used = middle = null;
+}
 /** How light a mark is, from 0 to 1. The season gives leaves their colour; what is wood says so by having no green in it. */
-const ink = (v: number, leafy = LEAFY): string => {
+export const ink = (v: number, leafy = LEAFY): string => {
+  if (middle) return middle;
   const c = Math.round(Math.max(0, Math.min(1, v)) * 255);
   return `rgb(${c},${c * leafy},${c * leafy})`;
 };
@@ -30,7 +67,9 @@ function twig(g: Pen, spots: readonly Spot[], wide: number, color: string): void
     g.stroke();
   }
 }
-const at = (g: Pen, [x, y]: Spot, turn: number, size: number, draw: () => void): void => {
+/** One leaf or shoot, `long` from its stalk to its tip. */
+const at = (g: Pen, [x, y]: Spot, turn: number, size: number, draw: () => void, long = size): void => {
+  mark(g, [x + (Math.cos(turn) * long) / 2, y + (Math.sin(turn) * long) / 2]);
   g.save();
   g.translate(x, y);
   g.rotate(turn);
@@ -128,7 +167,7 @@ function spruceShoot(g: Pen, from: Spot, turn: number, long: number, light: numb
     needles(8, 0.42);
     needles(3.6, 1.08);
     twig(g, [[0, 0], [long * 0.8, 0]], 2.6, ink(light * 0.55, WOODY));
-  });
+  }, long);
 }
 
 const curve = (a: Spot, b: Spot, c: Spot, t: number): Spot => {
@@ -140,14 +179,16 @@ const walk = ({ from, by, to }: Limb, t: number): { spot: Spot; way: number } =>
   const [p, q] = [curve(from, by, to, t), curve(from, by, to, t + 0.01)];
   return { spot: p, way: Math.atan2(q[1] - p[1], q[0] - p[0]) };
 };
-const wood = (g: Pen, limb: Limb, wide: number): void =>
+const wood = (g: Pen, limb: Limb, wide: number): void => {
+  mark(g, walk(limb, 0.5).spot);
   twig(g, Array.from({ length: 9 }, (_, k) => walk(limb, k / 8).spot), wide, ink(0.62, WOODY));
+};
 
 /** Each is drawn in a square 512 dots wide, hanging from the middle of its upper half. */
 export const BOUGHS: readonly ((g: Pen, d: Dice) => void)[] = [
   (g, d) => { // maple: leaves in tiers like roof tiles, the lower ones behind
     const many = 30;
-    for (let k = 0; k < 5; k++) wood(g, { from: [256, 210], by: polarFrom([256, 210], k * 72 + 20, 90), to: polarFrom([256, 210], k * 72 + 8, 190) }, 7);
+    for (let k = 0; k < 5; k++) wood(g, { from: [256, 210], by: polarFrom([256, 210], k * 72 + 20, 60), to: polarFrom([256, 210], k * 72 + 8, 125) }, 7);
     for (let k = 0; k < many; k++) {
       const t = 1 - k / many;
       const [a, r] = [k * 2.39996, Math.sqrt(t) * 148];

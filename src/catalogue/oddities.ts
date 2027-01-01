@@ -239,4 +239,11 @@ export const ODDITIES: readonly Oddity[] = [
       + 'On a phone, where it still rests, far things stay where they stood.',
     where: ['src/draw/turns.ts', 'src/draw/crowd.ts', 'src/style/mirror.ts'], check: 'check/water.cjs',
   },
+  {
+    id: 'cuts', name: 'Leaves cut through one another', mended: true,
+    seen: 'Close to a tree, one clump of leaves goes into the next along a straight line, right across its leaves.',
+    why: 'Each clump is a picture on a flat card. Cards lie at a slant, so that none comes out before another all at once, and two that slant cross.',
+    cure: 'Close by, each leaf on a card is as far from you all over as its middle is. So it lies whole over the next leaf, or whole under it.',
+    where: ['src/style/surfaces.ts', 'src/style/boughs.ts', 'src/style/leaves.ts'], check: 'check/cuts.cjs',
+  },
 ];
