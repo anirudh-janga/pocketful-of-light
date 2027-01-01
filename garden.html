@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Your garden, Lantern Halt</title>
+<meta name="description" content="The garden behind your own house: a lawn, a pond, and a book of flowers to plant wherever you like.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="icon" href="./icon.svg">
+<link rel="stylesheet" href="./game/maps/curtain.css"><link rel="stylesheet" href="./game/garden/garden.css">
+</head><body>
+<div id="curtain"><h1>Your garden</h1><p>The kettle is on, and the gate is open</p></div>
+<canvas id="view" tabindex="0" aria-label="Your garden. Tap to walk about"></canvas>
+<header><button id="leave">To the village</button><button id="inside">Go inside</button><button id="sound" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="on" d="M15 9a4.5 4.5 0 0 1 0 6M17.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
+<button id="back" hidden>Back to you</button>
+<div id="say" role="status"></div>
+<footer><button id="plant">Plant flowers</button><output id="hour"></output><input id="day" type="range" min="0" max="1439" aria-label="Time of day"></footer>
+<script type="module" src="./game/garden/page.ts"></script></body></html>

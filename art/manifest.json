@@ -1,6 +1,41 @@
 {
   "packs": [
     {
+      "place": "home-garden",
+      "name": "book",
+      "hash": "dc880ea1357e3cd1ec3e1813c1ff108b5c0cc88b51db26400d0fb5639a5b1337",
+      "size": 3806833,
+      "files": 230
+    },
+    {
+      "place": "home-garden",
+      "name": "flowers",
+      "hash": "6c21cc3bf9656d7d06eb28b65c54bd9ed8dd2eaa4a7007db589fea6d9fcae96c",
+      "size": 15416047,
+      "files": 230
+    },
+    {
+      "place": "home-garden",
+      "name": "land",
+      "hash": "5a952dd8d850169ad3b3a05c8b010bb08aa2d667d66f0d31a6d11b1c59694739",
+      "size": 1567470,
+      "files": 4
+    },
+    {
+      "place": "home-garden",
+      "name": "room",
+      "hash": "ebf70d7faa1ada04617cd0f07c20873e2125d02095fe10bd90ebf8687a8d3a6f",
+      "size": 335541,
+      "files": 2
+    },
+    {
+      "place": "home-garden",
+      "name": "things",
+      "hash": "6764b57344a3f9d99e1131ae4d75df56999eba94deb8a82485cb70275ba5c296",
+      "size": 810665,
+      "files": 2
+    },
+    {
       "place": "lantern-halt-faces",
       "name": "folk",
       "hash": "3f43510dce84c2a30afadc08c997da8bda2908588a32f525ec4f9218c3edca2c",
@@ -104,6 +139,13 @@
       "hash": "492cc692f7f61fb9a5d9cda30ec9604a081e637c71e43d7a4ba29cf42a887de2",
       "size": 1157976,
       "files": 5
+    },
+    {
+      "place": "maps",
+      "name": "curtain",
+      "hash": "d9f536626a5690876acc35dddcdf7858c3a576b1f3827bca343f412756c957f2",
+      "size": 103287,
+      "files": 7
     },
     {
       "place": "the-line",

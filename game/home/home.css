@@ -1,0 +1,10 @@
+/* The traveler's room: two ways out, and the album from which pictures are hung. */
+body{background:#1c1612}
+header{justify-content:flex-start;gap:8px}
+#who{margin-left:auto}
+#hint{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);margin:0;color:#f4e6c8;text-align:center;text-wrap:balance}
+.shots .page>p{margin:14px 6px 18px;text-wrap:pretty}
+.shots .go{background:var(--leaf);color:#fff8e8;font-weight:700}
+.prints{columns:2 150px;column-gap:10px;padding-top:6px}
+.prints button{display:block;width:100%;margin:0 0 10px;padding:8px 8px 10px;break-inside:avoid;background:#fffaf0;border-radius:6px;box-shadow:0 2px 8px #3b2a1f30;text-align:left}
+.prints img{display:block;width:100%;height:auto;margin-bottom:6px}

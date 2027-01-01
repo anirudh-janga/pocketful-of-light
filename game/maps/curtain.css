@@ -1,0 +1,14 @@
+/* The curtain between two places. It is the first thing every place shows. */
+#curtain{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px;
+  background:radial-gradient(120% 70% at 50% 62%,#3c5a42 0%,#24382c 55%,#182620 100%);color:#fbf1dc;text-align:center;transition:opacity .45s;
+  font:500 16px/1.4 Grandstander,ui-rounded,system-ui,sans-serif}
+#curtain.up{opacity:0;visibility:hidden;transition:opacity .8s,visibility 0s .8s}
+#curtain h1{margin:0;font-size:30px;font-weight:700;letter-spacing:.01em;text-wrap:balance}
+#curtain p{margin:0;opacity:.82;text-wrap:balance}
+#curtain .grow{display:flex;justify-content:center;align-items:flex-end;height:170px;width:min(440px,100vw);margin-top:26px;overflow:hidden;
+  -webkit-mask:linear-gradient(#000 80%,#0000);mask:linear-gradient(#000 80%,#0000)}
+#curtain img{--up:0;width:100px;height:134px;margin:0 -21px;object-fit:contain;transform-origin:50% 100%;opacity:min(1,calc(var(--up)*3));
+  transform:translateY(calc((1 - var(--up))*70%)) scale(calc(.55 + .45*var(--up)));transition:transform .7s cubic-bezier(.2,.9,.3,1.1),opacity .4s}
+#curtain img:nth-child(even){height:160px;width:118px;margin:0 -25px}
+#curtain button{margin-top:18px;border:0;border-radius:14px;min-height:44px;padding:4px 20px;font:inherit;background:#fbf1dc;color:#3b2a1f;cursor:pointer}
+@media(prefers-reduced-motion:reduce){#curtain,#curtain img{transition:none}}

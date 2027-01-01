@@ -1,0 +1,117 @@
+import type { Flower } from './flowers.ts';
+import { dot, make } from './make.ts';
+// What lies ready while you plant: the flower you chose, its colors, how many go in at once, and the way back.
+export type Way = 'one' | 'clump' | 'take';
+const WAYS: readonly [Way, string][] = [
+  ['one', 'One'],
+  ['clump', 'Clump'],
+  ['take', 'Take out'],
+];
+
+export interface Hears {
+  book(): void;
+  undo(): void;
+  done(): void;
+  changed(): void;
+}
+
+export class Tray {
+  readonly el = make('section', { className: 'tray', hidden: true, ariaLabel: 'Planting' });
+  way: Way = 'clump';
+  /** Which color, or -1 for a mixture of all of them. */
+  color = -1;
+  flower: Flower | null = null;
+  private readonly undo = make('button', { type: 'button', textContent: 'Undo', disabled: true });
+
+  private readonly pictures: string;
+  private readonly hears: Hears;
+
+  constructor(pictures: string, hears: Hears) {
+    this.pictures = pictures;
+    this.hears = hears;
+    this.undo.addEventListener('click', () => hears.undo());
+  }
+  get open(): boolean {
+    return !this.el.hidden;
+  }
+  set canUndo(can: boolean) {
+    this.undo.disabled = !can;
+  }
+
+  show(flower: Flower): void {
+    this.flower = flower;
+    this.color = flower.colors.length > 1 ? -1 : 0;
+    if (this.way === 'take') this.way = 'clump';
+    this.fill();
+    this.el.hidden = false;
+  }
+  hide(): void {
+    this.el.hidden = true;
+  }
+
+  private choice(name: string, label: string, on: boolean, act: () => void, ...inside: Node[]): HTMLLabelElement {
+    const input = make('input', { type: 'radio', name, checked: on, ariaLabel: label });
+    input.addEventListener('change', () => {
+      act();
+      this.hears.changed();
+    });
+    return make('label', { title: label }, input, ...inside);
+  }
+
+  private fill(): void {
+    const f = this.flower!;
+    const picture = make('img', { alt: '', src: `${this.pictures}/${f.id}.webp` });
+    const other = make('button', { type: 'button', className: 'chosen', ariaLabel: `${f.name}. Choose another flower` }, picture);
+    other.addEventListener('click', () => this.hears.book());
+    const done = make('button', { type: 'button', className: 'done', textContent: 'Done' });
+    done.addEventListener('click', () => this.hears.done());
+    const mixed = make('i', { className: 'dot' });
+    const part = 360 / f.colors.length;
+    const slices = f.colors.map((c, k) => `${c.split('|')[0]} ${k * part}deg ${(k + 1) * part}deg`);
+    mixed.style.background = `conic-gradient(${slices.join(',')})`;
+    const colors = make(
+      'div',
+      { className: 'colors', role: 'radiogroup', ariaLabel: 'Color' },
+      ...(f.colors.length > 1
+        ? [
+            this.choice(
+              'color',
+              'All colors',
+              this.color < 0,
+              () => {
+                this.color = -1;
+              },
+              mixed,
+            ),
+          ]
+        : []),
+      ...f.colors.map((c, k) =>
+        this.choice(
+          'color',
+          `Color ${k + 1}`,
+          this.color === k,
+          () => {
+            this.color = k;
+          },
+          dot(c),
+        ),
+      ),
+    );
+    const ways = make(
+      'div',
+      { className: 'ways', role: 'radiogroup', ariaLabel: 'How to plant' },
+      ...WAYS.map(([way, label]) =>
+        this.choice(
+          'way',
+          label,
+          this.way === way,
+          () => {
+            this.way = way;
+          },
+          make('span', { textContent: label }),
+        ),
+      ),
+    );
+    this.el.replaceChildren(other, make('div', { className: 'about' }, make('b', { textContent: f.name }), colors), done, ways, this.undo);
+  }
+}
