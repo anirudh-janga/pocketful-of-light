@@ -40,8 +40,8 @@ const VS = `#version 300 es
 precision highp float;precision highp sampler2DArray;
 in vec2 p,uv;in vec4 a,b,c;
 uniform vec4 cam,room;uniform vec3 roomLamp;uniform float open;uniform sampler2D ov,tops;uniform vec3 ring;
-out vec2 vuv,pos;out vec3 lamp;out vec3 to;out float h,al,ghost;flat out int kind;flat out float part,foot;flat out ivec2 tile;
-${AT}void main(){vuv=uv;tile=ivec2(b.xy+.5);to=c.xyz;part=c.w;foot=b.z;pos=p;kind=int(a.x+.5);h=a.y;al=a.z;ghost=a.w;
+out vec2 vuv,pos;out vec3 lamp;out vec3 to;out float h,al,ghost;flat out int kind;flat out float part,foot;flat out ivec2 tile;flat out vec2 root;
+${AT}void main(){vuv=uv;tile=ivec2(b.xy+.5);root=b.xy;to=c.xyz;part=c.w;foot=b.z;pos=p;kind=int(a.x+.5);h=a.y;al=a.z;ghost=a.w;
  lamp=vec3(0);
  if(kind>0){ivec2 ti;vec2 tf;at(b.xy,ti,tf);lamp=textureLod(ov,tiny(ti,tf,ov,2.),0.).rgb;
   vec2 r=(b.xy-room.xy)/room.zw;if(r.x>.08&&r.x<.92&&r.y<-.12&&r.y>-.86)lamp=mix(lamp,roomLamp,open);}
@@ -49,20 +49,25 @@ ${AT}void main(){vuv=uv;tile=ivec2(b.xy+.5);to=c.xyz;part=c.w;foot=b.z;pos=p;kin
 const FS = (land) => `#version 300 es
 #define LAND ${land}
 precision highp float;precision highp int;precision highp sampler2DArray;precision highp usampler2D;
-in vec2 vuv,pos;in vec3 lamp,to;in float h,al,ghost;flat in int kind;flat in float part,foot;flat in ivec2 tile;out vec4 o;
-uniform sampler2DArray tiles,hgt,people,inside,cars;uniform sampler2D ov,ovH,tops,things,props;uniform vec3 ring;uniform float lift;uniform usampler2D idx;
-uniform vec4 room;uniform float dusk,time,open,lod;uniform vec3 geo,day,tunnel;
+in vec2 vuv,pos;in vec3 lamp,to;in float h,al,ghost;flat in int kind;flat in float part,foot;flat in ivec2 tile;flat in vec2 root;out vec4 o;
+uniform sampler2DArray tiles,sharp,hgt,people,inside,cars;uniform sampler2D ov,ovH,tops,things,props;uniform vec3 ring;uniform float lift;uniform usampler2D idx;
+uniform vec4 room;uniform float dusk,time,open,lod,close;uniform vec4 feet[8],trodden;uniform vec3 geo,day,tunnel;
 ${AT}bool under(float x){return mod(x-tunnel.x,tunnel.z)<tunnel.y;}
 vec3 light(vec3 d,vec3 n){n*=mix(vec3(.62,.76,1.10),vec3(1.12,1.05,.95),smoothstep(.10,.50,n.r));float k=dusk*dusk*(3.-2.*dusk),m=dusk*(1.-dusk)*4.;
  vec3 e=mix(day,vec3(1),k);vec3 c=mix(d*e,n,k)+max(n-d,0.)*m*.35;return c*1.14*mix(vec3(1),vec3(1.10,.90,.92),m*.7);}
 float wave(vec2 q){return sin(q.x+1.3*sin(q.y*.7))*sin(q.y*1.1+1.7*sin(q.x*.6));}
-// which tile this dot lies in, looked up once; what sways stays within the tile's own margin
+// which tile this dot lies in, looked up once; water stays within the tile's own margin
 ivec2 gi;vec2 gt;uvec4 ge;void here(){at(pos,gi,gt);ge=texelFetch(idx,gi,0);}
 // one place in the world: the sharp tile if it is here, else the small picture of it
 void look(vec2 q,out vec3 d,out vec3 n){
  vec2 t=gt+(q-pos)*vec2(1,-1)/ring.y;ivec2 i=gi;uvec4 e=ge;float f=float(e.g)/255.;d=n=vec3(0);
  if(f<1.){d=textureLod(ov,tiny(i,t,ov,0.),0.).rgb;n=textureLod(ov,tiny(i,t,ov,1.),0.).rgb;}
- if(f>0.){vec2 w=(t*504.+4.)/512.;float l=float(e.r)*2.;d=mix(d,textureLod(tiles,vec3(w,l),lod).rgb,f);n=mix(n,textureLod(tiles,vec3(w,l+1.),lod).rgb,f);}}
+ if(f>0.){vec2 w=(t*504.+4.)/512.;float l=float(e.r)*2.;d=mix(d,textureLod(tiles,vec3(w,l),lod).rgb,f);n=mix(n,textureLod(tiles,vec3(w,l+1.),lod).rgb,f);}
+ // the village is kept twice as fine by day; at night its lamplight borrows the fine drawing of the day
+ if(e.a>0u&&close>0.){vec3 s=textureLod(sharp,vec3((t*1008.+8.)/1024.,float(e.b)),0.).rgb;f=close*float(e.a)/255.;n*=mix(vec3(1),clamp((s+.05)/(d+.05),.45,2.2),f);d=mix(d,s,f);}}
+// where grass grows is marked in the picture of heights; feet press it down, and there it is darker
+float grass(float b){return smoothstep(.18,.32,b)*(1.-smoothstep(.40,.46,b));}
+float pressed(vec2 q){float o=0.;for(int i=0;i<8;i++){if(feet[i].w<=0.)break;float l=length((q-feet[i].xy)*vec2(1.,1./geo.y));o+=feet[i].z*smoothstep(feet[i].w,0.,l);}return min(o,1.);}
 vec3 rise(){if(ge.g>0u)return textureLod(hgt,vec3((gt*252.+2.)/256.,float(ge.r)),0.).rgb;int k=gi.x*9+gi.y;return textureLod(ovH,(vec2(k%32,k/32)*64.+clamp(gt*64.,.5,63.5))/vec2(textureSize(ovH,0)),0.).rgb;}
 // down in a gorge: marked by a middle value, so it must be read without blending
 bool deep(){return ge.g>0u&&abs(texelFetch(hgt,ivec3(ivec2(gt*252.+2.),int(ge.r)),0).b-.5)<.02;}
@@ -80,7 +85,9 @@ void main(){
  {
   gi=tile;gt=vuv;ge=texelFetch(idx,gi,0);vec3 g=rise();vec2 q=pos;
   q+=g.g*vec2(.0227*sin(pos.y*9.+time*1.6+2.*sin(pos.x*3.)),.0151*sin(pos.x*7.-time*1.2));
-  vec3 d,n;look(q,d,n);vec3 c=light(d,n);
+  float press=0.;
+  if(all(greaterThan(pos,trodden.xy))&&all(lessThan(pos,trodden.zw))){press=grass(g.b)*pressed(pos);}
+  vec3 d,n;look(q,d,n);vec3 c=light(d,n)*(1.-.30*press);
   if(g.g>0.){float gl=wave(vec2(pos.x*5.5+sin(pos.y*3.)*1.2,pos.y*15.+time*1.5))*wave(vec2(pos.x*3.-time*.5,pos.y*10.-time*.7));
    c+=g.g*smoothstep(.45,1.,gl)*mix(vec3(.42,.38,.30),vec3(.16,.22,.34),dusk);}
   if(in_>0.){vec3 a=textureLod(inside,vec3(rq,0.),0.).rgb,b=textureLod(inside,vec3(rq,1.),0.).rgb;
@@ -88,11 +95,15 @@ void main(){
   o=vec4(c*dim,1);}
  #else
  vec4 c;float z=h,raw=1.;
+ if(kind==11){ // a blade of grass that gives way: it takes its color from the ground it grows on
+  float a=clamp((1.-abs(vuv.y))/max(fwidth(vuv.y),.001),0.,1.);at(root,gi,gt);ge=texelFetch(idx,gi,0);if(ge.g==0u||in_>.1)discard;
+  float m=grass(rise().b);vec3 w=vec3((gt*504.+4.)/512.,float(ge.r)*2.),d=textureLod(tiles,w,1.).rgb,n=textureLod(tiles,w+vec3(0,0,1),1.).rgb;if(m<.4||d.g<d.r*1.02)discard;
+  float s=mix(.55,1.42,vuv.x)*(.82+.4*ghost);here();a*=al*(1.-smoothstep(.12,.30,rise().r*8.-max(h,0.)));o=vec4(min(light(d*s,n*s)+vec3(.05,.045,0.)*vuv.x*(1.-dusk),1.)*dim,1.)*a;return;}
  here();vec3 Gm=rise();float Hm=(in_>.5?rh.r:Gm.r)*8.;
  if(kind==8){ // the shadow of a person, cast along the ground from their own outline
   float s=0.;vec2 e=vec2(.0022,.0044);s+=texture(people,vec3(vuv,ghost)).a*2.;s+=texture(people,vec3(vuv+e,ghost)).a+texture(people,vec3(vuv-e,ghost)).a+texture(people,vec3(vuv+vec2(e.x,-e.y),ghost)).a+texture(people,vec3(vuv-vec2(e.x,-e.y),ghost)).a;
   float hid=smoothstep(.35,.7,Hm-foot);o=vec4(0,0,0,s/6.*al*(1.-hid)*(1.-.75*dusk*dusk)*(1.-.5*in_));return;}
- if(kind==7){c=texture(people,vec3(vuv,ghost));vec3 n=c.rgb*(vec3(.16,.22,.40)+lamp*1.35);c.rgb=light(c.rgb,n);
+ if(kind==7){c=texture(people,vec3(vuv,ghost)); vec3 n=c.rgb*(vec3(.16,.22,.40)+lamp*1.35);c.rgb=light(c.rgb,n);
   // you can always make out the traveler, even behind a tree
   float hid=smoothstep(.12,.30,Hm-max(z,0.))*(ghost>4.5?.55:1.);o=c*(1.-hid)*al;o.rgb*=dim;return;}
  if(kind==9){c=texture(props,vuv);vec3 n=to.z>.5?texture(props,to.xy).rgb:c.rgb*(vec3(.16,.22,.40)+lamp*1.35);c.rgb=light(c.rgb,n);
@@ -100,7 +111,7 @@ void main(){
  if(kind==2&&part<1.5){ // only the train's shadow, which needs far less
   c=texture(cars,vec3(vuv,lift<.5?0.:2.));
   float gx1=pos.x*geo.x-pos.y/geo.y*sqrt(1.-geo.x*geo.x),dk=(1.-smoothstep(.03,.12,max(c.r,max(c.g,c.b))/max(c.a,.01)))*(1.-smoothstep(.90,.96,c.a));
-  o=under(gx1)||deep()?vec4(0):c*dk*(1.-smoothstep(.35,.7,Hm-foot))*(1.-.6*dusk*dusk);return;}
+  dk*=smoothstep(0.,.045,-to.x);o=under(gx1)||deep()?vec4(0):c*dk*(1.-smoothstep(.35,.7,Hm-foot))*(1.-.6*dusk*dusk);return;}
  if(kind==2){vec3 n;vec2 hh=texture(cars,vec3(vuv,4.)).rg*8.;
   if(lift<.01){c=texture(cars,vec3(vuv,0.));n=texture(cars,vec3(vuv,1.)).rgb;z=hh.r;}
   else if(lift>.99){c=texture(cars,vec3(vuv,2.));n=texture(cars,vec3(vuv,3.)).rgb;z=hh.g;}
@@ -140,7 +151,7 @@ const [landP, restP] = [1, 0].map((land) => {
 });
 // a value goes to both programs
 const uni = (type, name, ...v) => { for (const o of [landP, restP]) { gl.useProgram(o.q); gl[`uniform${type}`](o.at[name] ??= gl.getUniformLocation(o.q, name), ...v); } };
-const N = 16, buf = new Float32Array(6 * N * 1100);
+const N = 16, buf = new Float32Array(6 * N * 4000);
 let n = 0;
 gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
 gl.bufferData(gl.ARRAY_BUFFER, buf.byteLength, gl.DYNAMIC_DRAW);
@@ -199,7 +210,7 @@ function car(name, x, front) {
   const at0 = n;
   for (const [x0, x1, y0, y1] of CARS.at[name][7][part === 1 ? 1 : 0]) {
     const A = l + x0 / p, B = l + x1 / p, C = t - y0 / p, D = t - y1 / p;
-    if (B > cam.u - cam.w && A < cam.u + cam.w) quad([[A, C, (a + x0) / SW, (b + y0) / SH, 0], [B, C, (a + x1) / SW, (b + y0) / SH, 0], [B, D, (a + x1) / SW, (b + y1) / SH, 0], [A, D, (a + x0) / SW, (b + y1) / SH, 0]], 2, 1, front === undefined ? 0 : 1, u, v, .12);
+    if (B > cam.u - cam.w && A < cam.u + cam.w) quad([[A, C, (a + x0) / SW, (b + y0) / SH, 0], [B, C, (a + x1) / SW, (b + y0) / SH, 0], [B, D, (a + x1) / SW, (b + y1) / SH, 0], [A, D, (a + x0) / SW, (b + y1) / SH, 0]], 2, 1, front === undefined ? 0 : 1, u, v, .12, part === 1 ? -(a + w) / SW : 0);
   }
   if (front !== undefined) for (let i = at0 + 12; i < n; i += N) buf[i] = front;
 }
@@ -650,6 +661,54 @@ function folkLive(p, dt) {
   if (p.k === undefined || Math.abs(near0((g - p.k) * Math.PI / 8)) > .62 * Math.PI / 8) p.k = ((Math.round(g) % 16) + 16) % 16;
 }
 
+// ---------------------------------------------------------------- grass gives way to feet and springs back
+// The grass is part of the painted ground. Only around feet, and where they have just been, real blades stand over it.
+const marks = [], left = [], feet = new Float32Array(32), SWAY = 2.4, REACH = .5;
+function tread(dt) {
+  const onFoot = !me.ride && !me.hop, u = U(me.x, me.y), v = V(me.x, me.y), g = v / SP;
+  tread.s = clamp((tread.s || 0) + (onFoot ? 1 : -1) * dt * 6, 0, 1);
+  for (const q of left) q.t += dt;
+  while (left.length && left[left.length - 1].t > SWAY) left.pop();
+  if (onFoot && (!left[0] || Math.hypot(u - left[0].u, g - left[0].g) > .2)) { left.unshift({ u, g, t: 0 }); if (left.length > 9) left.pop(); }
+  // each mark: where, how hard it pushes now, and how much of its blades is to be seen
+  marks.length = 0;
+  const put = (a, b, s, e) => { if (inView(a, b * SP, 1)) marks.push([a, b, s, e]); };
+  if (tread.s > 0) put(u, g, tread.s, tread.s);
+  for (const p of folk) if (!p.hidden && p.al > .5 && p.z < .05) put(U(p.x, p.y), V(p.x, p.y) / SP, .9, 1);
+  // let go, a blade swings past upright and back, a little less each time
+  for (const q of left) { const e = Math.exp(-q.t * 1.7) * (1 - q.t / SWAY); put(q.u, q.g, e * Math.cos(q.t * 7), Math.min(1, e * 5)); }
+  feet.fill(0);
+  const box = [1e9, 1e9, -1e9, -1e9];
+  marks.slice(0, 8).forEach(([a, b, s, e], i) => { feet.set([a, b * SP, Math.max(0, s) * e, REACH], i * 4); box[0] = Math.min(box[0], a - REACH); box[1] = Math.min(box[1], (b - REACH) * SP); box[2] = Math.max(box[2], a + REACH); box[3] = Math.max(box[3], (b + REACH) * SP); });
+  uni('4fv', 'feet', feet); uni('4f', 'trodden', ...box);
+}
+const chance = (i, j, k) => { const q = Math.sin(i * 127.1 + j * 311.7 + k * 74.7) * 43758.5453; return q - Math.floor(q); };
+/** Draws the blades around every mark; only those behind, or only those in front of, a line across the picture. */
+function blades(line, front) {
+  const DU = .058, DG = .085, done = new Set();
+  for (const [mu, mg] of marks) for (let j = Math.ceil((mg + REACH) / DG); j >= Math.floor((mg - REACH) / DG); j--) for (let i = Math.floor((mu - REACH) / DU); i <= Math.ceil((mu + REACH) / DU); i++) {
+    const key = i * 65536 + j;
+    if (done.has(key)) continue;
+    done.add(key);
+    const u = (i + chance(i, j, 1)) * DU, g = (j + chance(i, j, 2)) * DG;
+    if (g < line !== front) continue;
+    let pu = 0, pg = 0, see = 0;
+    for (const [a, b, s, e] of marks) {
+      const x = u - a, y = g - b, l = Math.hypot(x, y), f = 1 - l / REACH;
+      if (f <= 0) continue;
+      const k = Math.min(1, f * 1.7) * s; pu += x / (l + .03) * k; pg += y / (l + .03) * k; see = Math.max(see, Math.min(1, f * 3.5) * e);
+    }
+    if (see < .03) continue;
+    // at rest each leans its own way a little
+    pu += (chance(i, j, 3) - .5) * .5; pg += (chance(i, j, 4) - .5) * .4;
+    const far = Math.hypot(pu, pg), bend = Math.min(1.25, far * 1.15), L = .14 + .16 * chance(i, j, 5), su = pu / (far + .001), sg = pg / (far + .001), W = .012 + .007 * chance(i, j, 6);
+    const at = (t) => { const r = L * t * Math.sin(bend * (.35 + .65 * t)), z = L * t * Math.cos(bend * (.35 + .65 * t)); return [u + su * r, (g + sg * r) * SP + z * CP, z]; };
+    const a = at(0), b = at(.55), c = at(1), dx = c[0] - a[0], dy = c[1] - a[1], l = Math.hypot(dx, dy) + .001, nx = -dy / l * W, ny = dx / l * W, tone = chance(i, j, 7);
+    quad([[a[0] - nx, a[1] - ny, 0, -1, 0], [a[0] + nx, a[1] + ny, 0, 1, 0], [b[0] + nx * .8, b[1] + ny * .8, .55, 1, b[2]], [b[0] - nx * .8, b[1] - ny * .8, .55, -1, b[2]]], 11, see, tone, u, g * SP);
+    quad([[b[0] - nx * .8, b[1] - ny * .8, .55, -1, b[2]], [b[0] + nx * .8, b[1] + ny * .8, .55, 1, b[2]], [c[0] + nx * .12, c[1] + ny * .12, 1, 1, c[2]], [c[0] - nx * .12, c[1] - ny * .12, 1, -1, c[2]]], 11, see, tone, u, g * SP);
+  }
+}
+
 // ---------------------------------------------------------------- one moment of life
 const DAY = 24 / 3600;                                        // an hour there takes two and a half minutes here
 // how low and how high there is land to see, from u - w to u + w; it narrows gently before a lower part comes into view
@@ -671,7 +730,7 @@ function live(dt) {
   // once round the ring and you are at the start again: step back by one whole round, which nobody can see
   const t = train, lap = me.x > LX - 58 ? -1 : me.x < -66 ? 1 : 0;
   if (lap) {
-    me.x += lap * LX; cam.u += lap * LX * rx; cam.v += lap * DV; for (const b of bits) b.x += lap * LX;
+    me.x += lap * LX; cam.u += lap * LX * rx; cam.v += lap * DV; for (const b of bits) b.x += lap * LX; for (const q of left) { q.u += lap * LX * rx; q.g += lap * DV / SP; }
     me.way = me.way.map(([a, b]) => [a + lap * LX, b]); if (me.hop) me.hop.x += lap * LX; if (me.ride || me.hop) t.x += lap * LX;
     live.laps = (live.laps || 0) - lap;
   }
@@ -740,8 +799,9 @@ function live(dt) {
   if (me.turnTo !== undefined) me.a += near0(me.turnTo - me.a) * Math.min(1, dt * 12);
   me.step = sp > .2 ? me.step + sp * dt / .76 : 0;
   if (me.pet > 0) me.pet -= dt;
+  tread(dt);
   for (const p of folk) folkLive(p, dt);
-  lift = clamp(lift + (me.ride || me.hop?.to ? 1 : -1) * dt * 2.2, 0, 1); offer();
+  lift = clamp(lift + (live.opened && (me.ride || me.hop?.to) ? 1 : -1) * dt * 2.2, 0, 1); offer();
   // the bakery lifts its roof for whoever is inside, or for whoever you follow in there
   const see = cam.follow && !cam.follow.hidden ? cam.follow : me, wantOpen = roomReady && !cam.free && inHouse(see.x, see.y) || roomReady && cam.free && inHouse(me.x, me.y) ? 1 : 0;
   if (wantOpen && !live.in && see === me) { live.in = 1; if (!live.been) say('The bakery. Tap Marta to say hello.', 4); live.been = 1; } else if (!wantOpen) live.in = 0;
@@ -778,6 +838,8 @@ function live(dt) {
   }
 }
 
+/** How many dots of the screen one step of ground takes. */
+const dots = () => cam.z * cv.width / cv.clientWidth;
 // ---------------------------------------------------------------- one picture
 let landN = 6;
 function draw() {
@@ -821,6 +883,8 @@ function draw() {
   }
   part = 1; cars(); for (const e of all) e[2]();
   part = 2;
+  const mine = V(me.x, me.y) / SP;
+  blades(mine, false);
   for (const e of all) if (e[1] > T) e[2]();
   cars();
   if (t.state !== 'away') {
@@ -830,6 +894,7 @@ function draw() {
     if (aboard && !inHill(me.x - .2)) { drawMe(); const g = V(me.x, me.y) / SP; for (const [k, o] of ROLL) if (Math.abs(me.lx - o) < 4) car(k, t.x + o, g); }
   }
   for (const e of all) if (e[1] <= T) e[2]();
+  blades(mine, true);
   const nt = ease(dusk);
   if (!inHill(t.x + 3) && nt > .1) { flat(U(t.x + 2.1, T), V(t.x + 2.1, T, 2.05), .9, 4, .9 * nt); flat(U(t.x + 3.6, T), V(t.x + 3.6, T, .2), 2.2, 4, .34 * nt); }
   const an = folk[1];
@@ -851,7 +916,7 @@ function draw() {
   gl.viewport(0, 0, cv.width, cv.height);
   uni('4f', 'cam', cam.u, cam.v, 2 * cam.z / cv.clientWidth, 2 * cam.z / cv.clientHeight);
   uni('1f', 'dusk', dusk); uni('1f', 'time', time % 3600); uni('1f', 'open', ease(roomOpen));
-  uni('1f', 'lod', clamp(Math.log2(PPU / (cam.z * cv.width / cv.clientWidth)), 0, 1));
+  uni('1f', 'lod', clamp(Math.log2(PPU / dots()), 0, 1)); uni('1f', 'close', clamp((dots() - 72) / 24, 0, 1));
   uni('1f', 'lift', ease(lift)); uni('3f', 'day', ...light); uni('3f', 'roomLamp', .78, .56, .40);
   gl.bufferSubData(gl.ARRAY_BUFFER, 0, buf.subarray(0, n));
   gl.useProgram(landP.q); gl.drawArrays(gl.TRIANGLES, 0, landN);
@@ -859,7 +924,7 @@ function draw() {
 }
 
 // ---------------------------------------------------------------- pictures on the graphics chip
-const UNIT = { tiles: 0, hgt: 1, idx: 2, ov: 3, ovH: 4, things: 5, cars: 6, tops: 7, people: 9, props: 10, inside: 11 };
+const UNIT = { tiles: 0, hgt: 1, idx: 2, ov: 3, ovH: 4, things: 5, cars: 6, tops: 7, sharp: 8, people: 9, props: 10, inside: 11 };
 for (const [k, i] of Object.entries(UNIT)) uni('1i', k, i);
 const A2 = gl.TEXTURE_2D_ARRAY, T2 = gl.TEXTURE_2D;
 const soft = (t, min = gl.LINEAR) => { gl.texParameteri(t, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(t, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(t, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(t, gl.TEXTURE_MIN_FILTER, min); };
@@ -869,6 +934,8 @@ function shelf(name, w, h, layers, levels = 1, min = gl.LINEAR) {
 const KEEP = phone ? 36 : 56;                                 // how many tiles stay at hand
 shelf('tiles', 512, 512, KEEP * 2, 2, gl.LINEAR_MIPMAP_LINEAR);
 shelf('hgt', 256, 256, KEEP);
+const FINE = 1024, KEEP_FINE = phone ? 18 : 30, FINELY = 12;   // the village's columns have a finer picture too, twice the dots each way
+shelf('sharp', FINE, FINE, KEEP_FINE);
 shelf('people', ...DATA.peopleSize, DRAWN.length);
 shelf('cars', ...CARS.size, 5, 2, gl.LINEAR_MIPMAP_LINEAR);
 const idx = new Uint8Array(NC * NR * 4), cellOf = (k) => (k % NR) * NC + Math.floor(k / NR);
@@ -920,7 +987,39 @@ async function bring(k) {
     a.close(); ready.push([k, q, b]);
   } catch { setTimeout(() => coming.delete(k), 2000); }
 }
+// ---- the finer pictures: only of what is in view, and only when the screen is fine enough to show them
+const fineOf = new Map(), fineSpare = Array.from({ length: KEEP_FINE }, (_, i) => i), fineReady = [], fineComing = new Set();
+async function bringFine(k) {
+  fineComing.add(k);
+  try {
+    const a = await bitmap(`${HERE}/close/s${Math.floor(k / NR)}_${k % NR}.webp`), H2 = FINE / 2;
+    fineReady.push([k, await Promise.all([createImageBitmap(a, 0, 0, FINE, H2, RAW), createImageBitmap(a, 0, H2, FINE, H2, RAW)])]);
+    a.close();
+  } catch { setTimeout(() => fineComing.delete(k), 2000); }
+}
+function keepFine(dt, first) {
+  if (dots() <= 72) return true;
+  const fits = (m) => tilesNeeded(m).filter((k) => k < FINELY * NR).slice(0, KEEP_FINE), seen_ = fits(.05), want_ = first ? seen_ : fits(.9);
+  for (const k of want_) { const s = fineOf.get(k); if (s) s.used = time; else if (!fineComing.has(k) && fineComing.size < (first ? 24 : 3)) bringFine(k); }
+  for (let i = 0; i < (first ? 4 : 1); i++) {
+    if (!keepFine.job && fineReady.length) {
+      const [k, im] = fineReady.shift();
+      let l = fineSpare.pop();
+      if (l === undefined) { let old = null; for (const [t, s] of fineOf) if (!want_.includes(t) && (!old || s.used < old[1].used)) old = [t, s]; if (old) { l = old[1].l; fineOf.delete(old[0]); idx[cellOf(old[0]) * 4 + 3] = 0; keepUp.dirty = true; } }
+      if (l === undefined) { fineComing.delete(k); im.forEach((b) => b.close()); } else keepFine.job = { k, l, im, s: 0 };
+    }
+    // half a picture to a frame
+    const j = keepFine.job;
+    if (!j || keepUp.job && !first) break;
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.activeTexture(gl.TEXTURE0 + UNIT.sharp);
+    gl.texSubImage3D(A2, 0, 0, j.s * FINE / 2, j.l, FINE, FINE / 2, 1, gl.RGBA, gl.UNSIGNED_BYTE, j.im[j.s]); j.im[j.s].close();
+    if (++j.s > 1) { fineOf.set(j.k, { l: j.l, used: time, f: first ? 1 : 0 }); idx[cellOf(j.k) * 4 + 2] = j.l; idx[cellOf(j.k) * 4 + 3] = first ? 255 : 1; keepUp.dirty = true; fineComing.delete(j.k); keepFine.job = null; }
+  }
+  for (const [k, s] of fineOf) if (s.f < 1) { s.f = Math.min(1, s.f + dt * 4); idx[cellOf(k) * 4 + 3] = Math.max(1, Math.round(s.f * 255)); keepUp.dirty = true; }
+  return seen_.every((k) => fineOf.has(k));
+}
 function keepUp(dt, first) {
+  const fine = keepFine(dt, first);
   const seen_ = tilesNeeded(.2), want_ = tilesNeeded(phone ? 2.6 : 3.2);
   want_.forEach((k) => { const s = shelfOf.get(k); if (s) s.used = time; });
   // before the first look only what is in view is fetched, and the rest right after it
@@ -953,7 +1052,7 @@ function keepUp(dt, first) {
   if (keepUp.dirty) { keepUp.dirty = false; gl.activeTexture(gl.TEXTURE0 + UNIT.idx); gl.texSubImage2D(T2, 0, 0, 0, NC, NR, gl.RGBA_INTEGER, gl.UNSIGNED_BYTE, idx); }
   // the inside of the bakery is fetched when you come near it
   if (!first && !keepUp.room && Math.hypot(U(bake.x, bake.y) - cam.u, V(bake.x, bake.y) - cam.v) < 15) { keepUp.room = 1; bringRoom(); }
-  return seen_.every((k) => shelfOf.has(k));
+  return fine && seen_.every((k) => shelfOf.has(k));
 }
 async function bringRoom() {
   const [a, h] = await Promise.all([bitmap(`${HERE}/room/bakery.webp`), bitmap(`${HERE}/room/bakery-height.webp`)]), w = RM.pw, hh = RM.ph;
@@ -980,7 +1079,7 @@ async function picture(f, name, o = {}) {
 }
 
 // ---------------------------------------------------------------- the size of the picture, held down if this machine cannot keep up
-let sharp = Math.min(2, devicePixelRatio || 1);
+let sharp = Math.min(3, devicePixelRatio || 1);
 function fit() { const w = Math.round(cv.clientWidth * sharp), h = Math.round(cv.clientHeight * sharp); if (w && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; } }
 // ---------------------------------------------------------------- how smooth it really is, over the last five seconds
 const log = [];
@@ -1001,23 +1100,26 @@ function frame(t) {
     $('#pace').textContent = `${Math.round(fps)} frames a second\n${late} late, longest ${Math.round(worst)} ms${frame.rail?.length > 60 ? `\ntrain moving: ${Math.round(1000 * frame.rail.length / frame.rail.reduce((a, b) => a + b, 0))}` : ''}`;
     // four slow readings in a row: draw a little less finely, rather than stutter
     bad = fps < 50 && t - started > 6000 && tick > 21 ? bad + 1 : 0;
-    if (bad > 3 && sharp > 1) { bad = 0; sharp = Math.max(1, sharp - .25); fit(); count.slow++; }
+    if (bad > 3 && sharp > 1) { bad = 0; sharp = Math.max(1, sharp - .5); fit(); count.slow++; }
   }
 }
 addEventListener('resize', fit);
 new ResizeObserver(fit).observe(cv);
 document.addEventListener('visibilitychange', () => { log.length = 0; if (ac) document.hidden ? ac.suspend() : ac.resume(); });
-const FIRST = 10 + DRAWN.length;
+let FIRST = 7;
 fit();
 (async () => {
   for (const p of folk) folkLive(p, .001);
   await landFloor(); for (const c of cows) block(c.x, c.y, .95);
   const s = nearest(me.x, me.y); if (!open(me.x, me.y)) { me.x = cx(s); me.y = cy(s); }
   cam.cut = 1; live(.001);
+  // whoever is far away, and the train without its roofs, can come once the village stands before you
+  const train_ = (f) => { const i = ['shut', 'shut-night', 'open', 'open-night', 'height'].indexOf(f); return picture(`${HERE}/train/${f}.webp`, 'cars', { alpha: i === 0 || i === 2, layer: i }); };
+  const face = (i) => picture(`${HERE}/people/${DRAWN[i]}.webp`, 'people', { alpha: 1, layer: i }), all = DRAWN.map((_, i) => i), soon = all.filter((i) => !folk[i] || inView(U(folk[i].x, folk[i].y), V(folk[i].x, folk[i].y), 4));
+  FIRST += soon.length;
   await Promise.all([
     picture(`${LINE}/ring/small.webp`, 'ov', { plain: 1 }), picture(`${LINE}/ring/small-height.webp`, 'ovH', { plain: 1, read: 1 }), picture(`${HERE}/things/things.webp`, 'things', { alpha: 1 }), picture(`${HERE}/things/props.webp`, 'props', { alpha: 1 }),
-    ...['shut', 'shut-night', 'open', 'open-night', 'height'].map((f, i) => picture(`${HERE}/train/${f}.webp`, 'cars', { alpha: i === 0 || i === 2, layer: i })),
-    ...DRAWN.map((p, i) => picture(`${HERE}/people/${p}.webp`, 'people', { alpha: 1, layer: i })),
+    ...['shut', 'shut-night', 'height'].map(train_), ...soon.map(face),
   ]);
   gl.activeTexture(gl.TEXTURE0 + UNIT.cars); gl.generateMipmap(A2);
   // until the bakery has come, a single grey dot stands in for it
@@ -1027,6 +1129,9 @@ fit();
   Traveler.on(dress); dress();
   Traveler.ready.then(() => say(`Welcome, ${Traveler.said}. Tap to walk. Tap a neighbor to talk. Tap the train to ride out into the land.`, 7));
   requestAnimationFrame((t) => { started = last = t; requestAnimationFrame(frame); });
+  for (const i of all) if (!soon.includes(i)) await face(i);
+  await train_('open'); await train_('open-night');
+  gl.activeTexture(gl.TEXTURE0 + UNIT.cars); gl.generateMipmap(A2); live.opened = true;
 })().catch((e) => { $('#load p').textContent = 'The pictures did not arrive. Please reload the page.'; console.error(e); });
 cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); location.reload(); });
 window.scene = { halt, getOffAt: landing, packs, seen: tilesNeeded, LX, walkTrain, board, getOff, whistle, get lift() { return lift; }, step() { bringRoom.step?.(); }, me, cam, train, folk, cows, go, tap, meet, next, watch, back, talk, live, draw, keepUp, count, shelfOf, PLACES, open, inHouse, zoom, seek, now, get clock() { return clock; }, set clock(h) { folk.forEach((p) => { p.leap = 1; }); clock = h; }, get room() { return roomOpen; }, get ready() { return roomReady; } };
