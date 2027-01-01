@@ -10,35 +10,36 @@ export const LAWN = 0.36;
 /** Grass kept shorter than this was mown, and is clipped: what animals graze is left longer (world/site.ts). */
 export const CLIPPED = 0.22;
 export const MOWED = `smoothstep(${CLIPPED},${CLIPPED - 0.04},kept)`;
-/** How many of the clumps a lawn needs, of 1: the ground under it is painted as grass already. */
-export const SPARSE = 0.65;
-/** So near you, blades are bent; further off they are straight. */
-export const TURF_BENT = 1.2;
 /** How many units of ground one side of the picture of a lawn covers (clippings.ts). */
-const COVERS = 0.55;
-/** The most clumps there can be to a square unit. */
-export const TURF_MOST = 1100;
-/** How many clumps to a square unit, so far off. The shader below must say the same. */
-export const turfThick = (away: number): number => Math.min(TURF_MOST, 2000 * Math.max(away, 0.1) ** -1.5);
+const COVERS = 0.32;
+/** The most clumps there can be to a square unit. Nine blades each: some 8000 blades to a square metre. */
+export const TURF_MOST = 8000;
+const [THICK, THINS] = [5200, 2] as const;
+/** How many clumps to a square unit, so far off. The shader below says the same. What is further off is seen at a
+ *  lower angle, where blades hide each other, so they can be fewer and the ground is no less covered. */
+export const turfThick = (away: number): number => Math.min(TURF_MOST, THICK * Math.max(away, 0.1) ** -THINS);
+/** Half as wide as a blade is: about 6 mm across at your feet, where a real one has 3 or 4, and never finer than the screen can show. */
+export const TURF_WIDE = 0.0011;
+const BLADE_WIDE = `${TURF_WIDE}*max(1.,away)`;
 
 /** One corner of a clump. `aB` is its blade's own: where in the clump it stands, which way it leans, and how tall it is. */
 export const turfBlade = (length: string, tint: string, fallen: string): string => `${length}
   float R=distance(xz,cameraPosition.xz), some=1.-smoothstep(.42,.85,kept);
-  float want=min(${TURF_MOST}.,2000.*pow(max(R,.1),-1.5))*(1.-smoothstep(${TURF_ENDS[0]}.,${TURF_ENDS[1]}.,R))*uThick*some*rooted*
-    mix(1.,${SPARSE},${MOWED}), rank=aP.z*${TURF_MOST}.;
+  float want=min(${TURF_MOST}.,${THICK}.*pow(max(R,.1),-${THINS.toFixed(1)}))*(1.-smoothstep(${TURF_ENDS[0]}.,${TURF_ENDS[1]}.,R))*uThick*some*rooted,
+    rank=aP.z*${TURF_MOST}.;
   bool cut=fract(aP.w*5.3+aB.w)<${MOWED};
   float t=cut?1.-position.y:position.y;
   vec3 P=vec3(0.,-999.,0.);
   vG=vec4(0.);
   vTint=vec3(0.);
   if(rank<want&&len>.04){
-  float come=smoothstep(0.,.8,(want-rank)/want), v=fract(aP.w+aB.w*7.3), cl=gn(xz*3.);
-  float h=(cut?(.016+.06*len)*mix(.84,1.1,aB.w)*mix(.9,1.1,cl):(.02+.075*len)*mix(.7,1.25,aB.w)*mix(.85,1.15,cl))*mix(.8,1.,come);
-  float turn=aP.w*6.2832+aB.z, w=mix(cut?.0032:.0046,cut?.02:.018,smoothstep(1.,11.,R))*come*(cut?mix(1.,uWide,.6*smoothstep(1.,6.,R)):uWide)*mix(.8,1.2,v);
-  float straight=smoothstep(.5,${TURF_BENT},R), along=cut?1.:mix(t,1.,straight); // straight before it is drawn with fewer corners
-  w*=cut?t:1.-pow(t,mix(2.5,1.,straight));
+  float come=smoothstep(0.,.8,(want-rank)/want), v=fract(aP.w+aB.w*7.3), cl=gn(xz*3.)*.5+gn(xz*16.)*.5; // and it grows in small tufts
+  float h=(cut?(.014+.06*len)*mix(.7,1.1,aB.w)*mix(.75,1.25,cl):(.014+.075*len)*mix(.7,1.25,aB.w)*mix(.85,1.15,cl))*mix(.8,1.,come);
+  float turn=mix(aP.w*6.2832+aB.z,gn(xz*.9+vec2(7.,0.))*7.+aP.w*1.2+aB.w,smoothstep(.22,.45,kept)), // longer blades lie as their neighbours do
+    away=distance(vec3(xz.x,ground(xz),xz.y),cameraPosition), w=${BLADE_WIDE}*(cut?1.:mix(1.,2.6,smoothstep(.22,.6,kept)))*come*uWide*mix(.8,1.2,v);
+  w*=cut?t:1.-t;
   vec2 dir=vec2(cos(turn),sin(turn));
-  vec2 bd=dir*(cut?mix(.15,.6,v):mix(.25,.8,v))+WIND*G*(.035+.012*sin(uTime*3.+xz.x*4.+xz.y*3.));
+  vec2 bd=dir*(cut?mix(.2,.9,v):mix(.25,.9,v))+WIND*G*(.035+.012*sin(uTime*3.+xz.x*4.+xz.y*3.));
   if(R<4.){
   vec3 ft=parted(xz);
   bd+=ft.xy*.35;
@@ -46,9 +47,9 @@ export const turfBlade = (length: string, tint: string, fallen: string): string 
   }
   vec2 to=(xz-cameraPosition.xz)/max(R,.01);
   vec3 sd=normalize(vec3(-to.y,0.,to.x)*smoothstep(.1,1.4,R)+vec3(-dir.y,0.,dir.x)*.6);
-  P=vec3(xz.x-modelMatrix[3].x,ground(xz)-.006,xz.y-modelMatrix[3].z)+vec3(bd.x*along,1.-.2*dot(bd,bd)*along,bd.y*along)*t*h+sd*position.x*w;
-  vG=vec4(position.x,cut?.52+.3*t:.42+.4*t,G*.1,aP.w);
-  if(cut) v=mix(.5,v,.4); // a lawn is all of one kind
+  P=vec3(xz.x-modelMatrix[3].x,ground(xz)-.006,xz.y-modelMatrix[3].z)+vec3(bd.x,1.-.2*dot(bd,bd),bd.y)*t*h+sd*position.x*w;
+  vG=vec4(position.x,cut?.4+.5*t:mix(.4,.55,smoothstep(.22,.5,kept))+.42*t,G*.1,aP.w);
+  if(cut) v=mix(.5,v,.85); // light blades over dark ones, as in the photographs
   ${tint}
   float leaves=(1.-own.a)*uAutumn;
   if(leaves>.01){${fallen}

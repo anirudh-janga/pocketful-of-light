@@ -11,6 +11,7 @@ import { GOLDEN, round } from './petals.ts';
 // grows in the beds is in garden-beds.ts, as it changes with the year; all here stays the winter.
 // After https://www.babs.admin.ch/dam/de/sd-web/GTqMrX7aTsNY/gaerten3_merkblatt-de.pdf
 export const HALF = 1.05; // from the middle to the fence: 3.15 m
+const STRIPS = 5; // of floor
 export const BED = { at: 0.55, half: 0.32, soil: 0.045 } as const; // how far out each bed is, and how high its earth
 export const GATE = 0.24; // half of the way in, which is in the middle of the side that faces +z
 const POST = 0.33; // a metre
@@ -259,10 +260,14 @@ export const garden: Thing = {
         const plot = gardenBeside(site, home, HALF);
         if (!plot) return;
         const { x, z, turn, y } = plot;
-        land.level(x, z, HALF * 1.45, y, 1.1);
-        const [dx, dz] = [Math.sin(turn) * HALF, Math.cos(turn) * HALF];
-        site.deck({ a: [x - dx, y + 0.01, z - dz], b: [x + dx, y + 0.01, z + dz], half: HALF }, true);
-        site.mow(x, z, HALF + 1.6);
+        land.level(x, z, HALF * 1.45, y, 1.1, HALF / 2);
+        for (let k = 0; k < STRIPS; k++) { // a floor has round ends: one as wide as the garden would keep the grass away outside the fence
+          const half = HALF / STRIPS;
+          const [aside, long] = [(k * 2 + 1) * half - HALF, HALF - half];
+          const [c, s] = [Math.cos(turn), Math.sin(turn)];
+          const end = (m: number): V3 => [x + c * aside + s * long * m, y + 0.01, z - s * aside + c * long * m];
+          site.deck({ a: end(-1), b: end(1), half }, true);
+        }
         site.take(x, z, HALF * 1.45);
         site.put({ x, z, turn, y, look: k % LOOKS.length, seed: 1, index: k });
       });
