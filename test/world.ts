@@ -13,6 +13,7 @@ import { apply, bent } from '../src/lib/matrix.ts';
 import { along } from '../src/map/railway.ts';
 import { curveOf } from '../src/things/bridges.ts';
 import { firstStep, highest, patience, recall, remember, stepAfter, usual } from '../src/draw/pace.ts';
+import { onLake } from '../src/draw/crowd.ts';
 import { Turns, shadeOld, waterOld } from '../src/draw/turns.ts';
 import type { Hopping } from '../src/abilities/hop.ts';
 import { swimmer, trail } from '../src/abilities/swim.ts';
@@ -305,11 +306,22 @@ must('a step at walking pace lets both last', !shadeOld(seen, { ...seen, at: [0.
 {
   const eye = new THREE.PerspectiveCamera();
   const [turns, noon] = [new Turns(), new THREE.Vector3(0, 1, 0)];
-  turns.on = true;
+  turns.shades = turns.lake = true;
   const drawn = (rolling: boolean): number => Array.from({ length: 10 }, () => turns.next(eye, noon, rolling)).filter((d) => d.shade).length;
   must('far shadows rest every second frame, but not while a train goes by', drawn(false) === 5 && drawn(true) === 10);
   const lake = Array.from({ length: 12 }, () => turns.next(eye, noon, true)).filter((d) => d.water).length;
   must('and then the lake waits longer, so that both seldom come together', lake === 4, `${lake}`);
+  turns.lake = false;
+  const ride = Array.from({ length: 10 }, () => turns.next(eye, noon));
+  must('on a ride on a strong machine the shadows rest, and the lake never does', ride.every((d) => d.water) && ride.filter((d) => d.shade).length === 5);
+}
+{
+  const lake = new THREE.Box3(new THREE.Vector3(-20, 0, -20), new THREE.Vector3(20, 0, 20));
+  const by = (x: number, y: number, r: number): boolean => onLake(new THREE.Vector3(0, 2, 30), new THREE.Sphere(new THREE.Vector3(x, y, -30), r), lake);
+  must('a tree on the far shore shows in the lake', by(0, 3, 3));
+  must('a house far up the slope shows nearer to you', by(0, 20, 3));
+  must('what stands beside you does not', !onLake(new THREE.Vector3(0, 2, 30), new THREE.Sphere(new THREE.Vector3(0, 1, 36), 1), lake));
+  must('nor what has only land before it', !by(200, 1, 1));
 }
 {
   const kept = new Map<string, string>();

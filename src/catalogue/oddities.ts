@@ -231,4 +231,12 @@ export const ODDITIES: readonly Oddity[] = [
     cure: 'A card lies a little the way its crown faces, and is lit and shaded as a round piece of it. Leaves ask only the wide picture of the shadows.',
     where: ['src/style/surfaces.ts'], check: 'check/flash.cjs',
   },
+  {
+    id: 'judder', name: 'The lake jumps as you ride past', mended: true,
+    seen: 'From the train, what the lake mirrors slides along with the water and jumps back, many times a second.',
+    why: 'To spare the machine, the reflection was drawn in every second frame on a ride. In between, the old one moved with the water.',
+    cure: 'It is drawn in every frame, and only what the lake can really show you is in it. '
+      + 'On a phone, where it still rests, far things stay where they stood.',
+    where: ['src/draw/turns.ts', 'src/draw/crowd.ts', 'src/style/mirror.ts'], check: 'check/water.cjs',
+  },
 ];

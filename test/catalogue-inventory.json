@@ -44,7 +44,8 @@
   {"id":"odd-mirror","how":"added","pull":"#173","why":"A new oddity"},
   {"id":"odd-foam","how":"added","pull":"#178","why":"A new oddity"},
   {"id":"odd-pegs","how":"added","pull":"#180","why":"A new oddity"},
-  {"id":"odd-flash","how":"added","pull":"#184","why":"A new oddity"},
+  {"id":"odd-flash","how":"added","pull":"#185","why":"A new oddity"},
+  {"id":"odd-judder","how":"added","pull":"#184","why":"A new oddity"},
   {"id":"light-homes","how":"added","pull":"#182","why":"Homes light their lamps one after the other"},
   {"id":"smoke","how":"added","pull":"#183","why":"Smoke from the chimneys"}
  ],
@@ -323,6 +324,7 @@
   {"id":"odd-hanging","name":"Pieces that hang in the air","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["Engine","Carriage"],"acts":[],"links":[],"check":"POL-960"},
   {"id":"odd-boxes","name":"Green boxes among the flowers","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["On the platform","Under a window"],"acts":[],"links":[],"check":"POL-953"},
   {"id":"odd-pegs","name":"A lawn like a board of pegs","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":[],"links":[],"check":"POL-989"},
-  {"id":"odd-flash","name":"Leaves change colour in a flash","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["Mountain maple","Spruce"],"acts":["pass",""],"links":[],"check":"POL-990"}
+  {"id":"odd-flash","name":"Leaves change colour in a flash","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["Mountain maple","Spruce"],"acts":["pass",""],"links":[],"check":"POL-991"},
+  {"id":"odd-judder","name":"The lake jumps as you ride past","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-990"}
  ]
 }

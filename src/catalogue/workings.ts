@@ -153,6 +153,13 @@ export function workings(things: Registry): Entry[] {
         return { at: [22, 2, 22], to: [22 - far * 0.55, 0, 22 - far * 0.835] };
       }),
     },
+    judder: { // along the shore, about as fast as the train
+      ground: false, sky: true, acts: [['pass', 'Ride along the shore'], ['', 'Look round by yourself']],
+      make: () => driven(piece(6, 0, 60, 4), (t) => {
+        const x = 17 + 2.5 * thereAndBack(t, 7);
+        return { at: [x, 1.6, 24], to: [x - 5.5, 0.9, 15.65] };
+      }),
+    },
   };
   return ODDITIES.map((o) => ({
     ...all[o.id], id: `odd-${o.id}`, name: o.name, group: 'Oddities, and what stops them',

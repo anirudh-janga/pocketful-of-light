@@ -3497,9 +3497,65 @@
             }
           },
           {
-            "id": 984000,
+            "id": 982300,
             "wave_id": 1002,
             "position": 29,
+            "title": "The lake keeps up with you on a train ride",
+            "goal": "From the train, what the lake mirrors glides along, and never jumps back.",
+            "details": "Anirudh, 1 January 2027: \"The water reflection in the lake is very stuttery and janky\". Since POL-980 the reflection was drawn in every second frame on a ride. In the frames between, the old one slid along with the water and then jumped back.",
+            "status": "done",
+            "assignee": "Keep gameplay smooth on Mac",
+            "blocked_reason": "",
+            "summary": "On a strong machine the reflection is drawn in every frame, on a ride too. It costs half as much, as things whose light cannot reach you by way of the lake are left out, and the rest is drawn in less detail. Where it still has to rest, on a phone, it is looked up where things stood, and slides about a quarter as far.",
+            "started_at": 1798767891755,
+            "completed_at": 1798769391755,
+            "code": "POL-990",
+            "worked_by": [],
+            "tasks": [],
+            "checks": [
+              {
+                "id": 982301,
+                "story_id": 982300,
+                "kind": "acceptance",
+                "position": 1,
+                "text": "On a ride on a strong machine the lake shows in every frame what a new reflection would.",
+                "status": "passed",
+                "evidence": "npm run check -- water. The version before this fails it.",
+                "checked_by": "claude",
+                "checked_at": 1798769391755
+              },
+              {
+                "id": 982302,
+                "story_id": 982300,
+                "kind": "acceptance",
+                "position": 2,
+                "text": "The ride has no more to draw on average than when Anirudh called it smooth.",
+                "status": "passed",
+                "evidence": "Counted over 246 frames of a ride at the Mac's second step: about 7.5M triangles a frame against 8.0M. Frames with shadows have about 0.8M more than before, those without have 1.9M less.",
+                "checked_by": "claude",
+                "checked_at": 1798769391755
+              },
+              {
+                "id": 982303,
+                "story_id": 982300,
+                "kind": "acceptance",
+                "position": 3,
+                "text": "Anirudh says it glides on the Mac.",
+                "status": "pending",
+                "evidence": "",
+                "checked_by": "",
+                "checked_at": null
+              }
+            ],
+            "added": {
+              "date": "2027-01-01",
+              "by": "Anirudh"
+            }
+          },
+          {
+            "id": 985000,
+            "wave_id": 1002,
+            "position": 30,
             "title": "Real leaves on the trees, that do not flash",
             "goal": "You can tell a maple, a birch, a larch and a spruce by their leaves, and they hold their colour as you pass.",
             "details": "Anirudh asked on 2026-12-31 for structure in the leaves of trees, as the grass was given from photographs, and saw leaves change colour in a flash as the train moves. Each tree was drawn with the same plain leaves or star-shaped clumps.",
@@ -3509,13 +3565,13 @@
             "summary": "A bough of each tree is drawn from its photographs (src/style/boughs.ts): toothed lobes with veins, small leaves on hanging twigs, needles set along their shoots, soft tufts. They hang, and lean out from the trunk. The cards lie a little the way the crown faces and are lit as a round piece of it, so none changes at once. The sheet of leaves grew from 1024 by 320 dots to 2048 by 768.",
             "started_at": 1798751760000,
             "completed_at": 1798769000000,
-            "code": "POL-990",
+            "code": "POL-991",
             "worked_by": [],
             "tasks": [],
             "checks": [
               {
-                "id": 984001,
-                "story_id": 984000,
+                "id": 985001,
+                "story_id": 985000,
                 "kind": "acceptance",
                 "position": 1,
                 "text": "Each of the four trees has leaves drawn from its own photographs.",
@@ -3525,8 +3581,8 @@
                 "checked_at": 1798769000000
               },
               {
-                "id": 984002,
-                "story_id": 984000,
+                "id": 985002,
+                "story_id": 985000,
                 "kind": "acceptance",
                 "position": 2,
                 "text": "No leaves change in a flash as you pass, or as the shadows come along with you, and a check fails if they do.",
@@ -3536,8 +3592,8 @@
                 "checked_at": 1798769000000
               },
               {
-                "id": 984003,
-                "story_id": 984000,
+                "id": 985003,
+                "story_id": 985000,
                 "kind": "acceptance",
                 "position": 3,
                 "text": "A tree costs no more triangles than before.",
@@ -3547,8 +3603,8 @@
                 "checked_at": 1798769000000
               },
               {
-                "id": 984004,
-                "story_id": 984000,
+                "id": 985004,
+                "story_id": 985000,
                 "kind": "acceptance",
                 "position": 4,
                 "text": "Frame time on a real iPhone.",

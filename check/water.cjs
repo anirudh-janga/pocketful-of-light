@@ -13,6 +13,12 @@ play(4316, '?still', READY, async (p, must) => {
   must('ripples move what is mirrored', near.upright > 0.5 && near.aside > 0.2, `${said('upright')}; ${said('aside')}`);
   must('far off they draw it out upright, and hardly move it aside', far.aside < far.upright * 0.15, `${said('upright')}; ${said('aside')}`);
   must('far water does not sparkle as you move', far.sparkle < 0.03, said('sparkle'));
+  // by train along the shore: does the picture in the water keep up, or slide with the water and jump back?
+  const mac = await p.evaluate(() => glides(1, true));
+  const phone = await p.evaluate(() => glides(3, false));
+  if (process.env.SAY) console.log({ mac, phone });
+  must('on a ride on a strong machine the lake mirrors what is there in every frame', mac.moved > 0.5 && mac.off < 0.05, JSON.stringify(mac));
+  must('where the reflection has to rest, what it shows hardly slides', phone.moved > 0.5 && phone.off < 1.8, JSON.stringify(phone));
   const foam = await p.evaluate(() => foamy());
   must('foam lies along the shore in thin broken lines, not in sheets', foam > 0.005 && foam < 0.2, `${foam.toFixed(3)} of the shallows is white`);
 });
@@ -95,6 +101,35 @@ function tools() {
       shine, aside: spread(edges.beside), upright: spread(edges.above),
       sparkle: mean(still.map((v, k) => Math.abs(v - moved[k]))) / 255 / shine,
     };
+  };
+
+  /** Goes along the shore at the speed of a train. off: how far the water of any frame is from one with a new reflection, of 255. */
+  globalThis.glides = (step, riding) => {
+    const { high } = view.mirror;
+    view.crowd.group.visible = true;
+    demo.pace.step = step;
+    demo.pace.apply();
+    view.mirror.high = high;
+    view.renderer.setSize(W, H, false);
+    view.riding = riding;
+    const at = (k) => {
+      const cam = you.aim(W / H);
+      cam.position.set(22 + (k * 2.6) / 60, 1.6, 24);
+      cam.lookAt(cam.position.x - 5.5, 0.9, 24 - 8.35);
+      cam.updateMatrixWorld();
+      view.draw(cam, 0, { w: W, h: H });
+      const g = Object.assign(document.createElement('canvas'), { width: W, height: H }).getContext('2d');
+      g.drawImage(view.renderer.domElement, 0, 0);
+      return g.getImageData(0, H / 2, W, H / 2).data.filter((_, i) => i % 4 === 1);
+    };
+    const apart = (a, b) => a.reduce((n, v, i) => n + Math.abs(v - b[i]), 0) / a.length;
+    for (let k = -6; k < 0; k++) at(k);
+    const ride = [0, 1, 2, 3].map(at);
+    view.turns.next = () => ({ shade: true, water: true });
+    const off = Math.max(...ride.map((was, k) => apart(was, at(k))));
+    delete view.turns.next;
+    view.riding = false;
+    return { off, moved: apart(ride[0], ride[3]) };
   };
 
   /** How much of the first half metre of depth is white, over a few waves, from as near as you can stand. */
