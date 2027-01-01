@@ -1,0 +1,37 @@
+/* The screen on which you choose a traveler. Everything is under .choose, so that any page can show it. */
+.choose{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;color:#fbf1dc;overflow:hidden auto;
+  padding:calc(20px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+  background:linear-gradient(#1b2a35,#24382c 70%)}
+.choose::backdrop{background:#1b2a35}
+.choose form{min-height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.choose h1:focus{outline:0}
+.choose h1{margin:0;font-size:26px;line-height:1.2;font-weight:700;text-align:center;text-wrap:balance}
+.choose .both{display:flex;justify-content:center;gap:4px;width:100%;position:relative}
+/* the ground they stand on, as wide as the screen and down to its end */
+.choose .both::before{content:'';position:absolute;top:88%;height:100vh;left:-50vw;right:-50vw;background:linear-gradient(#18251d,#22332a 60%)}
+.choose form>:not(.both){position:relative}
+.choose .both label{position:relative;flex:0 1 220px;height:min(44dvh,420px);display:grid;justify-items:center;cursor:pointer;border-radius:20px;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* the light of a lantern, and where it falls on the ground */
+.choose .both label::before{content:'';position:absolute;inset:-8% -14% -5%;opacity:0;transition:opacity .35s;pointer-events:none;
+  background:radial-gradient(44% 6% at 50% 92%,#f6c56c99,#f6c56c00),radial-gradient(50% 50% at 50% 48%,#f4b95c80,#f4b95c2e 55%,#f4b95c00)}
+.choose .both label:has(:checked)::before{opacity:1}
+.choose .both input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.choose .both label:has(:focus-visible){outline:3px solid #f4b95c;outline-offset:2px}
+.choose .both img{grid-area:1/1;position:relative;height:100%;width:100%;min-height:0;object-fit:contain;object-position:50% 100%;pointer-events:none;
+  filter:brightness(.62) saturate(.65) hue-rotate(-8deg);transition:filter .35s}
+.choose .both label:has(:checked) img{filter:none}
+.choose .wave,.choose .both label:has(:checked) .stand{visibility:hidden}
+.choose .both label:has(:checked) .wave{visibility:visible}
+.choose .name{display:grid;gap:6px;width:min(300px,100%)}
+.choose .name label{font-size:16px;text-align:center}
+.choose .name input{appearance:none;width:100%;height:50px;margin:0;padding:0 14px;border:0;border-radius:14px;background:#fbf1dc;color:#3b2a1f;text-align:center;
+  font:700 20px/1.2 Grandstander,ui-rounded,system-ui,sans-serif;touch-action:manipulation;cursor:text;user-select:text;-webkit-user-select:text}
+.choose .name input::placeholder{color:#7d6650;opacity:1;font-weight:500}
+.choose .go{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.choose .go button{min-height:50px;padding:6px 26px;border:0;border-radius:14px;background:#f4b95c;color:#3b2a1f;font-family:inherit;font-size:18px;font-weight:700;line-height:1.2;
+  box-shadow:0 2px 0 #a86f27;cursor:pointer}
+.choose .go .shut{background:#ffffff1f;color:#fbf1dc;box-shadow:none}
+.choose button:focus-visible,.choose .name input:focus-visible{outline:3px solid #7fd0d3;outline-offset:3px}
+@media(max-height:620px){.choose form{gap:10px}.choose h1{font-size:22px}.choose .both label{height:max(150px,40dvh)}}
+@media(prefers-reduced-motion:reduce){.choose *,.choose *::before{transition:none!important}}

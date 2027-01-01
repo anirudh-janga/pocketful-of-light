@@ -6,6 +6,7 @@ import { DATA } from './data.js';
 import { DOOR_GLSL, makeDoors } from './doors.js';
 import { VILLAGERS } from './villagers.js';
 import { WORLD } from './world.js';
+import { Traveler } from '../people/traveler.ts';
 import './look.css';
 
 // Where the store lays the art out (art/manifest.json)
@@ -366,7 +367,7 @@ const sheep = [[-8.8, -16.0], [-12.2, -17.6], [-9.4, -17.6]].map(([u, g], i) => 
 for (const c of cows) block(c.x, c.y, .95);
 for (const c of sheep) block(c.x, c.y, .55);
 const hens = Array.from({ length: 6 }, (_, i) => ({ ...seenAt(-20.3 + Math.cos(i * 1.3) * 1.1, -4.9 + Math.sin(i * 1.9) * .6), a: i, t: i * .7, to: null }));
-const PEOPLE = Object.keys(VILLAGERS), DRAWN = [...PEOPLE, 'traveler']; // the traveler is drawn the same way as the neighbors
+const PEOPLE = Object.keys(VILLAGERS), DRAWN = [...PEOPLE, Traveler.who]; // the traveler is drawn the same way as the neighbors
 const folk = PEOPLE.map((id) => ({ id, ...VILLAGERS[id], x: 0, y: 0, z: 0, a: 0, way: null, step: 0, slot: -1, told: 0, al: 1, talk: 0, turnTo: 0 }));
 const slotAt = (p, h) => { let k = p.day.length - 1; p.day.forEach((s, i) => { if (h >= s[0]) k = i; }); return k; };
 const NAMED = [[38, 'The high pasture'], [WORLD.off[0] + 29, 'Five Arches'], [WORLD.off[0] + 62, 'Stillwater'], [WORLD.off[0] + 90, 'Applecross'], [WORLD.off[0] + 113, 'The lavender fields'], ...(WORLD.off[1] ? [[WORLD.off[1] + 3, 'Tulip mills'], [WORLD.off[1] + 31, 'Market Weir'], [WORLD.off[1] + 66, 'The broad river'], [WORLD.off[1] + 88, 'The old keep'], [WORLD.off[1] + 104, 'Willow pond']] : [])];
@@ -500,7 +501,7 @@ function page() {
   t.hidden = false; $('#say').style.display = 'none';
   t.querySelector('img').src = `${HERE}/people/${talk.who.id}-face.webp`;
   t.querySelector('h2').textContent = talk.who.name;
-  t.querySelector('p').textContent = talk.pages[talk.k];
+  t.querySelector('p').textContent = talk.pages[talk.k].replaceAll('{you}', () => Traveler.said);
 }
 const next = () => { talk.k++; page(); };
 $('#talk').addEventListener('click', next);
@@ -508,16 +509,24 @@ $('#talk').addEventListener('click', next);
 function book(show) {
   $('#book').hidden = !show; $('#who').setAttribute('aria-expanded', show);
   if (!show) return;
-  $('#book ul').replaceChildren(...folk.map((p) => {
-    const li = document.createElement('li'), b = document.createElement('button'), i = document.createElement('img'), d = document.createElement('span');
-    i.src = `${HERE}/people/${p.id}-face.webp`; i.alt = '';
-    const nm = document.createElement('b'), r = document.createElement('small'), w = document.createElement('small');
-    nm.textContent = p.name; r.textContent = p.role; w.textContent = `Now: ${doing(p).replace(/^./, (c) => c.toLowerCase())}`;
-    d.append(nm, r, w); b.append(i, d); li.append(b);
-    b.addEventListener('click', () => { book(false); watch(p); });
-    return li;
-  }));
+  const you = entry(Traveler.who, Traveler.name, 'You', 'Change your name or your looks', () => { book(false); Traveler.choose(); });
+  $('#book ul').replaceChildren(you, ...folk.map((p) => entry(p.id, p.name, p.role, `Now: ${doing(p).replace(/^./, (c) => c.toLowerCase())}`, () => { book(false); watch(p); })));
 }
+function entry(id, name, role, more, then) {
+  const li = document.createElement('li'), b = document.createElement('button'), i = document.createElement('img'), d = document.createElement('span');
+  i.src = `${HERE}/people/${id}-face.webp`; i.alt = '';
+  const nm = document.createElement('b'), r = document.createElement('small'), w = document.createElement('small');
+  nm.textContent = name; r.textContent = role; w.textContent = more;
+  d.append(nm, r, w); b.append(i, d); li.append(b);
+  b.addEventListener('click', then);
+  return li;
+}
+// the other traveler's pictures take the place of the first one's, and only then are they drawn
+let dressing = Promise.resolve();
+const dress = () => { dressing = dressing.then(async () => {
+  const k = PEOPLE.length, who = Traveler.who;
+  if (who !== DRAWN[k]) { await picture(`${HERE}/people/${who}.webp`, 'people', { alpha: 1, layer: k }); DRAWN[k] = who; }
+}).catch(console.error); };
 const doing = (p) => { const t = p.day[p.slot][2]; return t; };
 function watch(p) { cam.follow = p; cam.free = 0; $('#back').hidden = false; say(`${p.name.split(' ')[0]}: ${doing(p)}`, 5); }
 $('#who').addEventListener('click', () => book($('#book').hidden));
@@ -820,7 +829,7 @@ function draw() {
     if (me.k === undefined || Math.abs(near0((g - me.k) * Math.PI / 8)) > .62 * Math.PI / 8) me.k = ((Math.round(g) % 16) + 16) % 16;
     if (part !== 2 && me.ride && !me.hop) return;
     const f = me.pet > 0 ? (Math.sin(time * 6) > 0 ? 9 : 10) : me.step ? Math.floor(me.step * 8) % 8 : me.ride && me.seat ? 11 : time % 4.1 < .14 ? 13 : 8;
-    person('traveler', `${me.k}_${f}`, me.x, me.y, me.z);
+    person(DRAWN[PEOPLE.length], `${me.k}_${f}`, me.x, me.y, me.z);
   };
   const aboard = me.ride && !me.hop;
   if (!aboard) add(me.hop ? { x: me.x, y: me.y > T ? T + .01 : T - .01 } : me, drawMe);
@@ -1048,7 +1057,8 @@ fit();
   gl.activeTexture(gl.TEXTURE0 + UNIT.inside); if (!roomReady) shelf('inside', 1, 1, 3);
   for (let k = 0; k < 200 && !keepUp(.02, true); k++) await new Promise((r) => setTimeout(r, 30));
   fit(); draw(); $('#load').classList.add('off');
-  say('Tap to walk. Tap a neighbor to talk. Tap the train to ride out into the land.', 7);
+  Traveler.on(dress); dress();
+  Traveler.ready.then(() => say(`Welcome, ${Traveler.said}. Tap to walk. Tap a neighbor to talk. Tap the train to ride out into the land.`, 7));
   requestAnimationFrame((t) => { started = last = t; requestAnimationFrame(frame); });
 })().catch((e) => { $('#load p').textContent = 'The pictures did not arrive. Please reload the page.'; console.error(e); });
 cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); location.reload(); });

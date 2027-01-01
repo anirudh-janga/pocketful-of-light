@@ -8,6 +8,34 @@
       "files": 25
     },
     {
+      "place": "home-garden",
+      "name": "book",
+      "hash": "dc880ea1357e3cd1ec3e1813c1ff108b5c0cc88b51db26400d0fb5639a5b1337",
+      "size": 3806833,
+      "files": 230
+    },
+    {
+      "place": "home-garden",
+      "name": "flowers",
+      "hash": "6c21cc3bf9656d7d06eb28b65c54bd9ed8dd2eaa4a7007db589fea6d9fcae96c",
+      "size": 15416047,
+      "files": 230
+    },
+    {
+      "place": "home-garden",
+      "name": "land",
+      "hash": "5a952dd8d850169ad3b3a05c8b010bb08aa2d667d66f0d31a6d11b1c59694739",
+      "size": 1567470,
+      "files": 4
+    },
+    {
+      "place": "home-garden",
+      "name": "things",
+      "hash": "6764b57344a3f9d99e1131ae4d75df56999eba94deb8a82485cb70275ba5c296",
+      "size": 810665,
+      "files": 2
+    },
+    {
       "place": "lantern-halt",
       "name": "joins",
       "hash": "8b3d89e0946f304ea8e738ce50ae251fb679ba3523ed60df9e2fda3f18a6be31",
@@ -24,9 +52,9 @@
     {
       "place": "lantern-halt",
       "name": "people",
-      "hash": "c233c91932058370859fb794c6447b16deeab9d1204b958d0ef0d480cb193c6d",
-      "size": 4176662,
-      "files": 12
+      "hash": "b5f9501339f1cb7259c6c7c2ec975d4b8e525fb0f278382b33e46cdfc1eab09c",
+      "size": 4756729,
+      "files": 14
     },
     {
       "place": "lantern-halt",
@@ -57,6 +85,13 @@
       "files": 5
     },
     {
+      "place": "maps",
+      "name": "curtain",
+      "hash": "d9f536626a5690876acc35dddcdf7858c3a576b1f3827bca343f412756c957f2",
+      "size": 103287,
+      "files": 7
+    },
+    {
       "place": "the-line",
       "name": "first",
       "hash": "c4be8869eae1bba8c3ae769884bebd4b3c2e2e570e5df4b4bee0d69ae93c9d75",
@@ -76,6 +111,13 @@
       "hash": "df8fca83e90f22917f4cb8f3cc99ca3e7b50913179ed4d9289ffb03c1802a21d",
       "size": 10295032,
       "files": 22
+    },
+    {
+      "place": "travelers",
+      "name": "choose",
+      "hash": "9be4138e550ab585993b0d751a8e834f5421248582254e45cb1a83325d644826",
+      "size": 145812,
+      "files": 4
     }
   ]
 }

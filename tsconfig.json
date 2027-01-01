@@ -12,8 +12,9 @@
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true,
     "verbatimModuleSyntax": true,
+    "resolveJsonModule": true,
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["src", "studio", "test", "game/**/*.ts", "legacy/**/*.d.ts"]
+  "include": ["src", "game", "studio", "test", "legacy/**/*.d.ts"]
 }
