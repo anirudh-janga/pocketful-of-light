@@ -3,16 +3,16 @@ import type { View } from './view.ts';
 // goes down a step when frames are late. While hardly any is late it climbs, until it has once been too much:
 // after that it never climbs again, so it never swings. A screen shows a picture 60 times a second or skips one, so
 // the usual frame looks quick even when every third is late. What is asked is how long they take taken together.
-interface Step { dots: number; sharp: number; grass: number; mirror: number; spare: boolean; shade: boolean }
-/** dots: how many a frame has. sharp: how early finer shapes are used. spare: far shadows and reflections by turns,
+interface Step { dots: number; sharp: number; grass: number; spare: boolean; shade: boolean }
+/** dots: how many a frame has. sharp: how early finer shapes are used. spare: far shadows every second frame,
  * and edges smoothed afterwards. shade: soft shade in corners. */
 const STEPS: readonly Step[] = [
-  { dots: 8.3e6, sharp: 1.7, grass: 1, mirror: 900, spare: false, shade: true }, // a strong graphics chip and a fine screen
-  { dots: 4.2e6, sharp: 1.25, grass: 1, mirror: 720, spare: false, shade: true },
-  { dots: 2.4e6, sharp: 1, grass: 0.8, mirror: 540, spare: false, shade: true },
-  { dots: 1.5e6, sharp: 0.5, grass: 0.5, mirror: 400, spare: true, shade: true },
-  { dots: 0.9e6, sharp: 0.38, grass: 0.35, mirror: 260, spare: true, shade: false },
-  { dots: 0.6e6, sharp: 0.3, grass: 0.2, mirror: 200, spare: true, shade: false },
+  { dots: 8.3e6, sharp: 1.7, grass: 1, spare: false, shade: true }, // a strong graphics chip and a fine screen
+  { dots: 4.2e6, sharp: 1.25, grass: 1, spare: false, shade: true },
+  { dots: 2.4e6, sharp: 1, grass: 0.8, spare: false, shade: true },
+  { dots: 1.5e6, sharp: 0.5, grass: 0.5, spare: true, shade: true },
+  { dots: 0.9e6, sharp: 0.38, grass: 0.35, spare: true, shade: false },
+  { dots: 0.6e6, sharp: 0.3, grass: 0.2, spare: true, shade: false },
 ];
 const SLOW = 1 / 54; // about one in nine is late
 const QUICK = 1 / 58.5;
@@ -76,7 +76,6 @@ export class Pace {
     const s = STEPS[this.step];
     this.view.crowd.sharp = s.sharp;
     this.view.meadow.ease(s.grass);
-    this.view.mirror.high = s.mirror;
     this.view.spare(s.spare);
     this.view.painter.shade = s.shade;
   }

@@ -2,7 +2,6 @@ import * as THREE from 'three';
 import { light } from './light.ts';
 import { fieldGlsl } from './field.ts';
 import type { Field, FieldPictures } from './field.ts';
-import { reflection } from './mirror.ts';
 import { DEEP, SAND, SHALLOW } from './palette.ts';
 import { RUNNING, WATER_VERTEX, lakeWater } from './shaders/water.ts';
 // How still and running water are painted. Both want `flow` (x across, y how far along, z how
@@ -20,7 +19,7 @@ export const streamMaterial = (): THREE.ShaderMaterial => new THREE.ShaderMateri
 
 export function lakeMaterial(field: Field, pictures: FieldPictures): THREE.ShaderMaterial {
   const uniforms = {
-    ...light, ...pictures, ...colours, ...shore, ...reflection, uY: { value: 0 }, uCalm: { value: 1 },
+    ...light, ...pictures, ...colours, ...shore, uY: { value: 0 }, uCalm: { value: 1 },
     uSurf: { value: 0 },
   };
   return new THREE.ShaderMaterial({ uniforms, vertexShader: WATER_VERTEX, fragmentShader: lakeWater(fieldGlsl(field)) });

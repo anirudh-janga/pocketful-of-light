@@ -56,7 +56,6 @@ export function smokeCards(plumes: readonly Plume[]): SmokeCards {
   mesh.visible = plumes.length > 0;
   mesh.renderOrder = 2; // after the clouds, which are further off
   mesh.userData.air = true;
-  mesh.layers.enable(1); // it is reflected in water
   return {
     mesh,
     burn: (now) => {

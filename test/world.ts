@@ -14,8 +14,7 @@ import { apply, bent } from '../src/lib/matrix.ts';
 import { along } from '../src/map/railway.ts';
 import { curveOf } from '../src/things/bridges.ts';
 import { firstStep, highest, patience, recall, remember, stepAfter, usual } from '../src/draw/pace.ts';
-import { onLake } from '../src/draw/crowd.ts';
-import { Turns, shadeOld, waterOld } from '../src/draw/turns.ts';
+import { Turns, shadeOld } from '../src/draw/turns.ts';
 import type { Hopping } from '../src/abilities/hop.ts';
 import { swimmer, trail } from '../src/abilities/swim.ts';
 import { Paths } from '../src/player/walk.ts';
@@ -311,30 +310,15 @@ must('and no reason to climb', stepAfter(3, usual(lateEach(12)), 2, false) === 3
 must('three hitches in a second and a half are no reason to go down', stepAfter(3, usual([...Array(87).fill(1 / 60), 0.2, 0.2, 0.2]), 3, false) === 3);
 must('it goes down at once when far too slow, else asks twice, and climbs after longer', patience(false, 1 / 30) === 1
   && patience(false, 1 / 50) === 2 && patience(true, 1 / 60) > 2);
-const seen = { at: [0, 0, 0], way: [0, 0, 1], lens: 2, sun: [0, 1, 0] };
-const turned = { ...seen, way: [Math.sin(0.5), 0, Math.cos(0.5)] };
-must('shadows last while you turn, and the reflection does not', !shadeOld(seen, turned) && waterOld(seen, turned));
-must('neither lasts when you are carried off', shadeOld(seen, { ...seen, at: [3, 0, 0] }) && waterOld(seen, { ...seen, at: [3, 0, 0] }));
-must('a step at walking pace lets both last', !shadeOld(seen, { ...seen, at: [0.05, 0, 0] }) && !waterOld(seen, { ...seen, at: [0.05, 0, 0] }));
+const seen = { at: [0, 0, 0], sun: [0, 1, 0] };
+must('shadows do not last when you are carried off, and do for a step at walking pace', shadeOld(seen, { ...seen, at: [3, 0, 0] })
+  && !shadeOld(seen, { ...seen, at: [0.05, 0, 0] }));
 {
   const eye = new THREE.PerspectiveCamera();
   const [turns, noon] = [new Turns(), new THREE.Vector3(0, 1, 0)];
-  turns.shades = turns.lake = true;
-  const drawn = (rolling: boolean): number => Array.from({ length: 10 }, () => turns.next(eye, noon, rolling)).filter((d) => d.shade).length;
+  turns.on = true;
+  const drawn = (rolling: boolean): number => Array.from({ length: 10 }, () => turns.next(eye, noon, rolling)).filter(Boolean).length;
   must('far shadows rest every second frame, but not while a train goes by', drawn(false) === 5 && drawn(true) === 10);
-  const lake = Array.from({ length: 12 }, () => turns.next(eye, noon, true)).filter((d) => d.water).length;
-  must('and then the lake waits longer, so that both seldom come together', lake === 4, `${lake}`);
-  turns.lake = false;
-  const ride = Array.from({ length: 10 }, () => turns.next(eye, noon));
-  must('on a ride on a strong machine the shadows rest, and the lake never does', ride.every((d) => d.water) && ride.filter((d) => d.shade).length === 5);
-}
-{
-  const lake = new THREE.Box3(new THREE.Vector3(-20, 0, -20), new THREE.Vector3(20, 0, 20));
-  const by = (x: number, y: number, r: number): boolean => onLake(new THREE.Vector3(0, 2, 30), new THREE.Sphere(new THREE.Vector3(x, y, -30), r), lake);
-  must('a tree on the far shore shows in the lake', by(0, 3, 3));
-  must('a house far up the slope shows nearer to you', by(0, 20, 3));
-  must('what stands beside you does not', !onLake(new THREE.Vector3(0, 2, 30), new THREE.Sphere(new THREE.Vector3(0, 1, 36), 1), lake));
-  must('nor what has only land before it', !by(200, 1, 1));
 }
 {
   const kept = new Map<string, string>();

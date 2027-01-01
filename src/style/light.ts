@@ -18,7 +18,7 @@ export const light = {
   // how many of the leaves have fallen, and how much of still water is frozen
   uFall: u(0), uIce: u(0),
   // the finest level leaves are drawn at, in the picture being drawn and in the wide picture of the shadows
-  uFine: u(4), uShadeFine: u(4),
+  uShadeFine: u(4),
 };
 export type Light = typeof light;
 

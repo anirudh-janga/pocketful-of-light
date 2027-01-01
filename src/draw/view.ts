@@ -5,7 +5,7 @@ import type { World } from '../world/world.ts';
 import { Crowd } from './crowd.ts';
 import type { Drawn } from './crowd.ts';
 import { fieldOf, groundMesh, mountainMesh } from './ground.ts';
-import { Meadow, Mirror, Painter, Sky, fieldPictures, light, plainRenderer, setSeason } from '../style/index.ts';
+import { Meadow, Painter, Sky, fieldPictures, light, plainRenderer, setSeason } from '../style/index.ts';
 import type { FieldPictures } from '../style/index.ts';
 import { iceOn, towards } from '../world/weather.ts';
 import { CALM } from '../core/thing.ts';
@@ -14,7 +14,6 @@ import { Smoke } from './smoke.ts';
 import { Turns } from './turns.ts';
 import { waterOf } from './water.ts';
 const PASSING = 25; // units
-const SMALLEST = 1.75; // dots a thing has to have in the lake's picture
 // Draws the world. It reads the world and never changes it.
 export class View {
   readonly renderer: THREE.WebGLRenderer;
@@ -23,18 +22,17 @@ export class View {
   readonly crowd: Crowd;
   readonly painter: Painter;
   readonly meadow: Meadow;
-  readonly mirror: Mirror;
-  /** whether the wide shadows and the reflection are drawn by turns */
+  /** whether the wide shadows may rest every second frame */
   readonly turns = new Turns();
   /** what the last frame had to draw beside the view itself: for `?pace` */
-  extra: 'shadows' | 'lake' | 'both' | 'a new shape' | 'nothing' = 'nothing';
+  extra: 'shadows' | 'a new shape' | 'nothing' = 'nothing';
   /** whether you look out of the train from within */
   inside = false;
   /** whether you are on the train at all */
   riding = false;
   private spares = false;
   /** parts left out, to find out what each costs (trial.ts) */
-  readonly without = new Set<'grass' | 'things' | 'shadows' | 'water'>();
+  readonly without = new Set<'grass' | 'things' | 'shadows'>();
   private readonly world: World;
   /** over the chimneys */
   smoke: Smoke;
@@ -57,7 +55,6 @@ export class View {
     const water = waterOf(world.land, this.pictures);
     this.crowd = new Crowd(store);
     this.meadow = new Meadow(this.scene, fieldOf(world.land), this.pictures);
-    this.mirror = new Mirror(this.renderer, water.box);
     this.scene.add(this.ground, mountainMesh(world.land), water.group, this.crowd.group);
     this.smoke = this.kindle();
   }
@@ -85,9 +82,9 @@ export class View {
     this.scene.add(this.ground);
   }
 
-  /** Spares a machine with less to give: far shadows and reflections are drawn with less detail, and by turns. */
+  /** Spares a machine with less to give: far shadows are drawn with less detail, and every second frame. */
   spare(on: boolean): void {
-    this.spares = this.crowd.rough = this.mirror.rough = on;
+    this.spares = this.crowd.rough = on;
     this.painter.whole = !on;
     light.uShadeFine.value = on ? 2 : 4;
   }
@@ -119,10 +116,7 @@ export class View {
     this.turnYear(dt);
     this.sky.set(state.hour, year.season);
     this.sky.follow(cam.position);
-    this.turns.lake = this.mirror.spare = this.spares;
-    this.turns.shades = this.spares || this.riding; // on a ride the whole valley goes by, which is the most there is to draw
-    this.crowd.lake = this.mirror.level(cam) === null ? null : this.mirror.box;
-    this.crowd.speck = (SMALLEST * size.h) / this.mirror.high;
+    this.turns.on = this.spares || this.riding; // on a ride the whole valley goes by, which is the most there is to draw
     this.crowd.draw(drawn(beings, year, state), cam, size.h, dt);
     light.uHomes.value = this.crowd.homely;
     this.smoke.update(state.hour, state.season, dt);
@@ -130,12 +124,10 @@ export class View {
     const { without } = this;
     if (without.has('grass')) this.meadow.hide();
     this.crowd.group.visible = !without.has('things');
-    if ((this.turns.shades || this.crowd.sending) && this.crowd.group.visible) this.crowd.send(this.renderer, cam);
+    if ((this.turns.on || this.crowd.sending) && this.crowd.group.visible) this.crowd.send(this.renderer, cam);
     const due = this.turns.next(cam, light.uSun.value, this.rolling(cam));
-    const lake = due.water && this.crowd.lake !== null;
-    this.extra = this.crowd.busy ? 'a new shape' : due.shade ? (lake ? 'both' : 'shadows') : lake ? 'lake' : 'nothing';
-    this.sky.due(due.shade && !without.has('shadows'), !without.has('shadows'));
-    if (!without.has('water')) this.mirror.update(this.scene, cam, !due.water);
+    this.extra = this.crowd.busy ? 'a new shape' : due ? 'shadows' : 'nothing';
+    this.sky.due(due && !without.has('shadows'), !without.has('shadows'));
     this.painter.render(this.scene, cam, { ...size, lamp: this.sky.now.lamp });
   }
 

@@ -104,7 +104,7 @@ async function take({ patch, time, day, view, scene, step, size: [w, h], timed }
         zoom: you.zoom, unitsAboveGround: cam.position.y - ground(cam.position.x, cam.position.z),
       },
       state: JSON.parse(JSON.stringify(state)), year: { ...drawing.year },
-      settings: { step, sharp: drawing.crowd.sharp, grass: drawing.meadow.goal, density: drawing.meadow.density, mirror: drawing.mirror.high, shade: drawing.painter.shade },
+      settings: { step, sharp: drawing.crowd.sharp, grass: drawing.meadow.goal, density: drawing.meadow.density, mirror: drawing.mirror?.high, shade: drawing.painter.shade },
       cost: { blades: drawing.meadow.blades, thingTriangles: Math.round(drawing.crowd.corners / 3), ...cost },
       pending: { orders: store.left, arrivals: drawing.crowd.waiting, rounds },
       frameMs: times.map((t) => +t.toFixed(1)),

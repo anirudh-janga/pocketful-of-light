@@ -1,27 +1,15 @@
 const { play } = require('./browser.cjs');
-// Does the lake mirror as a real one does, near and far? What it mirrors is changed for a plain picture, so that
-// it can be read off the water how much is seen of it. And is it calm: does nothing in it tremble as you go by?
+// Is the water calm? Does nothing in it tremble as you go by, and do foam and glints stay soft?
 const READY = 'globalThis.demo && document.body.classList.contains("ready")';
 play(4316, '?still', READY, async (p, must) => {
   await p.evaluate(tools);
-  const seen = await p.evaluate(() => [1, 4, 12, 30].map((far) => ({ far, ...mirrored(far) })));
-  if (process.env.SAY) console.table(seen);
-  const [feet, near, middle, far] = seen;
-  const said = (key) => seen.map((s) => `${s.far}: ${s[key].toFixed(3)}`).join(', ');
-  must('you see into the water at your feet', feet.shine < far.shine * 0.25, said('shine'));
-  must('it mirrors more the farther off it is', near.shine < middle.shine && middle.shine < far.shine, said('shine'));
-  must('far water does not sparkle as you move', far.sparkle < 0.03, said('sparkle'));
-  // by train along the shore: does the picture in the water keep up, or slide with the water and jump back?
-  const mac = await p.evaluate(() => glides(1, true));
-  const phone = await p.evaluate(() => glides(3, false));
-  if (process.env.SAY) console.log({ mac, phone });
-  must('on a ride on a strong machine the lake mirrors what is there in every frame', mac.moved > 0.3 && mac.off < 0.05, JSON.stringify(mac));
-  must('where the reflection has to rest, what it shows hardly slides', phone.moved > 0.3 && phone.off < 0.5, JSON.stringify(phone));
+  const { feet, far } = await p.evaluate(() => depths());
+  must('you see into the water at your feet, and far off it is deep and blue', feet > far * 1.15, `${feet.toFixed(0)} and ${far.toFixed(0)} of 255`);
   // a smooth ride changes each dot evenly; where it changes back and forth from one frame to the next, the lake trembles
   for (const [when, step, hour] of [['by day', 1, 11], ['at sunset', 1, 19], ['at night', 1, 22], ['on a phone', 3, 11]]) {
     const { shake, leaps } = await p.evaluate(([s, h]) => trembles(s, h), [step, hour]);
     if (process.env.SAY) console.log({ when, shake, leaps });
-    must(`the lake lies calm when you ride past ${when}`, shake < 0.9 && leaps < 0.001, `${shake.toFixed(2)} of 255, ${(leaps * 1000).toFixed(1)} leaps in a thousand`);
+    must(`the lake lies calm when you ride past ${when}`, shake < 0.4 && leaps < 0.001, `${shake.toFixed(2)} of 255, ${(leaps * 1000).toFixed(1)} leaps in a thousand`);
   }
   const foam = await p.evaluate(() => foamy());
   must('foam lies along the shore in thin broken lines, not in sheets', foam > 0.005 && foam < 0.2, `${foam.toFixed(3)} of the shallows is white`);
@@ -37,110 +25,46 @@ play(4316, '?still', READY, async (p, must) => {
 function tools() {
   const { view, world, you } = demo;
   const [W, H, HIGH] = [320, 200, 2]; // your eyes are so far above the water
-  const [PART_W, PART_H] = [64, 48]; // the middle of the picture, which is all that is read
+  const LAKE = { x: 5, z: 2, wide: 43, deep: 30 }; // its middle, and how far it goes each way
   view.crowd.group.visible = false;
-  view.mirror.high = 400;
   world.state.season = 1;
   world.state.hour = 11;
   view.renderer.setSize(W, H, false);
   let uniforms = null;
-  view.scene.traverse((o) => { if (o.material?.uniforms?.tMirror) ({ uniforms } = o.material); });
-
-  /** Looks at the water `far` units off, from above the deep. */
-  const look = (far, step = 0) => {
-    const cam = you.aim(W / H);
-    cam.position.set(22 + step, HIGH, 22);
-    cam.lookAt(22 + step - far * 0.55, 0, 22 - far * 0.835);
-    cam.updateMatrixWorld();
-    view.draw(cam, 0, { w: W, h: H });
-    const g = Object.assign(document.createElement('canvas'), { width: PART_W, height: PART_H }).getContext('2d');
-    g.drawImage(view.renderer.domElement, -(W - PART_W) / 2, -(H - PART_H) / 2);
-    const { data } = g.getImageData(0, 0, PART_W, PART_H);
-    return (x, y) => data[(y * PART_W + x) * 4 + 1];
-  };
-
-  /** A picture to mirror: `light` says for each of its dots whether it is white. */
-  const SIZE = 256;
-  const paint = (light) => {
-    const c = Object.assign(document.createElement('canvas'), { width: SIZE, height: SIZE });
-    const g = c.getContext('2d');
-    g.fillRect(0, 0, SIZE, SIZE);
-    g.fillStyle = '#fff';
-    for (let y = 0; y < SIZE; y++) for (let x = 0; x < SIZE; x++) if (light(x, y)) g.fillRect(x, y, 1, 1);
-    const picture = new uniforms.tMirror.value.constructor(c);
-    picture.needsUpdate = true;
-    return picture;
-  };
-  let pictures = null;
+  view.scene.traverse((o) => { if (o.material?.uniforms?.uCalm) ({ uniforms } = o.material); });
 
   const mean = (a) => a.reduce((n, v) => n + v, 0) / a.length;
-  const row = (at) => Array.from({ length: PART_W }, (_, x) => at(x, PART_H / 2));
-
-  globalThis.mirrored = (far) => {
-    look(far); // the true one first, so that there is one to change
-    const { update } = view.mirror;
-    const real = uniforms.tMirror.value;
-    pictures ??= {
-      dark: paint(() => false), light: paint(() => true), bars: paint((x, y) => y % 16 < 8),
-    };
-    view.mirror.update = () => {};
-    const as = (name, step) => {
-      uniforms.tMirror.value = pictures[name];
-      return look(far, step);
-    };
-    const [dark, light] = [row(as('dark')), row(as('light'))];
-    const shine = (mean(light) - mean(dark)) / 255;
-    const [still, moved] = [row(as('bars')), row(as('bars', 0.03))];
-    uniforms.tMirror.value = real;
-    view.mirror.update = update;
-    return {
-      shine,
-      sparkle: mean(still.map((v, k) => Math.abs(v - moved[k]))) / 255 / shine,
-    };
+  const green = (w, h, top = 0) => {
+    const g = Object.assign(document.createElement('canvas'), { width: w, height: h }).getContext('2d');
+    g.drawImage(view.renderer.domElement, 0, 0);
+    return g.getImageData(0, top, w, h - top).data.filter((_, i) => i % 4 === 1);
   };
 
-  /** Goes along the shore at the speed of a train. off: how far the water of any frame is from one with a new reflection, of 255. */
-  globalThis.glides = (step, riding) => {
-    const { high } = view.mirror;
-    view.crowd.group.visible = true;
-    demo.pace.step = step;
-    demo.pace.apply();
-    view.mirror.high = high;
-    view.renderer.setSize(W, H, false);
-    view.riding = riding;
-    const at = (k) => {
+  /** How light the water is in the middle of the picture, where you stand in the shallows and where you look out over the deep. */
+  globalThis.depths = () => {
+    const look = (from, to) => {
       const cam = you.aim(W / H);
-      cam.position.set(22 + (k * 2.6) / 60, 1.6, 24);
-      cam.lookAt(cam.position.x - 5.5, 0.9, 24 - 8.35);
+      cam.position.set(...from);
+      cam.lookAt(...to);
       cam.updateMatrixWorld();
       view.draw(cam, 0, { w: W, h: H });
-      const g = Object.assign(document.createElement('canvas'), { width: W, height: H }).getContext('2d');
-      g.drawImage(view.renderer.domElement, 0, 0);
-      return g.getImageData(0, H / 2, W, H / 2).data.filter((_, i) => i % 4 === 1);
+      const all = green(W, H);
+      return mean(all.filter((_, i) => Math.abs((i % W) - W / 2) < 20 && Math.abs(Math.floor(i / W) - H / 2) < 15));
     };
-    const apart = (a, b) => a.reduce((n, v, i) => n + Math.abs(v - b[i]), 0) / a.length;
-    for (let k = -6; k < 0; k++) at(k);
-    const ride = [0, 1, 2, 3].map(at);
-    view.turns.next = () => ({ shade: true, water: true });
-    const off = Math.max(...ride.map((was, k) => apart(was, at(k))));
-    delete view.turns.next;
-    view.riding = false;
-    return { off, moved: apart(ride[0], ride[3]) };
+    return { feet: look([22, 1.2, 25.6], [22, 0, 24]), far: look([22, HIGH, 22], [5.5, 0, -3]) };
   };
 
   /** Rides along the shore, straight towards the sun or moon across the lake if it stands low, while time runs on. shake: how unevenly a
    *  dot of the water changes, of 255. leaps: how often by a lot. */
   globalThis.trembles = (step, hour) => {
     const { time, hour: was } = world.state;
-    const { high } = view.mirror;
     view.crowd.group.visible = true;
     demo.pace.step = step;
     demo.pace.apply();
-    view.mirror.high = high;
     view.renderer.setSize(W, H, false);
     world.state.hour = hour;
-    look(12); // so that the sun and the moon are where they belong
-    const { x, y: z, z: wide, w: deep } = uniforms.uLake.value;
+    view.draw(you.aim(W / H), 0, { w: W, h: H }); // so that the sun and the moon are where they belong
+    const { x, z, wide, deep } = LAKE;
     const sun = uniforms.uSun.value.clone().setY(0).normalize();
     const shots = [];
     for (let k = -4; k < 10; k++) {
@@ -153,9 +77,7 @@ function tools() {
       cam.lookAt(cam.position.x + ax, 0.9, cam.position.z + az);
       cam.updateMatrixWorld();
       view.draw(cam, 1 / 60, { w: W, h: H });
-      const g = Object.assign(document.createElement('canvas'), { width: W, height: H }).getContext('2d');
-      g.drawImage(view.renderer.domElement, 0, 0);
-      if (k >= 0) shots.push(g.getImageData(0, H / 2, W, H / 2).data.filter((_, i) => i % 4 === 1));
+      if (k >= 0) shots.push(green(W, H, H / 2));
     }
     Object.assign(world.state, { time, hour: was });
     const uneven = shots.slice(2).flatMap((c, k) => Array.from(c, (v, i) => Math.abs(shots[k][i] - 2 * shots[k + 1][i] + v)));

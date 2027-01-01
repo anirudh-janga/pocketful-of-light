@@ -11,7 +11,7 @@ This file says how the game is built and the rules for working on it. Keep it tr
 
 ## The work
 
-**What to build next is in `POL.json`**: the first open story, in order. Read the last of `plan.decisions` first: since 31 December 2026 the map does not grow until Anirudh says so. It is the plan of record since 30 December 2026.
+**What to build next is in `POL.json`**: the first open story, in order. Read the last few of `plan.decisions` first: since 31 December 2026 the map does not grow until Anirudh says so. It is the plan of record since 30 December 2026.
 Read `plan.context` in it first. It holds the direction Anirudh set, which wins over any older brief:
 
 - **Learn from real things.** Pictures, film, and how they work: the rods of an engine, the flow of a river.
@@ -192,7 +192,7 @@ Add `?gate` to the address of the game to let things in and out while you watch.
 ### One frame
 
 In this order, from `src/main.ts`: wishes from mouse, keys and touch; you move; the world takes one step; the camera is placed;
-drawing (sky, crowd, one new shape at most, grass, reflections, pencil lines); sound. `src/draw/pace.ts` draws less if frames are slow.
+drawing (sky, crowd, one new shape at most, grass, pencil lines); sound. `src/draw/pace.ts` draws less if frames are slow.
 
 ### What it does not do yet
 
@@ -333,7 +333,7 @@ materials of its own would lose our pencil lines, snow and wind.
 |---|---|---|
 | `npm test` | Lint, types, the map, every shape, the world walked on foot, and the rules of the project | 20 seconds |
 | `npm run build` | Builds the site into `dist/` | seconds |
-| `npm run check` | Plays the built game in a browser, opens the whole catalogue, listens to every sound, and compares the art style with its kept pictures. Measures what a first visit loads, and starts the game again with no connection. Reads off the lake how it mirrors, near and far, and whether it lies calm as you ride past, and whether the foam on the streams is soft and steady. Holds the train's sound against the valley's (`SAVE=folder` keeps it, to listen to). Add `-- demo`, `-- water`, `-- load`, `-- sound`, `-- train`, `-- catalogue` or `-- style` for one part | about 90 seconds |
+| `npm run check` | Plays the built game in a browser, opens the whole catalogue, listens to every sound, and compares the art style with its kept pictures. Measures what a first visit loads, and starts the game again with no connection. Reads off the lake whether it lies calm as you ride past, and whether the foam on the streams is soft and steady. Holds the train's sound against the valley's (`SAVE=folder` keeps it, to listen to). Add `-- demo`, `-- water`, `-- load`, `-- sound`, `-- train`, `-- catalogue` or `-- style` for one part | about 90 seconds |
 | `npm run dev` | Serves the game while you work | |
 | `npm run watch -- fox` | After a build: follows one thing in the catalogue over flat, sloping and uneven ground and a shore, saves strips of pictures in `visual-review/watch-fox/`, and measures feet that slide, float or sink, and sudden moves. `-- fox sit 12` asks for another act and time. `--world` does it in the open world, `--prove` shows that each fault is found | 10 seconds |
 | `npm run film -- cow` | After a build: lays frames of a real film above ours, at the same part of a stride or of a second, in `visual-review/films/`, and says in what order the feet land in each. `-- stream` is the other one. The films and what they taught us are in `references/films.json`. Needs `ffmpeg` | 15 seconds, and a minute the first time |
@@ -379,7 +379,7 @@ code finds the story that absorbed it.
   neither moves nor lasts is a tap, and never also a look.
 - Buttons are at least 44 px for touch, and stay clear of rounded corners.
 - `src/draw/pace.ts` starts from what the machine says it is, and lowers quality step by step if frames are late.
-  On a phone, and on any machine while you ride, the wide shadows and the reflection are drawn by turns (`src/draw/turns.ts`), and edges are smoothed afterwards (`src/style/shaders/finish.ts`):
+  On a phone, and on any machine while you ride, the wide shadows are drawn every second frame (`src/draw/turns.ts`), and edges are smoothed afterwards (`src/style/shaders/finish.ts`):
   Safari on an iPhone slows down badly when it smooths many triangles as it draws. Send lists to the graphics chip before a picture is begun, never in the middle.
   `npm run check -- demo` counts what a phone has to draw and fails if it grows past its limit. For real speed, add `?pace` to the address on the
   device: it shows how many frames a second, and how many of them are late. `?trial` leaves out one part after the other and says what each costs.
