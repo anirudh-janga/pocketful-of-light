@@ -55,6 +55,22 @@ play(4329, 'garden.html', 'document.querySelector("dialog.choose")', async (p, m
   must('a tap plants a clump', kept > had);
   await p.click('.tray .done');
 
+  await p.click('#plant');
+  await p.click('.flowers .back');
+  await p.click('.sets');
+  await p.click('.flowers .grid button:has-text("White fence")');
+  await p.waitForTimeout(900);
+  const fenced = await plants();
+  await p.mouse.move(90, 380);
+  await p.mouse.down();
+  for (let x = 90; x < 330; x += 12) await p.mouse.move(x, 380 + Math.sin(x / 60) * 30);
+  await p.mouse.up();
+  await run(0.5);
+  must('a fence goes up along the finger', await plants() - fenced > 3, `${await plants() - fenced}`);
+  await shot('garden-fence');
+  for (let n = await plants(); n > kept; n = await plants()) await p.click('.tray [aria-label=Undo]');
+  await p.click('.tray .done');
+
   await p.evaluate(() => { garden.hour = 21.9; run(0.1); });
   await shot('garden-lamplight');
   await p.reload();

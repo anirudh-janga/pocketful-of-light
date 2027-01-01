@@ -1,11 +1,25 @@
 {
   "packs": [
     {
+      "place": "catalogue",
+      "name": "thumbs",
+      "hash": "0b3b04bc5e8d341299f149009568377bb8a0e8d549a3f21ad1c21fe42e0d0239",
+      "size": 492794,
+      "files": 43
+    },
+    {
       "place": "home-garden",
       "name": "book",
       "hash": "dc880ea1357e3cd1ec3e1813c1ff108b5c0cc88b51db26400d0fb5639a5b1337",
       "size": 3806833,
       "files": 230
+    },
+    {
+      "place": "home-garden",
+      "name": "built",
+      "hash": "eba53429bb4a72b227bcdb983dd0a547975a57719bd35897fc2fff9ca6648d33",
+      "size": 892660,
+      "files": 29
     },
     {
       "place": "home-garden",
@@ -50,6 +64,13 @@
       "files": 140
     },
     {
+      "place": "lantern-halt-faces",
+      "name": "selfie",
+      "hash": "69597333f9fb8bc9def9099e284cabc661c8ff928f4409146ed2f39a5e8db853",
+      "size": 3160586,
+      "files": 14
+    },
+    {
       "place": "lantern-halt-houses",
       "name": "bakery",
       "hash": "59161a1c0d9360b8a31ad46d8015d03d7db98e0d4e4e94a8efe4191a8e1a7ba4",
@@ -72,9 +93,30 @@
     },
     {
       "place": "lantern-halt-houses",
+      "name": "hay",
+      "hash": "8940230c2fa7e7f30a7cf7b29291ed77207d823463f3ef726e711e61fb1256c1",
+      "size": 3919577,
+      "files": 1
+    },
+    {
+      "place": "lantern-halt-houses",
+      "name": "haycock",
+      "hash": "55725f300e3a57850902dac7f5490a8931a9518e266591a6ac059c4bb935c9f6",
+      "size": 2937318,
+      "files": 1
+    },
+    {
+      "place": "lantern-halt-houses",
       "name": "index",
-      "hash": "8cae1467e6a52f5b9b730e2a10f8ad32132c9bb2630b331f3c738c0f31ccb962",
-      "size": 752,
+      "hash": "3683d1904f7fc4b7feaba9b1a2aeba4e2ff8ca5a85d3df6e9b037a083bd518d7",
+      "size": 1644,
+      "files": 1
+    },
+    {
+      "place": "lantern-halt-houses",
+      "name": "mill",
+      "hash": "37fcb8ed06d82f602cb27199eaafadfb978aef95c9aa3419393342bbf738ace3",
+      "size": 3521909,
       "files": 1
     },
     {
@@ -97,6 +139,13 @@
       "hash": "a5a0a142497e9c952fd460ebd47d91aa3ee8dba6d332e017d96c90bb422f87b9",
       "size": 8448694,
       "files": 37
+    },
+    {
+      "place": "lantern-halt-outskirts",
+      "name": "wheel",
+      "hash": "b344862697c0b76b1b3beed960081186089a7e627324625563e07067e1f86419",
+      "size": 422068,
+      "files": 1
     },
     {
       "place": "lantern-halt",
@@ -150,9 +199,9 @@
     {
       "place": "maps",
       "name": "curtain",
-      "hash": "d9f536626a5690876acc35dddcdf7858c3a576b1f3827bca343f412756c957f2",
-      "size": 103287,
-      "files": 7
+      "hash": "359c5c7c4e0452d333d573b8ebca42a3326c4bfc33db59d2c6900059a9b77974",
+      "size": 113595,
+      "files": 8
     },
     {
       "place": "the-line",

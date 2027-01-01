@@ -1,6 +1,6 @@
 """The animals of the garden, each seen from all around. python life.py OUT [names]
 One picture holds them all: a row for each coat and pose, and a column for each way they face, counted from east against the clock."""
-import json, math, os, sys
+import math, os, sys
 import bpy
 import numpy as np
 from mathutils import Euler, Matrix, Vector
@@ -319,44 +319,6 @@ if __name__ == '__main__':
     out = os.path.abspath(sys.argv[1])
     os.makedirs(out, exist_ok=True)
     for name in sys.argv[2].split(',') if len(sys.argv) > 2 else MAKE:
-        f, ways, (w, h, foot) = MAKE[name]
+        f, ways, cell = MAKE[name]
         cam = stage.begin(int(os.environ.get('SAMPLES', 64)))
-        rows = f()
-        wide, far = .8, .8  # so far apart that none throws its shadow on another
-        for j, make in enumerate(rows):
-            first = make()
-            bpy.context.view_layer.update()
-            for i in range(ways):
-                # every one is as far from the eye as the others
-                to = Matrix.Translation(stage.RIGHT * (i * wide) + stage.UP * (-j * far)) @ Matrix.Rotation(i / ways * 2 * math.pi, 4, 'Z')
-                if name == 'ducks':  # what is under the water is not seen
-                    m = bpy.data.meshes.new('water')
-                    m.from_pydata([(-.34, -.34, 0), (.34, -.34, 0), (.34, .34, 0), (-.34, .34, 0)], [], [(0, 1, 2, 3)])
-                    water = obj(m, 'water')
-                    water.is_holdout, water.visible_shadow = True, False
-                    water['to'] = [v for r in to for v in r]
-                for o in first:
-                    c = o if i == ways - 1 else bpy.data.objects.new(o.name, o.data)
-                    if i < ways - 1:
-                        bpy.context.scene.collection.objects.link(c)
-                    c['to'] = [v for r in to @ o.matrix_world for v in r]
-            bpy.context.view_layer.update()
-        for o in bpy.context.scene.objects:
-            if 'to' in o:
-                v = list(o['to'])
-                o.matrix_world = Matrix([v[k:k + 4] for k in range(0, 16, 4)])
-        stage.light('day')
-        from PIL import Image
-        cw, ch = round(w * PPU), round(h * PPU)
-        sheet_ = Image.new('RGBA', (cw * ways, ch * len(rows)))
-        stage.aim(cam, -wide / 2, -far * (len(rows) - .5), wide * (ways - .5), far / 2, PPU)
-        stage.paint.shoot(f'{out}/{name}.all.png')
-        a = Image.open(f'{out}/{name}.all.png')
-        for j in range(len(rows)):
-            for i in range(ways):
-                x, y = (i * wide + wide / 2 - w / 2) * PPU, (far / 2 + j * far - (h - foot)) * PPU
-                sheet_.paste(a.crop((round(x), round(y), round(x) + cw, round(y) + ch)), (i * cw, j * ch))
-        sheet_.save(f'{out}/{name}.png')
-        os.remove(f'{out}/{name}.all.png')
-        json.dump(dict(w=cw, h=ch, x=cw / 2, y=round((h - foot) * PPU), ways=ways, rows=len(rows), ppu=PPU), open(f'{out}/{name}.json', 'w'))
-        print('DONE', name, sheet_.size, flush=True)
+        stage.around(cam, name, out, f(), ways, cell, PPU, floats=name == 'ducks')

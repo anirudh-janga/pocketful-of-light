@@ -7,6 +7,7 @@ import type { Plant } from './beds.ts';
 import { Book } from './book.ts';
 import { Painter } from './draw.ts';
 import type { Ring } from './draw.ts';
+import { BUILT_SHEETS, builtOf, solids } from './built.ts';
 import { SHEETS, flowerOf } from './flowers.ts';
 import type { Flower } from './flowers.ts';
 import type { Spot } from './geo.ts';
@@ -28,7 +29,8 @@ import { Sight } from './sight.ts';
 import { Sound } from './sound.ts';
 import { Tray } from './tray.ts';
 import { Tread } from './tread.ts';
-import { floorOf } from './walk.ts';
+import { floorOf, floorWith, isOpen } from './walk.ts';
+import type { Floor } from './walk.ts';
 import { Walker } from './walker.ts';
 // The garden as somebody plays it: walking, looking about, planting. What each of these does is in its own file.
 const KEY = 'lantern-halt-garden';
@@ -88,6 +90,10 @@ export class Garden {
   private time = 0;
   private quietIn = 0;
   private lookIn = 0;
+  /** What was set up last. */
+  private stood: Plant | null = null;
+  /** The ground to walk on without anything that was set up. */
+  private readonly floor: Floor;
 
   private readonly needs: Needs;
   readonly parts: Parts;
@@ -97,29 +103,31 @@ export class Garden {
     this.needs = needs;
     this.parts = parts;
     const { view, place, folders } = needs;
-    const pictures = `${folders.garden}/book`;
     this.sound = new Sound(folders.sound);
     this.sight = new Sight(view, place);
     this.sight.follow(parts.me.x, parts.me.y, 1);
+    this.floor = parts.me.floor;
+    parts.me.floor = floorWith(this.floor, solids(parts.beds.plants));
     this.life = parts.life({
       water: (x, y) => measure(place, parts.ground, 'water', x, y),
-      lawn: (x, y) => this.homeAt(x, y) === 'land',
+      lawn: (x, y) => this.homeAt(x, y) === 'land' && isOpen(parts.me.floor, x, y),
       flower: (pick) => {
         const all = parts.beds.plants;
         const p = all[Math.floor(pick * all.length)];
-        return p ? [p.x, p.y] : null;
+        return p && !builtOf(p.id) ? [p.x, p.y] : null;
       },
       ripple: (x, y, strong) => this.ripple(x, y, strong),
     });
     this.planting = new Planting(parts.beds, { home: (x, y) => this.homeAt(x, y) });
-    this.tray = new Tray(pictures, {
+    this.tray = new Tray(folders.garden, {
       book: () => this.book.open(),
       undo: () => this.step(this.parts.beds.undo()),
       redo: () => this.step(this.parts.beds.redo()),
       done: () => this.choose(null),
       changed: () => this.fetchChosen(),
+      turn: () => this.turn(),
     });
-    this.book = new Book(pictures, (f) => this.choose(f));
+    this.book = new Book(folders.garden, (f) => this.choose(f));
     document.body.append(this.tray.el);
     new Hands(view, () => this.sight.eye, {
       tap: (at) => this.tap(at),
@@ -141,7 +149,7 @@ export class Garden {
   static async bring(needs: Needs): Promise<Garden> {
     const { gl, place, people, folders, hear } = needs;
     const atlas = new Atlas(gl, LAYERS);
-    const flowers = new Flowers(`${folders.garden}/flowers`, atlas, SHEETS);
+    const flowers = new Flowers(folders.garden, atlas, { ...SHEETS, ...BUILT_SHEETS });
     const ground = layGround(place);
     const beds = new Beds();
     if (!beds.read(read(KEY))) beds.start(firstPlants([...place.beds, ...place.wild], (id) => flowerOf(id)?.apart));
@@ -234,12 +242,25 @@ export class Garden {
     }
     this.tray.show(flower);
     this.fetchChosen();
-    this.say(flower.home === 'water' ? 'Tap the pond, or draw a line over it.' : 'Tap where they should grow, or draw a line.', 4);
+    this.say(
+      flower.built
+        ? flower.built.long
+          ? 'Draw a line where it should stand.'
+          : 'Tap where it should stand.'
+        : flower.home === 'water'
+          ? 'Tap the pond, or draw a line over it.'
+          : 'Tap where they should grow, or draw a line.',
+      4,
+    );
   }
   private fetchChosen(): void {
     const { flower, color } = this.tray;
     if (!flower) return;
-    const colors = color < 0 ? flower.colors.map((_, k) => k) : [color];
+    const colors = flower.built
+      ? Array.from({ length: flower.built.ways }, (_, k) => k)
+      : color < 0
+        ? flower.colors.map((_, k) => k)
+        : [color];
     const { flowers, scene } = this.parts;
     for (const c of colors) {
       flowers.bring(flower.id, c).then(
@@ -282,9 +303,27 @@ export class Garden {
     const { flower, color, way } = this.tray;
     if (!flower) return;
     const c = this.planting.touch(at, { flower, color, way }, dragging);
-    this.show(c, way === 'move' ? -1 : TENDED_ALONE);
+    this.show(c, way === 'move' || flower.built ? -1 : TENDED_ALONE);
     if (c.why) this.say(c.why);
-    if (c.put.length && way !== 'move') this.tend(c.put, at, flower.home === 'water');
+    if (c.put.length && flower.built && way === 'one') {
+      this.stood = c.put.at(-1)!;
+      this.sound.play('knock', 0.22, 0.9 + Math.random() * 0.3);
+    } else if (c.put.length && way !== 'move') this.tend(c.put, at, flower.home === 'water');
+  }
+  /** Turns what was set up last. What is set up next is turned the same way. */
+  private turn(): void {
+    const { flower } = this.tray;
+    if (!flower?.built) return;
+    const { ways } = flower.built;
+    this.tray.color = (Math.max(0, this.tray.color) + 1) % ways;
+    this.fetchChosen();
+    const c = this.stood?.id === flower.id ? this.planting.turn(this.stood, ways) : null;
+    if (!c) return;
+    [this.stood] = c.put;
+    this.tray.color = this.stood.color;
+    this.fetchChosen();
+    this.show(c, -1);
+    this.planted();
   }
   private planted(): void {
     this.planting.done();
@@ -312,6 +351,7 @@ export class Garden {
   private show(c: Change, wait: number): void {
     for (const p of c.put) this.parts.scene.add(p, wait);
     for (const p of c.took) this.parts.scene.remove(p);
+    if ([...c.put, ...c.took].some((p) => builtOf(p.id))) this.parts.me.floor = floorWith(this.floor, solids(this.parts.beds.plants));
   }
   /** Something was taken back, or done again. */
   private step(c: Change | null): void {

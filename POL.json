@@ -612,7 +612,7 @@
                 "evidence": "1 January 2027: the same check compares the view from above before raising and after lowering, dot for dot: no difference."
               }
             ],
-            "summary": "The camera is in the village: lens, f-stop, shutter, ISO, light, six films, focus by touch, and an album kept on the device. The land, the train, the portraits, the bakery and three chalets are in fine detail. The other houses are still the plain models: each finer one comes as a pack of its own under POL-1213 (\"One painted look for everything\"). Along the line the button says that the camera wakes at Lantern Halt for now. Speed, memory, touch and Safari on a real iPhone were not tried. Seen on the way: at night a neighbor before a lit wall stays as dark as the sky, so lamplight on people belongs to POL-1229."
+            "summary": "The camera is in the village: lens, f-stop, shutter, ISO, light, six films, focus by touch, and an album kept on the device. The land, the train, the portraits, the bakery and three chalets are in fine detail. The other houses are still the plain models: each finer one comes as a pack of its own under POL-1213 (\"One painted look for everything\"). Along the line the button says that the camera wakes at Lantern Halt for now. Speed, memory, touch and Safari on a real iPhone were not tried. Seen on the way: at night a neighbor before a lit wall stays as dark as the sky, so lamplight on people is POL-1230 (\"Lamplight on a face\")."
           },
           {
             "code": "POL-1004",
@@ -844,7 +844,10 @@
                 "evidence": ""
               }
             ],
-            "summary": ""
+            "summary": "",
+            "watch_out": [
+              "Each browser check needs a port of its own, or two that run side by side clash and one says \"connection refused\". Ports are taken at the top of each file in check/; things uses 4341 to 4343."
+            ]
           },
           {
             "code": "POL-1007",
@@ -900,7 +903,7 @@
             "build": [
               "Write the commit of the last version with the 3D game into AGENTS.md and plan.decisions, and how to bring it back. If tags can be pushed from here, name it valley-3d.",
               "Look first for what the new game wants to keep: recordings in public/sound/ and check/cut-sounds.cjs, references/ with its README and films.json, sizes and sources in test/standards.ts, maps/ (the shapes of seven places). Move what is useful to where the new game will look for it.",
-              "Then remove src/, legacy/, the old valley's catalog (catalogue.html itself is the new painted catalog by then, see POL-1018, and stays), style.html and the packages only they use, Three.js among them."
+              "Then remove src/, legacy/, the old valley's catalog, valley-catalogue.html (catalogue.html is the new painted one of POL-1018 and stays), style.html and the packages only they use, Three.js among them."
             ],
             "watch_out": [
               "Only after POL-1007 (\"The front door opens on Lantern Halt\") is live and has been played. The site must never be empty.",
@@ -1427,7 +1430,7 @@
               }
             ],
             "added": "Anirudh, 2027-01-01: \"completely adopt all the flowers in sunday garden, create a home for the main character and a huge garden space\"",
-            "summary": ""
+            "summary": "Live at home.html (pull request 211): one room with seven frames that start empty. Tap one and choose a picture from the album. Doors lead to the garden and the village. Left: the front door in the village (the third house behind the square is free since pull request 203), more rooms, the mirror, and the camera indoors."
           },
           {
             "code": "POL-1218",
@@ -1479,7 +1482,7 @@
               }
             ],
             "added": "Anirudh, 2027-01-01: \"completely adopt all the flowers in sunday garden, create a home for the main character and a huge garden space\"",
-            "summary": "Pull request 209, 1 January 2027, live at garden.html. There: house, lawn, beds, paths, pond, trees, lamps, by day and by lamplight, and tests that every corner can be reached and nothing solid is walked through. The first look is 8.3 MB. Left: the camera does not work in the garden yet; much of the lawn has nothing to find; triangles and memory are not counted. Speed on a real iPhone is not measured."
+            "summary": "Pull request 209, 1 January 2027, live at garden.html. There: house, lawn, beds, paths, pond, trees, lamps, by day and by lamplight, and tests that every corner can be reached and nothing solid is walked through. The first look is 8.3 MB. Left: the camera does not work in the garden yet; wild flowers now stand in drifts all over the lawn (pull request 212), but each screenful is still to be looked at; triangles and memory are not counted. Speed on a real iPhone is not measured."
           },
           {
             "code": "POL-1219",
@@ -1532,7 +1535,7 @@
               }
             ],
             "added": "Anirudh, 2027-01-01: \"completely adopt all the flowers in sunday garden, create a home for the main character and a huge garden space\", \"adopt the water body as well\"",
-            "summary": "Pull request 209, 1 January 2027, live at garden.html. There: a pond that mirrors what stands beside it, with water flowers, which grow in water only. Left: water beside photographs, a film of a minute, fish, planting by depth (now a flower is for land, edge or water), and the view through the camera."
+            "summary": "Live at garden.html (pull requests 209 and 212). There: a pond that mirrors what stands beside it, with water flowers, which grow in water only, a duck family and goldfish. Left: water beside photographs, a film of a minute, planting by depth (now a flower is for land, edge or water), and the view through the camera."
           },
           {
             "code": "POL-1220",
@@ -1709,7 +1712,7 @@
               }
             ],
             "added": "Anirudh, 2027-01-01: \"completely adopt all the flowers in sunday garden, create a home for the main character and a huge garden space\", \"adopt the flower catalog and let character build the flowers in backyard\"",
-            "summary": "Pull request 209, 1 January 2027, live at garden.html. There: the book by region and season with a search by name and homeland, every color, one, a clump or a line, taking out, undo, and saving on the device. Left: redo, finding a flower by color, moving one that stands, a garden of 2,000 plants, and touch at every zoom and with a mouse. Found while reading the code: the ten sheets in graphics memory hold about 420 of the 757 pairs of flower and color (counted with the sheets' own class, before people and things take their share). After that a flower is planted but not seen, and the player is told to check the connection. Let go of pictures that are far away, or make room by need."
+            "summary": "Live at garden.html (pull requests 209 and 212): the book by region and season, with a search by name and homeland and by color; every color; one, a clump or a line; moving, taking out, undo and doing again; saving on the device. Pictures nobody looks at now make room for others, so that all 757 pairs of flower and color can stand in one garden; that was walked through by hand. Left: the evidence for each check, such as a garden of 2,000 plants and touch at every zoom and with a mouse."
           },
           {
             "code": "POL-1223",
@@ -1763,7 +1766,7 @@
               }
             ],
             "added": "Anirudh, 2027-01-01: \"in the home, we will have walls that display pictures in picture frame, start with empty and allow me to select a picture for the frame\"",
-            "summary": ""
+            "summary": "Live at home.html (pull request 211): one room with seven frames that start empty. Tap one and choose a picture from the album. Doors lead to the garden and the village. Left: the frames through the camera at half a metre, and the cost with all of them filled."
           },
           {
             "code": "POL-1228",
@@ -1817,7 +1820,7 @@
           {
             "code": "POL-1224",
             "title": "What else was lovely in the other garden",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "thread \"Bring Sunday Garden into the game\"",
             "goal": "Ducks land on the pond you have, and a robin sits on the fence you built.",
             "vision": "Sunday Garden was loved for its small surprises. They come along.",
@@ -1867,7 +1870,7 @@
               }
             ],
             "added": "Anirudh, 2027-01-01: \"completely adopt all the flowers in sunday garden, create a home for the main character and a huge garden space\"",
-            "summary": ""
+            "summary": "Live at garden.html. Pull request 212: a duck family, goldfish, rabbits, butterflies and bees. Pull request 213: two fences, a stone wall, a hedge, stones, bench, lamp, rose arch, birdhouse, pots, beehive, chimes, flag and a summer house, set up from the flower book, moved, removed, undone and kept like the flowers. Left, against the steps above: climbers, birds, dragonflies and hummingbirds, the arched bridge, paths and ponds that you dig yourself, the garden as a file, the entries in the catalog page, and the view through the camera."
           },
           {
             "code": "POL-1225",
@@ -2164,7 +2167,7 @@
           {
             "code": "POL-1018",
             "title": "A bench to look at each model on",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "thread \"Update the catalog with new assets\"",
             "goal": "Any object can be turned in the hand, beside photographs of the real one.",
             "vision": "Anirudh checks things one at a time when they look odd. So do we.",
@@ -2189,8 +2192,8 @@
               {
                 "id": "POL-1018.1",
                 "text": "Every model of the village and the train can be opened by its address on a phone.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027, pull request 208: `npm run check -- things` opens every entry in every way it stands, in an upright phone-sized browser, 0 wrong (run again after the merge). A real iPhone was not tried, so its speed there is not known."
               },
               {
                 "id": "POL-1018.2",
@@ -2201,11 +2204,11 @@
               {
                 "id": "POL-1018.3",
                 "text": "The game itself fetches nothing of this page.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027, pull request 208: check/village.cjs fails if the village fetches anything of the catalog; it passed."
               }
             ],
-            "summary": "",
+            "summary": "The first part is live at catalogue.html (pull request 208): every finished asset by itself, whole, near and close up, by day, evening and lamplight, with its triangles and size. Left: the reference photographs beside each, and the command that makes the close-up sheet in under a minute (POL-1018.2), in a second pull request.",
             "added": "Anirudh, 2027-01-01: \"also update our catalog page with the new assets\""
           },
           {
@@ -3447,6 +3450,56 @@
               }
             ],
             "summary": ""
+          },
+          {
+            "code": "POL-1230",
+            "title": "Lamplight on a face",
+            "status": "in_progress",
+            "assignee": "thread \"Take pictures in the village\"",
+            "goal": "At nine in the evening Marta stands under the lamp, and her face is warm on one side.",
+            "vision": "Evening is when people stop and talk. They should stand in the same light as the wall behind them.",
+            "study": "People beside a lamp, a window and a stove at night: which side is lit, how fast it fades, what stays dark.",
+            "build": [
+              "In the camera, each person takes the light of the place they stand in: color and strength from the lamps, windows and fire near them, and from the side it comes from. The flat figures keep their drawn look: a soft wash and an edge of light, no modeled shading.",
+              "Blend it as they walk from one light to the next.",
+              "The same for the traveler, and in selfies (POL-1229)."
+            ],
+            "watch_out": [
+              "Found with POL-1003: at night a neighbor before a lit wall stays as dark as the sky."
+            ],
+            "standards": [
+              "look",
+              "person",
+              "camera",
+              "smooth",
+              "ship"
+            ],
+            "after": [
+              "POL-1003"
+            ],
+            "carries": [],
+            "checks": [
+              {
+                "id": "POL-1230.1",
+                "text": "Each neighbor at night under a lamp, before a lit window and in the dark, in pictures: the light comes from where it stands.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1230.2",
+                "text": "Somebody walking past a lamp brightens and darkens without a jump.",
+                "status": "pending",
+                "evidence": ""
+              },
+              {
+                "id": "POL-1230.3",
+                "text": "The cost for each frame is counted.",
+                "status": "pending",
+                "evidence": ""
+              }
+            ],
+            "added": "claude, 2027-01-01: seen in the evidence of POL-1003",
+            "summary": ""
           }
         ]
       },
@@ -4145,7 +4198,7 @@
           {
             "code": "POL-1229",
             "title": "A picture with yourself in it",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "thread \"Take pictures in the village\"",
             "goal": "Turn the camera round, and there you are, with the valley behind you.",
             "vision": "Somebody was here, and it was you. Those are the pictures one keeps the longest.",
@@ -4176,24 +4229,24 @@
               {
                 "id": "POL-1229.1",
                 "text": "Twenty selfies in random places, by day and by lamplight: face sharp, place right, nothing cut off or floating.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027: twenty pictures from ten random places at 13 and 21 o'clock, half of them with a neighbor, looked at one by one (SELFIES=1 PLACES=10 node check/camera.cjs). test/selfie.ts holds the arm, the lower edge and the friends' feet to the edges of the picture at every lens."
               },
               {
                 "id": "POL-1229.2",
                 "text": "The light on the face fits the place, also under a lamp.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027: the same twenty, ten of them by night. A face takes the lamps around it, and in a selfie a little more, as from a lantern in the hand."
               },
               {
                 "id": "POL-1229.3",
                 "text": "One can be hung in a frame at home.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027: check/camera.cjs takes one, goes home and hangs it in a frame."
               }
             ],
             "added": "Anirudh, 2027-01-01: \"prepare a selfie mode as well\"",
-            "summary": ""
+            "summary": "The camera turns round with the button Selfie: three poses, six faces, film and light, and a neighbor within eight meters leans in. Still to come: looking away from the lens, and setting the camera on a wall with the timer."
           }
         ]
       },

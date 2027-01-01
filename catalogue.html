@@ -3,120 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
-<title>Catalogue · Pocketful of Light</title>
-<meta name="description" content="Everything in Pocketful of Light, one thing at a time.">
+<title>Catalog · Pocketful of Light</title>
+<meta name="description" content="Everything made for Lantern Halt and the garden at home, one thing at a time, to look at closely.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<style>
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent }
-html, body { margin: 0; height: 100%; overflow: hidden }
-body {
-  display: grid; grid-template: "side main" 100% / 292px 1fr; background: #f4ead4; color: #3b2f26;
-  font: 16px/1.35 Palatino, "Palatino Linotype", "Book Antiqua", Georgia, serif;
-}
-[hidden] { display: none !important }
-button {
-  font: inherit; color: inherit; border: 0; background: none; min-height: 40px; min-width: 40px; padding: 0 12px;
-  border-radius: 8px; cursor: pointer; white-space: nowrap; touch-action: manipulation;
-}
-button:hover { background: #3b2f2614 }
-:is(button, summary, input):focus-visible { outline: 3px solid #b9651b; outline-offset: -1px }
-button[aria-pressed=true] { background: #8c2f2b; color: #fff8ea }
-#side { grid-area: side; display: flex; flex-direction: column; min-height: 0; border-right: 1px solid #d9c8a6 }
-#side header { padding: 14px 14px 10px; padding-left: max(14px, env(safe-area-inset-left)) }
-h1 { font-size: 22px; line-height: 1.2; margin: 0 }
-#side p { margin: 2px 0 10px; font-size: 14px; color: #6b5a4a }
-#search { width: 100%; min-height: 40px; padding: 0 12px; font: inherit; color: inherit; background: #fffaf0; border: 1px solid #bda988; border-radius: 8px }
-#list { overflow-y: auto; padding: 0 8px 20px; padding-left: max(8px, env(safe-area-inset-left)); overscroll-behavior: contain }
-summary { min-height: 40px; padding: 9px 6px; font-weight: 700; cursor: pointer; border-radius: 8px }
-h3 { margin: 10px 0 2px 22px; font-size: 14px; font-weight: 400; font-style: italic; color: #6b5a4a }
-h3:empty { display: none }
-#list button { display: block; width: 100%; min-height: 34px; padding: 0 10px 0 22px; text-align: left; overflow: hidden; text-overflow: ellipsis }
-#list button[aria-current] { background: #8c2f2b; color: #fff8ea }
-main { grid-area: main; display: flex; min-width: 0; min-height: 0; overflow: hidden }
-#stage { flex: 1; position: relative; min-width: 0; min-height: 0; overflow: hidden }
-#photos { flex: 0 0 42%; overflow: auto; padding: 14px; background: #f4ead4; border-left: 1px solid #d9c8a6; overscroll-behavior: contain }
-figure { margin: 0 0 20px }
-figure img { display: block; width: 100%; max-height: 78vh; object-fit: contain; background: #e9dcc0; border-radius: 8px }
-figcaption span { display: block; margin: 8px 0 2px; max-width: 60ch }
-figcaption small { font-size: 14px; color: #6b5a4a }
-figcaption a { color: #8c2f2b }
-#view { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab }
-#view:active { cursor: grabbing }
-.panel { background: #fbf4e4; border-radius: 12px; box-shadow: 0 2px 12px #1b2a3a40 }
-#title { position: absolute; top: 14px; left: 14px; padding: 9px 16px 10px; max-width: calc(100% - 28px) }
-h2 { font-size: 20px; line-height: 1.2; margin: 0 }
-#about { margin: 2px 0 0; font-size: 14px; color: #6b5a4a }
-#more { margin: 6px 0 0; font-size: 15px; max-width: 46ch }
-#more:empty { display: none }
-#side a { color: #8c2f2b; display: inline-block; padding: 4px 0 }
-#controls { position: absolute; left: 14px; right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: flex-start; gap: 8px; pointer-events: none }
-.row { display: flex; padding: 4px; pointer-events: auto; max-width: 100%; overflow-x: auto }
-.row button { flex: none }
-.row:empty { display: none }
-.rows { display: flex; flex-wrap: wrap; gap: 8px; max-width: 100% }
-#menu { display: none }
-@media (pointer: coarse) {
-  button, summary, #search { min-height: 44px; min-width: 44px }
-  #list button { min-height: 44px }
-}
-@media (max-width: 760px) {
-  body { grid-template: "main" 100% / 100% }
-  #side { position: fixed; inset: 0 auto 0 0; width: min(310px, 86vw); z-index: 2; background: #f4ead4; visibility: hidden; transform: translateX(-100%); transition: transform .2s, visibility .2s }
-  .listing #side { visibility: visible; transform: none; box-shadow: 0 0 0 100vmax #1c243080 }
-  #menu { display: block; position: absolute; right: 14px; top: 14px; z-index: 1; font-weight: 700 }
-  .listing #menu { position: fixed; z-index: 3 }
-  #title { max-width: calc(100% - 110px) }
-  main { flex-direction: column }
-  #photos { flex: 0 0 40%; order: -1; display: flex; gap: 12px; padding: 0; border: 0; border-bottom: 1px solid #d9c8a6; scroll-snap-type: x mandatory }
-  figure { flex: 0 0 100%; margin: 0; overflow-y: auto; scroll-snap-align: start }
-  figure img { height: 72%; border-radius: 0 }
-  figure a:has(img) { display: contents }
-  figcaption { padding: 0 14px 10px; font-size: 15px }
-  /* with photographs above there is little room: the buttons stand in one strip to push along */
-  main:has(#photos:not([hidden])) #controls { flex-direction: row; overflow-x: auto; pointer-events: auto }
-  main:has(#photos:not([hidden])) :is(#controls > *, .rows .row) { flex: none; max-width: none }
-  main:has(#photos:not([hidden])) .rows { flex-wrap: nowrap; max-width: none }
-  main:has(#photos:not([hidden])) #more { display: none }
-}
-@media (prefers-reduced-motion: reduce) { #side { transition: none } }
-</style>
+<link rel="icon" href="./icon.svg">
 </head>
 <body>
-<nav id="side" aria-label="Everything in the game">
-  <header>
-    <h1>Catalogue</h1>
-    <p><span id="total"></span>, one at a time.</p>
-    <input id="search" type="search" placeholder="Find something" aria-label="Find something" autocomplete="off">
-  </header>
-  <div id="list"></div>
-</nav>
 <main>
-  <div id="stage">
-  <canvas id="view" aria-label="Drag to turn it. Hold Shift to move it. Scroll to come closer."></canvas>
-  <div id="title" class="panel" aria-live="polite"><h2 id="name"></h2><p id="about"></p><p id="more"></p></div>
-  <button id="menu" class="panel" type="button" aria-expanded="false" aria-controls="side">List</button>
-  <div id="controls">
-    <div id="acts" class="row panel" role="group" aria-label="What it does" title="Key B for the next one"></div>
-    <div id="looks" class="row panel" role="group" aria-label="Which one"></div>
-    <div class="rows">
-      <div id="hours" class="row panel" role="group" aria-label="Time of day"></div>
-      <div id="seasons" class="row panel" role="group" aria-label="Season"></div>
-      <div id="grounds" class="row panel" role="group" aria-label="What it stands on"></div>
-      <div id="detail" class="row panel" role="group" aria-label="How much detail"></div>
-      <div class="row panel">
-        <button id="compare" type="button" title="Key C" hidden>Photos</button>
-        <button id="play" type="button" title="Key P">Pause</button>
-        <button id="further" type="button" title="Key -" aria-label="Further away">−</button>
-        <button id="nearer" type="button" title="Key +" aria-label="Closer">+</button>
-        <button id="reset" type="button" title="Key R">First view</button>
-        <button id="before" type="button" title="Key [">Previous</button>
-        <button id="after" type="button" title="Key ]">Next</button>
-      </div>
-    </div>
-  </div>
-  </div>
-  <aside id="photos" aria-label="Photographs of the real thing" tabindex="0" hidden></aside>
+  <canvas id="view" tabindex="0" aria-label="Drag to turn it round. Tap a spot to lean in. The arrow keys, plus and minus do the same."></canvas>
+  <div id="drawn" tabindex="0" role="group" aria-label="How it was painted"></div>
+  <div id="name" aria-live="polite"><h1></h1><p id="about"></p><p id="left"></p></div>
+  <button id="all" type="button" aria-expanded="false" aria-controls="list">All things</button>
+  <p id="word" role="status"></p>
 </main>
-<script type="module" src="./src/catalogue/page.ts"></script>
+<div id="hands">
+  <div id="looks" class="row" role="group" aria-label="How it stands"></div>
+  <div id="moods" class="row" role="group" aria-label="The face"></div>
+  <div id="lights" class="row" role="group" aria-label="Light"></div>
+  <div id="far" class="row" role="group" aria-label="How close"></div>
+  <p id="cost"></p>
+</div>
+<nav id="list" aria-label="Everything in the catalog">
+  <header><h2>Catalog</h2><button id="shut" type="button">Close</button><input id="search" type="search" placeholder="Find something" aria-label="Find something" autocomplete="off"><div id="jumps" role="group" aria-label="Go to"></div></header>
+  <div id="shelves"></div>
+  <p id="none" hidden>Nothing here has that name. Try a shorter word.</p>
+  <footer><a href="./village.html">Walk in the village</a><a href="./valley-catalogue.html">The old valley’s catalog</a></footer>
+</nav>
+<script type="module" src="./game/catalogue/page.ts"></script>
 </body>
 </html>

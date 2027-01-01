@@ -62,7 +62,8 @@ The demo and catalogue use ARM64. The kept pictures match the x64 version of Chr
 software renderer. Podman emulates that browser, so the first run downloads two images and
 the picture comparisons take longer. No separate browser install is needed for this command.
 
-- [The catalogue](https://anirudh-janga.github.io/pocketful-of-light/catalogue.html) shows everything in the game, one thing at a time.
+- [The catalog](https://anirudh-janga.github.io/pocketful-of-light/catalogue.html) shows everything made for the painted game, one thing at a time.
+- [The old valley's catalog](https://anirudh-janga.github.io/pocketful-of-light/valley-catalogue.html) shows what was in the 3D valley.
 - [AGENTS.md](AGENTS.md) says how the game is built, and the rules for working on it.
 - [references/](references/README.md) credits the photographs we draw from, and [public/sound/](public/sound/CREDITS.md) the sounds.
 

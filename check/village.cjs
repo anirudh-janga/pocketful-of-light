@@ -3,7 +3,7 @@ const { play } = require('./browser.cjs');
 // The painted village, played at the size of a phone held upright: what a visit loads, the bakery, every neighbor,
 // and once round the line. The game's own clock stands still and is stepped by hand, so each run takes the same steps.
 const MOST = 10e6; // bytes before the first look
-const READY = 'document.querySelector("#load")?.classList.contains("off")';
+const READY = 'document.querySelector("#curtain.up") !== null';
 
 /** Runs in the page: what the check does with the game's own handles. */
 const hands = () => {
@@ -39,6 +39,8 @@ const hands = () => {
 play(4327, 'village.html', READY, async (p, must) => {
   const failed = [];
   const strange = [];
+  const asked = [];
+  p.on('request', (r) => asked.push(r.url()));
   p.on('response', (r) => r.status() >= 400 && failed.push(r.url()));
   p.on('request', (r) => /^http/.test(r.url()) && new URL(r.url()).hostname !== 'localhost' && strange.push(r.url()));
   await p.setViewportSize({ width: 390, height: 844 });
@@ -78,7 +80,7 @@ play(4327, 'village.html', READY, async (p, must) => {
   await p.click('#shut');
 
   await p.evaluate(hands);
-  await p.addStyleTag({ content: '#load{display:none!important}' });
+  await p.addStyleTag({ content: '#curtain{display:none!important}' });
   /** Waits until all that is in view has arrived, and draws it. */
   const settle = async () => {
     for (let i = 0; i < 200; i++) {
@@ -147,6 +149,24 @@ play(4327, 'village.html', READY, async (p, must) => {
   await ask('hands.until(() => scene.train.x > 100 && scene.train.x < 200, 200); hands.press(/Stop here/); hands.until(() => scene.train.state === "wait", 90); hands.press(/Get off/); hands.run(8)');
   must('you can get off out in the land', await ask('!scene.me.ride && scene.me.x > 90'), String(await ask('[scene.me.ride, scene.me.x, scene.train.state]')));
   must('and all of it has arrived', await settle());
+  must('the catalog costs the game nothing', !asked.some((u) => /catalogue/.test(u)), asked.filter((u) => /catalogue/.test(u)).join());
+  // home and back, by the front door
+  await p.reload();
+  await p.waitForFunction(READY, null, { timeout: 90000 });
+  await p.evaluate(hands);
+  await ask('scene.clock = 21');
+  await p.click('#who');
+  await p.click('#book button:has-text("Your home")');
+  must('you find the way to your own door', await ask('hands.until(() => scene.me.goingIn, 90)'));
+  must('it opens before you go in', await ask('hands.until(() => village.DOORS[4].open > .6, 3) && !!scene.me.way.length'));
+  await Promise.all([p.waitForURL(/home\.html/), ask('hands.run(2)')]);
+  await p.waitForFunction('globalThis.home && document.querySelector("#curtain.up") !== null', null, { timeout: 90000 });
+  must('it is as late inside as it was outside', Math.abs(await ask('home.hour') - 21) < .5, String(await ask('home.hour')));
+  await p.waitForFunction(() => document.elementFromPoint(200, 400)?.id === 'view');
+  await p.click('#village');
+  await p.waitForURL(/village\.html/, { timeout: 90000 });
+  await p.waitForFunction(READY, null, { timeout: 90000 });
+  must('and you come out at your own door', await ask('Math.hypot(scene.me.x - village.DOORS[4].h.x, scene.me.y - village.DOORS[4].h.y) < 3'));
   must('everything asked for is there', !failed.length, failed.slice(0, 3).join());
   must('no other site is asked for anything', !strange.length, strange.slice(0, 3).join());
 });

@@ -1,6 +1,8 @@
 import fs from 'node:fs';
 import { Room } from '../game/garden/atlas.ts';
 import { Beds, clump, firstPlants } from '../game/garden/beds.ts';
+import { asFlower, builtOf, solids } from '../game/garden/built.ts';
+import type { Plant } from '../game/garden/beds.ts';
 import type { Flower } from '../game/garden/flowers.ts';
 import type { Picture } from '../game/garden/art.ts';
 import type { Spot } from '../game/garden/geo.ts';
@@ -9,7 +11,7 @@ import { HOME } from '../game/garden/home.ts';
 import { layGround, measure } from '../game/garden/lay.ts';
 import { Life } from '../game/garden/life.ts';
 import { Planting } from '../game/garden/planting.ts';
-import { floorOf, isOpen, wayTo } from '../game/garden/walk.ts';
+import { floorOf, floorWith, isOpen, wayTo } from '../game/garden/walk.ts';
 import { cornersOf, fill, frameAt, readFrames, writeFrames } from '../game/home/frames.ts';
 import { ROOM, STREET_DOOR, WALLS } from '../game/home/room.ts';
 import { must } from './say.ts';
@@ -122,6 +124,42 @@ for (const odd of [null, '', '[]', '{"version":1}', '{"version":1,"names":["a"],
   b.read(odd);
   must(`a garden that cannot be read is an empty one: ${odd}`, b.plants.length === 0);
 }
+
+// ---- what is set up between the flowers
+const yard = new Beds();
+const builder = new Planting(yard, { home: (x, y) => (wet(x, y) ? 'water' : 'land') });
+const setUp = (id: string, along: Spot[], color = 0): Plant[] => {
+  const choice = { flower: asFlower(builtOf(id)!), color, way: 'one' } as const;
+  builder.begin();
+  const put = along.flatMap((at) => builder.touch(at, choice, along.length > 1).put);
+  builder.done();
+  return put;
+};
+const fence = setUp('picket', [
+  [-12, 2],
+  [-11, 2],
+  [-9, 2],
+  [-9, 3],
+  [-9, 5],
+]);
+must('a fence follows the stroke', fence.length === 10, `${fence.length}`);
+must(
+  'and its lengths meet',
+  fence.every((p, k) => !k || Math.abs(Math.hypot(p.x - fence[k - 1].x, p.y - fence[k - 1].y) - 0.6) < 0.2),
+);
+must('each turned the way the finger went', fence[0].color === 0 && fence.at(-1)!.color === 8);
+must('one thing does not stand in another', setUp('bench', [[-9, 4]]).length === 0);
+must('nothing is set up in the pond', setUp('hive', [[...pond]]).length === 0);
+const [house] = setUp('gazebo', [[-15, -6]]);
+const walked = floorWith(floor, solids(yard.plants));
+must('nobody walks through a fence', isOpen(floor, -10.5, 2) && !isOpen(walked, -10.5, 2));
+must('you can walk into the summer house by its front', !!wayTo(walked, [-15, -9], [house.x, house.y]));
+must('but not through its railing', !isOpen(walked, -15, -4.85));
+const bench2 = setUp('bench', [[-5, -6]], 2)[0];
+must('a bench can be turned', builder.turn(bench2, 8)?.put[0].color === 3);
+const copied = new Beds();
+must('it is kept with the flowers', copied.read(yard.write()) && copied.plants.length === yard.plants.length);
+
 const apart = (id: string): number | undefined => flowers.find((f) => f.id === id)?.apart;
 for (const id of new Set([...HOME.beds, ...HOME.wild].flatMap((b) => b.with ?? [])))
   must(`${id}, which stands in a bed at first, is in the book`, !!apart(id));

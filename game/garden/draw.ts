@@ -114,7 +114,7 @@ export class Painter {
     };
     many(
       'lamps',
-      this.lamps.map((l) => [l.x, l.y, l.far, l.strong]),
+      this.nearest(eye).map((l) => [l.x, l.y, l.far, l.strong]),
       16,
     );
     many(
@@ -131,5 +131,10 @@ export class Painter {
   /** Whether any water can be seen. */
   private wet(eye: Eye, hw: number, hh: number): boolean {
     return this.place.water.some((w) => Math.abs(uOf(...w.at) - eye.u) < hw + w.r && Math.abs(vOf(...w.at) - eye.v) < hh + w.r);
+  }
+  /** The lamps whose light may be seen: no more than the shader can take. */
+  private nearest(eye: Eye): readonly Lamp[] {
+    const away = (l: Lamp): number => Math.hypot(uOf(l.x, l.y) - eye.u, vOf(l.x, l.y) - eye.v);
+    return this.lamps.length > 16 ? [...this.lamps].sort((a, b) => away(a) - away(b)) : this.lamps;
   }
 }

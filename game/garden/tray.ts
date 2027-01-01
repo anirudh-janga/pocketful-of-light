@@ -1,7 +1,12 @@
 import type { Flower } from './flowers.ts';
-import { dot, make } from './make.ts';
+import { dot, make, pictureOf } from './make.ts';
 // What lies ready while you plant: the flower you chose, its colors, how many go in at once, and the way back.
 export type Way = 'one' | 'clump' | 'move' | 'take';
+const SETS: readonly [Way, string][] = [
+  ['one', 'Place'],
+  ['move', 'Move'],
+  ['take', 'Remove'],
+];
 const WAYS: readonly [Way, string][] = [
   ['one', 'One'],
   ['clump', 'Clump'],
@@ -18,6 +23,8 @@ export interface Hears {
   redo(): void;
   done(): void;
   changed(): void;
+  /** Something is to be turned a little further. */
+  turn(): void;
 }
 
 export class Tray {
@@ -36,11 +43,11 @@ export class Tray {
     disabled: true,
   });
 
-  private readonly pictures: string;
+  private readonly folder: string;
   private readonly hears: Hears;
 
-  constructor(pictures: string, hears: Hears) {
-    this.pictures = pictures;
+  constructor(folder: string, hears: Hears) {
+    this.folder = folder;
     this.hears = hears;
     this.undo.addEventListener('click', () => hears.undo());
     this.redo.addEventListener('click', () => hears.redo());
@@ -57,7 +64,8 @@ export class Tray {
   show(flower: Flower): void {
     this.flower = flower;
     this.color = flower.colors.length > 1 ? -1 : 0;
-    if (this.way === 'take' || this.way === 'move') this.way = 'clump';
+    if (flower.built) this.way = 'one';
+    else if (this.way === 'take' || this.way === 'move') this.way = 'clump';
     this.fill();
     this.el.hidden = false;
   }
@@ -76,8 +84,8 @@ export class Tray {
 
   private fill(): void {
     const f = this.flower!;
-    const picture = make('img', { alt: '', src: `${this.pictures}/${f.id}.webp` });
-    const other = make('button', { type: 'button', className: 'chosen', ariaLabel: `${f.name}. Choose another flower` }, picture);
+    const picture = make('img', { alt: '', src: pictureOf(this.folder, f) });
+    const other = make('button', { type: 'button', className: 'chosen', ariaLabel: `${f.name}. Choose something else` }, picture);
     other.addEventListener('click', () => this.hears.book());
     const done = make('button', { type: 'button', className: 'done', textContent: 'Done' });
     done.addEventListener('click', () => this.hears.done());
@@ -113,10 +121,15 @@ export class Tray {
         ),
       ),
     );
+    if (f.built) {
+      const turn = make('button', { type: 'button', className: 'turn', textContent: 'Turn it', hidden: f.built.ways < 2 });
+      turn.addEventListener('click', () => this.hears.turn());
+      colors.replaceChildren(turn);
+    }
     const ways = make(
       'div',
       { className: 'ways', role: 'radiogroup', ariaLabel: 'How to plant' },
-      ...WAYS.map(([way, label]) =>
+      ...(f.built ? SETS : WAYS).map(([way, label]) =>
         this.choice(
           'way',
           label,

@@ -15,7 +15,9 @@ On 1 January 2027 the game turned from a live 3D valley into this painted world.
 - **The painted game is moving in.** `village.html` with `game/village/` is the village and the endless line seen from above, as in the trial, line for line:
   it is left out of lint until it is made clean. The camera and the studio's scripts are still in the project's shared files, `/mnt/project-files/`.
   `plan.context` in `POL.json` says which folder holds what.
-- **`src/`, `legacy/` and the other pages, that is `index.html`, `catalogue.html` and `style.html` are the old 3D valley.** It stays online only until the painted
+- **`catalogue.html` with `game/catalogue/` shows every finished asset by itself,** with the camera's own shaders. A new asset is one entry in
+  `game/catalogue/list.ts`, and `npm run thumbs` after a build takes its small picture. An asset is finished only when it is in there. Flowers and what can be set up in the garden come in by themselves, from `flowers.json` and `built.ts`.
+- **`src/`, `legacy/` and the other pages, that is `index.html`, `valley-catalogue.html` and `style.html` are the old 3D valley.** It stays online only until the painted
   game is at the front door, and is then removed. Do not add to it, mend it or tidy it.
 
 ## The work
@@ -111,6 +113,8 @@ test/  check/   checks without and with a browser
 - **The curtain** (`game/maps/curtain.ts`) closes over the place you leave and opens over the next. To add a place: make its page, put `<div id="curtain">` with its title and a line
   in it and link `game/maps/curtain.css` in the head, so that it is there from the first moment. Call `Curtain.share` as files arrive, `Curtain.open` when everything in the first
   view is there, `freeOnLeaving` once, and `travel` to go on. Add the page to `vite.config.ts`, and to the list of pages in `public/sw.js`.
+- **The traveler's own door** in the village (`goHome` in `game/village/game.js`) is the pattern for a way into another map: walk up, the door opens, step over the sill, then `travel`.
+  The hour goes along (`game/garden/hour.ts`), and an address such as `village.html#home` says where you come out.
 - **What a place remembers** is in the browser's storage under a name of its own, with a version number.
 
 ### The garden
@@ -118,6 +122,7 @@ test/  check/   checks without and with a browser
 - `game/home/` is the room in the traveler's house, drawn by the garden's own engine. `room.ts` describes it, and `studio/garden/room.py` models it from the same numbers: change both. Its frames start empty; `frames.ts` knows where each hangs, `album.ts` reads the camera's album.
 - `game/garden/` is the page. `home.ts` describes this garden as data: paths, beds, water, things. The other files know no garden by name.
 - `life.ts` has the animals. `studio/garden/life.py` paints each kind on one sheet: a row for each coat and pose, a column for each way it faces.
+- `built.ts` lists what can be set up: fences, benches, a summer house. Each is kept as a flower is, with the way it is turned in place of its color. `studio/garden/built.py` paints it from every side.
 - Pictures of flowers come and go: `atlas.ts` clears the sheet that was not looked at for the longest time. A picture that must stay is added without `gone`.
 - It is not one big picture, because the player changes it. The ground is a map of distances to paths, beds and water (`lay.ts`), covered with painted lawn, soil, gravel
   and pebbles in the shader. Everything that stands is a picture, drawn from far to near in one go (`draw.ts`, `atlas.ts`).
@@ -156,6 +161,7 @@ test/  check/   checks without and with a browser
 | `npm test` | Lint, types, the plan and the rules of the project, without a browser |
 | `npm run build` | Builds the site into `dist/` |
 | `npm run check` | Plays the built game in a browser, the painted village and the old valley. `-- village` or `-- garden` for one of them alone, about 10 seconds |
+| `npm run thumbs` | Takes the small pictures of the catalog and puts them into the art store. Run it after a build |
 | `npm run verify` | All of these for a pull request. If only `POL.json` or a guide changed, it runs the tests alone |
 | `npm run art:send -- FOLDER PLACE NAME` | Puts a folder of finished art into the store |
 | `npm run sounds -- day` | Cuts a recording again from its original, by its recipe in `check/cut-sounds.cjs` |
