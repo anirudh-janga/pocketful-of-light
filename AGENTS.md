@@ -16,7 +16,7 @@ On 1 January 2027 the game turned from a live 3D valley into this painted world.
   it is left out of lint until it is made clean. The camera and the studio's scripts are still in the project's shared files, `/mnt/project-files/`.
   `plan.context` in `POL.json` says which folder holds what.
 - **`catalogue.html` with `game/catalogue/` shows every finished asset by itself,** with the camera's own shaders. A new asset is one entry in
-  `game/catalogue/list.ts`, and `npm run thumbs` after a build takes its small picture. An asset is finished only when it is in there. Flowers come in by themselves from the garden's `flowers.json`.
+  `game/catalogue/list.ts`, and `npm run thumbs` after a build takes its small picture. An asset is finished only when it is in there. Flowers and what can be set up in the garden come in by themselves, from `flowers.json` and `built.ts`.
 - **`src/`, `legacy/` and the other pages, that is `index.html`, `valley-catalogue.html` and `style.html` are the old 3D valley.** It stays online only until the painted
   game is at the front door, and is then removed. Do not add to it, mend it or tidy it.
 

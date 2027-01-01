@@ -3454,8 +3454,8 @@
           {
             "code": "POL-1230",
             "title": "Lamplight on a face",
-            "status": "todo",
-            "assignee": "",
+            "status": "in_progress",
+            "assignee": "thread \"Take pictures in the village\"",
             "goal": "At nine in the evening Marta stands under the lamp, and her face is warm on one side.",
             "vision": "Evening is when people stop and talk. They should stand in the same light as the wall behind them.",
             "study": "People beside a lamp, a window and a stove at night: which side is lit, how fast it fades, what stays dark.",
@@ -4198,7 +4198,7 @@
           {
             "code": "POL-1229",
             "title": "A picture with yourself in it",
-            "status": "todo",
+            "status": "in_progress",
             "assignee": "thread \"Take pictures in the village\"",
             "goal": "Turn the camera round, and there you are, with the valley behind you.",
             "vision": "Somebody was here, and it was you. Those are the pictures one keeps the longest.",

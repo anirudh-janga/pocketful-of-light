@@ -27,6 +27,8 @@ main { grid-area: main; position: relative; min-width: 0; background: #9cc3dc }
 .flat #hands { display: none }
 figure { margin: 0; max-width: 100%; text-align: center }
 figure :is(img, canvas) { display: block; max-width: 100%; height: auto; margin: 0 auto 10px }
+.ways { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; max-width: 760px; margin-bottom: 10px }
+.ways canvas { margin: 0; max-height: 240px; width: auto }
 figcaption { width: fit-content; max-width: 36ch; margin: auto; padding: 7px 14px; border-radius: 12px; background: var(--paper); text-wrap: balance }
 #drawn > figure:first-child:not(:only-child) figcaption { max-width: 28ch }
 #drawn > p { flex: 0 0 100%; max-width: 62ch; padding: 9px 14px; border-radius: 12px; background: var(--paper); color: var(--quiet); font-size: 14px }
