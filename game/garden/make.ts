@@ -1,3 +1,4 @@
+import type { Flower } from './flowers.ts';
 /** An element of the page with its properties and what is inside it. */
 export const make = <K extends keyof HTMLElementTagNameMap>(
   tag: K,
@@ -15,3 +16,6 @@ export const dot = (color: string): HTMLElement => {
   e.style.background = `radial-gradient(circle at 50% 50%, ${b} 0 32%, ${a} 36%)`;
   return e;
 };
+/** Where the portrait of a flower is, or of something to set up. */
+export const pictureOf = (folder: string, f: Flower): string =>
+  f.built ? `${folder}/built/${f.id}.book.webp` : `${folder}/book/${f.id}.webp`;

@@ -1,10 +1,12 @@
 import { COLORS, FLOWERS, OTHERS, REGIONS } from './flowers.ts';
 import type { Chapter, Flower } from './flowers.ts';
-import { dot, make } from './make.ts';
+import { BUILT, asFlower } from './built.ts';
+import { dot, make, pictureOf } from './make.ts';
 // The flower book: an atlas of every flower that can be planted, by the part of the world it comes from and by its season.
 // Petals in the pictures come from their photographs, and CC BY asks that they are named. All of them: studio/flowers/draw/CREDITS.md.
 const THANKS =
   'Some petals come from photographs by Gianni Del Bufalo, Hibiki Katayama, Sandy Wolkenberg, udcmrk and greenjay6 on iNaturalist (CC BY 4.0), cut out and repainted.';
+const SETS = BUILT.map(asFlower);
 const plain = (s: string): string => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 const tall = ([a, b]: readonly number[]): string => {
@@ -25,11 +27,11 @@ export class Book {
   });
   private readonly page = make('div', { className: 'page' });
 
-  private readonly pictures: string;
+  private readonly folder: string;
   private readonly pick: (f: Flower) => void;
 
-  constructor(pictures: string, pick: (f: Flower) => void) {
-    this.pictures = pictures;
+  constructor(folder: string, pick: (f: Flower) => void) {
+    this.folder = folder;
     this.pick = pick;
     const shut = make('button', { type: 'button', textContent: 'Close' });
     this.box = make(
@@ -70,12 +72,28 @@ export class Book {
       true,
       make('h3', { textContent: 'By color' }),
       make('div', { className: 'bycolor' }, ...COLORS.map((c) => this.color(c))),
+      this.sets(),
       make('h3', { textContent: 'Where they come from' }),
       grid(REGIONS),
       make('h3', { textContent: 'When they bloom, and where they live' }),
       grid(OTHERS),
       make('p', { className: 'thanks', textContent: THANKS }),
     );
+  }
+
+  /** The way to everything that is no flower. */
+  private sets(): HTMLElement {
+    const house = SETS.find((f) => f.id === 'gazebo')!;
+    const e = make('button', { type: 'button', className: 'sets' }, make('img', { alt: '', src: pictureOf(this.folder, house) }));
+    e.append(
+      make('b', { textContent: 'To set up between the flowers' }),
+      make('small', { textContent: 'Fences, hedges, benches, a summer house' }),
+    );
+    e.addEventListener('click', () => {
+      this.show('To set up', false, this.flowers(SETS));
+      this.title.focus();
+    });
+    return e;
   }
 
   private color(c: (typeof COLORS)[number]): HTMLButtonElement {
@@ -93,7 +111,7 @@ export class Book {
     const all = FLOWERS.filter((f) => c.has(f));
     if (!all.length) return null;
     const e = this.card(
-      (all.find((f) => f.id === c.emblem) ?? all[0]).id,
+      all.find((f) => f.id === c.emblem) ?? all[0],
       c.name,
       make('small', { textContent: `${all.length} flower${all.length > 1 ? 's' : ''}` }),
     );
@@ -101,9 +119,9 @@ export class Book {
     return e;
   }
 
-  private card(picture: string, name: string, ...more: Node[]): HTMLButtonElement {
+  private card(picture: Flower, name: string, ...more: Node[]): HTMLButtonElement {
     const image = make('img', { alt: '', width: 240, height: 320, loading: 'lazy', decoding: 'async' });
-    image.src = `${this.pictures}/${picture}.webp`;
+    image.src = pictureOf(this.folder, picture);
     return make('button', { type: 'button' }, image, make('b', { textContent: name }), ...more);
   }
 
@@ -114,11 +132,15 @@ export class Book {
       { className: 'grid' },
       ...sorted.map((f) => {
         const e = this.card(
-          f.id,
+          f,
           f.name,
-          make('i', { className: 'latin', textContent: f.latin }),
-          make('small', { textContent: `${f.native}, ${tall(f.height)}` }),
-          make('span', { className: 'dots' }, ...f.colors.map(dot)),
+          ...(f.built
+            ? [make('small', { textContent: f.built.long ? 'Draw a line' : 'Tap where it goes' })]
+            : [
+                make('i', { className: 'latin', textContent: f.latin }),
+                make('small', { textContent: `${f.native}, ${tall(f.height)}` }),
+                make('span', { className: 'dots' }, ...f.colors.map(dot)),
+              ]),
         );
         e.addEventListener('click', () => {
           this.box.close();
@@ -141,7 +163,9 @@ export class Book {
       .filter((w) => !COLORS.some((c) => c.id === w))
       .join(' ');
     const named = (f: Flower, w: string): boolean => plain(`${f.name} ${f.latin} ${f.native}`).includes(w);
-    const all = FLOWERS.filter((f) => named(f, words) || (colors.length > 0 && colors.every((c) => c.has(f)) && named(f, rest)));
+    const all = [...FLOWERS, ...SETS].filter(
+      (f) => named(f, words) || (colors.length > 0 && colors.every((c) => c.has(f)) && named(f, rest)),
+    );
     this.show(
       'Found',
       false,

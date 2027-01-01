@@ -37,6 +37,8 @@ export interface Lamp {
   y: number;
   far: number;
   strong: number;
+  /** What it belongs to, if it was set up later. */
+  of?: object;
 }
 export interface Ring {
   x: number;
