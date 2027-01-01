@@ -3620,7 +3620,7 @@
             }
           },
           {
-            "id": 986000,
+            "id": 987000,
             "wave_id": 1002,
             "position": 31,
             "title": "Leaves that do not cut through one another",
@@ -3632,13 +3632,13 @@
             "summary": "Cards of leaves that slant cross along straight lines. From the last level of detail on, each leaf on a card is drawn as far off as its middle, read from a second picture of the sheet that says where the middle of each leaf lies. Loose ends of twigs on the maple's picture are gone.",
             "started_at": 1798768714882,
             "completed_at": 1798771714882,
-            "code": "POL-992",
+            "code": "POL-993",
             "worked_by": [],
             "tasks": [],
             "checks": [
               {
-                "id": 986001,
-                "story_id": 986000,
+                "id": 987001,
+                "story_id": 987000,
                 "kind": "acceptance",
                 "position": 1,
                 "text": "No clump of leaves cuts through another along a line, and a check fails if one does.",
@@ -3648,8 +3648,8 @@
                 "checked_at": 1798771714882
               },
               {
-                "id": 986002,
-                "story_id": 986000,
+                "id": 987002,
+                "story_id": 987000,
                 "kind": "acceptance",
                 "position": 2,
                 "text": "Leaves still do not flash as you pass.",
@@ -3659,8 +3659,8 @@
                 "checked_at": 1798771714882
               },
               {
-                "id": 986003,
-                "story_id": 986000,
+                "id": 987003,
+                "story_id": 987000,
                 "kind": "acceptance",
                 "position": 3,
                 "text": "Frame time on a real Mac, close to trees.",

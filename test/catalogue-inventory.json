@@ -1,6 +1,6 @@
 {
  "about": "Every entry of the catalogue, one row each. npm run inventory writes it again from the catalogue; stories, defects and changes are written by hand. study, drawing, check and the story of a defect are in agenda.",
- "revision": "f9040ab",
+ "revision": "3df8b58",
  "since": "e29820d",
  "changes": [
   {"id":"odd-sundial","how":"added","pull":"#81","why":"A new oddity"},
@@ -45,7 +45,7 @@
   {"id":"odd-foam","how":"added","pull":"#178","why":"A new oddity"},
   {"id":"odd-pegs","how":"added","pull":"#180","why":"A new oddity"},
   {"id":"odd-flash","how":"added","pull":"#185","why":"A new oddity"},
-  {"id":"odd-cuts","how":"added","pull":"#186","why":"A new oddity"},
+  {"id":"odd-cuts","how":"added","pull":"#187","why":"A new oddity"},
   {"id":"odd-judder","how":"added","pull":"#184","why":"A new oddity"},
   {"id":"light-homes","how":"added","pull":"#182","why":"Homes light their lamps one after the other"},
   {"id":"smoke","how":"added","pull":"#183","why":"Smoke from the chimneys"}
@@ -327,6 +327,6 @@
   {"id":"odd-pegs","name":"A lawn like a board of pegs","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":[],"links":[],"check":"POL-989"},
   {"id":"odd-flash","name":"Leaves change colour in a flash","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["Mountain maple","Spruce"],"acts":["pass",""],"links":[],"check":"POL-991"},
   {"id":"odd-judder","name":"The lake jumps as you ride past","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-990"},
-  {"id":"odd-cuts","name":"Leaves cut through one another","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["Mountain maple","Birch"],"acts":["pass",""],"links":[],"check":"POL-992"}
+  {"id":"odd-cuts","name":"Leaves cut through one another","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["Mountain maple","Birch"],"acts":["pass",""],"links":[],"check":"POL-993"}
  ]
 }
