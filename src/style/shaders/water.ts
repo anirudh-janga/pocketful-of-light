@@ -130,24 +130,44 @@ export const lakeWater = (landGlsl: string): string => `${HEAD} ${landGlsl}
   c=mix(c,ic,smoothstep(.3,.5,frozen));
   }
   ${FINISH} }`;
+/**
+ * Running water, after film of a mountain stream. White water stays where it is, over a stone or a drop:
+ * it swells and dies down again. Only thin glints travel with the stream. Between them it is clear.
+ * What travels has one speed in each layer, and the two layers are mixed by how steep it is. With a speed that changes from spot to
+ * spot, a pattern is pulled out further with every minute, until it is finer than a dot and flickers.
+ */
 export const RUNNING = `${HEAD} varying float vE; uniform float uIce,uSnow;
+  ${FINE}
+  float glints(vec2 u,float speed,float often){ // thin lines along the stream
+  vec2 p=vec2(u.x*4.6+(gn(u*.5)-.5)*2.,(u.y-uTime*speed)*often);
+  return smoothstep(.5,.95,mix(.5,gn(p)*.6+gn(p*2.1+7.)*.4,fine(p*1.5)));
+  }
   void main(){
-  float st=clamp(vF.z,0.,1.),sp=1.1+st*2.6;
+  float st=clamp(vF.z,0.,1.), side=abs(vF.x), D=length(cameraPosition-vP);
   vec2 u=vec2(vF.x*vF.w,vF.y);
-  float a=gn(vec2(u.x*2.2,u.y*mix(.8,.35,st)-uTime*sp)),b=gn(vec2(u.x*5.,u.y*mix(1.9,.7,st)-uTime*sp*
-    1.5)),w=a*.6+b*.4;
-  vec3 V=cameraPosition-vP;
-  float D=length(V);
-  V/=D;
-  vec3 up=normalize(vec3((w-.5)*.4,1.,(b-.5)*.4));
-  vec3 c=mix(uShal,uDeep,.45*(1.-abs(vF.x)))*(uSunC*.2+uSky*.62)*(.86+.3*w);
-  vec3 r=reflect(-V,up);
-  c=mix(c,mix(uHor,uZen,pow(clamp(r.y,0.,1.),.55)),pow(1.-max(V.y,0.),3.)*.55);
-  c+=uSunC*pow(max(dot(r,uSun),0.),60.)*.5;
-  float edge=smoothstep(.72,.95,abs(vF.x)+(b-.5)*.35), foam=max(edge*.8*step(.4,a),smoothstep(mix(.78,
-    .3,st),mix(.84,.42,st),w)*mix(.7,1.,st));
-  c=mix(c,(uSunC*.36+uSky*.62)*1.04,foam);
+  vec3 V=(cameraPosition-vP)/D;
+  vec2 wp=vec2(u.x*1.6,(u.y-uTime*.5)*.9);
+  float w=mix(.5,gn(wp),fine(wp)), glint=mix(glints(u,.55,.9),glints(u,1.3,.6),st);
+  float dep=max(0.,1.-side*side)*min(vF.w,1.3)*.55;
+  vec3 day=uSunC*.2+uSky*.62;
+  vec3 c=mix(uShal,uDeep,smoothstep(.1,.9,dep)*.6)*day*(.92+.16*w);
+  vec3 r=reflect(-V,normalize(vec3((w-.5)*.16,1.,(w-.5)*.16)));
+  float shine=pow(1.-max(V.y,0.),3.)*.5;
+  c=mix(c,mix(uHor,uZen,pow(clamp(r.y,0.,1.),.55)),shine);
+  vec3 white=(uSunC*.36+uSky*.62)*1.02;
+  glint*=mix(.28,.5,st)*smoothstep(1.,.6,side);
+  c=mix(c,white,glint);
+  // white water: each patch has its place, and its own time to swell
+  vec2 at=u*vec2(1.5,1.1);
+  float swell=.5+.5*sin(uTime*2.4+gn(at*.9+20.)*19.), here=mix(.5,gn(at+3.),fine(at*3.));
+  vec2 fp=vec2(u.x*6.,(u.y-uTime*.9)*3.);
+  float froth=mix(.5,gn(fp)*.6+gn(fp*2.3+5.)*.4,fine(fp*1.6));
+  float foam=smoothstep(mix(.86,.3,st),mix(1.36,.95,st),here+swell*.14+(froth-.5)*.36);
+  c=mix(c,white,foam*.85);
   // a stream runs on in the cold, between two shelves of snowy ice
-  float bank=abs(vF.x)+(gn(vP.xz*2.2)-.5)*.5, shelf=smoothstep(.0,.06,bank-mix(1.,.5,uIce)+.12*uSnow)*step(.05,uSnow);
+  float bank=side+(gn(vP.xz*2.2)-.5)*.5, shelf=smoothstep(.0,.06,bank-mix(1.,.5,uIce)+.12*uSnow)*step(.05,uSnow);
   c=mix(c,mix(vec3(.6,.8,.87),vec3(.95,.97,1.),smoothstep(.04,.2,bank-mix(1.,.5,uIce)+.12*uSnow))*(uSunC*.27+uSky*.62),shelf);
-  ${FINISH} gl_FragColor.a=1.-smoothstep(0.,1.,vE+(w-.5)*.5*step(.01,vE)); }`;
+  ${FINISH}
+  // the bed of the land shows through where it is shallow; at the end it melts into the lake
+  float body=max(max(1.-exp(-dep*6.),shine),max(glint,foam*.85));
+  gl_FragColor.a=(1.-smoothstep(0.,1.,vE))*max(shelf,body*(1.-smoothstep(.8,1.,side+(gn(vP.xz*1.3)-.5)*.14))); }`;

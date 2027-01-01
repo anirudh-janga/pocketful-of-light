@@ -1,6 +1,6 @@
 {
  "about": "Every entry of the catalogue, one row each. npm run inventory writes it again from the catalogue; stories, defects and changes are written by hand. study, drawing, check and the story of a defect are in agenda.",
- "revision": "d8517a7",
+ "revision": "d6ae1e4",
  "since": "e29820d",
  "changes": [
   {"id":"odd-sundial","how":"added","pull":"#81","why":"A new oddity"},
@@ -46,6 +46,7 @@
   {"id":"odd-pegs","how":"added","pull":"#180","why":"A new oddity"},
   {"id":"odd-flash","how":"added","pull":"#185","why":"A new oddity"},
   {"id":"odd-cuts","how":"added","pull":"#187","why":"A new oddity"},
+  {"id":"odd-brook","how":"added","pull":"#189","why":"A new oddity"},
   {"id":"odd-judder","how":"added","pull":"#184","why":"A new oddity"},
   {"id":"light-homes","how":"added","pull":"#182","why":"Homes light their lamps one after the other"},
   {"id":"smoke","how":"added","pull":"#183","why":"Smoke from the chimneys"}
@@ -317,6 +318,7 @@
   {"id":"odd-water","name":"Water in the wrong place","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":[],"links":[],"check":"POL-287"},
   {"id":"odd-mirror","name":"The lake breaks into specks far off","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-984"},
   {"id":"odd-foam","name":"White sheets along the shore","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-987"},
+  {"id":"odd-brook","name":"White cut-outs on the streams","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":["Down a slope","On the level"],"acts":[],"links":[],"check":"POL-995"},
   {"id":"odd-blades","name":"Black grass at your feet","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-812"},
   {"id":"odd-paving","name":"Grass through the platform","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":[],"links":[],"check":"POL-821"},
   {"id":"odd-bare","name":"Bare green between the blades","group":"Oddities, and what stops them","kind":"oddity","stands":null,"looks":[],"acts":["pass",""],"links":[],"check":"POL-813"},

@@ -11,7 +11,11 @@ const colours = { uDeep: { value: new THREE.Color(DEEP) }, uShal: { value: new T
 const shore = { uSand: { value: new THREE.Vector3(...SAND) } };
 
 export const streamMaterial = (): THREE.ShaderMaterial => new THREE.ShaderMaterial({
-  uniforms: { ...light, ...colours }, side: THREE.DoubleSide, transparent: true, vertexShader: WATER_VERTEX, fragmentShader: RUNNING,
+  uniforms: { ...light, ...colours }, side: THREE.DoubleSide, vertexShader: WATER_VERTEX, fragmentShader: RUNNING,
+  // It is clear, so the bed below counts as what stands there, and the clear edge of the water gets no pencil line. But neither
+  // may the bed have lines under water: where the picture is not marked as solid, the pencil leaves it alone (PENCIL in finish.ts).
+  transparent: true, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
+  blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneMinusSrcAlphaFactor,
 });
 
 export function lakeMaterial(field: Field, pictures: FieldPictures): THREE.ShaderMaterial {

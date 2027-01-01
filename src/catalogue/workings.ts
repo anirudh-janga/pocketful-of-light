@@ -150,6 +150,10 @@ export function workings(things: Registry): Entry[] {
       ground: false, sky: true, acts: [['pass', 'Stand by the water'], ['', 'Look round by yourself']],
       make: () => driven(piece(22, 24, 6, 1), (t) => ({ at: [22 + Math.sin(t * 0.1), 0.65, 25.5], to: [21.4 + Math.sin(t * 0.1), 0, 23.6] })),
     },
+    brook: {
+      looks: ['Down a slope', 'On the level'], ground: false, sky: true, from: [0.5, 0.35],
+      make: (k) => (k ? piece(13, 36, 10, 2) : piece(132, -53, 9, 9)),
+    },
     mirror: { // from the water at your feet to the far shore
       ground: false, sky: true, acts: [['pass', 'Look from near to far'], ['', 'Look round by yourself']],
       make: () => driven(piece(6, 0, 60, 4), (t) => {

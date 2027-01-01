@@ -56,6 +56,7 @@ function lakeSheet(land: Land, pictures: FieldPictures): { mesh: THREE.Mesh; box
   return { mesh: new THREE.Mesh(g, material), box };
 }
 
+const OVER = 0.03; // units: so far over the lake a stream melts into it
 const ACROSS = [-1, -0.33, 0.33, 1] as const;
 /** x across, y how far along, z how steep, w how wide. */
 function ribbon(land: Land, s: Stream): THREE.BufferGeometry {
@@ -73,9 +74,10 @@ function ribbon(land: Land, s: Stream): THREE.BufferGeometry {
     const steep = clamp(((a.y - b.y) / long - 0.12) * 1.6);
     const shore = land.map.lake(p.x, p.z);
     const melts = smooth(1.2, -1.6, shore); // into the lake
+    const top = (shore < 2.5 ? Math.max(p.y, OVER) : p.y) + steep * 0.12; // or the lake would cover it with a jagged edge
     for (const side of ACROSS) {
       const off = side * p.half * 1.04;
-      position.push(p.x - (dz / long) * off, p.y + steep * 0.12, p.z + (dx / long) * off);
+      position.push(p.x - (dz / long) * off, top, p.z + (dx / long) * off);
       flow.push(side, far, steep, p.half);
       fade.push(melts);
     }
