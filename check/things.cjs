@@ -89,6 +89,10 @@ play(4340 + part, 'catalogue.html?still', HERE, async (p, must) => {
     must('the last one asked for is the one shown', await painted() && await p.evaluate('catalogue.here && !document.querySelector("#cost").textContent.trim() && !document.querySelector("#word").textContent'));
   }
   if (part === 2) {
+    // the wheel of the mill goes round: its far rim is somewhere else a while later
+    await open('#mill-wheel');
+    const wheel = (rolled) => p.evaluate((r) => { const c = globalThis.catalogue; c.stage.state.rolled = r; c.draw(); return document.querySelector('#view').toDataURL(); }, rolled);
+    must('the mill wheel turns', await wheel(0) === await wheel(0) && await wheel(0) !== await wheel(.4));
     // without ?still, the animals of the garden go round on the spot
     await p.goto(p.url().replace(/\?still.*/, '#garden-ducks'));
     await p.waitForFunction(HERE, null, { timeout: 60000 });

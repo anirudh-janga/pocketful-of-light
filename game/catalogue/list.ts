@@ -7,7 +7,7 @@ import type { Flower } from '../garden/flowers.ts';
 
 /** How a thing is made, and so how it is read and drawn. */
 export type Made =
-  | { as: 'house'; model: string }
+  | { as: 'house'; model: string; wheel?: string }
   | { as: 'tree'; model: string }
   | { as: 'plant'; model: string }
   | { as: 'animal' }
@@ -39,7 +39,7 @@ export interface Item {
   left?: string;
 }
 
-const MADE = ['Neighbors', 'Houses', 'The train', 'Animals', 'Trees and plants', 'The garden', 'To set up in the garden', 'The room'] as const;
+const MADE = ['Neighbors', 'Houses and yards', 'The train', 'Animals', 'Trees and plants', 'The garden', 'To set up in the garden', 'The room'] as const;
 type Group = (typeof MADE)[number] | `Flowers from ${string}`;
 const from = (region: string): Group => `Flowers from ${region.replace(/^Med/, 'the Med')}`;
 export const GROUPS: readonly Group[] = [...MADE, ...REGIONS.map((r) => from(r.name))];
@@ -50,6 +50,7 @@ const POSES: readonly Look[] = [
   { name: 'Standing', pose: 'idle' }, { name: 'Waving', pose: 'talk' }, { name: 'Sitting', pose: 'sit' }, { name: 'For the camera', pose: 'sig' },
 ];
 const ROLL: readonly Look[] = [{ name: 'Standing still' }, { name: 'Rolling', rolling: true }];
+const TURN: readonly Look[] = [{ name: 'Turning', rolling: true }, { name: 'Standing still' }];
 const OLDER = 'Older than the new trees: its leaves are still to be drawn one by one.';
 
 const neighbor = (id: string, name: string, about: string): Item => (
@@ -88,9 +89,13 @@ export const ITEMS: readonly Item[] = [
   neighbor('teodor', 'Teodor', 'The miller, who also keeps the bees.'),
   neighbor('pia', 'Pia', 'The boat builder, down by the lake.'),
 
-  { id: 'bakery', name: 'Bakery', group: 'Houses', about: 'Marta’s shop, with loaves in the window.', made: { as: 'house', model: 'bakery' } },
-  { id: 'chalet', name: 'Log chalet', group: 'Houses', about: 'Notched logs on a stone foot, and a balcony under a deep roof.', made: { as: 'house', model: 'chalet' } },
-  { id: 'second-chalet', name: 'Second chalet', group: 'Houses', about: 'Honey-colored logs, cream shutters, and a blanket airing on the balcony.', made: { as: 'house', model: 'chalet2' } },
+  { id: 'bakery', name: 'Bakery', group: 'Houses and yards', about: 'Marta’s shop, with loaves in the window.', made: { as: 'house', model: 'bakery' } },
+  { id: 'chalet', name: 'Log chalet', group: 'Houses and yards', about: 'Notched logs on a stone foot, and a balcony under a deep roof.', made: { as: 'house', model: 'chalet' } },
+  { id: 'second-chalet', name: 'Second chalet', group: 'Houses and yards', about: 'Honey-colored logs, cream shutters, and a blanket airing on the balcony.', made: { as: 'house', model: 'chalet2' } },
+  { id: 'mill', name: 'Mill', group: 'Houses and yards', about: 'Teodor’s, with its wheel in the stream.', made: { as: 'house', model: 'mill', wheel: 'wheel' }, looks: TURN },
+  { id: 'mill-wheel', name: 'Mill wheel', group: 'Houses and yards', about: 'The water fills its buckets, and their weight turns it.', made: { as: 'house', model: 'wheel', wheel: 'wheel' }, looks: TURN },
+  { id: 'haystack', name: 'Haystack', group: 'Houses and yards', about: 'Hay from the summer, stacked outdoors for the winter.', made: { as: 'house', model: 'hay' } },
+  { id: 'hay-heap', name: 'Heap of hay', group: 'Houses and yards', about: 'Not stacked yet. Someone left a straw hat on the fork.', made: { as: 'house', model: 'haycock' } },
 
   { id: 'train', name: 'The whole train', group: 'The train', about: 'The engine and its three carriages, coupled.',
     made: { as: 'train', cars: ['loco', 'coach', 'dining', 'saloon'] }, looks: ROLL, from: -42 },
