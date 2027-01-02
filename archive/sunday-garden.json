@@ -1,0 +1,1078 @@
+{
+ "from": "sunday-garden, commit d854e81",
+ "flowers": "All 230 are in game/garden/flowers.json under the ids they had.",
+ "things": [
+  {
+   "id": "leaf-clump",
+   "name": "Leafy clump",
+   "size": "0.2–0.3 m tall",
+   "look": "Round, scalloped leaves overlapping in a low loose mound.",
+   "moves": "Bends with the gusts and sways back at 3.7 Hz (stem rule, 0.30 m tall), drawn at 1.0 Hz.",
+   "picture": "leaf-clump.jpg",
+   "now": "here",
+   "where": "flower book: hosta, lamb's ear and the leaves of every flower"
+  },
+  {
+   "id": "leaf-grass",
+   "name": "Grass tuft",
+   "size": "0.25–0.4 m tall",
+   "look": "A clump of long arching blades with fine, silky plumes standing over it.",
+   "moves": "Bends with the gusts and sways back at 2.7 Hz (stem rule, 0.40 m tall), drawn at 0.9 Hz.",
+   "picture": "grass.jpg",
+   "now": "here",
+   "where": "flower book: grass, hakone grass"
+  },
+  {
+   "id": "leaf-fern",
+   "name": "Bed fern",
+   "size": "0.3–0.5 m tall",
+   "look": "Fronds spread like a shuttlecock, each cut into many narrow leaflets that shorten to a point.",
+   "moves": "Bends with the gusts and sways back at 2.2 Hz (stem rule, 0.50 m tall), drawn at 0.9 Hz.",
+   "picture": "fern.jpg",
+   "now": "here",
+   "where": "flower book: fern, painted fern"
+  },
+  {
+   "id": "leaf-hosta",
+   "name": "Hosta leaves",
+   "size": "0.3–0.5 m tall",
+   "look": "Overlapping broad pointed leaves with deep ribs from stalk to tip.",
+   "moves": "Bends with the gusts and sways back at 2.7 Hz (stem rule, 0.40 m tall), drawn at 0.9 Hz.",
+   "picture": "hosta.jpg",
+   "now": "here",
+   "where": "flower book: hosta"
+  },
+  {
+   "id": "leaf-silver",
+   "name": "Silver leaves",
+   "size": "0.15–0.3 m tall",
+   "look": "Thick, tongue-shaped, white-felted leaves in loose rosettes.",
+   "moves": "Bends with the gusts and sways back at 5.5 Hz (stem rule, 0.20 m tall), drawn at 1.2 Hz.",
+   "picture": "lambs-ear.jpg",
+   "now": "here",
+   "where": "flower book: lamb's ear"
+  },
+  {
+   "id": "leaf-box",
+   "name": "Clipped box",
+   "size": "0.3–0.5 m across",
+   "look": "Small oval leaves in pairs, glossy, packed close; lighter new growth.",
+   "moves": "Bends with the gusts and sways back at 2.7 Hz (stem rule, 0.40 m tall), drawn at 0.9 Hz.",
+   "picture": "box-ball.jpg",
+   "now": "here",
+   "where": "flower book: box ball"
+  },
+  {
+   "id": "vine-rose",
+   "name": "Climbing rose",
+   "size": "as tall as what it climbs, up to about 5 m",
+   "look": "A quartered, many-petalled pink rose; the bloom hangs a little on its stem.",
+   "moves": "Held by what it climbs, so it does not sway; it grows a little at a time.",
+   "picture": "rose-climber.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "vine-clematis",
+   "name": "Clematis",
+   "size": "as tall as what it climbs, up to about 5 m",
+   "look": "Six broad pointed petals laid flat, a stripe down each, round a pale brush.",
+   "moves": "Held by what it climbs, so it does not sway; it grows a little at a time.",
+   "picture": "vine-clematis.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "vine-honeysuckle",
+   "name": "Honeysuckle",
+   "size": "as tall as what it climbs, up to about 5 m",
+   "look": "A ring of long curved tubes, each split into a wide upper lip and a narrow lower one, stamens far out.",
+   "moves": "Held by what it climbs, so it does not sway; it grows a little at a time.",
+   "picture": "vine-honeysuckle.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "vine-ivy",
+   "name": "Ivy",
+   "size": "as tall as what it climbs, up to about 5 m",
+   "look": "Five-pointed leaves with pale veins, lying flat against the bark.",
+   "moves": "Held by what it climbs, so it does not sway; it grows a little at a time.",
+   "picture": "vine-ivy.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "vine-wisteria",
+   "name": "Wisteria",
+   "size": "as tall as what it climbs, up to about 5 m",
+   "look": "Hanging bunches of pea flowers, broad at the top and pointed at the foot; leaves of paired leaflets.",
+   "moves": "Held by what it climbs, so it does not sway; it grows a little at a time.",
+   "picture": "vine-wisteria.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "tree-broadleaf",
+   "name": "Broadleaf tree",
+   "size": "8–11 m in the garden (woodland trees reach 20 m and more)",
+   "look": "A crown of many rounded masses of leaf with gaps of shadow between them.",
+   "moves": "Bends with the gusts and sways back at 0.3 Hz (stem rule, 10.00 m tall).",
+   "picture": "tree-broadleaf.jpg",
+   "now": "here",
+   "where": "the wood round the garden: oak"
+  },
+  {
+   "id": "tree-birch",
+   "name": "Birch",
+   "size": "8–11 m in the garden",
+   "look": "Slim white trunks; small light leaves in thin, hanging sprays.",
+   "moves": "Bends with the gusts and sways back at 0.3 Hz (stem rule, 10.00 m tall).",
+   "picture": "tree-birch.jpg",
+   "now": "here",
+   "where": "the wood round the garden: birch"
+  },
+  {
+   "id": "tree-pine",
+   "name": "Fir",
+   "size": "8–11 m in the garden",
+   "look": "Branches in tiers that sweep down and up again, ragged at the edges, shadow between.",
+   "moves": "Bends with the gusts and sways back at 0.3 Hz (stem rule, 10.00 m tall).",
+   "picture": "tree-pine.jpg",
+   "now": "here",
+   "where": "the wood round the garden: fir and young fir"
+  },
+  {
+   "id": "tree-bush",
+   "name": "Bush",
+   "size": "1–2 m",
+   "look": "Broad leaves held out in layers, light through the edges, dark gaps between.",
+   "moves": "Bends with the gusts and sways back at 0.3 Hz (stem rule, 10.00 m tall).",
+   "picture": "tree-bush.jpg",
+   "now": "here",
+   "where": "flower book: the shrubs"
+  },
+  {
+   "id": "wood-fern",
+   "name": "Wood fern",
+   "size": "0.4–0.8 m tall",
+   "look": "Fronds spread like a shuttlecock, each cut into many narrow leaflets that shorten to a point.",
+   "moves": "Bends with the gusts and sways back at 1.8 Hz (stem rule, 0.60 m tall), drawn at 0.8 Hz.",
+   "picture": "fern.jpg",
+   "now": "here",
+   "where": "flower book: fern"
+  },
+  {
+   "id": "mushrooms",
+   "name": "Mushrooms",
+   "size": "5–15 cm tall",
+   "look": "Fly agaric: a scarlet cap, domed then flat, flecked with white; white gills, a skirt on the stem and a swollen foot.",
+   "moves": "Stands still.",
+   "picture": "mushrooms.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "meadow-disc",
+   "name": "Meadow daisies",
+   "size": "0.1–0.3 m tall",
+   "look": "White rays round a yellow disc, many to a clump, at every height.",
+   "moves": "Bends with the gusts and sways back at 1.8 Hz (stem rule, 0.60 m tall), drawn at 0.8 Hz.",
+   "picture": "meadow-disc.jpg",
+   "now": "here",
+   "where": "wild flowers in the lawn: daisy"
+  },
+  {
+   "id": "meadow-cup",
+   "name": "Meadow cups",
+   "size": "0.1–0.3 m tall",
+   "look": "Little glossy yellow cups on thin branching stems, well apart.",
+   "moves": "Bends with the gusts and sways back at 1.8 Hz (stem rule, 0.60 m tall), drawn at 0.8 Hz.",
+   "picture": "meadow-cup.jpg",
+   "now": "here",
+   "where": "wild flowers in the lawn: poppy, crocus"
+  },
+  {
+   "id": "meadow-bell",
+   "name": "Meadow bells",
+   "size": "0.1–0.3 m tall",
+   "look": "Pale violet bells nodding from hair-thin stems.",
+   "moves": "Bends with the gusts and sways back at 1.8 Hz (stem rule, 0.60 m tall), drawn at 0.8 Hz.",
+   "picture": "meadow-bell.jpg",
+   "now": "here",
+   "where": "wild flowers in the lawn: harebell"
+  },
+  {
+   "id": "meadow-spray",
+   "name": "Meadow sprays",
+   "size": "0.1–0.3 m tall",
+   "look": "Flat lacy heads of tiny white flowers above ferny leaves.",
+   "moves": "Bends with the gusts and sways back at 1.8 Hz (stem rule, 0.60 m tall), drawn at 0.8 Hz.",
+   "picture": "meadow-spray.jpg",
+   "now": "here",
+   "where": "wild flowers in the lawn: cowslip"
+  },
+  {
+   "id": "meadow-speck",
+   "name": "Lawn speckles",
+   "size": "1–2 cm across",
+   "look": "Tiny pale blue faces scattered close over low leaves.",
+   "moves": "Bends with the gusts and sways back at 1.8 Hz (stem rule, 0.60 m tall), drawn at 0.8 Hz.",
+   "picture": "meadow-speck.jpg",
+   "now": "here",
+   "where": "wild flowers in the lawn: sweet violet"
+  },
+  {
+   "id": "clover",
+   "name": "Path clover",
+   "size": "5–12 cm tall",
+   "look": "Three round leaflets, each with a pale chevron; a ball of small white pea flowers.",
+   "moves": "Bends with the gusts and sways back at 1.8 Hz (stem rule, 0.60 m tall), drawn at 0.8 Hz.",
+   "picture": "clover.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "path-daisy",
+   "name": "Path daisies",
+   "size": "5–12 cm tall",
+   "look": "Many white rays in two loose rows, laid flat; a domed yellow disc of tiny buds.",
+   "moves": "Bends with the gusts and sways back at 1.8 Hz (stem rule, 0.60 m tall), drawn at 0.8 Hz.",
+   "picture": "daisy.jpg",
+   "now": "here",
+   "where": "wild flowers in the lawn: daisy"
+  },
+  {
+   "id": "lily-pad",
+   "name": "Lily pad",
+   "size": "15–30 cm across",
+   "look": "Many rows of narrow white petals opening to a star round a brush of gold stamens.",
+   "moves": "Floats: it stays with the level of the water.",
+   "picture": "waterlily.jpg",
+   "now": "here",
+   "where": "flower book: waterlily"
+  },
+  {
+   "id": "pond-lily",
+   "name": "Pond lily",
+   "size": "15–30 cm across",
+   "look": "Many rows of narrow white petals opening to a star round a brush of gold stamens.",
+   "moves": "Floats: it stays with the level of the water.",
+   "picture": "waterlily.jpg",
+   "now": "here",
+   "where": "flower book: waterlily"
+  },
+  {
+   "id": "reeds",
+   "name": "Reeds",
+   "size": "1–2 m tall",
+   "look": "Tall flat blades with brown velvet cylinders on stiff stems, a thin spike above each.",
+   "moves": "Bends with the gusts and sways back at 1.8 Hz (stem rule, 0.60 m tall), drawn at 0.8 Hz.",
+   "picture": "reeds.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "drift-spring",
+   "name": "Blossom petal",
+   "size": "3–4.5 cm in the garden (a cherry petal is about 1.5 cm)",
+   "look": "Broad pale pink petals, each notched at the tip.",
+   "moves": "Falls 0.78 m/s in still air (drawn at 0.8 of it), swinging from side to side.",
+   "picture": "drift-spring.jpg",
+   "now": "left out",
+   "why": "Nothing blows about in the view from above: Anirudh asked for no wind there."
+  },
+  {
+   "id": "drift-summer",
+   "name": "Drifting seed",
+   "size": "2.6–3.6 cm",
+   "look": "Seeds hung under parachutes of fine white hairs.",
+   "moves": "Drifts on the wind, sinking 0.12 m/s (judged by eye).",
+   "picture": "drift-summer.jpg",
+   "now": "left out",
+   "why": "Nothing blows about in the view from above: Anirudh asked for no wind there."
+  },
+  {
+   "id": "drift-autumn",
+   "name": "Falling leaf",
+   "size": "5–7.5 cm",
+   "look": "Fallen maple leaves, five pointed lobes, red to gold and curling.",
+   "moves": "Falls 1 m/s in still air (drawn at 0.85 of it), swinging from side to side.",
+   "picture": "drift-autumn.jpg",
+   "now": "left out",
+   "why": "Nothing blows about in the view from above: Anirudh asked for no wind there."
+  },
+  {
+   "id": "butterfly-monarch",
+   "name": "Monarch",
+   "size": "95 mm across the wings",
+   "look": "Orange with thick black veins, a black border holding two rows of white dots.",
+   "moves": "Beats its wings 10.1 times a second, drawn at 8.4 a second, through 103°, and glides a fifth of the time.",
+   "picture": "butterfly-monarch.jpg",
+   "now": "here",
+   "where": "in the garden (orange)"
+  },
+  {
+   "id": "butterfly-swallowtail",
+   "name": "Swallowtail",
+   "size": "75 mm across the wings",
+   "look": "Cream and black, veins drawn in black, a blue band and a red spot on the hind wing, a short tail.",
+   "moves": "Beats its wings 10.7 times a second, drawn at 8.5 a second, through 103°, and glides a fifth of the time.",
+   "picture": "butterfly-swallowtail.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "butterfly-blue-morpho",
+   "name": "Blue morpho",
+   "size": "120 mm across the wings",
+   "look": "Shining blue broadly edged in black, with a row of white dots.",
+   "moves": "Beats its wings 9.6 times a second, drawn at 8.3 a second, through 103°, and glides a fifth of the time.",
+   "picture": "butterfly-blue-morpho.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "butterfly-painted-lady",
+   "name": "Painted lady",
+   "size": "60 mm across the wings",
+   "look": "Salmon-orange with black patches, black wingtips spotted white, a row of dots on the hind wing.",
+   "moves": "Beats its wings 11.3 times a second, drawn at 8.6 a second, through 103°, and glides a fifth of the time.",
+   "picture": "butterfly-painted-lady.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "butterfly-cabbage-white",
+   "name": "Cabbage white",
+   "size": "46 mm across the wings",
+   "look": "White with a dark tip and one or two black spots on the forewing; a dusky body.",
+   "moves": "Beats its wings 12.0 times a second, drawn at 8.7 a second, through 103°, and glides a fifth of the time.",
+   "picture": "butterfly-cabbage-white.jpg",
+   "now": "here",
+   "where": "in the garden (cream)"
+  },
+  {
+   "id": "butterfly-brimstone",
+   "name": "Brimstone",
+   "size": "67 mm across the wings",
+   "look": "Pale green-yellow, wings shaped like a leaf with a point on each, one small orange dot.",
+   "moves": "Beats its wings 11.0 times a second, drawn at 8.5 a second, through 103°, and glides a fifth of the time.",
+   "picture": "butterfly-brimstone.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "butterfly-orange-tip",
+   "name": "Orange tip",
+   "size": "45 mm across the wings",
+   "look": "White, the outer half of the forewing orange with a thin dark tip and a small black dot.",
+   "moves": "Beats its wings 12.1 times a second, drawn at 8.7 a second, through 103°, and glides a fifth of the time.",
+   "picture": "butterfly-orange-tip.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "butterfly-peacock",
+   "name": "Peacock",
+   "size": "68 mm across the wings",
+   "look": "Rust red with four big eyespots, yellow and blue, and a dusky edge.",
+   "moves": "Beats its wings 11.0 times a second, drawn at 8.5 a second, through 103°, and glides a fifth of the time.",
+   "picture": "butterfly-peacock.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "butterfly-red-admiral",
+   "name": "Red admiral",
+   "size": "54 mm across the wings",
+   "look": "Black, a red band across each forewing and along the hind edge, white spots at the tip.",
+   "moves": "Beats its wings 11.6 times a second, drawn at 8.6 a second, through 103°, and glides a fifth of the time.",
+   "picture": "butterfly-red-admiral.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "butterfly-common-blue",
+   "name": "Common blue",
+   "size": "32 mm across the wings",
+   "look": "Violet-blue with a thin black line and a white fringe.",
+   "moves": "Beats its wings 13.1 times a second, drawn at 8.8 a second, through 103°, and glides a fifth of the time.",
+   "picture": "butterfly-common-blue.jpg",
+   "now": "here",
+   "where": "in the garden (blue)"
+  },
+  {
+   "id": "butterfly-small-copper",
+   "name": "Small copper",
+   "size": "30 mm across the wings",
+   "look": "Bright copper forewings with square black spots and a dark border; dark hind wings with a copper band.",
+   "moves": "Beats its wings 13.3 times a second, drawn at 8.9 a second, through 103°, and glides a fifth of the time.",
+   "picture": "butterfly-small-copper.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "butterfly-glasswing",
+   "name": "Glasswing",
+   "size": "58 mm across the wings",
+   "look": "Clear wings with dark veins and a brown border, a white bar near the tip.",
+   "moves": "Beats its wings 11.4 times a second, drawn at 8.6 a second, through 103°, and glides a fifth of the time.",
+   "picture": "butterfly-glasswing.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "bee-honeybee",
+   "name": "Honeybee",
+   "size": "13–16 mm long",
+   "look": "Slim, amber and dark-brown bands, a furry tan thorax, clear veined wings folded back.",
+   "moves": "Beats its wings 230 times a second, drawn at 15.7 a second, through 90°. Its hum is that same note.",
+   "picture": "bee-honeybee.jpg",
+   "now": "here",
+   "where": "in the garden"
+  },
+  {
+   "id": "bee-bumblebee",
+   "name": "Bumblebee",
+   "size": "15–22 mm long",
+   "look": "Round and furry: a gold collar, a gold band, a white tail, smoky wings.",
+   "moves": "Beats its wings 155 times a second, drawn at 14.5 a second, through 116°. Its hum is that same note.",
+   "picture": "bee-bumblebee.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "bee-mason-bee",
+   "name": "Mason bee",
+   "size": "10–13 mm long",
+   "look": "Rusty fur all over the body, a dark head, long antennae.",
+   "moves": "Beats its wings 235 times a second, drawn at 15.7 a second, through 100°. Its hum is that same note.",
+   "picture": "bee-mason-bee.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "dragonfly-azure-damsel",
+   "name": "Azure damsel",
+   "size": "35 mm long",
+   "look": "A needle-thin body, sky blue ringed with black; narrow wings folded along the back.",
+   "moves": "Beats its wings 20 times a second, drawn at 9.6 a second, through 120°, the back pair 120° behind the front.",
+   "picture": "dragonfly-azure-damsel.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "dragonfly-broad-bodied-chaser",
+   "name": "Broad-bodied chaser",
+   "size": "45 mm long",
+   "look": "A broad, flat, powder-blue body, brown thorax, dark patches at the root of each wing.",
+   "moves": "Beats its wings 28 times a second, drawn at 10.3 a second, through 85°, the back pair 120° behind the front.",
+   "picture": "dragonfly-broad-bodied-chaser.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "dragonfly-common-darter",
+   "name": "Common darter",
+   "size": "40 mm long",
+   "look": "A slender orange-red body, clear wings held forward, a small red spot at each tip.",
+   "moves": "Beats its wings 38.7 times a second, drawn at 11.0 a second, through 90.5°, the back pair 120° behind the front.",
+   "picture": "dragonfly-common-darter.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "dragonfly-emperor",
+   "name": "Emperor",
+   "size": "78 mm long",
+   "look": "A long blue body with a dark line down it, an apple-green thorax, large clear wings.",
+   "moves": "Beats its wings 38 times a second, drawn at 10.9 a second, through 80°, the back pair 120° behind the front.",
+   "picture": "dragonfly-emperor.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "fireflies",
+   "name": "Fireflies",
+   "size": "1–1.5 cm (drawn as a glow)",
+   "look": "A glow-worm: the last segments of the body shine yellow-green.",
+   "moves": "One flash of 0.8 s every 5–7 s, given while it climbs, so the light draws a J.",
+   "picture": "fireflies.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "bird-robin",
+   "name": "Robin",
+   "size": "21 cm across the wings, 19 g",
+   "look": "Orange face and breast edged with grey, olive-brown back, white belly, thin dark beak.",
+   "moves": "Beats its wings 14.4 times a second, drawn at 9.0 a second (Pennycuick's rule), a few beats and then a bound with the wings shut.",
+   "picture": "bird-robin.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "bird-blue-tit",
+   "name": "Blue tit",
+   "size": "19 cm across the wings, 11 g",
+   "look": "A blue cap, white cheeks, a dark line through the eye, yellow breast, blue wings.",
+   "moves": "Beats its wings 14.0 times a second, drawn at 8.9 a second (Pennycuick's rule), a few beats and then a bound with the wings shut.",
+   "picture": "bird-blue-tit.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "bird-sparrow",
+   "name": "Sparrow",
+   "size": "22 cm across the wings, 31 g",
+   "look": "Grey crown, chestnut behind the eye, a black bib, streaked brown wings, a stout beak.",
+   "moves": "Beats its wings 16.0 times a second, drawn at 9.2 a second (Pennycuick's rule), a few beats and then a bound with the wings shut.",
+   "picture": "bird-sparrow.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "bird-goldfinch",
+   "name": "Goldfinch",
+   "size": "23 cm across the wings, 17 g",
+   "look": "A red face, white cheeks, black crown; a broad gold bar on black wings; long pale beak.",
+   "moves": "Beats its wings 11.8 times a second, drawn at 8.6 a second (Pennycuick's rule), a few beats and then a bound with the wings shut.",
+   "picture": "bird-goldfinch.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "bird-blackbird",
+   "name": "Blackbird",
+   "size": "36 cm across the wings, 100 g",
+   "look": "All black with a gold beak and a gold ring round the eye; a long tail.",
+   "moves": "Beats its wings 11.2 times a second, drawn at 8.5 a second (Pennycuick's rule), a few beats and then a bound with the wings shut.",
+   "picture": "bird-blackbird.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "hummingbird-ruby-throated",
+   "name": "Ruby-throated hummingbird",
+   "size": "7–9 cm long, 8–11 cm across the wings",
+   "look": "Green back, a throat that shines ruby over a white breast; a needle beak.",
+   "moves": "Beats its wings 41 times a second, drawn at 11.1 a second, through 112°, hovering or darting alike. (Measured on the rufous; used for all four.)",
+   "picture": "hummingbird-ruby-throated.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "hummingbird-violet-green",
+   "name": "Violet-green hummingbird",
+   "size": "7–9 cm long, 8–11 cm across the wings",
+   "look": "Glittering green with a violet patch on the breast and at the ear.",
+   "moves": "Beats its wings 41 times a second, drawn at 11.1 a second, through 112°, hovering or darting alike. (Measured on the rufous; used for all four.)",
+   "picture": "hummingbird-violet-green.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "hummingbird-rufous",
+   "name": "Rufous hummingbird",
+   "size": "7–9 cm long, 8–11 cm across the wings",
+   "look": "Rust orange all over, a flaming orange-red throat, white upper breast.",
+   "moves": "Beats its wings 41 times a second, drawn at 11.1 a second, through 112°, hovering or darting alike. (Measured on the rufous; used for all four.)",
+   "picture": "hummingbird-rufous.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "hummingbird-emerald",
+   "name": "Emerald hummingbird",
+   "size": "7–9 cm long, 8–11 cm across the wings",
+   "look": "Emerald all over, a blue-green throat, a red beak with a dark tip.",
+   "moves": "Beats its wings 41 times a second, drawn at 11.1 a second, through 112°, hovering or darting alike. (Measured on the rufous; used for all four.)",
+   "picture": "hummingbird-emerald.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "bird-overhead",
+   "name": "Bird overhead",
+   "size": "about 0.25 m long, drawn 2.1 times life",
+   "look": "Wings spread and swept, feather tips parted, the tail fanned.",
+   "moves": "Beats its wings 11.2 times a second, drawn at 8.5 a second, as a blackbird does, and glides between.",
+   "picture": "bird-overhead.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "duck-drake",
+   "name": "Drake",
+   "size": "50–65 cm long, 81–98 cm across the wings",
+   "look": "Glossy green head, a white collar, chestnut breast, pale grey sides, black tail with curled feathers, yellow bill.",
+   "moves": "Swims no faster than its hull speed, 0.72 m/s; flies at 7.4 beats a second (Pennycuick's rule).",
+   "picture": "duck-drake.jpg",
+   "now": "here",
+   "where": "on the pond"
+  },
+  {
+   "id": "duck-hen",
+   "name": "Hen",
+   "size": "50–65 cm long, 81–98 cm across the wings",
+   "look": "Mottled brown all over, a dark line through the eye, an orange bill, a blue patch edged with white on the wing.",
+   "moves": "Swims no faster than its hull speed, 0.72 m/s; flies at 7.4 beats a second (Pennycuick's rule).",
+   "picture": "duck-hen.jpg",
+   "now": "here",
+   "where": "on the pond"
+  },
+  {
+   "id": "duck-white",
+   "name": "White duck",
+   "size": "50–65 cm long, 81–98 cm across the wings",
+   "look": "Pure white, an orange bill and orange legs, body held level.",
+   "moves": "Swims no faster than its hull speed, 0.72 m/s; flies at 7.4 beats a second (Pennycuick's rule).",
+   "picture": "duck-white.jpg",
+   "now": "here",
+   "where": "on the pond"
+  },
+  {
+   "id": "duck-chick",
+   "name": "Duckling",
+   "size": "about 15 cm long",
+   "look": "Dark brown down above, yellow below, a dark line through the eye.",
+   "moves": "Paddles 3.78 strokes a second, its head nodding in time.",
+   "picture": "duck-chick.jpg",
+   "now": "here",
+   "where": "on the pond, behind their mother"
+  },
+  {
+   "id": "duck-whitechick",
+   "name": "White duckling",
+   "size": "about 15 cm long",
+   "look": "All-over yellow down and a pinkish bill (the one on the left).",
+   "moves": "Paddles 3.78 strokes a second, its head nodding in time.",
+   "picture": "duck-whitechick.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "bunny",
+   "name": "Bunny",
+   "size": "36–38 cm long",
+   "look": "A rounded back, big haunches, long ears held up, a dark eye set at the side, a grizzled coat.",
+   "moves": "Leaps as a thrown thing does: t seconds in the air carry it g·t²/8 high.",
+   "picture": "bunny.jpg",
+   "now": "here",
+   "where": "on the lawn, in two coats"
+  },
+  {
+   "id": "bunny-baby",
+   "name": "Baby bunny",
+   "size": "about 20 cm long",
+   "look": "A short round body, ears shorter than the head is long.",
+   "moves": "Leaps as a thrown thing does: t seconds in the air carry it g·t²/8 high.",
+   "picture": "bunny-baby.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "fish-1",
+   "name": "Golden orange koi",
+   "size": "40–60 cm long",
+   "look": "A long, rounded back seen from above, side fins spread like fans, a forked tail that sways.",
+   "moves": "Beats its tail once for each 0.7 of its length it swims, sweeping 0.2 of its length from side to side.",
+   "picture": "fish-1.jpg",
+   "now": "here",
+   "where": "in the pond (gold)"
+  },
+  {
+   "id": "fish-2",
+   "name": "White koi with red",
+   "size": "40–60 cm long",
+   "look": "White with sharp-edged patches of red-orange along the back.",
+   "moves": "Beats its tail once for each 0.7 of its length it swims, sweeping 0.2 of its length from side to side.",
+   "picture": "fish-2.jpg",
+   "now": "here",
+   "where": "in the pond (white and red)"
+  },
+  {
+   "id": "fish-3",
+   "name": "Yellow koi",
+   "size": "40–60 cm long",
+   "look": "Clear yellow with a net of scales, paler fins, short barbels.",
+   "moves": "Beats its tail once for each 0.7 of its length it swims, sweeping 0.2 of its length from side to side.",
+   "picture": "fish-3.jpg",
+   "now": "here",
+   "where": "in the pond (dark, in place of yellow)"
+  },
+  {
+   "id": "fish-4",
+   "name": "White koi, red and black",
+   "size": "40–60 cm long",
+   "look": "White with sharp-edged patches of red-orange along the back.",
+   "moves": "Beats its tail once for each 0.7 of its length it swims, sweeping 0.2 of its length from side to side.",
+   "picture": "fish-2.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "cottage",
+   "name": "The cottage",
+   "size": "about 6 m to the ridge",
+   "look": "A shingled cottage with a porch; greenery crowding the door and arch, thickest low down.",
+   "moves": "Stands still; the smoke rises from its chimney and leans with the wind.",
+   "picture": "cottage-climbers.jpg",
+   "now": "here",
+   "where": "the traveler's own house, with a room to go into"
+  },
+  {
+   "id": "cottage-climbers",
+   "name": "The cottage in flower",
+   "size": "about 6 m to the ridge",
+   "look": "A shingled cottage with a porch; greenery crowding the door and arch, thickest low down.",
+   "moves": "Stands still; the smoke rises from its chimney and leans with the wind.",
+   "picture": "cottage-climbers.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "gazebo",
+   "name": "Gazebo",
+   "size": "life size, judged by eye",
+   "look": "Slim posts, a pointed many-sided roof with a finial, open sides, set down in the grass.",
+   "moves": "Stands still.",
+   "picture": "gazebo.jpg",
+   "now": "here",
+   "where": "to set up: summer house"
+  },
+  {
+   "id": "bench",
+   "name": "Bench",
+   "size": "life size, judged by eye",
+   "look": "A curved wooden back with upright slats, set among plants.",
+   "moves": "Stands still.",
+   "picture": "bench.jpg",
+   "now": "here",
+   "where": "to set up"
+  },
+  {
+   "id": "lantern",
+   "name": "Lantern",
+   "size": "life size, judged by eye",
+   "look": "A lamp on a slim post, standing over the lawn.",
+   "moves": "Stands still.",
+   "picture": "lantern.jpg",
+   "now": "here",
+   "where": "to set up: garden lamp"
+  },
+  {
+   "id": "birdhouse",
+   "name": "Birdhouse",
+   "size": "life size, judged by eye",
+   "look": "Plain boards, a roof that overhangs the front, a round hole near the top.",
+   "moves": "Stands still.",
+   "picture": "birdhouse.jpg",
+   "now": "here",
+   "where": "to set up"
+  },
+  {
+   "id": "flag",
+   "name": "Flag",
+   "size": "life size, judged by eye",
+   "look": "Held along one side only; the cloth hangs in folds from the upper corner.",
+   "moves": "A simulated cloth; its ripple runs at f = 0.2 · wind / sweep.",
+   "picture": "flag.jpg",
+   "now": "here",
+   "where": "to set up"
+  },
+  {
+   "id": "chimes",
+   "name": "Wind chimes",
+   "size": "tubes 28–48 cm",
+   "look": "Tubes hung on strings, each a little shorter than the last.",
+   "moves": "Each tube swings as a pendulum. Its length sets its note, f ∝ 1/L², with the overtones of a free tube.",
+   "now": "here",
+   "where": "to set up"
+  },
+  {
+   "id": "fence-picket",
+   "name": "Picket fence",
+   "size": "fences about 1 m, edgings about 0.3 m",
+   "look": "White upright boards with gaps between, cast a little unevenly along the slope.",
+   "moves": "Stands still.",
+   "picture": "fence-picket.jpg",
+   "now": "here",
+   "where": "to set up: white fence"
+  },
+  {
+   "id": "fence-rustic",
+   "name": "Rustic fence",
+   "size": "fences about 1 m, edgings about 0.3 m",
+   "look": "Rough split rails, silvered by weather, no two the same thickness.",
+   "moves": "Stands still.",
+   "picture": "fence-rustic.jpg",
+   "now": "here",
+   "where": "to set up: rail fence"
+  },
+  {
+   "id": "fence-hedge",
+   "name": "Hedge",
+   "size": "hedge about 1 m, edging about 0.3 m",
+   "look": "Small oval leaves in pairs, glossy, packed close; lighter new growth.",
+   "moves": "Bends with the gusts and sways back at 1.8 Hz (stem rule, 0.60 m tall), drawn at 0.8 Hz.",
+   "picture": "box-ball.jpg",
+   "now": "here",
+   "where": "to set up: hedge"
+  },
+  {
+   "id": "fence-wall",
+   "name": "Dry stone wall",
+   "size": "fences about 1 m, edgings about 0.3 m",
+   "look": "Flat uneven stones laid without mortar, dark gaps, plants rooted in the joints.",
+   "moves": "Stands still.",
+   "picture": "fence-wall.jpg",
+   "now": "here",
+   "where": "to set up: stone wall"
+  },
+  {
+   "id": "fence-box-edge",
+   "name": "Box edging",
+   "size": "hedge about 1 m, edging about 0.3 m",
+   "look": "Small oval leaves in pairs, glossy, packed close; lighter new growth.",
+   "moves": "Bends with the gusts and sways back at 1.8 Hz (stem rule, 0.60 m tall), drawn at 0.8 Hz.",
+   "picture": "box-ball.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "fence-stone-edge",
+   "name": "Stone edging",
+   "size": "fences about 1 m, edgings about 0.3 m",
+   "look": "Flat uneven stones laid without mortar, dark gaps, plants rooted in the joints.",
+   "moves": "Stands still.",
+   "picture": "fence-wall.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "fence-brick-edge",
+   "name": "Brick edging",
+   "size": "fences about 1 m, edgings about 0.3 m",
+   "look": "Bricks laid close in rows, each a slightly different red, edges worn.",
+   "moves": "Stands still.",
+   "picture": "fence-brick-edge.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "fence-willow-edge",
+   "name": "Willow edging",
+   "size": "fences about 1 m, edgings about 0.3 m",
+   "look": "A basket, for its weave: each strip passes over one upright and under the next, and the next row does the opposite.",
+   "moves": "Stands still.",
+   "picture": "fence-willow-edge.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "fence-picket-edge",
+   "name": "Little picket edging",
+   "size": "fences about 1 m, edgings about 0.3 m",
+   "look": "White upright boards with gaps between, cast a little unevenly along the slope.",
+   "moves": "Stands still.",
+   "picture": "fence-picket.jpg",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "id": "bridge",
+   "name": "Footbridge",
+   "size": "life size, judged by eye",
+   "look": "Plank deck, simple log posts and rails, stepping up onto it.",
+   "moves": "Stands still.",
+   "picture": "bridge.jpg",
+   "now": "here",
+   "where": "to set up: little bridge"
+  },
+  {
+   "id": "path",
+   "name": "Stone path",
+   "size": "life size, judged by eye",
+   "look": "Flat stones of every size and shape, turf and earth showing between them.",
+   "moves": "Stands still.",
+   "picture": "path.jpg",
+   "now": "here",
+   "where": "to dig: garden path, of gravel"
+  },
+  {
+   "id": "pond",
+   "name": "Pond",
+   "size": "as large as it is dug",
+   "look": "Dark still water, reeds crowding the edge, trees mirrored.",
+   "moves": "Small waves run with the wind, and rings spread from whatever touches it (speeds judged by eye).",
+   "picture": "pond.jpg",
+   "now": "here",
+   "where": "to dig, and the large one behind the house"
+  },
+  {
+   "id": "lawn",
+   "name": "Lawn",
+   "size": "life size, judged by eye",
+   "look": "Blades leaning every way, light tips over a darker base.",
+   "moves": "Bends with each gust as it passes over.",
+   "picture": "lawn.jpg",
+   "now": "here",
+   "where": "the garden"
+  },
+  {
+   "id": "stone-step",
+   "name": "Stepping stone",
+   "size": "life size, judged by eye",
+   "look": "Flat stones of every size and shape, turf and earth showing between them.",
+   "moves": "Stands still.",
+   "picture": "path.jpg",
+   "now": "here",
+   "where": "in the garden, from the path to the landing"
+  },
+  {
+   "id": "stone-shore",
+   "name": "Shore stone",
+   "size": "life size, judged by eye",
+   "look": "Rounded, uneven stones tumbled along the bank down into the water.",
+   "moves": "Stands still.",
+   "picture": "stone-shore.jpg",
+   "now": "here",
+   "where": "round the pond"
+  },
+  {
+   "id": "boulder",
+   "name": "Boulder",
+   "size": "life size, judged by eye",
+   "look": "A rounded back, patched with pale lichen, moss creeping up from below.",
+   "moves": "Stands still.",
+   "picture": "boulder.jpg",
+   "now": "here",
+   "where": "to set up: stones"
+  }
+ ],
+ "features": [
+  {
+   "what": "Planting one flower, a clump or a drift",
+   "now": "here",
+   "where": "the tray, game/garden/tray.ts"
+  },
+  {
+   "what": "The flower book, by region",
+   "now": "here",
+   "where": "game/garden/book.ts, and by season and color as well"
+  },
+  {
+   "what": "Mixtures of each region, of the season and of water flowers",
+   "now": "here",
+   "where": "game/garden/mixes.ts"
+  },
+  {
+   "what": "Undo",
+   "now": "here",
+   "where": "and doing it again"
+  },
+  {
+   "what": "Erasing",
+   "now": "here",
+   "where": "Remove, and Fill in for what was dug"
+  },
+  {
+   "what": "Ponds and paths drawn with a finger",
+   "now": "here",
+   "where": "game/garden/dig.ts"
+  },
+  {
+   "what": "Fences, walls and hedges along a stroke",
+   "now": "here",
+   "where": "game/garden/built.ts"
+  },
+  {
+   "what": "The garden is kept on the device",
+   "now": "here",
+   "where": "game/garden/beds.ts"
+  },
+  {
+   "what": "Gardens planted in Sunday Garden",
+   "now": "here",
+   "where": "The flower book plants them here again if it is opened in the browser that kept them: both games live at the same address. game/garden/brought.ts"
+  },
+  {
+   "what": "The time of day, and lamps at night",
+   "now": "here",
+   "where": "the slider under the garden"
+  },
+  {
+   "what": "Sounds of day, night and water",
+   "now": "here",
+   "where": "game/garden/sound.ts"
+  },
+  {
+   "what": "Walking about in the garden",
+   "now": "here",
+   "where": "from above; on foot and through the camera comes with the models of the flowers"
+  },
+  {
+   "what": "A picture of the garden",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "what": "Soft sounds for each thing that is set up",
+   "now": "here",
+   "where": "a knock, lower or higher each time"
+  },
+  {
+   "what": "Seasons",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "what": "Weather",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "what": "A garden shared as a link, or kept in a file",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "what": "Admire: looking about with nothing in the way",
+   "now": "to come",
+   "story": "POL-1224"
+  },
+  {
+   "what": "Put on the home screen, and played without a connection",
+   "now": "here",
+   "where": "public/sw.js"
+  },
+  {
+   "what": "Flowers that open, seed and rest with the year",
+   "now": "left out",
+   "why": "All flowers are in bloom whenever they are planted, so that nobody waits for a favorite."
+  },
+  {
+   "what": "Wind in the flowers",
+   "now": "left out",
+   "why": "Anirudh asked for no wind in the view from above. They part where the traveler walks."
+  },
+  {
+   "what": "Mowing wild growth",
+   "now": "left out",
+   "why": "Nothing grows wild by itself here; Remove takes up what was there at first."
+  },
+  {
+   "what": "Bouquets, pruning and points",
+   "now": "left out",
+   "why": "They had been taken out of Sunday Garden at Anirudh's wish."
+  },
+  {
+   "what": "Beds with edges and mulch, winter",
+   "now": "left out",
+   "why": "They had been taken out of Sunday Garden at Anirudh's wish."
+  }
+ ],
+ "note": "What became of everything in Sunday Garden. Photographs with makers and licences, and the figures of movement, are in references/garden/. Anything to come names its story."
+}

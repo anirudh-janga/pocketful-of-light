@@ -14,6 +14,8 @@ export interface Piece {
   model: Model;
   skins: readonly WebGLTexture[];
   at: V3;
+  /** Which way the axle lies, where it is not across the rails: 0 is along x. */
+  axle?: 0;
   /** Whole numbers to a unit. */
   scale: number;
   yaw: number;
@@ -32,7 +34,7 @@ export interface Lists {
   solid: {
     cars: Record<string, [string, number, number]>; trees: Record<string, [string, number, number][]>; flora: Record<string, [string, number, number][]>;
   };
-  fine: Record<string, { f?: string; day?: string; night?: string; body: [number, number]; glass: [number, number]; like?: string }>;
+  fine: Record<string, { at: V3; f?: string; day?: string; night?: string; body: [number, number]; glass: [number, number]; like?: string }>;
   train: { cars: Record<string, Car>; models: Record<string, { f: string; p: [string, number, number][] }> };
 }
 interface Car { at: number; wheels: { model: string; x: number; y: number; z: number; r: number }[]; rods?: object }
@@ -82,6 +84,14 @@ export function makePieces(gl: GL): (item: Item, look: Look | undefined) => Prom
     const body = t.own(read.homeOf(raw, 0, ...h.body)), glass = t.own(read.homeOf(raw, h.body[0] * 18 + h.body[1] * 4, ...h.glass));
     const base = { ...still, kind: 'fine' as const, scale: 4096, skins };
     return [{ ...base, model: body }, { ...base, model: glass, glass: true }];
+  }
+  /** A water wheel turns about its axle, as fast as in the village; alone, it hangs just clear of the grass. */
+  async function milled(model: string, name: string, t: Tally): Promise<Piece[]> {
+    const all = await list('fine'), [home, hub] = [all[model].at, all[name].at], alone = model === name;
+    const wheel = (await house(name, t)).map((p): Piece => ({
+      ...p, axle: 0, at: alone ? [0, 0, hub[2]] : [hub[0] - home[0], hub[1] - home[1], hub[2] - home[2]], go: (rolled) => ({ roll: rolled * .51 }),
+    }));
+    return alone ? wheel : [...await house(model, t), ...wheel];
   }
   async function solid(file: readonly [string, number, number], t: Tally): Promise<Piece[]> {
     const model = t.own(read.solidOf(await open_(await t.raw(file[0], 'solid/')), file[1], file[2]));
@@ -148,7 +158,7 @@ export function makePieces(gl: GL): (item: Item, look: Look | undefined) => Prom
 
   async function pieces({ made }: Item, look: Look | undefined, t: Tally): Promise<Piece[]> {
     switch (made.as) {
-      case 'house': return house(made.model, t);
+      case 'house': return made.wheel ? milled(made.model, made.wheel, t) : house(made.model, t);
       case 'animal': return solid((await list('solid')).cars[look!.model!], t);
       case 'plant': return plant(made.model, t);
       case 'tree': return tree(made.model, t);
@@ -168,7 +178,7 @@ export function makePieces(gl: GL): (item: Item, look: Look | undefined) => Prom
         if (!known.has(p.model)) known.set(p.model, reach(gl, p.model, p.scale));
         const b = known.get(p.model)!, rolls = p.go && p.roll !== undefined && p.at[2] > .1;
         for (let k = 0; k < 3; k++) {
-          const wide = rolls && k !== 1 ? Math.max(...b.high, ...b.low.map((v) => -v)) : 0;
+          const wide = rolls && k !== (p.axle ?? 1) ? Math.max(...[1, 2].flatMap((n) => [b.high[n], -b.low[n]]), ...(p.axle === 0 ? [] : [b.high[0], -b.low[0]])) : 0;
           low[k] = Math.min(low[k], p.at[k] + (rolls ? -wide : b.low[k]));
           high[k] = Math.max(high[k], p.at[k] + (rolls ? wide : b.high[k]));
         }

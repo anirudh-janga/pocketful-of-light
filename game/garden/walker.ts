@@ -46,6 +46,8 @@ export class Walker {
   private frames: Frames | null = null;
   private readonly wardrobe = new Map<string, Promise<Frames>>();
 
+  /** How high the ground is under their feet. */
+  rise = 0;
   /** Where there is room to walk. It changes when something is set up. */
   floor: Floor;
   private readonly art: { atlas: Atlas; folder: string; people: Record<string, Record<string, Drawing>> };
@@ -123,7 +125,8 @@ export class Walker {
     this.to = Math.atan2(dy, dx);
     let x = this.x + dx * far;
     let y = this.y + dy * far;
-    if (!isOpen(this.floor, x, y)) {
+    // whoever stands where a pond was just dug may walk out of it
+    if (!isOpen(this.floor, x, y) && isOpen(this.floor, this.x, this.y)) {
       // slides along whatever is in the way
       if (isOpen(this.floor, x, this.y)) y = this.y;
       else if (isOpen(this.floor, this.x, y)) x = this.x;
@@ -150,6 +153,6 @@ export class Walker {
           ? BLINKS
           : STANDS;
     const picture = this.frames.get(`${this.side}_${pose}`);
-    return picture ? stand({ x: this.x, y: this.y, picture, size: 1 }) : null;
+    return picture ? stand({ x: this.x, y: this.y, z: this.rise, picture, size: 1 }) : null;
   }
 }

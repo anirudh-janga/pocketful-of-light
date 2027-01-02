@@ -1,7 +1,7 @@
 // Reads the camera's art: models that were packed corner by corner, and their pictures.
 // Where the store lays the camera's art out (art/manifest.json): the land and the train, the faces of the people, and the houses.
 // A house is a pack of its own, so that one more house, or a better one, doesn't send the others again.
-const SHELF = { solid: 'land', train: 'land', folk: 'faces' };
+const SHELF = { solid: 'land', train: 'land', folk: 'faces', selfie: 'faces' };
 const OUTSKIRTS = ['cottage', 'barn', 'chapel', 'boathouse', 'wheel'];
 export function artOf(file) {
   const [dir, name] = file.split('/');

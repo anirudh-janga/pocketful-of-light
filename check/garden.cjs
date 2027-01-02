@@ -71,6 +71,67 @@ play(4329, 'garden.html', 'document.querySelector("dialog.choose")', async (p, m
   for (let n = await plants(); n > kept; n = await plants()) await p.click('.tray [aria-label=Undo]');
   await p.click('.tray .done');
 
+  const draw = async (name, across) => {
+    await p.click('#plant');
+    if (!await p.isVisible('.sets')) await p.click('.flowers .back');
+    await p.click('.sets');
+    await p.click(`.flowers .grid button:has-text("${name}")`);
+    await p.waitForTimeout(600);
+    await p.mouse.move(...across[0]);
+    await p.mouse.down();
+    await p.mouse.move(...across[1], { steps: 12 });
+    await p.mouse.up();
+    await run(1);
+    await p.click('.tray .done');
+  };
+  const own = await plants();
+  await draw('Pond', [[70, 400], [230, 430]]);
+  must('a pond can be dug', await p.evaluate(() => garden.parts.beds.plants.some((q) => q.id === 'pond')));
+  await run(2);
+  must('nobody is left standing in it', await p.evaluate(() => garden.life.world.water(garden.parts.me.x, garden.parts.me.y) > 0));
+  await draw('Little bridge', [[150, 415], [150, 415]]);
+  must('a bridge finds its way over it', await p.evaluate(() => garden.parts.beds.plants.some((q) => q.id === 'bridge')));
+  await p.waitForFunction(() => {
+    const { scene, flowers } = garden.parts;
+    return !scene.missing((q) => flowers.has(q.id) && q.id === 'bridge').length;
+  }, null, { timeout: 20000 });
+  await run(0.5);
+  await shot('garden-pond');
+  await p.evaluate(() => { for (let k = 0; k < 2; k++) garden.step(garden.parts.beds.undo()); });
+  must('and both taken back', await plants() === own && !await p.evaluate(() => garden.parts.beds.plants.some((q) => q.id === 'pond')));
+
+  // a mixture, and a garden from the game before this one
+  await p.evaluate(() => localStorage.setItem('garden-save', JSON.stringify({ v: 1, a: [
+    ['f', 'rose-tea:1', '-800,0,300,100,300,-100'], ['f', 'mix-world', '300,300,300,0,300,100'], ['o', '-1400,-900,200,0'],
+  ] })));
+  await p.click('#plant');
+  if (!await p.isVisible('.bycolor')) await p.click('.flowers .back');
+  must('the book offers to plant the old garden again', await p.isVisible('.sets:has-text("Your Sunday Garden")'));
+  await p.click('.bycolor button[aria-label="Blue flowers"]');
+  await shot('garden-book');
+  await p.click('.flowers .sets');
+  await p.waitForTimeout(900);
+  await p.mouse.move(50, 395);
+  await p.mouse.down();
+  await p.mouse.move(330, 385, { steps: 20 });
+  await p.mouse.up();
+  const kinds = await p.evaluate((n) => new Set(garden.parts.beds.plants.slice(n).map((q) => q.id)).size, own);
+  must('a mixture leaves several kinds of flowers', kinds >= 3, `${kinds}`);
+  await run(12);
+  await p.waitForTimeout(500);
+  await run(0.1);
+  await shot('garden-mixture');
+  await p.click('.tray [aria-label=Undo]');
+  await p.click('.tray .done');
+  await p.click('#plant');
+  if (!await p.isVisible('.bycolor')) await p.click('.flowers .back');
+  await p.click('.sets:has-text("Your Sunday Garden")');
+  const roses = await p.evaluate(() => garden.parts.beds.plants.filter((q) => q.id === 'rose-tea' && q.color === 1).length);
+  must('its roses stand here now', roses > 6, `${roses}`);
+  await p.click('.tray [aria-label=Undo]');
+  must('and one step takes it back', await plants() === own);
+  await p.click('.tray .done');
+
   await p.evaluate(() => { garden.hour = 21.9; run(0.1); });
   await shot('garden-lamplight');
   await p.reload();

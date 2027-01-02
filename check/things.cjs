@@ -52,6 +52,22 @@ play(4340 + part, 'catalogue.html?still', HERE, async (p, must) => {
     must('and the whole again', Math.abs(await p.evaluate('catalogue.eye.far') - before) < .01);
     await p.mouse.move(100, 400); await p.mouse.down(); await p.mouse.move(150, 400); await p.mouse.move(200, 400); await p.mouse.up();
     must('a finger turns it', Math.abs(await p.evaluate('catalogue.eye.yaw')) > .2);
+    // photographs of the real thing beside it
+    await p.click('#real');
+    await p.waitForFunction(() => { const all = [...document.querySelectorAll('.photo img')]; return all.length === 3 && all[0].naturalWidth > 300; }, null, { timeout: 15000 });
+    await p.evaluate('catalogue.draw()');
+    must('ours and the photographs share the picture', await p.evaluate(() => {
+      const [a, b] = ['#view', '#photos'].map((q) => document.querySelector(q).getBoundingClientRect());
+      return a.height > 200 && b.height > 150 && a.bottom <= b.top + 1;
+    }));
+    await shot('things-photographs');
+    await open('#juna');
+    must('who has no photographs has the whole picture again', !await p.isVisible('#photos') && !await p.isVisible('#real'));
+    await open('#poppy');
+    must('a flower has its photographs after it', await p.evaluate('document.querySelectorAll("#drawn .photo").length') === 2);
+    await open('#chalet');
+    await p.click('#real');
+    must('and they go away again', !await p.isVisible('#photos'));
   }
   if (part === 2) {
     // every flower has its pictures, and a few of them are opened
@@ -71,6 +87,19 @@ play(4340 + part, 'catalogue.html?still', HERE, async (p, must) => {
     // a model that arrives late does not cover the flower that was asked for after it
     await p.evaluate(async () => { history.replaceState(null, '', '#train'); const late = catalogue.open(); history.replaceState(null, '', '#hydrangea'); await catalogue.open(); await late; });
     must('the last one asked for is the one shown', await painted() && await p.evaluate('catalogue.here && !document.querySelector("#cost").textContent.trim() && !document.querySelector("#word").textContent'));
+  }
+  if (part === 2) {
+    // the wheel of the mill goes round: its far rim is somewhere else a while later
+    await open('#mill-wheel');
+    const wheel = (rolled) => p.evaluate((r) => { const c = globalThis.catalogue; c.stage.state.rolled = r; c.draw(); return document.querySelector('#view').toDataURL(); }, rolled);
+    must('the mill wheel turns', await wheel(0) === await wheel(0) && await wheel(0) !== await wheel(.4));
+    // without ?still, the animals of the garden go round on the spot
+    await p.goto(p.url().replace(/\?still.*/, '#garden-ducks'));
+    await p.waitForFunction(HERE, null, { timeout: 60000 });
+    const seen = () => p.evaluate('document.querySelector("#drawn canvas").toDataURL()');
+    const one = await seen();
+    await p.waitForTimeout(700);
+    must('the ducks turn round', await seen() !== one);
   }
   if (part === parts) {
     // whatever was shown before is given back: on a phone, memory is short
