@@ -3,9 +3,9 @@
     {
       "place": "catalogue",
       "name": "thumbs",
-      "hash": "f5de966f7c025c434ec47cfe1ad679b42971202e8ea93869b28936e56c3c5e60",
-      "size": 561852,
-      "files": 47
+      "hash": "ed6fc4dc958423ce91a0f17625477f4c74991051892e35fac5c991d4c198ce46",
+      "size": 592528,
+      "files": 49
     },
     {
       "place": "home-garden",
@@ -108,8 +108,15 @@
     {
       "place": "lantern-halt-houses",
       "name": "index",
-      "hash": "3683d1904f7fc4b7feaba9b1a2aeba4e2ff8ca5a85d3df6e9b037a083bd518d7",
-      "size": 1644,
+      "hash": "b69f51291130524c5954ca251057676724c6f6da9649c0dbe05f72ae5a812000",
+      "size": 2255,
+      "files": 1
+    },
+    {
+      "place": "lantern-halt-houses",
+      "name": "inn",
+      "hash": "1e128764c1ccd4768987554433013ba8507c5d2800929002e06636ece9265744",
+      "size": 5949014,
       "files": 1
     },
     {
@@ -124,6 +131,13 @@
       "name": "skin",
       "hash": "1a36ffc69818c4451e16f39fddd45c43188c43464b0e2d34741f35be83f43af1",
       "size": 1037870,
+      "files": 1
+    },
+    {
+      "place": "lantern-halt-houses",
+      "name": "station",
+      "hash": "481ccc51bffc8688ecda825217f1c8b65c7990bf830ebfb88893edd8c7dfcdd2",
+      "size": 4243222,
       "files": 1
     },
     {
