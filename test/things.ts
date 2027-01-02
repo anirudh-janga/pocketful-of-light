@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import { viewFor } from '../game/catalogue/person.ts';
+import { held as compared, likenessOf, credits } from '../game/catalogue/likeness.ts';
 import { find, GROUPS, ITEMS, itemOf } from '../game/catalogue/list.ts';
 import { basis, eyed, held, leaned, lens, LIGHTS, moved, NEAREST, readAddress, spot, stands, turned, village, whole, writeAddress } from '../game/catalogue/look.ts';
 import type { Box, V3 } from '../game/catalogue/look.ts';
@@ -24,6 +25,11 @@ for (const i of ITEMS) {
 for (const g of GROUPS) must(`there is something under ${g}`, ITEMS.some((i) => i.group === g));
 must('a search looks at names, groups and sentences', find('chalet').length === 2 && find('the train wheel').length > 0 && find('  ').length === ITEMS.length);
 must('a flower is found by its botanical name, its country, its color and its season', ['hibiscus rosa', 'rose yellow', 'new england aster', 'flowers japan spring'].every((w) => find(w).length > 0));
+const known = credits(fs.readFileSync('references/README.md', 'utf8'));
+for (const id of compared) {
+  must(`${id}, which has photographs, is in the list`, ITEMS.some((i) => i.id === id));
+  for (const p of likenessOf(id)) must(`${id} is held against a photograph that is there: ${p}`, known.has(p));
+}
 must('a search for nothing we have finds nothing', find('submarine').length === 0);
 must('an address nobody knows shows the first thing', itemOf('submarine') === ITEMS[0]);
 
