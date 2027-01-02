@@ -13,7 +13,7 @@ then iPad and Mac. This file says the rules for working on it. Keep it true: cha
 On 1 January 2027 the game turned from a live 3D valley into this painted world. Until the first wave of the plan is done:
 
 - **The painted game is moving in.** `village.html` with `game/village/` is the village and the endless line seen from above, as in the trial, line for line:
-  it is left out of lint until it is made clean. The camera and the studio's scripts are still in the project's shared files, `/mnt/project-files/`.
+  it is left out of lint until it is made clean. The camera is in `game/camera/` and `game/village/camera.js`. Most of the studio's scripts are still in the project's shared files, `/mnt/project-files/`.
   `plan.context` in `POL.json` says which folder holds what.
 - **`catalogue.html` with `game/catalogue/` shows every finished asset by itself,** with the camera's own shaders. A new asset is one entry in
   `game/catalogue/list.ts`, and `npm run thumbs` after a build takes its small picture. An asset is finished only when it is in there. Flowers and what can be set up in the garden come in by themselves, from `flowers.json` and `built.ts`.
@@ -163,6 +163,11 @@ test/  check/   checks without and with a browser
 | `npm test` | Lint, types, the plan and the rules of the project, without a browser |
 | `npm run build` | Builds the site into `dist/` |
 | `npm run check` | Plays the built game in a browser, the painted village and the old valley. `-- village` or `-- garden` for one of them alone, about 10 seconds |
+| `npm run check -- day` | Lives a whole day in the village: everybody must arrive, on ground that can be walked on. 5 seconds |
+| `npm run check -- still` | Plays eight moments picture by picture and finds what flashes. `MOMENT=walking` plays one alone. Not a minute |
+| `npm run check -- round` | A ride round the line and a visit to another map: memory stays level and the eye never jerks. Half a minute |
+| `npm run check -- draws` | Counts what one picture draws, from above and through the camera. A minute |
+| `npm run check -- day --prove` | Puts a fault in on purpose, which the check must find. Also for `still`, `round` and `draws` |
 | `npm run closeup -- bakery` | After a build: six standard pictures of one thing in the catalog beside photographs of real ones, as one sheet in `visual-review/closeup/`, for the pull request |
 | `npm run thumbs` | Takes the small pictures of the catalog and puts them into the art store. Run it after a build |
 | `npm run verify` | All of these for a pull request. If only `POL.json` or a guide changed, it runs the tests alone |
@@ -170,7 +175,7 @@ test/  check/   checks without and with a browser
 | `npm run sounds -- day` | Cuts a recording again from its original, by its recipe in `check/cut-sounds.cjs` |
 
 - **Look at pictures.** Checks do not see ugliness. Look at iPhone size, upright (390 x 844), then iPad and Mac, by day and by lamplight: three places you chose, and three you did not.
-- Stop the game's own clock and step it by hand in a check, so that each run takes the same steps.
+- Stop the game's own clock and step it by hand in a check, so that each run takes the same steps. `check/painted.cjs` has the hands for it.
 - A bug gets a check that fails first, then the fix. Never weaken or skip a check to get it to pass.
 - When something is moved and should look the same, compare pictures before and after, dot for dot.
 - The browser here has no graphics chip. Count what is drawn and fetched, but never claim a speed. Real speed, touch, Safari and sound by ear need a real device: say plainly what was not checked.
@@ -179,7 +184,7 @@ test/  check/   checks without and with a browser
 
 `npm run verify` keeps the pictures of a run in a fresh folder under `visual-review/`, with a `prompt.md` that says what to look for. `REVIEW_STORY=POL-1016` adds that
 story's checks and standards. Look at each picture, write an honest finding for each in `report.json`, and run `npm run review`. A green automated run alone is never a visual approval.
-Of the painted game it knows three views so far. A pull request for the painted game also shows its own pictures, before and after, from the same spot.
+Of the painted village it knows four views so far. A pull request for the painted game also shows its own pictures, before and after, from the same spot.
 
 ## Pull requests
 

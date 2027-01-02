@@ -116,7 +116,7 @@ export async function makeStage(canvas: HTMLCanvasElement) {
       if (q.kind === 'train') gl.uniform4f(p.at('spin'), Math.cos(s.roll), Math.sin(s.roll), q.turn, q.mirror);
       else gl.uniform2f(p.at('spin'), 1, 0);
       gl.uniform2f(p.at('yaw'), 1, 0);
-      gl.uniform2f(p.at('roll'), 1, 0);
+      gl.uniform2f(p.at('roll'), q.kind === 'fine' ? Math.cos(s.roll) : 1, q.kind === 'fine' ? Math.sin(s.roll) : 0);
       gl.uniform3f(p.at('face_'), 1, 0, 1);
       gl.uniform1f(p.at('roam'), 1);
       gl.uniform3f(p.at('dS'), 1, 0, 0); // every door is shut

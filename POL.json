@@ -806,7 +806,7 @@
           {
             "code": "POL-1006",
             "title": "Checks that live in the village",
-            "status": "todo",
+            "status": "done",
             "assignee": "",
             "goal": "A fault that Anirudh has seen once never comes back unnoticed.",
             "vision": "The peace of this place depends on nothing flickering, jumping or getting stuck.",
@@ -828,23 +828,23 @@
               {
                 "id": "POL-1006.1",
                 "text": "All parts pass in under three minutes here, or are split so that one part can be run alone.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027, run one at a time here: day 5 seconds, still half a minute, round 16 and 34 seconds in its two halves, draws one minute, village 10 seconds. Each runs alone with npm run check -- <part>. Random places are in the camera's part, with PLACES=20."
               },
               {
                 "id": "POL-1006.2",
                 "text": "Each part was shown to fail when its fault is put in on purpose.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027: npm run check -- <part> --prove. day sees somebody far too slow, somebody held still, a path laid through a wall and somebody moved a metre; still sees a dark patch and a lighter picture that last one frame; still also fails on the village as it was, at the roof of the bakery and at the shadow of the train; round sees a leak and a jerk of the eye; draws sees everything drawn three times."
               },
               {
                 "id": "POL-1006.3",
                 "text": "Memory after a whole ride, and after going to another map and back, is within a few per cent of that after the first minute.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027, with the limits of a phone: 3.3 MB in the page and 325 MB on the graphics chip after the first minute, the same after a ride once round the line, and 3.5 and 325 MB after another map and back. Counted here, not on a real iPhone."
               }
             ],
-            "summary": "",
+            "summary": "The village has four new checks: a whole day lived fast (day), moments watched picture by picture for flashes (still), a ride and another map with memory and the eye watched (round), and what one picture draws (draws). The bakery, the neighbors and a ride were already in village, random places in camera. They found two faults, both mended: a shadow and the open door vanished at once halfway through the lifting of the bakery's roof, and the shadow before the engine ended in a straight line. Found and left: near x = -43, by the tunnel, the view from above glides down and up again by about 2.5 m in less than a second, because the land is lower there (POL-1227 lays that edge anew). Boarding the train is not watched for flashes, because the view zooms at that moment. Whether anybody walks through a door, a table or another person belongs to the part doors of POL-1207. In front of the station the camera draws 2.13 million triangles, as much as at the worst place known before; that is for POL-1017.",
             "watch_out": [
               "Each browser check needs a port of its own, or two that run side by side clash and one says \"connection refused\". Ports are taken at the top of each file in check/; things uses 4341 to 4343."
             ]
@@ -2167,7 +2167,7 @@
           {
             "code": "POL-1018",
             "title": "A bench to look at each model on",
-            "status": "in_progress",
+            "status": "done",
             "assignee": "thread \"Update the catalog with new assets\"",
             "goal": "Any object can be turned in the hand, beside photographs of the real one.",
             "vision": "Anirudh checks things one at a time when they look odd. So do we.",
@@ -2198,8 +2198,8 @@
               {
                 "id": "POL-1018.2",
                 "text": "The sheet for one object takes under a minute here.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027, pull request 220: `npm run closeup -- bakery` took 31 seconds, white hen 27, engine 33. Run again on main for the bakery: 37 seconds, 8 checks, 0 wrong."
               },
               {
                 "id": "POL-1018.3",
@@ -2208,7 +2208,7 @@
                 "evidence": "1 January 2027, pull request 208: check/village.cjs fails if the village fetches anything of the catalog; it passed."
               }
             ],
-            "summary": "The first part is live at catalogue.html (pull request 208): every finished asset by itself, whole, near and close up, by day, evening and lamplight, with its triangles and size. Left: the reference photographs beside each, and the command that makes the close-up sheet in under a minute (POL-1018.2), in a second pull request.",
+            "summary": "catalogue.html shows every finished asset by itself, by day, evening and lamplight, whole, near and close up, with triangles, size and a button for photographs of the real thing (pull requests 208, 216, 220, 221). `npm run closeup -- NAME`, after a build, lays the six standard pictures beside the photographs in visual-review/closeup/. Speed and touch on a real iPhone were not tried.",
             "added": "Anirudh, 2027-01-01: \"also update our catalog page with the new assets\""
           },
           {
@@ -2255,7 +2255,10 @@
                 "evidence": ""
               }
             ],
-            "summary": ""
+            "summary": "",
+            "watch_out": [
+              "Seen on the close-up sheet of 1 January 2027: the back wall is one bare sheet of plaster with no foot of stone, door, window, pipe or woodpile, and the tiles along the ridge come out nearly black."
+            ]
           },
           {
             "code": "POL-1020",
