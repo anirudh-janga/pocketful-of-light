@@ -92,6 +92,8 @@ export const ITEMS: readonly Item[] = [
   { id: 'bakery', name: 'Bakery', group: 'Houses and yards', about: 'Marta’s shop, with loaves in the window.', made: { as: 'house', model: 'bakery' } },
   { id: 'chalet', name: 'Log chalet', group: 'Houses and yards', about: 'Notched logs on a stone foot, and a balcony under a deep roof.', made: { as: 'house', model: 'chalet' } },
   { id: 'second-chalet', name: 'Second chalet', group: 'Houses and yards', about: 'Honey-colored logs, cream shutters, and a blanket airing on the balcony.', made: { as: 'house', model: 'chalet2' } },
+  { id: 'inn', name: 'Inn', group: 'Houses and yards', about: 'The Golden Bear: plaster below, boards above, and geraniums on the balcony.', made: { as: 'house', model: 'inn' } },
+  { id: 'station', name: 'Station', group: 'Houses and yards', about: 'Anselm’s clock, his bench, and a roof to wait under.', made: { as: 'house', model: 'station' } },
   { id: 'mill', name: 'Mill', group: 'Houses and yards', about: 'Teodor’s, with its wheel in the stream.', made: { as: 'house', model: 'mill', wheel: 'wheel' }, looks: TURN },
   { id: 'mill-wheel', name: 'Mill wheel', group: 'Houses and yards', about: 'The water fills its buckets, and their weight turns it.', made: { as: 'house', model: 'wheel', wheel: 'wheel' }, looks: TURN },
   { id: 'haystack', name: 'Haystack', group: 'Houses and yards', about: 'Hay from the summer, stacked outdoors for the winter.', made: { as: 'house', model: 'hay' } },
