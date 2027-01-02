@@ -18,7 +18,7 @@ export type Made =
 /** Painted from above for the garden, and not a model yet: shown as pictures. */
 export type Drawn = { as: 'flower'; flower: Flower } | { as: 'thing'; thing: string; on: 'things' | 'room' } | { as: 'built'; built: Built } | Herd;
 /** Animals seen from above, a coat each, which turn and move as they do in the garden. `beats`: wings or a tail that never rest. */
-export interface Herd { as: 'herd'; kind: 'ducks' | 'rabbits' | 'fishes' | 'butterflies' | 'bees'; coats: readonly string[]; beats?: true }
+export interface Herd { as: 'herd'; kind: 'ducks' | 'rabbits' | 'fishes' | 'butterflies' | 'butterflies2' | 'bees' | 'bees2' | 'dragonflies' | 'hummingbirds' | 'songbirds'; coats: readonly string[]; beats?: true }
 
 /** A way the thing can stand: another pose, or wheels that turn. */
 export interface Look { name: string; model?: string; rolling?: true; pose?: 'idle' | 'talk' | 'sit' | 'sig' }
@@ -65,11 +65,15 @@ const inRoom = (id: string, name: string, about: string, thing = id): Item => (
   { id, name, group: 'The room', about, made: { as: 'thing', thing, on: 'room' } });
 
 const herd = (kind: Herd['kind'], name: string, about: string, coats: readonly string[], beats?: true): Item => (
-  { id: `garden-${kind}`, name, group: 'The garden', about, also: coats.join(' '), made: { as: 'herd', kind, coats, beats } });
+  { id: `garden-${kind.replace('2', '-more')}`, name, group: 'The garden', about, also: coats.join(' '), made: { as: 'herd', kind, coats, beats } });
 const SET: Record<string, string> = {
   picket: 'Draw a line on the lawn, and it stands along it.', rustic: 'Round rails between posts, for the far side of a meadow.',
   wall: 'Stones laid dry, with flat ones on top.', hedge: 'It grows along the line you draw.', rock: 'Each one different, with some moss.',
   bench: 'Turn it toward what you planted.', lamp: 'A lantern on a wooden post, lit when evening comes.', arch: 'White wood, with roses climbing one side.',
+  stone_edge: 'Field stones round a bed, no higher than a hand.', brick_edge: 'Bricks leaning on one another along a path.', willow_edge: 'Rods woven between stakes, low enough to step over.',
+  picket_edge: 'A fence for flowers, as high as your ankle.', box_edge: 'Clipped box, grown along the line you draw.',
+  climbing_rose: 'Pink roses on a white trellis.', clematis: 'Large violet stars, each with a stripe down its petals.', honeysuckle: 'Cream and pink horns that smell best in the evening.',
+  wisteria: 'Long lilac clusters that hang from a twisted stem.', ivy: 'Green all year, and the quickest to climb.', clover: 'Bees like it better than any lawn.', mushrooms: 'Red caps with white spots. To look at, never to eat.', reeds: 'Reed mace for the edge of the pond.',
   birdhouse: 'On a tall post, out of reach of cats.', pots: 'Three of them, in red, pink and white.', hive: 'Painted boards on four short legs.',
   chimes: 'They hang from an iron hook.', flag: 'Your own, with a flower on it.', gazebo: 'Eight sides and a wooden floor. You can walk in.',
 };
@@ -132,14 +136,19 @@ export const ITEMS: readonly Item[] = [
   inGarden('oak', 'Garden oak', 'It gives the garden its shade.', 'oak'),
   inGarden('birch', 'Garden birch', 'Thin twigs that hang down to the grass.', 'birch'),
   inGarden('fir', 'Garden fir', 'It stands behind the fence.', 'fir'),
-  herd('ducks', 'Ducks', 'A family on the pond, with the ducklings behind their mother.', ['Drake', 'Duck', 'White duck', 'Duckling']),
-  herd('fishes', 'Pond fish', 'They come up under the lilies and turn away from your shadow.', ['Goldfish', 'Koi', 'Dark one'], true),
+  herd('ducks', 'Ducks', 'A family on the pond, with the ducklings behind their mother.', ['Drake', 'Duck', 'White duck', 'Duckling', 'White duckling']),
+  herd('fishes', 'Pond fish', 'They come up under the lilies and turn away from your shadow.', ['Goldfish', 'Koi', 'Dark one', 'Yellow koi'], true),
   herd('rabbits', 'Rabbits', 'They sit on the lawn, and hop off when you come close.', ['Brown', 'White']),
   herd('butterflies', 'Butterflies', 'They go from flower to flower, wherever you planted some.', ['Orange', 'Blue', 'Cream', 'Rose'], true),
+  herd('butterflies2', 'Wild butterflies', 'Nine kinds, each with its own marks.', ['Swallowtail', 'Blue morpho', 'Painted lady', 'Brimstone', 'Orange tip', 'Peacock', 'Red admiral', 'Small copper', 'Glasswing'], true),
+  herd('dragonflies', 'Dragonflies', 'They hang over the edge of the pond and dart away.', ['Azure damselfly', 'Broad-bodied chaser', 'Common darter', 'Emperor'], true),
+  herd('hummingbirds', 'Hummingbirds', 'They stand in the air before a flower and drink.', ['Ruby-throated', 'Violet-green', 'Rufous', 'Emerald'], true),
+  herd('songbirds', 'Songbirds', 'They hop and peck on the lawn, and fly up when you come near.', ['Robin', 'Blue tit', 'Sparrow', 'Goldfinch', 'Blackbird']),
+  herd('bees2', 'Wild bees', 'They work in your flowers beside the bees from the hive.', ['Bumblebee', 'Mason bee'], true),
   herd('bees', 'Honeybee', 'She lives in the hive and works in your flowers.', ['Honeybee'], true),
 
   ...BUILT.map((b): Item => ({
-    id: `garden-${b.id}`, name: b.name, group: 'To set up in the garden', about: SET[b.id] ?? 'Put it wherever you like in your garden.', made: { as: 'built', built: b },
+    id: `garden-${b.id.replace('_', '-')}`, name: b.name, group: 'To set up in the garden', about: SET[b.id] ?? 'Put it wherever you like in your garden.', made: { as: 'built', built: b },
   })),
 
   inRoom('room', 'Your room', 'A fire, a quilt, and empty frames for your own pictures.'),

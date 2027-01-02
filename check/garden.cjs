@@ -100,6 +100,21 @@ play(4329, 'garden.html', 'document.querySelector("dialog.choose")', async (p, m
   await p.evaluate(() => { for (let k = 0; k < 2; k++) garden.step(garden.parts.beds.undo()); });
   must('and both taken back', await plants() === own && !await p.evaluate(() => garden.parts.beds.plants.some((q) => q.id === 'pond')));
 
+  // plants on a trellis, and an edging in front of them
+  await draw('Climbing rose', [[90, 400], [90, 400]]);
+  await draw('Clematis', [[190, 400], [190, 400]]);
+  await draw('Brick edging', [[50, 455], [320, 475]]);
+  await p.waitForFunction(() => {
+    const { scene, flowers } = garden.parts;
+    return !scene.missing((q) => flowers.has(q.id) && ['climbing_rose', 'clematis', 'brick_edge'].includes(q.id)).length;
+  }, null, { timeout: 20000 });
+  await run(3);
+  const grown = await p.evaluate(() => garden.parts.beds.plants.map((q) => q.id));
+  must('climbing plants and an edging are set up', grown.includes('climbing_rose') && grown.includes('clematis') && grown.filter((id) => id === 'brick_edge').length > 3);
+  await shot('garden-climbers');
+  await p.evaluate(() => { for (let k = 0; k < 3; k++) garden.step(garden.parts.beds.undo()); });
+  must('and taken back', await plants() === own);
+
   // a mixture, and a garden from the game before this one
   await p.evaluate(() => localStorage.setItem('garden-save', JSON.stringify({ v: 1, a: [
     ['f', 'rose-tea:1', '-800,0,300,100,300,-100'], ['f', 'mix-world', '300,300,300,0,300,100'], ['o', '-1400,-900,200,0'],
@@ -131,6 +146,11 @@ play(4329, 'garden.html', 'document.querySelector("dialog.choose")', async (p, m
   await p.click('.tray [aria-label=Undo]');
   must('and one step takes it back', await plants() === own);
   await p.click('.tray .done');
+
+  // who lives there by day and by night
+  const about = (dusk) => p.evaluate((d) => garden.life.awake(d).map((a) => a.when), dusk);
+  const [noon, dark] = [await about(0), await about(1)];
+  must('birds and butterflies are about by day, fireflies by night', noon.includes('day') && !noon.includes('night') && dark.includes('night') && !dark.includes('day'));
 
   await p.evaluate(() => { garden.hour = 21.9; run(0.1); });
   await shot('garden-lamplight');

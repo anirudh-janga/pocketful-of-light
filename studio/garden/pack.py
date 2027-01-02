@@ -125,7 +125,7 @@ def built(src, out):
         save(im, f'{out}/{name}.webp', 86)
         if name.endswith('_back'):
             continue
-        k = 1 if name == 'bridge' else 0  # the side it looks best from
+        k = 1 if name == 'bridge' else 2 if name.endswith('_edge') and name != 'box_edge' else 0  # the side it looks best from
         one = im.crop((0, k * h, w, k * h + h))
         if os.path.exists(f'{src}/{name}_back.png'):
             one = Image.alpha_composite(Image.open(f'{src}/{name}_back.png').convert('RGBA').crop((k * w, 0, k * w + w, h)), one)

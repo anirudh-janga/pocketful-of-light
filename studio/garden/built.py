@@ -310,7 +310,7 @@ def modeled(name, look):
     return made
 
 
-if __name__ == '__main__':
+def main():
     out = os.path.abspath(sys.argv[1])
     os.makedirs(out, exist_ok=True)
     for name in sys.argv[2].split(',') if len(sys.argv) > 2 else MAKE:
@@ -318,3 +318,7 @@ if __name__ == '__main__':
         cam = stage.begin(int(os.environ.get('SAMPLES', 64)))
         rows = [lambda look=look: modeled(name, look) for look in range(d['looks'])]
         stage.around(cam, name, out, rows, d['ways'], d['cell'], turn=d['turn'], nights=d['lit'])
+
+
+if __name__ == '__main__':
+    main()

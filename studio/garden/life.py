@@ -143,7 +143,7 @@ def speckle(p, size, seed=0):
 
 # ---- ducks. They look along x, and the water is at z = 0.
 def duck(look, dip=False):
-    small = look == 'duckling'
+    small = look in ('duckling', 'pale')
     k = .58 if small else 1.
     body = [ball((0, 0, .045), (.150, .088, .070)), ball((.075, 0, .050), (.085, .078, .066)), ball((-.11, 0, .070), (.075, .052, .036), (0, .42, 0)),
             ball((-.175, 0, .104), (.045, .030, .012), (0, .55, 0))]
@@ -169,6 +169,8 @@ def duck(look, dip=False):
                          ('#5f4530', on_head * (np.exp(-((z - hz - .006) / .007) ** 2) * .8 + step(z, hz + .025, hz + .035) * .8)))
         if look == 'white':
             return blend(p, '#fbf6ea', ('#e6dcc6', (1 - step(z, 0, .05)) * .6), ('#efe7d5', speckle(p, .02) * .5))
+        if look == 'pale':
+            return blend(p, '#fbf0cc', ('#e6d3a0', up * .5), ('#fffaf0', (1 - step(z, .02, .07)) * .7))
         return blend(p, '#f6d35c', ('#8a6a38', up * step(.06 - x, 0, .04) * .75), ('#ffe58a', (1 - step(z, .02, .07)) * .7), ('#8a6a38', on_head * step(z, hz + .025, hz + .05) * .8))
 
     made = [soft(body + neck + head, paint, .0042, 9)]
@@ -198,7 +200,7 @@ def duck(look, dip=False):
 
 @animal(16, (.56, .50, .17))
 def ducks():
-    return [lambda l=l, d=d: duck(l, d) for l in ('drake', 'hen', 'white', 'duckling') for d in (False, True)]
+    return [lambda l=l, d=d: duck(l, d) for l in ('drake', 'hen', 'white', 'duckling', 'pale') for d in (False, True)]
 
 
 # ---- rabbits
@@ -253,7 +255,7 @@ def rabbits():
 
 # ---- goldfish, seen through the water
 def fish(c, bend):
-    main, spot = dict(gold=('#f08a2c', '#f9b54a'), koi=('#fbf1e2', '#e2552c'), dark=('#3e4a58', '#7d8a94'))[c]
+    main, spot = dict(gold=('#f08a2c', '#f9b54a'), koi=('#fbf1e2', '#e2552c'), dark=('#3e4a58', '#7d8a94'), yellow=('#f4cf3c', '#fbe68a'))[c]
     line = lambda x: bend * .035 * math.sin(-x * 16)
     n = 9
     parts = [ball((x, line(x) * (x < .03), 0), (.030, .030 * math.sin((i + 1.2) / (n + 1.6) * math.pi) ** .7, .034 * math.sin((i + 1.2) / (n + 1.6) * math.pi) ** .7)) for i, x in enumerate(np.linspace(-.085, .085, n))]
@@ -272,7 +274,7 @@ def fish(c, bend):
 
 @animal(16, (.44, .36, .16))
 def fishes():
-    return [lambda c=c, b=b: fish(c, b) for c in ('gold', 'koi', 'dark') for b in (-1, 0, 1)]
+    return [lambda c=c, b=b: fish(c, b) for c in ('gold', 'koi', 'dark', 'yellow') for b in (-1, 0, 1)]
 
 
 # ---- butterflies and bees

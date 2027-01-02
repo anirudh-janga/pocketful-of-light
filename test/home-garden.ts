@@ -261,8 +261,21 @@ for (const at of HOME.rabbits ?? []) must(`a rabbit can sit at ${at.join(', ')}`
 must('a clump has as many spots as asked for', clump([0, 0], 0.2, 6, 1).length === 6);
 
 // ---- the animals, for ten minutes
-const picture = (kind: string): Picture => ({ cell: { layer: 0, x: 0, y: 0, w: kind.length, h: 1 }, x: 0, y: 0, ppu: 1 });
-const kinds = ['ducks', 'rabbits', 'fishes', 'butterflies', 'bees'];
+const kinds = [
+  '',
+  'ducks',
+  'rabbits',
+  'fishes',
+  'butterflies',
+  'butterflies2',
+  'bees',
+  'bees2',
+  'dragonflies',
+  'hummingbirds',
+  'songbirds',
+  'fireflies',
+];
+const picture = (kind: string): Picture => ({ cell: { layer: 0, x: 0, y: 0, w: kinds.indexOf(kind), h: 1 }, x: 0, y: 0, ppu: 1 });
 const world = {
   water: (x: number, y: number) => measure(HOME, ground, 'water', x, y),
   lawn: (x: number, y: number) => isOpen(floor, x, y) && !wet(x, y),
@@ -270,11 +283,14 @@ const world = {
   ripple: () => undefined,
 };
 const life = new Life(picture, world, HOME.water[0].at, HOME.rabbits ?? []);
-const about = (kind: string, dusk = 0): { x: number; y: number }[] =>
-  life.draw(dusk).filter((s) => kinds.find((k) => k.length === s.picture.cell.w) === kind);
+const about = (kind: string, dusk = 0): { x: number; y: number; z?: number }[] =>
+  life.draw(dusk).filter((s) => kinds[s.picture.cell.w] === kind);
 const swum = new Set<string>();
 let allIn = true;
 let onLawn = true;
+let landed = true;
+let byPond = true;
+const flown = new Set<number>();
 for (let k = 0; k < 600 * 20; k++) {
   const me = { x: Math.sin(k / 900) * 12, y: Math.cos(k / 700) * 9 };
   life.live(1 / 20, me, 0);
@@ -282,11 +298,24 @@ for (let k = 0; k < 600 * 20; k++) {
   const inWater = [...about('ducks'), ...about('fishes')];
   allIn &&= inWater.every((a) => world.water(a.x, a.y) < 0);
   onLawn &&= about('rabbits').every((a) => world.lawn(a.x, a.y));
+  landed &&= about('songbirds').every((a) => (a.z ?? 0) > 0 || world.lawn(a.x, a.y) || k < 20);
+  flown.add(about('songbirds').filter((a) => (a.z ?? 0) > 0.5).length);
+  byPond &&= about('dragonflies').every((a) => world.water(a.x, a.y) < 1.2);
   swum.add(`${Math.round(inWater[0].x)} ${Math.round(inWater[0].y)}`);
 }
 must('ducks and fish stay in the water', allIn);
 must('rabbits stay on dry, open ground', onLawn);
 must('the ducks get about', swum.size > 15, `${swum.size}`);
+must('songbirds come down only on the lawn', landed);
+must('and fly up now and then', flown.size > 2);
+must('dragonflies keep to the pond', byPond);
+let flashes = 0;
+for (let k = 0; k < 200; k++) {
+  life.live(1 / 20, { x: 0, y: 0 }, 1);
+  flashes += about('fireflies', 1).length;
+}
+must('fireflies light up in the dark, a few at a time', flashes > 100 && flashes < 200 * 12, `${flashes}`);
+must('and never by day', !about('fireflies').length && about('hummingbirds').length === 4 && about('butterflies2').length === 9);
 must('bees and butterflies sleep at night', about('bees').length > 5 && !about('bees', 1).length && !about('butterflies', 1).length);
 
 // ---- the sheets
@@ -336,6 +365,7 @@ const saved = {
     ['c', 'an old cottage', '0,0'],
     ['o', '-1400,900,150,0,150,0'],
     ['n', 'picket', '-1500,-500,300,0,300,0'],
+    ['n', 'stoneEdge', '-1500,-900,300,0'],
     ['d', 'bench', '600,1200'],
     ['e', 60, '-600,0'],
     ['f', 'no-such-flower', '0,0'],
@@ -366,7 +396,7 @@ const came = plantAgain(strokes, planter);
 const count = (id: string): number => replanted.plants.filter((p) => p.id === id).length;
 must(
   'roses, pond, fence and bench are there again',
-  count('rose-tea') > 8 && count('pond') > 2 && count('picket') > 4 && count('bench') === 1,
+  count('rose-tea') > 8 && count('pond') > 2 && count('picket') > 4 && count('stone_edge') > 2 && count('bench') === 1,
 );
 // planted alone, because a mixture may hold roses of other colors
 const roses = new Beds();

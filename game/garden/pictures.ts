@@ -22,6 +22,8 @@ export interface Standing {
   bends?: boolean;
   /** Stretches over the water, so that its likeness is not simply itself turned over. */
   spans?: boolean;
+  /** Shines by itself, however dark it is. */
+  glow?: number;
   /** Lies flat on the ground, below everybody. */
   flat?: boolean;
   /** Its foot in the picture, and how far off it is. Worked out when it is put down. */
@@ -184,10 +186,10 @@ export class Pictures {
     d[i + 17] = (night?.y ?? 0) / SHEET;
     d[i + 18] = 0;
     d[i + 19] = 0;
-    const l = shadow ? 0 : this.lit(s.x, s.y);
+    const l = shadow ? 0 : (s.glow ?? this.lit(s.x, s.y));
     d[i + 20] = l;
-    d[i + 21] = l * 0.66;
-    d[i + 22] = l * 0.32;
+    d[i + 21] = l * (s.glow ? 1 : 0.66);
+    d[i + 22] = l * (s.glow ? 1 : 0.32);
   }
 
   private draw(what: readonly Standing[], mode: number, eye: Eye, hour: Hour, darken = false): void {

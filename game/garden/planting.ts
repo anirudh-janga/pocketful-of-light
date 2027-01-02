@@ -157,7 +157,7 @@ export class Planting {
       if (dugOf(q.id) || !changed.some((p) => Math.hypot(p.x - q.x, p.y - q.y) < sizeOf(dugOf(p.id)!, p) + 1)) return false;
       const home = this.ground.home(q.x, q.y);
       const b = builtOf(q.id);
-      return b ? !b.deck && home === 'water' : !home || !LIVES[flowerOf(q.id)?.home ?? 'land'].includes(home);
+      return b?.wet ? home === 'land' : b ? !b.deck && home === 'water' : !home || !LIVES[flowerOf(q.id)?.home ?? 'land'].includes(home);
     });
     for (const q of took) this.beds.take(q);
     return took;
@@ -183,16 +183,22 @@ export class Planting {
     if (dragging && this.last) return { put: [], took: [] };
     this.last = at;
     const p = b.deck ? this.cross(at, b, turned) : this.stand(at, b, turned);
-    const why = b.deck ? 'The water is too wide for it here. Try where it is narrow.' : 'There is no room for it just here.';
+    const why = b.deck
+      ? 'The water is too wide for it here. Try where it is narrow.'
+      : b.wet && this.ground.home(...at) === 'land'
+        ? `${b.name} grow in the water, or right beside it.`
+        : 'There is no room for it just here.';
     return p ? { put: [p], took: [] } : { put: [], took: [], why };
   }
   private stand(at: Spot, b: Built, color: number): Plant | null {
     const near = (p: Plant): boolean => {
       const other = builtOf(p.id);
+      if (other && !!other.low !== !!b.low) return Math.hypot(p.x - at[0], p.y - at[1]) < 0.2;
       const room = other && (b.long && other.long ? Math.min(b.long, other.long) * 0.55 : (reach(b) + reach(other)) * 0.8);
       return !!room && Math.hypot(p.x - at[0], p.y - at[1]) < room;
     };
-    if (b.deck ? !this.spans(at, b, color) : !this.ground.home(...at) || this.ground.home(...at) === 'water') return null;
+    const here = this.ground.home(...at);
+    if (b.deck ? !this.spans(at, b, color) : b.wet ? here !== 'water' && here !== 'edge' : !here || here === 'water') return null;
     if (this.beds.plants.some(near)) return null;
     const p: Plant = { id: b.id, color, x: Math.round(at[0] * 100) / 100, y: Math.round(at[1] * 100) / 100, seed: this.seed++ };
     this.beds.put(p);

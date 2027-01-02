@@ -4,8 +4,19 @@ import type { Spot } from './geo.ts';
 import { stand } from './pictures.ts';
 import type { Standing } from './pictures.ts';
 // How each animal of the garden goes about its day. None of them wants anything, and all of them make way for the traveler.
-const TURN = Math.PI * 2;
-export type Kind = 'ducks' | 'rabbits' | 'fishes' | 'butterflies' | 'bees';
+export const TURN = Math.PI * 2;
+export type Kind =
+  | 'ducks'
+  | 'rabbits'
+  | 'fishes'
+  | 'butterflies'
+  | 'butterflies2'
+  | 'bees'
+  | 'bees2'
+  | 'dragonflies'
+  | 'hummingbirds'
+  | 'songbirds'
+  | 'fireflies';
 
 /** What the animals have to know of the garden. */
 export interface World {
@@ -23,7 +34,7 @@ export interface Me {
 }
 export type Art = (kind: Kind, row: number, way: number) => Picture;
 
-const near = (from: number, to: number, most: number): number => {
+export const near = (from: number, to: number, most: number): number => {
   const d = ((((to - from + Math.PI) % TURN) + TURN) % TURN) - Math.PI;
   return from + clamp(d, -most, most);
 };
@@ -31,6 +42,8 @@ export abstract class Animal {
   x = 0;
   y = 0;
   way = 0;
+  /** When it is about: bees sleep at night, and fireflies by day. */
+  readonly when: 'always' | 'day' | 'night' = 'always';
   protected time: number;
   protected readonly r: () => number;
   constructor(seed: number) {
@@ -155,11 +168,13 @@ export class Rabbit extends Animal {
   private many = 0;
   private z = 0;
   private readonly coat: number;
-  constructor(seed: number, at: Spot, coat: number) {
+  private readonly large: number;
+  constructor(seed: number, at: Spot, coat: number, large = 1) {
     super(seed);
     [this.x, this.y] = at;
     this.way = this.r() * TURN;
     this.coat = coat;
+    this.large = large;
   }
   live(dt: number, w: World, me: Me): void {
     this.time += dt;
@@ -209,68 +224,6 @@ export class Rabbit extends Animal {
     const pose = this.hop > 0.72 || (this.hop > 0 && this.hop < 0.25) ? 1 : this.hop ? 2 : 0;
     // nibbling
     const size = 1.3 + (this.hop ? 0 : Math.max(0, Math.sin(this.time * 9)) * 0.012 * (Math.sin(this.time * 0.8) > 0.2 ? 1 : 0));
-    return [stand({ x: this.x, y: this.y, z: this.z, picture: art('rabbits', this.coat * 3 + pose, this.way), size })];
-  }
-}
-
-/** Goes from flower to flower. */
-export class Flier extends Animal {
-  private goal: Spot | null = null;
-  private sits = 0;
-  private z = 0.8;
-  private readonly kind: 'bees' | 'butterflies';
-  private readonly coat: number;
-  constructor(seed: number, at: Spot, kind: 'bees' | 'butterflies', coat = 0) {
-    super(seed);
-    [this.x, this.y] = at;
-    this.kind = kind;
-    this.coat = coat;
-  }
-  live(dt: number, w: World, me: Me): void {
-    this.time += dt;
-    const bee = this.kind === 'bees';
-    const shy = this.from(me) < 0.7;
-    if (this.sits > 0 && !shy) {
-      this.sits -= dt;
-      this.z = mix(this.z, 0.3, 1 - Math.exp(-dt * 5));
-      return;
-    }
-    if (!this.goal || shy) this.goal = this.look(w, me, shy);
-    if (!this.goal) return;
-    const [dx, dy] = [this.goal[0] - this.x, this.goal[1] - this.y];
-    const far = Math.hypot(dx, dy);
-    this.way = near(
-      this.way,
-      Math.atan2(dy, dx) + Math.sin(this.time * (bee ? 5 : 3.1)) * (far > 0.5 ? (bee ? 0.6 : 1.1) : 0),
-      dt * (bee ? 9 : 5),
-    );
-    this.on(dt, Math.min(bee ? 1.3 : 0.75, 0.15 + far * 1.6));
-    const high = far < 0.4 ? 0.32 : 0.62 + Math.sin(this.time * 1.7) * 0.16;
-    this.z = mix(this.z, high, 1 - Math.exp(-dt * 2.5));
-    if (far > 0.1) return;
-    this.goal = null;
-    this.sits = (bee ? 1.2 : 2.5) + this.r() * 3.5;
-  }
-  /** Mostly a flower close by, so that they work their way through a bed. */
-  private look(w: World, me: Me, shy: boolean): Spot | null {
-    let best: Spot | null = null;
-    let least = 1e9;
-    for (let k = 0; k < 7; k++) {
-      const f = w.flower(this.r());
-      if (!f || (shy && Math.hypot(f[0] - me.x, f[1] - me.y) < 1.5)) continue;
-      const d = Math.hypot(f[0] - this.x, f[1] - this.y);
-      if (d > 0.3 && d < least) [best, least] = [f, d];
-    }
-    return best;
-  }
-  draw(art: Art): Standing[] {
-    const bee = this.kind === 'bees';
-    const beat = bee
-      ? Math.floor(this.time * 30) % 2
-      : this.sits > 0
-        ? 1 + Math.round(0.5 + 0.5 * Math.sin(this.time * 2.2))
-        : [0, 1, 2, 1][Math.floor(this.time * 15) % 4];
-    const z = this.z + (bee ? Math.sin(this.time * 11) * 0.015 : 0);
-    return [stand({ x: this.x, y: this.y, z, picture: art(this.kind, this.coat * 3 + beat, this.way), size: bee ? 1.5 : 1.35 })];
+    return [stand({ x: this.x, y: this.y, z: this.z, picture: art('rabbits', this.coat * 3 + pose, this.way), size: size * this.large })];
   }
 }

@@ -23,6 +23,10 @@ export interface Built {
   deck?: readonly [along: number, across: number, high: number];
   /** The angle its first way is turned to, if not straight along the house. */
   from?: number;
+  /** An edging, which can go between flowers. */
+  low?: boolean;
+  /** Stands in the water, or close to it. */
+  wet?: boolean;
   /** A second picture that is drawn behind whoever stands in it. */
   behind?: string;
 }
@@ -66,6 +70,37 @@ export const BUILT: readonly Built[] = [
   { id: 'chimes', name: 'Wind chimes', ways: 1, round: WHOLE, looks: 1, solid: one(0.08), sheet: sheet(0.8, 1.7, 0.26) },
   { id: 'flag', name: 'Flag', ways: 1, round: WHOLE, looks: 1, solid: one(0.1), sheet: sheet(1.3, 2.4, 0.28) },
   { id: 'gazebo', name: 'Summer house', ways: 1, round: WHOLE, looks: 1, solid: RAILING, sheet: sheet(3, 3.6, 1.1), behind: 'gazebo_back' },
+  ...(
+    [
+      ['stone_edge', 'Stone edging', 3],
+      ['brick_edge', 'Brick edging', 2],
+      ['willow_edge', 'Woven willow edging', 2],
+      ['picket_edge', 'Little pickets', 2],
+    ] as const
+  ).map(([id, name, looks]): Built => ({
+    id,
+    name,
+    long: 0.6,
+    ways: 16,
+    round: HALF,
+    looks,
+    solid: [],
+    low: true,
+    sheet: sheet(0.86, 0.62, 0.26),
+  })),
+  { id: 'box_edge', name: 'Box edging', long: 0.24, ways: 1, round: WHOLE, looks: 3, solid: [], low: true, sheet: sheet(0.62, 0.58, 0.24) },
+  ...(
+    [
+      ['climbing_rose', 'Climbing rose'],
+      ['clematis', 'Clematis'],
+      ['honeysuckle', 'Honeysuckle'],
+      ['wisteria', 'Wisteria'],
+      ['ivy', 'Ivy'],
+    ] as const
+  ).map(([id, name]): Built => ({ id, name, ways: 8, round: HALF, looks: 1, solid: one(0.3), sheet: sheet(1.24, 1.66, 0.34) })),
+  { id: 'mushrooms', name: 'Toadstools', ways: 1, round: WHOLE, looks: 3, solid: [], sheet: sheet(0.56, 0.52, 0.2) },
+  { id: 'clover', name: 'White clover', long: 0.34, ways: 1, round: WHOLE, looks: 3, solid: [], low: true, sheet: sheet(0.66, 0.5, 0.22) },
+  { id: 'reeds', name: 'Reeds', long: 0.42, ways: 1, round: WHOLE, looks: 3, solid: [], wet: true, sheet: sheet(0.8, 1.52, 0.26) },
   {
     id: 'bridge',
     name: 'Little bridge',
