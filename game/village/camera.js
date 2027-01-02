@@ -232,7 +232,7 @@ function drawFine(set, clip, glass) {
     const h = HOMES_.J[k]; if (!isFine(k) || !clip(U(h.at[0], h.at[1]), away(h.at[0], h.at[1]), 2, k === 'station' ? 6.6 : 4.6)) continue;
     if (!p) { p = set(P.fine); gl.uniform1f(p.un('glass'), glass ? 1 : 0); }
     if (!glass) HOMES_.skin.get(h.like || k).forEach((t, i) => { gl.activeTexture(gl.TEXTURE18 + i); gl.bindTexture(gl.TEXTURE_2D, t); });
-    const q = HOMES_.m.get(h.like || k), m = glass ? q.glass : q.far && h.d * C.fov / 46 > (HOMES_.still ? 24 : 15) ? q.far : q.body; gl.uniform3f(p.un('org'), ...h.at); const a_ = k === 'wheel' ? A.time * .458 : 0; gl.uniform2f(p.un('roll'), Math.cos(a_), Math.sin(a_)); gl.uniform3f(p.un('face_'), ...(h.face || [1, 0, 1])); doorFor(p, h.at[0], h.at[1], k === 'wheel' ? 0 : 1, true); gl.bindVertexArray(m.o); gl.drawElements(gl.TRIANGLES, m.ni, m.type, 0);
+    const q = HOMES_.m.get(h.like || k), m = glass ? q.glass : q.far && h.d * C.fov / 46 > (HOMES_.still ? 24 : 11) ? q.far : q.body; gl.uniform3f(p.un('org'), ...h.at); const a_ = k === 'wheel' ? A.time * .458 : 0; gl.uniform2f(p.un('roll'), Math.cos(a_), Math.sin(a_)); gl.uniform3f(p.un('face_'), ...(h.face || [1, 0, 1])); doorFor(p, h.at[0], h.at[1], k === 'wheel' ? 0 : 1, true); gl.bindVertexArray(m.o); gl.drawElements(gl.TRIANGLES, m.ni, m.type, 0);
   }
 }
 // ---------------------------------------------------------------- the train: engine, carriages, wheels and rods
