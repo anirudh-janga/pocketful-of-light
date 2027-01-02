@@ -1,3 +1,5 @@
+import { BUILT } from '../garden/built.ts';
+import type { Built } from '../garden/built.ts';
 import { COLORS, FLOWERS, REGIONS } from '../garden/flowers.ts';
 import type { Flower } from '../garden/flowers.ts';
 // Everything the catalogue shows, in order. A new asset is one entry here; the page, its address, the search and the
@@ -14,7 +16,9 @@ export type Made =
   | { as: 'person'; id: string }
   | Drawn;
 /** Painted from above for the garden, and not a model yet: shown as pictures. */
-export type Drawn = { as: 'flower'; flower: Flower } | { as: 'thing'; thing: string; on: 'things' | 'room' };
+export type Drawn = { as: 'flower'; flower: Flower } | { as: 'thing'; thing: string; on: 'things' | 'room' } | { as: 'built'; built: Built } | Herd;
+/** Animals seen from above, a coat each, which turn and move as they do in the garden. `beats`: wings or a tail that never rest. */
+export interface Herd { as: 'herd'; kind: 'ducks' | 'rabbits' | 'fishes' | 'butterflies' | 'bees'; coats: readonly string[]; beats?: true }
 
 /** A way the thing can stand: another pose, or wheels that turn. */
 export interface Look { name: string; model?: string; rolling?: true; pose?: 'idle' | 'talk' | 'sit' | 'sig' }
@@ -35,7 +39,7 @@ export interface Item {
   left?: string;
 }
 
-const MADE = ['Neighbors', 'Houses', 'The train', 'Animals', 'Trees and plants', 'The garden', 'The room'] as const;
+const MADE = ['Neighbors', 'Houses', 'The train', 'Animals', 'Trees and plants', 'The garden', 'To set up in the garden', 'The room'] as const;
 type Group = (typeof MADE)[number] | `Flowers from ${string}`;
 const from = (region: string): Group => `Flowers from ${region.replace(/^Med/, 'the Med')}`;
 export const GROUPS: readonly Group[] = [...MADE, ...REGIONS.map((r) => from(r.name))];
@@ -58,6 +62,16 @@ const inGarden = (id: string, name: string, about: string, thing = id): Item => 
   { id: `garden-${id}`, name, group: 'The garden', about, made: { as: 'thing', thing, on: 'things' } });
 const inRoom = (id: string, name: string, about: string, thing = id): Item => (
   { id, name, group: 'The room', about, made: { as: 'thing', thing, on: 'room' } });
+
+const herd = (kind: Herd['kind'], name: string, about: string, coats: readonly string[], beats?: true): Item => (
+  { id: `garden-${kind}`, name, group: 'The garden', about, also: coats.join(' '), made: { as: 'herd', kind, coats, beats } });
+const SET: Record<string, string> = {
+  picket: 'Draw a line on the lawn, and it stands along it.', rustic: 'Round rails between posts, for the far side of a meadow.',
+  wall: 'Stones laid dry, with flat ones on top.', hedge: 'It grows along the line you draw.', rock: 'Each one different, with some moss.',
+  bench: 'Turn it toward what you planted.', lamp: 'A lantern on a wooden post, lit when evening comes.', arch: 'White wood, with roses climbing one side.',
+  birdhouse: 'On a tall post, out of reach of cats.', pots: 'Three of them, in red, pink and white.', hive: 'Painted boards on four short legs.',
+  chimes: 'They hang from an iron hook.', flag: 'Your own, with a flower on it.', gazebo: 'Eight sides and a wooden floor. You can walk in.',
+};
 
 const SEASON: Record<string, string> = { spring: 'spring', summer: 'summer', autumn: 'fall', winter: 'winter' };
 const PLACE = { land: 'in a bed', edge: 'at the edge of the pond', water: 'on the pond' } as const;
@@ -107,17 +121,21 @@ export const ITEMS: readonly Item[] = [
 
   inGarden('home', 'The traveler’s house', 'Your own front door, with firewood stacked along the side.'),
   inGarden('well', 'Well', 'Round stones, a shingled roof and a bucket.'),
-  inGarden('arch', 'Rose arch', 'White wood, with roses climbing one side.'),
-  inGarden('bench', 'Bench', 'A place to sit and look at what you planted.'),
-  inGarden('hive', 'Beehive', 'Painted boards on four short legs.'),
-  inGarden('lamp', 'Lamp post', 'A lantern on a crooked post, lit when evening comes.'),
   inGarden('jetty', 'Jetty', 'Planks over the pond, down by the water lilies.'),
   inGarden('fence', 'Picket fence', 'It goes round the whole garden.', 'fence_x'),
-  inGarden('pots', 'Geraniums in pots', 'Three of them, by the steps.'),
   inGarden('apple-tree', 'Apple tree', 'A young one, with a round crown.', 'appletree'),
   inGarden('oak', 'Garden oak', 'It gives the garden its shade.', 'oak'),
   inGarden('birch', 'Garden birch', 'Thin twigs that hang down to the grass.', 'birch'),
   inGarden('fir', 'Garden fir', 'It stands behind the fence.', 'fir'),
+  herd('ducks', 'Ducks', 'A family on the pond, with the ducklings behind their mother.', ['Drake', 'Duck', 'White duck', 'Duckling']),
+  herd('fishes', 'Pond fish', 'They come up under the lilies and turn away from your shadow.', ['Goldfish', 'Koi', 'Dark one'], true),
+  herd('rabbits', 'Rabbits', 'They sit on the lawn, and hop off when you come close.', ['Brown', 'White']),
+  herd('butterflies', 'Butterflies', 'They go from flower to flower, wherever you planted some.', ['Orange', 'Blue', 'Cream', 'Rose'], true),
+  herd('bees', 'Honeybee', 'She lives in the hive and works in your flowers.', ['Honeybee'], true),
+
+  ...BUILT.map((b): Item => ({
+    id: `garden-${b.id}`, name: b.name, group: 'To set up in the garden', about: SET[b.id] ?? 'Put it wherever you like in your garden.', made: { as: 'built', built: b },
+  })),
 
   inRoom('room', 'Your room', 'A fire, a quilt, and empty frames for your own pictures.'),
   inRoom('armchair', 'Armchair', 'Soft and deep, with a yellow cushion.'),
@@ -126,7 +144,9 @@ export const ITEMS: readonly Item[] = [
 
   ...FLOWERS.map(flower).sort((a, b) => a.name.localeCompare(b.name)),
 ];
-export const isDrawn = (made: Made): made is Drawn => made.as === 'flower' || made.as === 'thing';
+const DRAWN = new Set<Made['as']>(['flower', 'thing', 'built', 'herd']);
+export const isDrawn = (made: Made): made is Drawn => DRAWN.has(made.as);
+export const onWater = (made: Made): boolean => (made.as === 'flower' ? made.flower.home === 'water' : made.as === 'herd' && /ducks|fishes/.test(made.kind));
 
 /** The entry an address names, or the first. */
 export const itemOf = (id: string): Item => ITEMS.find((i) => i.id === id) ?? ITEMS[0];
