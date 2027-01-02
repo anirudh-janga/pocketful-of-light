@@ -19,6 +19,9 @@ import type { Change, Choice } from '../game/garden/planting.ts';
 import { floorOf, floorWith, isOpen, wayTo } from '../game/garden/walk.ts';
 import { cornersOf, fill, frameAt, readFrames, writeFrames } from '../game/home/frames.ts';
 import { ROOM, STREET_DOOR, WALLS } from '../game/home/room.ts';
+import { plantAgain, strokesOf } from '../game/garden/brought.ts';
+import { mixture, partsOf, seasonNow } from '../game/garden/mixes.ts';
+import { COLORS, OTHERS, REGIONS } from '../game/garden/flowers.ts';
 import { must } from './say.ts';
 // The garden behind the traveler's house: you can get about in it, flowers go in where you touch, and nothing planted is ever lost.
 const flowers = JSON.parse(fs.readFileSync('game/garden/flowers.json', 'utf8')) as Flower[];
@@ -302,3 +305,88 @@ must(
 );
 room.clear(1);
 must('a sheet that was cleared can be used again', room.find(200, 300)?.layer === 1);
+
+// ---- mixtures
+must('in January it is still autumn in the garden', seasonNow(new Date(2027, 0, 1), 'America/Los_Angeles') === 'autumn');
+must('and summer in Sydney', seasonNow(new Date(2027, 0, 1), 'Australia/Sydney') === 'summer');
+for (const c of [...REGIONS, ...OTHERS, ...COLORS]) {
+  for (const seed of [1, 2, 3]) {
+    const parts = partsOf(c, 'summer', seed);
+    must(`${c.id} has a mixture of at least three`, parts.length >= 3 && new Set(parts.map((p) => p.flower.id)).size === parts.length);
+    must(
+      `all of it belongs to ${c.id}`,
+      parts.every((p) => c.has(p.flower) && (c.paints?.(p.flower.colors[p.color]) ?? true)),
+    );
+    must(`${c.id} can be planted`, c.id === 'water' || parts.every((p) => p.flower.home === 'land'));
+  }
+}
+const meadow = new Beds();
+const sower = new Planting(meadow, { home: () => 'land' });
+sower.begin();
+for (let x = 0; x < 8; x += 0.3) sower.touch([x, 0], { flower: mixture(REGIONS[0], 'summer', 4), color: -1, way: 'clump' }, true);
+sower.done();
+must('a line of a mixture has many kinds in it', new Set(meadow.plants.map((p) => p.id)).size >= 4);
+
+// ---- a garden from the game before this one
+const saved = {
+  v: 1,
+  a: [
+    ['f', 'rose-tea:1', '-800,0,100,0,100,0,100,0,100,0'],
+    ['f', 'mix-world@c', '-900,-700'],
+    ['c', 'an old cottage', '0,0'],
+    ['o', '-1400,900,150,0,150,0'],
+    ['n', 'picket', '-1500,-500,300,0,300,0'],
+    ['d', 'bench', '600,1200'],
+    ['e', 60, '-600,0'],
+    ['f', 'no-such-flower', '0,0'],
+  ],
+};
+must(
+  'what cannot be read is no garden',
+  ['', 'null', '{}', '{"v":1,"a":[1,["f"],["f","daisy","x"]]}'].every((t) => !strokesOf(t).length),
+);
+const strokes = strokesOf(JSON.stringify(saved));
+must(
+  'a line that was rubbed out in the middle is two lines',
+  strokes.filter((s) => s.with.id === 'rose-tea').length === 2,
+  String(strokes.length),
+);
+const replanted = new Beds();
+const both = layGround(HOME);
+const turned = new Earth(HOME, both);
+const planter = new Planting(replanted, {
+  home: (x, y) => {
+    const w = measure(HOME, both, 'water', x, y);
+    return w < -0.16 ? 'water' : w < 0.1 ? null : 'land';
+  },
+  bar: () => null,
+  dig: (changed) => void turned.change(replanted.plants, changed),
+});
+const came = plantAgain(strokes, planter);
+const count = (id: string): number => replanted.plants.filter((p) => p.id === id).length;
+must(
+  'roses, pond, fence and bench are there again',
+  count('rose-tea') > 8 && count('pond') > 2 && count('picket') > 4 && count('bench') === 1,
+);
+must(
+  'the roses have the color they had',
+  replanted.plants.every((p) => p.id !== 'rose-tea' || p.color === 1),
+);
+must('what came is what stands there', came.put.length === replanted.plants.length);
+replanted.undo();
+must('one step takes all of it back', replanted.plants.length === 0);
+
+// ---- nothing of Sunday Garden is forgotten
+type Row = { id?: string; what?: string; now: string; where?: string; why?: string; story?: string; picture?: string };
+const list = JSON.parse(fs.readFileSync('archive/sunday-garden.json', 'utf8')) as { things: Row[]; features: Row[] };
+must('every one of its 325 things has an answer', new Set([...flowers.map((f) => f.id), ...list.things.map((t) => t.id)]).size === 325);
+for (const t of [...list.things, ...list.features]) {
+  const answer = t.now === 'here' ? t.where : t.now === 'to come' ? t.story : t.now === 'left out' ? t.why : undefined;
+  must(`${t.id ?? t.what} says what became of it`, !!answer);
+  must(`the photograph of ${t.id} is here`, !t.picture || fs.existsSync(`references/garden/pictures/${t.picture}`));
+}
+const makers = JSON.parse(fs.readFileSync('references/garden/pictures.json', 'utf8')) as Record<string, { by?: string; licence?: string }>;
+must(
+  'every photograph names its maker and licence',
+  Object.values(makers).length === 315 && Object.values(makers).every((m) => m.by && m.licence),
+);

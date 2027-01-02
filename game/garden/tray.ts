@@ -30,6 +30,8 @@ export interface Hears {
   changed(): void;
   /** Something is to be turned a little further. */
   turn(): void;
+  /** Other flowers are to go into the mixture. */
+  mix(f: Flower): void;
 }
 
 export class Tray {
@@ -67,10 +69,12 @@ export class Tray {
   }
 
   show(flower: Flower): void {
+    const before = this.flower;
     this.flower = flower;
     this.color = flower.colors.length > 1 ? -1 : flower.dug ? 1 : 0;
-    if (flower.built || flower.dug) this.way = 'one';
-    else if (this.way === 'take' || this.way === 'move') this.way = 'clump';
+    const set = (f: Flower | null): boolean => !!f && !!(f.built || f.dug);
+    if (set(flower)) this.way = 'one';
+    else if (flower.mix || set(before) || this.way === 'take' || this.way === 'move') this.way = 'clump';
     this.fill();
     this.el.hidden = false;
   }
@@ -130,6 +134,11 @@ export class Tray {
       const turn = make('button', { type: 'button', className: 'turn', textContent: 'Turn it', hidden: f.built.ways < 2 });
       turn.addEventListener('click', () => this.hears.turn());
       colors.replaceChildren(turn);
+    }
+    if (f.again) {
+      const other = make('button', { type: 'button', className: 'turn', textContent: 'Mix again' });
+      other.addEventListener('click', () => this.hears.mix(f.again!()));
+      colors.replaceChildren(make('span', { className: 'dots' }, ...f.colors.map(dot)), other);
     }
     if (f.dug) {
       const sizes = f.dug.sizes.map((_, k) => {

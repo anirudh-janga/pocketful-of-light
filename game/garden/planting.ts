@@ -55,6 +55,10 @@ export class Planting {
     this.last = null;
     this.held = null;
   }
+  /** The finger leaves the ground, and what comes next belongs to the same work. */
+  lift(): void {
+    this.last = null;
+  }
   done(): void {
     this.beds.done();
     this.last = null;
@@ -74,11 +78,12 @@ export class Planting {
     if (way === 'move') return this.move(at);
     if (flower.built) return this.setUp(at, flower.built, Math.max(0, color), dragging);
     const apart = flower.apart;
-    const step = way === 'clump' ? apart * 1.5 : apart;
+    const step = way === 'clump' && !flower.mix ? apart * 1.5 : apart;
     if (this.last && Math.hypot(at[0] - this.last[0], at[1] - this.last[1]) < step) return { put: [], took: [] };
     this.last = at;
     const here = this.ground.home(...at);
-    if (!here || !LIVES[flower.home].includes(here)) {
+    const lives = (f: Flower): boolean => !!here && LIVES[f.home].includes(here);
+    if (!here || !(flower.mix?.some((k) => lives(k.flower)) ?? lives(flower))) {
       const why =
         flower.home === 'water'
           ? `${flower.name} grows in the pond.`
@@ -90,14 +95,20 @@ export class Planting {
     if (this.beds.plants.length >= MOST) return FULL;
     const many = way === 'one' ? 1 : dragging ? 3 : CLUMP;
     const spots = clump(at, apart, many, this.seed++);
+    // of a mixture, two kinds at a time stand together, the taller one in the middle
+    const kinds = flower.mix?.filter((k) => LIVES[k.flower.home].includes(here)) ?? [{ flower, color }];
+    const pair =
+      kinds.length > 1 ? [this.seed % kinds.length, (this.seed * 7 + 1) % kinds.length].map((k) => kinds[k]) : [kinds[0], kinds[0]];
+    pair.sort((a, b) => b.flower.height[1] - a.flower.height[1]);
     const put: Plant[] = [];
-    for (const [x, y] of spots) {
+    for (const [k, [x, y]] of spots.entries()) {
+      const { flower: f, color: c } = pair[k * 2 < many ? 0 : 1];
       const home = this.ground.home(x, y);
-      if (!home || !LIVES[flower.home].includes(home) || !this.beds.room(x, y, apart)) continue;
+      if (!home || !LIVES[f.home].includes(home) || !this.beds.room(x, y, f.apart)) continue;
       const seed = this.seed++;
       const p: Plant = {
-        id: flower.id,
-        color: color < 0 ? seed % flower.colors.length : color,
+        id: f.id,
+        color: c < 0 ? seed % f.colors.length : c,
         x: Math.round(x * 100) / 100,
         y: Math.round(y * 100) / 100,
         seed,

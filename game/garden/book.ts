@@ -1,8 +1,10 @@
-import { COLORS, FLOWERS, OTHERS, REGIONS, tall, THANKS } from './flowers.ts';
+import { COLORS, FLOWERS, OTHERS, REGIONS, flowerOf, tall, THANKS } from './flowers.ts';
 import type { Chapter, Flower } from './flowers.ts';
 import { BUILT, asFlower } from './built.ts';
 import { DUG, diggable } from './dig.ts';
+import { earlier, strokesOf } from './brought.ts';
 import { dot, make, pictureOf } from './make.ts';
+import { mixture } from './mixes.ts';
 // The flower book: an atlas of every flower that can be planted, by the part of the world it comes from and by its season.
 const SETS = [...DUG.map(diggable), ...BUILT.map(asFlower)];
 const plain = (s: string): string => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -23,9 +25,12 @@ export class Book {
   private readonly folder: string;
   private readonly pick: (f: Flower) => void;
 
-  constructor(folder: string, pick: (f: Flower) => void) {
+  private readonly bringOver: () => void;
+
+  constructor(folder: string, pick: (f: Flower) => void, bringOver: () => void) {
     this.folder = folder;
     this.pick = pick;
+    this.bringOver = bringOver;
     const shut = make('button', { type: 'button', textContent: 'Close' });
     this.box = make(
       'dialog',
@@ -66,6 +71,7 @@ export class Book {
       make('h3', { textContent: 'By color' }),
       make('div', { className: 'bycolor' }, ...COLORS.map((c) => this.color(c))),
       this.sets(),
+      ...this.brought(),
       make('h3', { textContent: 'Where they come from' }),
       grid(REGIONS),
       make('h3', { textContent: 'When they bloom, and where they live' }),
@@ -76,17 +82,15 @@ export class Book {
 
   /** The way to everything that is no flower. */
   private sets(): HTMLElement {
-    const house = SETS.find((f) => f.id === 'gazebo')!;
-    const e = make('button', { type: 'button', className: 'sets' }, make('img', { alt: '', src: pictureOf(this.folder, house) }));
-    e.append(
-      make('b', { textContent: 'To set up between the flowers' }),
-      make('small', { textContent: 'Ponds, paths, fences, a bridge, a summer house' }),
+    return this.wide(
+      SETS.find((f) => f.id === 'gazebo')!,
+      'To set up between the flowers',
+      'Ponds, paths, fences, a bridge, a summer house',
+      () => {
+        this.show('To set up', false, this.flowers(SETS));
+        this.title.focus();
+      },
     );
-    e.addEventListener('click', () => {
-      this.show('To set up', false, this.flowers(SETS));
-      this.title.focus();
-    });
-    return e;
   }
 
   private color(c: (typeof COLORS)[number]): HTMLButtonElement {
@@ -96,8 +100,35 @@ export class Book {
   }
   /** Opens the book at a chapter. */
   private leaf(c: Chapter): void {
-    this.show(c.name, false, this.flowers(FLOWERS.filter((f) => c.has(f))));
+    this.show(c.name, false, this.mixed(c), this.flowers(FLOWERS.filter((f) => c.has(f))));
     this.title.focus();
+  }
+
+  /** The whole chapter in one bed. */
+  private mixed(c: Chapter): HTMLElement {
+    const f = mixture(c);
+    return this.wide(f, f.name, 'A mixture of these, for one tap or one line', () => {
+      this.box.close();
+      this.pick(f);
+    });
+  }
+  private wide(f: Flower, name: string, words: string, act: () => void): HTMLButtonElement {
+    const e = make('button', { type: 'button', className: 'sets' }, make('img', { alt: '', src: pictureOf(this.folder, f) }));
+    e.append(make('b', { textContent: name }), make('small', { textContent: words }));
+    e.addEventListener('click', act);
+    return e;
+  }
+  /** The way to a garden that was planted in Sunday Garden, if this browser kept one. */
+  private brought(): HTMLElement[] {
+    const n = strokesOf(earlier()).length;
+    if (!n) return [];
+    const words = `Plant your ${n === 1 ? 'bed' : `${n} beds, paths and ponds`} from there again here. Undo takes it back.`;
+    return [
+      this.wide(flowerOf('foxglove')!, 'Your Sunday Garden', words, () => {
+        this.box.close();
+        this.bringOver();
+      }),
+    ];
   }
 
   private chapter(c: Chapter): HTMLElement | null {

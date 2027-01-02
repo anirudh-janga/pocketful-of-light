@@ -125,7 +125,8 @@ export class Walker {
     this.to = Math.atan2(dy, dx);
     let x = this.x + dx * far;
     let y = this.y + dy * far;
-    if (!isOpen(this.floor, x, y)) {
+    // whoever stands where a pond was just dug may walk out of it
+    if (!isOpen(this.floor, x, y) && isOpen(this.floor, this.x, this.y)) {
       // slides along whatever is in the way
       if (isOpen(this.floor, x, this.y)) y = this.y;
       else if (isOpen(this.floor, this.x, y)) x = this.x;

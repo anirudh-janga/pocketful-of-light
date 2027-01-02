@@ -38,7 +38,8 @@ for (const o of ODDITIES) {
 
 // ---- photographs: each is credited, and each one named is there
 const credited = credits(fs.readFileSync('references/README.md', 'utf8'));
-const photos = files('references').filter((f) => f.endsWith('.jpg')).map((f) => f.slice('references/'.length, -4));
+// those of the garden have a list of their own: test/home-garden.ts
+const photos = files('references').filter((f) => f.endsWith('.jpg') && !f.startsWith('references/garden/')).map((f) => f.slice('references/'.length, -4));
 for (const p of photos) must(`${p} is credited in references/README.md`, credited.has(p));
 for (const p of credited.keys()) must(`the credited photograph ${p} is there`, photos.includes(p));
 for (const [id, names] of Object.entries(LIKENESS)) for (const p of names) must(`${id} is held against a photograph that is there: ${p}`, credited.has(p));

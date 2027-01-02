@@ -25,6 +25,7 @@ import type { World } from './animals.ts';
 import { layGround, measure } from './lay.ts';
 import type { Ground } from './lay.ts';
 import type { Place } from './place.ts';
+import { earlier, plantAgain, strokesOf } from './brought.ts';
 import { Planting } from './planting.ts';
 import type { Change } from './planting.ts';
 import { Scene } from './scene.ts';
@@ -142,8 +143,13 @@ export class Garden {
       done: () => this.choose(null),
       changed: () => this.fetchChosen(),
       turn: () => this.turn(),
+      mix: (f) => this.choose(f),
     });
-    this.book = new Book(folders.garden, (f) => this.choose(f));
+    this.book = new Book(
+      folders.garden,
+      (f) => this.choose(f),
+      () => this.bringOver(),
+    );
     document.body.append(this.tray.el);
     new Hands(view, () => this.sight.eye, {
       tap: (at) => this.tap(at),
@@ -328,8 +334,8 @@ export class Garden {
           ? flower.colors.map((_, k) => k)
           : [color];
     const { flowers, scene } = this.parts;
-    for (const c of colors) {
-      flowers.bring(flower.id, c).then(
+    for (const [id, c] of flower.mix?.map((k) => [k.flower.id, k.color] as const) ?? colors.map((c) => [flower.id, c] as const)) {
+      flowers.bring(id, c).then(
         () => scene.refresh(),
         () => this.say('That flower did not arrive. Check your connection, and choose it again.', 4),
       );
@@ -396,6 +402,15 @@ export class Garden {
     this.fetchChosen();
     this.show(c, -1);
     this.planted();
+  }
+  /** Plants again what was planted in Sunday Garden. */
+  private bringOver(): void {
+    const c = plantAgain(strokesOf(earlier()), this.planting);
+    this.show(c, 0);
+    this.planted();
+    const last = c.put.findLast((p) => flowerOf(p.id));
+    if (last) this.choose(flowerOf(last.id)!);
+    this.say(c.put.length ? 'Your Sunday Garden is planted here now.' : 'There is no room for it among what grows here.', 5);
   }
   private planted(): void {
     this.planting.done();
