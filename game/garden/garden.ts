@@ -38,7 +38,7 @@ import type { Floor } from './walk.ts';
 import { Walker } from './walker.ts';
 // The garden as somebody plays it: walking, looking about, planting. What each of these does is in its own file.
 const KEY = 'lantern-halt-garden';
-const LAYERS = 10;
+const LAYERS = 11;
 const TENDED_ALONE = 7; // seconds until flowers grow even if nobody comes to tend them
 const LAND = ['lawn', 'soil', 'path', 'bed'] as const;
 

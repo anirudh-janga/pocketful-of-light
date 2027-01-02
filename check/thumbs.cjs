@@ -28,11 +28,19 @@ play(4329, 'catalogue.html?still', 'globalThis.catalogue?.here', async (p, must)
       const small = Object.assign(document.createElement('canvas'), { width: 240, height: 240 });
       const g = small.getContext('2d');
       if (thing) {
-        const k = Math.min(2, 200 / Math.max(thing.width, thing.height)), [w, h] = [thing.width * k, thing.height * k];
+        // as large as what is painted allows: a bird's picture has room for its wings
+        const { data } = thing.getContext('2d').getImageData(0, 0, thing.width, thing.height);
+        let [l, t, r, b] = [thing.width, thing.height, 0, 0];
+        for (let i = 3; i < data.length; i += 4) {
+          if (data[i] < 40) continue;
+          const [x, y] = [(i >> 2) % thing.width, Math.floor((i >> 2) / thing.width)];
+          [l, t, r, b] = [Math.min(l, x), Math.min(t, y), Math.max(r, x + 1), Math.max(b, y + 1)];
+        }
+        const k = Math.min(3, 190 / Math.max(r - l, b - t)), [w, h] = [(r - l) * k, (b - t) * k];
         g.fillStyle = document.querySelector('#drawn.pond') ? '#78aab4' : '#84aa60';
         g.fillRect(0, 0, 240, 240);
         g.imageSmoothingQuality = 'high';
-        g.drawImage(thing, 120 - w / 2, 120 - h / 2, w, h);
+        g.drawImage(thing, l, t, r - l, b - t, 120 - w / 2, 120 - h / 2, w, h);
       } else g.drawImage(document.querySelector('#view'), 0, 0, 240, 240);
       return small.toDataURL('image/webp', .82);
     }, id);

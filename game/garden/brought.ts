@@ -83,7 +83,16 @@ export function strokesOf(text: string | null): Stroke[] {
       all = all.flatMap((s) => parted(s, gone));
       continue;
     }
-    const id = kind === 'o' ? 'pond' : kind === 'p' ? 'path' : kind === 'b' ? 'bridge' : kind === 'r' ? 'rock' : (SETS[what] ?? what);
+    const id =
+      kind === 'o'
+        ? 'pond'
+        : kind === 'p'
+          ? 'path'
+          : kind === 'b'
+            ? 'bridge'
+            : kind === 'r'
+              ? 'rock'
+              : (SETS[what] ?? what.replace('Edge', '_edge'));
     const dug = dugOf(id);
     const built = builtOf(id);
     const made = kind === 'f' ? chosen(what) : dug ? { with: diggable(dug), color: 1 } : built ? { with: asFlower(built), color: 0 } : null;

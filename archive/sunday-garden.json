@@ -69,8 +69,8 @@
    "look": "A quartered, many-petalled pink rose; the bloom hangs a little on its stem.",
    "moves": "Held by what it climbs, so it does not sway; it grows a little at a time.",
    "picture": "rose-climber.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "to set up: climbing rose"
   },
   {
    "id": "vine-clematis",
@@ -79,8 +79,8 @@
    "look": "Six broad pointed petals laid flat, a stripe down each, round a pale brush.",
    "moves": "Held by what it climbs, so it does not sway; it grows a little at a time.",
    "picture": "vine-clematis.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "to set up: clematis"
   },
   {
    "id": "vine-honeysuckle",
@@ -89,8 +89,8 @@
    "look": "A ring of long curved tubes, each split into a wide upper lip and a narrow lower one, stamens far out.",
    "moves": "Held by what it climbs, so it does not sway; it grows a little at a time.",
    "picture": "vine-honeysuckle.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "to set up: honeysuckle"
   },
   {
    "id": "vine-ivy",
@@ -99,8 +99,8 @@
    "look": "Five-pointed leaves with pale veins, lying flat against the bark.",
    "moves": "Held by what it climbs, so it does not sway; it grows a little at a time.",
    "picture": "vine-ivy.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "to set up: ivy"
   },
   {
    "id": "vine-wisteria",
@@ -109,8 +109,8 @@
    "look": "Hanging bunches of pea flowers, broad at the top and pointed at the foot; leaves of paired leaflets.",
    "moves": "Held by what it climbs, so it does not sway; it grows a little at a time.",
    "picture": "vine-wisteria.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "to set up: wisteria"
   },
   {
    "id": "tree-broadleaf",
@@ -169,8 +169,8 @@
    "look": "Fly agaric: a scarlet cap, domed then flat, flecked with white; white gills, a skirt on the stem and a swollen foot.",
    "moves": "Stands still.",
    "picture": "mushrooms.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "to set up: toadstools"
   },
   {
    "id": "meadow-disc",
@@ -229,8 +229,8 @@
    "look": "Three round leaflets, each with a pale chevron; a ball of small white pea flowers.",
    "moves": "Bends with the gusts and sways back at 1.8 Hz (stem rule, 0.60 m tall), drawn at 0.8 Hz.",
    "picture": "clover.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "to set up: white clover"
   },
   {
    "id": "path-daisy",
@@ -269,8 +269,8 @@
    "look": "Tall flat blades with brown velvet cylinders on stiff stems, a thin spike above each.",
    "moves": "Bends with the gusts and sways back at 1.8 Hz (stem rule, 0.60 m tall), drawn at 0.8 Hz.",
    "picture": "reeds.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "to set up, in the water: reeds"
   },
   {
    "id": "drift-spring",
@@ -319,8 +319,8 @@
    "look": "Cream and black, veins drawn in black, a blue band and a red spot on the hind wing, a short tail.",
    "moves": "Beats its wings 10.7 times a second, drawn at 8.5 a second, through 103°, and glides a fifth of the time.",
    "picture": "butterfly-swallowtail.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "at the flowers"
   },
   {
    "id": "butterfly-blue-morpho",
@@ -329,8 +329,8 @@
    "look": "Shining blue broadly edged in black, with a row of white dots.",
    "moves": "Beats its wings 9.6 times a second, drawn at 8.3 a second, through 103°, and glides a fifth of the time.",
    "picture": "butterfly-blue-morpho.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "at the flowers"
   },
   {
    "id": "butterfly-painted-lady",
@@ -339,8 +339,8 @@
    "look": "Salmon-orange with black patches, black wingtips spotted white, a row of dots on the hind wing.",
    "moves": "Beats its wings 11.3 times a second, drawn at 8.6 a second, through 103°, and glides a fifth of the time.",
    "picture": "butterfly-painted-lady.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "at the flowers"
   },
   {
    "id": "butterfly-cabbage-white",
@@ -359,8 +359,8 @@
    "look": "Pale green-yellow, wings shaped like a leaf with a point on each, one small orange dot.",
    "moves": "Beats its wings 11.0 times a second, drawn at 8.5 a second, through 103°, and glides a fifth of the time.",
    "picture": "butterfly-brimstone.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "at the flowers"
   },
   {
    "id": "butterfly-orange-tip",
@@ -369,8 +369,8 @@
    "look": "White, the outer half of the forewing orange with a thin dark tip and a small black dot.",
    "moves": "Beats its wings 12.1 times a second, drawn at 8.7 a second, through 103°, and glides a fifth of the time.",
    "picture": "butterfly-orange-tip.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "at the flowers"
   },
   {
    "id": "butterfly-peacock",
@@ -379,8 +379,8 @@
    "look": "Rust red with four big eyespots, yellow and blue, and a dusky edge.",
    "moves": "Beats its wings 11.0 times a second, drawn at 8.5 a second, through 103°, and glides a fifth of the time.",
    "picture": "butterfly-peacock.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "at the flowers"
   },
   {
    "id": "butterfly-red-admiral",
@@ -389,8 +389,8 @@
    "look": "Black, a red band across each forewing and along the hind edge, white spots at the tip.",
    "moves": "Beats its wings 11.6 times a second, drawn at 8.6 a second, through 103°, and glides a fifth of the time.",
    "picture": "butterfly-red-admiral.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "at the flowers"
   },
   {
    "id": "butterfly-common-blue",
@@ -409,8 +409,8 @@
    "look": "Bright copper forewings with square black spots and a dark border; dark hind wings with a copper band.",
    "moves": "Beats its wings 13.3 times a second, drawn at 8.9 a second, through 103°, and glides a fifth of the time.",
    "picture": "butterfly-small-copper.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "at the flowers"
   },
   {
    "id": "butterfly-glasswing",
@@ -419,8 +419,8 @@
    "look": "Clear wings with dark veins and a brown border, a white bar near the tip.",
    "moves": "Beats its wings 11.4 times a second, drawn at 8.6 a second, through 103°, and glides a fifth of the time.",
    "picture": "butterfly-glasswing.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "at the flowers"
   },
   {
    "id": "bee-honeybee",
@@ -439,8 +439,8 @@
    "look": "Round and furry: a gold collar, a gold band, a white tail, smoky wings.",
    "moves": "Beats its wings 155 times a second, drawn at 14.5 a second, through 116°. Its hum is that same note.",
    "picture": "bee-bumblebee.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "at the flowers"
   },
   {
    "id": "bee-mason-bee",
@@ -449,8 +449,8 @@
    "look": "Rusty fur all over the body, a dark head, long antennae.",
    "moves": "Beats its wings 235 times a second, drawn at 15.7 a second, through 100°. Its hum is that same note.",
    "picture": "bee-mason-bee.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "at the flowers"
   },
   {
    "id": "dragonfly-azure-damsel",
@@ -459,8 +459,8 @@
    "look": "A needle-thin body, sky blue ringed with black; narrow wings folded along the back.",
    "moves": "Beats its wings 20 times a second, drawn at 9.6 a second, through 120°, the back pair 120° behind the front.",
    "picture": "dragonfly-azure-damsel.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "over the pond"
   },
   {
    "id": "dragonfly-broad-bodied-chaser",
@@ -469,8 +469,8 @@
    "look": "A broad, flat, powder-blue body, brown thorax, dark patches at the root of each wing.",
    "moves": "Beats its wings 28 times a second, drawn at 10.3 a second, through 85°, the back pair 120° behind the front.",
    "picture": "dragonfly-broad-bodied-chaser.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "over the pond"
   },
   {
    "id": "dragonfly-common-darter",
@@ -479,8 +479,8 @@
    "look": "A slender orange-red body, clear wings held forward, a small red spot at each tip.",
    "moves": "Beats its wings 38.7 times a second, drawn at 11.0 a second, through 90.5°, the back pair 120° behind the front.",
    "picture": "dragonfly-common-darter.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "over the pond"
   },
   {
    "id": "dragonfly-emperor",
@@ -489,8 +489,8 @@
    "look": "A long blue body with a dark line down it, an apple-green thorax, large clear wings.",
    "moves": "Beats its wings 38 times a second, drawn at 10.9 a second, through 80°, the back pair 120° behind the front.",
    "picture": "dragonfly-emperor.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "over the pond"
   },
   {
    "id": "fireflies",
@@ -499,8 +499,8 @@
    "look": "A glow-worm: the last segments of the body shine yellow-green.",
    "moves": "One flash of 0.8 s every 5–7 s, given while it climbs, so the light draws a J.",
    "picture": "fireflies.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "over the lawn, after dark"
   },
   {
    "id": "bird-robin",
@@ -509,8 +509,8 @@
    "look": "Orange face and breast edged with grey, olive-brown back, white belly, thin dark beak.",
    "moves": "Beats its wings 14.4 times a second, drawn at 9.0 a second (Pennycuick's rule), a few beats and then a bound with the wings shut.",
    "picture": "bird-robin.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "on the lawn"
   },
   {
    "id": "bird-blue-tit",
@@ -519,8 +519,8 @@
    "look": "A blue cap, white cheeks, a dark line through the eye, yellow breast, blue wings.",
    "moves": "Beats its wings 14.0 times a second, drawn at 8.9 a second (Pennycuick's rule), a few beats and then a bound with the wings shut.",
    "picture": "bird-blue-tit.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "on the lawn"
   },
   {
    "id": "bird-sparrow",
@@ -529,8 +529,8 @@
    "look": "Grey crown, chestnut behind the eye, a black bib, streaked brown wings, a stout beak.",
    "moves": "Beats its wings 16.0 times a second, drawn at 9.2 a second (Pennycuick's rule), a few beats and then a bound with the wings shut.",
    "picture": "bird-sparrow.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "on the lawn"
   },
   {
    "id": "bird-goldfinch",
@@ -539,8 +539,8 @@
    "look": "A red face, white cheeks, black crown; a broad gold bar on black wings; long pale beak.",
    "moves": "Beats its wings 11.8 times a second, drawn at 8.6 a second (Pennycuick's rule), a few beats and then a bound with the wings shut.",
    "picture": "bird-goldfinch.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "on the lawn"
   },
   {
    "id": "bird-blackbird",
@@ -549,8 +549,8 @@
    "look": "All black with a gold beak and a gold ring round the eye; a long tail.",
    "moves": "Beats its wings 11.2 times a second, drawn at 8.5 a second (Pennycuick's rule), a few beats and then a bound with the wings shut.",
    "picture": "bird-blackbird.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "on the lawn"
   },
   {
    "id": "hummingbird-ruby-throated",
@@ -559,8 +559,8 @@
    "look": "Green back, a throat that shines ruby over a white breast; a needle beak.",
    "moves": "Beats its wings 41 times a second, drawn at 11.1 a second, through 112°, hovering or darting alike. (Measured on the rufous; used for all four.)",
    "picture": "hummingbird-ruby-throated.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "at the flowers"
   },
   {
    "id": "hummingbird-violet-green",
@@ -569,8 +569,8 @@
    "look": "Glittering green with a violet patch on the breast and at the ear.",
    "moves": "Beats its wings 41 times a second, drawn at 11.1 a second, through 112°, hovering or darting alike. (Measured on the rufous; used for all four.)",
    "picture": "hummingbird-violet-green.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "at the flowers"
   },
   {
    "id": "hummingbird-rufous",
@@ -579,8 +579,8 @@
    "look": "Rust orange all over, a flaming orange-red throat, white upper breast.",
    "moves": "Beats its wings 41 times a second, drawn at 11.1 a second, through 112°, hovering or darting alike. (Measured on the rufous; used for all four.)",
    "picture": "hummingbird-rufous.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "at the flowers"
   },
   {
    "id": "hummingbird-emerald",
@@ -589,8 +589,8 @@
    "look": "Emerald all over, a blue-green throat, a red beak with a dark tip.",
    "moves": "Beats its wings 41 times a second, drawn at 11.1 a second, through 112°, hovering or darting alike. (Measured on the rufous; used for all four.)",
    "picture": "hummingbird-emerald.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "at the flowers"
   },
   {
    "id": "bird-overhead",
@@ -599,8 +599,8 @@
    "look": "Wings spread and swept, feather tips parted, the tail fanned.",
    "moves": "Beats its wings 11.2 times a second, drawn at 8.5 a second, as a blackbird does, and glides between.",
    "picture": "bird-overhead.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "songbirds cross the garden from lawn to lawn"
   },
   {
    "id": "duck-drake",
@@ -649,8 +649,8 @@
    "look": "All-over yellow down and a pinkish bill (the one on the left).",
    "moves": "Paddles 3.78 strokes a second, its head nodding in time.",
    "picture": "duck-whitechick.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "on the pond, among the ducklings"
   },
   {
    "id": "bunny",
@@ -669,8 +669,8 @@
    "look": "A short round body, ears shorter than the head is long.",
    "moves": "Leaps as a thrown thing does: t seconds in the air carry it g·t²/8 high.",
    "picture": "bunny-baby.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "on the lawn, beside its parent"
   },
   {
    "id": "fish-1",
@@ -690,7 +690,7 @@
    "moves": "Beats its tail once for each 0.7 of its length it swims, sweeping 0.2 of its length from side to side.",
    "picture": "fish-2.jpg",
    "now": "here",
-   "where": "in the pond (white and red)"
+   "where": "in the pond (white and red, and a dark one)"
   },
   {
    "id": "fish-3",
@@ -700,7 +700,7 @@
    "moves": "Beats its tail once for each 0.7 of its length it swims, sweeping 0.2 of its length from side to side.",
    "picture": "fish-3.jpg",
    "now": "here",
-   "where": "in the pond (dark, in place of yellow)"
+   "where": "in the pond (yellow)"
   },
   {
    "id": "fish-4",
@@ -709,8 +709,8 @@
    "look": "White with sharp-edged patches of red-orange along the back.",
    "moves": "Beats its tail once for each 0.7 of its length it swims, sweeping 0.2 of its length from side to side.",
    "picture": "fish-2.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "in the pond (white and red)"
   },
   {
    "id": "cottage",
@@ -729,8 +729,8 @@
    "look": "A shingled cottage with a porch; greenery crowding the door and arch, thickest low down.",
    "moves": "Stands still; the smoke rises from its chimney and leans with the wind.",
    "picture": "cottage-climbers.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "to set up against the house: climbers on a trellis"
   },
   {
    "id": "gazebo",
@@ -838,8 +838,8 @@
    "look": "Small oval leaves in pairs, glossy, packed close; lighter new growth.",
    "moves": "Bends with the gusts and sways back at 1.8 Hz (stem rule, 0.60 m tall), drawn at 0.8 Hz.",
    "picture": "box-ball.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "to set up: box edging"
   },
   {
    "id": "fence-stone-edge",
@@ -848,8 +848,8 @@
    "look": "Flat uneven stones laid without mortar, dark gaps, plants rooted in the joints.",
    "moves": "Stands still.",
    "picture": "fence-wall.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "to set up: stone edging"
   },
   {
    "id": "fence-brick-edge",
@@ -858,8 +858,8 @@
    "look": "Bricks laid close in rows, each a slightly different red, edges worn.",
    "moves": "Stands still.",
    "picture": "fence-brick-edge.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "to set up: brick edging"
   },
   {
    "id": "fence-willow-edge",
@@ -868,8 +868,8 @@
    "look": "A basket, for its weave: each strip passes over one upright and under the next, and the next row does the opposite.",
    "moves": "Stands still.",
    "picture": "fence-willow-edge.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "to set up: woven willow edging"
   },
   {
    "id": "fence-picket-edge",
@@ -878,8 +878,8 @@
    "look": "White upright boards with gaps between, cast a little unevenly along the slope.",
    "moves": "Stands still.",
    "picture": "fence-picket.jpg",
-   "now": "to come",
-   "story": "POL-1224"
+   "now": "here",
+   "where": "to set up: little pickets"
   },
   {
    "id": "bridge",

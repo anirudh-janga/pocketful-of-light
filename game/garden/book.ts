@@ -85,7 +85,7 @@ export class Book {
     return this.wide(
       SETS.find((f) => f.id === 'gazebo')!,
       'To set up between the flowers',
-      'Ponds, paths, fences, a bridge, a summer house',
+      'Ponds, paths, fences, climbing roses, a summer house',
       () => {
         this.show('To set up', false, this.flowers(SETS));
         this.title.focus();
