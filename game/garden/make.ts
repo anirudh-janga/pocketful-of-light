@@ -18,4 +18,4 @@ export const dot = (color: string): HTMLElement => {
 };
 /** Where the portrait of a flower is, or of something to set up. */
 export const pictureOf = (folder: string, f: Flower): string =>
-  f.built ? `${folder}/built/${f.id}.book.webp` : `${folder}/book/${f.id}.webp`;
+  f.mix ? pictureOf(folder, f.mix[0].flower) : f.built || f.dug ? `${folder}/built/${f.id}.book.webp` : `${folder}/book/${f.id}.webp`;

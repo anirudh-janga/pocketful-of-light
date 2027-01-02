@@ -263,6 +263,44 @@ def gazebo(look):
     summerhouse('front')
 
 
+def footbridge(part):
+    """A little arched bridge. Its railing on the far side goes with the boards, the near one is a picture of its own."""
+    L, half = 1.5, .62
+    rise = lambda x: .05 + .24 * math.cos(x / L * 1.45)
+    R.seed(120)
+    with fine.at((0, 0, 0), (0, 0, -math.pi / 6)):
+        if part == 'back':
+            for y in (-.46, .46):  # two bent beams carry it
+                for k in range(10):
+                    a, b = -1.36 + k * .272, -1.36 + (k + 1) * .272
+                    za, zb = rise(a) - .075, rise(b) - .075
+                    fine.board('wood', '#6f5039', ((a + b) / 2, y, (za + zb) / 2), (math.hypot(.272, zb - za) + .01, .09, .10), (0, -math.atan2(zb - za, .272), 0), ax=0, n=3, tint=.06)
+            for k in range(23):
+                x = -L + .065 + k * .1305
+                slope = (rise(x + .05) - rise(x - .05)) / .1
+                fine.board('wood', R.choice(furnish.WOOD), (x + R.uniform(-.003, .003), R.uniform(-.012, .012), rise(x)), (.121, 1.30, .035), (0, -math.atan(slope), R.uniform(-.012, .012)), ax=1, n=5, j=.003, tint=.12)
+        y = half if part == 'back' else -half
+        xs = (-1.38, -.69, 0, .69, 1.38)
+        for x in xs:
+            fine.board('wood', R.choice(furnish.WHITE), (x, y, rise(x) + .24), (.075, .075, .66), ax=2, n=5, j=.002, ch=.010, tint=.05)
+            fine.board('wood', furnish.WHITE[0], (x, y, rise(x) + .585), (.105, .105, .035), ax=0, n=2, ch=.008, tint=.03)
+        for up, r in ((.52, .030), (.28, .020)):
+            fine.rod('wood', furnish.WHITE[1], [(x, y, rise(x) + up) for x in np.linspace(-1.38, 1.38, 15)], r, 10)
+
+
+BRIDGE = (3.4, 3.5, 1.30)
+
+
+@built(6, 1, math.pi, BRIDGE)
+def bridge_back(look):
+    footbridge('back')
+
+
+@built(6, 1, math.pi, BRIDGE)
+def bridge(look):
+    footbridge('front')
+
+
 def modeled(name, look):
     """Builds one look, and gives back what it is made of."""
     f = MAKE[name]['make']

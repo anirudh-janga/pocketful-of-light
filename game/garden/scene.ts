@@ -3,6 +3,7 @@ import { looks } from './beds.ts';
 import type { Plant } from './beds.ts';
 import { builtOf } from './built.ts';
 import type { Built } from './built.ts';
+import { dugOf } from './dig.ts';
 import { stand } from './pictures.ts';
 import type { Lamp, Standing } from './pictures.ts';
 import { clamp, ease, farOf, mix } from './geo.ts';
@@ -35,6 +36,9 @@ export class Scene {
   private readonly young = new Set<Growing>();
   private fixed: Standing[] = [];
   private stale = true;
+  /** Where nothing of the lawn is left: long grass there is not drawn. */
+  bare: (x: number, y: number) => boolean = () => false;
+  private readonly feet = new Map<Standing, readonly [x: number, y: number]>();
   readonly lamps: Lamp[] = [];
 
   private readonly flowers: Flowers;
@@ -48,6 +52,7 @@ export class Scene {
       const s = stand({ x: t.at[0], y: t.at[1], picture, size: t.size ?? 1, other: t.other, flat: kind.flat, bends: kind.bends, solid: 1 });
       if (kind.mid) s.far = farOf(t.at[0] + kind.mid[0], t.at[1] + kind.mid[1]);
       (kind.flat ? this.flat : this.things).push(s);
+      if (kind.bends) this.feet.set(s, t.at);
       if (kind.tall) this.tall.push(s);
       if (kind.lamp) this.lamps.push({ x: t.at[0] + kind.lamp[0], y: t.at[1] + kind.lamp[1], far: kind.lamp[3], strong: kind.lamp[4] });
     }
@@ -55,6 +60,7 @@ export class Scene {
 
   /** Somebody planted this. It stays a shoot until it is tended, or for so many seconds. Without a wait it is there in full bloom. */
   add(plant: Plant, wait = -1): void {
+    if (dugOf(plant.id)) return;
     const g: Growing = { plant, age: wait < 0 ? GROWS : 0, wait, apart: looks(plant) };
     this.plants.set(plant, g);
     const l = builtOf(plant.id)?.lamp;
@@ -137,14 +143,15 @@ export class Scene {
   private setUp(g: Growing, b: Built, art: Bloom): Standing[] {
     if (g.built?.art === art) return g.built.all;
     const { x, y, seed } = g.plant;
-    const front = stand({ x, y, picture: art.open[seed % art.open.length], size: 1, solid: 1 });
+    const front = stand({ x, y, picture: art.open[seed % art.open.length], size: 1, solid: 1, spans: !!b.deck });
     g.built = { art, all: [front] };
-    const back = b.behind && this.flowers.get(b.behind, 0);
+    const back = b.behind && this.flowers.get(b.behind, b.deck ? g.plant.color : 0);
+    const half = b.deck ? b.deck[1] : 1.25;
     // what you stand in is drawn in two parts: one behind you, and one before you
     if (back)
       g.built.all = [
-        { ...front, far: front.far + 1.25, picture: back.open[0] },
-        { ...front, far: front.far - 1.25 },
+        { ...front, far: front.far + half, picture: back.open[0] },
+        { ...front, far: front.far - half },
       ];
     return g.built.all;
   }
@@ -155,9 +162,13 @@ export class Scene {
       this.stale = false;
       this.grown = [...this.plants.values()].filter((g) => !this.young.has(g)).flatMap((g) => this.drawn(g));
       this.roofs = [...this.plants.values()].flatMap((g) =>
-        (g.built?.all ?? []).filter((t) => t.picture.cell.h / t.picture.ppu > 1.9).slice(-1),
+        (g.built?.all ?? []).filter((t) => !t.spans && t.picture.cell.h / t.picture.ppu > 1.9).slice(-1),
       );
-      this.fixed = [...this.things, ...this.grown].sort(byFar);
+      const standing = this.things.filter((t) => {
+        const at = this.feet.get(t);
+        return !at || !this.bare(...at);
+      });
+      this.fixed = [...standing, ...this.grown].sort(byFar);
     }
     const moving = [...movers.filter((s) => !s.flat), ...[...this.young].flatMap((g) => this.drawn(g))].sort(byFar);
     const out = [...movers.filter((s) => s.flat), ...this.flat];

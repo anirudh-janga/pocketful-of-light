@@ -7,7 +7,10 @@ import type { Plant } from './beds.ts';
 import { Book } from './book.ts';
 import { Painter } from './draw.ts';
 import type { Ring } from './draw.ts';
-import { BUILT_SHEETS, builtOf, solids } from './built.ts';
+import { BUILT_SHEETS, builtOf, decks, riseAt, solids } from './built.ts';
+import type { Deck } from './built.ts';
+import { Earth, dugOf } from './dig.ts';
+import type { Dug } from './dig.ts';
 import { SHEETS, flowerOf } from './flowers.ts';
 import type { Flower } from './flowers.ts';
 import type { Spot } from './geo.ts';
@@ -22,6 +25,7 @@ import type { World } from './animals.ts';
 import { layGround, measure } from './lay.ts';
 import type { Ground } from './lay.ts';
 import type { Place } from './place.ts';
+import { earlier, plantAgain, strokesOf } from './brought.ts';
 import { Planting } from './planting.ts';
 import type { Change } from './planting.ts';
 import { Scene } from './scene.ts';
@@ -56,6 +60,7 @@ interface Parts {
   flowers: Flowers;
   beds: Beds;
   ground: Ground;
+  earth: Earth;
 }
 const read = (key: string): string | null => {
   try {
@@ -93,7 +98,10 @@ export class Garden {
   /** What was set up last. */
   private stood: Plant | null = null;
   /** The ground to walk on without anything that was set up. */
-  private readonly floor: Floor;
+  private floor: Floor;
+  private bridges: Deck[] = [];
+  /** The ground was dug up, and nobody has looked yet where one can walk now. */
+  private fresh = false;
 
   private readonly needs: Needs;
   readonly parts: Parts;
@@ -107,18 +115,27 @@ export class Garden {
     this.sight = new Sight(view, place);
     this.sight.follow(parts.me.x, parts.me.y, 1);
     this.floor = parts.me.floor;
-    parts.me.floor = floorWith(this.floor, solids(parts.beds.plants));
+    this.refloor();
+    parts.scene.bare = (x, y) => measure(place, parts.ground, 'water', x, y) < 0.05 || measure(place, parts.ground, 'path', x, y) < -0.05;
     this.life = parts.life({
       water: (x, y) => measure(place, parts.ground, 'water', x, y),
       lawn: (x, y) => this.homeAt(x, y) === 'land' && isOpen(parts.me.floor, x, y),
       flower: (pick) => {
         const all = parts.beds.plants;
         const p = all[Math.floor(pick * all.length)];
-        return p && !builtOf(p.id) ? [p.x, p.y] : null;
+        return p && !builtOf(p.id) && !dugOf(p.id) ? [p.x, p.y] : null;
       },
       ripple: (x, y, strong) => this.ripple(x, y, strong),
     });
-    this.planting = new Planting(parts.beds, { home: (x, y) => this.homeAt(x, y) });
+    this.planting = new Planting(parts.beds, {
+      home: (x, y) => this.homeAt(x, y),
+      dry: (x, y) => {
+        const [x0, y0, x1, y1] = place.inner;
+        return x > x0 && y > y0 && x < x1 && y < y1 && measure(place, parts.ground, 'water', x, y) > 0.04;
+      },
+      bar: (d, x, y, r) => this.bar(d, x, y, r),
+      dig: (changed) => this.relay(changed),
+    });
     this.tray = new Tray(folders.garden, {
       book: () => this.book.open(),
       undo: () => this.step(this.parts.beds.undo()),
@@ -126,8 +143,13 @@ export class Garden {
       done: () => this.choose(null),
       changed: () => this.fetchChosen(),
       turn: () => this.turn(),
+      mix: (f) => this.choose(f),
     });
-    this.book = new Book(folders.garden, (f) => this.choose(f));
+    this.book = new Book(
+      folders.garden,
+      (f) => this.choose(f),
+      () => this.bringOver(),
+    );
     document.body.append(this.tray.el);
     new Hands(view, () => this.sight.eye, {
       tap: (at) => this.tap(at),
@@ -153,6 +175,8 @@ export class Garden {
     const ground = layGround(place);
     const beds = new Beds();
     if (!beds.read(read(KEY))) beds.start(firstPlants([...place.beds, ...place.wild], (id) => flowerOf(id)?.apart));
+    const earth = new Earth(place, ground);
+    earth.change(beds.plants, beds.plants);
     const me = new Walker(floorOf(place, ground), place.start, { atlas, folder: folders.people, people });
     let done = 0;
     // what is seen first has to be here; the rest comes while you walk
@@ -193,8 +217,9 @@ export class Garden {
       atlas,
       scene.lamps,
     );
+    painter.ponds = earth.ponds;
     const life = (world: World): Life => new Life(animals, world, place.water[0].at, place.rabbits ?? []);
-    return new Garden(needs, { painter, scene, me, flowers, beds, ground, life });
+    return new Garden(needs, { painter, scene, me, flowers, beds, ground, earth, life });
   }
 
   private listen(): void {
@@ -226,6 +251,49 @@ export class Garden {
     return water < -0.16 ? 'water' : water < 0.1 ? null : water < 1 ? 'edge' : 'land';
   }
 
+  /** Why a patch cannot be dug here, or null if it can. */
+  private bar(d: Dug, x: number, y: number, r: number): string | null {
+    const { place } = this.needs;
+    const [x0, y0, x1, y1] = place.inner;
+    const pond = d.id === 'pond';
+    const edge = pond ? r + 0.35 : 0;
+    if (x < x0 + edge || y < y0 + edge || x > x1 - edge || y > y1 - edge) return 'That is too near the fence.';
+    const far = pond ? r + 0.3 : -0.1;
+    const stands = place.things.some((t) => {
+      const { round, box, deck } = place.kinds[t.is];
+      const [dx, dy] = [x - t.at[0], y - t.at[1]];
+      const b = box ?? deck;
+      if (b) return Math.hypot(dx - Math.max(b[0], Math.min(b[2], dx)), dy - Math.max(b[1], Math.min(b[3], dy))) < Math.max(far, 0.01);
+      return !!round && Math.hypot(dx, dy) < round * (t.size ?? 1) + far;
+    });
+    const mine = this.parts.beds.plants.some((p) => {
+      const b = pond && builtOf(p.id);
+      return b && !b.deck && Math.hypot(p.x - x, p.y - y) < r + 0.2;
+    });
+    if (stands || mine) return 'Something stands there already.';
+    return !pond && measure(place, this.parts.ground, 'water', x, y) < 0.05
+      ? 'A path needs dry ground. Set up a bridge over the water.'
+      : null;
+  }
+  private relay(changed: readonly Plant[]): void {
+    const { beds, earth, painter, scene } = this.parts;
+    const rows = earth.change(beds.plants, changed);
+    if (!rows) return;
+    painter.dug(rows);
+    painter.ponds = earth.ponds;
+    scene.refresh();
+    this.fresh = true;
+  }
+  /** Looks anew where one can walk. Whoever stands in the way steps aside. */
+  private refloor(): void {
+    const { me, beds, ground } = this.parts;
+    if (this.fresh) this.floor = floorOf(this.needs.place, ground);
+    this.fresh = false;
+    this.bridges = decks(beds.plants);
+    me.floor = floorWith(this.floor, solids(beds.plants), this.bridges);
+    if (!isOpen(me.floor, me.x, me.y)) me.go(me.x, me.y);
+  }
+
   say(words: string, seconds = 2.6): void {
     const el = document.getElementById('say')!;
     el.textContent = words;
@@ -243,27 +311,31 @@ export class Garden {
     this.tray.show(flower);
     this.fetchChosen();
     this.say(
-      flower.built
-        ? flower.built.long
-          ? 'Draw a line where it should stand.'
-          : 'Tap where it should stand.'
-        : flower.home === 'water'
-          ? 'Tap the pond, or draw a line over it.'
-          : 'Tap where they should grow, or draw a line.',
+      flower.dug
+        ? 'Draw on the lawn with your finger.'
+        : flower.built
+          ? flower.built.long
+            ? 'Draw a line where it should stand.'
+            : 'Tap where it should stand.'
+          : flower.home === 'water'
+            ? 'Tap the pond, or draw a line over it.'
+            : 'Tap where they should grow, or draw a line.',
       4,
     );
   }
   private fetchChosen(): void {
     const { flower, color } = this.tray;
-    if (!flower) return;
-    const colors = flower.built
-      ? Array.from({ length: flower.built.ways }, (_, k) => k)
-      : color < 0
-        ? flower.colors.map((_, k) => k)
-        : [color];
+    if (!flower || flower.dug) return;
+    const colors = flower.built?.deck
+      ? [color, (color + 1) % flower.built.ways] // these pictures are large
+      : flower.built
+        ? Array.from({ length: flower.built.ways }, (_, k) => k)
+        : color < 0
+          ? flower.colors.map((_, k) => k)
+          : [color];
     const { flowers, scene } = this.parts;
-    for (const c of colors) {
-      flowers.bring(flower.id, c).then(
+    for (const [id, c] of flower.mix?.map((k) => [k.flower.id, k.color] as const) ?? colors.map((c) => [flower.id, c] as const)) {
+      flowers.bring(id, c).then(
         () => scene.refresh(),
         () => this.say('That flower did not arrive. Check your connection, and choose it again.', 4),
       );
@@ -305,8 +377,14 @@ export class Garden {
     const c = this.planting.touch(at, { flower, color, way }, dragging);
     this.show(c, way === 'move' || flower.built ? -1 : TENDED_ALONE);
     if (c.why) this.say(c.why);
-    if (c.put.length && flower.built && way === 'one') {
+    if (flower.dug) {
+      if (c.put.length && flower.id === 'pond') this.ripple(at[0], at[1], 0.8);
+    } else if (c.put.length && flower.built && way === 'one') {
       this.stood = c.put.at(-1)!;
+      if (flower.built.deck) {
+        this.tray.color = this.stood.color;
+        this.fetchChosen();
+      }
       this.sound.play('knock', 0.22, 0.9 + Math.random() * 0.3);
     } else if (c.put.length && way !== 'move') this.tend(c.put, at, flower.home === 'water');
   }
@@ -325,8 +403,18 @@ export class Garden {
     this.show(c, -1);
     this.planted();
   }
+  /** Plants again what was planted in Sunday Garden. */
+  private bringOver(): void {
+    const c = plantAgain(strokesOf(earlier()), this.planting);
+    this.show(c, 0);
+    this.planted();
+    const last = c.put.findLast((p) => flowerOf(p.id));
+    if (last) this.choose(flowerOf(last.id)!);
+    this.say(c.put.length ? 'Your Sunday Garden is planted here now.' : 'There is no room for it among what grows here.', 5);
+  }
   private planted(): void {
     this.planting.done();
+    if (this.fresh) this.refloor();
     this.tray.steps(this.parts.beds.canUndo, this.parts.beds.canRedo);
     this.keep();
   }
@@ -351,12 +439,14 @@ export class Garden {
   private show(c: Change, wait: number): void {
     for (const p of c.put) this.parts.scene.add(p, wait);
     for (const p of c.took) this.parts.scene.remove(p);
-    if ([...c.put, ...c.took].some((p) => builtOf(p.id))) this.parts.me.floor = floorWith(this.floor, solids(this.parts.beds.plants));
+    if ([...c.put, ...c.took].some((p) => builtOf(p.id))) this.refloor();
   }
   /** Something was taken back, or done again. */
   private step(c: Change | null): void {
     if (!c) return;
+    this.relay([...c.put, ...c.took]);
     this.show(c, 0);
+    if (this.fresh) this.refloor();
     this.tray.steps(this.parts.beds.canUndo, this.parts.beds.canRedo);
     this.keep();
   }
@@ -389,6 +479,7 @@ export class Garden {
     this.hour = (this.hour + dt * HOURS_A_SECOND) % 24;
     const { steer } = this.keys;
     me.live(dt, steer);
+    me.rise = this.bridges.reduce((z, d) => Math.max(z, riseAt(d, me.x, me.y)), 0);
     this.tread.live(dt, me.x, me.y, me.walking || !!steer[0] || !!steer[1]);
     scene.live(dt, me.drawn());
     this.life.live(dt, me, lightAt(this.hour).dusk);

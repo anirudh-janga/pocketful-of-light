@@ -66,3 +66,6 @@ dialog.flowers::backdrop{background:#15211aaa}
 .bycolor{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 10px}.bycolor button{display:grid;place-items:center;width:48px;height:48px;padding:0;background:none}.bycolor .dot{width:34px;height:34px}
 .tray .turn{background:var(--wash)}
 .sets{display:grid;grid-template-columns:84px 1fr;align-content:center;column-gap:10px;width:100%;padding:8px 12px;background:var(--wash);border-radius:16px;text-align:left}.sets img{grid-row:1/3;width:84px;height:84px;object-fit:contain}.sets b{align-self:end;line-height:1.2}.sets small{font-size:14px;line-height:1.25;color:var(--soft)}
+.dot.pond{background:#4fa3ab}.dot.path{background:#d9bd8c}
+.colors .dots{gap:0;margin:0;padding:0 8px 0 6px;align-items:center}.colors .dots .dot{width:16px;height:16px;margin-left:-7px;box-shadow:0 0 0 2px var(--paper)}.tray .turn{flex:none;white-space:nowrap}
+.sets+.grid,.sets+.sets{margin-top:10px}

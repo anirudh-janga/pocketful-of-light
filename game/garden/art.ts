@@ -123,7 +123,7 @@ export class Flowers {
 
   private async fetch(id: string, color: number, key: string): Promise<void> {
     const s = this.sheets[id];
-    if (s.behind) await this.bring(s.behind, 0);
+    if (s.behind) await this.bring(s.behind, color);
     const whole = await blob(`${this.folder}/${s.built ? 'built' : 'flowers'}/${id}.webp`);
     const row = Math.min(color, s.colors - 1);
     const cells = await Promise.all(

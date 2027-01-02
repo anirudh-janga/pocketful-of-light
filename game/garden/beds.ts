@@ -1,5 +1,6 @@
 import type { Spot } from './geo.ts';
 import { chance } from './geo.ts';
+import { dugOf } from './dig.ts';
 // The flowers somebody planted: what is where, what was done last, and how it is kept. Nothing here needs a browser.
 
 export interface Plant {
@@ -89,7 +90,7 @@ export class Beds {
 
   /** Whether there is room for a flower here. */
   room(x: number, y: number, apart: number): boolean {
-    return this.all.every((p) => (p.x - x) ** 2 + (p.y - y) ** 2 > (apart * 0.72) ** 2);
+    return this.all.every((p) => (p.x - x) ** 2 + (p.y - y) ** 2 > (apart * 0.72) ** 2 || !!dugOf(p.id));
   }
   /** What stood here before you came. It is not yours to undo. */
   start(plants: Plant[]): void {
@@ -107,11 +108,12 @@ export class Beds {
     if (fresh < 0) this.open.took.push(p);
     else this.open.put.splice(fresh, 1);
   }
-  /** The flower nearest to a spot, if one is within reach. */
-  nearest(x: number, y: number, reach: number): Plant | null {
+  /** The flower nearest to a spot, if one is within reach. Or the nearest patch of something that was dug. */
+  nearest(x: number, y: number, reach: number, dug?: string): Plant | null {
     let best: Plant | null = null;
     let least = reach * reach;
     for (const p of this.all) {
+      if (dug ? p.id !== dug : dugOf(p.id)) continue;
       const d = (p.x - x) ** 2 + (p.y - y) ** 2;
       if (d < least) {
         least = d;

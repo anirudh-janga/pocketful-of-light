@@ -7,6 +7,11 @@ const SETS: readonly [Way, string][] = [
   ['move', 'Move'],
   ['take', 'Remove'],
 ];
+const DIGS: readonly [Way, string][] = [
+  ['one', 'Dig'],
+  ['take', 'Fill in'],
+];
+const SIZES = ['Small', 'Middling', 'Large'];
 const WAYS: readonly [Way, string][] = [
   ['one', 'One'],
   ['clump', 'Clump'],
@@ -25,6 +30,8 @@ export interface Hears {
   changed(): void;
   /** Something is to be turned a little further. */
   turn(): void;
+  /** Other flowers are to go into the mixture. */
+  mix(f: Flower): void;
 }
 
 export class Tray {
@@ -62,10 +69,12 @@ export class Tray {
   }
 
   show(flower: Flower): void {
+    const before = this.flower;
     this.flower = flower;
-    this.color = flower.colors.length > 1 ? -1 : 0;
-    if (flower.built) this.way = 'one';
-    else if (this.way === 'take' || this.way === 'move') this.way = 'clump';
+    this.color = flower.colors.length > 1 ? -1 : flower.dug ? 1 : 0;
+    const set = (f: Flower | null): boolean => !!f && !!(f.built || f.dug);
+    if (set(flower)) this.way = 'one';
+    else if (flower.mix || set(before) || this.way === 'take' || this.way === 'move') this.way = 'clump';
     this.fill();
     this.el.hidden = false;
   }
@@ -126,10 +135,32 @@ export class Tray {
       turn.addEventListener('click', () => this.hears.turn());
       colors.replaceChildren(turn);
     }
+    if (f.again) {
+      const other = make('button', { type: 'button', className: 'turn', textContent: 'Mix again' });
+      other.addEventListener('click', () => this.hears.mix(f.again!()));
+      colors.replaceChildren(make('span', { className: 'dots' }, ...f.colors.map(dot)), other);
+    }
+    if (f.dug) {
+      const sizes = f.dug.sizes.map((_, k) => {
+        const disc = make('i', { className: `dot ${f.id}` });
+        disc.style.scale = String(0.45 + k * 0.28);
+        return this.choice(
+          'color',
+          SIZES[k],
+          this.color === k,
+          () => {
+            this.color = k;
+          },
+          disc,
+        );
+      });
+      colors.ariaLabel = 'How large';
+      colors.replaceChildren(...sizes);
+    }
     const ways = make(
       'div',
       { className: 'ways', role: 'radiogroup', ariaLabel: 'How to plant' },
-      ...(f.built ? SETS : WAYS).map(([way, label]) =>
+      ...(f.dug ? DIGS : f.built ? SETS : WAYS).map(([way, label]) =>
         this.choice(
           'way',
           label,
