@@ -3457,7 +3457,7 @@
           {
             "code": "POL-1230",
             "title": "Lamplight on a face",
-            "status": "in_progress",
+            "status": "done",
             "assignee": "thread \"Take pictures in the village\"",
             "goal": "At nine in the evening Marta stands under the lamp, and her face is warm on one side.",
             "vision": "Evening is when people stop and talk. They should stand in the same light as the wall behind them.",
@@ -3485,24 +3485,24 @@
               {
                 "id": "POL-1230.1",
                 "text": "Each neighbor at night under a lamp, before a lit window and in the dark, in pictures: the light comes from where it stands.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "2 January 2027: Marta at the bakery's door, Teodor at the inn, Juna by the campfire's path and Pia in the dark garden, at half past nine: warm where the lamps are, with an edge of light on that side, and dim blue in the dark."
               },
               {
                 "id": "POL-1230.2",
                 "text": "Somebody walking past a lamp brightens and darkens without a jump.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "2 January 2027: the light comes from a smoothed picture of the ground by night. Over the whole village it changes by at most 0.8 a meter, so at walking pace by at most 0.017 a frame."
               },
               {
                 "id": "POL-1230.3",
                 "text": "The cost for each frame is counted.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "2 January 2027: two soft readings of a picture for each corner of a figure and one more for each of its dots. No drawing is added."
               }
             ],
             "added": "claude, 2027-01-01: seen in the evidence of POL-1003",
-            "summary": ""
+            "summary": "Everybody drawn flat takes the lamplight of the place they stand in, from the side where the lamp is. In a selfie the lantern in your hand helps a little."
           }
         ]
       },
