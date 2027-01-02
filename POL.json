@@ -1329,7 +1329,7 @@
               }
             ],
             "added": "Anirudh, 2027-01-01: \"we divide into maps and load when character arrives there\"",
-            "summary": "Pull request 209, 1 January 2027, live at garden.html. There: garden.html as the first map that is a page of its own, the curtain that closes over one and opens over the next (game/maps/curtain.ts), graphics memory given back on leaving, and in AGENTS.md how to add a map. Left: the way in from the village, what goes along (hour, place at the door), twenty trips there and back with memory counted, closing in the middle, and a test map from data."
+            "summary": "Merged in pull requests 209 and 214: village, room and garden are pages of their own, the curtain stands between them, graphics memory is given back on leaving, the hour goes along, and you come out before your own door. AGENTS.md says how to add a map. Left: twenty trips there and back with memory counted, closing in the middle, and a test map from data. The speed on a real iPhone is not measured."
           },
           {
             "code": "POL-1216",
@@ -1380,7 +1380,7 @@
               }
             ],
             "added": "Anirudh, 2027-01-01: \"we divide into maps and load when character arrives there\", \"prepare a nice loading screen while we transition maps\"",
-            "summary": "Pull request 209, 1 January 2027, live at garden.html. There: the curtain with seven flowers that come up as the map loads, and a kind word with \"Try again\" when something is missing. Left: a film on a slow connection, the time until it appears, a missing file on purpose, a way back out of trouble, and the forms for train and path (with POL-1227)."
+            "summary": "Merged in pull requests 209 and 214: the curtain with seven flowers that come up as the map loads, for village, room and garden, and a kind word with \"Try again\" when something is missing. Left: a film on a slow connection, the time until it appears, a file missing on purpose, a way back out of trouble, and the forms for train and path (with POL-1227)."
           },
           {
             "code": "POL-1217",
@@ -1430,7 +1430,7 @@
               }
             ],
             "added": "Anirudh, 2027-01-01: \"completely adopt all the flowers in sunday garden, create a home for the main character and a huge garden space\"",
-            "summary": "Live at home.html (pull request 211): one room with seven frames that start empty. Tap one and choose a picture from the album. Doors lead to the garden and the village. Left: the front door in the village (the third house behind the square is free since pull request 203), more rooms, the mirror, and the camera indoors."
+            "summary": "Merged in pull requests 211 and 214: the chalet behind the square opens, you step in, and the room loads at home.html; doors lead on to the garden and back. Left: more rooms, the mirror, the desk, what was left there before you, and the camera indoors."
           },
           {
             "code": "POL-1218",
@@ -1535,7 +1535,7 @@
               }
             ],
             "added": "Anirudh, 2027-01-01: \"completely adopt all the flowers in sunday garden, create a home for the main character and a huge garden space\", \"adopt the water body as well\"",
-            "summary": "Live at garden.html (pull requests 209 and 212). There: a pond that mirrors what stands beside it, with water flowers, which grow in water only, a duck family and goldfish. Left: water beside photographs, a film of a minute, planting by depth (now a flower is for land, edge or water), and the view through the camera."
+            "summary": "Live at garden.html (pull requests 209, 212 and 223): a pond that mirrors what stands beside it, water flowers that grow in water only, ducks and goldfish, and ponds the player digs, with a bridge that finds its way over. Left: water beside photographs, a film of a minute, planting by depth (now a flower is for land, edge or water), and the view through the camera."
           },
           {
             "code": "POL-1220",
@@ -1629,8 +1629,8 @@
               {
                 "id": "POL-1221.1",
                 "text": "All 230 are there, counted against Sunday Garden's own list by a test.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027: the 230 ids were compared with Sunday Garden's PLAN.md, none missing and none extra, and test/home-garden.ts holds the number."
               },
               {
                 "id": "POL-1221.2",
@@ -1646,7 +1646,7 @@
               }
             ],
             "added": "Anirudh, 2027-01-01: \"completely adopt all the flowers in sunday garden, create a home for the main character and a huge garden space\"",
-            "summary": "Pull request 209, 1 January 2027, live at garden.html. All 230 are in the book and can be planted. Left: a look at each beside its photograph with the weak ones named, real models for the camera (with POL-1220), a line in the test that holds the number, and the catalog page."
+            "summary": "All 230 are in the book and can be planted (pull request 209). Left: a look at each beside its photograph with the weak ones named, and real models for the camera (with POL-1220)."
           },
           {
             "code": "POL-1222",
@@ -1695,8 +1695,8 @@
               {
                 "id": "POL-1222.3",
                 "text": "Twenty steps back and twenty forward leave everything as it was.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027: test/home-garden.ts takes twenty steps back and twenty forward and compares the saved garden, letter for letter."
               },
               {
                 "id": "POL-1222.4",
@@ -1712,7 +1712,7 @@
               }
             ],
             "added": "Anirudh, 2027-01-01: \"completely adopt all the flowers in sunday garden, create a home for the main character and a huge garden space\", \"adopt the flower catalog and let character build the flowers in backyard\"",
-            "summary": "Live at garden.html (pull requests 209 and 212): the book by region and season, with a search by name and homeland and by color; every color; one, a clump or a line; moving, taking out, undo and doing again; saving on the device. Pictures nobody looks at now make room for others, so that all 757 pairs of flower and color can stand in one garden; that was walked through by hand. Left: the evidence for each check, such as a garden of 2,000 plants and touch at every zoom and with a mouse."
+            "summary": "Live at garden.html (pull requests 209, 212 and 223): the book by region and season, with a search by name and homeland and by color; every color; one, a clump or a line; mixtures; moving, taking out, undo and doing again; saving on the device. Pictures nobody looks at now make room for others, so that all 757 pairs of flower and color can stand in one garden; that was walked through by hand. Left: a garden of 2,000 plants and touch at every zoom and with a mouse."
           },
           {
             "code": "POL-1223",
@@ -1828,7 +1828,8 @@
             "build": [
               "In this order, each a pull request and worth writing as a story of its own when it is begun: climbers and pond plants; butterflies, bees, dragonflies and hummingbirds; birds, ducks and bunnies; fences, hedges and dry-stone walls; bench, lantern, birdhouse, gazebo and arched bridge; stepping-stone paths and ponds that you dig yourself.",
               "Every one painted and modeled anew by our standards, and moving as Sunday Garden's movement files say.",
-              "Keep the garden as a file, and bring it back."
+              "Keep the garden as a file, and bring it back.",
+              "The features that are still to come: a picture of the garden, seasons, weather, the garden shared as a link or kept as a file, and looking about with nothing in the way. Seasons and weather change light, sky and ground only: flowers stay in bloom, there is no winter, and no wind over the land from above."
             ],
             "watch_out": [
               "Flowers, water and planting come first."
@@ -1870,12 +1871,12 @@
               }
             ],
             "added": "Anirudh, 2027-01-01: \"completely adopt all the flowers in sunday garden, create a home for the main character and a huge garden space\"",
-            "summary": "Live at garden.html. Pull request 212: a duck family, goldfish, rabbits, butterflies and bees. Pull request 213: two fences, a stone wall, a hedge, stones, bench, lamp, rose arch, birdhouse, pots, beehive, chimes, flag and a summer house, set up from the flower book, moved, removed, undone and kept like the flowers. Left, against the steps above: climbers, birds, dragonflies and hummingbirds, the arched bridge, paths and ponds that you dig yourself, the garden as a file, the entries in the catalog page, and the view through the camera."
+            "summary": "Live at garden.html (pull requests 212, 213, 223, 226). About: ducks, goldfish, rabbits, butterflies, bees, dragonflies, hummingbirds, songbirds, and fireflies at night. To set up: fences, wall, hedge, edgings, climbing plants on trellises, bench, lamp, rose arch, birdhouse, pots, beehive, chimes, flag, summer house, clover, toadstools, reeds, ponds, paths and a bridge. All of them are in the catalog. Left: the five features that archive/sunday-garden.json calls \"to come\" (see the last step), and the view through the camera."
           },
           {
             "code": "POL-1225",
             "title": "Everything safely across",
-            "status": "todo",
+            "status": "done",
             "assignee": "thread \"Bring Sunday Garden into the game\"",
             "goal": "Nothing that was loved is lost when the other garden closes its gate.",
             "vision": "From now on there is one game. It should have everything worth keeping.",
@@ -1900,24 +1901,24 @@
               {
                 "id": "POL-1225.1",
                 "text": "A test counts the list against Sunday Garden's: 325, none without an answer.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027, pull requests 223 and 226: test/home-garden.ts counts 325 things and fails if one, or a feature, has no answer. 322 are here; the three kinds of drifting petals, seeds and leaves are left out, as there is no wind from above."
               },
               {
                 "id": "POL-1225.2",
                 "text": "This repository builds and runs without the other one.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027: no file in game/, studio/ or check/ points to the other repository. Its 315 photographs with makers and licences, movement figures and recipes are here."
               },
               {
                 "id": "POL-1225.3",
                 "text": "Anirudh has been told, with the list.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027: Anirudh was told that it can be archived, and should not be deleted."
               }
             ],
             "added": "Anirudh, 2027-01-01: \"completely adopt all the flowers in sunday garden, create a home for the main character and a huge garden space\", \"from now on we have a single game\"",
-            "summary": ""
+            "summary": "archive/sunday-garden.json says what became of each of the 325 things and 24 features; those still to come belong to POL-1224. A garden saved in the other game can be planted again from the flower book (\"Your Sunday Garden\"), because both live at the same address. A full copy of the repository is in the project files, sunday-garden/sunday-garden.bundle, and was cloned as a test."
           }
         ]
       },
