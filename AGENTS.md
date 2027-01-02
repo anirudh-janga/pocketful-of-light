@@ -17,6 +17,7 @@ On 1 January 2027 the game turned from a live 3D valley into this painted world.
   `plan.context` in `POL.json` says which folder holds what.
 - **`catalogue.html` with `game/catalogue/` shows every finished asset by itself,** with the camera's own shaders. A new asset is one entry in
   `game/catalogue/list.ts`, and `npm run thumbs` after a build takes its small picture. An asset is finished only when it is in there. Flowers and what can be set up in the garden come in by themselves, from `flowers.json` and `built.ts`.
+  Name the photographs it was made from in `game/catalogue/likeness.ts`, and they are shown beside it.
 - **`src/`, `legacy/` and the other pages, that is `index.html`, `valley-catalogue.html` and `style.html` are the old 3D valley.** It stays online only until the painted
   game is at the front door, and is then removed. Do not add to it, mend it or tidy it.
 
@@ -166,6 +167,7 @@ test/  check/   checks without and with a browser
 | `npm run check -- round` | A ride round the line and a visit to another map: memory stays level and the eye never jerks. Half a minute |
 | `npm run check -- draws` | Counts what one picture draws, from above and through the camera. A minute |
 | `npm run check -- day --prove` | Puts a fault in on purpose, which the check must find. Also for `still`, `round` and `draws` |
+| `npm run closeup -- bakery` | After a build: six standard pictures of one thing in the catalog beside photographs of real ones, as one sheet in `visual-review/closeup/`, for the pull request |
 | `npm run thumbs` | Takes the small pictures of the catalog and puts them into the art store. Run it after a build |
 | `npm run verify` | All of these for a pull request. If only `POL.json` or a guide changed, it runs the tests alone |
 | `npm run art:send -- FOLDER PLACE NAME` | Puts a folder of finished art into the store |

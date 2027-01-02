@@ -30,6 +30,7 @@ function views(ids, changed = []) {
     ['things-chalet', 'The catalog, upright as on a phone. Look for a chalet that stands on its shadow, words that cover it, and buttons that are cut off.'],
     ['things-juna-lamplight', 'A neighbor in the catalog by lamplight. Look at the edge of the drawing, and for feet that float.'],
     ['things-hydrangea', 'A flower in the catalog. Look for pictures that run off the side, and words on top of them.'],
+    ['things-photographs', 'The chalet above photographs of real ones. Look for a chalet that does not fit in its half, and words that are cut off.'],
     ['things-list', 'The list of the catalog. Look for missing pictures and names that are cut off.'],
     ['garden-day', 'The garden behind the house, upright as on a phone. Look for flowers or people in front of what they should be behind, pale rims round pictures, hard edges on the lawn and paths, and words that are cut off.'],
     ['garden-planted', 'The same garden after a line of flowers was planted. Look for flowers on a path or in the house, and for the tray at the bottom.'],

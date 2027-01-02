@@ -1,6 +1,7 @@
 import './page.css';
 import { pictures, portrait } from './drawn.ts';
 import { handle } from './hands.ts';
+import { likenessOf } from './likeness.ts';
 import { find, GROUPS, isDrawn, itemOf, ITEMS, JUMPS, onWater } from './list.ts';
 import type { Drawn, Item } from './list.ts';
 import { leaned, LIGHTS, nearer, readAddress, spot, whole, writeAddress } from './look.ts';
@@ -74,7 +75,20 @@ function go(id: string): void {
   history.pushState(null, '', writeAddress({ id, light: stage.state.light.id, look: 0 }));
   void open();
 }
-let asked = 0;
+let asked = 0, beside = false;
+/** Photographs of the real thing stand next to ours when asked for, and after what is only painted. */
+async function compare(): Promise<void> {
+  const mine = asked, flat = isDrawn(item.made), some = likenessOf(item.id).length > 0, on = some && !flat && beside;
+  $('real').hidden = !some || flat;
+  $('real').setAttribute('aria-pressed', String(on));
+  document.body.classList.toggle('beside', on);
+  $('photos').replaceChildren();
+  if (!some || (!flat && !on)) return;
+  const all = (await import('./photos.ts')).photographs(item.id);
+  if (mine !== asked) return;
+  if (flat) $('drawn').append(...all);
+  else { $('photos').replaceChildren(...all); $('photos').scrollTo(0, 0); }
+}
 /** Shows what has no model as it was painted, over the meadow. */
 async function lay(made: Drawn, mine: number): Promise<void> {
   word('Fetching the pictures');
@@ -84,7 +98,8 @@ async function lay(made: Drawn, mine: number): Promise<void> {
     $('drawn').replaceChildren(...all);
     $('drawn').scrollTop = 0;
     word('');
-    here = true;
+    await compare();
+    here = mine === asked;
   } catch (e) {
     console.error(e);
     if (mine === asked) word(LOST);
@@ -112,7 +127,11 @@ async function open(): Promise<void> {
   document.body.classList.toggle('flat', isDrawn(item.made));
   $('drawn').replaceChildren();
   $('drawn').classList.toggle('pond', onWater(item.made));
-  if (isDrawn(item.made)) return lay(item.made, mine);
+  if (isDrawn(item.made)) {
+    document.body.classList.remove('beside');
+    return lay(item.made, mine);
+  }
+  void compare();
   word(`Fetching the ${item.made.as === 'person' ? 'drawings' : 'model'}`);
   if (other) eye = first();
   try {
@@ -196,6 +215,7 @@ try {
     tap: (x, y) => { if (here && lean(x, y, Math.max(.6, Math.min(eye.far * .45, 3)))) mark('far', -1); },
   });
   $('jumps').append(...JUMPS.map(([name, to]) => Object.assign(document.createElement('button'), { type: 'button', textContent: name, onclick: () => jump(to) })));
+  $('real').onclick = () => { beside = !beside; void compare(); size(); glide(first()); mark('far', 0); };
   $('all').onclick = () => list(true);
   $('shut').onclick = () => { list(false); $('all').focus(); };
   $('search').oninput = (e) => shelves((e.target as HTMLInputElement).value);

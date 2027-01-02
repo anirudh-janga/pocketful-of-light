@@ -5,11 +5,13 @@ import { DATA } from './data.js';
 import { allPictures, dropPicture, forget, keepPicture, urlOf } from '../camera/album.js';
 import { FILMS } from '../camera/films.js';
 import { artOf, makeReaders, open_, part } from '../camera/readers.js';
+import { aimAt, BEHIND, faceNow, friendAt, LENSES, MOODS, POSES, REACH, selfieTitle } from '../camera/selfie.js';
 import {
   SOLID_V, SOLID_F, TRAIN_V, TRAIN_F, FINE_V, FINE_F, TREE_V, BLADE_F, TREE_F, FLORA_V,
   FLORA_F, SOIL_V, SOIL_F, ROW, GRASS_V, FALL_V, FALL_F, CARD_V, CARD_F, FULL_V,
   SKY_F, FILM_F, ADD_F, PRINT_F, INK_F,
 } from '../camera/shaders.js';
+import { Traveler } from '../people/traveler.ts';
 import './camera.css';
 
 {
@@ -85,7 +87,7 @@ const near2 = (l, v) => l.reduce((a, b) => (Math.abs(Math.log2(b / v)) < Math.ab
 const brightness = () => { const k = A.dusk * A.dusk * (3 - 2 * A.dusk); return within() ? mix(9, 6.5, k) : mix(14.3, 5.6, k); };
 function expose(still) {
   const ev = brightness(), mm = mmOf(), d = C.wantFocus, k = AF.sub?.kind, slow = 1 / Math.max(60, mm);
-  let N = E.N ?? (k === 'person' ? (d < 1.5 ? 2.8 : d < 9 ? 1.4 : 2.8) : k === 'train' ? (d < 5 ? 2.8 : 5.6) : k && k !== 'spot' ? 2 : d < 2 ? 2.8 : d < 6 ? 2 : d < 12 ? 4 : 8), t = E.t, iso = E.iso, nd = 0;
+  let N = E.N ?? (ME.on ? (ME.friend ? 4 : 2.8) : k === 'person' ? (d < 1.5 ? 2.8 : d < 9 ? 1.4 : 2.8) : k === 'train' ? (d < 5 ? 2.8 : 5.6) : k && k !== 'spot' ? 2 : d < 2 ? 2.8 : d < 6 ? 2 : d < 12 ? 4 : 8), t = E.t, iso = E.iso, nd = 0;
   const S = iso ?? 100, want = (n, q) => n * n / 2 ** ev * 100 / q;                            // the time that gives a right exposure
   if (t === null) {
     t = want(N, S); if (E.N === null) { while (t > slow && N > 1.45) { N = STOPS[STOPS.indexOf(N) - 1]; t = want(N, S); } while (t < 1 / 4000 && N < 16) { N = STOPS[STOPS.indexOf(N) + 1]; t = want(N, S); } }
@@ -303,19 +305,27 @@ function manner(p) {
   if (p.smile > 0) { const s = A.time - p.since; return { pose: p.f === 11 ? 'sit' : !still ? null : s < .45 ? 'idle' : p.waves ? 'talk' : 'sig', face: s < .6 ? 'surprised' : blink || (p.waves ? 'laugh' : 'smile') }; }
   return { pose: p.f === 11 ? 'sit' : still ? POSE[p.f] : null, face: blink || (p.f === 12 && t % 3 < 1.2 ? 'smile' : null) };
 }
+// one large picture, fetched when it is first wanted: null until it is there
+function large(v, dir = 'folk/') {
+  if (!v) return null;
+  let f = FINE.get(v.file);
+  if (!f) {
+    if (MODEL.busy > 5) return null;
+    FINE.set(v.file, f = { v, t: null }); MODEL.busy++;
+    part(v.file, dir).then((b) => createImageBitmap(new Blob([b], { type: 'image/webp' }), { premultiplyAlpha: 'premultiply', colorSpaceConversion: 'none' })).then((im) => MODEL.ready.push(() => { f.t = pictureOf(im, 11, true); gl.bindTexture(gl.TEXTURE_2D, null); })).catch((e) => { trouble(e); setTimeout(() => FINE.delete(v.file), 4000); }).finally(() => { MODEL.busy--; });
+  }
+  f.used = performance.now(); return f.t ? f : null;
+}
+function spare() {
+  if (FINE.size > 5) { const old = [...FINE].filter(([, f]) => f.t).sort((a, b) => a[1].used - b[1].used)[0]; if (old && performance.now() - old[1].used > 1500) { gl.deleteTexture(old[1].t); FINE.delete(old[0]); } }
+}
 function fineOf(p, q, pose, turn) {
   const d = Math.hypot(p.x - C.x, p.y - C.y) * C.fov / 52;
   if (!pose || d > 5.5 || !q.fine) return null;
   const at = (a) => ((a % 8) + 8) % 8, half = at(Math.round(turn * 2) / 2); let k = half > 4.9 && half < 7.1 ? half : at(Math.round(turn));
   if (p.fineK !== undefined && Math.abs(at(turn - p.fineK + 4) - 4) < .34 && (p.fineK === k || p.fineK > 4.9 && p.fineK < 7.1)) k = p.fineK; p.fineK = k;
-  const want = (o) => {
-    const v = q.fine[`${k}_${o}`]; if (!v) return null;
-    const key = v.file; let f = FINE.get(key);
-    if (!f) { if (MODEL.busy > 5) return null; FINE.set(key, f = { v, t: null }); MODEL.busy++; part(key, 'folk/').then((b) => createImageBitmap(new Blob([b], { type: 'image/webp' }), { premultiplyAlpha: 'premultiply', colorSpaceConversion: 'none' })).then((im) => MODEL.ready.push(() => { f.t = pictureOf(im, 11, true); gl.bindTexture(gl.TEXTURE_2D, null); })).catch((e) => { trouble(e); setTimeout(() => FINE.delete(key), 4000); }).finally(() => { MODEL.busy--; }); }
-    f.used = performance.now(); return f.t ? f : null;
-  };
-  if (FINE.size > 5) { const old = [...FINE].filter(([, f]) => f.t).sort((a, b) => a[1].used - b[1].used)[0]; if (old && performance.now() - old[1].used > 1500) { gl.deleteTexture(old[1].t); FINE.delete(old[0]); } }
-  const f = want(pose); if (pose === 'idle' && d < 4) want('sig');            // at hand before they notice you
+  const want = (o) => large(q.fine[`${k}_${o}`]);
+  spare(); const f = want(pose); if (pose === 'idle' && d < 4) want('sig');            // at hand before they notice you
   return f || (pose === 'sig' ? want('idle') : null);
 }
 function stood(d, [SW, SH], u, g, z, k, b, bias = 1) {
@@ -374,11 +384,38 @@ const parted = (q) => {
   const off = Math.hypot(u0 + du * t - q.u, g0 + dg * t - q.g), h = (mix(z0, z, t) - q.z) / q.s;
   return off < q.s * (q.k === 'bush' ? (h < 1.2 ? .75 : 0) : 1.75 - .26 * h);
 };
+// ---------------------------------------------------------------- the camera turned round
+const ME = { on: false, pose: 'self1', mood: 'smile', friend: null, in: 0, views: {}, rise: 0, back: null, held: 1.2 };
+const mine = [];                                               // what is drawn over everything else: the friend, then you
+function looks() {
+  const who = Traveler.who; if (!(who in ME.views)) { ME.views[who] = null; fetch(artOf(`selfie/${who}.json`)).then((r) => { if (!r.ok) throw Error(who); return r.json(); }).then((j) => { ME.views[who] = j.views; }).catch((e) => { trouble(e); setTimeout(() => { delete ME.views[who]; }, 4000); }); }
+  return ME.views[who];
+}
+const myPicture = () => { const v = looks()?.[`${ME.friend || C.wide ? 6.5 : 6}_${ME.pose}`]; return v && large(v, 'selfie/'); };
+const friendsPicture = () => { const q = FOLK.get(ME.friend.id)?.fine; return q && (large(q['6_sig']) || large(q['6_idle'])); };
+// a drawing held before the lens, x and y meters beside and above the middle of the picture
+function before(v, d, [x, y], dist, bias) {
+  const [SW, SH] = v.size, [a, c, w, h, left, top, p] = d, up = y + ME.rise * dist, V = view, l = x + left, r = l + w / p, t = up + top, b = t - h / p;
+  const at = (i, j, uu, vv) => [C.u + V[0] * i + V[3] * j + V[6] * dist, C.g + V[1] * i + V[4] * j + V[7] * dist, C.z + V[2] * i + V[5] * j + V[8] * dist, uu / SW, vv / SH];
+  quad([at(l, t, a, c), at(r, t, a + w, c), at(r, b, a + w, c + h), at(l, b, a, c + h)], 8, 1, bias, 1, C.u + V[6], (C.g + V[7]) * SP);
+}
+function selves() {
+  mine.length = 0; if (!ME.on) return;
+  const half = REACH / lensOf(), put = (f, at, dist, face) => { const a = n; before(f.v, f.v.body, at, dist, 1); if (f.v.moods[face]) before(f.v, f.v.moods[face], at, dist, 1.25); mine.push([f.t, a, n]); };
+  spare();
+  if (ME.friend) {
+    const p = ME.friend, f = friendsPicture(), face = FACE[p.id] || .9, [x, y] = friendAt(half, C.wide, face), k = 1 - (1 - ME.in) ** 3;
+    if (f) put(f, [x + (1 - k) * half * 2.4, y - face + .008 * Math.sin(A.time * 1.3 + 2)], BEHIND, ME.in < .9 ? 'laugh' : faceNow(ME.mood, A.time + 1.9, busy, true));
+  }
+  const f = myPicture(); if (!f) return;
+  const v = f.v, b = v.body, [x, y] = aimAt({ arm: v.arm[0], head: v.head[1], foot: b[5] - b[3] / b[6] + .02 }, half, C.wide);
+  put(f, [-x, -y + .0035 * Math.sin(A.time * 1.1)], REACH, faceNow(ME.mood, A.time, busy, false));
+}
 function gather() {
   const nt = A.dusk * A.dusk * (3 - 2 * A.dusk), th = (k, x, y, z, o = {}) => DATA.things[k] && card(DATA.things[k], DATA.thingsSize, U(x, y), away(x, y), z, 1, o);
   // shadows first
   n = 0;
-  const shown = (p) => !p.hidden && p.al > .25 && (!A.inHouse(p.x, p.y) || within() || A.DOORS[0].open > .05);
+  const shown = (p) => !p.hidden && !(ME.on && p === ME.friend) && p.al > .25 && (!A.inHouse(p.x, p.y) || within() || A.DOORS[0].open > .05);
   for (const p of A.folk) if (shown(p)) shade(U(p.x, p.y), away(p.x, p.y), p.z, .34, 1);
   for (const c of A.cows) shade(U(c.x, c.y) + .2, away(c.x, c.y), 0, 1.0, 1);
   for (const c of A.sheep) shade(U(c.x, c.y), away(c.x, c.y), 0, .55, 1);
@@ -417,14 +454,15 @@ function gather() {
   const fu = U(...A.fire), fg = away(...A.fire); disc(fu, fg, .4, 1.5, 21, .14 + .45 * nt, 2);
   const an = A.folk[1]; if (shown(an) && nt > .1) disc(U(an.x, an.y) + .2, away(an.x, an.y), .5, .7, 21, .6 * nt, 1);
   if (t.x > TX && t.state !== 'away' && nt > .1) disc(U(t.x + 2.15, T), away(t.x + 2.15, T), 2.05, .8, 21, .9 * nt, 1);
-  return [n0, n1, n, nf];
+  const n2 = n; selves();
+  return [n0, n1, n2, nf, n];
 }
 
 // ---------------------------------------------------------------- one picture of the relief
 const day3 = [.60, .79, .95], dayTop = [.28, .56, .86], setLow = [1.0, .70, .50], setTop = [.45, .48, .74], nightLow = [.16, .22, .40], nightTop = [.05, .08, .20];
 function render(s, lx, ly) {
   const d = A.dusk, nt = d * d * (3 - 2 * d), low = clamp(1.6 * (1 - A.light[2]) * (1 - d) * 3 + 4 * d * (1 - d), 0, 1), tone = (a, b, c) => a.map((v, i) => mix(mix(v, b[i], low), c[i], nt));
-  const haze = tone(day3, setLow, nightLow), top = tone(dayTop, setTop, nightTop), [n0, n1, n2, nf] = gather();
+  const haze = tone(day3, setLow, nightLow), top = tone(dayTop, setTop, nightTop), [n0, n1, n2, nf, n3] = gather();
   const el = .63 - .60 * clamp(d * 2.2, 0, 1), sunny = [-.9898 * Math.cos(el), .1426 * Math.cos(el), Math.sin(el)];
   const set = (p) => { gl.useProgram(p.g); gl.uniform3f(p.un('eye'), C.u, C.g, C.z); gl.uniformMatrix3fv(p.un('turn'), false, view); gl.uniform4f(p.un('lens'), lx, ly, ...(view.jog || [0, 0])); gl.uniform1f(p.un('dusk'), d); gl.uniform1f(p.un('time'), A.time % 3600); gl.uniform3fv(p.un('day'), A.light); gl.uniform3fv(p.un('haze'), haze); gl.uniform3fv(p.un('top'), top); gl.uniform3fv(p.un('sunny'), sunny); return p; };
   gl.bindFramebuffer(gl.FRAMEBUFFER, s.many); gl.viewport(0, 0, s.w, s.h);
@@ -467,7 +505,7 @@ function render(s, lx, ly) {
     p = set(P.soil); gl.uniform2f(p.un('px'), 1 / s.w, 1 / s.h); gl.bindVertexArray(soil[0]); gl.activeTexture(gl.TEXTURE13);
     for (let j = -1; j < 9; j++) for (let i = -1; i < 9; i++) { const x = -52 + i * 13, y = -52 + j * 13; if (!clip(U(x + 6.5, y + 6.5), away(x + 6.5, y + 6.5), 0, 9.6)) continue; const q = MODEL.soil.get(`${i}${j}`); if (q) { q.f = Math.min(1, q.f + .08); gl.bindTexture(gl.TEXTURE_2D, q.t); } gl.uniform4f(p.un('has'), x, y, 13, q ? q.f : 0); gl.uniform3f(p.un('tile'), x, y, 13); gl.drawElements(gl.TRIANGLES, soil[1], gl.UNSIGNED_SHORT, 0); }
   }
-  gl.bindVertexArray(cards.o); gl.bindBuffer(gl.ARRAY_BUFFER, cards.b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, data.subarray(0, n2));
+  gl.bindVertexArray(cards.o); gl.bindBuffer(gl.ARRAY_BUFFER, cards.b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, data.subarray(0, n3));
   p = set(P.card); gl.uniform1f(p.un('soft'), 0); gl.uniform1f(p.un('room'), within() ? 1 : 0);
   const people = () => { if (!faces.length) return; gl.activeTexture(gl.TEXTURE11); for (const [t, a, b] of faces) { gl.bindTexture(gl.TEXTURE_2D, t); gl.drawArrays(gl.TRIANGLES, a / QN, (b - a) / QN); } gl.bindTexture(gl.TEXTURE_2D, null); };
   people();
@@ -477,6 +515,10 @@ function render(s, lx, ly) {
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.colorMask(true, true, true, false); drawTrain(set, clip, true); drawFine(set, clip, true); falls(set, clip);
   gl.useProgram(P.card.g); gl.bindVertexArray(cards.o); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false); gl.colorMask(true, true, true, false); gl.uniform1f(P.card.un('soft'), 1);
   gl.drawArrays(gl.TRIANGLES, 0, n0 / QN); people(); gl.drawArrays(gl.TRIANGLES, nf / QN, (n2 - nf) / QN);
+  // in a selfie you are nearest, whatever stands close by: first the distances, then the soft edges
+  gl.depthFunc(gl.ALWAYS); gl.activeTexture(gl.TEXTURE11);
+  for (const [t, a, b] of mine) { gl.bindTexture(gl.TEXTURE_2D, t); for (const soft of [0, 1]) { gl.uniform1f(P.card.un('soft'), soft); gl.colorMask(true, true, true, !soft); if (soft) gl.enable(gl.BLEND); else gl.disable(gl.BLEND); gl.drawArrays(gl.TRIANGLES, a / QN, (b - a) / QN); } }
+  gl.bindTexture(gl.TEXTURE_2D, null); gl.depthFunc(gl.LEQUAL);
   gl.depthMask(true); gl.colorMask(true, true, true, true); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
   gl.bindFramebuffer(gl.READ_FRAMEBUFFER, s.many); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, s.one); gl.blitFramebuffer(0, 0, s.w, s.h, 0, 0, s.w, s.h, gl.COLOR_BUFFER_BIT, gl.NEAREST);
 }
@@ -575,6 +617,7 @@ function subject(z = peek.z, v = peek.view) {
 }
 const AF = { sub: null, hid: 0, lock: false, gone: 0, want: 0, n: 0, mark: 0 };
 function aim(dt) {
+  if (ME.on) { AF.sub = null; AF.lock = false; C.wantFocus = ME.friend ? .84 : REACH; C.focus = mix(C.focus, C.wantFocus, 1 - Math.exp(-dt * 11)); $('#focus').className = ''; return null; }
   const mark = $('#focus'); let sub = null, d = 0, fast = 0;
   if (AF.lock) {
     const w = whereIs(AF.sub), out = !w || w[2] < .35 || Math.abs(w[0]) > 1.12 || Math.abs(w[1]) > 1.12; AF.gone = out ? AF.gone + dt : 0;
@@ -610,7 +653,7 @@ function frame(dt) {
   if (!held.size) { C.yaw += C.vy; C.pitch += C.vp; const f = Math.exp(-dt * 7); C.vy *= f; C.vp *= f; }
   if (frame.t !== $('#pace').textContent) { frame.t = $('#pace').textContent; $('#fpace').textContent = frame.t.split('\n')[0]; }
   const s = .9 * dt * C.fov / 52; C.yaw += s * (A.keys.has('arrowright') - A.keys.has('arrowleft')); C.pitch += s * (A.keys.has('arrowup') - A.keys.has('arrowdown'));
-  C.pitch = clamp(C.pitch, -62 * RAD, 40 * RAD);
+  C.pitch = ME.on ? clamp(C.pitch, -28 * RAD, 24 * RAD) : clamp(C.pitch, -62 * RAD, 40 * RAD); if (ME.on) company(dt);
   const all = near(); if (all !== frame.all) { frame.all = all; $('#frame').classList.toggle('waiting', !all); }
   view = basis();
   // if the phone cannot keep up, the finder is drawn a little coarser; the picture itself never is
@@ -622,10 +665,10 @@ function frame(dt) {
   const cw = cv.clientWidth, ch = cv.clientHeight, f = lensOf();
   view.mid = [(box.x + box.w / 2) / cw * 2 - 1, 1 - (box.y + box.h / 2) / ch * 2];
   const dy = view.mid[1];                                      // tilt the whole picture so that the frame's middle is straight ahead
-  const keep = C.pitch; C.pitch -= Math.atan(dy * ch / box.h / f); view = basis();
+  const keep = C.pitch; C.pitch -= Math.atan(dy * ch / box.h / f); view = basis(); ME.rise = dy * ch / box.h / f;
   render(sheetNow, f * box.h / cw, f * box.h / ch);
   expose(); develop(sheetNow, null, C.film, [0, dy, box.w / cw, box.h / ch], box.h / (C.wide ? 1440 : 1920) * cv.width * pace.k / cw);
-  C.pitch = keep; view = basis();
+  C.pitch = keep; view = basis(); ME.rise = 0;
   lookAhead(); const who = aim(dt);
   // stay with a neighbor for a moment and they notice you
   const p0 = who?.[1]; if (p0 && p0 === frame.p && who[2] < 5 && Math.abs(who[3]) < .4 && !p0.way && !(p0.smile > 0) && !(A.time < p0.shy)) { if ((frame.seen += dt) > 1.1) { notice(p0, false); frame.seen = 0; } } else frame.seen = 0;
@@ -639,8 +682,8 @@ function frame(dt) {
 // ---------------------------------------------------------------- taking the picture
 const SPOTS = [['the square', -.2, -3.4], ['the bakery', -9.3, 1], ['the inn', -16, 1], ['the station', 4, 9], ['the crossing', 5.6, 4.5], ['the footbridge', 8.5, -7.6], ['the stone bridge', 13, 13], ['the mill', 4, -15], ['the lake', 12, -27], ['the boathouse', .5, -28], ['the pier', 5, -29], ['the farm', -25, -7], ['the pasture', -25, -16], ['the sheep pen', -10.5, -17], ['the bee house', 20.5, -18], ['the lavender', 26, 4], ['the campfire', -7.3, -23.6], ['the chapel', -3.2, 2], ['the greenhouse', -11, -12.5], ['the tunnel', -22, 15]];
 function whoIsIn(s) {
-  const o = [], see = (x, y, z, far) => { const q = inFrame([U(x, y), away(x, y), z]); return q[2] > .5 && q[2] < far && Math.abs(q[0]) < .94 && Math.abs(q[1]) < .94 && depthAt(s, q[0] / 2 + .5, q[1] / 2 + .5) > q[2] - .9 - q[2] * .04; };
-  for (const p of A.folk) if (!p.hidden && A.inHouse(p.x, p.y) === within() && see(p.x, p.y, p.z + .9, 24)) o.push({ kind: 'person', id: p.id, name: p.name.split(' ')[0], doing: p.way ? 'Out for a walk' : A.doing(p), waving: !!p.waves, smiling: p.smile > 0 });
+  const o = ME.on ? [{ kind: 'you', id: Traveler.who, name: Traveler.said }, ...(ME.friend ? [{ kind: 'person', id: ME.friend.id, name: ME.friend.name.split(' ')[0], doing: 'In a picture with you', smiling: true }] : [])] : [], see = (x, y, z, far) => { const q = inFrame([U(x, y), away(x, y), z]); return q[2] > .5 && q[2] < far && Math.abs(q[0]) < .94 && Math.abs(q[1]) < .94 && depthAt(s, q[0] / 2 + .5, q[1] / 2 + .5) > q[2] - .9 - q[2] * .04; };
+  for (const p of A.folk) if (!p.hidden && !(ME.on && p === ME.friend) && A.inHouse(p.x, p.y) === within() && see(p.x, p.y, p.z + .9, 24)) o.push({ kind: 'person', id: p.id, name: p.name.split(' ')[0], doing: p.way ? 'Out for a walk' : A.doing(p), waving: !!p.waves, smiling: p.smile > 0 });
   const t = A.train; if (t.state !== 'away' && [0, -3.4].some((d) => t.x + d > TX && see(t.x + d, T, 1.7, 40))) o.push({ kind: 'train', name: 'the train', moving: t.v > .5 });
   if (A.cows.some((c) => see(c.x, c.y, .9, 22))) o.push({ kind: 'cow', name: 'the cows' });
   if (A.sheep.some((c) => see(c.x, c.y, .5, 18))) o.push({ kind: 'sheep', name: 'the sheep' });
@@ -653,6 +696,7 @@ function placeIn() {
   return me.ride ? 'the train' : best;
 }
 function titleOf(p) {
+  if (p.self) return selfieTitle(p.self.names, p.place);
   const a = p.who.filter((q) => q.kind === 'person'), rest = p.who.filter((q) => q.kind !== 'person').map((q) => q.name), and = (l) => (l.length < 2 ? l[0] : `${l.slice(0, -1).join(', ')} and ${l.at(-1)}`);
   const t = a.length === 1 && !rest.length ? `${a[0].name}, ${a[0].doing.replace(/^./, (c) => c.toLowerCase())}` : a.length + rest.length ? and([...a.map((q) => q.name), ...rest]) : p.place;
   return t.replace(/^./, (c) => c.toUpperCase());
@@ -667,7 +711,7 @@ async function take() {
     for (let i = 0; i < 24; i++) { const all = near(); gather(); if (all && !MODEL.ready.length && ![...FINE.values()].some((q) => !q.t)) break; await new Promise((ok) => setTimeout(ok, 50)); }   // what is close should be at its best
     const s = sheetOf(w, h), out = sheetOf(w, h); s.still = true;
     view = basis(); render(s, f * h / w, f);
-    { const [z, v] = depths(s), w = AF.lock && AF.gone === 0 ? whereIs(AF.sub) : null, q = w ? null : subject(z, v); C.focus = clamp(w ? w[2] : q ? q[2] : middle(z, v) || C.focus, .7, 60); }
+    if (ME.on) C.focus = C.wantFocus; else { const [z, v] = depths(s), w = AF.lock && AF.gone === 0 ? whereIs(AF.sub) : null, q = w ? null : subject(z, v); C.focus = clamp(w ? w[2] : q ? q[2] : middle(z, v) || C.focus, .7, 60); }
     expose(true);
     // Short times freeze the world: four looks, each a part of a dot aside, smooth every leaf. Longer ones let it move on while light gathers.
     const shots = [], films = [...new Set([C.film, 0])], n = !canAdd ? 1 : X.t < 1 / 50 ? 4 : Math.min(44, Math.ceil(24 + X.t * 6)), sum = n > 1 ? pool(w, h) : null;
@@ -694,6 +738,7 @@ async function take() {
     });
     // what a villager, a mission or a photo shop may later want to know about a picture is kept with it
     const p = { id: Date.now(), w, h, film: FILMS[C.film].id, hour: A.clock, place: within() ? 'the bakery' : placeIn(), who, from: [C.x, C.y], height: C.hold, yaw: C.yaw, pitch: C.pitch, zoom: 52 / C.fov, lens: Math.round(mmOf(C.fov)), stop: X.N, time: X.t, speed: X.iso, light: E.comp, glass: X.nd };
+    if (ME.on) p.self = { pose: ME.pose, mood: ME.mood, names: [Traveler.said, ...(ME.friend ? [ME.friend.name.split(' ')[0]] : [])] };
     p.print = await jpeg(shots[0]); p.negative = shots[1] ? await jpeg(shots[1]) : null;
     p.title = titleOf(p);
     await store(p); album.unshift(p); thumb();
@@ -779,16 +824,39 @@ function open() {
     C.pitch = Math.atan((face - C.z) / d) - .20 * C.fov * RAD;
   }
   window.shoot.up = true; document.body.classList.add('shooting'); $('#finder').hidden = false; layout(); $('#iris').classList.remove('on'); void $('#iris').offsetWidth; $('#iris').classList.add('on');
+  looks(); setTimeout(() => window.shoot.up && myPicture(), 1500);   // at hand before you turn round
   if (!raise.told) { raise.told = 1; A.say('Drag to look around. Tap something to keep it sharp, tap it again to let go. Stay with a neighbor, or tap one, and they pose.', 6); }
 }
-function lower() { window.shoot.up = false; for (const p of A.folk) if (p.smile) { p.smile = 0; p.waves = false; p.talk = 0; } document.body.classList.remove('shooting'); $('#finder').hidden = true; letGo(sheetNow); sheetNow = null; }
+// who is near enough to lean in
+const nearby = () => A.folk.filter((p) => !p.hidden && (p.al ?? 1) > .5 && A.inHouse(p.x, p.y) === within() && Math.hypot(p.x - C.x, p.y - C.y) < 8).sort((a, b) => Math.hypot(a.x - C.x, a.y - C.y) - Math.hypot(b.x - C.x, b.y - C.y));
+function company(dt) {
+  const p = ME.friend; if (!p) return;
+  if (p.hidden) { invite(null); return; }
+  if (friendsPicture()) ME.in = Math.min(1, ME.in + dt * 1.5);
+  p.hold = Math.max(p.hold || 0, 1); p.way = [];              // they stay until the picture is done
+}
+function invite(p) {
+  if (ME.friend === p) return;
+  ME.friend = p; ME.in = 0; if (p) A.say(`${p.name.split(' ')[0]} leans in.`, 2); if (ME.on) chips();
+}
+function turnRound(on) {
+  if (ME.on === on || busy) return;
+  ME.on = on; ME.friend = null; ME.in = 0; AF.sub = null; AF.lock = false; AF.want = 0; C.vy = C.vp = 0;
+  if (on) { ME.held = C.want; ME.back = [C.wantFov, C.pitch]; C.hold = C.want = 1.02; C.fov = C.wantFov = fovFor(24); C.pitch = -3 * RAD; C.focus = C.wantFocus = REACH; }
+  else { C.hold = C.want = ME.held; [C.wantFov, C.pitch] = ME.back; C.fov = C.wantFov; }
+  dial = on ? 'pose' : 'film'; document.body.classList.toggle('selfie', on); $('#flip').setAttribute('aria-pressed', on); lensName(); chips(); dialled(); layout();
+  $('#iris').classList.remove('on'); void $('#iris').offsetWidth; $('#iris').classList.add('on');
+  if (on && !turnRound.told) { turnRound.told = 1; A.say('Drag to turn around with the place behind you. Tap yourself to change your face, or a neighbor to have them lean in.', 6); }
+}
+function lower() { if (ME.on) turnRound(false); window.shoot.up = false; for (const p of A.folk) if (p.smile) { p.smile = 0; p.waves = false; p.talk = 0; } document.body.classList.remove('shooting'); $('#finder').hidden = true; letGo(sheetNow); sheetNow = null; }
 $('#raise').addEventListener('click', raise);
 $('#lower').addEventListener('click', lower);
+$('#flip').addEventListener('click', () => turnRound(!ME.on));
 $('#shutter').addEventListener('click', take);
 $('#turn').addEventListener('click', () => { const m = mmOf(); C.wide = !C.wide; C.fov = C.wantFov = fovFor(m); $('#turn').textContent = C.wide ? 'Tall' : 'Wide'; layout(); });
 $('#height').addEventListener('input', (e) => { C.want = heightOf(+e.target.value); });
 const lensName = () => { const m = mmOf(), q = near2(MM, m); $('#lens b').textContent = Math.abs(q / m - 1) < .035 ? q : Math.round(m); };
-$('#lens').addEventListener('click', () => { const m = mmOf(), q = MM.find((v) => v > m * 1.04) || MM[0]; C.wantFov = fovFor(q); lensName(); });
+$('#lens').addEventListener('click', () => { const m = mmOf(), L = ME.on ? LENSES : MM, q = L.find((v) => v > m * 1.04) || L[0]; C.wantFov = fovFor(q); lensName(); });
 // ---- the dials: a row of names with what each stands at; tap one and its choices appear above
 const timeName = (t) => (t >= 1 ? `${t} s` : `1/${Math.round(1 / t)}`), signed = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toString().replace('0.5', '½').replace(/^(\d)\.5$/, '$1½');
 const DIALS = {
@@ -796,6 +864,9 @@ const DIALS = {
   N: { name: 'Aperture', list: STOPS, word: (v) => `f/${v}`, now: () => `f/${X.N}`, says: { 1.4: 'Only your subject is sharp', 16: 'Sharp from near to far' } },
   t: { name: 'Shutter', list: TIMES, word: timeName, now: () => timeName(X.t), says: { [1 / 4000]: 'Everything stands still', 1: 'Water turns to silk, and whoever moves leaves a trace', 4: 'Four seconds of light in one picture' } },
   iso: { name: 'ISO', list: SPEEDS, word: String, now: () => `${X.iso}`, says: { 6400: 'For dark places, with coarse grain' } },
+  pose: { name: 'Pose', choices: () => POSES, get: () => ME.pose, set: (v) => { ME.pose = v; } },
+  mood: { name: 'Face', choices: () => MOODS, get: () => ME.mood, set: (v) => { ME.mood = v; } },
+  friend: { name: 'With', choices: () => [[null, 'Just me'], ...nearby().map((p) => [p, p.name.split(' ')[0]])], get: () => ME.friend, set: invite },
   comp: { name: 'Light', list: LIGHTS, word: (v) => (v ? signed(v) : 'Right'), now: () => (Math.abs(X.off) < .3 ? '±0' : signed(Math.round(clamp(X.off, -9, 9)) || X.off)) },
 };
 let dial = 'film';
@@ -804,11 +875,12 @@ function chips() {
   const d = DIALS[dial]; strip.setAttribute('aria-label', d.name);
   const one = (label, on, act, look) => { const b = document.createElement('button'); if (look) { const i = document.createElement('i'); i.style.background = look; b.append(i); } b.append(label); b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', on); b.addEventListener('click', () => { [...strip.children].forEach((c) => c.setAttribute('aria-checked', c === b)); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); act(); dialled(true); }); return b; };
   strip.replaceChildren(...(dial === 'film' ? FILMS.map((f, k) => one(f.name, k === C.film, () => { C.film = k; if (f.note) A.say(f.note, 2.4); }, f.look))
+    : d.choices ? d.choices().map(([v, word]) => one(word, d.get() === v, () => d.set(v)))
     : [...(dial === 'comp' ? [] : [one('Auto', E[dial] === null, () => { E[dial] = null; })]), ...d.list.map((v) => one(d.word(v), E[dial] === v, () => { E[dial] = v; if (d.says?.[v]) A.say(d.says[v], 2.4); }))]));
   const on = strip.querySelector('[aria-checked=true]'); if (on) strip.scrollLeft = on.offsetLeft - (strip.clientWidth - on.offsetWidth) / 2;
 }
 function dialled(now) {
-  if (now) expose(); for (const b of tabs.children) { const k = b.dataset.k, t = k === 'film' ? FILMS[C.film].name : DIALS[k].now(), held_ = k === 'film' ? C.film > 0 : k === 'comp' ? E.comp !== 0 : E[k] !== null, off = k === 'comp' && Math.abs(X.off - E.comp) > .9; if (b.was !== t + held_ + off + dial) { b.was = t + held_ + off + dial; b.lastChild.textContent = t; b.classList.toggle('held', held_); b.classList.toggle('off', off); b.setAttribute('aria-pressed', k === dial); } }
+  if (now) expose(); for (const b of tabs.children) { const k = b.dataset.k, own_ = DIALS[k].choices, t = k === 'film' ? FILMS[C.film].name : own_ ? k === 'friend' ? ME.friend?.name.split(' ')[0] || 'Just me' : own_().find(([v]) => v === DIALS[k].get())[1] : DIALS[k].now(), held_ = own_ ? false : k === 'film' ? C.film > 0 : k === 'comp' ? E.comp !== 0 : E[k] !== null, off = k === 'comp' && Math.abs(X.off - E.comp) > .9; if (b.was !== t + held_ + off + dial) { b.was = t + held_ + off + dial; b.lastChild.textContent = t; b.classList.toggle('held', held_); b.classList.toggle('off', off); b.setAttribute('aria-pressed', k === dial); } }
   const g = X.nd > 0 ? 'Gray glass on' : ''; if ($('#glass').textContent !== g) $('#glass').textContent = g;
 }
 tabs.replaceChildren(...Object.entries(DIALS).map(([k, d]) => { const b = document.createElement('button'), a = document.createElement('small'), v = document.createElement('b'); a.textContent = d.name; b.append(a, v); b.dataset.k = k; b.addEventListener('click', () => { dial = k; chips(); dialled(); }); return b; }));
@@ -824,6 +896,7 @@ setTimeout(function quiet() {
 }, 300);
 // while the camera is up, the village's own touches rest
 const own = (type, f) => cv.addEventListener(type, (e) => { if (!window.shoot.up) return; e.stopImmediatePropagation(); f(e); }, { capture: true, passive: false });
+const longest = () => (ME.on ? LENSES.at(-1) : 135);
 const per = () => C.fov * RAD / box.h;
 own('pointerdown', (e) => { cv.setPointerCapture(e.pointerId); held.set(e.pointerId, [e.clientX, e.clientY]); moved = held.size > 1 ? 99 : 0; pinch = 0; C.vy = C.vp = 0; });
 own('pointermove', (e) => {
@@ -831,11 +904,11 @@ own('pointermove', (e) => {
   const dx = e.clientX - p[0], dy = e.clientY - p[1];
   if (held.size === 1) { moved += Math.hypot(dx, dy); if (moved < 7) return; C.vy = -dx * per(); C.vp = dy * per(); C.yaw += C.vy; C.pitch += C.vp; }
   p[0] = e.clientX; p[1] = e.clientY;
-  if (held.size === 2) { const [a, b] = [...held.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) { C.wantFov = C.fov = clamp(C.fov * pinch / d, fovFor(135), fovFor(24)); lensName(); } pinch = d; }
+  if (held.size === 2) { const [a, b] = [...held.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) { C.wantFov = C.fov = clamp(C.fov * pinch / d, fovFor(longest()), fovFor(24)); lensName(); } pinch = d; }
 });
 const lift = (e) => { if (held.delete(e.pointerId) && e.type === 'pointerup' && moved < 7 && !held.size) touch(e.clientX, e.clientY); };
 own('pointerup', lift); own('pointercancel', lift);
-own('wheel', (e) => { e.preventDefault(); C.wantFov = clamp(C.wantFov * Math.exp(e.deltaY * .0016), fovFor(135), fovFor(24)); lensName(); });
+own('wheel', (e) => { e.preventDefault(); C.wantFov = clamp(C.wantFov * Math.exp(e.deltaY * .0016), fovFor(longest()), fovFor(24)); lensName(); });
 function touch(px, py) {
   const a = (px - box.x) / box.w * 2 - 1, b = 1 - (py - box.y) / box.h * 2;
   if (Math.abs(a) > 1 || Math.abs(b) > 1) return;
@@ -843,6 +916,13 @@ function touch(px, py) {
   const l = 1 / lensOf(), dx = a * l * box.w / box.h, dy = b * l, r = [0, 1, 2].map((i) => view[i] * dx + view[3 + i] * dy + view[6 + i]), q = Math.hypot(...r);
   let d = depthAt(sheetNow, px / innerWidth, 1 - py / innerHeight);
   const p = A.folk.filter((p) => !p.hidden && A.inHouse(p.x, p.y) === within()).map((p) => [p, inFrame([U(p.x, p.y), away(p.x, p.y), p.z + .65]), inFrame([U(p.x, p.y), away(p.x, p.y), p.z + 1.4])]).filter(([, c, t]) => c[2] > .5 && Math.abs(c[0] - a) * box.w < Math.max(44, Math.abs(t[1] - c[1]) * box.h * .6) && Math.abs(c[1] - b) < Math.max(.09, Math.abs(t[1] - c[1]) * 1.2)).sort((x, y) => x[1][2] - y[1][2])[0];
+  if (ME.on) {
+    // yourself, a friend who leans in, or a neighbor behind you
+    const on = (q, r) => Math.hypot((q[0] - a) * (C.wide ? 4 / 3 : 3 / 4), q[1] - b) < r, half = REACH / lensOf(), f = myPicture();
+    if (f) { const y = aimAt({ arm: f.v.arm[0], head: f.v.head[1], foot: f.v.body[5] - f.v.body[3] / f.v.body[6] + .02 }, half, C.wide); if (on([-y[0] / half / (C.wide ? 4 / 3 : 3 / 4), (f.v.head[1] - y[1]) / half], .2 / half)) { ME.mood = MOODS[(MOODS.findIndex(([m]) => m === ME.mood) + 1) % MOODS.length][0]; chips(); dialled(); return; } }
+    if (p && p[0] !== ME.friend && nearby().includes(p[0])) { invite(p[0]); dialled(); }
+    return;
+  }
   if (p) { d = p[1][2]; notice(p[0], p[0].smile > 0 && !p[0].waves); }
   const held_ = AF.lock && whereIs(AF.sub); if (held_ && Math.hypot((held_[0] - a) * box.w, (held_[1] - b) * box.h) < 62) { AF.lock = false; AF.sub = null; AF.want = 0; return; }   // tap the mark again to let go
   AF.sub = p ? { kind: 'person', ref: p[0] } : thingAt(a, b, d); AF.lock = true; AF.gone = 0; C.wantFocus = clamp(whereIs(AF.sub)?.[2] ?? d, .7, 60);
@@ -853,5 +933,5 @@ addEventListener('keydown', (e) => {
   if (e.key.toLowerCase() === 'c' && !e.metaKey && !e.ctrlKey) window.shoot.up ? lower() : raise();
   if (window.shoot.up && (e.key === ' ' || e.key === 'Enter') && e.target.tagName !== 'BUTTON') { e.preventDefault(); e.stopImmediatePropagation(); take(); }
 }, true);
-window.shoot = { up: false, open, MODEL, near, frame, raise, lower, take, gather, C, AF, whereIs, inFrame, get view() { return view; }, touch, E, X, expose, mmOf, fovFor, pace, exposing: false, get album() { return album; } };
+window.shoot = { up: false, open, ME, mine, myPicture, turnRound, invite, nearby, MODEL, near, frame, raise, lower, take, gather, C, AF, whereIs, inFrame, get view() { return view; }, touch, E, X, expose, mmOf, fovFor, pace, exposing: false, get album() { return album; } };
 }
