@@ -230,10 +230,17 @@ void main(){float x=f.x*lip.w*.5,u=time-T,e=1.-smoothstep(.72,1.,abs(f.x)+.16*(v
  else{float w=smoothstep(.70,.86,vn(vec2(x*46.+drop.w,floor(u*1.3)))),g=fract(u*3.1+h1(vec2(floor(x*46.),drop.w)));c=w*smoothstep(.0,.15,g)*smoothstep(1.,.35,g)*e*.75;d=vec3(.90,.96,1.);}
  c*=smoothstep(0.,.05,t+.03);vec3 l=light(d,d*vec3(.20,.27,.44));o=vec4(air(l,z),1.)*clamp(c,0.,.94);}`;
 export const CARD_V = HEAD + `
-in vec3 p;in vec2 uv;in vec4 a,b;uniform sampler2D ov,whole;uniform vec2 size,geo,north;uniform float room;out vec2 vuv;out vec4 k,w;out vec3 lamp;out float z,sun;
-void main(){vec2 x=vec2(p.x*north.x-p.y*north.y,p.x*north.y+p.y*north.x)/104.+.5;vec3 s=textureLod(whole,vec2(x.x,clamp(1.-x.y,.001,.999)*.5),1.).rgb;sun=smoothstep(.14,.44,dot(s,vec3(.3,.6,.1)));vuv=uv;k=a;w=b;lamp=textureLod(ov,vec2(b.x/size.x+.5,(1.5-b.y/size.y)*.5),2.5).rgb;lamp=mix(lamp,dot(lamp,vec3(.34,.5,.16))*vec3(1.22,.98,.66),.8);if(room>.5){sun=.8;lamp=vec3(.60,.46,.32);}lamp=lamp/(1.+lamp*.75);gl_Position=seen(p);z=gl_Position.w;gl_Position.z-=a.z*.4/max(z,.5)*gl_Position.w*.02+a.z*.02;}`;
+in vec3 p;in vec2 uv;in vec4 a,b;uniform sampler2D ov,whole;uniform vec2 size,geo,north;uniform float room;out vec2 vuv;out vec4 k,w;out vec3 lamp;out float z,sun,side;flat out vec2 warm;
+// The ground knows where the lamps are: its picture by night is warm round them, and blue or green elsewhere.
+float lampAt(vec2 e){vec2 x=vec2(e.x*north.x-e.y*north.y,e.x*north.y+e.y*north.x)/104.+.5;vec3 n=textureLod(whole,vec2(x.x,clamp(1.-x.y,.01,.99)*.5+.5),3.).rgb;return max(n.r-.75*n.b,0.)*2.7;}
+void main(){side=0.;warm=vec2(0);if(a.x>7.5&&a.x<8.5){vec2 h=normalize(turn[0].xy);side=dot(p.xy-b.xy,h);warm=vec2(lampAt(b.xy-h*.9),lampAt(b.xy+h*.9));}
+ vec2 x=vec2(p.x*north.x-p.y*north.y,p.x*north.y+p.y*north.x)/104.+.5;vec3 s=textureLod(whole,vec2(x.x,clamp(1.-x.y,.001,.999)*.5),1.).rgb;sun=smoothstep(.14,.44,dot(s,vec3(.3,.6,.1)));vuv=uv;k=a;w=b;lamp=textureLod(ov,vec2(b.x/size.x+.5,(1.5-b.y/size.y)*.5),2.5).rgb;lamp=mix(lamp,dot(lamp,vec3(.34,.5,.16))*vec3(1.22,.98,.66),.8);if(room>.5){sun=.8;lamp=vec3(.60,.46,.32);warm=vec2(.62,.50);}lamp=lamp/(1.+lamp*.75);gl_Position=seen(p);z=gl_Position.w;gl_Position.z-=a.z*.4/max(z,.5)*gl_Position.w*.02+a.z*.02;}`;
 export const CARD_F = HEAD + `
-in vec2 vuv;in vec4 k,w;in vec3 lamp;in float z,sun;uniform sampler2D things,props,train,trainN,face;uniform sampler2DArray people;uniform float soft;out vec4 o;
+in vec2 vuv;in vec4 k,w;in vec3 lamp;in float z,sun,side;flat in vec2 warm;uniform sampler2D things,props,train,trainN,face;uniform sampler2DArray people;uniform float soft;out vec4 o;
+// Somebody drawn flat, by night: a soft wash from the side where the lamp is, and an edge of light along it. In a selfie (k.w) the lantern in your hand helps.
+vec3 lit(float a){float l=mix(warm.x,warm.y,clamp(side/.5+.5,0.,1.)),far_=warm.y-warm.x,t=dFdx(side),e=sign(far_)*(abs(t)>1e-6?dFdx(vuv.x)/t:0.)*.013;
+ float rim=(a-min(a,texture(face,vuv+vec2(e,0.),-.6).a))*smoothstep(.04,.35,abs(far_));
+ l=l*.95+k.w*.34;return vec3(.31,.33,.45)+vec3(1.12,.84,.54)*(l/(1.+.55*l)+rim*.9);}
 void main(){int q=int(k.x+.5);float r=length(vuv);
  if(q==20){o=vec4(0,0,0,.42*k.y*smoothstep(1.,.2,r)*(1.-.7*dusk));return;}
  if(q==21){float f=max(0.,1.-r);o=vec4(vec3(1.,.72,.36)*f*f*k.y,0);return;}
@@ -242,7 +249,8 @@ void main(){int q=int(k.x+.5);float r=length(vuv);
  if(q==2){c=texture(train,vuv);n=texture(trainN,vuv).rgb*c.a;if(c.a<.9&&max(c.r,max(c.g,c.b))<.12)discard;}
  else{c=q==8?texture(face,vuv,-.6):q==7?texture(people,vec3(vuv,k.w)):q==9?texture(props,vuv):texture(things,vuv);if(q==1||q==9)c=mix(c,q==9?texture(props,w.zw):texture(things,w.zw),0.);
   if(q==1&&c.a<.97&&max(c.r,max(c.g,c.b))<.10)c*=0.;
-  vec3 near_=q==8?vec3(.33,.235,.135)*(.45+1.15*k.w):vec3(0);n=q==9&&k.w>.5?texture(props,w.zw).rgb:c.rgb*(vec3(.16,.22,.40)+lamp*1.35+near_);}
+  n=q==9&&k.w>.5?texture(props,w.zw).rgb:c.rgb*(vec3(.16,.22,.40)+lamp*1.35);
+  if(q==8)n=c.rgb*lit(c.a);}
  if(q==23){n=c.rgb*(vec3(.50,.52,.62)+lamp*.6);o=vec4(light(c.rgb,n),c.a)*k.y;return;}
  if(soft<.5&&c.a*k.y<.5||c.a<.02)discard;
  c.rgb*=mix(vec3(.66,.72,.86),vec3(1.06,1.02,.96),sun);
