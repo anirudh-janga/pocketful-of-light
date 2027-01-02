@@ -330,7 +330,7 @@ function fineOf(p, q, pose, turn) {
 }
 function stood(d, [SW, SH], u, g, z, k, b, bias = 1) {
   const [a, c, w, h, left, top, p] = d, cy = Math.cos(b), sy = -Math.sin(b), x0 = left, x1 = left + w / p, t = z + top, e = z + top - h / p, q = (x, y, uu, vv) => [u + x * cy, g + x * sy, y, uu / SW, vv / SH];
-  quad([q(x0, t, a, c), q(x1, t, a + w, c), q(x1, e, a + w, c + h), q(x0, e, a, c + h)], k, 1, bias, 0, u, g * SP + z * CP);
+  quad([q(x0, t, a, c), q(x1, t, a + w, c), q(x1, e, a + w, c + h), q(x0, e, a, c + h)], k, 1, bias, 0, u, g);
 }
 // the name on the board by the crossing, painted on both of its sides
 let boardT = null;
@@ -348,7 +348,7 @@ function board() {
   { // only the side you see
     const s = (C.x - x0) * e - (C.y - y0) * c > 0 ? 1 : -1;
     const q = (l, z, uu, vv) => { const x = x0 + l * s * c + .083 * s * e, y = y0 + l * s * e - .083 * s * c; return [U(x, y), away(x, y), z, uu, vv]; };
-    quad([q(-.69, 1.13, 0, 0), q(.69, 1.13, 1, 0), q(.69, .83, 1, 1), q(-.69, .83, 0, 1)], 8, 1, .5, 0, U(x0, y0), away(x0, y0) * SP + CP);
+    quad([q(-.69, 1.13, 0, 0), q(.69, 1.13, 1, 0), q(.69, .83, 1, 1), q(-.69, .83, 0, 1)], 8, 1, .5, 0, U(x0, y0), away(x0, y0));
   }
   faces.push([boardT, from, n]);
 }
@@ -397,7 +397,7 @@ const friendsPicture = () => { const q = FOLK.get(ME.friend.id)?.fine; return q 
 function before(v, d, [x, y], dist, bias) {
   const [SW, SH] = v.size, [a, c, w, h, left, top, p] = d, up = y + ME.rise * dist, V = view, l = x + left, r = l + w / p, t = up + top, b = t - h / p;
   const at = (i, j, uu, vv) => [C.u + V[0] * i + V[3] * j + V[6] * dist, C.g + V[1] * i + V[4] * j + V[7] * dist, C.z + V[2] * i + V[5] * j + V[8] * dist, uu / SW, vv / SH];
-  quad([at(l, t, a, c), at(r, t, a + w, c), at(r, b, a + w, c + h), at(l, b, a, c + h)], 8, 1, bias, 1, C.u + V[6], (C.g + V[7]) * SP);
+  quad([at(l, t, a, c), at(r, t, a + w, c), at(r, b, a + w, c + h), at(l, b, a, c + h)], 8, 1, bias, 1, C.u + V[0] * x + V[6] * dist, C.g + V[1] * x + V[7] * dist);
 }
 function selves() {
   mine.length = 0; if (!ME.on) return;
