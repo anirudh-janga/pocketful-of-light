@@ -1,6 +1,7 @@
 import type { FlowerSheet } from './art.ts';
 import type { Plant } from './beds.ts';
 import type { Flower } from './flowers.ts';
+import type { Spot } from './geo.ts';
 // What can be set up in the garden besides flowers. Each is kept like a flower: the way it is turned takes the place of its color.
 
 export interface Built {
@@ -18,6 +19,10 @@ export interface Built {
   sheet: readonly [w: number, h: number, x: number, y: number];
   /** A lamp: how high above its foot, how far and how strong it shines. */
   lamp?: readonly [x: number, y: number, far: number, strong: number];
+  /** A bridge: you walk on it, this far to both ends and to both sides, and it is this high in the middle. */
+  deck?: readonly [along: number, across: number, high: number];
+  /** The angle its first way is turned to, if not straight along the house. */
+  from?: number;
   /** A second picture that is drawn behind whoever stands in it. */
   behind?: string;
 }
@@ -61,15 +66,30 @@ export const BUILT: readonly Built[] = [
   { id: 'chimes', name: 'Wind chimes', ways: 1, round: WHOLE, looks: 1, solid: one(0.08), sheet: sheet(0.8, 1.7, 0.26) },
   { id: 'flag', name: 'Flag', ways: 1, round: WHOLE, looks: 1, solid: one(0.1), sheet: sheet(1.3, 2.4, 0.28) },
   { id: 'gazebo', name: 'Summer house', ways: 1, round: WHOLE, looks: 1, solid: RAILING, sheet: sheet(3, 3.6, 1.1), behind: 'gazebo_back' },
+  {
+    id: 'bridge',
+    name: 'Little bridge',
+    ways: 6,
+    round: HALF,
+    from: -Math.PI / 6,
+    looks: 1,
+    solid: [-0.57, 0.57].flatMap((y) => Array.from({ length: 13 }, (_, k) => [(k - 6) * 0.21, y, 0.05] as const)),
+    sheet: sheet(3.4, 3.5, 1.3),
+    behind: 'bridge_back',
+    deck: [1.5, 0.5, 0.26],
+  },
 ];
 const byId = new Map(BUILT.map((b) => [b.id, b]));
 export const builtOf = (id: string): Built | undefined => byId.get(id);
 
 /** Which of its ways is nearest to an angle. */
 export function wayOf(b: Built, angle: number): number {
-  const k = Math.round((angle / b.round) * b.ways) % b.ways;
+  const k = Math.round(((angle - (b.from ?? 0)) / b.round) * b.ways) % b.ways;
   return (k + b.ways) % b.ways;
 }
+
+/** The angle it is turned to. */
+export const angleOf = (b: Built, way: number): number => (b.from ?? 0) + (way / b.ways) * b.round;
 
 /** How far it reaches from its middle. */
 export const reach = (b: Built): number => Math.max(0.34, ...b.solid.map(([x, y, r]) => Math.hypot(x, y) + r));
@@ -99,4 +119,38 @@ export const BUILT_SHEETS: Record<string, FlowerSheet> = Object.fromEntries(
 
 /** The circles of everything that was set up, where nobody walks. */
 export const solids = (all: readonly Plant[]): [number, number, number][] =>
-  all.flatMap((p) => (builtOf(p.id)?.solid ?? []).map(([x, y, r]): [number, number, number] => [p.x + x, p.y + y, r]));
+  all.flatMap((p) => {
+    const b = builtOf(p.id);
+    if (!b) return [];
+    // what is round stands the same however it is turned; only a bridge has sides
+    const a = b.deck ? angleOf(b, p.color) : 0;
+    const [c, s] = [Math.cos(a), Math.sin(a)];
+    return b.solid.map(([x, y, r]): [number, number, number] => [p.x + x * c - y * s, p.y + x * s + y * c, r]);
+  });
+
+export interface Deck {
+  x: number;
+  y: number;
+  /** The way it leads. */
+  a: number;
+  along: number;
+  across: number;
+  high: number;
+}
+/** Every bridge, where you can walk over water. */
+export const decks = (all: readonly Plant[]): Deck[] =>
+  all.flatMap((p) => {
+    const b = builtOf(p.id);
+    return b?.deck ? [{ x: p.x, y: p.y, a: angleOf(b, p.color), along: b.deck[0], across: b.deck[1], high: b.deck[2] }] : [];
+  });
+const onDeck = (d: Deck, x: number, y: number): Spot => [
+  (x - d.x) * Math.cos(d.a) + (y - d.y) * Math.sin(d.a),
+  (y - d.y) * Math.cos(d.a) - (x - d.x) * Math.sin(d.a),
+];
+export const isOn = (d: Deck, x: number, y: number): boolean => {
+  const [l, w] = onDeck(d, x, y);
+  return Math.abs(l) < d.along && Math.abs(w) < d.across;
+};
+/** How high the boards are under somebody's feet: a bridge is a shallow arch. */
+export const riseAt = (d: Deck, x: number, y: number): number =>
+  isOn(d, x, y) ? d.high * Math.cos((onDeck(d, x, y)[0] / d.along) * 1.45) : 0;

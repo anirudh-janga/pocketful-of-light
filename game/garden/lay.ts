@@ -34,11 +34,11 @@ function flowing(along: readonly Spot[], steps = 7): Spot[] {
 }
 
 /** Two distances become one, and where they meet the corner is rounded off. */
-const join = (a: number, b: number, soft: number): number => {
+export const join = (a: number, b: number, soft: number): number => {
   const h = Math.max(soft - Math.abs(a - b), 0) / soft;
   return Math.min(a, b) - h * h * soft * 0.25;
 };
-const wander = (x: number, y: number): number =>
+export const wander = (x: number, y: number): number =>
   Math.sin(x * 1.7 + 1.3 * Math.sin(y * 1.1)) * 0.05 +
   Math.sin(y * 2.3 + 1.7 * Math.sin(x * 0.9)) * 0.045 +
   Math.sin(x * 5.1 - y * 4.3) * 0.014;

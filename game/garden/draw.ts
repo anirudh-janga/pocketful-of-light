@@ -1,11 +1,11 @@
 import type { Atlas } from './atlas.ts';
 import { RISE, RX, RY, SLANT, uOf, vOf } from './geo.ts';
-import { Sheet, corners, numbers, program } from './gpu.ts';
+import { Sheet, corners, numbers, program, renumber } from './gpu.ts';
 import type { GL, Program } from './gpu.ts';
 import type { Ground } from './lay.ts';
 import { Pictures, camOf } from './pictures.ts';
 import type { Eye, Hour, Lamp, Standing } from './pictures.ts';
-import type { Place } from './place.ts';
+import type { Place, Round } from './place.ts';
 import { GROUND_F, GROUND_V } from './shaders.ts';
 // Draws a garden: first its shadows and what the water mirrors, then the ground, and then all that stands on it.
 
@@ -22,6 +22,9 @@ export class Painter {
   readonly said = { sprites: 0 };
   private readonly gl: GL;
   private readonly place: Place;
+  private readonly lay: Ground;
+  /** Where there is water to be seen. */
+  ponds: readonly Round[];
   private readonly tiles: Record<(typeof TILES)[number], WebGLTexture>;
   private readonly lamps: readonly Lamp[];
   private readonly pictures: Pictures;
@@ -41,6 +44,8 @@ export class Painter {
   ) {
     this.gl = gl;
     this.place = place;
+    this.lay = ground;
+    this.ponds = place.water;
     this.tiles = tiles;
     this.lamps = lamps;
     this.pictures = new Pictures(gl, atlas, lamps);
@@ -49,6 +54,11 @@ export class Painter {
     this.mirror = new Sheet(gl);
     this.map = numbers(gl, ground.wide, ground.high, ground.cells);
     this.shape = corners(gl, [-1, -1, 3, -1, -1, 3], this.ground.id);
+  }
+
+  /** The ground was dug up in these rows. */
+  dug(rows: readonly [number, number]): void {
+    renumber(this.gl, this.map, this.lay.wide, rows, this.lay.cells);
   }
 
   /** Draws the garden. What stands is given from the farthest to the nearest. */
@@ -83,7 +93,7 @@ export class Painter {
       hour,
     );
     this.mirror.open(...half);
-    if (this.wet(eye, hw, hh)) this.pictures.mirrored(now.filter((s) => !s.flat).reverse(), eye, hour);
+    if (this.wet(eye, hw, hh)) this.pictures.mirrored(now.filter((s) => !s.flat && !s.spans).reverse(), eye, hour);
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     gl.viewport(0, 0, wide, high);
@@ -130,7 +140,7 @@ export class Painter {
 
   /** Whether any water can be seen. */
   private wet(eye: Eye, hw: number, hh: number): boolean {
-    return this.place.water.some((w) => Math.abs(uOf(...w.at) - eye.u) < hw + w.r && Math.abs(vOf(...w.at) - eye.v) < hh + w.r);
+    return this.ponds.some((w) => Math.abs(uOf(...w.at) - eye.u) < hw + w.r && Math.abs(vOf(...w.at) - eye.v) < hh + w.r);
   }
   /** The lamps whose light may be seen: no more than the shader can take. */
   private nearest(eye: Eye): readonly Lamp[] {

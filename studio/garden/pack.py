@@ -125,9 +125,10 @@ def built(src, out):
         save(im, f'{out}/{name}.webp', 86)
         if name.endswith('_back'):
             continue
-        one = im.crop((0, 0, w, h))
+        k = 1 if name == 'bridge' else 0  # the side it looks best from
+        one = im.crop((0, k * h, w, k * h + h))
         if os.path.exists(f'{src}/{name}_back.png'):
-            one = Image.alpha_composite(Image.open(f'{src}/{name}_back.png').convert('RGBA'), one)
+            one = Image.alpha_composite(Image.open(f'{src}/{name}_back.png').convert('RGBA').crop((k * w, 0, k * w + w, h)), one)
         one = one.crop(one.getbbox())
         k = min(220 / one.width, 290 / one.height, 1.6)
         one = one.resize((round(one.width * k), round(one.height * k)), Image.LANCZOS)

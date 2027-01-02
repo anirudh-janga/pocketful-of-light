@@ -20,6 +20,8 @@ export interface Standing {
   solid?: number;
   /** Leans away from whoever walks through it. */
   bends?: boolean;
+  /** Stretches over the water, so that its likeness is not simply itself turned over. */
+  spans?: boolean;
   /** Lies flat on the ground, below everybody. */
   flat?: boolean;
   /** Its foot in the picture, and how far off it is. Worked out when it is put down. */

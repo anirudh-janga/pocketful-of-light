@@ -59,6 +59,13 @@ export function numbers(gl: GL, wide: number, high: number, cells: Float32Array)
   return t;
 }
 
+/** Some rows of those numbers are others now. */
+export function renumber(gl: GL, t: WebGLTexture, wide: number, [from, to]: readonly [number, number], cells: Float32Array): void {
+  gl.bindTexture(gl.TEXTURE_2D, t);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+  gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, from, wide, to - from, gl.RGBA, gl.FLOAT, cells, from * wide * 4);
+}
+
 /** Something to draw into first and to read from afterward. */
 export class Sheet {
   readonly texture: WebGLTexture;
