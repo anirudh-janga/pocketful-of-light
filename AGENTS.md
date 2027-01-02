@@ -13,7 +13,7 @@ then iPad and Mac. This file says the rules for working on it. Keep it true: cha
 On 1 January 2027 the game turned from a live 3D valley into this painted world. Until the first wave of the plan is done:
 
 - **The painted game is moving in.** `village.html` with `game/village/` is the village and the endless line seen from above, as in the trial, line for line:
-  it is left out of lint until it is made clean. The camera and the studio's scripts are still in the project's shared files, `/mnt/project-files/`.
+  it is left out of lint until it is made clean. The camera is in `game/camera/` and `game/village/camera.js`. Most of the studio's scripts are still in the project's shared files, `/mnt/project-files/`.
   `plan.context` in `POL.json` says which folder holds what.
 - **`catalogue.html` with `game/catalogue/` shows every finished asset by itself,** with the camera's own shaders. A new asset is one entry in
   `game/catalogue/list.ts`, and `npm run thumbs` after a build takes its small picture. An asset is finished only when it is in there. Flowers and what can be set up in the garden come in by themselves, from `flowers.json` and `built.ts`.

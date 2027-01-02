@@ -2167,7 +2167,7 @@
           {
             "code": "POL-1018",
             "title": "A bench to look at each model on",
-            "status": "in_progress",
+            "status": "done",
             "assignee": "thread \"Update the catalog with new assets\"",
             "goal": "Any object can be turned in the hand, beside photographs of the real one.",
             "vision": "Anirudh checks things one at a time when they look odd. So do we.",
@@ -2198,8 +2198,8 @@
               {
                 "id": "POL-1018.2",
                 "text": "The sheet for one object takes under a minute here.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027, pull request 220: `npm run closeup -- bakery` took 31 seconds, white hen 27, engine 33. Run again on main for the bakery: 37 seconds, 8 checks, 0 wrong."
               },
               {
                 "id": "POL-1018.3",
@@ -2208,7 +2208,7 @@
                 "evidence": "1 January 2027, pull request 208: check/village.cjs fails if the village fetches anything of the catalog; it passed."
               }
             ],
-            "summary": "The first part is live at catalogue.html (pull request 208): every finished asset by itself, whole, near and close up, by day, evening and lamplight, with its triangles and size. Left: the reference photographs beside each, and the command that makes the close-up sheet in under a minute (POL-1018.2), in a second pull request.",
+            "summary": "catalogue.html shows every finished asset by itself, by day, evening and lamplight, whole, near and close up, with triangles, size and a button for photographs of the real thing (pull requests 208, 216, 220, 221). `npm run closeup -- NAME`, after a build, lays the six standard pictures beside the photographs in visual-review/closeup/. Speed and touch on a real iPhone were not tried.",
             "added": "Anirudh, 2027-01-01: \"also update our catalog page with the new assets\""
           },
           {
@@ -2255,7 +2255,10 @@
                 "evidence": ""
               }
             ],
-            "summary": ""
+            "summary": "",
+            "watch_out": [
+              "Seen on the close-up sheet of 1 January 2027: the back wall is one bare sheet of plaster with no foot of stone, door, window, pipe or woodpile, and the tiles along the ridge come out nearly black."
+            ]
           },
           {
             "code": "POL-1020",
