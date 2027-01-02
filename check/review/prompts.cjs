@@ -24,7 +24,7 @@ function storyChecks(code) {
 function views(ids, changed = []) {
   const scenes = [
     ['village-day', 'The painted village from above, upright as on a phone. Look for missing or misplaced tiles, people in front of what they should be behind, and words that are cut off.'],
-    ['village-moments', 'Seven moments of the village, four pictures of each from first to last: walking, into the bakery, to your door at night, the train coming, the train leaving at dusk, the hours turned on, by the fire. Look for anything that is there in one picture and should not be, and for hard edges in shadows.'],
+    ['village-moments', 'Eight moments of the village, four pictures of each from first to last: walking, into the bakery, its roof lifting, to your door at night, the train coming, the train leaving at dusk, the hours turned on, by the fire. Look for anything that is there in one picture and should not be, and for hard edges in shadows.'],
     ['village-lamplight', 'The same village in the evening. Look for lit windows and lamps, and for tiles that do not match.'],
     ['village-line', 'The train out on the line. Look for seams between stretches, wheels off the rails, and the traveler standing in the train.'],
     ['things-chalet', 'The catalog, upright as on a phone. Look for a chalet that stands on its shadow, words that cover it, and buttons that are cut off.'],

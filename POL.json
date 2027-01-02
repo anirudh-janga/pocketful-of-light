@@ -835,7 +835,7 @@
                 "id": "POL-1006.2",
                 "text": "Each part was shown to fail when its fault is put in on purpose.",
                 "status": "passed",
-                "evidence": "1 January 2027: npm run check -- <part> --prove. day sees somebody far too slow, somebody held still, a path laid through a wall and somebody moved a metre; still sees a dark patch and a lighter picture that last one frame; round sees a leak and a jerk of the eye; draws sees everything drawn three times."
+                "evidence": "1 January 2027: npm run check -- <part> --prove. day sees somebody far too slow, somebody held still, a path laid through a wall and somebody moved a metre; still sees a dark patch and a lighter picture that last one frame; still also fails on the village as it was, at the roof of the bakery and at the shadow of the train; round sees a leak and a jerk of the eye; draws sees everything drawn three times."
               },
               {
                 "id": "POL-1006.3",

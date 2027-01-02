@@ -2,7 +2,9 @@ const { play } = require('./browser.cjs');
 const { READY, PROVE, open } = require('./painted.cjs');
 // A whole ride round the line, with the land arriving as it does in the game: the eye never jerks, and what is held in
 // memory stays level, both after the ride (PART=1/2) and after a visit to another map (PART=2/2). PROVE=1 puts a leak and a jerk in.
-const MOST = { more: 1.05, jerk: .15 }; // times what it was after the first minute; metres in a step: where the land gets lower the eye glides .124
+// Times what it was after the first minute, and 1 MB in the page, as a browser also keeps code that has run.
+// The eye in metres from one step to the next: where the land gets lower it glides .124.
+const MOST = { more: 1.05, slack: 1, jerk: .15 };
 
 /** In the page: rides on for so many seconds, letting the land arrive, and gives the worst jerk of the eye against the train. */
 const ride = async ({ seconds, jerk }) => {
@@ -31,7 +33,7 @@ play(4347 + part, 'village.html', READY, async (p, must) => {
     return { page: usedSize / 1e6, chip: await ask('chipBytes()') / 1e6, tiles: await ask('scene.shelfOf.size'), columns: await ask('scene.packs.size') };
   };
   const say = (m) => `${m.page.toFixed(1)} MB in the page, ${m.chip.toFixed(0)} MB on the chip, ${m.tiles} tiles, ${m.columns} columns`;
-  const level = (what, a, b) => must(what, b.page < a.page * MOST.more && b.chip < a.chip * MOST.more, `${say(a)}, then ${say(b)}`);
+  const level = (what, a, b) => must(what, b.page < a.page * MOST.more + MOST.slack && b.chip < a.chip * MOST.more, `${say(a)}, then ${say(b)}`);
   const setOff = async () => {
     await open(p);
     must('you can board the train', await ask('scene.clock = 11, hands.board()'));
@@ -54,7 +56,7 @@ play(4347 + part, 'village.html', READY, async (p, must) => {
     }
     const last = await held();
     if (PROVE) {
-      must('a leak is seen', last.page > first.page * MOST.more, say(last));
+      must('a leak is seen', last.page > first.page * MOST.more + MOST.slack, say(last));
       must('a jerk is seen', worst > MOST.jerk, worst.toFixed(3));
       return;
     }

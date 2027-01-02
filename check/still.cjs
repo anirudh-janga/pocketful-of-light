@@ -11,6 +11,7 @@ const MOST = { size: 4, whole: 6 }; // patches that hang together, and how much 
 const MOMENTS = {
   walking: { at: 'me(1, -4); S.clock = 11; S.go(-3, -9)', for: 60 },
   'into-the-bakery': { at: 'me(-9.8, -6); S.clock = 11; S.go(-7.7, -3.5)', for: 200 },
+  'the-roof-lifts': { at: 'me(village.atDoor(village.DOORS[0], 0, .42)); S.clock = 11; S.me.a = S.me.turnTo = 2', for: 45 },
   'to-your-door-at-night': { at: 'me(village.atDoor(village.DOORS[4], 0, -2)); S.clock = 21; S.go(...xy(village.atDoor(village.DOORS[4], 0, -.9)))', for: 50 },
   'the-train-comes': { at: 'me(0, 9); S.clock = 15; Object.assign(S.train, { state: "come", x: -9, v: 4, wait: 0 })', for: 100 },
   'the-train-leaves-at-dusk': { at: 'me(2, 9.3); S.clock = 19.8; hands.until(() => S.train.state === "wait", 400); S.train.wait = 0', for: 100 },
@@ -38,10 +39,18 @@ const watch = async ({ many, each, fault }) => {
   const S = globalThis.scene, view = document.querySelector('#view'), W = 48, H = 104;
   const canvas = (w, h) => { const c = Object.assign(document.createElement('canvas'), { width: w, height: h }); return c.getContext('2d', { willReadFrequently: true }); };
   const half = canvas(W * 4, H * 4), tiny = canvas(W, H), strip = canvas(195 * 4, 422);
+  // a person is drawn from sixteen sides: as they turn, their picture and its long shadow change at once, as they should
+  const V = globalThis.village, turned = [];
+  const sides = new Map([...S.folk, S.me].map((q) => [q, q.k]));
+  const turning = () => [...sides].filter(([q, k]) => { sides.set(q, q.k); return q.k !== k && !q.hidden; }).map(([q]) => {
+    const x = (V.U(q.x, q.y) - S.cam.u) * S.cam.z + 195, y = 422 - (V.V(q.x, q.y, q.z) - S.cam.v) * S.cam.z;
+    return [x - .6 * S.cam.z, y - 1.6 * S.cam.z, x + 2.8 * S.cam.z, y + .9 * S.cam.z].map((v) => v / 8);
+  });
   const turn = each && new Function('S', 't', each), seen = [];
   for (let t = 0; t < many; t++) {
     turn?.(S, t);
     S.live(1 / 60); S.step(); S.keepUp(1 / 60); S.draw();
+    turned.push(turning());
     half.drawImage(view, 0, 0, W * 4, H * 4);
     if (fault === 'patch' && t === 20) { half.fillStyle = '#123'; half.fillRect(64, 160, 16, 16); }
     if (fault === 'whole' && t === 20) { half.fillStyle = 'rgba(255,255,255,.1)'; half.fillRect(0, 0, W * 4, H * 4); }
@@ -65,7 +74,8 @@ const watch = async ({ many, each, fault }) => {
       let calm = 0;
       const blink = Math.abs(seen[t + 1][i] - seen[t - 1][i]) < now / 3; // there for one picture, and gone again
       for (let q = -3; q <= 3; q++) if (q && !(blink && q === 1)) calm = Math.max(calm, step(t + q, i));
-      if (now > 3 * calm + 2) at.add(i);
+      const [x, y] = [i % W, Math.floor(i / W)];
+      if (now > 3 * calm + 2 && !turned[t].some(([l, a, r, b]) => x >= l - 1 && x <= r && y >= a - 1 && y <= b)) at.add(i);
     }
     // what hangs together is one flash; a face or a wheel that passes by is smaller than one
     for (const i of at) {

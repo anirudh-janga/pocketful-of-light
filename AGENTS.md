@@ -162,7 +162,7 @@ test/  check/   checks without and with a browser
 | `npm run build` | Builds the site into `dist/` |
 | `npm run check` | Plays the built game in a browser, the painted village and the old valley. `-- village` or `-- garden` for one of them alone, about 10 seconds |
 | `npm run check -- day` | Lives a whole day in the village: everybody must arrive, on ground that can be walked on. 5 seconds |
-| `npm run check -- still` | Plays seven moments picture by picture and finds what flashes. `MOMENT=walking` plays one alone. Half a minute |
+| `npm run check -- still` | Plays eight moments picture by picture and finds what flashes. `MOMENT=walking` plays one alone. Not a minute |
 | `npm run check -- round` | A ride round the line and a visit to another map: memory stays level and the eye never jerks. Half a minute |
 | `npm run check -- draws` | Counts what one picture draws, from above and through the camera. A minute |
 | `npm run check -- day --prove` | Puts a fault in on purpose, which the check must find. Also for `still`, `round` and `draws` |
