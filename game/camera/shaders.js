@@ -220,8 +220,8 @@ void main(){vec2 c=vec2(float(gl_InstanceID%row),float(gl_InstanceID/row))-float
  vec2 g=vec2(w.x/104.+.5,(.5-w.y/104.)*.5);vec3 d=textureLod(whole,g,0.).rgb,n=textureLod(whole,g+vec2(0,.5),0.).rgb;
  vec3 tint=mix(vec3(.90,1.0,.82),vec3(1.20,1.10,.80),b*b);float by=(1.-smoothstep(2.5,8.,far_))*(1.-smoothstep(.09,.24,hg));tint=mix(tint,vec3(1),by*(1.-smoothstep(0.,.45,t)));float s=mix(mix(.56,.96,by),mix(1.26,1.14,smoothstep(.15,.35,hg)),t);vd=d*tint*s+vec3(.05,.06,.0)*t*b;vn_=n*tint*s;gl_Position=seen(eyed(q));z=gl_Position.w;}`;
 // water that falls: a sheet leaves the lip of the trough, curves under its own weight and tears into strands; from the buckets it only drips
-export const FALL_V = HEAD + `uniform vec4 lip,drop;out vec2 f;out float z,T;
-void main(){int i=gl_VertexID;float t=float(i/2)/16.,s=float(i&1)*2.-1.;T=t*sqrt(drop.y/4.9);f=vec2(s,t);vec3 p=vec3(lip.x+s*lip.w*.5*(1.-.10*t),lip.y+drop.x*T,lip.z-4.9*T*T);gl_Position=seen(p);z=gl_Position.w;}`;
+export const FALL_V = HEAD + TURN + `uniform vec4 lip,drop;out vec2 f;out float z,T;
+void main(){int i=gl_VertexID;float t=float(i/2)/16.,s=float(i&1)*2.-1.;T=t*sqrt(drop.y/4.9);f=vec2(s,t);vec3 p=vec3(lip.x+s*lip.w*.5*(1.-.10*t),lip.y+drop.x*T,lip.z-4.9*T*T);gl_Position=seen(eyed(p));z=gl_Position.w;}`;
 export const FALL_F = HEAD + NOISE + `uniform vec4 lip,drop;in vec2 f;in float z,T;out vec4 o;
 void main(){float x=f.x*lip.w*.5,u=time-T,e=1.-smoothstep(.72,1.,abs(f.x)+.16*(vn(vec2(u*9.,lip.x+f.x))-.5));
  // what left the lip together stays together while it falls, so the pattern is bound to the moment of leaving
@@ -242,7 +242,7 @@ void main(){int q=int(k.x+.5);float r=length(vuv);
  if(q==2){c=texture(train,vuv);n=texture(trainN,vuv).rgb*c.a;if(c.a<.9&&max(c.r,max(c.g,c.b))<.12)discard;}
  else{c=q==8?texture(face,vuv,-.6):q==7?texture(people,vec3(vuv,k.w)):q==9?texture(props,vuv):texture(things,vuv);if(q==1||q==9)c=mix(c,q==9?texture(props,w.zw):texture(things,w.zw),0.);
   if(q==1&&c.a<.97&&max(c.r,max(c.g,c.b))<.10)c*=0.;
-  n=q==9&&k.w>.5?texture(props,w.zw).rgb:c.rgb*(vec3(.16,.22,.40)+lamp*1.35);}
+  vec3 near_=q==8?vec3(.33,.235,.135)*(.45+1.15*k.w):vec3(0);n=q==9&&k.w>.5?texture(props,w.zw).rgb:c.rgb*(vec3(.16,.22,.40)+lamp*1.35+near_);}
  if(q==23){n=c.rgb*(vec3(.50,.52,.62)+lamp*.6);o=vec4(light(c.rgb,n),c.a)*k.y;return;}
  if(soft<.5&&c.a*k.y<.5||c.a<.02)discard;
  c.rgb*=mix(vec3(.66,.72,.86),vec3(1.06,1.02,.96),sun);

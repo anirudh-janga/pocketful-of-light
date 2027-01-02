@@ -66,7 +66,7 @@ export const VILLAGERS = {
       [7.6, 'shop', 'Choosing a bun for breakfast', 'The best bun is never the biggest. It’s the one that leans.'],
       [8.4, 'bees', 'Reading to the bees', 'They like stories where it’s summer.'],
       [10, 'greenhouse', 'Mapping the greenhouse', 'Seven tomatoes. Six. I was hungry.'],
-      [11.6, 'hay', 'Being the captain of a hay bale', 'You can come aboard, if you bring snacks.'],
+      [11.6, 'hay', 'Being the captain of a haystack', 'You can come aboard, if you bring snacks.'],
       [13, 'innB', 'Having lunch at the inn', 'I’m allowed two puddings if I draw the cook a picture.'],
       [14, 'shore', 'Counting frogs', 'Don’t breathe. Twenty-eight, twenty-nine …'],
       [15.6, 'hens', 'Drawing the hens', 'Hens won’t hold still. I draw the places where they were.'],
