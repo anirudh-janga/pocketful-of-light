@@ -368,10 +368,13 @@ must(
   'roses, pond, fence and bench are there again',
   count('rose-tea') > 8 && count('pond') > 2 && count('picket') > 4 && count('bench') === 1,
 );
-must(
-  'the roses have the color they had',
-  replanted.plants.every((p) => p.id !== 'rose-tea' || p.color === 1),
+// planted alone, because a mixture may hold roses of other colors
+const roses = new Beds();
+plantAgain(
+  strokes.filter((s) => s.with.id === 'rose-tea'),
+  new Planting(roses, { home: () => 'land', bar: () => null, dig: () => undefined }),
 );
+must('the roses have the color they had', roses.plants.length > 8 && roses.plants.every((p) => p.id === 'rose-tea' && p.color === 1));
 must('what came is what stands there', came.put.length === replanted.plants.length);
 replanted.undo();
 must('one step takes all of it back', replanted.plants.length === 0);
