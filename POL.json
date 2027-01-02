@@ -4229,24 +4229,24 @@
               {
                 "id": "POL-1229.1",
                 "text": "Twenty selfies in random places, by day and by lamplight: face sharp, place right, nothing cut off or floating.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027: twenty pictures from ten random places at 13 and 21 o'clock, half of them with a neighbor, looked at one by one (SELFIES=1 PLACES=10 node check/camera.cjs). test/selfie.ts holds the arm, the lower edge and the friends' feet to the edges of the picture at every lens."
               },
               {
                 "id": "POL-1229.2",
                 "text": "The light on the face fits the place, also under a lamp.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027: the same twenty, ten of them by night. A face takes the lamps around it, and in a selfie a little more, as from a lantern in the hand."
               },
               {
                 "id": "POL-1229.3",
                 "text": "One can be hung in a frame at home.",
-                "status": "pending",
-                "evidence": ""
+                "status": "passed",
+                "evidence": "1 January 2027: check/camera.cjs takes one, goes home and hangs it in a frame."
               }
             ],
             "added": "Anirudh, 2027-01-01: \"prepare a selfie mode as well\"",
-            "summary": ""
+            "summary": "The camera turns round with the button Selfie: three poses, six faces, film and light, and a neighbor within eight meters leans in. Still to come: looking away from the lens, and setting the camera on a wall with the timer."
           }
         ]
       },
