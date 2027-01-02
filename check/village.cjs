@@ -1,40 +1,9 @@
 const path = require('node:path');
 const { play } = require('./browser.cjs');
+const { READY, hands } = require('./painted.cjs');
 // The painted village, played at the size of a phone held upright: what a visit loads, the bakery, every neighbor,
 // and once round the line. The game's own clock stands still and is stepped by hand, so each run takes the same steps.
 const MOST = 10e6; // bytes before the first look
-const READY = 'document.querySelector("#curtain.up") !== null';
-
-/** Runs in the page: what the check does with the game's own handles. */
-const hands = () => {
-  const S = globalThis.scene;
-  const run = (seconds) => { for (let i = 0; i < seconds * 30; i++) S.live(1 / 30); };
-  const until = (done, seconds) => { for (let i = 0; i < seconds * 30 && !done(); i++) S.live(1 / 30); return done(); };
-  globalThis.requestAnimationFrame = () => 0;
-  globalThis.hands = {
-    run, until,
-    /** Brings a traveler to the platform, waits for the train and steps in. */
-    board() {
-      until(() => S.train.state === 'wait', 400);
-      Object.assign(S.me, { x: -3, y: 9.3, way: [] });
-      S.train.wait = 15;
-      S.board();
-      run(3);
-      return S.me.ride;
-    },
-    /** Rides on for so many seconds, and says how far the traveler ever jumped against the train. */
-    ride(seconds) {
-      let worst = 0;
-      for (let i = 0; i < seconds * 30; i++) {
-        const before = S.me.x - S.train.x;
-        S.live(1 / 30);
-        worst = Math.max(worst, Math.abs(S.me.x - S.train.x - before));
-      }
-      return worst;
-    },
-    press(words) { [...document.querySelectorAll('#acts button')].find((b) => words.test(b.textContent))?.click(); },
-  };
-};
 
 play(4327, 'village.html', READY, async (p, must) => {
   const failed = [];
@@ -81,15 +50,7 @@ play(4327, 'village.html', READY, async (p, must) => {
 
   await p.evaluate(hands);
   await p.addStyleTag({ content: '#curtain{display:none!important}' });
-  /** Waits until all that is in view has arrived, and draws it. */
-  const settle = async () => {
-    for (let i = 0; i < 200; i++) {
-      const whole = await p.evaluate(() => { const S = globalThis.scene; S.step(); const all = S.keepUp(.5); S.draw(); return all; });
-      if (whole) break;
-      await p.waitForTimeout(30);
-    }
-    return p.evaluate(() => { const S = globalThis.scene; S.keepUp(1); S.draw(); return S.keepUp(1); });
-  };
+  const settle = () => p.evaluate(() => globalThis.hands.settle());
   const shot = async (name) => {
     must(`all of ${name} has arrived`, await settle());
     if (process.env.REVIEW_DIR) await p.screenshot({ path: path.join(process.env.REVIEW_DIR, `${name}.png`) });

@@ -83,7 +83,7 @@ ${DOOR_GLSL}void main(){
  {
   gi=tile;gt=vuv;ge=texelFetch(idx,gi,0);vec3 g=rise();vec2 q=pos;float Hh=g.r*8.;
   q+=g.g*vec2(.0227*sin(pos.y*9.+time*1.6+2.*sin(pos.x*3.)),.0151*sin(pos.x*7.-time*1.2));
-  vec3 d,n;int k=swung>0&&in_<.5?doorway(Hh):-1;vec2 lt=vec2(-1);float shut=1.;
+  vec3 d,n;int k=swung>0?doorway(Hh):-1;vec2 lt=vec2(-1);float shut=1.;
   if(k>=0){vec2 t=across(pos-doA[k].xy,doA[k].zw,doB[k].xy);lt=across(pos-doA[k].xy,doB[k].zw,doB[k].xy);shut=doC[k].z;
    // the leaf shows its own boards, turned with it, even where they lie on the next tile; beside it you see into the hallway
    if(within01(lt)){at(doA[k].xy+doA[k].zw*lt.x+doB[k].xy*lt.y,gi,gt);ge=texelFetch(idx,gi,0);q=pos;}
@@ -99,20 +99,22 @@ ${DOOR_GLSL}void main(){
   o=vec4(c*dim,1);}
  #else
  vec4 c;float z=h,raw=1.;
- here();vec3 Gm=rise();float Hm=(in_>.5?rh.r:Gm.r)*8.;
- if(swung>0&&(kind==7||kind==8)&&in_<.5&&doorway(Hm)>=0)Hm=0.;
+ here();vec3 Gm=rise();float Hm=Gm.r*8.,Hr=rh.r*8.;
+ if(swung>0&&(kind==7||kind==8)&&doorway(Hm)>=0)Hm=0.;
+ // what stands before this dot: the house outside gives way to the room as its roof lifts, and never all at once
+ #define OVER(a,b,foot) mix(smoothstep(a,b,Hm-(foot)),smoothstep(a,b,Hr-(foot)),in_)
  if(kind==8){ // the shadow of a person, cast along the ground from their own outline
   float s=0.;vec2 e=vec2(.0022,.0044);s+=texture(people,vec3(vuv,ghost)).a*2.;s+=texture(people,vec3(vuv+e,ghost)).a+texture(people,vec3(vuv-e,ghost)).a+texture(people,vec3(vuv+vec2(e.x,-e.y),ghost)).a+texture(people,vec3(vuv-vec2(e.x,-e.y),ghost)).a;
-  float hid=smoothstep(.35,.7,Hm-foot);o=vec4(0,0,0,s/6.*al*(1.-hid)*(1.-.75*dusk*dusk)*(1.-.5*in_));return;}
+  float hid=OVER(.35,.7,foot);o=vec4(0,0,0,s/6.*al*(1.-hid)*(1.-.75*dusk*dusk)*(1.-.5*in_));return;}
  if(kind==7){c=texture(people,vec3(vuv,ghost));vec3 n=c.rgb*(vec3(.16,.22,.40)+lamp*1.35);c.rgb=light(c.rgb,n);
   // you can always make out the traveler, even behind a tree
-  float hid=smoothstep(.12,.30,Hm-max(z,0.))*(ghost>4.5?.55:1.);o=c*(1.-hid)*al;o.rgb*=dim;return;}
+  float hid=OVER(.12,.30,max(z,0.))*(ghost>4.5?.55:1.);o=c*(1.-hid)*al;o.rgb*=dim;return;}
  if(kind==9){c=texture(props,vuv);vec3 n=to.z>.5?texture(props,to.xy).rgb:c.rgb*(vec3(.16,.22,.40)+lamp*1.35);c.rgb=light(c.rgb,n);
-  float hid=ghost>.5?0.:smoothstep(.12,.30,Hm-max(z,0.));o=c*(1.-hid)*al;o.rgb*=dim;return;}
+  float hid=ghost>.5?0.:OVER(.12,.30,max(z,0.));o=c*(1.-hid)*al;o.rgb*=dim;return;}
  if(kind==2&&part<1.5){ // only the train's shadow, which needs far less
   c=texture(cars,vec3(vuv,lift<.5?0.:2.));
   float gx1=pos.x*geo.x-pos.y/geo.y*sqrt(1.-geo.x*geo.x),dk=(1.-smoothstep(.03,.12,max(c.r,max(c.g,c.b))/max(c.a,.01)))*(1.-smoothstep(.90,.96,c.a));
-  o=under(gx1)||deep()?vec4(0):c*dk*(1.-smoothstep(.35,.7,Hm-foot))*(1.-.6*dusk*dusk);return;}
+  o=under(gx1)||deep()?vec4(0):c*dk*smoothstep(0.,1.1,h)*(1.-OVER(.35,.7,foot))*(1.-.6*dusk*dusk);return;}
  if(kind==2){vec3 n;vec2 hh=texture(cars,vec3(vuv,4.)).rg*8.;
   if(lift<.01){c=texture(cars,vec3(vuv,0.));n=texture(cars,vec3(vuv,1.)).rgb;z=hh.r;}
   else if(lift>.99){c=texture(cars,vec3(vuv,2.));n=texture(cars,vec3(vuv,3.)).rgb;z=hh.g;}
@@ -121,13 +123,13 @@ ${DOOR_GLSL}void main(){
   if(ghost>.5){if(z<.85||(pos.y-z*geo.z)/geo.y>to.x-.10)discard;}
   raw=max(c.r,max(c.g,c.b));c.rgb=light(c.rgb,n*c.a);if(ghost>.5){o=c*dim;return;}}
  else{c=texture(things,vuv);if(to.z>0.)c=mix(c,texture(things,to.xy),to.z);raw=max(c.r,max(c.g,c.b));vec3 n=c.rgb*(vec3(.16,.22,.40)+lamp*1.35);if(kind==3)n=c.rgb*vec3(.50,.52,.62)+c.rgb*lamp*.6;c.rgb=light(c.rgb,n);if(kind==3){o=c*al*dim;return;}}
- float hid=smoothstep(.12,.30,Hm-max(z,0.));
+ float hid=OVER(.12,.30,max(z,0.));
  float gx=pos.x*geo.x-(pos.y-max(z,0.)*geo.z)/geo.y*sqrt(1.-geo.x*geo.x);bool gone=kind==2&&under(gx);
  // while you are aboard, trees in front of the train turn thin as glass
  if(kind==2||ghost>.5)hid*=1.-.86*lift;
  if(gone)hid=1.;
  float dark=(1.-smoothstep(.03,.12,raw/max(c.a,.01)))*(1.-smoothstep(.90,.96,c.a));
- if(part<1.5){hid=max(smoothstep(.35,.7,Hm-foot),gone?1.:0.);o=c*dark*(1.-hid)*(1.-.6*dusk*dusk)*(1.-.5*in_);return;}
+ if(part<1.5){hid=max(OVER(.35,.7,foot),gone?1.:0.);o=c*dark*(1.-hid)*(1.-.6*dusk*dusk)*(1.-.5*in_);return;}
  c*=1.-dark;
  vec4 s=vec4(1.,.90,.68,1)*.42*ghost*smoothstep(.8,1.,c.a)*(1.-.3*dusk);
  c.rgb*=dim;o=mix(c,s,hid)*al;
@@ -209,9 +211,11 @@ function car(name, x, front) {
   const [a, b, w, h, du, dv, p] = CARS.at[name], [SW, SH] = CARS.size, u = U(x, T), v = V(x, T), l = u + du, t = v + dv, r = l + w / p, e = t - h / p;
   if (r < cam.u - cam.w || l > cam.u + cam.w || e > cam.v + cam.h || t < cam.v - cam.h) return;
   const at0 = n;
+  // the picture of the engine ends before its shadow does: the shadow fades out towards that edge (the height is free for this)
+  const end = (x0) => (part === 1 && name === 'loco' ? (w - x0) / p : 9);
   for (const [x0, x1, y0, y1] of CARS.at[name][7][part === 1 ? 1 : 0]) {
     const A = l + x0 / p, B = l + x1 / p, C = t - y0 / p, D = t - y1 / p;
-    if (B > cam.u - cam.w && A < cam.u + cam.w) quad([[A, C, (a + x0) / SW, (b + y0) / SH, 0], [B, C, (a + x1) / SW, (b + y0) / SH, 0], [B, D, (a + x1) / SW, (b + y1) / SH, 0], [A, D, (a + x0) / SW, (b + y1) / SH, 0]], 2, 1, front === undefined ? 0 : 1, u, v, .12);
+    if (B > cam.u - cam.w && A < cam.u + cam.w) quad([[A, C, (a + x0) / SW, (b + y0) / SH, end(x0)], [B, C, (a + x1) / SW, (b + y0) / SH, end(x1)], [B, D, (a + x1) / SW, (b + y1) / SH, end(x1)], [A, D, (a + x0) / SW, (b + y1) / SH, end(x0)]], 2, 1, front === undefined ? 0 : 1, u, v, .12);
   }
   if (front !== undefined) for (let i = at0 + 12; i < n; i += N) buf[i] = front;
 }
